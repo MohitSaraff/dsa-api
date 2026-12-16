@@ -1,0 +1,295 @@
+{
+  "id": "20-19",
+  "count": 20,
+  "seed": 19,
+  "items": [
+    {
+      "id": "hash-001",
+      "title": "Contains Duplicate",
+      "topic": "hashing",
+      "difficulty": "beginner",
+      "estimatedMinutes": 20,
+      "tags": [
+        "set"
+      ],
+      "prerequisites": [],
+      "source": "curated"
+    },
+    {
+      "id": "ll-008",
+      "title": "Sort Linked List",
+      "topic": "linked-list",
+      "difficulty": "advanced",
+      "estimatedMinutes": 45,
+      "tags": [
+        "merge-sort"
+      ],
+      "prerequisites": [
+        "ll-004",
+        "ll-006"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "str-007",
+      "title": "Group Anagrams",
+      "topic": "strings",
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "tags": [
+        "hashing",
+        "sorting"
+      ],
+      "prerequisites": [
+        "str-001",
+        "hash-003"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "dp-002",
+      "title": "House Robber",
+      "topic": "dynamic-programming",
+      "difficulty": "beginner",
+      "estimatedMinutes": 30,
+      "tags": [
+        "recurrence",
+        "state"
+      ],
+      "prerequisites": [],
+      "source": "curated"
+    },
+    {
+      "id": "tree-005",
+      "title": "Lowest Common Ancestor",
+      "topic": "trees",
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "tags": [
+        "dfs",
+        "ancestor"
+      ],
+      "prerequisites": [
+        "tree-001",
+        "tree-004"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "arr-012",
+      "title": "Median of Two Sorted Arrays",
+      "topic": "arrays",
+      "difficulty": "advanced",
+      "estimatedMinutes": 60,
+      "tags": [
+        "binary-search",
+        "partition"
+      ],
+      "prerequisites": [
+        "arr-010"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "graph-006",
+      "title": "Word Ladder",
+      "topic": "graphs",
+      "difficulty": "advanced",
+      "estimatedMinutes": 50,
+      "tags": [
+        "bfs",
+        "state"
+      ],
+      "prerequisites": [
+        "graph-002",
+        "graph-004"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "stk-004",
+      "title": "Daily Temperatures",
+      "topic": "stacks-queues",
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "tags": [
+        "monotonic-stack"
+      ],
+      "prerequisites": [
+        "stk-003"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "hash-003",
+      "title": "Intersection of Two Arrays",
+      "topic": "hashing",
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "tags": [
+        "set",
+        "intersection"
+      ],
+      "prerequisites": [],
+      "source": "curated"
+    },
+    {
+      "id": "ll-007",
+      "title": "Add Two Numbers",
+      "topic": "linked-list",
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "tags": [
+        "carry",
+        "pointers"
+      ],
+      "prerequisites": [
+        "ll-004"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "str-003",
+      "title": "Longest Common Prefix",
+      "topic": "strings",
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "tags": [
+        "prefix",
+        "comparison"
+      ],
+      "prerequisites": [],
+      "source": "curated"
+    },
+    {
+      "id": "dp-008",
+      "title": "Burst Balloons",
+      "topic": "dynamic-programming",
+      "difficulty": "advanced",
+      "estimatedMinutes": 55,
+      "tags": [
+        "interval-dp"
+      ],
+      "prerequisites": [
+        "dp-003",
+        "dp-005"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "tree-006",
+      "title": "Binary Tree Maximum Path Sum",
+      "topic": "trees",
+      "difficulty": "advanced",
+      "estimatedMinutes": 50,
+      "tags": [
+        "dfs",
+        "dp"
+      ],
+      "prerequisites": [
+        "tree-001",
+        "dp-001"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "arr-003",
+      "title": "Remove Duplicates from Sorted Array",
+      "topic": "arrays",
+      "difficulty": "beginner",
+      "estimatedMinutes": 20,
+      "tags": [
+        "two-pointers"
+      ],
+      "prerequisites": [],
+      "source": "curated"
+    },
+    {
+      "id": "graph-003",
+      "title": "Clone Graph",
+      "topic": "graphs",
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "tags": [
+        "dfs",
+        "copy"
+      ],
+      "prerequisites": [
+        "graph-001"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "stk-001",
+      "title": "Valid Parentheses",
+      "topic": "stacks-queues",
+      "difficulty": "beginner",
+      "estimatedMinutes": 20,
+      "tags": [
+        "stack",
+        "matching"
+      ],
+      "prerequisites": [],
+      "source": "curated"
+    },
+    {
+      "id": "hash-007",
+      "title": "Find Duplicate and Missing",
+      "topic": "hashing",
+      "difficulty": "advanced",
+      "estimatedMinutes": 40,
+      "tags": [
+        "cycling",
+        "hashing"
+      ],
+      "prerequisites": [
+        "hash-005"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "ll-006",
+      "title": "Reorder List",
+      "topic": "linked-list",
+      "difficulty": "intermediate",
+      "estimatedMinutes": 40,
+      "tags": [
+        "reversal",
+        "merge"
+      ],
+      "prerequisites": [
+        "ll-001",
+        "ll-002"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "str-004",
+      "title": "Implement String Matching",
+      "topic": "strings",
+      "difficulty": "beginner",
+      "estimatedMinutes": 30,
+      "tags": [
+        "search",
+        "brute-force"
+      ],
+      "prerequisites": [],
+      "source": "curated"
+    },
+    {
+      "id": "dp-007",
+      "title": "Best Time to Buy and Sell with Fees",
+      "topic": "dynamic-programming",
+      "difficulty": "advanced",
+      "estimatedMinutes": 45,
+      "tags": [
+        "state-machine"
+      ],
+      "prerequisites": [
+        "dp-002",
+        "dp-004"
+      ],
+      "source": "curated"
+    }
+  ]
+}

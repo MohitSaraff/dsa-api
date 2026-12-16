@@ -1,0 +1,77 @@
+{
+  "id": "5-3",
+  "count": 5,
+  "seed": 3,
+  "items": [
+    {
+      "id": "stk-007",
+      "title": "Sliding Window Maximum",
+      "topic": "stacks-queues",
+      "difficulty": "advanced",
+      "estimatedMinutes": 45,
+      "tags": [
+        "deque",
+        "window"
+      ],
+      "prerequisites": [
+        "stk-002",
+        "arr-009"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "hash-002",
+      "title": "First Unique Character",
+      "topic": "hashing",
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "tags": [
+        "frequency"
+      ],
+      "prerequisites": [],
+      "source": "curated"
+    },
+    {
+      "id": "arr-007",
+      "title": "Three Sum",
+      "topic": "arrays",
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "tags": [
+        "two-pointers",
+        "sorting"
+      ],
+      "prerequisites": [
+        "arr-003"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "graph-005",
+      "title": "Network Delay Time",
+      "topic": "graphs",
+      "difficulty": "intermediate",
+      "estimatedMinutes": 40,
+      "tags": [
+        "dijkstra",
+        "shortest-path"
+      ],
+      "prerequisites": [
+        "graph-003"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "ll-002",
+      "title": "Middle of the Linked List",
+      "topic": "linked-list",
+      "difficulty": "beginner",
+      "estimatedMinutes": 20,
+      "tags": [
+        "fast-slow"
+      ],
+      "prerequisites": [],
+      "source": "curated"
+    }
+  ]
+}

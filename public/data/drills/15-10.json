@@ -1,0 +1,227 @@
+{
+  "id": "15-10",
+  "count": 15,
+  "seed": 10,
+  "items": [
+    {
+      "id": "str-002",
+      "title": "Valid Palindrome",
+      "topic": "strings",
+      "difficulty": "beginner",
+      "estimatedMinutes": 20,
+      "tags": [
+        "two-pointers"
+      ],
+      "prerequisites": [],
+      "source": "curated"
+    },
+    {
+      "id": "arr-007",
+      "title": "Three Sum",
+      "topic": "arrays",
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "tags": [
+        "two-pointers",
+        "sorting"
+      ],
+      "prerequisites": [
+        "arr-003"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "tree-006",
+      "title": "Binary Tree Maximum Path Sum",
+      "topic": "trees",
+      "difficulty": "advanced",
+      "estimatedMinutes": 50,
+      "tags": [
+        "dfs",
+        "dp"
+      ],
+      "prerequisites": [
+        "tree-001",
+        "dp-001"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "hash-004",
+      "title": "Subarray Sum Equals K",
+      "topic": "hashing",
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "tags": [
+        "prefix-sum",
+        "frequency"
+      ],
+      "prerequisites": [
+        "hash-002",
+        "arr-005"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "ll-001",
+      "title": "Reverse Linked List",
+      "topic": "linked-list",
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "tags": [
+        "pointers",
+        "reversal"
+      ],
+      "prerequisites": [],
+      "source": "curated"
+    },
+    {
+      "id": "graph-007",
+      "title": "Alien Dictionary",
+      "topic": "graphs",
+      "difficulty": "advanced",
+      "estimatedMinutes": 50,
+      "tags": [
+        "topological-sort",
+        "constraints"
+      ],
+      "prerequisites": [
+        "graph-004",
+        "str-007"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "dp-004",
+      "title": "Longest Increasing Subsequence",
+      "topic": "dynamic-programming",
+      "difficulty": "intermediate",
+      "estimatedMinutes": 40,
+      "tags": [
+        "sequence",
+        "binary-search"
+      ],
+      "prerequisites": [
+        "dp-002",
+        "arr-005"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "stk-002",
+      "title": "Implement Queue with Stacks",
+      "topic": "stacks-queues",
+      "difficulty": "beginner",
+      "estimatedMinutes": 30,
+      "tags": [
+        "stack",
+        "queue"
+      ],
+      "prerequisites": [],
+      "source": "curated"
+    },
+    {
+      "id": "str-008",
+      "title": "Minimum Window Substring",
+      "topic": "strings",
+      "difficulty": "advanced",
+      "estimatedMinutes": 50,
+      "tags": [
+        "sliding-window",
+        "hashing"
+      ],
+      "prerequisites": [
+        "str-005",
+        "hash-004"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "arr-010",
+      "title": "Trapping Rain Water",
+      "topic": "arrays",
+      "difficulty": "advanced",
+      "estimatedMinutes": 45,
+      "tags": [
+        "two-pointers",
+        "prefix"
+      ],
+      "prerequisites": [
+        "arr-006",
+        "arr-008"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "tree-002",
+      "title": "Binary Tree Level Order Traversal",
+      "topic": "trees",
+      "difficulty": "beginner",
+      "estimatedMinutes": 30,
+      "tags": [
+        "bfs",
+        "queue"
+      ],
+      "prerequisites": [],
+      "source": "curated"
+    },
+    {
+      "id": "hash-005",
+      "title": "Longest Consecutive Sequence",
+      "topic": "hashing",
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "tags": [
+        "set",
+        "sequence"
+      ],
+      "prerequisites": [
+        "hash-001",
+        "hash-003"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "ll-008",
+      "title": "Sort Linked List",
+      "topic": "linked-list",
+      "difficulty": "advanced",
+      "estimatedMinutes": 45,
+      "tags": [
+        "merge-sort"
+      ],
+      "prerequisites": [
+        "ll-004",
+        "ll-006"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "graph-002",
+      "title": "Flood Fill",
+      "topic": "graphs",
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "tags": [
+        "grid",
+        "bfs"
+      ],
+      "prerequisites": [],
+      "source": "curated"
+    },
+    {
+      "id": "dp-003",
+      "title": "Coin Change",
+      "topic": "dynamic-programming",
+      "difficulty": "intermediate",
+      "estimatedMinutes": 40,
+      "tags": [
+        "unbounded-knapsack"
+      ],
+      "prerequisites": [
+        "dp-001"
+      ],
+      "source": "curated"
+    }
+  ]
+}

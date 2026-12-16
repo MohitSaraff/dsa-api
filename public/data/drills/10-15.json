@@ -1,0 +1,156 @@
+{
+  "id": "10-15",
+  "count": 10,
+  "seed": 15,
+  "items": [
+    {
+      "id": "arr-010",
+      "title": "Trapping Rain Water",
+      "topic": "arrays",
+      "difficulty": "advanced",
+      "estimatedMinutes": 45,
+      "tags": [
+        "two-pointers",
+        "prefix"
+      ],
+      "prerequisites": [
+        "arr-006",
+        "arr-008"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "tree-005",
+      "title": "Lowest Common Ancestor",
+      "topic": "trees",
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "tags": [
+        "dfs",
+        "ancestor"
+      ],
+      "prerequisites": [
+        "tree-001",
+        "tree-004"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "ll-004",
+      "title": "Merge Two Sorted Lists",
+      "topic": "linked-list",
+      "difficulty": "beginner",
+      "estimatedMinutes": 30,
+      "tags": [
+        "merge",
+        "pointers"
+      ],
+      "prerequisites": [
+        "ll-001"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "stk-006",
+      "title": "Largest Rectangle in Histogram",
+      "topic": "stacks-queues",
+      "difficulty": "advanced",
+      "estimatedMinutes": 50,
+      "tags": [
+        "monotonic-stack"
+      ],
+      "prerequisites": [
+        "stk-003",
+        "stk-004"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "graph-001",
+      "title": "Number of Islands",
+      "topic": "graphs",
+      "difficulty": "beginner",
+      "estimatedMinutes": 30,
+      "tags": [
+        "grid",
+        "dfs"
+      ],
+      "prerequisites": [],
+      "source": "curated"
+    },
+    {
+      "id": "dp-006",
+      "title": "Word Break",
+      "topic": "dynamic-programming",
+      "difficulty": "intermediate",
+      "estimatedMinutes": 40,
+      "tags": [
+        "sequence",
+        "hashing"
+      ],
+      "prerequisites": [
+        "dp-003",
+        "str-003"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "str-008",
+      "title": "Minimum Window Substring",
+      "topic": "strings",
+      "difficulty": "advanced",
+      "estimatedMinutes": 50,
+      "tags": [
+        "sliding-window",
+        "hashing"
+      ],
+      "prerequisites": [
+        "str-005",
+        "hash-004"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "hash-003",
+      "title": "Intersection of Two Arrays",
+      "topic": "hashing",
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "tags": [
+        "set",
+        "intersection"
+      ],
+      "prerequisites": [],
+      "source": "curated"
+    },
+    {
+      "id": "arr-009",
+      "title": "Minimum Size Subarray Sum",
+      "topic": "arrays",
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "tags": [
+        "sliding-window"
+      ],
+      "prerequisites": [
+        "arr-007"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "tree-004",
+      "title": "Validate Binary Search Tree",
+      "topic": "trees",
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "tags": [
+        "bst",
+        "invariants"
+      ],
+      "prerequisites": [
+        "tree-001"
+      ],
+      "source": "curated"
+    }
+  ]
+}

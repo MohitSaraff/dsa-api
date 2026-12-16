@@ -1,0 +1,80 @@
+{
+  "id": "5-11",
+  "count": 5,
+  "seed": 11,
+  "items": [
+    {
+      "id": "hash-008",
+      "title": "LRU Cache",
+      "topic": "hashing",
+      "difficulty": "advanced",
+      "estimatedMinutes": 45,
+      "tags": [
+        "hash-map",
+        "linked-list"
+      ],
+      "prerequisites": [
+        "hash-006",
+        "ll-005"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "stk-005",
+      "title": "Decode String",
+      "topic": "stacks-queues",
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "tags": [
+        "nested",
+        "stack"
+      ],
+      "prerequisites": [
+        "stk-001"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "ll-003",
+      "title": "Linked List Cycle",
+      "topic": "linked-list",
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "tags": [
+        "fast-slow"
+      ],
+      "prerequisites": [],
+      "source": "curated"
+    },
+    {
+      "id": "dp-007",
+      "title": "Best Time to Buy and Sell with Fees",
+      "topic": "dynamic-programming",
+      "difficulty": "advanced",
+      "estimatedMinutes": 45,
+      "tags": [
+        "state-machine"
+      ],
+      "prerequisites": [
+        "dp-002",
+        "dp-004"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "graph-004",
+      "title": "Course Schedule",
+      "topic": "graphs",
+      "difficulty": "intermediate",
+      "estimatedMinutes": 40,
+      "tags": [
+        "topological-sort",
+        "cycle"
+      ],
+      "prerequisites": [
+        "graph-003"
+      ],
+      "source": "curated"
+    }
+  ]
+}

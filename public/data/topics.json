@@ -1,0 +1,70 @@
+{
+  "count": 8,
+  "items": [
+    {
+      "id": "arrays",
+      "name": "Arrays",
+      "description": "Indexing, searching, prefix sums, two pointers, and sliding windows.",
+      "prerequisites": []
+    },
+    {
+      "id": "strings",
+      "name": "Strings",
+      "description": "Character processing, matching, palindromes, and string transformations.",
+      "prerequisites": [
+        "arrays"
+      ]
+    },
+    {
+      "id": "hashing",
+      "name": "Hashing",
+      "description": "Frequency maps, sets, complements, and amortized lookup patterns.",
+      "prerequisites": [
+        "arrays"
+      ]
+    },
+    {
+      "id": "linked-list",
+      "name": "Linked Lists",
+      "description": "Pointer manipulation, fast and slow pointers, reversal, and merging.",
+      "prerequisites": [
+        "arrays"
+      ]
+    },
+    {
+      "id": "stacks-queues",
+      "name": "Stacks and Queues",
+      "description": "LIFO/FIFO processing, monotonic structures, and expression evaluation.",
+      "prerequisites": [
+        "arrays"
+      ]
+    },
+    {
+      "id": "trees",
+      "name": "Trees",
+      "description": "Tree traversal, balanced structures, binary search trees, and heights.",
+      "prerequisites": [
+        "linked-list",
+        "stacks-queues"
+      ]
+    },
+    {
+      "id": "graphs",
+      "name": "Graphs",
+      "description": "Traversal, shortest paths, components, topological ordering, and grids.",
+      "prerequisites": [
+        "trees",
+        "hashing"
+      ]
+    },
+    {
+      "id": "dynamic-programming",
+      "name": "Dynamic Programming",
+      "description": "Overlapping subproblems, state transitions, knapsack, and sequence optimization.",
+      "prerequisites": [
+        "arrays",
+        "graphs"
+      ]
+    }
+  ]
+}

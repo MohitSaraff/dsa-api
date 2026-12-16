@@ -1,0 +1,152 @@
+{
+  "id": "10-2",
+  "count": 10,
+  "seed": 2,
+  "items": [
+    {
+      "id": "stk-003",
+      "title": "Next Greater Element",
+      "topic": "stacks-queues",
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "tags": [
+        "monotonic-stack"
+      ],
+      "prerequisites": [
+        "stk-001"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "dp-001",
+      "title": "Climbing Stairs",
+      "topic": "dynamic-programming",
+      "difficulty": "beginner",
+      "estimatedMinutes": 20,
+      "tags": [
+        "recurrence"
+      ],
+      "prerequisites": [],
+      "source": "curated"
+    },
+    {
+      "id": "tree-007",
+      "title": "Serialize and Deserialize Binary Tree",
+      "topic": "trees",
+      "difficulty": "advanced",
+      "estimatedMinutes": 50,
+      "tags": [
+        "traversal",
+        "encoding"
+      ],
+      "prerequisites": [
+        "tree-002",
+        "tree-005"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "arr-010",
+      "title": "Trapping Rain Water",
+      "topic": "arrays",
+      "difficulty": "advanced",
+      "estimatedMinutes": 45,
+      "tags": [
+        "two-pointers",
+        "prefix"
+      ],
+      "prerequisites": [
+        "arr-006",
+        "arr-008"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "hash-001",
+      "title": "Contains Duplicate",
+      "topic": "hashing",
+      "difficulty": "beginner",
+      "estimatedMinutes": 20,
+      "tags": [
+        "set"
+      ],
+      "prerequisites": [],
+      "source": "curated"
+    },
+    {
+      "id": "str-005",
+      "title": "Longest Substring Without Repeating Characters",
+      "topic": "strings",
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "tags": [
+        "sliding-window",
+        "hashing"
+      ],
+      "prerequisites": [
+        "str-002",
+        "hash-002"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "graph-002",
+      "title": "Flood Fill",
+      "topic": "graphs",
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "tags": [
+        "grid",
+        "bfs"
+      ],
+      "prerequisites": [],
+      "source": "curated"
+    },
+    {
+      "id": "ll-006",
+      "title": "Reorder List",
+      "topic": "linked-list",
+      "difficulty": "intermediate",
+      "estimatedMinutes": 40,
+      "tags": [
+        "reversal",
+        "merge"
+      ],
+      "prerequisites": [
+        "ll-001",
+        "ll-002"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "stk-006",
+      "title": "Largest Rectangle in Histogram",
+      "topic": "stacks-queues",
+      "difficulty": "advanced",
+      "estimatedMinutes": 50,
+      "tags": [
+        "monotonic-stack"
+      ],
+      "prerequisites": [
+        "stk-003",
+        "stk-004"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "dp-008",
+      "title": "Burst Balloons",
+      "topic": "dynamic-programming",
+      "difficulty": "advanced",
+      "estimatedMinutes": 55,
+      "tags": [
+        "interval-dp"
+      ],
+      "prerequisites": [
+        "dp-003",
+        "dp-005"
+      ],
+      "source": "curated"
+    }
+  ]
+}

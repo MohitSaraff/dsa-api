@@ -1,0 +1,223 @@
+{
+  "id": "15-14",
+  "count": 15,
+  "seed": 14,
+  "items": [
+    {
+      "id": "arr-012",
+      "title": "Median of Two Sorted Arrays",
+      "topic": "arrays",
+      "difficulty": "advanced",
+      "estimatedMinutes": 60,
+      "tags": [
+        "binary-search",
+        "partition"
+      ],
+      "prerequisites": [
+        "arr-010"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "dp-003",
+      "title": "Coin Change",
+      "topic": "dynamic-programming",
+      "difficulty": "intermediate",
+      "estimatedMinutes": 40,
+      "tags": [
+        "unbounded-knapsack"
+      ],
+      "prerequisites": [
+        "dp-001"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "hash-002",
+      "title": "First Unique Character",
+      "topic": "hashing",
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "tags": [
+        "frequency"
+      ],
+      "prerequisites": [],
+      "source": "curated"
+    },
+    {
+      "id": "str-004",
+      "title": "Implement String Matching",
+      "topic": "strings",
+      "difficulty": "beginner",
+      "estimatedMinutes": 30,
+      "tags": [
+        "search",
+        "brute-force"
+      ],
+      "prerequisites": [],
+      "source": "curated"
+    },
+    {
+      "id": "graph-006",
+      "title": "Word Ladder",
+      "topic": "graphs",
+      "difficulty": "advanced",
+      "estimatedMinutes": 50,
+      "tags": [
+        "bfs",
+        "state"
+      ],
+      "prerequisites": [
+        "graph-002",
+        "graph-004"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "tree-004",
+      "title": "Validate Binary Search Tree",
+      "topic": "trees",
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "tags": [
+        "bst",
+        "invariants"
+      ],
+      "prerequisites": [
+        "tree-001"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "stk-005",
+      "title": "Decode String",
+      "topic": "stacks-queues",
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "tags": [
+        "nested",
+        "stack"
+      ],
+      "prerequisites": [
+        "stk-001"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "ll-008",
+      "title": "Sort Linked List",
+      "topic": "linked-list",
+      "difficulty": "advanced",
+      "estimatedMinutes": 45,
+      "tags": [
+        "merge-sort"
+      ],
+      "prerequisites": [
+        "ll-004",
+        "ll-006"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "arr-003",
+      "title": "Remove Duplicates from Sorted Array",
+      "topic": "arrays",
+      "difficulty": "beginner",
+      "estimatedMinutes": 20,
+      "tags": [
+        "two-pointers"
+      ],
+      "prerequisites": [],
+      "source": "curated"
+    },
+    {
+      "id": "dp-006",
+      "title": "Word Break",
+      "topic": "dynamic-programming",
+      "difficulty": "intermediate",
+      "estimatedMinutes": 40,
+      "tags": [
+        "sequence",
+        "hashing"
+      ],
+      "prerequisites": [
+        "dp-003",
+        "str-003"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "hash-003",
+      "title": "Intersection of Two Arrays",
+      "topic": "hashing",
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "tags": [
+        "set",
+        "intersection"
+      ],
+      "prerequisites": [],
+      "source": "curated"
+    },
+    {
+      "id": "str-008",
+      "title": "Minimum Window Substring",
+      "topic": "strings",
+      "difficulty": "advanced",
+      "estimatedMinutes": 50,
+      "tags": [
+        "sliding-window",
+        "hashing"
+      ],
+      "prerequisites": [
+        "str-005",
+        "hash-004"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "graph-005",
+      "title": "Network Delay Time",
+      "topic": "graphs",
+      "difficulty": "intermediate",
+      "estimatedMinutes": 40,
+      "tags": [
+        "dijkstra",
+        "shortest-path"
+      ],
+      "prerequisites": [
+        "graph-003"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "tree-001",
+      "title": "Maximum Depth of Binary Tree",
+      "topic": "trees",
+      "difficulty": "beginner",
+      "estimatedMinutes": 20,
+      "tags": [
+        "dfs",
+        "recursion"
+      ],
+      "prerequisites": [],
+      "source": "curated"
+    },
+    {
+      "id": "stk-007",
+      "title": "Sliding Window Maximum",
+      "topic": "stacks-queues",
+      "difficulty": "advanced",
+      "estimatedMinutes": 45,
+      "tags": [
+        "deque",
+        "window"
+      ],
+      "prerequisites": [
+        "stk-002",
+        "arr-009"
+      ],
+      "source": "curated"
+    }
+  ]
+}

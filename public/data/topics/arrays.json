@@ -1,0 +1,182 @@
+{
+  "topic": {
+    "id": "arrays",
+    "name": "Arrays",
+    "description": "Indexing, searching, prefix sums, two pointers, and sliding windows.",
+    "prerequisites": []
+  },
+  "count": 12,
+  "items": [
+    {
+      "id": "arr-001",
+      "title": "Two Sum",
+      "topic": "arrays",
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "tags": [
+        "hashing",
+        "pair"
+      ],
+      "prerequisites": [],
+      "source": "curated"
+    },
+    {
+      "id": "arr-002",
+      "title": "Best Time to Buy and Sell Stock",
+      "topic": "arrays",
+      "difficulty": "beginner",
+      "estimatedMinutes": 20,
+      "tags": [
+        "greedy",
+        "tracking"
+      ],
+      "prerequisites": [],
+      "source": "curated"
+    },
+    {
+      "id": "arr-003",
+      "title": "Remove Duplicates from Sorted Array",
+      "topic": "arrays",
+      "difficulty": "beginner",
+      "estimatedMinutes": 20,
+      "tags": [
+        "two-pointers"
+      ],
+      "prerequisites": [],
+      "source": "curated"
+    },
+    {
+      "id": "arr-004",
+      "title": "Move Zeroes",
+      "topic": "arrays",
+      "difficulty": "beginner",
+      "estimatedMinutes": 20,
+      "tags": [
+        "two-pointers"
+      ],
+      "prerequisites": [],
+      "source": "curated"
+    },
+    {
+      "id": "arr-005",
+      "title": "Maximum Subarray",
+      "topic": "arrays",
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "tags": [
+        "kadane",
+        "dp"
+      ],
+      "prerequisites": [
+        "arr-002"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "arr-006",
+      "title": "Product Except Self",
+      "topic": "arrays",
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "tags": [
+        "prefix",
+        "suffix"
+      ],
+      "prerequisites": [
+        "arr-005"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "arr-007",
+      "title": "Three Sum",
+      "topic": "arrays",
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "tags": [
+        "two-pointers",
+        "sorting"
+      ],
+      "prerequisites": [
+        "arr-003"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "arr-008",
+      "title": "Container With Most Water",
+      "topic": "arrays",
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "tags": [
+        "greedy",
+        "two-pointers"
+      ],
+      "prerequisites": [
+        "arr-004"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "arr-009",
+      "title": "Minimum Size Subarray Sum",
+      "topic": "arrays",
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "tags": [
+        "sliding-window"
+      ],
+      "prerequisites": [
+        "arr-007"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "arr-010",
+      "title": "Trapping Rain Water",
+      "topic": "arrays",
+      "difficulty": "advanced",
+      "estimatedMinutes": 45,
+      "tags": [
+        "two-pointers",
+        "prefix"
+      ],
+      "prerequisites": [
+        "arr-006",
+        "arr-008"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "arr-011",
+      "title": "Sliding Window Maximum",
+      "topic": "arrays",
+      "difficulty": "advanced",
+      "estimatedMinutes": 45,
+      "tags": [
+        "deque",
+        "sliding-window"
+      ],
+      "prerequisites": [
+        "arr-009",
+        "stk-002"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "arr-012",
+      "title": "Median of Two Sorted Arrays",
+      "topic": "arrays",
+      "difficulty": "advanced",
+      "estimatedMinutes": 60,
+      "tags": [
+        "binary-search",
+        "partition"
+      ],
+      "prerequisites": [
+        "arr-010"
+      ],
+      "source": "curated"
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "topic": {
+    "id": "hashing",
+    "name": "Hashing",
+    "description": "Frequency maps, sets, complements, and amortized lookup patterns.",
+    "prerequisites": [
+      "arrays"
+    ]
+  },
+  "count": 8,
+  "items": [
+    {
+      "id": "hash-001",
+      "title": "Contains Duplicate",
+      "topic": "hashing",
+      "difficulty": "beginner",
+      "estimatedMinutes": 20,
+      "tags": [
+        "set"
+      ],
+      "prerequisites": [],
+      "source": "curated"
+    },
+    {
+      "id": "hash-002",
+      "title": "First Unique Character",
+      "topic": "hashing",
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "tags": [
+        "frequency"
+      ],
+      "prerequisites": [],
+      "source": "curated"
+    },
+    {
+      "id": "hash-003",
+      "title": "Intersection of Two Arrays",
+      "topic": "hashing",
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "tags": [
+        "set",
+        "intersection"
+      ],
+      "prerequisites": [],
+      "source": "curated"
+    },
+    {
+      "id": "hash-004",
+      "title": "Subarray Sum Equals K",
+      "topic": "hashing",
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "tags": [
+        "prefix-sum",
+        "frequency"
+      ],
+      "prerequisites": [
+        "hash-002",
+        "arr-005"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "hash-005",
+      "title": "Longest Consecutive Sequence",
+      "topic": "hashing",
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "tags": [
+        "set",
+        "sequence"
+      ],
+      "prerequisites": [
+        "hash-001",
+        "hash-003"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "hash-006",
+      "title": "Top K Frequent Elements",
+      "topic": "hashing",
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "tags": [
+        "frequency",
+        "heap"
+      ],
+      "prerequisites": [
+        "hash-002"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "hash-007",
+      "title": "Find Duplicate and Missing",
+      "topic": "hashing",
+      "difficulty": "advanced",
+      "estimatedMinutes": 40,
+      "tags": [
+        "cycling",
+        "hashing"
+      ],
+      "prerequisites": [
+        "hash-005"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "hash-008",
+      "title": "LRU Cache",
+      "topic": "hashing",
+      "difficulty": "advanced",
+      "estimatedMinutes": 45,
+      "tags": [
+        "hash-map",
+        "linked-list"
+      ],
+      "prerequisites": [
+        "hash-006",
+        "ll-005"
+      ],
+      "source": "curated"
+    }
+  ]
+}
