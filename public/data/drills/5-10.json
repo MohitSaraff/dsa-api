@@ -1,0 +1,79 @@
+{
+  "id": "5-10",
+  "count": 5,
+  "seed": 10,
+  "items": [
+    {
+      "id": "str-002",
+      "title": "Valid Palindrome",
+      "topic": "strings",
+      "difficulty": "beginner",
+      "estimatedMinutes": 20,
+      "tags": [
+        "two-pointers"
+      ],
+      "prerequisites": [],
+      "source": "curated"
+    },
+    {
+      "id": "arr-007",
+      "title": "Three Sum",
+      "topic": "arrays",
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "tags": [
+        "two-pointers",
+        "sorting"
+      ],
+      "prerequisites": [
+        "arr-003"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "tree-006",
+      "title": "Binary Tree Maximum Path Sum",
+      "topic": "trees",
+      "difficulty": "advanced",
+      "estimatedMinutes": 50,
+      "tags": [
+        "dfs",
+        "dp"
+      ],
+      "prerequisites": [
+        "tree-001",
+        "dp-001"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "hash-004",
+      "title": "Subarray Sum Equals K",
+      "topic": "hashing",
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "tags": [
+        "prefix-sum",
+        "frequency"
+      ],
+      "prerequisites": [
+        "hash-002",
+        "arr-005"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "ll-001",
+      "title": "Reverse Linked List",
+      "topic": "linked-list",
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "tags": [
+        "pointers",
+        "reversal"
+      ],
+      "prerequisites": [],
+      "source": "curated"
+    }
+  ]
+}

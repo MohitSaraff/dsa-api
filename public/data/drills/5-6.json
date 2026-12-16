@@ -1,0 +1,81 @@
+{
+  "id": "5-6",
+  "count": 5,
+  "seed": 6,
+  "items": [
+    {
+      "id": "stk-005",
+      "title": "Decode String",
+      "topic": "stacks-queues",
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "tags": [
+        "nested",
+        "stack"
+      ],
+      "prerequisites": [
+        "stk-001"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "arr-011",
+      "title": "Sliding Window Maximum",
+      "topic": "arrays",
+      "difficulty": "advanced",
+      "estimatedMinutes": 45,
+      "tags": [
+        "deque",
+        "sliding-window"
+      ],
+      "prerequisites": [
+        "arr-009",
+        "stk-002"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "dp-001",
+      "title": "Climbing Stairs",
+      "topic": "dynamic-programming",
+      "difficulty": "beginner",
+      "estimatedMinutes": 20,
+      "tags": [
+        "recurrence"
+      ],
+      "prerequisites": [],
+      "source": "curated"
+    },
+    {
+      "id": "str-009",
+      "title": "Edit Distance",
+      "topic": "strings",
+      "difficulty": "advanced",
+      "estimatedMinutes": 50,
+      "tags": [
+        "dp",
+        "two-dimensional"
+      ],
+      "prerequisites": [
+        "str-006",
+        "dp-002"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "graph-003",
+      "title": "Clone Graph",
+      "topic": "graphs",
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "tags": [
+        "dfs",
+        "copy"
+      ],
+      "prerequisites": [
+        "graph-001"
+      ],
+      "source": "curated"
+    }
+  ]
+}

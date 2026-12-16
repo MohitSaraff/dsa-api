@@ -1,0 +1,82 @@
+{
+  "id": "5-15",
+  "count": 5,
+  "seed": 15,
+  "items": [
+    {
+      "id": "arr-010",
+      "title": "Trapping Rain Water",
+      "topic": "arrays",
+      "difficulty": "advanced",
+      "estimatedMinutes": 45,
+      "tags": [
+        "two-pointers",
+        "prefix"
+      ],
+      "prerequisites": [
+        "arr-006",
+        "arr-008"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "tree-005",
+      "title": "Lowest Common Ancestor",
+      "topic": "trees",
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "tags": [
+        "dfs",
+        "ancestor"
+      ],
+      "prerequisites": [
+        "tree-001",
+        "tree-004"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "ll-004",
+      "title": "Merge Two Sorted Lists",
+      "topic": "linked-list",
+      "difficulty": "beginner",
+      "estimatedMinutes": 30,
+      "tags": [
+        "merge",
+        "pointers"
+      ],
+      "prerequisites": [
+        "ll-001"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "stk-006",
+      "title": "Largest Rectangle in Histogram",
+      "topic": "stacks-queues",
+      "difficulty": "advanced",
+      "estimatedMinutes": 50,
+      "tags": [
+        "monotonic-stack"
+      ],
+      "prerequisites": [
+        "stk-003",
+        "stk-004"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "graph-001",
+      "title": "Number of Islands",
+      "topic": "graphs",
+      "difficulty": "beginner",
+      "estimatedMinutes": 30,
+      "tags": [
+        "grid",
+        "dfs"
+      ],
+      "prerequisites": [],
+      "source": "curated"
+    }
+  ]
+}

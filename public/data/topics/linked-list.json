@@ -1,0 +1,126 @@
+{
+  "topic": {
+    "id": "linked-list",
+    "name": "Linked Lists",
+    "description": "Pointer manipulation, fast and slow pointers, reversal, and merging.",
+    "prerequisites": [
+      "arrays"
+    ]
+  },
+  "count": 8,
+  "items": [
+    {
+      "id": "ll-001",
+      "title": "Reverse Linked List",
+      "topic": "linked-list",
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "tags": [
+        "pointers",
+        "reversal"
+      ],
+      "prerequisites": [],
+      "source": "curated"
+    },
+    {
+      "id": "ll-002",
+      "title": "Middle of the Linked List",
+      "topic": "linked-list",
+      "difficulty": "beginner",
+      "estimatedMinutes": 20,
+      "tags": [
+        "fast-slow"
+      ],
+      "prerequisites": [],
+      "source": "curated"
+    },
+    {
+      "id": "ll-003",
+      "title": "Linked List Cycle",
+      "topic": "linked-list",
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "tags": [
+        "fast-slow"
+      ],
+      "prerequisites": [],
+      "source": "curated"
+    },
+    {
+      "id": "ll-004",
+      "title": "Merge Two Sorted Lists",
+      "topic": "linked-list",
+      "difficulty": "beginner",
+      "estimatedMinutes": 30,
+      "tags": [
+        "merge",
+        "pointers"
+      ],
+      "prerequisites": [
+        "ll-001"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "ll-005",
+      "title": "Remove Nth Node From End",
+      "topic": "linked-list",
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "tags": [
+        "two-pointers"
+      ],
+      "prerequisites": [
+        "ll-002",
+        "ll-004"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "ll-006",
+      "title": "Reorder List",
+      "topic": "linked-list",
+      "difficulty": "intermediate",
+      "estimatedMinutes": 40,
+      "tags": [
+        "reversal",
+        "merge"
+      ],
+      "prerequisites": [
+        "ll-001",
+        "ll-002"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "ll-007",
+      "title": "Add Two Numbers",
+      "topic": "linked-list",
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "tags": [
+        "carry",
+        "pointers"
+      ],
+      "prerequisites": [
+        "ll-004"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "ll-008",
+      "title": "Sort Linked List",
+      "topic": "linked-list",
+      "difficulty": "advanced",
+      "estimatedMinutes": 45,
+      "tags": [
+        "merge-sort"
+      ],
+      "prerequisites": [
+        "ll-004",
+        "ll-006"
+      ],
+      "source": "curated"
+    }
+  ]
+}

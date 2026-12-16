@@ -1,0 +1,402 @@
+{
+  "difficulty": "intermediate",
+  "count": 26,
+  "items": [
+    {
+      "id": "arr-005",
+      "title": "Maximum Subarray",
+      "topic": "arrays",
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "tags": [
+        "kadane",
+        "dp"
+      ],
+      "prerequisites": [
+        "arr-002"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "arr-006",
+      "title": "Product Except Self",
+      "topic": "arrays",
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "tags": [
+        "prefix",
+        "suffix"
+      ],
+      "prerequisites": [
+        "arr-005"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "arr-007",
+      "title": "Three Sum",
+      "topic": "arrays",
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "tags": [
+        "two-pointers",
+        "sorting"
+      ],
+      "prerequisites": [
+        "arr-003"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "arr-008",
+      "title": "Container With Most Water",
+      "topic": "arrays",
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "tags": [
+        "greedy",
+        "two-pointers"
+      ],
+      "prerequisites": [
+        "arr-004"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "arr-009",
+      "title": "Minimum Size Subarray Sum",
+      "topic": "arrays",
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "tags": [
+        "sliding-window"
+      ],
+      "prerequisites": [
+        "arr-007"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "str-005",
+      "title": "Longest Substring Without Repeating Characters",
+      "topic": "strings",
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "tags": [
+        "sliding-window",
+        "hashing"
+      ],
+      "prerequisites": [
+        "str-002",
+        "hash-002"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "str-006",
+      "title": "Longest Palindromic Substring",
+      "topic": "strings",
+      "difficulty": "intermediate",
+      "estimatedMinutes": 40,
+      "tags": [
+        "dp",
+        "expand-around-center"
+      ],
+      "prerequisites": [
+        "str-002",
+        "dp-001"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "str-007",
+      "title": "Group Anagrams",
+      "topic": "strings",
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "tags": [
+        "hashing",
+        "sorting"
+      ],
+      "prerequisites": [
+        "str-001",
+        "hash-003"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "hash-004",
+      "title": "Subarray Sum Equals K",
+      "topic": "hashing",
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "tags": [
+        "prefix-sum",
+        "frequency"
+      ],
+      "prerequisites": [
+        "hash-002",
+        "arr-005"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "hash-005",
+      "title": "Longest Consecutive Sequence",
+      "topic": "hashing",
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "tags": [
+        "set",
+        "sequence"
+      ],
+      "prerequisites": [
+        "hash-001",
+        "hash-003"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "hash-006",
+      "title": "Top K Frequent Elements",
+      "topic": "hashing",
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "tags": [
+        "frequency",
+        "heap"
+      ],
+      "prerequisites": [
+        "hash-002"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "ll-005",
+      "title": "Remove Nth Node From End",
+      "topic": "linked-list",
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "tags": [
+        "two-pointers"
+      ],
+      "prerequisites": [
+        "ll-002",
+        "ll-004"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "ll-006",
+      "title": "Reorder List",
+      "topic": "linked-list",
+      "difficulty": "intermediate",
+      "estimatedMinutes": 40,
+      "tags": [
+        "reversal",
+        "merge"
+      ],
+      "prerequisites": [
+        "ll-001",
+        "ll-002"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "ll-007",
+      "title": "Add Two Numbers",
+      "topic": "linked-list",
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "tags": [
+        "carry",
+        "pointers"
+      ],
+      "prerequisites": [
+        "ll-004"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "stk-003",
+      "title": "Next Greater Element",
+      "topic": "stacks-queues",
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "tags": [
+        "monotonic-stack"
+      ],
+      "prerequisites": [
+        "stk-001"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "stk-004",
+      "title": "Daily Temperatures",
+      "topic": "stacks-queues",
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "tags": [
+        "monotonic-stack"
+      ],
+      "prerequisites": [
+        "stk-003"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "stk-005",
+      "title": "Decode String",
+      "topic": "stacks-queues",
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "tags": [
+        "nested",
+        "stack"
+      ],
+      "prerequisites": [
+        "stk-001"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "tree-004",
+      "title": "Validate Binary Search Tree",
+      "topic": "trees",
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "tags": [
+        "bst",
+        "invariants"
+      ],
+      "prerequisites": [
+        "tree-001"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "tree-005",
+      "title": "Lowest Common Ancestor",
+      "topic": "trees",
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "tags": [
+        "dfs",
+        "ancestor"
+      ],
+      "prerequisites": [
+        "tree-001",
+        "tree-004"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "graph-003",
+      "title": "Clone Graph",
+      "topic": "graphs",
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "tags": [
+        "dfs",
+        "copy"
+      ],
+      "prerequisites": [
+        "graph-001"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "graph-004",
+      "title": "Course Schedule",
+      "topic": "graphs",
+      "difficulty": "intermediate",
+      "estimatedMinutes": 40,
+      "tags": [
+        "topological-sort",
+        "cycle"
+      ],
+      "prerequisites": [
+        "graph-003"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "graph-005",
+      "title": "Network Delay Time",
+      "topic": "graphs",
+      "difficulty": "intermediate",
+      "estimatedMinutes": 40,
+      "tags": [
+        "dijkstra",
+        "shortest-path"
+      ],
+      "prerequisites": [
+        "graph-003"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "dp-003",
+      "title": "Coin Change",
+      "topic": "dynamic-programming",
+      "difficulty": "intermediate",
+      "estimatedMinutes": 40,
+      "tags": [
+        "unbounded-knapsack"
+      ],
+      "prerequisites": [
+        "dp-001"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "dp-004",
+      "title": "Longest Increasing Subsequence",
+      "topic": "dynamic-programming",
+      "difficulty": "intermediate",
+      "estimatedMinutes": 40,
+      "tags": [
+        "sequence",
+        "binary-search"
+      ],
+      "prerequisites": [
+        "dp-002",
+        "arr-005"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "dp-005",
+      "title": "Partition Equal Subset Sum",
+      "topic": "dynamic-programming",
+      "difficulty": "intermediate",
+      "estimatedMinutes": 40,
+      "tags": [
+        "knapsack",
+        "subset"
+      ],
+      "prerequisites": [
+        "dp-002",
+        "dp-003"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "dp-006",
+      "title": "Word Break",
+      "topic": "dynamic-programming",
+      "difficulty": "intermediate",
+      "estimatedMinutes": 40,
+      "tags": [
+        "sequence",
+        "hashing"
+      ],
+      "prerequisites": [
+        "dp-003",
+        "str-003"
+      ],
+      "source": "curated"
+    }
+  ]
+}

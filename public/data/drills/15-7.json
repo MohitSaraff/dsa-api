@@ -1,0 +1,228 @@
+{
+  "id": "15-7",
+  "count": 15,
+  "seed": 7,
+  "items": [
+    {
+      "id": "dp-007",
+      "title": "Best Time to Buy and Sell with Fees",
+      "topic": "dynamic-programming",
+      "difficulty": "advanced",
+      "estimatedMinutes": 45,
+      "tags": [
+        "state-machine"
+      ],
+      "prerequisites": [
+        "dp-002",
+        "dp-004"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "ll-004",
+      "title": "Merge Two Sorted Lists",
+      "topic": "linked-list",
+      "difficulty": "beginner",
+      "estimatedMinutes": 30,
+      "tags": [
+        "merge",
+        "pointers"
+      ],
+      "prerequisites": [
+        "ll-001"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "hash-005",
+      "title": "Longest Consecutive Sequence",
+      "topic": "hashing",
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "tags": [
+        "set",
+        "sequence"
+      ],
+      "prerequisites": [
+        "hash-001",
+        "hash-003"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "graph-001",
+      "title": "Number of Islands",
+      "topic": "graphs",
+      "difficulty": "beginner",
+      "estimatedMinutes": 30,
+      "tags": [
+        "grid",
+        "dfs"
+      ],
+      "prerequisites": [],
+      "source": "curated"
+    },
+    {
+      "id": "tree-007",
+      "title": "Serialize and Deserialize Binary Tree",
+      "topic": "trees",
+      "difficulty": "advanced",
+      "estimatedMinutes": 50,
+      "tags": [
+        "traversal",
+        "encoding"
+      ],
+      "prerequisites": [
+        "tree-002",
+        "tree-005"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "stk-004",
+      "title": "Daily Temperatures",
+      "topic": "stacks-queues",
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "tags": [
+        "monotonic-stack"
+      ],
+      "prerequisites": [
+        "stk-003"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "arr-008",
+      "title": "Container With Most Water",
+      "topic": "arrays",
+      "difficulty": "intermediate",
+      "estimatedMinutes": 30,
+      "tags": [
+        "greedy",
+        "two-pointers"
+      ],
+      "prerequisites": [
+        "arr-004"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "str-004",
+      "title": "Implement String Matching",
+      "topic": "strings",
+      "difficulty": "beginner",
+      "estimatedMinutes": 30,
+      "tags": [
+        "search",
+        "brute-force"
+      ],
+      "prerequisites": [],
+      "source": "curated"
+    },
+    {
+      "id": "dp-008",
+      "title": "Burst Balloons",
+      "topic": "dynamic-programming",
+      "difficulty": "advanced",
+      "estimatedMinutes": 55,
+      "tags": [
+        "interval-dp"
+      ],
+      "prerequisites": [
+        "dp-003",
+        "dp-005"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "ll-006",
+      "title": "Reorder List",
+      "topic": "linked-list",
+      "difficulty": "intermediate",
+      "estimatedMinutes": 40,
+      "tags": [
+        "reversal",
+        "merge"
+      ],
+      "prerequisites": [
+        "ll-001",
+        "ll-002"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "hash-003",
+      "title": "Intersection of Two Arrays",
+      "topic": "hashing",
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "tags": [
+        "set",
+        "intersection"
+      ],
+      "prerequisites": [],
+      "source": "curated"
+    },
+    {
+      "id": "graph-007",
+      "title": "Alien Dictionary",
+      "topic": "graphs",
+      "difficulty": "advanced",
+      "estimatedMinutes": 50,
+      "tags": [
+        "topological-sort",
+        "constraints"
+      ],
+      "prerequisites": [
+        "graph-004",
+        "str-007"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "tree-004",
+      "title": "Validate Binary Search Tree",
+      "topic": "trees",
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "tags": [
+        "bst",
+        "invariants"
+      ],
+      "prerequisites": [
+        "tree-001"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "stk-002",
+      "title": "Implement Queue with Stacks",
+      "topic": "stacks-queues",
+      "difficulty": "beginner",
+      "estimatedMinutes": 30,
+      "tags": [
+        "stack",
+        "queue"
+      ],
+      "prerequisites": [],
+      "source": "curated"
+    },
+    {
+      "id": "arr-010",
+      "title": "Trapping Rain Water",
+      "topic": "arrays",
+      "difficulty": "advanced",
+      "estimatedMinutes": 45,
+      "tags": [
+        "two-pointers",
+        "prefix"
+      ],
+      "prerequisites": [
+        "arr-006",
+        "arr-008"
+      ],
+      "source": "curated"
+    }
+  ]
+}

@@ -12,4 +12,10 @@ The build writes JSON files beneath `public/data/` and quality reports beneath
 `reports/`. Review `reports/audit-report.json` and rewrite any flagged
 third-party-derived descriptions before a store release. Set up the Vercel
 project with this directory as its root and deploy with `npx vercel --prod`.
-For local API testing, run `npm run dev`.
+
+## Static data
+
+The generated files are plain JSON under `/data/`; no application routes or
+endpoint behavior are changed. The build creates the full question catalog,
+per-topic and per-difficulty files, a deterministic drill catalog, and
+prerequisite-aware learning-plan data.

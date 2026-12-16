@@ -1,0 +1,292 @@
+{
+  "plans": [
+    {
+      "id": "7-beginner-1",
+      "days": 7,
+      "level": "beginner",
+      "seed": 1
+    },
+    {
+      "id": "7-beginner-2",
+      "days": 7,
+      "level": "beginner",
+      "seed": 2
+    },
+    {
+      "id": "7-beginner-3",
+      "days": 7,
+      "level": "beginner",
+      "seed": 3
+    },
+    {
+      "id": "7-beginner-4",
+      "days": 7,
+      "level": "beginner",
+      "seed": 4
+    },
+    {
+      "id": "7-intermediate-1",
+      "days": 7,
+      "level": "intermediate",
+      "seed": 1
+    },
+    {
+      "id": "7-intermediate-2",
+      "days": 7,
+      "level": "intermediate",
+      "seed": 2
+    },
+    {
+      "id": "7-intermediate-3",
+      "days": 7,
+      "level": "intermediate",
+      "seed": 3
+    },
+    {
+      "id": "7-intermediate-4",
+      "days": 7,
+      "level": "intermediate",
+      "seed": 4
+    },
+    {
+      "id": "7-advanced-1",
+      "days": 7,
+      "level": "advanced",
+      "seed": 1
+    },
+    {
+      "id": "7-advanced-2",
+      "days": 7,
+      "level": "advanced",
+      "seed": 2
+    },
+    {
+      "id": "7-advanced-3",
+      "days": 7,
+      "level": "advanced",
+      "seed": 3
+    },
+    {
+      "id": "7-advanced-4",
+      "days": 7,
+      "level": "advanced",
+      "seed": 4
+    },
+    {
+      "id": "14-beginner-1",
+      "days": 14,
+      "level": "beginner",
+      "seed": 1
+    },
+    {
+      "id": "14-beginner-2",
+      "days": 14,
+      "level": "beginner",
+      "seed": 2
+    },
+    {
+      "id": "14-beginner-3",
+      "days": 14,
+      "level": "beginner",
+      "seed": 3
+    },
+    {
+      "id": "14-beginner-4",
+      "days": 14,
+      "level": "beginner",
+      "seed": 4
+    },
+    {
+      "id": "14-intermediate-1",
+      "days": 14,
+      "level": "intermediate",
+      "seed": 1
+    },
+    {
+      "id": "14-intermediate-2",
+      "days": 14,
+      "level": "intermediate",
+      "seed": 2
+    },
+    {
+      "id": "14-intermediate-3",
+      "days": 14,
+      "level": "intermediate",
+      "seed": 3
+    },
+    {
+      "id": "14-intermediate-4",
+      "days": 14,
+      "level": "intermediate",
+      "seed": 4
+    },
+    {
+      "id": "14-advanced-1",
+      "days": 14,
+      "level": "advanced",
+      "seed": 1
+    },
+    {
+      "id": "14-advanced-2",
+      "days": 14,
+      "level": "advanced",
+      "seed": 2
+    },
+    {
+      "id": "14-advanced-3",
+      "days": 14,
+      "level": "advanced",
+      "seed": 3
+    },
+    {
+      "id": "14-advanced-4",
+      "days": 14,
+      "level": "advanced",
+      "seed": 4
+    },
+    {
+      "id": "30-beginner-1",
+      "days": 30,
+      "level": "beginner",
+      "seed": 1
+    },
+    {
+      "id": "30-beginner-2",
+      "days": 30,
+      "level": "beginner",
+      "seed": 2
+    },
+    {
+      "id": "30-beginner-3",
+      "days": 30,
+      "level": "beginner",
+      "seed": 3
+    },
+    {
+      "id": "30-beginner-4",
+      "days": 30,
+      "level": "beginner",
+      "seed": 4
+    },
+    {
+      "id": "30-intermediate-1",
+      "days": 30,
+      "level": "intermediate",
+      "seed": 1
+    },
+    {
+      "id": "30-intermediate-2",
+      "days": 30,
+      "level": "intermediate",
+      "seed": 2
+    },
+    {
+      "id": "30-intermediate-3",
+      "days": 30,
+      "level": "intermediate",
+      "seed": 3
+    },
+    {
+      "id": "30-intermediate-4",
+      "days": 30,
+      "level": "intermediate",
+      "seed": 4
+    },
+    {
+      "id": "30-advanced-1",
+      "days": 30,
+      "level": "advanced",
+      "seed": 1
+    },
+    {
+      "id": "30-advanced-2",
+      "days": 30,
+      "level": "advanced",
+      "seed": 2
+    },
+    {
+      "id": "30-advanced-3",
+      "days": 30,
+      "level": "advanced",
+      "seed": 3
+    },
+    {
+      "id": "30-advanced-4",
+      "days": 30,
+      "level": "advanced",
+      "seed": 4
+    },
+    {
+      "id": "60-beginner-1",
+      "days": 60,
+      "level": "beginner",
+      "seed": 1
+    },
+    {
+      "id": "60-beginner-2",
+      "days": 60,
+      "level": "beginner",
+      "seed": 2
+    },
+    {
+      "id": "60-beginner-3",
+      "days": 60,
+      "level": "beginner",
+      "seed": 3
+    },
+    {
+      "id": "60-beginner-4",
+      "days": 60,
+      "level": "beginner",
+      "seed": 4
+    },
+    {
+      "id": "60-intermediate-1",
+      "days": 60,
+      "level": "intermediate",
+      "seed": 1
+    },
+    {
+      "id": "60-intermediate-2",
+      "days": 60,
+      "level": "intermediate",
+      "seed": 2
+    },
+    {
+      "id": "60-intermediate-3",
+      "days": 60,
+      "level": "intermediate",
+      "seed": 3
+    },
+    {
+      "id": "60-intermediate-4",
+      "days": 60,
+      "level": "intermediate",
+      "seed": 4
+    },
+    {
+      "id": "60-advanced-1",
+      "days": 60,
+      "level": "advanced",
+      "seed": 1
+    },
+    {
+      "id": "60-advanced-2",
+      "days": 60,
+      "level": "advanced",
+      "seed": 2
+    },
+    {
+      "id": "60-advanced-3",
+      "days": 60,
+      "level": "advanced",
+      "seed": 3
+    },
+    {
+      "id": "60-advanced-4",
+      "days": 60,
+      "level": "advanced",
+      "seed": 4
+    }
+  ]
+}

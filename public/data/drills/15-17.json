@@ -1,0 +1,221 @@
+{
+  "id": "15-17",
+  "count": 15,
+  "seed": 17,
+  "items": [
+    {
+      "id": "ll-007",
+      "title": "Add Two Numbers",
+      "topic": "linked-list",
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "tags": [
+        "carry",
+        "pointers"
+      ],
+      "prerequisites": [
+        "ll-004"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "hash-002",
+      "title": "First Unique Character",
+      "topic": "hashing",
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "tags": [
+        "frequency"
+      ],
+      "prerequisites": [],
+      "source": "curated"
+    },
+    {
+      "id": "str-010",
+      "title": "Repeated String Matching",
+      "topic": "strings",
+      "difficulty": "advanced",
+      "estimatedMinutes": 45,
+      "tags": [
+        "kmp",
+        "string-search"
+      ],
+      "prerequisites": [
+        "str-004",
+        "str-008"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "tree-007",
+      "title": "Serialize and Deserialize Binary Tree",
+      "topic": "trees",
+      "difficulty": "advanced",
+      "estimatedMinutes": 50,
+      "tags": [
+        "traversal",
+        "encoding"
+      ],
+      "prerequisites": [
+        "tree-002",
+        "tree-005"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "arr-001",
+      "title": "Two Sum",
+      "topic": "arrays",
+      "difficulty": "beginner",
+      "estimatedMinutes": 25,
+      "tags": [
+        "hashing",
+        "pair"
+      ],
+      "prerequisites": [],
+      "source": "curated"
+    },
+    {
+      "id": "graph-005",
+      "title": "Network Delay Time",
+      "topic": "graphs",
+      "difficulty": "intermediate",
+      "estimatedMinutes": 40,
+      "tags": [
+        "dijkstra",
+        "shortest-path"
+      ],
+      "prerequisites": [
+        "graph-003"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "stk-003",
+      "title": "Next Greater Element",
+      "topic": "stacks-queues",
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "tags": [
+        "monotonic-stack"
+      ],
+      "prerequisites": [
+        "stk-001"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "dp-001",
+      "title": "Climbing Stairs",
+      "topic": "dynamic-programming",
+      "difficulty": "beginner",
+      "estimatedMinutes": 20,
+      "tags": [
+        "recurrence"
+      ],
+      "prerequisites": [],
+      "source": "curated"
+    },
+    {
+      "id": "ll-008",
+      "title": "Sort Linked List",
+      "topic": "linked-list",
+      "difficulty": "advanced",
+      "estimatedMinutes": 45,
+      "tags": [
+        "merge-sort"
+      ],
+      "prerequisites": [
+        "ll-004",
+        "ll-006"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "hash-007",
+      "title": "Find Duplicate and Missing",
+      "topic": "hashing",
+      "difficulty": "advanced",
+      "estimatedMinutes": 40,
+      "tags": [
+        "cycling",
+        "hashing"
+      ],
+      "prerequisites": [
+        "hash-005"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "str-002",
+      "title": "Valid Palindrome",
+      "topic": "strings",
+      "difficulty": "beginner",
+      "estimatedMinutes": 20,
+      "tags": [
+        "two-pointers"
+      ],
+      "prerequisites": [],
+      "source": "curated"
+    },
+    {
+      "id": "tree-004",
+      "title": "Validate Binary Search Tree",
+      "topic": "trees",
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "tags": [
+        "bst",
+        "invariants"
+      ],
+      "prerequisites": [
+        "tree-001"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "arr-007",
+      "title": "Three Sum",
+      "topic": "arrays",
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "tags": [
+        "two-pointers",
+        "sorting"
+      ],
+      "prerequisites": [
+        "arr-003"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "graph-007",
+      "title": "Alien Dictionary",
+      "topic": "graphs",
+      "difficulty": "advanced",
+      "estimatedMinutes": 50,
+      "tags": [
+        "topological-sort",
+        "constraints"
+      ],
+      "prerequisites": [
+        "graph-004",
+        "str-007"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "stk-001",
+      "title": "Valid Parentheses",
+      "topic": "stacks-queues",
+      "difficulty": "beginner",
+      "estimatedMinutes": 20,
+      "tags": [
+        "stack",
+        "matching"
+      ],
+      "prerequisites": [],
+      "source": "curated"
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "topic": {
+    "id": "stacks-queues",
+    "name": "Stacks and Queues",
+    "description": "LIFO/FIFO processing, monotonic structures, and expression evaluation.",
+    "prerequisites": [
+      "arrays"
+    ]
+  },
+  "count": 7,
+  "items": [
+    {
+      "id": "stk-001",
+      "title": "Valid Parentheses",
+      "topic": "stacks-queues",
+      "difficulty": "beginner",
+      "estimatedMinutes": 20,
+      "tags": [
+        "stack",
+        "matching"
+      ],
+      "prerequisites": [],
+      "source": "curated"
+    },
+    {
+      "id": "stk-002",
+      "title": "Implement Queue with Stacks",
+      "topic": "stacks-queues",
+      "difficulty": "beginner",
+      "estimatedMinutes": 30,
+      "tags": [
+        "stack",
+        "queue"
+      ],
+      "prerequisites": [],
+      "source": "curated"
+    },
+    {
+      "id": "stk-003",
+      "title": "Next Greater Element",
+      "topic": "stacks-queues",
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "tags": [
+        "monotonic-stack"
+      ],
+      "prerequisites": [
+        "stk-001"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "stk-004",
+      "title": "Daily Temperatures",
+      "topic": "stacks-queues",
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "tags": [
+        "monotonic-stack"
+      ],
+      "prerequisites": [
+        "stk-003"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "stk-005",
+      "title": "Decode String",
+      "topic": "stacks-queues",
+      "difficulty": "intermediate",
+      "estimatedMinutes": 35,
+      "tags": [
+        "nested",
+        "stack"
+      ],
+      "prerequisites": [
+        "stk-001"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "stk-006",
+      "title": "Largest Rectangle in Histogram",
+      "topic": "stacks-queues",
+      "difficulty": "advanced",
+      "estimatedMinutes": 50,
+      "tags": [
+        "monotonic-stack"
+      ],
+      "prerequisites": [
+        "stk-003",
+        "stk-004"
+      ],
+      "source": "curated"
+    },
+    {
+      "id": "stk-007",
+      "title": "Sliding Window Maximum",
+      "topic": "stacks-queues",
+      "difficulty": "advanced",
+      "estimatedMinutes": 45,
+      "tags": [
+        "deque",
+        "window"
+      ],
+      "prerequisites": [
+        "stk-002",
+        "arr-009"
+      ],
+      "source": "curated"
+    }
+  ]
+}
