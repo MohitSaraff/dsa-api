@@ -5,6 +5,9 @@
     },
     "api/health.js": {
       "includeFiles": "public/data/manifest.json"
+    },
+    "api/random.js": {
+      "includeFiles": "public/data/index.json"
     }
   },
   "headers": [
@@ -37,6 +40,7 @@
   ],
   "rewrites": [
     { "source": "/daily", "destination": "/api/daily" },
-    { "source": "/health", "destination": "/api/health" }
+    { "source": "/health", "destination": "/api/health" },
+    { "source": "/random", "destination": "/api/random" }
   ]
 }

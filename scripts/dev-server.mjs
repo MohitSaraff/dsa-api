@@ -4,6 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import healthHandler from '../api/health.js';
 import dailyHandler from '../api/daily.js';
+import randomHandler from '../api/random.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const publicDir = path.join(root, 'public');
@@ -26,6 +27,9 @@ const server = createServer(async (req, res) => {
   }
   if (route === '/daily' || route === '/api/daily') {
     return dailyHandler(req, res);
+  }
+  if (route === '/random' || route === '/api/random') {
+    return randomHandler(req, res);
   }
 
   const pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);

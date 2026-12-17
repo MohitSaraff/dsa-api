@@ -26,6 +26,7 @@ function complexityFor(pattern, problem) {
       knownSpace && knownSpace !== 'Unknown' && knownSpace !== 'O(?)') {
     return [knownTime, knownSpace];
   }
+  if (!problem.hasPythonJudge) return [null, null];
   if (pattern === 'arrays-hashing' || pattern === 'stack') return ['O(n)', 'O(n)'];
   if (pattern === 'two-pointers' || pattern === 'linked-list' || pattern === 'bit-manipulation') return ['O(n)', 'O(1)'];
   if (pattern === 'sliding-window') return ['O(n)', 'O(k)'];
@@ -45,16 +46,33 @@ function complexityFor(pattern, problem) {
 export function makeRoadmaps(problems) {
   const present = new Set(problems.map(problem => problem.pattern));
   const patterns = PATTERNS.filter(pattern => present.has(pattern));
-  const moduleFor = (pattern, order) => {
+  const studentDifficultyOrder = ['Easy', 'Medium', 'Hard'];
+  const professionalDifficultyOrder = ['Medium', 'Hard', 'Easy'];
+  const difficultyRank = (problem, order) => {
+    const rank = order.indexOf(problem.difficulty);
+    return rank < 0 ? order.length : rank;
+  };
+  const moduleFor = (pattern, order, audience) => {
     const [title, when, intuition, edges, template] = moduleInfo[pattern];
+    const difficultyOrder = audience === 'student'
+      ? studentDifficultyOrder
+      : professionalDifficultyOrder;
     return {
       id: `mod-${pattern}`,
       title,
       pattern,
       order,
+      recommendedDifficultyOrder: difficultyOrder,
+      practiceFocus: audience === 'student'
+        ? 'Learn the pattern, then move from easier examples to harder applications.'
+        : 'Prioritize interview-style medium and hard problems, then review the fundamentals.',
       conceptCardMd: `## When to Use\n${when}\n\n## Core Intuition\n${intuition}\n\n## Edge Cases\n${edges}`,
       keyTemplatesMd: template,
-      problemSlugs: problems.filter(problem => problem.pattern === pattern).map(problem => problem.slug)
+      problemSlugs: problems
+        .filter(problem => problem.pattern === pattern)
+        .sort((a, b) => difficultyRank(a, difficultyOrder) - difficultyRank(b, difficultyOrder) ||
+          a.title.localeCompare(b.title))
+        .map(problem => problem.slug)
     };
   };
   return [
@@ -62,18 +80,18 @@ export function makeRoadmaps(problems) {
       id: 'student-foundations',
       title: 'DSA Foundations',
       audience: 'student',
-      description: 'Step-by-step pattern mastery for students and beginners.',
-      modules: patterns.map((pattern, index) => moduleFor(pattern, index + 1))
+      description: 'Build core DSA skills through a progressive, easy-to-hard path across the full problem catalog.',
+      modules: patterns.map((pattern, index) => moduleFor(pattern, index + 1, 'student'))
     },
     {
       id: 'pro-interview-sprint',
       title: 'Pro Interview Sprint',
       audience: 'professional',
-      description: 'A focused review path through high-yield interview patterns.',
+      description: 'Review high-yield interview patterns first, with medium and hard problems prioritized.',
       modules: [...patterns].sort((a, b) =>
         Number(['arrays-hashing', 'two-pointers', 'sliding-window', 'binary-search', 'graphs', 'dynamic-programming'].includes(b)) -
         Number(['arrays-hashing', 'two-pointers', 'sliding-window', 'binary-search', 'graphs', 'dynamic-programming'].includes(a)))
-        .map((pattern, index) => moduleFor(pattern, index + 1))
+        .map((pattern, index) => moduleFor(pattern, index + 1, 'professional'))
     }
   ];
 }
@@ -86,14 +104,16 @@ export function makePatternDrills(problems) {
       if (!choices.includes(candidate)) choices.push(candidate);
     }
     const [time, space] = complexityFor(problem.pattern, problem);
-    const explanation = problem.pattern === 'arrays-hashing'
-      ? 'A set or map provides average constant-time lookup while scanning the input.'
-      : `The ${problem.pattern.replaceAll('-', ' ')} pattern maintains only the state needed for an efficient ${time} solution.`;
+    const explanation = moduleInfo[problem.pattern]?.[2] ??
+      `Use the ${problem.pattern.replaceAll('-', ' ')} pattern to structure the solution.`;
     return {
       id: `ps-${index + 1}`,
       problemSlug: problem.slug,
       title: problem.title,
       difficulty: problem.difficulty,
+      topics: problem.topics,
+      statementMd: problem.statementMd,
+      hasPythonJudge: Boolean(problem.hasPythonJudge),
       promptSummaryMd: `Recognize the core ${problem.pattern.replaceAll('-', ' ')} pattern and select an efficient approach.`,
       constraintsMd: problem.constraintsMd,
       options: choices,

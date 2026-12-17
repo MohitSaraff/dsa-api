@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-16T19:28:21.373Z",
+  "generatedAt": "2026-12-17T07:12:07.812Z",
   "totalProblems": 3907,
   "totalVerifiedPythonJudges": 27,
   "totalRoadmaps": 2,
-  "totalPatternDrills": 27,
+  "totalPatternDrills": 3907,
   "totalParsonsDrills": 1,
   "files": {
     "index": "/data/index.json",

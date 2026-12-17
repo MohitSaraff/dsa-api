@@ -188,8 +188,8 @@ const summaries = candidates.map(candidate => {
     detailPath: `/data/problems/${problem.slug}.json`
   };
 });
-const roadmaps = makeRoadmaps(verified);
-const patternDrills = makePatternDrills(verified);
+const roadmaps = makeRoadmaps(candidates.map(candidate => candidate.detail));
+const patternDrills = makePatternDrills(candidates.map(candidate => candidate.detail));
 const parsons = makeParsonsDrills(verified);
 
 await writeJson(path.join(dataDir, 'index.json'), summaries);
