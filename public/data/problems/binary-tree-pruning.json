@@ -1,0 +1,68 @@
+{
+  "id": 0,
+  "slug": "binary-tree-pruning",
+  "title": "Binary Tree Pruning",
+  "difficulty": "Medium",
+  "pattern": "trees",
+  "topics": [
+    "Tree",
+    "Depth-First Search",
+    "Binary Tree"
+  ],
+  "statementMd": "Given the `root` of a binary tree, return *the same tree where every subtree (of the given tree) not containing a *`1`* has been removed*.\n\nA subtree of a node `node` is `node` plus every node that is a descendant of `node`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** root = [1,null,0,0,1]\n**Output:** [1,null,0,null,1]\n**Explanation:**\nOnly the red nodes satisfy the property \"every subtree not containing a 1\".\nThe diagram on the right represents the answer.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** root = [1,0,1,0,0,0,1]\n**Output:** [1,null,1,null,1]\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** root = [1,1,0,1,1,0,1,0]\n**Output:** [1,1,0,1,1,null,1]\n\n```\n\n \n\n**Constraints:**\n\n- The number of nodes in the tree is in the range `[1, 200]`.\n\n- `Node.val` is either `0` or `1`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a trees to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def pruneTree(self, root: Optional[TreeNode]) -> Optional[TreeNode]:\n    if not root:\n      return None\n    root.left = self.pruneTree(root.left)\n    root.right = self.pruneTree(root.right)\n    if not root.left and not root.right and not root.val:\n      return None\n    return root",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public TreeNode pruneTree(TreeNode root) {\n    if (root == null)\n      return null;\n    root.left = pruneTree(root.left);\n    root.right = pruneTree(root.right);\n    if (root.left == null && root.right == null && root.val == 0)\n      return null;\n    return root;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  TreeNode* pruneTree(TreeNode* root) {\n    if (root == nullptr)\n      return nullptr;\n    root->left = pruneTree(root->left);\n    root->right = pruneTree(root->right);\n    if (root->left == nullptr && root->right == nullptr && root->val == 0)\n      return nullptr;\n    return root;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

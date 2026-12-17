@@ -1,0 +1,194 @@
+{
+  "id": 380,
+  "slug": "regex-phone-number-validation",
+  "title": "Regex Phone Number Validation",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "dataset",
+    "strings"
+  ],
+  "statementMd": "Given a string, determine if it represents a valid phone number according to the following format: (XXX) XXX-XXXX, where X is a digit. Return 1 if the string is a valid phone number, otherwise return 0.",
+  "constraintsMd": "- The length of the input string is between 0 and 100.\n- The input string can contain any characters.",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, phone_number: str) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"phone_number\":\"(123) 456-7890\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"phone_number\":\"123-456-7890\"}",
+      "expectedStdout": "0"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"phone_number\":\"(123)456-7890\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"phone_number\":\"(123) 456-78901\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"phone_number\":\"(123) 456-789\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"phone_number\":\"(123) 4567890\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"phone_number\":\"not a phone number\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"phone_number\":\"\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"phone_number\":\"(012) 345-6789\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"phone_number\":\"    (123) 456-7890   \"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"phone_number\":\"(123) 456-789a\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"phone_number\":\"(1234) 567-8901\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"phone_number\":\"(123)4567-890\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"phone_number\":\"1234567890\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"phone_number\":\"(001) 123-4567\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"phone_number\":\"(123) 456 - 7890\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 16,
+      "stdin": "{\"phone_number\":\"(000) 000-0000\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"phone_number\":\"(123) 456-7890a\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 18,
+      "stdin": "{\"phone_number\":\"(123) 45678901\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 19,
+      "stdin": "{\"phone_number\":\"   (123) 456-7890  \"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 20,
+      "stdin": "{\"phone_number\":\"(123) 456-78\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"phone_number\":\"1234567\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 22,
+      "stdin": "{\"phone_number\":\"(123)  456-7890\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 23,
+      "stdin": "{\"phone_number\":\"(123)456-78901\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 24,
+      "stdin": "{\"phone_number\":\"(987) 654-3210\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 25,
+      "stdin": "{\"phone_number\":\"not a phone number with special characters!@#$\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 26,
+      "stdin": "{\"phone_number\":\"(111)111-1111\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 27,
+      "stdin": "{\"phone_number\":\"   (555) 123-4567  \"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 28,
+      "stdin": "{\"phone_number\":\"(123) 456-7890\\n\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 29,
+      "stdin": "{\"phone_number\":\"(123) 456-7890\\t\"}",
+      "expectedStdout": "0"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

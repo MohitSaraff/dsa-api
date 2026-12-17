@@ -1,0 +1,44 @@
+{
+  "id": 0,
+  "slug": "reverse-nodes-in-even-length-groups",
+  "title": "Reverse Nodes in Even Length Groups",
+  "difficulty": "Medium",
+  "pattern": "linked-list",
+  "topics": [
+    "Linked List"
+  ],
+  "statementMd": "You are given the `head` of a linked list.\n\nThe nodes in the linked list are **sequentially** assigned to **non-empty** groups whose lengths form the sequence of the natural numbers (`1, 2, 3, 4, ...`). The **length** of a group is the number of nodes assigned to it. In other words,\n\n- The `1st` node is assigned to the first group.\n\n- The `2nd` and the `3rd` nodes are assigned to the second group.\n\n- The `4th`, `5th`, and `6th` nodes are assigned to the third group, and so on.\n\nNote that the length of the last group may be less than or equal to `1 + the length of the second to last group`.\n\n**Reverse** the nodes in each group with an **even** length, and return *the* `head` *of the modified linked list*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** head = [5,2,6,3,9,1,7,3,8,4]\n**Output:** [5,6,2,3,9,1,4,8,3,7]\n**Explanation:**\n- The length of the first group is 1, which is odd, hence no reversal occurs.\n- The length of the second group is 2, which is even, hence the nodes are reversed.\n- The length of the third group is 3, which is odd, hence no reversal occurs.\n- The length of the last group is 4, which is even, hence the nodes are reversed.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** head = [1,1,0,6]\n**Output:** [1,0,1,6]\n**Explanation:**\n- The length of the first group is 1. No reversal occurs.\n- The length of the second group is 2. The nodes are reversed.\n- The length of the last group is 1. No reversal occurs.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** head = [1,1,0,6,5]\n**Output:** [1,0,1,5,6]\n**Explanation:**\n- The length of the first group is 1. No reversal occurs.\n- The length of the second group is 2. The nodes are reversed.\n- The length of the last group is 2. The nodes are reversed.\n\n```\n\n \n\n**Constraints:**\n\n- The number of nodes in the list is in the range `[1, 105]`.\n\n- `0 <= Node.val <= 105`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Consider the list structure ...A → (B → ... → C) → D..., where the nodes between B and C (inclusive) form a group, A is the last node of the previous group, and D is the first node of the next group. How can you utilize this structure?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Suppose you have B → ... → C reversed (because it was of even length) so that it is now C → ... → B. What references do you need to fix so that the transitions between the previous, current, and next groups are correct?"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "A.next should be set to C, and B.next should be set to D."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "reverse-nodes-in-k-group",
+    "reverse-linked-list"
+  ],
+  "hasPythonJudge": false
+}

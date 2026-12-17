@@ -1,0 +1,64 @@
+{
+  "id": 0,
+  "slug": "lfu-cache",
+  "title": "LFU Cache",
+  "difficulty": "Hard",
+  "pattern": "linked-list",
+  "topics": [
+    "Hash Table",
+    "Linked List",
+    "Design",
+    "Doubly-Linked List"
+  ],
+  "statementMd": "Design and implement a data structure for a Least Frequently Used (LFU) cache.\n\nImplement the `LFUCache` class:\n\n- `LFUCache(int capacity)` Initializes the object with the `capacity` of the data structure.\n\n- `int get(int key)` Gets the value of the `key` if the `key` exists in the cache. Otherwise, returns `-1`.\n\n- `void put(int key, int value)` Update the value of the `key` if present, or inserts the `key` if not already present. When the cache reaches its `capacity`, it should invalidate and remove the **least frequently used** key before inserting a new item. For this problem, when there is a **tie** (i.e., two or more keys with the same frequency), the **least recently used** `key` would be invalidated.\n\nTo determine the least frequently used key, a **use counter** is maintained for each key in the cache. The key with the smallest **use counter** is the least frequently used key.\n\nWhen a key is first inserted into the cache, its **use counter** is set to `1` (due to the `put` operation). The **use counter** for a key in the cache is incremented either a `get` or `put` operation is called on it.\n\nThe functions `get` and `put` must each run in `O(1)` average time complexity.\n\n \n\n**Example 1:**\n\n```\n\n**Input**\n[\"LFUCache\", \"put\", \"put\", \"get\", \"put\", \"get\", \"get\", \"put\", \"get\", \"get\", \"get\"]\n[[2], [1, 1], [2, 2], [1], [3, 3], [2], [3], [4, 4], [1], [3], [4]]\n**Output**\n[null, null, null, 1, null, -1, 3, null, -1, 3, 4]\n\n**Explanation**\n// cnt(x) = the use counter for key x\n// cache=[] will show the last used order for tiebreakers (leftmost element is  most recent)\nLFUCache lfu = new LFUCache(2);\nlfu.put(1, 1);   // cache=[1,_], cnt(1)=1\nlfu.put(2, 2);   // cache=[2,1], cnt(2)=1, cnt(1)=1\nlfu.get(1);      // return 1\n                 // cache=[1,2], cnt(2)=1, cnt(1)=2\nlfu.put(3, 3);   // 2 is the LFU key because cnt(2)=1 is the smallest, invalidate 2.\n                 // cache=[3,1], cnt(3)=1, cnt(1)=2\nlfu.get(2);      // return -1 (not found)\nlfu.get(3);      // return 3\n                 // cache=[3,1], cnt(3)=2, cnt(1)=2\nlfu.put(4, 4);   // Both 1 and 3 have the same cnt, but 1 is LRU, invalidate 1.\n                 // cache=[4,3], cnt(4)=1, cnt(3)=2\nlfu.get(1);      // return -1 (not found)\nlfu.get(3);      // return 3\n                 // cache=[3,4], cnt(4)=1, cnt(3)=3\nlfu.get(4);      // return 4\n                 // cache=[4,3], cnt(4)=2, cnt(3)=3\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= capacity <= 104`\n\n- `0 <= key <= 105`\n\n- `0 <= value <= 109`\n\n- At most `2 * 105` calls will be made to `get` and `put`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a linked list to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class LFUCache {\n  public LFUCache(int capacity) {\n    this.capacity = capacity;\n  }\n\n  public int get(int key) {\n    if (!keyToVal.containsKey(key))\n      return -1;\n\n    final int freq = keyToFreq.get(key);\n    freqToLRUKeys.get(freq).remove(key);\n    if (freq == minFreq && freqToLRUKeys.get(freq).isEmpty()) {\n      freqToLRUKeys.remove(freq);\n      ++minFreq;\n    }\n\n    // Increase key's freq by 1\n    // Add this key to next freq's list\n    putFreq(key, freq + 1);\n    return keyToVal.get(key);\n  }\n\n  public void put(int key, int value) {\n    if (capacity == 0)\n      return;\n    if (keyToVal.containsKey(key)) {\n      keyToVal.put(key, value);\n      get(key); // Update key's count\n      return;\n    }\n\n    if (keyToVal.size() == capacity) {\n      // Evict LRU key from the minFreq list\n      final int keyToEvict = freqToLRUKeys.get(minFreq).iterator().next();\n      freqToLRUKeys.get(minFreq).remove(keyToEvict);\n      keyToVal.remove(keyToEvict);\n    }\n\n    minFreq = 1;\n    putFreq(key, minFreq);    // Add new key and freq\n    keyToVal.put(key, value); // Add new key and value\n  }\n\n  private int capacity;\n  private int minFreq = 0;\n  private Map<Integer, Integer> keyToVal = new HashMap<>();\n  private Map<Integer, Integer> keyToFreq = new HashMap<>();\n  private Map<Integer, LinkedHashSet<Integer>> freqToLRUKeys = new HashMap<>();\n\n  private void putFreq(int key, int freq) {\n    keyToFreq.put(key, freq);\n    freqToLRUKeys.putIfAbsent(freq, new LinkedHashSet<>());\n    freqToLRUKeys.get(freq).add(key);\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "struct Node {\n  int key;\n  int value;\n  int freq;\n  list<int>::const_iterator it;\n};\n\nclass LFUCache {\n public:\n  LFUCache(int capacity) : capacity(capacity), minFreq(0) {}\n\n  int get(int key) {\n    if (!keyToNode.count(key))\n      return -1;\n\n    Node& node = keyToNode[key];\n    touch(node);\n    return node.value;\n  }\n\n  void put(int key, int value) {\n    if (capacity == 0)\n      return;\n    if (keyToNode.count(key)) {\n      Node& node = keyToNode[key];\n      node.value = value;\n      touch(node);\n      return;\n    }\n\n    if (keyToNode.size() == capacity) {\n      // Evict LRU key from the minFreq list\n      const int keyToEvict = freqToList[minFreq].back();\n      freqToList[minFreq].pop_back();\n      keyToNode.erase(keyToEvict);\n    }\n\n    minFreq = 1;\n    freqToList[1].push_front(key);\n    keyToNode[key] = {key, value, 1, cbegin(freqToList[1])};\n  }\n\n private:\n  int capacity;\n  int minFreq;\n  unordered_map<int, Node> keyToNode;\n  unordered_map<int, list<int>> freqToList;\n\n  void touch(Node& node) {\n    // Update the node's frequency\n    const int prevFreq = node.freq;\n    const int newFreq = ++node.freq;\n\n    // Remove the iterator from prevFreq's list\n    freqToList[prevFreq].erase(node.it);\n    if (freqToList[prevFreq].empty()) {\n      freqToList.erase(prevFreq);\n      // Update minFreq if needed\n      if (prevFreq == minFreq)\n        ++minFreq;\n    }\n\n    // Insert the key to the front of newFreq's list\n    freqToList[newFreq].push_front(node.key);\n    node.it = cbegin(freqToList[newFreq]);\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "lru-cache",
+    "design-in-memory-file-system"
+  ],
+  "hasPythonJudge": false
+}

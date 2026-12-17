@@ -1,0 +1,70 @@
+{
+  "id": 0,
+  "slug": "equal-tree-partition",
+  "title": "Equal Tree Partition",
+  "difficulty": "Medium",
+  "pattern": "trees",
+  "topics": [
+    "Tree",
+    "Depth-First Search",
+    "Binary Tree"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a trees to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def checkEqualTree(self, root: Optional[TreeNode]) -> bool:\n    if not root:\n      return False\n\n    seen = set()\n\n    def dfs(root: Optional[TreeNode]) -> int:\n      if not root:\n        return 0\n\n      summ = root.val + dfs(root.left) + dfs(root.right)\n      seen.add(summ)\n      return summ\n\n    summ = root.val + dfs(root.left) + dfs(root.right)\n    return summ % 2 == 0 and summ // 2 in seen",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public boolean checkEqualTree(TreeNode root) {\n    if (root == null)\n      return false;\n\n    Set<Integer> seen = new HashSet<>();\n    final int sum = root.val + dfs(root.left, seen) + dfs(root.right, seen);\n    return sum % 2 == 0 && seen.contains(sum / 2);\n  }\n\n  private int dfs(TreeNode root, Set<Integer> seen) {\n    if (root == null)\n      return 0;\n\n    final int sum = root.val + dfs(root.left, seen) + dfs(root.right, seen);\n    seen.add(sum);\n    return sum;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  bool checkEqualTree(TreeNode* root) {\n    if (root == nullptr)\n      return false;\n\n    unordered_set<int> seen;\n    const int sum = root->val + dfs(root->left, seen) + dfs(root->right, seen);\n    return sum % 2 == 0 && seen.count(sum / 2);\n  }\n\n private:\n  int dfs(TreeNode* root, unordered_set<int>& seen) {\n    if (root == nullptr)\n      return 0;\n\n    const int sum = root->val + dfs(root->left, seen) + dfs(root->right, seen);\n    seen.insert(sum);\n    return sum;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "create-components-with-same-value"
+  ],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,44 @@
+{
+  "id": 0,
+  "slug": "find-minimum-operations-to-make-all-elements-divisible-by-three",
+  "title": "Find Minimum Operations to Make All Elements Divisible by Three",
+  "difficulty": "Easy",
+  "pattern": "math-geometry",
+  "topics": [
+    "Array",
+    "Math"
+  ],
+  "statementMd": "You are given an integer array `nums`. In one operation, you can add or subtract 1 from **any** element of `nums`.\n\nReturn the **minimum** number of operations to make all elements of `nums` divisible by 3.\n\n \n\n**Example 1:**\n\n**Input:** nums = [1,2,3,4]\n\n**Output:** 3\n\n**Explanation:**\n\nAll array elements can be made divisible by 3 using 3 operations:\n\n- Subtract 1 from 1.\n\n- Add 1 to 2.\n\n- Subtract 1 from 4.\n\n**Example 2:**\n\n**Input:** nums = [3,6,9]\n\n**Output:** 0\n\n \n\n**Constraints:**\n\n- `1 <= nums.length <= 50`\n\n- `1 <= nums[i] <= 50`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "If `x % 3 != 0` we can always increment or decrement `x` such that we only need 1 operation."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Add `min(nums[i] % 3, 3 - (num[i] % 3))` to the count of operations."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "minimum-moves-to-equal-array-elements"
+  ],
+  "hasPythonJudge": false
+}

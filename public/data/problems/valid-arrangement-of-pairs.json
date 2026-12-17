@@ -1,0 +1,46 @@
+{
+  "id": 0,
+  "slug": "valid-arrangement-of-pairs",
+  "title": "Valid Arrangement of Pairs",
+  "difficulty": "Hard",
+  "pattern": "graphs",
+  "topics": [
+    "Depth-First Search",
+    "Graph",
+    "Eulerian Circuit"
+  ],
+  "statementMd": "You are given a **0-indexed** 2D integer array `pairs` where `pairs[i] = [starti, endi]`. An arrangement of `pairs` is **valid** if for every index `i` where `1 <= i < pairs.length`, we have `endi-1 == starti`.\n\nReturn ***any** valid arrangement of *`pairs`.\n\n**Note:** The inputs will be generated such that there exists a valid arrangement of `pairs`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** pairs = [[5,1],[4,5],[11,9],[9,4]]\n**Output:** [[11,9],[9,4],[4,5],[5,1]]\n**Explanation:\n**This is a valid arrangement since endi-1 always equals starti.\nend0 = 9 == 9 = start1\nend1 = 4 == 4 = start2\nend2 = 5 == 5 = start3\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** pairs = [[1,3],[3,2],[2,1]]\n**Output:** [[1,3],[3,2],[2,1]]\n**Explanation:**\nThis is a valid arrangement since endi-1 always equals starti.\nend0 = 3 == 3 = start1\nend1 = 2 == 2 = start2\nThe arrangements [[2,1],[1,3],[3,2]] and [[3,2],[2,1],[1,3]] are also valid.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** pairs = [[1,2],[1,3],[2,1]]\n**Output:** [[1,2],[2,1],[1,3]]\n**Explanation:**\nThis is a valid arrangement since endi-1 always equals starti.\nend0 = 2 == 2 = start1\nend1 = 1 == 1 = start2\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= pairs.length <= 105`\n\n- `pairs[i].length == 2`\n\n- `0 <= starti, endi <= 109`\n\n- `starti != endi`\n\n- No two pairs are exactly the same.\n\n- There **exists** a valid arrangement of `pairs`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Could you convert this into a graph problem?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Consider the pairs as edges and each number as a node."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "We have to find an Eulerian path of this graph. Hierholzer’s algorithm can be used."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "reconstruct-itinerary",
+    "find-if-path-exists-in-graph"
+  ],
+  "hasPythonJudge": false
+}

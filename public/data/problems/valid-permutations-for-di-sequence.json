@@ -1,0 +1,100 @@
+{
+  "id": 767,
+  "slug": "valid-permutations-for-di-sequence",
+  "title": "Valid Permutations for DI Sequence",
+  "difficulty": "Hard",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "String",
+    "Dynamic Programming",
+    "Prefix Sum"
+  ],
+  "statementMd": "You are given a string `s` of length `n` where `s[i]` is either:\n\n- `'D'` means decreasing, or\n\n- `'I'` means increasing.\n\nA permutation `perm` of `n + 1` integers of all the integers in the range `[0, n]` is called a **valid permutation** if for all valid `i`:\n\n- If `s[i] == 'D'`, then `perm[i] > perm[i + 1]`, and\n\n- If `s[i] == 'I'`, then `perm[i] < perm[i + 1]`.\n\nReturn *the number of **valid permutations** *`perm`. Since the answer may be large, return it **modulo** `109 + 7`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** s = \"DID\"\n**Output:** 5\n**Explanation:** The 5 valid permutations of (0, 1, 2, 3) are:\n(1, 0, 3, 2)\n(2, 0, 3, 1)\n(2, 1, 3, 0)\n(3, 0, 2, 1)\n(3, 1, 2, 0)\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** s = \"D\"\n**Output:** 1\n\n```\n\n \n\n**Constraints:**\n\n- `n == s.length`\n\n- `1 <= n <= 200`\n\n- `s[i]` is either `'I'` or `'D'`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a dynamic programming to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n public:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"arr\":[1,2,2,3,3,3],\"k\":3}",
+      "expectedStdout": "3"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"arr\":[1,1,1,2,2,3],\"k\":2}",
+      "expectedStdout": "1"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"arr\":[1,2,3,4,5],\"k\":2}",
+      "expectedStdout": "-1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"arr\":[1,1,1,1,1],\"k\":5}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"arr\":[],\"k\":2}",
+      "expectedStdout": "-1"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"arr\":[1],\"k\":2}",
+      "expectedStdout": "-1"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution {\n public:\n  int numPermsDISequence(string s) {\n    constexpr int kMod = 1'000'000'007;\n    const int n = s.length();\n    vector<int> dp(n + 1);\n\n    // When there's only one digit, the # of perms is 1\n    for (int j = 0; j <= n; ++j)\n      dp[j] = 1;\n\n    for (int i = 1; i <= n; ++i) {\n      vector<int> newDp(n + 1);\n      if (s[i - 1] == 'I') {  // s[i - 1] == 'I'\n        // Calculate postfix sum to prevent duplicate calculation\n        int postfixsum = 0;\n        for (int j = n - i; j >= 0; --j) {\n          postfixsum = (postfixsum + dp[j + 1]) % kMod;\n          newDp[j] = postfixsum;\n        }\n      } else {  // s[i - 1] == 'D'\n        // Calculate prefix sum to prevent duplicate calculation\n        int prefix = 0;\n        for (int j = 0; j <= n - i; ++j) {\n          prefix = (prefix + dp[j]) % kMod;\n          newDp[j] = prefix;\n        }\n      }\n      dp = move(newDp);\n    }\n\n    return dp[0];\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int numPermsDISequence(String s) {\n    final int kMod = 1_000_000_007;\n    final int n = s.length();\n    // dp[i][j] := # of valid permutations w/ i + 1 digits, where s[i] is j-th\n    // Digit of remaining digits\n    int[][] dp = new int[n + 1][n + 1];\n\n    // When there's only one digit, the # of perms is 1\n    for (int j = 0; j <= n; ++j)\n      dp[0][j] = 1;\n\n    for (int i = 1; i <= n; ++i)\n      if (s.charAt(i - 1) == 'I') { // s[i - 1] == 'I'\n        // Calculate postfix sum to prevent duplicate calculation\n        int postfixsum = 0;\n        for (int j = n - i; j >= 0; --j) {\n          postfixsum = (postfixsum + dp[i - 1][j + 1]) % kMod;\n          dp[i][j] = postfixsum;\n        }\n      } else { // s[i - 1] == 'D'\n        // Calculate prefix sum to prevent duplicate calculation\n        int prefix = 0;\n        for (int j = 0; j <= n - i; ++j) {\n          prefix = (prefix + dp[i - 1][j]) % kMod;\n          dp[i][j] = prefix;\n        }\n      }\n\n    return dp[n][0];\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int numPermsDISequence(string s) {\n    constexpr int kMod = 1'000'000'007;\n    const int n = s.length();\n    // dp[i][j] := # of valid permutations w/ i + 1 digits, where s[i] is j-th\n    // Digit of remaining digits\n    vector<vector<int>> dp(n + 1, vector<int>(n + 1));\n\n    // When there's only one digit, the # of perms is 1\n    for (int j = 0; j <= n; ++j)\n      dp[0][j] = 1;\n\n    for (int i = 1; i <= n; ++i)\n      if (s[i - 1] == 'I') {  // s[i - 1] == 'I'\n        // Calculate postfix sum to prevent duplicate calculation\n        int postfixsum = 0;\n        for (int j = n - i; j >= 0; --j) {\n          postfixsum = (postfixsum + dp[i - 1][j + 1]) % kMod;\n          dp[i][j] = postfixsum;\n        }\n      } else {  // s[i - 1] == 'D'\n        // Calculate prefix sum to prevent duplicate calculation\n        int prefix = 0;\n        for (int j = 0; j <= n - i; ++j) {\n          prefix = (prefix + dp[i - 1][j]) % kMod;\n          dp[i][j] = prefix;\n        }\n      }\n\n    return dp[n][0];\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

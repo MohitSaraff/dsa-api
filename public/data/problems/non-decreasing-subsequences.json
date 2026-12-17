@@ -1,0 +1,71 @@
+{
+  "id": 0,
+  "slug": "non-decreasing-subsequences",
+  "title": "Non-decreasing Subsequences",
+  "difficulty": "Medium",
+  "pattern": "backtracking",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "Backtracking",
+    "Bit Manipulation"
+  ],
+  "statementMd": "Given an integer array `nums`, return *all the different possible non-decreasing subsequences of the given array with at least two elements*. You may return the answer in **any order**.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** nums = [4,6,7,7]\n**Output:** [[4,6],[4,6,7],[4,6,7,7],[4,7],[4,7,7],[6,7],[6,7,7],[7,7]]\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** nums = [4,4,3,2,1]\n**Output:** [[4,4]]\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= nums.length <= 15`\n\n- `-100 <= nums[i] <= 100`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a backtracking to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def findSubsequences(self, nums: List[int]) -> List[List[int]]:\n    ans = []\n\n    def dfs(s: int, path: List[int]) -> None:\n      if len(path) > 1:\n        ans.append(path)\n\n      used = set()\n\n      for i in range(s, len(nums)):\n        if nums[i] in used:\n          continue\n        if not path or nums[i] >= path[-1]:\n          used.add(nums[i])\n          dfs(i + 1, path + [nums[i]])\n\n    dfs(0, [])\n    return ans",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public List<List<Integer>> findSubsequences(int[] nums) {\n    List<List<Integer>> ans = new LinkedList<>();\n    dfs(nums, 0, new LinkedList<>(), ans);\n    return ans;\n  }\n\n  private void dfs(int[] nums, int s, LinkedList<Integer> path, List<List<Integer>> ans) {\n    if (path.size() > 1)\n      ans.add(new LinkedList<>(path));\n\n    Set<Integer> used = new HashSet<>();\n\n    for (int i = s; i < nums.length; ++i) {\n      if (used.contains(nums[i]))\n        continue;\n      if (path.isEmpty() || nums[i] >= path.getLast()) {\n        used.add(nums[i]);\n        path.addLast(nums[i]);\n        dfs(nums, i + 1, path, ans);\n        path.removeLast();\n      }\n    }\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  vector<vector<int>> findSubsequences(vector<int>& nums) {\n    vector<vector<int>> ans;\n    dfs(nums, 0, {}, ans);\n    return ans;\n  }\n\n private:\n  void dfs(const vector<int>& nums, int s, vector<int>&& path,\n           vector<vector<int>>& ans) {\n    if (path.size() > 1)\n      ans.push_back(path);\n\n    unordered_set<int> used;\n\n    for (int i = s; i < nums.size(); ++i) {\n      if (used.count(nums[i]))\n        continue;\n      if (path.empty() || nums[i] >= path.back()) {\n        used.insert(nums[i]);\n        path.push_back(nums[i]);\n        dfs(nums, i + 1, move(path), ans);\n        path.pop_back();\n      }\n    }\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "maximum-length-of-pair-chain"
+  ],
+  "hasPythonJudge": false
+}

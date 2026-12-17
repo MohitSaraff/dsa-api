@@ -1,0 +1,69 @@
+{
+  "id": 433,
+  "slug": "longest-path-with-same-value",
+  "title": "Longest Path With Same Value",
+  "difficulty": "Medium",
+  "pattern": "trees",
+  "topics": [
+    "dataset",
+    "trees"
+  ],
+  "statementMd": "Given a tree represented by an array of parent nodes `parent` and an array of node values `values`, find the length of the longest path where all nodes in the path have the same value. The tree is rooted at node 0. `parent[i]` represents the parent of node `i`. If `parent[i]` is -1, then node `i` is the root. `values[i]` represents the value of node `i`. Return the length of the longest path with the same value.",
+  "constraintsMd": "- 0 <= parent[i] < i for all 1 <= i < parent.length\n- parent[0] == -1\n- parent.length == values.length\n- 0 <= values[i] <= 10^5\n- 1 <= values.length <= 10^5",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a trees to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, parent: list, values: list) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"parent\":[-1,0,0,1,1,2],\"values\":[0,0,0,0,0,0]}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"parent\":[-1,0,0,0,0],\"values\":[0,1,2,3,0]}",
+      "expectedStdout": "1"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"parent\":[-1,0,0,1,1,2],\"values\":[0,0,0,1,1,0]}",
+      "expectedStdout": "3"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"parent\":[-1,0,1,2,3],\"values\":[5,4,5,3,6]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"parent\":[-1],\"values\":[0]}",
+      "expectedStdout": "1"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

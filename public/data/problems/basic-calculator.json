@@ -1,0 +1,104 @@
+{
+  "id": 641,
+  "slug": "basic-calculator",
+  "title": "Basic Calculator",
+  "difficulty": "Hard",
+  "pattern": "backtracking",
+  "topics": [
+    "Math",
+    "String",
+    "Stack",
+    "Recursion"
+  ],
+  "statementMd": "Given a string `s` representing a valid expression, implement a basic calculator to evaluate it, and return *the result of the evaluation*.\n\n**Note:** You are **not** allowed to use any built-in function which evaluates strings as mathematical expressions, such as `eval()`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** s = \"1 + 1\"\n**Output:** 2\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** s = \" 2-1 + 2 \"\n**Output:** 3\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** s = \"(1+(4+5+2)-3)+(6+8)\"\n**Output:** 23\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= s.length <= 3 * 105`\n\n- `s` consists of digits, `'+'`, `'-'`, `'('`, `')'`, and `' '`.\n\n- `s` represents a valid expression.\n\n- `'+'` is **not** used as a unary operation (i.e., `\"+1\"` and `\"+(2 + 3)\"` is invalid).\n\n- `'-'` could be used as a unary operation (i.e., `\"-1\"` and `\"-(2 + 3)\"` is valid).\n\n- There will be no two consecutive operators in the input.\n\n- Every number and running calculation will fit in a signed 32-bit integer.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a backtracking to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n  def calculate(self, s: str) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"nums\":[1,2,3,1]}",
+      "expectedStdout": "3"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"nums\":[1,2,1,3,5,6,4]}",
+      "expectedStdout": "6"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"nums\":[]}",
+      "expectedStdout": "null"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"nums\":[5]}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"nums\":[1,3,20,4,1,0]}",
+      "expectedStdout": "20"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def calculate(self, s: str) -> int:\n    ans = 0\n    num = 0\n    sign = 1\n    stack = [sign]  # stack[-1]: current env's sign\n\n    for c in s:\n      if c.isdigit():\n        num = num * 10 + (ord(c) - ord('0'))\n      elif c == '(':\n        stack.append(sign)\n      elif c == ')':\n        stack.pop()\n      elif c == '+' or c == '-':\n        ans += sign * num\n        sign = (1 if c == '+' else -1) * stack[-1]\n        num = 0\n\n    return ans + sign * num",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int calculate(String s) {\n    int ans = 0;\n    int num = 0;\n    int sign = 1;\n    Deque<Integer> stack = new ArrayDeque<>(); // Stack.peek(): current env's sign\n    stack.push(sign);\n\n    for (final char c : s.toCharArray())\n      if (Character.isDigit(c))\n        num = num * 10 + (c - '0');\n      else if (c == '(')\n        stack.push(sign);\n      else if (c == ')')\n        stack.pop();\n      else if (c == '+' || c == '-') {\n        ans += sign * num;\n        sign = (c == '+' ? 1 : -1) * stack.peek();\n        num = 0;\n      }\n\n    return ans + sign * num;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int calculate(string s) {\n    int ans = 0;\n    int num = 0;\n    int sign = 1;\n    stack<int> stack{{sign}};  // Stack.top(): current env's sign\n\n    for (const char c : s)\n      if (isdigit(c))\n        num = num * 10 + (c - '0');\n      else if (c == '(')\n        stack.push(sign);\n      else if (c == ')')\n        stack.pop();\n      else if (c == '+' || c == '-') {\n        ans += sign * num;\n        sign = (c == '+' ? 1 : -1) * stack.top();\n        num = 0;\n      }\n\n    return ans + sign * num;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "evaluate-reverse-polish-notation",
+    "basic-calculator-ii",
+    "different-ways-to-add-parentheses",
+    "expression-add-operators",
+    "basic-calculator-iii",
+    "the-score-of-students-solving-math-expression",
+    "minimize-result-by-adding-parentheses-to-expression"
+  ],
+  "hasPythonJudge": false
+}

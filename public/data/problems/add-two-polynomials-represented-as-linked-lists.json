@@ -1,0 +1,47 @@
+{
+  "id": 0,
+  "slug": "add-two-polynomials-represented-as-linked-lists",
+  "title": "Add Two Polynomials Represented as Linked Lists",
+  "difficulty": "Medium",
+  "pattern": "two-pointers",
+  "topics": [
+    "Linked List",
+    "Math",
+    "Two Pointers"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Process both linked lists at the same time"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "If the current power of the two heads is equal, add this power with the sum of the coefficients to the answer list."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "If one head has a larger power, add this power to the answer list and move only this head."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "add-two-numbers",
+    "merge-two-sorted-lists",
+    "add-two-numbers-ii"
+  ],
+  "hasPythonJudge": false
+}

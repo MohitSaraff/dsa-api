@@ -1,0 +1,70 @@
+{
+  "id": 0,
+  "slug": "repeated-substring-pattern",
+  "title": "Repeated Substring Pattern",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "String",
+    "String Matching"
+  ],
+  "statementMd": "Given a string `s`, check if it can be constructed by taking a substring of it and appending multiple copies of the substring together.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** s = \"abab\"\n**Output:** true\n**Explanation:** It is the substring \"ab\" twice.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** s = \"aba\"\n**Output:** false\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** s = \"abcabcabcabc\"\n**Output:** true\n**Explanation:** It is the substring \"abc\" four times or the substring \"abcabc\" twice.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= s.length <= 104`\n\n- `s` consists of lowercase English letters.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def repeatedSubstringPattern(self, s: str) -> bool:\n    return s in (s + s)[1:-1]",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public boolean repeatedSubstringPattern(String s) {\n    final String ss = s + s;\n    return ss.substring(1, ss.length() - 1).contains(s);\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  bool repeatedSubstringPattern(string s) {\n    const string ss = s + s;\n    return ss.substr(1, ss.length() - 2).find(s) != string::npos;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "find-the-index-of-the-first-occurrence-in-a-string",
+    "repeated-string-match"
+  ],
+  "hasPythonJudge": false
+}

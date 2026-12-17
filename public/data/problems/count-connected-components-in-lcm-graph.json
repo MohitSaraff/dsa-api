@@ -1,0 +1,45 @@
+{
+  "id": 0,
+  "slug": "count-connected-components-in-lcm-graph",
+  "title": "Count Connected Components in LCM Graph",
+  "difficulty": "Hard",
+  "pattern": "graphs",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "Math",
+    "Union Find",
+    "Number Theory"
+  ],
+  "statementMd": "You are given an array of integers `nums` of size `n` and a **positive** integer `threshold`.\n\nThere is a graph consisting of `n` nodes with the `ith` node having a value of `nums[i]`. Two nodes `i` and `j` in the graph are connected via an **undirected** edge if `lcm(nums[i], nums[j]) <= threshold`.\n\nReturn the number of **connected components** in this graph.\n\nA **connected component** is a subgraph of a graph in which there exists a path between any two vertices, and no vertex of the subgraph shares an edge with a vertex outside of the subgraph.\n\nThe term `lcm(a, b)` denotes the **least common multiple** of `a` and `b`.\n\n \n\n**Example 1:**\n\n**Input:** nums = [2,4,8,3,9], threshold = 5\n\n**Output:** 4\n\n**Explanation:** \n\n \n\nThe four connected components are `(2, 4)`, `(3)`, `(8)`, `(9)`.\n\n**Example 2:**\n\n**Input:** nums = [2,4,8,3,9,12], threshold = 10\n\n**Output:** 2\n\n**Explanation:** \n\nThe two connected components are `(2, 3, 4, 8, 9)`, and `(12)`.\n\n \n\n**Constraints:**\n\n- `1 <= nums.length <= 105`\n\n- `1 <= nums[i] <= 109`\n\n- All elements of `nums` are unique.\n\n- `1 <= threshold <= 2 * 105`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Use DSU"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Connect a number to all its multiples less than threshold"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

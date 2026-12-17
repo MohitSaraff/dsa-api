@@ -1,0 +1,47 @@
+{
+  "id": 865,
+  "slug": "count-submatrices-with-all-ones",
+  "title": "Count Submatrices With All Ones",
+  "difficulty": "Medium",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Dynamic Programming",
+    "Stack",
+    "Matrix",
+    "Monotonic Stack"
+  ],
+  "statementMd": "Given an `m x n` binary matrix `mat`, *return the number of **submatrices** that have all ones*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** mat = [[1,0,1],[1,1,0],[1,1,0]]\n**Output:** 13\n**Explanation:**\nThere are 6 rectangles of side 1x1.\nThere are 2 rectangles of side 1x2.\nThere are 3 rectangles of side 2x1.\nThere is 1 rectangle of side 2x2.\nThere is 1 rectangle of side 3x1.\nTotal number of rectangles = 6 + 2 + 3 + 1 + 1 = 13.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** mat = [[0,1,1,0],[0,1,1,1],[1,1,1,0]]\n**Output:** 24\n**Explanation:**\nThere are 8 rectangles of side 1x1.\nThere are 5 rectangles of side 1x2.\nThere are 2 rectangles of side 1x3.\nThere are 4 rectangles of side 2x1.\nThere are 2 rectangles of side 2x2.\nThere are 2 rectangles of side 3x1.\nThere is 1 rectangle of side 3x2.\nTotal number of rectangles = 8 + 5 + 2 + 4 + 2 + 2 + 1 = 24.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= m, n <= 150`\n\n- `mat[i][j]` is either `0` or `1`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "For each row i, create an array nums where:  if mat[i][j] == 0 then nums[j] = 0 else nums[j] = nums[j-1] +1."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "In the row i, number of rectangles between column j and k(inclusive) and ends in row i, is equal to SUM(min(nums[j, .. idx])) where idx go from j to k.  Expected solution is O(n^3)."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "count-submatrices-with-equal-frequency-of-x-and-y"
+  ],
+  "hasPythonJudge": false
+}

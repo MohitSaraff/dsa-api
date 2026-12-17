@@ -1,0 +1,44 @@
+{
+  "id": 0,
+  "slug": "determine-the-winner-of-a-bowling-game",
+  "title": "Determine the Winner of a Bowling Game",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Simulation"
+  ],
+  "statementMd": "You are given two **0-indexed** integer arrays `player1` and `player2`, representing the number of pins that player 1 and player 2 hit in a bowling game, respectively.\n\nThe bowling game consists of `n` turns, and the number of pins in each turn is exactly 10.\n\nAssume a player hits `xi` pins in the ith turn. The value of the ith turn for the player is:\n\n- `2xi` if the player hits 10 pins **in either (i - 1)th or (i - 2)th turn**.\n\n- Otherwise, it is `xi`.\n\nThe **score** of the player is the sum of the values of their `n` turns.\n\nReturn\n\n- 1 if the score of player 1 is more than the score of player 2,\n\n- 2 if the score of player 2 is more than the score of player 1, and\n\n- 0 in case of a draw.\n\n \n\n**Example 1:**\n\n**Input:** player1 = [5,10,3,2], player2 = [6,5,7,3]\n\n**Output:** 1\n\n**Explanation:**\n\nThe score of player 1 is 5 + 10 + 2*3 + 2*2 = 25.\n\nThe score of player 2 is 6 + 5 + 7 + 3 = 21.\n\n**Example 2:**\n\n**Input:** player1 = [3,5,7,6], player2 = [8,10,10,2]\n\n**Output:** 2\n\n**Explanation:**\n\nThe score of player 1 is 3 + 5 + 7 + 6 = 21.\n\nThe score of player 2 is 8 + 10 + 2*10 + 2*2 = 42.\n\n**Example 3:**\n\n**Input:** player1 = [2,3], player2 = [4,1]\n\n**Output:** 0\n\n**Explanation:**\n\nThe score of player1 is 2 + 3 = 5.\n\nThe score of player2 is 4 + 1 = 5.\n\n**Example 4:**\n\n**Input:** player1 = [1,1,1,10,10,10,10], player2 = [10,10,10,10,1,1,1]\n\n**Output:** 2\n\n**Explanation:**\n\nThe score of player1 is 1 + 1 + 1 + 10 + 2*10 + 2*10 + 2*10 = 73.\n\nThe score of player2 is 10 + 2*10 + 2*10 + 2*10 + 2*1 + 2*1 + 1 = 75.\n\n \n\n**Constraints:**\n\n- `n == player1.length == player2.length`\n\n- `1 <= n <= 1000`\n\n- `0 <= player1[i], player2[i] <= 10`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Think about simulating the process to calculate the answer."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Iterate over each element and check the previous two elements. See if one of them is 10 and can affect the score."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "high-five"
+  ],
+  "hasPythonJudge": false
+}

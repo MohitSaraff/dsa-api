@@ -1,0 +1,84 @@
+{
+  "id": 133,
+  "slug": "find-target-in-sorted-array",
+  "title": "Find Target in Sorted Array",
+  "difficulty": "Easy",
+  "pattern": "binary-search",
+  "topics": [
+    "binary search",
+    "dataset"
+  ],
+  "statementMd": "Given a sorted array of integers `nums` and an integer `target`, determine if the target exists in the array. Return 1 if the target exists, and 0 otherwise. Solve this problem using Binary Search.",
+  "constraintsMd": "- -10^4 ≤ target ≤ 10^4\n- nums is sorted in ascending order.\n- -10^4 ≤ nums[i] ≤ 10^4\n- 1 ≤ nums.length ≤ 10^4",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a binary search to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, nums: list, target: int) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"nums\":[1,2,3,4,5],\"target\":3}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"nums\":[-10,-5,0,5,10],\"target\":-5}",
+      "expectedStdout": "1"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"nums\":[1],\"target\":1}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"nums\":[1,2,3,4,5],\"target\":6}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"nums\":[-100,-50,-1,0,1],\"target\":0}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"nums\":[10000,10001,10002],\"target\":10001}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"nums\":[5,5,5,5,5],\"target\":5}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"nums\":[-10000,-9999,-9998,-9997,-9996],\"target\":-10000}",
+      "expectedStdout": "1"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

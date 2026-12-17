@@ -1,0 +1,70 @@
+{
+  "id": 0,
+  "slug": "reshape-the-matrix",
+  "title": "Reshape the Matrix",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Matrix",
+    "Simulation"
+  ],
+  "statementMd": "In MATLAB, there is a handy function called `reshape` which can reshape an `m x n` matrix into a new one with a different size `r x c` keeping its original data.\n\nYou are given an `m x n` matrix `mat` and two integers `r` and `c` representing the number of rows and the number of columns of the wanted reshaped matrix.\n\nThe reshaped matrix should be filled with all the elements of the original matrix in the same row-traversing order as they were.\n\nIf the `reshape` operation with given parameters is possible and legal, output the new reshaped matrix; Otherwise, output the original matrix.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** mat = [[1,2],[3,4]], r = 1, c = 4\n**Output:** [[1,2,3,4]]\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** mat = [[1,2],[3,4]], r = 2, c = 4\n**Output:** [[1,2],[3,4]]\n\n```\n\n \n\n**Constraints:**\n\n- `m == mat.length`\n\n- `n == mat[i].length`\n\n- `1 <= m, n <= 100`\n\n- `-1000 <= mat[i][j] <= 1000`\n\n- `1 <= r, c <= 300`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Do you know how 2d matrix is stored in 1d memory? Try to map 2-dimensions into one."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "M[i][j]=M[n*i+j] , where n is the number of cols. \r\nThis is the one way of converting 2-d indices into one 1-d index.  \r\nNow, how will you convert 1-d index into 2-d indices?"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Try to use division and modulus to convert 1-d index into 2-d indices."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def matrixReshape(self, nums: List[List[int]], r: int, c: int) -> List[List[int]]:\n    if nums == [] or r * c != len(nums) * len(nums[0]):\n      return nums\n\n    ans = [[0 for j in range(c)] for i in range(r)]\n    k = 0\n\n    for row in nums:\n      for num in row:\n        ans[k // c][k % c] = num\n        k += 1\n\n    return ans",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int[][] matrixReshape(int[][] nums, int r, int c) {\n    if (nums.length == 0 || r * c != nums.length * nums[0].length)\n      return nums;\n\n    int[][] ans = new int[r][c];\n    int k = 0;\n\n    for (int[] row : nums)\n      for (final int num : row) {\n        ans[k / c][k % c] = num;\n        ++k;\n      }\n\n    return ans;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  vector<vector<int>> matrixReshape(vector<vector<int>>& nums, int r, int c) {\n    if (nums.empty() || r * c != nums.size() * nums[0].size())\n      return nums;\n\n    vector<vector<int>> ans(r, vector<int>(c));\n    int k = 0;\n\n    for (const vector<int>& row : nums)\n      for (const int num : row) {\n        ans[k / c][k % c] = num;\n        ++k;\n      }\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "convert-1d-array-into-2d-array"
+  ],
+  "hasPythonJudge": false
+}

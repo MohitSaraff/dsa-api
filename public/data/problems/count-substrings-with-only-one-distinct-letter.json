@@ -1,0 +1,42 @@
+{
+  "id": 0,
+  "slug": "count-substrings-with-only-one-distinct-letter",
+  "title": "Count Substrings with Only One Distinct Letter",
+  "difficulty": "Easy",
+  "pattern": "math-geometry",
+  "topics": [
+    "Math",
+    "String"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "What if we divide the string into substrings containing only one distinct character with maximal lengths?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Now that you have sub-strings with only one distinct character, Try to come up with a formula that counts the number of its sub-strings."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Alternatively, Observe that the constraints are small so you can use brute force."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

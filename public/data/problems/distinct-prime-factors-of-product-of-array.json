@@ -1,0 +1,50 @@
+{
+  "id": 0,
+  "slug": "distinct-prime-factors-of-product-of-array",
+  "title": "Distinct Prime Factors of Product of Array",
+  "difficulty": "Medium",
+  "pattern": "math-geometry",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "Math",
+    "Number Theory"
+  ],
+  "statementMd": "Given an array of positive integers `nums`, return *the number of **distinct prime factors** in the product of the elements of* `nums`.\n\n**Note** that:\n\n- A number greater than `1` is called **prime** if it is divisible by only `1` and itself.\n\n- An integer `val1` is a factor of another integer `val2` if `val2 / val1` is an integer.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** nums = [2,4,3,7,10,6]\n**Output:** 4\n**Explanation:**\nThe product of all the elements in nums is: 2 * 4 * 3 * 7 * 10 * 6 = 10080 = 25 * 32 * 5 * 7.\nThere are 4 distinct prime factors so we return 4.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** nums = [2,4,8,16]\n**Output:** 1\n**Explanation:**\nThe product of all the elements in nums is: 2 * 4 * 8 * 16 = 1024 = 210.\nThere is 1 distinct prime factor so we return 1.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= nums.length <= 104`\n\n- `2 <= nums[i] <= 1000`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Do not multiply all the numbers together, as the product is too big to store."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Think about how each individual number's prime factors contribute to the prime factors of the product of the entire array."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Find the prime factors of each element in nums, and store all of them in a set to avoid duplicates."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "2-keys-keyboard",
+    "largest-component-size-by-common-factor",
+    "closest-divisors",
+    "smallest-value-after-replacing-with-sum-of-prime-factors",
+    "count-the-number-of-square-free-subsets"
+  ],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,102 @@
+{
+  "id": 696,
+  "slug": "longest-palindromic-subsequence",
+  "title": "Longest Palindromic Subsequence",
+  "difficulty": "Medium",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "String",
+    "Dynamic Programming"
+  ],
+  "statementMd": "Given a string `s`, find *the longest palindromic **subsequence**'s length in* `s`.\n\nA **subsequence** is a sequence that can be derived from another sequence by deleting some or no elements without changing the order of the remaining elements.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** s = \"bbbab\"\n**Output:** 4\n**Explanation:** One possible longest palindromic subsequence is \"bbbb\".\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** s = \"cbbd\"\n**Output:** 2\n**Explanation:** One possible longest palindromic subsequence is \"bb\".\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= s.length <= 1000`\n\n- `s` consists only of lowercase English letters.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a dynamic programming to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n  def longestPalindromeSubseq(self, s: str) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"tree1\":{\"value\":1,\"left\":{\"value\":2,\"left\":null,\"right\":null},\"right\":{\"value\":3,\"left\":null,\"right\":null}},\"tree2\":{\"value\":1,\"left\":{\"value\":2,\"left\":null,\"right\":null},\"right\":{\"value\":3,\"left\":null,\"right\":null}}}",
+      "expectedStdout": "true"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"tree1\":{\"value\":1,\"left\":{\"value\":2,\"left\":null,\"right\":null},\"right\":{\"value\":3,\"left\":null,\"right\":null}},\"tree2\":{\"value\":1,\"left\":{\"value\":2,\"left\":null,\"right\":null},\"right\":{\"value\":4,\"left\":null,\"right\":null}}}",
+      "expectedStdout": "false"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"tree1\":{\"value\":1,\"left\":null,\"right\":null},\"tree2\":{\"value\":1,\"left\":null,\"right\":null}}",
+      "expectedStdout": "true"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"tree1\":{\"value\":1,\"left\":{\"value\":2,\"left\":null,\"right\":null},\"right\":null},\"tree2\":{\"value\":1,\"left\":{\"value\":2,\"left\":null,\"right\":null},\"right\":null}}",
+      "expectedStdout": "true"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"tree1\":null,\"tree2\":null}",
+      "expectedStdout": "true"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def longestPalindromeSubseq(self, s: str) -> int:\n    # Dp(i, j) := LPS's length in s[i..j]\n    @functools.lru_cache(None)\n    def dp(i: int, j: int) -> int:\n      if i > j:\n        return 0\n      if i == j:\n        return 1\n      if s[i] == s[j]:\n        return 2 + dp(i + 1, j - 1)\n      return max(dp(i + 1, j), dp(i, j - 1))\n\n    return dp(0, len(s) - 1)",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int longestPalindromeSubseq(String s) {\n    final int n = s.length();\n    // dp[i][j] := LPS's length in s[i..j]\n    dp = new int[n][n];\n    return lps(s, 0, n - 1);\n  }\n\n  private int[][] dp;\n\n  private int lps(final String s, int i, int j) {\n    if (i > j)\n      return 0;\n    if (i == j)\n      return 1;\n    if (dp[i][j] > 0)\n      return dp[i][j];\n\n    if (s.charAt(i) == s.charAt(j))\n      dp[i][j] = 2 + lps(s, i + 1, j - 1);\n    else\n      dp[i][j] = Math.max(lps(s, i + 1, j), lps(s, i, j - 1));\n\n    return dp[i][j];\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int longestPalindromeSubseq(string s) {\n    const int n = s.length();\n    // dp[i][j] := LPS's length in s[i..j]\n    dp.resize(n, vector<int>(n));\n    return lps(s, 0, n - 1);\n  }\n\n private:\n  vector<vector<int>> dp;\n\n  int lps(const string& s, int i, int j) {\n    if (i > j)\n      return 0;\n    if (i == j)\n      return 1;\n    if (dp[i][j])\n      return dp[i][j];\n\n    if (s[i] == s[j])\n      dp[i][j] = 2 + lps(s, i + 1, j - 1);\n    else\n      dp[i][j] = max(lps(s, i + 1, j), lps(s, i, j - 1));\n\n    return dp[i][j];\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "longest-palindromic-substring",
+    "palindromic-substrings",
+    "count-different-palindromic-subsequences",
+    "longest-common-subsequence",
+    "longest-palindromic-subsequence-ii",
+    "maximize-palindrome-length-from-subsequences",
+    "maximum-product-of-the-length-of-two-palindromic-subsequences"
+  ],
+  "hasPythonJudge": false
+}

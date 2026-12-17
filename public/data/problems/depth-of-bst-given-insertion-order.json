@@ -1,0 +1,45 @@
+{
+  "id": 0,
+  "slug": "depth-of-bst-given-insertion-order",
+  "title": "Depth of BST Given Insertion Order",
+  "difficulty": "Medium",
+  "pattern": "binary-search",
+  "topics": [
+    "Array",
+    "Tree",
+    "Binary Search Tree",
+    "Binary Tree",
+    "Ordered Set"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "There are at most 2 possible places where a new node can be inserted?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "How can we keep track of the depth of each node?"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

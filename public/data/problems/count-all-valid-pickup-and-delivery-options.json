@@ -1,0 +1,70 @@
+{
+  "id": 839,
+  "slug": "count-all-valid-pickup-and-delivery-options",
+  "title": "Count All Valid Pickup and Delivery Options",
+  "difficulty": "Hard",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Math",
+    "Dynamic Programming",
+    "Combinatorics"
+  ],
+  "statementMd": "Given `n` orders, each order consists of a pickup and a delivery service.\n\nCount all valid pickup/delivery possible sequences such that delivery(i) is always after of pickup(i). \n\nSince the answer may be too large, return it modulo 10^9 + 7.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** n = 1\n**Output:** 1\n**Explanation:** Unique order (P1, D1), Delivery 1 always is after of Pickup 1.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** n = 2\n**Output:** 6\n**Explanation:** All possible orders:\n(P1,P2,D1,D2), (P1,P2,D2,D1), (P1,D1,P2,D2), (P2,P1,D1,D2), (P2,P1,D2,D1) and (P2,D2,P1,D1).\nThis is an invalid order (P1,D2,P2,D1) because Pickup 2 is after of Delivery 2.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** n = 3\n**Output:** 90\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= n <= 500`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Use the permutation and combination theory to add one (P, D) pair each time until n pairs."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a dynamic programming to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"matrix\":[[1,3,5],[7,9,11],[13,15,17]],\"target\":9}",
+      "expectedStdout": "[1,1]"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"matrix\":[[1,3,5],[7,9,11],[13,15,17]],\"target\":2}",
+      "expectedStdout": "[-1,-1]"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"matrix\":[[1,3,5],[7,9,11],[13,15,17]],\"target\":1}",
+      "expectedStdout": "[0,0]"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"matrix\":[[1,3,5],[7,9,11],[13,15,17]],\"target\":17}",
+      "expectedStdout": "[2,2]"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"matrix\":[[1,3,5],[7,9,11],[13,15,17]],\"target\":100}",
+      "expectedStdout": "[-1,-1]"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

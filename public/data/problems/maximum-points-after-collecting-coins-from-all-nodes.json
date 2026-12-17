@@ -1,0 +1,46 @@
+{
+  "id": 1086,
+  "slug": "maximum-points-after-collecting-coins-from-all-nodes",
+  "title": "Maximum Points After Collecting Coins From All Nodes",
+  "difficulty": "Hard",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Dynamic Programming",
+    "Bit Manipulation",
+    "Tree",
+    "Depth-First Search",
+    "Memoization"
+  ],
+  "statementMd": "There exists an undirected tree rooted at node `0` with `n` nodes labeled from `0` to `n - 1`. You are given a 2D **integer** array `edges` of length `n - 1`, where `edges[i] = [ai, bi]` indicates that there is an edge between nodes `ai` and `bi` in the tree. You are also given a **0-indexed** array `coins` of size `n` where `coins[i]` indicates the number of coins in the vertex `i`, and an integer `k`.\n\nStarting from the root, you have to collect all the coins such that the coins at a node can only be collected if the coins of its ancestors have been already collected.\n\nCoins at `nodei` can be collected in one of the following ways:\n\n- Collect all the coins, but you will get `coins[i] - k` points. If `coins[i] - k` is negative then you will lose `abs(coins[i] - k)` points.\n\n- Collect all the coins, but you will get `floor(coins[i] / 2)` points. If this way is used, then for all the `nodej` present in the subtree of `nodei`, `coins[j]` will get reduced to `floor(coins[j] / 2)`.\n\nReturn *the **maximum points** you can get after collecting the coins from **all** the tree nodes.*\n\n \n\n**Example 1:**\n\n```\n\n**Input:** edges = [[0,1],[1,2],[2,3]], coins = [10,10,3,3], k = 5\n**Output:** 11\n**Explanation:**\nCollect all the coins from node 0 using the first way. Total points = 10 - 5 = 5.\nCollect all the coins from node 1 using the first way. Total points = 5 + (10 - 5) = 10.\nCollect all the coins from node 2 using the second way so coins left at node 3 will be floor(3 / 2) = 1. Total points = 10 + floor(3 / 2) = 11.\nCollect all the coins from node 3 using the second way. Total points = 11 + floor(1 / 2) = 11.\nIt can be shown that the maximum points we can get after collecting coins from all the nodes is 11.\n\n```\n\n**Example 2:**\n\n** **\n\n```\n\n**Input:** edges = [[0,1],[0,2]], coins = [8,4,4], k = 0\n**Output:** 16\n**Explanation:**\nCoins will be collected from all the nodes using the first way. Therefore, total points = (8 - 0) + (4 - 0) + (4 - 0) = 16.\n\n```\n\n \n\n**Constraints:**\n\n- `n == coins.length`\n\n- `2 <= n <= 105`\n\n- `0 <= coins[i] <= 104`\n\n- `edges.length == n - 1`\n\n- `0 <= edges[i][0], edges[i][1] < n`\n\n- `0 <= k <= 104`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Let `dp[x][t]` be the maximum points we can get from the subtree rooted at node `x` and the second operation has been used `t` times in its ancestors."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Note that the value of each `node 4`, so when `t >= 14` `dp[x][t]` is always `0`."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "General equation will be: `dp[x][t] = max((coins[x] >> t) - k + sigma(dp[y][t]), (coins[x] >> (t + 1)) + sigma(dp[y][t + 1]))` where nodes denoted by `y` in the sigma, are the direct children of node `x`."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

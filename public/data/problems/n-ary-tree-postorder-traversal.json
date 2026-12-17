@@ -1,0 +1,64 @@
+{
+  "id": 0,
+  "slug": "n-ary-tree-postorder-traversal",
+  "title": "N-ary Tree Postorder Traversal",
+  "difficulty": "Easy",
+  "pattern": "stack",
+  "topics": [
+    "Stack",
+    "Tree",
+    "Depth-First Search"
+  ],
+  "statementMd": "Given the `root` of an n-ary tree, return *the postorder traversal of its nodes' values*.\n\nNary-Tree input serialization is represented in their level order traversal. Each group of children is separated by the null value (See examples)\n\n \n\n**Example 1:**\n\n```\n\n**Input:** root = [1,null,3,2,4,null,5,6]\n**Output:** [5,6,3,2,4,1]\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** root = [1,null,2,3,4,5,null,null,6,7,null,8,null,9,10,null,null,11,null,12,null,13,null,null,14]\n**Output:** [2,6,14,11,7,3,12,8,4,13,9,10,5,1]\n\n```\n\n \n\n**Constraints:**\n\n- The number of nodes in the tree is in the range `[0, 104]`.\n\n- `0 <= Node.val <= 104`\n\n- The height of the n-ary tree is less than or equal to `1000`.\n\n \n\n**Follow up:** Recursive solution is trivial, could you do it iteratively?",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a stack to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public List<Integer> postorder(Node root) {\n    if (root == null)\n      return new ArrayList<>();\n\n    List<Integer> ans = new ArrayList<>();\n    Deque<Node> stack = new ArrayDeque<>();\n    stack.push(root);\n\n    while (!stack.isEmpty()) {\n      root = stack.pop();\n      ans.add(root.val);\n      for (Node child : root.children)\n        stack.push(child);\n    }\n\n    Collections.reverse(ans);\n    return ans;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  vector<int> postorder(Node* root) {\n    if (root == nullptr)\n      return {};\n\n    vector<int> ans;\n    stack<Node*> stack{{root}};\n\n    while (!stack.empty()) {\n      root = stack.top(), stack.pop();\n      ans.push_back(root->val);\n      for (Node* child : root->children)\n        stack.push(child);\n    }\n\n    reverse(begin(ans), end(ans));\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "binary-tree-postorder-traversal",
+    "n-ary-tree-level-order-traversal",
+    "n-ary-tree-preorder-traversal"
+  ],
+  "hasPythonJudge": false
+}

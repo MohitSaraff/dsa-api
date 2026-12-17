@@ -1,0 +1,45 @@
+{
+  "id": 0,
+  "slug": "erect-the-fence-ii",
+  "title": "Erect the Fence II",
+  "difficulty": "Hard",
+  "pattern": "math-geometry",
+  "topics": [
+    "Array",
+    "Math",
+    "Geometry"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "First, we need to note that this is a classic problem given n points you need to find the minimum enclosing circle to bind them"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Second, we need to apply a well known algorithm called welzls algorithm to help us find the minimum enclosing circle"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "erect-the-fence"
+  ],
+  "hasPythonJudge": false
+}

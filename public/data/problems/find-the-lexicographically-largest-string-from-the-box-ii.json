@@ -1,0 +1,42 @@
+{
+  "id": 0,
+  "slug": "find-the-lexicographically-largest-string-from-the-box-ii",
+  "title": "Find the Lexicographically Largest String From the Box II",
+  "difficulty": "Hard",
+  "pattern": "two-pointers",
+  "topics": [
+    "Two Pointers",
+    "String"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Use suffix array."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a two pointers to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

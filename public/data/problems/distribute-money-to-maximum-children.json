@@ -1,0 +1,46 @@
+{
+  "id": 0,
+  "slug": "distribute-money-to-maximum-children",
+  "title": "Distribute Money to Maximum Children",
+  "difficulty": "Easy",
+  "pattern": "greedy",
+  "topics": [
+    "Math",
+    "Greedy"
+  ],
+  "statementMd": "You are given an integer `money` denoting the amount of money (in dollars) that you have and another integer `children` denoting the number of children that you must distribute the money to.\n\nYou have to distribute the money according to the following rules:\n\n- All money must be distributed.\n\n- Everyone must receive at least `1` dollar.\n\n- Nobody receives `4` dollars.\n\nReturn *the **maximum** number of children who may receive **exactly** *`8` *dollars if you distribute the money according to the aforementioned rules*. If there is no way to distribute the money, return `-1`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** money = 20, children = 3\n**Output:** 1\n**Explanation:**\nThe maximum number of children with 8 dollars will be 1. One of the ways to distribute the money is:\n- 8 dollars to the first child.\n- 9 dollars to the second child.\n- 3 dollars to the third child.\nIt can be proven that no distribution exists such that number of children getting 8 dollars is greater than 1.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** money = 16, children = 2\n**Output:** 2\n**Explanation:** Each child can be given 8 dollars.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= money <= 200`\n\n- `2 <= children <= 30`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Can we distribute the money according to the rules if we give 'k' children exactly 8 dollars?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Brute force to find the largest possible value of k, or return -1 if there doesn’t exist any such k."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "distribute-candies-to-people",
+    "fair-distribution-of-cookies",
+    "calculate-money-in-leetcode-bank"
+  ],
+  "hasPythonJudge": false
+}

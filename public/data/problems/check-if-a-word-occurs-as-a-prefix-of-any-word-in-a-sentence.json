@@ -1,0 +1,46 @@
+{
+  "id": 0,
+  "slug": "check-if-a-word-occurs-as-a-prefix-of-any-word-in-a-sentence",
+  "title": "Check If a Word Occurs As a Prefix of Any Word in a Sentence",
+  "difficulty": "Easy",
+  "pattern": "two-pointers",
+  "topics": [
+    "Two Pointers",
+    "String",
+    "String Matching"
+  ],
+  "statementMd": "Given a `sentence` that consists of some words separated by a **single space**, and a `searchWord`, check if `searchWord` is a prefix of any word in `sentence`.\n\nReturn *the index of the word in *`sentence`* (**1-indexed**) where *`searchWord`* is a prefix of this word*. If `searchWord` is a prefix of more than one word, return the index of the first word **(minimum index)**. If there is no such word return `-1`.\n\nA **prefix** of a string `s` is any leading contiguous substring of `s`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** sentence = \"i love eating burger\", searchWord = \"burg\"\n**Output:** 4\n**Explanation:** \"burg\" is prefix of \"burger\" which is the 4th word in the sentence.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** sentence = \"this problem is an easy problem\", searchWord = \"pro\"\n**Output:** 2\n**Explanation:** \"pro\" is prefix of \"problem\" which is the 2nd and the 6th word in the sentence, but we return 2 as it's the minimal index.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** sentence = \"i am tired\", searchWord = \"you\"\n**Output:** -1\n**Explanation:** \"you\" is not a prefix of any word in the sentence.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= sentence.length <= 100`\n\n- `1 <= searchWord.length <= 10`\n\n- `sentence` consists of lowercase English letters and spaces.\n\n- `searchWord` consists of lowercase English letters.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "First extract the words of the sentence."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Check for each word if searchWord occurs at index 0, if so return the index of this word (1-indexed)"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "If searchWord doesn't exist as a prefix of any word return the default value (-1)."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "counting-words-with-a-given-prefix",
+    "count-prefixes-of-a-given-string"
+  ],
+  "hasPythonJudge": false
+}

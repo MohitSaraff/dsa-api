@@ -1,0 +1,69 @@
+{
+  "id": 270,
+  "slug": "maximum-non-overlapping-subarrays",
+  "title": "Maximum Non-Overlapping Subarrays",
+  "difficulty": "Medium",
+  "pattern": "intervals",
+  "topics": [
+    "dataset",
+    "intervals"
+  ],
+  "statementMd": "Given an array of integers `nums` and an integer `target`, find the maximum number of non-overlapping subarrays where the sum of elements in each subarray equals `target`. Return the maximum number of such subarrays. If no such subarray exists, return 0.",
+  "constraintsMd": "- -10^5 <= target <= 10^5\n- -10^4 <= nums[i] <= 10^4\n- 1 <= nums.length <= 10^5",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a intervals to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, nums: list, target: int) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"nums\":[1,1,1,1,1],\"target\":2}",
+      "expectedStdout": "2"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"nums\":[-1,3,5,1,4,2,-9],\"target\":6}",
+      "expectedStdout": "2"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"nums\":[0,0,0],\"target\":0}",
+      "expectedStdout": "3"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"nums\":[2,2,2],\"target\":1}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"nums\":[5,5,5,5,5],\"target\":5}",
+      "expectedStdout": "1"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

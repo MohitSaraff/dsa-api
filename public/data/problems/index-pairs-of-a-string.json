@@ -1,0 +1,44 @@
+{
+  "id": 0,
+  "slug": "index-pairs-of-a-string",
+  "title": "Index Pairs of a String",
+  "difficulty": "Easy",
+  "pattern": "tries",
+  "topics": [
+    "Array",
+    "String",
+    "Trie",
+    "Sorting"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "For each string of the set, look for matches and store those matches indices."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a tries to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,68 @@
+{
+  "id": 0,
+  "slug": "robot-bounded-in-circle",
+  "title": "Robot Bounded In Circle",
+  "difficulty": "Medium",
+  "pattern": "math-geometry",
+  "topics": [
+    "Math",
+    "String",
+    "Simulation"
+  ],
+  "statementMd": "On an infinite plane, a robot initially stands at `(0, 0)` and faces north. Note that:\n\n- The **north direction** is the positive direction of the y-axis.\n\n- The **south direction** is the negative direction of the y-axis.\n\n- The **east direction** is the positive direction of the x-axis.\n\n- The **west direction** is the negative direction of the x-axis.\n\nThe robot can receive one of three instructions:\n\n- `\"G\"`: go straight 1 unit.\n\n- `\"L\"`: turn 90 degrees to the left (i.e., anti-clockwise direction).\n\n- `\"R\"`: turn 90 degrees to the right (i.e., clockwise direction).\n\nThe robot performs the `instructions` given in order, and repeats them forever.\n\nReturn `true` if and only if there exists a circle in the plane such that the robot never leaves the circle.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** instructions = \"GGLLGG\"\n**Output:** true\n**Explanation:** The robot is initially at (0, 0) facing the north direction.\n\"G\": move one step. Position: (0, 1). Direction: North.\n\"G\": move one step. Position: (0, 2). Direction: North.\n\"L\": turn 90 degrees anti-clockwise. Position: (0, 2). Direction: West.\n\"L\": turn 90 degrees anti-clockwise. Position: (0, 2). Direction: South.\n\"G\": move one step. Position: (0, 1). Direction: South.\n\"G\": move one step. Position: (0, 0). Direction: South.\nRepeating the instructions, the robot goes into the cycle: (0, 0) --> (0, 1) --> (0, 2) --> (0, 1) --> (0, 0).\nBased on that, we return true.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** instructions = \"GG\"\n**Output:** false\n**Explanation:** The robot is initially at (0, 0) facing the north direction.\n\"G\": move one step. Position: (0, 1). Direction: North.\n\"G\": move one step. Position: (0, 2). Direction: North.\nRepeating the instructions, keeps advancing in the north direction and does not go into cycles.\nBased on that, we return false.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** instructions = \"GL\"\n**Output:** true\n**Explanation:** The robot is initially at (0, 0) facing the north direction.\n\"G\": move one step. Position: (0, 1). Direction: North.\n\"L\": turn 90 degrees anti-clockwise. Position: (0, 1). Direction: West.\n\"G\": move one step. Position: (-1, 1). Direction: West.\n\"L\": turn 90 degrees anti-clockwise. Position: (-1, 1). Direction: South.\n\"G\": move one step. Position: (-1, 0). Direction: South.\n\"L\": turn 90 degrees anti-clockwise. Position: (-1, 0). Direction: East.\n\"G\": move one step. Position: (0, 0). Direction: East.\n\"L\": turn 90 degrees anti-clockwise. Position: (0, 0). Direction: North.\nRepeating the instructions, the robot goes into the cycle: (0, 0) --> (0, 1) --> (-1, 1) --> (-1, 0) --> (0, 0).\nBased on that, we return true.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= instructions.length <= 100`\n\n- `instructions[i]` is `'G'`, `'L'` or, `'R'`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Calculate the final vector of how the robot travels after executing all instructions once - it consists of a change in position plus a change in direction."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "The robot stays in the circle if and only if (looking at the final vector) it changes direction (ie. doesn't stay pointing north), or it moves 0."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def isRobotBounded(self, instructions: str) -> bool:\n    x = 0\n    y = 0\n    d = 0\n    directions = [(0, 1), (1, 0), (0, -1), (-1, 0)]\n\n    for instruction in instructions:\n      if instruction == 'G':\n        x += directions[d][0]\n        y += directions[d][1]\n      elif instruction == 'L':\n        d = (d + 3) % 4\n      else:\n        d = (d + 1) % 4\n\n    return (x, y) == (0, 0) or d > 0",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public boolean isRobotBounded(String instructions) {\n    int x = 0;\n    int y = 0;\n    int d = 0;\n    int[][] directions = new int[][] {{0, 1}, {1, 0}, {0, -1}, {-1, 0}};\n\n    for (char instruction : instructions.toCharArray()) {\n      if (instruction == 'G') {\n        x += directions[d][0];\n        y += directions[d][1];\n      } else if (instruction == 'L')\n        d = (d + 3) % 4;\n      else\n        d = (d + 1) % 4;\n    }\n\n    return x == 0 && y == 0 || d > 0;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  bool isRobotBounded(string instructions) {\n    int x = 0;\n    int y = 0;\n    int d = 0;\n    vector<vector<int>> directions{{0, 1}, {1, 0}, {0, -1}, {-1, 0}};\n\n    for (char instruction : instructions) {\n      if (instruction == 'G') {\n        x += directions[d][0];\n        y += directions[d][1];\n      } else if (instruction == 'L')\n        d = (d + 3) % 4;\n      else\n        d = (d + 1) % 4;\n    }\n\n    return x == 0 && y == 0 || d > 0;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

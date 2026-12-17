@@ -1,0 +1,71 @@
+{
+  "id": 0,
+  "slug": "find-all-duplicates-in-an-array",
+  "title": "Find All Duplicates in an Array",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Hash Table"
+  ],
+  "statementMd": "Given an integer array `nums` of length `n` where all the integers of `nums` are in the range `[1, n]` and each integer appears **at most** **twice**, return *an array of all the integers that appears **twice***.\n\nYou must write an algorithm that runs in `O(n)` time and uses only *constant* auxiliary space, excluding the space needed to store the output\n\n \n\n**Example 1:**\n\n```\n**Input:** nums = [4,3,2,7,8,2,3,1]\n**Output:** [2,3]\n\n```\n**Example 2:**\n\n```\n**Input:** nums = [1,1,2]\n**Output:** [1]\n\n```\n**Example 3:**\n\n```\n**Input:** nums = [1]\n**Output:** []\n\n```\n\n \n\n**Constraints:**\n\n- `n == nums.length`\n\n- `1 <= n <= 105`\n\n- `1 <= nums[i] <= n`\n\n- Each element in `nums` appears **once** or **twice**.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def findDuplicates(self, nums: List[int]) -> List[int]:\n    ans = []\n\n    for num in nums:\n      nums[abs(num) - 1] *= -1\n      if nums[abs(num) - 1] > 0:\n        ans.append(abs(num))\n\n    return ans",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public List<Integer> findDuplicates(int[] nums) {\n    List<Integer> ans = new ArrayList<>();\n\n    for (final int num : nums) {\n      nums[Math.abs(num) - 1] *= -1;\n      if (nums[Math.abs(num) - 1] > 0)\n        ans.add(Math.abs(num));\n    }\n\n    return ans;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  vector<int> findDuplicates(vector<int>& nums) {\n    vector<int> ans;\n\n    for (const int num : nums) {\n      nums[abs(num) - 1] *= -1;\n      if (nums[abs(num) - 1] > 0)\n        ans.push_back(abs(num));\n    }\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "find-all-numbers-disappeared-in-an-array",
+    "sum-of-distances",
+    "the-two-sneaky-numbers-of-digitville"
+  ],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,69 @@
+{
+  "id": 491,
+  "slug": "prefix-existence",
+  "title": "Prefix Existence",
+  "difficulty": "Medium",
+  "pattern": "tries",
+  "topics": [
+    "dataset",
+    "trie"
+  ],
+  "statementMd": "Implement a Trie data structure and use it to determine if any string in a given list of strings is a prefix of another string in the same list. Return 1 if such a prefix exists, and 0 otherwise.",
+  "constraintsMd": "- words[i] consists of lowercase English letters\n- 1 ≤ words[i].length ≤ 20\n- 1 ≤ words.length ≤ 10^4",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a tries to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, words: list) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"words\":[\"apple\",\"app\",\"apricot\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"words\":[\"cat\",\"dog\",\"bird\"]}",
+      "expectedStdout": "0"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"words\":[\"a\",\"b\",\"c\"]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"words\":[\"aa\",\"aaa\",\"aaaa\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"words\":[\"abc\",\"ab\",\"abcd\",\"a\"]}",
+      "expectedStdout": "1"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

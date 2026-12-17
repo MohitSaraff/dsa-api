@@ -1,0 +1,50 @@
+{
+  "id": 0,
+  "slug": "count-number-of-nice-subarrays",
+  "title": "Count Number of Nice Subarrays",
+  "difficulty": "Medium",
+  "pattern": "sliding-window",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "Math",
+    "Sliding Window",
+    "Prefix Sum"
+  ],
+  "statementMd": "Given an array of integers `nums` and an integer `k`. A continuous subarray is called **nice** if there are `k` odd numbers on it.\n\nReturn *the number of **nice** sub-arrays*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** nums = [1,1,2,1,1], k = 3\n**Output:** 2\n**Explanation:** The only sub-arrays with 3 odd numbers are [1,1,2,1] and [1,2,1,1].\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** nums = [2,4,6], k = 1\n**Output:** 0\n**Explanation:** There are no odd numbers in the array.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** nums = [2,2,2,1,2,2,1,2,2,2], k = 2\n**Output:** 16\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= nums.length <= 50000`\n\n- `1 <= nums[i] <= 10^5`\n\n- `1 <= k <= nums.length`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "After replacing each even by zero and every odd by one can we use prefix sum to find answer ?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Can we use two pointers to count number of sub-arrays ?"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Can we store the indices of odd numbers and for each k indices count the number of sub-arrays that contains them ?"
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "k-divisible-elements-subarrays",
+    "count-subarrays-with-fixed-bounds",
+    "ways-to-split-array-into-good-subarrays",
+    "count-of-interesting-subarrays"
+  ],
+  "hasPythonJudge": false
+}

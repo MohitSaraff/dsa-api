@@ -1,0 +1,73 @@
+{
+  "id": 0,
+  "slug": "majority-element-ii",
+  "title": "Majority Element II",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "Sorting",
+    "Counting"
+  ],
+  "statementMd": "Given an integer array of size `n`, find all elements that appear more than `&lfloor; n/3 &rfloor;` times.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** nums = [3,2,3]\n**Output:** [3]\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** nums = [1]\n**Output:** [1]\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** nums = [1,2]\n**Output:** [1,2]\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= nums.length <= 5 * 104`\n\n- `-109 <= nums[i] <= 109`\n\n \n\n**Follow up:** Could you solve the problem in linear time and in `O(1)` space?",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Think about the possible number of elements that can appear more than ⌊ n/3 ⌋ times in the array."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "It can be at most two. Why?"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Consider using Boyer-Moore Voting Algorithm, which is efficient for finding elements that appear more than a certain threshold."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def majorityElement(self, nums: List[int]) -> List[int]:\n    ans1 = 0\n    ans2 = 1\n    count1 = 0\n    count2 = 0\n\n    for num in nums:\n      if num == ans1:\n        count1 += 1\n      elif num == ans2:\n        count2 += 1\n      elif count1 == 0:\n        ans1 = num\n        count1 = 1\n      elif count2 == 0:\n        ans2 = num\n        count2 = 1\n      else:\n        count1 -= 1\n        count2 -= 1\n\n    return [ans for ans in (ans1, ans2) if nums.count(ans) > len(nums) // 3]",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public List<Integer> majorityElement(int[] nums) {\n    List<Integer> ans = new ArrayList<>();\n    int candidate1 = 0;\n    int candidate2 = 1;  // Any number different from candidate1\n    int countSoFar1 = 0; // # of candidate1 so far\n    int countSoFar2 = 0; // # of candidate2 so far\n\n    for (final int num : nums)\n      if (num == candidate1) {\n        ++countSoFar1;\n      } else if (num == candidate2) {\n        ++countSoFar2;\n      } else if (countSoFar1 == 0) { // Assign new candidate\n        candidate1 = num;\n        ++countSoFar1;\n      } else if (countSoFar2 == 0) { // Assign new candidate\n        candidate2 = num;\n        ++countSoFar2;\n      } else { // Meet a new number, so pair out previous counts\n        --countSoFar1;\n        --countSoFar2;\n      }\n\n    int count1 = 0;\n    int count2 = 0;\n\n    for (final int num : nums)\n      if (num == candidate1)\n        ++count1;\n      else if (num == candidate2)\n        ++count2;\n\n    if (count1 > nums.length / 3)\n      ans.add(candidate1);\n    if (count2 > nums.length / 3)\n      ans.add(candidate2);\n    return ans;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  vector<int> majorityElement(vector<int>& nums) {\n    vector<int> ans;\n    int candidate1 = 0;\n    int candidate2 = 1;   // Any number different from candidate1\n    int countSoFar1 = 0;  // # of candidate1 so far\n    int countSoFar2 = 0;  // # of candidate2 so far\n\n    for (const int num : nums)\n      if (num == candidate1) {\n        ++countSoFar1;\n      } else if (num == candidate2) {\n        ++countSoFar2;\n      } else if (countSoFar1 == 0) {  // Assign new candidate\n        candidate1 = num;\n        ++countSoFar1;\n      } else if (countSoFar2 == 0) {  // Assign new candidate\n        candidate2 = num;\n        ++countSoFar2;\n      } else {  // Meet a new number, so pair out previous counts\n        --countSoFar1;\n        --countSoFar2;\n      }\n\n    const int count1 = count(begin(nums), end(nums), candidate1);\n    const int count2 = count(begin(nums), end(nums), candidate2);\n\n    if (count1 > nums.size() / 3)\n      ans.push_back(candidate1);\n    if (count2 > nums.size() / 3)\n      ans.push_back(candidate2);\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "majority-element",
+    "check-if-a-number-is-majority-element-in-a-sorted-array",
+    "most-frequent-even-element"
+  ],
+  "hasPythonJudge": false
+}

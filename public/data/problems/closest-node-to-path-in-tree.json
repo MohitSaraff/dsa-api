@@ -1,0 +1,47 @@
+{
+  "id": 0,
+  "slug": "closest-node-to-path-in-tree",
+  "title": "Closest Node to Path in Tree",
+  "difficulty": "Hard",
+  "pattern": "trees",
+  "topics": [
+    "Array",
+    "Tree",
+    "Depth-First Search",
+    "Breadth-First Search"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "For the ith query, find the distance from node_i to every other node in the tree."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "We can use a BFS to find the distances."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Use DFS to find all the nodes on the path from start_i to end_i."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "count-number-of-possible-root-nodes",
+    "design-graph-with-shortest-path-calculator"
+  ],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,159 @@
+{
+  "id": 247,
+  "slug": "shortest-path-existence",
+  "title": "Shortest Path Existence",
+  "difficulty": "Medium",
+  "pattern": "graphs",
+  "topics": [
+    "dataset",
+    "graphs"
+  ],
+  "statementMd": "Given a graph represented as an adjacency matrix, a source node, a destination node, and a maximum path length, determine if there exists a shortest path between the source and destination nodes with a length less than or equal to the maximum path length. Return 1 if such a path exists, otherwise return 0. The graph is undirected and unweighted.",
+  "constraintsMd": "- 1 ≤ max_length ≤ n\n- 0 ≤ destination < n\n- 0 ≤ source < n\n- graph is an n x n adjacency matrix where graph[i][j] is 1 if there is an edge between node i and node j, and 0 otherwise. The graph is undirected, so graph[i][j] == graph[j][i].\n- 2 ≤ n ≤ 100, where n is the number of nodes in the graph",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a graphs to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, graph: list, source: int, max_length: int, destination: int) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"graph\":[[0,1,0],[1,0,1],[0,1,0]],\"source\":0,\"destination\":2,\"max_length\":2}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"graph\":[[0,1,1,0],[1,0,0,1],[1,0,0,1],[0,1,1,0]],\"source\":0,\"destination\":3,\"max_length\":1}",
+      "expectedStdout": "0"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"graph\":[[0,1,0,0,0],[1,0,1,0,0],[0,1,0,1,0],[0,0,1,0,1],[0,0,0,1,0]],\"source\":0,\"destination\":4,\"max_length\":4}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"graph\":[[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]],\"source\":0,\"destination\":3,\"max_length\":3}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"graph\":[[0,1,0],[1,0,1],[0,1,0]],\"source\":0,\"destination\":2,\"max_length\":3}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"graph\":[[0,1,0,0],[1,0,1,0],[0,1,0,1],[0,0,1,0]],\"source\":0,\"destination\":2,\"max_length\":2}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"graph\":[[0,1,0,0,0,0],[1,0,1,0,0,0],[0,1,0,1,0,0],[0,0,1,0,1,0],[0,0,0,1,0,1],[0,0,0,0,1,0]],\"source\":0,\"destination\":5,\"max_length\":5}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"graph\":[[0,1,0,0],[1,0,1,0],[0,1,0,1],[0,0,1,0]],\"source\":3,\"destination\":0,\"max_length\":3}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"graph\":[[0,1,0,0],[1,0,1,0],[0,1,0,1],[0,0,1,0]],\"source\":1,\"destination\":2,\"max_length\":1}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"graph\":[[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]],\"source\":0,\"destination\":0,\"max_length\":1}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"graph\":[[0,1,1,1],[1,0,1,1],[1,1,0,1],[1,1,1,0]],\"source\":0,\"destination\":3,\"max_length\":3}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"graph\":[[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0]],\"source\":0,\"destination\":4,\"max_length\":5}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"graph\":[[0,1,0],[1,0,1],[0,1,0]],\"source\":2,\"destination\":0,\"max_length\":2}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"graph\":[[0,1,0,0,0,0],[1,0,1,0,0,0],[0,1,0,1,0,0],[0,0,1,0,1,0],[0,0,0,1,0,1],[0,0,0,0,1,0]],\"source\":0,\"destination\":5,\"max_length\":6}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"graph\":[[0,1,1,1],[1,0,1,1],[1,1,0,1],[1,1,1,0]],\"source\":3,\"destination\":0,\"max_length\":1}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"graph\":[[0,1,0,0],[1,0,1,0],[0,1,0,1],[0,0,1,0]],\"source\":0,\"destination\":3,\"max_length\":1}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 16,
+      "stdin": "{\"graph\":[[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0]],\"source\":0,\"destination\":0,\"max_length\":10}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"graph\":[[0,1,1,0,0],[1,0,1,1,0],[1,1,0,1,1],[0,1,1,0,1],[0,0,1,1,0]],\"source\":0,\"destination\":4,\"max_length\":4}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 18,
+      "stdin": "{\"graph\":[[0,1,0,0],[1,0,1,1],[0,1,0,1],[0,1,1,0]],\"source\":0,\"destination\":3,\"max_length\":2}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 19,
+      "stdin": "{\"graph\":[[0,1,0,0,0,0,0],[1,0,1,0,0,0,0],[0,1,0,1,0,0,0],[0,0,1,0,1,0,0],[0,0,0,1,0,1,0],[0,0,0,0,1,0,1],[0,0,0,0,0,1,0]],\"source\":0,\"destination\":6,\"max_length\":6}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 20,
+      "stdin": "{\"graph\":[[0,1,0,0,0],[1,0,1,0,0],[0,1,0,1,1],[0,0,1,0,0],[0,0,1,0,0]],\"source\":0,\"destination\":4,\"max_length\":4}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"graph\":[[0,0,1,0,0],[0,0,1,0,0],[1,1,0,1,1],[0,0,1,0,1],[0,0,1,1,0]],\"source\":0,\"destination\":4,\"max_length\":4}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 22,
+      "stdin": "{\"graph\":[[0,1,0],[1,0,0],[0,0,0]],\"source\":0,\"destination\":2,\"max_length\":2}",
+      "expectedStdout": "0"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

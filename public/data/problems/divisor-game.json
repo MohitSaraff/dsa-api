@@ -1,0 +1,96 @@
+{
+  "id": 788,
+  "slug": "divisor-game",
+  "title": "Divisor Game",
+  "difficulty": "Easy",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Math",
+    "Dynamic Programming",
+    "Brainteaser",
+    "Game Theory"
+  ],
+  "statementMd": "Alice and Bob take turns playing a game, with Alice starting first.\n\nInitially, there is a number `n` on the chalkboard. On each player's turn, that player makes a move consisting of:\n\n- Choosing any `x` with `0 < x < n` and `n % x == 0`.\n\n- Replacing the number `n` on the chalkboard with `n - x`.\n\nAlso, if a player cannot make a move, they lose the game.\n\nReturn `true` *if and only if Alice wins the game, assuming both players play optimally*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** n = 2\n**Output:** true\n**Explanation:** Alice chooses 1, and Bob has no more moves.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** n = 3\n**Output:** false\n**Explanation:** Alice chooses 1, Bob chooses 1, and Alice has no more moves.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= n <= 1000`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "If the current number is even, we can always subtract a 1 to make it odd.  If the current number is odd, we must subtract an odd number to make it even."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a dynamic programming to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n  def divisorGame(self, N: int) -> bool:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"head\":{\"val\":1,\"next\":{\"val\":2,\"next\":{\"val\":3,\"next\":null}}}}",
+      "expectedStdout": "3"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"head\":{\"val\":1,\"next\":{\"val\":2,\"next\":null}}}",
+      "expectedStdout": "2"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"head\":{\"val\":1,\"next\":null}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"head\":null}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"head\":{\"val\":1,\"next\":{\"val\":2,\"next\":{\"val\":3,\"next\":{\"val\":4,\"next\":{\"val\":5,\"next\":null}}}}}}",
+      "expectedStdout": "5"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def divisorGame(self, N: int) -> bool:\n    return N % 2 == 0",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public boolean divisorGame(int N) {\n    return N % 2 == 0;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  bool divisorGame(int N) {\n    return N % 2 == 0;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,46 @@
+{
+  "id": 0,
+  "slug": "largest-palindromic-number",
+  "title": "Largest Palindromic Number",
+  "difficulty": "Medium",
+  "pattern": "greedy",
+  "topics": [
+    "Hash Table",
+    "String",
+    "Greedy",
+    "Counting"
+  ],
+  "statementMd": "You are given a string `num` consisting of digits only.\n\nReturn *the **largest palindromic** integer (in the form of a string) that can be formed using digits taken from *`num`. It should not contain **leading zeroes**.\n\n**Notes:**\n\n- You do **not** need to use all the digits of `num`, but you must use **at least** one digit.\n\n- The digits can be reordered.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** num = \"444947137\"\n**Output:** \"7449447\"\n**Explanation:**\nUse the digits \"4449477\" from \"**44494****7**13**7**\" to form the palindromic integer \"7449447\".\nIt can be shown that \"7449447\" is the largest palindromic integer that can be formed.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** num = \"00009\"\n**Output:** \"9\"\n**Explanation:**\nIt can be shown that \"9\" is the largest palindromic integer that can be formed.\nNote that the integer returned should not contain leading zeroes.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= num.length <= 105`\n\n- `num` consists of digits.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "In order to form a valid palindrome, other than the middle digit in an odd-length palindrome, every digit needs to exist on both sides."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "A longer palindrome implies a larger valued palindrome. For palindromes of the same length, the larger digits should occur first."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "We can count the occurrences of each digit and build the palindrome starting from the ends. Starting from the larger digits, if there are still at least 2 occurrences of a digit, we can place these digits on each side."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "longest-palindrome"
+  ],
+  "hasPythonJudge": false
+}

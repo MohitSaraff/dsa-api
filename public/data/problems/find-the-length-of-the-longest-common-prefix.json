@@ -1,0 +1,47 @@
+{
+  "id": 0,
+  "slug": "find-the-length-of-the-longest-common-prefix",
+  "title": "Find the Length of the Longest Common Prefix",
+  "difficulty": "Medium",
+  "pattern": "tries",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "String",
+    "Trie"
+  ],
+  "statementMd": "You are given two arrays with **positive** integers `arr1` and `arr2`.\n\nA **prefix** of a positive integer is an integer formed by one or more of its digits, starting from its **leftmost** digit. For example, `123` is a prefix of the integer `12345`, while `234` is **not**.\n\nA **common prefix** of two integers `a` and `b` is an integer `c`, such that `c` is a prefix of both `a` and `b`. For example, `5655359` and `56554` have common prefixes `565` and `5655` while `1223` and `43456` **do not** have a common prefix.\n\nYou need to find the length of the **longest common prefix** between all pairs of integers `(x, y)` such that `x` belongs to `arr1` and `y` belongs to `arr2`.\n\nReturn *the length of the **longest** common prefix among all pairs*.* If no common prefix exists among them*, *return* `0`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** arr1 = [1,10,100], arr2 = [1000]\n**Output:** 3\n**Explanation:** There are 3 pairs (arr1[i], arr2[j]):\n- The longest common prefix of (1, 1000) is 1.\n- The longest common prefix of (10, 1000) is 10.\n- The longest common prefix of (100, 1000) is 100.\nThe longest common prefix is 100 with a length of 3.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** arr1 = [1,2,3], arr2 = [4,4,4]\n**Output:** 0\n**Explanation:** There exists no common prefix for any pair (arr1[i], arr2[j]), hence we return 0.\nNote that common prefixes between elements of the same array do not count.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= arr1.length, arr2.length <= 5 * 104`\n\n- `1 <= arr1[i], arr2[i] <= 108`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Put all the possible prefixes of each element in `arr1` into a HashSet."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "For all the possible prefixes of each element in `arr2`, check if it exists in the HashSet."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "longest-common-prefix",
+    "longest-common-suffix-queries"
+  ],
+  "hasPythonJudge": false
+}

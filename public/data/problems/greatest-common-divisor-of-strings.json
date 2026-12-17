@@ -1,0 +1,71 @@
+{
+  "id": 0,
+  "slug": "greatest-common-divisor-of-strings",
+  "title": "Greatest Common Divisor of Strings",
+  "difficulty": "Easy",
+  "pattern": "math-geometry",
+  "topics": [
+    "Math",
+    "String"
+  ],
+  "statementMd": "For two strings `s` and `t`, we say \"`t` divides `s`\" if and only if `s = t + t + t + ... + t + t` (i.e., `t` is concatenated with itself one or more times).\n\nGiven two strings `str1` and `str2`, return *the largest string *`x`* such that *`x`* divides both *`str1`* and *`str2`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** str1 = \"ABCABC\", str2 = \"ABC\"\n**Output:** \"ABC\"\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** str1 = \"ABABAB\", str2 = \"ABAB\"\n**Output:** \"AB\"\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** str1 = \"LEET\", str2 = \"CODE\"\n**Output:** \"\"\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= str1.length, str2.length <= 1000`\n\n- `str1` and `str2` consist of English uppercase letters.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "The greatest common divisor must be a prefix of each string, so we can try all prefixes."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a math geometry to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def gcdOfStrings(self, str1: str, str2: str) -> str:\n    def mod(s1: str, s2: str) -> str:\n      while s1.startswith(s2):\n        s1 = s1[len(s2):]\n      return s1\n\n    if len(str1) < len(str2):\n      return self.gcdOfStrings(str2, str1)\n    if not str1.startswith(str2):\n      return ''\n    if not str2:\n      return str1\n    return self.gcdOfStrings(str2, mod(str1, str2))",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public String gcdOfStrings(String str1, String str2) {\n    if (str1.length() < str2.length())\n      return gcdOfStrings(str2, str1);\n    if (!str1.startsWith(str2))\n      return \"\";\n    if (str2.isEmpty())\n      return str1;\n    return gcdOfStrings(str2, mod(str1, str2));\n  }\n\n  private String mod(String s1, final String s2) {\n    while (s1.startsWith(s2))\n      s1 = s1.substring(s2.length());\n    return s1;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  string gcdOfStrings(string str1, string str2) {\n    if (str1.length() < str2.length())\n      return gcdOfStrings(str2, str1);\n    if (str1.find(str2) == string::npos)\n      return \"\";\n    if (str2.empty())\n      return str1;\n    return gcdOfStrings(str2, mod(str1, str2));\n  }\n\n private:\n  string mod(string& s1, const string& s2) {\n    while (s1.find(s2) == 0)\n      s1 = s1.substr(s2.length());\n    return s1;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "find-greatest-common-divisor-of-array",
+    "smallest-even-multiple",
+    "find-the-maximum-factor-score-of-array"
+  ],
+  "hasPythonJudge": false
+}

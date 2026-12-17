@@ -1,0 +1,194 @@
+{
+  "id": 43,
+  "slug": "largest-square-submatrix-with-divisible-sum",
+  "title": "Largest Square Submatrix with Divisible Sum",
+  "difficulty": "Hard",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "arrays",
+    "dataset"
+  ],
+  "statementMd": "Given a 2D integer matrix `matrix` and an integer `k`, find the size of the largest square submatrix such that the sum of its elements is divisible by `k`. Return the size of the largest square submatrix. If no such submatrix exists, return 0.",
+  "constraintsMd": "- 1 <= k <= 10^7\n- 1 <= matrix[i][j] <= 10^4\n- 1 <= matrix[0].length <= 150\n- 1 <= matrix.length <= 150",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, k: int, matrix: list) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"k\":1,\"matrix\":[[1,1],[1,1]]}",
+      "expectedStdout": "2"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"k\":5,\"matrix\":[[3,3,4,2],[3,3,4,2],[3,3,4,2],[3,3,4,2]]}",
+      "expectedStdout": "3"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"k\":10,\"matrix\":[[10,10,10],[10,10,10],[10,10,10]]}",
+      "expectedStdout": "3"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"k\":7,\"matrix\":[[1,2,3],[4,5,6],[7,8,9]]}",
+      "expectedStdout": "2"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"k\":2,\"matrix\":[[2,4,6],[8,10,12],[14,16,18]]}",
+      "expectedStdout": "3"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"k\":3,\"matrix\":[[1,1,1,1,1],[1,1,1,1,1],[1,1,1,1,1],[1,1,1,1,1],[1,1,1,1,1]]}",
+      "expectedStdout": "3"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"k\":11,\"matrix\":[[1,2,3,4,5,6,7,8,9,10],[11,12,13,14,15,16,17,18,19,20]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"k\":13,\"matrix\":[[13,26,39],[52,65,78],[91,104,117]]}",
+      "expectedStdout": "3"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"k\":7,\"matrix\":[[5,5,5,5,5],[5,5,5,5,5],[5,5,5,5,5],[5,5,5,5,5],[5,5,5,5,5]]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"k\":3,\"matrix\":[[2,2,5,1],[3,3,4,1],[5,4,3,1],[2,2,2,1]]}",
+      "expectedStdout": "3"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"k\":10,\"matrix\":[[1,2,3,4,5],[6,7,8,9,10],[11,12,13,14,15],[16,17,18,19,20]]}",
+      "expectedStdout": "4"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"k\":2,\"matrix\":[[4,4,4],[4,4,4],[4,4,4]]}",
+      "expectedStdout": "3"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"k\":5,\"matrix\":[[10,10,10,10],[10,10,10,10],[10,10,10,10],[10,10,10,10]]}",
+      "expectedStdout": "4"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"k\":1,\"matrix\":[[1,1,1],[1,1,1],[1,1,1]]}",
+      "expectedStdout": "3"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"k\":9,\"matrix\":[[3,3,3],[3,3,3],[3,3,3]]}",
+      "expectedStdout": "3"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"k\":8,\"matrix\":[[8,8,8,8],[8,8,8,8],[8,8,8,8],[8,8,8,8]]}",
+      "expectedStdout": "4"
+    },
+    {
+      "order": 16,
+      "stdin": "{\"k\":7,\"matrix\":[[5,5,5],[5,5,5],[5,5,5]]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"k\":3,\"matrix\":[[2,2,5,1,1],[3,3,4,1,1],[5,4,3,1,1],[2,2,2,1,1],[1,1,1,1,1]]}",
+      "expectedStdout": "4"
+    },
+    {
+      "order": 18,
+      "stdin": "{\"k\":10,\"matrix\":[[10,10,10,10,10],[10,10,10,10,10],[10,10,10,10,10],[10,10,10,10,10],[10,10,10,10,10]]}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 19,
+      "stdin": "{\"k\":2,\"matrix\":[[4,4,4,4],[4,4,4,4],[4,4,4,4],[4,4,4,4]]}",
+      "expectedStdout": "4"
+    },
+    {
+      "order": 20,
+      "stdin": "{\"k\":5,\"matrix\":[[3,3,4,2,1],[3,3,4,2,1],[3,3,4,2,1],[3,3,4,2,1]]}",
+      "expectedStdout": "4"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"k\":9,\"matrix\":[[3,3,3,3],[3,3,3,3],[3,3,3,3],[3,3,3,3]]}",
+      "expectedStdout": "3"
+    },
+    {
+      "order": 22,
+      "stdin": "{\"k\":4,\"matrix\":[[4,4,4],[4,4,4],[4,4,4]]}",
+      "expectedStdout": "3"
+    },
+    {
+      "order": 23,
+      "stdin": "{\"k\":6,\"matrix\":[[6,6,6,6],[6,6,6,6],[6,6,6,6],[6,6,6,6]]}",
+      "expectedStdout": "4"
+    },
+    {
+      "order": 24,
+      "stdin": "{\"k\":17,\"matrix\":[[17,17,17],[17,17,17],[17,17,17]]}",
+      "expectedStdout": "3"
+    },
+    {
+      "order": 25,
+      "stdin": "{\"k\":23,\"matrix\":[[1,2,3],[4,5,6],[7,8,9]]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 26,
+      "stdin": "{\"k\":13,\"matrix\":[[13,0,0],[0,13,0],[0,0,13]]}",
+      "expectedStdout": "3"
+    },
+    {
+      "order": 27,
+      "stdin": "{\"k\":7,\"matrix\":[[-7,-7,-7],[-7,-7,-7],[-7,-7,-7]]}",
+      "expectedStdout": "3"
+    },
+    {
+      "order": 28,
+      "stdin": "{\"k\":19,\"matrix\":[[19,19,19,19],[19,19,19,19],[19,19,19,19],[19,19,19,19]]}",
+      "expectedStdout": "4"
+    },
+    {
+      "order": 29,
+      "stdin": "{\"k\":29,\"matrix\":[[1,1,1,1,1],[1,1,1,1,1],[1,1,1,1,1],[1,1,1,1,1],[1,1,1,1,1]]}",
+      "expectedStdout": "0"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

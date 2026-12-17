@@ -1,0 +1,92 @@
+{
+  "id": 776,
+  "slug": "find-the-shortest-superstring",
+  "title": "Find the Shortest Superstring",
+  "difficulty": "Hard",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "String",
+    "Dynamic Programming",
+    "Bit Manipulation",
+    "Bitmask"
+  ],
+  "statementMd": "Given an array of strings `words`, return *the smallest string that contains each string in* `words` *as a substring*. If there are multiple valid strings of the smallest length, return **any of them**.\n\nYou may assume that no string in `words` is a substring of another string in `words`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** words = [\"alex\",\"loves\",\"leetcode\"]\n**Output:** \"alexlovesleetcode\"\n**Explanation:** All permutations of \"alex\",\"loves\",\"leetcode\" would also be accepted.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** words = [\"catg\",\"ctaagt\",\"gcta\",\"ttca\",\"atgcatc\"]\n**Output:** \"gctaagttcatgcatc\"\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= words.length <= 12`\n\n- `1 <= words[i].length <= 20`\n\n- `words[i]` consists of lowercase English letters.\n\n- All the strings of `words` are **unique**.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a dynamic programming to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"haystack\":\"hello\",\"needle\":\"ll\"}",
+      "expectedStdout": "2"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"haystack\":\"hello\",\"needle\":\"hi\"}",
+      "expectedStdout": "-1"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"haystack\":\"\",\"needle\":\"a\"}",
+      "expectedStdout": "-1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"haystack\":\"a\",\"needle\":\"\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"haystack\":\"a\",\"needle\":\"a\"}",
+      "expectedStdout": "0"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public String shortestSuperstring(String[] A) {\n    final int n = A.length;\n    // cost[i][j] := cost to append A[j] after A[i]\n    int[][] cost = new int[n][n];\n\n    // Pre-calculate cost array to save time\n    for (int i = 0; i < n; ++i)\n      for (int j = i + 1; j < n; ++j) {\n        cost[i][j] = getCost(A[i], A[j]);\n        cost[j][i] = getCost(A[j], A[i]);\n      }\n\n    List<Integer> path = new ArrayList<>();\n    List<Integer> bestPath = new ArrayList<>();\n\n    minLength = n * 20; // Given by problem\n\n    dfs(A, cost, path, bestPath, 0, 0, 0);\n\n    StringBuilder sb = new StringBuilder(A[bestPath.get(0)]);\n\n    for (int k = 1; k < n; ++k) {\n      final int i = bestPath.get(k - 1);\n      final int j = bestPath.get(k);\n      sb.append(A[j].substring(A[j].length() - cost[i][j]));\n    }\n\n    return sb.toString();\n  }\n\n  private int minLength;\n\n  // GetCost(a, b) := cost to append b after a\n  private int getCost(final String a, final String b) {\n    int cost = b.length();\n    final int minLength = Math.min(a.length(), b.length());\n    for (int k = 1; k <= minLength; ++k)\n      if (a.substring(a.length() - k).equals(b.substring(0, k)))\n        cost = b.length() - k;\n    return cost;\n  }\n\n  // Used: i-th bit means A[i] is used or not\n  private void dfs(String[] A, int[][] cost, List<Integer> path, List<Integer> bestPath, int used,\n                   int depth, int currLength) {\n    if (currLength >= minLength)\n      return;\n    if (depth == A.length) {\n      minLength = currLength;\n      bestPath.clear();\n      for (final int node : path) {\n        bestPath.add(node);\n      }\n      return;\n    }\n\n    for (int i = 0; i < A.length; ++i) {\n      if ((1 << i & used) > 0)\n        continue;\n      path.add(i);\n      final int newLength = depth == 0 ? A[i].length() : currLength + cost[path.get(depth - 1)][i];\n      dfs(A, cost, path, bestPath, used | 1 << i, depth + 1, newLength);\n      path.remove(path.size() - 1);\n    }\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  string shortestSuperstring(vector<string>& A) {\n    const int n = A.size();\n    // cost[i][j] := cost to append A[j] after A[i]\n    vector<vector<int>> cost(n, vector<int>(n));\n\n    // GetCost(a, b) := cost to append b after a\n    auto getCost = [](const string& a, const string& b) {\n      int cost = b.length();\n      const int minLength = min(a.length(), b.length());\n      for (int k = 1; k <= minLength; ++k)\n        if (a.substr(a.length() - k) == b.substr(0, k))\n          cost = b.length() - k;\n      return cost;\n    };\n\n    // Pre-calculate cost array to save time\n    for (int i = 0; i < n; ++i)\n      for (int j = i + 1; j < n; ++j) {\n        cost[i][j] = getCost(A[i], A[j]);\n        cost[j][i] = getCost(A[j], A[i]);\n      }\n\n    vector<int> bestPath;\n    int minLength = n * 20;  // Given by problem\n\n    dfs(A, cost, {}, bestPath, 0, 0, 0, minLength);\n\n    string ans = A[bestPath[0]];\n\n    for (int k = 1; k < n; ++k) {\n      const int i = bestPath[k - 1];\n      const int j = bestPath[k];\n      ans += A[j].substr(A[j].length() - cost[i][j]);\n    }\n\n    return ans;\n  }\n\n private:\n  // Used: i-th bit means A[i] is used or not\n  void dfs(const vector<string>& A, const vector<vector<int>>& cost,\n           vector<int>&& path, vector<int>& bestPath, int used, int depth,\n           int currLength, int& minLength) {\n    if (currLength >= minLength)\n      return;\n    if (depth == A.size()) {\n      minLength = currLength;\n      bestPath = path;\n      return;\n    }\n\n    for (int i = 0; i < A.size(); ++i) {\n      if (1 << i & used)\n        continue;\n      path.push_back(i);\n      const int newLength =\n          depth == 0 ? A[i].length() : currLength + cost[path[depth - 1]][i];\n      dfs(A, cost, move(path), bestPath, used | 1 << i, depth + 1, newLength,\n          minLength);\n      path.pop_back();\n    }\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "maximum-rows-covered-by-columns",
+    "find-the-minimum-cost-array-permutation"
+  ],
+  "hasPythonJudge": false
+}

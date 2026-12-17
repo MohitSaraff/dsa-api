@@ -1,0 +1,46 @@
+{
+  "id": 0,
+  "slug": "fruits-into-baskets-iii",
+  "title": "Fruits Into Baskets III",
+  "difficulty": "Medium",
+  "pattern": "binary-search",
+  "topics": [
+    "Array",
+    "Binary Search",
+    "Segment Tree",
+    "Ordered Set"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Sort the baskets by the pair of `(basket[i], i)` in the array."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "For each fruit from left to right, use binary search to find the first index in the sorted array such that `basket[i] >= fruit`."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Use a segment tree to maintain the smallest original indices where `basket[i] >= fruit`."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "block-placement-queries"
+  ],
+  "hasPythonJudge": false
+}

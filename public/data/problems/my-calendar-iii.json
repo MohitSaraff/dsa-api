@@ -1,0 +1,74 @@
+{
+  "id": 0,
+  "slug": "my-calendar-iii",
+  "title": "My Calendar III",
+  "difficulty": "Hard",
+  "pattern": "binary-search",
+  "topics": [
+    "Binary Search",
+    "Design",
+    "Segment Tree",
+    "Prefix Sum",
+    "Ordered Set"
+  ],
+  "statementMd": "A `k`-booking happens when `k` events have some non-empty intersection (i.e., there is some time that is common to all `k` events.)\n\nYou are given some events `[startTime, endTime)`, after each given event, return an integer `k` representing the maximum `k`-booking between all the previous events.\n\nImplement the `MyCalendarThree` class:\n\n- `MyCalendarThree()` Initializes the object.\n\n- `int book(int startTime, int endTime)` Returns an integer `k` representing the largest integer such that there exists a `k`-booking in the calendar.\n\n \n\n**Example 1:**\n\n```\n\n**Input**\n[\"MyCalendarThree\", \"book\", \"book\", \"book\", \"book\", \"book\", \"book\"]\n[[], [10, 20], [50, 60], [10, 40], [5, 15], [5, 10], [25, 55]]\n**Output**\n[null, 1, 1, 2, 3, 3, 3]\n\n**Explanation**\nMyCalendarThree myCalendarThree = new MyCalendarThree();\nmyCalendarThree.book(10, 20); // return 1\nmyCalendarThree.book(50, 60); // return 1\nmyCalendarThree.book(10, 40); // return 2\nmyCalendarThree.book(5, 15); // return 3\nmyCalendarThree.book(5, 10); // return 3\nmyCalendarThree.book(25, 55); // return 3\n\n```\n\n \n\n**Constraints:**\n\n- `0 <= startTime < endTime <= 109`\n\n- At most `400` calls will be made to `book`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Treat each interval [start, end) as two events \"start\" and \"end\", and process them in sorted order."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a binary search to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nfrom sortedcontainers import SortedDict\n\n\nclass MyCalendarThree:\n  def __init__(self):\n    self.timeline = SortedDict()\n\n  def book(self, start: int, end: int) -> int:\n    self.timeline[start] = self.timeline.get(start, 0) + 1\n    self.timeline[end] = self.timeline.get(end, 0) - 1\n\n    ans = 0\n    activeEvents = 0\n\n    for count in self.timeline.values():\n      activeEvents += count\n      ans = max(ans, activeEvents)\n\n    return ans",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class MyCalendarThree {\n  public int book(int start, int end) {\n    timeline.merge(start, 1, Integer::sum);\n    timeline.merge(end, -1, Integer::sum);\n\n    int ans = 0;\n    int activeEvents = 0;\n\n    for (final int count : timeline.values()) {\n      activeEvents += count;\n      ans = Math.max(ans, activeEvents);\n    }\n\n    return ans;\n  }\n\n  private Map<Integer, Integer> timeline = new TreeMap<>();\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class MyCalendarThree {\n public:\n  int book(int start, int end) {\n    ++timeline[start];\n    --timeline[end];\n\n    int ans = 0;\n    int activeEvents = 0;\n\n    for (const auto& [_, count] : timeline) {\n      activeEvents += count;\n      ans = max(ans, activeEvents);\n    }\n\n    return ans;\n  }\n\n private:\n  map<int, int> timeline;\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "my-calendar-i",
+    "my-calendar-ii",
+    "count-integers-in-intervals"
+  ],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,72 @@
+{
+  "id": 0,
+  "slug": "maximum-gap",
+  "title": "Maximum Gap",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Sorting",
+    "Bucket Sort",
+    "Radix Sort"
+  ],
+  "statementMd": "Given an integer array `nums`, return *the maximum difference between two successive elements in its sorted form*. If the array contains less than two elements, return `0`.\n\nYou must write an algorithm that runs in linear time and uses linear extra space.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** nums = [3,6,9,1]\n**Output:** 3\n**Explanation:** The sorted form of the array is [1,3,6,9], either (3,6) or (6,9) has the maximum difference 3.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** nums = [10]\n**Output:** 0\n**Explanation:** The array contains less than 2 elements, therefore return 0.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= nums.length <= 105`\n\n- `0 <= nums[i] <= 109`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Bucket:\n  def __init__(self, mini: int, maxi: int):\n    self.mini = mini\n    self.maxi = maxi\n\n\nclass Solution:\n  def maximumGap(self, nums: List[int]) -> int:\n    if len(nums) < 2:\n      return 0\n\n    mini = min(nums)\n    maxi = max(nums)\n    if mini == maxi:\n      return 0\n\n    gap = ceil((maxi - mini) / (len(nums) - 1))\n    bucketSize = (maxi - mini) // gap + 1\n    buckets = [Bucket(math.inf, -math.inf) for _ in range(bucketSize)]\n\n    for num in nums:\n      i = (num - mini) // gap\n      buckets[i].mini = min(buckets[i].mini, num)\n      buckets[i].maxi = max(buckets[i].maxi, num)\n\n    ans = 0\n    prevMax = mini\n\n    for bucket in buckets:\n      if bucket.mini == math.inf:\n        continue  # Empty bucket\n      ans = max(ans, bucket.mini - prevMax)\n      prevMax = bucket.maxi\n\n    return ans",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Bucket {\n  public int min;\n  public int max;\n\n  public Bucket(int min, int max) {\n    this.min = min;\n    this.max = max;\n  }\n}\n\nclass Solution {\n  public int maximumGap(int[] nums) {\n    if (nums.length < 2)\n      return 0;\n\n    final int min = Arrays.stream(nums).min().getAsInt();\n    final int max = Arrays.stream(nums).max().getAsInt();\n    if (min == max)\n      return 0;\n\n    final int gap = (int) Math.ceil((double) (max - min) / (nums.length - 1));\n    final int bucketsLength = (max - min) / gap + 1;\n    Bucket[] buckets = new Bucket[bucketsLength];\n\n    for (int i = 0; i < buckets.length; ++i)\n      buckets[i] = new Bucket(Integer.MAX_VALUE, Integer.MIN_VALUE);\n\n    for (final int num : nums) {\n      final int i = (num - min) / gap;\n      buckets[i].min = Math.min(buckets[i].min, num);\n      buckets[i].max = Math.max(buckets[i].max, num);\n    }\n\n    int ans = 0;\n    int prevMax = min;\n\n    for (final Bucket bucket : buckets) {\n      if (bucket.min == Integer.MAX_VALUE) // Empty bucket\n        continue;\n      ans = Math.max(ans, bucket.min - prevMax);\n      prevMax = bucket.max;\n    }\n\n    return ans;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "struct Bucket {\n  int min;\n  int max;\n};\n\nclass Solution {\n public:\n  int maximumGap(vector<int>& nums) {\n    if (nums.size() < 2)\n      return 0;\n\n    const int mini = *min_element(begin(nums), end(nums));\n    const int maxi = *max_element(begin(nums), end(nums));\n    if (mini == maxi)\n      return 0;\n\n    const int gap = ceil((maxi - mini) / (double)(nums.size() - 1));\n    const int bucketSize = (maxi - mini) / gap + 1;\n    vector<Bucket> buckets(bucketSize, {INT_MAX, INT_MIN});\n\n    for (const int num : nums) {\n      const int i = (num - mini) / gap;\n      buckets[i].min = min(buckets[i].min, num);\n      buckets[i].max = max(buckets[i].max, num);\n    }\n\n    int ans = 0;\n    int prevMax = mini;\n\n    for (const Bucket& bucket : buckets) {\n      if (bucket.min == INT_MAX)\n        continue;  // Empty bucket\n      ans = max(ans, bucket.min - prevMax);\n      prevMax = bucket.max;\n    }\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "widest-vertical-area-between-two-points-containing-no-points",
+    "maximum-consecutive-floors-without-special-floors"
+  ],
+  "hasPythonJudge": false
+}

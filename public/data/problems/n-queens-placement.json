@@ -1,0 +1,69 @@
+{
+  "id": 119,
+  "slug": "n-queens-placement",
+  "title": "N-Queens Placement",
+  "difficulty": "Hard",
+  "pattern": "intervals",
+  "topics": [
+    "backtracking",
+    "dataset"
+  ],
+  "statementMd": "The n-queens puzzle is the problem of placing n queens on an n x n chessboard such that no two queens attack each other. Given an integer n, return 1 if n queens can be placed on the board such that no two queens attack each other. Otherwise, return 0.",
+  "constraintsMd": "- 1 <= n <= 15",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a intervals to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, n: int) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"n\":1}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"n\":4}",
+      "expectedStdout": "1"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"n\":2}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"n\":3}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"n\":8}",
+      "expectedStdout": "1"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

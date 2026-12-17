@@ -1,0 +1,69 @@
+{
+  "id": 0,
+  "slug": "reverse-words-in-a-string",
+  "title": "Reverse Words in a String",
+  "difficulty": "Medium",
+  "pattern": "two-pointers",
+  "topics": [
+    "Two Pointers",
+    "String"
+  ],
+  "statementMd": "Given an input string `s`, reverse the order of the **words**.\n\nA **word** is defined as a sequence of non-space characters. The **words** in `s` will be separated by at least one space.\n\nReturn *a string of the words in reverse order concatenated by a single space.*\n\n**Note** that `s` may contain leading or trailing spaces or multiple spaces between two words. The returned string should only have a single space separating the words. Do not include any extra spaces.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** s = \"the sky is blue\"\n**Output:** \"blue is sky the\"\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** s = \"  hello world  \"\n**Output:** \"world hello\"\n**Explanation:** Your reversed string should not contain leading or trailing spaces.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** s = \"a good   example\"\n**Output:** \"example good a\"\n**Explanation:** You need to reduce multiple spaces between two words to a single space in the reversed string.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= s.length <= 104`\n\n- `s` contains English letters (upper-case and lower-case), digits, and spaces `' '`.\n\n- There is **at least one** word in `s`.\n\n \n\n**Follow-up: **If the string data type is mutable in your language, can you solve it **in-place** with `O(1)` extra space?",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a two pointers to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def reverseWords(self, s: str) -> str:\n    return ' '.join(reversed(s.split()))",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public String reverseWords(String s) {\n    StringBuilder sb = new StringBuilder(s).reverse(); // Reverse the whole string\n    reverseWords(sb, sb.length());                     // Reverse each word\n    return cleanSpaces(sb, sb.length());               // Clean up spaces\n  }\n\n  private void reverseWords(StringBuilder sb, int n) {\n    int i = 0;\n    int j = 0;\n\n    while (i < n) {\n      while (i < j || i < n && sb.charAt(i) == ' ') // Skip spaces\n        ++i;\n      while (j < i || j < n && sb.charAt(j) != ' ') // Skip non spaces\n        ++j;\n      reverse(sb, i, j - 1); // Reverse the word\n    }\n  }\n\n  // Trim leading, trailing, and middle spaces\n  private String cleanSpaces(StringBuilder sb, int n) {\n    int i = 0;\n    int j = 0;\n\n    while (j < n) {\n      while (j < n && sb.charAt(j) == ' ') // Skip spaces\n        ++j;\n      while (j < n && sb.charAt(j) != ' ') // Keep non spaces\n        sb.setCharAt(i++, sb.charAt(j++));\n      while (j < n && sb.charAt(j) == ' ') // Skip spaces\n        ++j;\n      if (j < n) // Keep only one space\n        sb.setCharAt(i++, ' ');\n    }\n\n    return sb.substring(0, i).toString();\n  }\n\n  private void reverse(StringBuilder sb, int l, int r) {\n    while (l < r) {\n      final char temp = sb.charAt(l);\n      sb.setCharAt(l++, sb.charAt(r));\n      sb.setCharAt(r--, temp);\n    }\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  string reverseWords(string s) {\n    reverse(begin(s), end(s));          // Reverse the whole string\n    reverseWords(s, s.length());        // Reverse each word\n    return cleanSpaces(s, s.length());  // Clean up spaces\n  }\n\n private:\n  void reverseWords(string& s, int n) {\n    int i = 0;\n    int j = 0;\n\n    while (i < n) {\n      while (i < j || i < n && s[i] == ' ')  // Skip spaces\n        ++i;\n      while (j < i || j < n && s[j] != ' ')  // Skip non spaces\n        ++j;\n      reverse(begin(s) + i, begin(s) + j);  // Reverse the word\n    }\n  }\n\n  // Trim leading, trailing, and middle spaces\n  string cleanSpaces(string& s, int n) {\n    int i = 0;\n    int j = 0;\n\n    while (j < n) {\n      while (j < n && s[j] == ' ')  // Skip spaces\n        ++j;\n      while (j < n && s[j] != ' ')  // Keep non spaces\n        s[i++] = s[j++];\n      while (j < n && s[j] == ' ')  // Skip spaces\n        ++j;\n      if (j < n)  // Keep only one space\n        s[i++] = ' ';\n    }\n\n    return s.substr(0, i);\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "reverse-words-in-a-string-ii"
+  ],
+  "hasPythonJudge": false
+}

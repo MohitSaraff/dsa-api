@@ -1,0 +1,71 @@
+{
+  "id": 0,
+  "slug": "design-log-storage-system",
+  "title": "Design Log Storage System",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Hash Table",
+    "String",
+    "Design",
+    "Ordered Set"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass LogSystem:\n  def __init__(self):\n    self.granularityToIndices = {'Year': 4, 'Month': 7, 'Day': 10,\n                                 'Hour': 13, 'Minute': 16, 'Second': 19}\n    self.idAndTimestamps = []\n\n  def put(self, id: int, timestamp: str) -> None:\n    self.idAndTimestamps.append((id, timestamp))\n\n  def retrieve(self, start: str, end: str, granularity: str) -> List[int]:\n    index = self.granularityToIndices[granularity]\n    s = start[:index]\n    e = end[:index]\n    return [id for id, timestamp in self.idAndTimestamps\n            if s <= timestamp[:index] <= e]",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class LogSystem {\n  public LogSystem() {\n    granularityToIndices.put(\"Year\", 4);\n    granularityToIndices.put(\"Month\", 7);\n    granularityToIndices.put(\"Day\", 10);\n    granularityToIndices.put(\"Hour\", 13);\n    granularityToIndices.put(\"Minute\", 16);\n    granularityToIndices.put(\"Second\", 19);\n  }\n\n  public void put(int id, String timestamp) {\n    idAndTimestamps.add(new Pair<>(id, timestamp));\n  }\n\n  public List<Integer> retrieve(String start, String end, String granularity) {\n    List<Integer> ans = new ArrayList<>();\n    final int index = granularityToIndices.get(granularity);\n    final String s = start.substring(0, index);\n    final String e = end.substring(0, index);\n\n    for (Pair<Integer, String> idAndTimestamp : idAndTimestamps) {\n      final String timestamp = idAndTimestamp.getValue();\n      final String t = timestamp.substring(0, index);\n      if (t.compareTo(s) >= 0 && t.compareTo(e) <= 0)\n        ans.add(idAndTimestamp.getKey());\n    }\n\n    return ans;\n  }\n\n  private Map<String, Integer> granularityToIndices = new HashMap<>();\n  private List<Pair<Integer, String>> idAndTimestamps = new ArrayList<>();\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class LogSystem {\n public:\n  void put(int id, string timestamp) {\n    idAndTimestamps.emplace_back(id, timestamp);\n  }\n\n  vector<int> retrieve(string start, string end, string granularity) {\n    vector<int> ans;\n    const int index = granularityToIndices.at(granularity);\n    const string s = start.substr(0, index);\n    const string e = end.substr(0, index);\n\n    for (const auto& [id, timestamp] : idAndTimestamps) {\n      const string& t = timestamp.substr(0, index);\n      if (s <= t && t <= e)\n        ans.push_back(id);\n    }\n\n    return ans;\n  }\n\n private:\n  const unordered_map<string, int> granularityToIndices{\n      {\"Year\", 4},  {\"Month\", 7},   {\"Day\", 10},\n      {\"Hour\", 13}, {\"Minute\", 16}, {\"Second\", 19}};\n  vector<pair<int, string>> idAndTimestamps;\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "design-in-memory-file-system"
+  ],
+  "hasPythonJudge": false
+}

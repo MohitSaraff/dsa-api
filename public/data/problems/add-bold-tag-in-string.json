@@ -1,0 +1,73 @@
+{
+  "id": 0,
+  "slug": "add-bold-tag-in-string",
+  "title": "Add Bold Tag in String",
+  "difficulty": "Medium",
+  "pattern": "tries",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "String",
+    "Trie",
+    "String Matching"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a tries to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def addBoldTag(self, s: str, words: List[str]) -> str:\n    n = len(s)\n    ans = []\n    # bold[i] := True if s[i] should be bolded\n    bold = [0] * n\n\n    boldEnd = -1  # s[i:boldEnd] should be bolded\n    for i in range(n):\n      for word in words:\n        if s[i:].startswith(word):\n          boldEnd = max(boldEnd, i + len(word))\n      bold[i] = boldEnd > i\n\n    # Construct the with bold tags\n    i = 0\n    while i < n:\n      if bold[i]:\n        j = i\n        while j < n and bold[j]:\n          j += 1\n        # s[i:j] should be bolded\n        ans.append('<b>' + s[i:j] + '</b>')\n        i = j\n      else:\n        ans.append(s[i])\n        i += 1\n\n    return ''.join(ans)",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public String addBoldTag(String s, String[] words) {\n    final int n = s.length();\n    StringBuilder sb = new StringBuilder();\n    // bold[i] := true if s[i] should be bolded\n    boolean[] bold = new boolean[n];\n\n    int boldEnd = -1; // s[i:boldEnd] should be bolded\n    for (int i = 0; i < n; ++i) {\n      for (final String word : words)\n        if (s.substring(i).startsWith(word))\n          boldEnd = Math.max(boldEnd, i + word.length());\n      bold[i] = boldEnd > i;\n    }\n\n    // Construct the string with bold tags\n    int i = 0;\n    while (i < n)\n      if (bold[i]) {\n        int j = i;\n        while (j < n && bold[j])\n          ++j;\n        // s[i..j) should be bolded\n        sb.append(\"<b>\").append(s.substring(i, j)).append(\"</b>\");\n        i = j;\n      } else {\n        sb.append(s.charAt(i++));\n      }\n\n    return sb.toString();\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  string addBoldTag(string s, vector<string>& words) {\n    const int n = s.length();\n    string ans;\n    // bold[i] := true if s[i] should be bolded\n    vector<bool> bold(n);\n\n    int boldEnd = -1;  // s[i:boldEnd] should be bolded\n    for (int i = 0; i < n; ++i) {\n      for (const string& word : words)\n        if (s.substr(i).find(word) == 0)  // StartsWith\n          boldEnd = max(boldEnd, i + static_cast<int>(word.length()));\n      bold[i] = boldEnd > i;\n    }\n\n    // Construct the string with bold tags\n    int i = 0;\n    while (i < n)\n      if (bold[i]) {\n        int j = i;\n        while (j < n && bold[j])\n          ++j;\n        // s[i:j] should be bolded\n        ans += \"<b>\" + s.substr(i, j - i) + \"</b>\";\n        i = j;\n      } else {\n        ans += s[i++];\n      }\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "merge-intervals",
+    "tag-validator"
+  ],
+  "hasPythonJudge": false
+}

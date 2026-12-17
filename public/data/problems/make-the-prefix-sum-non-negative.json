@@ -1,0 +1,45 @@
+{
+  "id": 0,
+  "slug": "make-the-prefix-sum-non-negative",
+  "title": "Make the Prefix Sum Non-negative",
+  "difficulty": "Medium",
+  "pattern": "heap-priority-queue",
+  "topics": [
+    "Array",
+    "Greedy",
+    "Heap (Priority Queue)"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "There will always be a way to make the prefix sum non-negative. How can we use that?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Loop over the array keeping the prefix sum. Whenever it goes negative, move the smallest number you have seen to the end."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "furthest-building-you-can-reach"
+  ],
+  "hasPythonJudge": false
+}

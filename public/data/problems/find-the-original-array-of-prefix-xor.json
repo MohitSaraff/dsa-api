@@ -1,0 +1,46 @@
+{
+  "id": 0,
+  "slug": "find-the-original-array-of-prefix-xor",
+  "title": "Find The Original Array of Prefix Xor",
+  "difficulty": "Medium",
+  "pattern": "bit-manipulation",
+  "topics": [
+    "Array",
+    "Bit Manipulation"
+  ],
+  "statementMd": "You are given an **integer** array `pref` of size `n`. Find and return *the array *`arr`* of size *`n`* that satisfies*:\n\n- `pref[i] = arr[0] ^ arr[1] ^ ... ^ arr[i]`.\n\nNote that `^` denotes the **bitwise-xor** operation.\n\nIt can be proven that the answer is **unique**.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** pref = [5,2,0,3,1]\n**Output:** [5,7,2,3,2]\n**Explanation:** From the array [5,7,2,3,2] we have the following:\n- pref[0] = 5.\n- pref[1] = 5 ^ 7 = 2.\n- pref[2] = 5 ^ 7 ^ 2 = 0.\n- pref[3] = 5 ^ 7 ^ 2 ^ 3 = 3.\n- pref[4] = 5 ^ 7 ^ 2 ^ 3 ^ 2 = 1.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** pref = [13]\n**Output:** [13]\n**Explanation:** We have pref[0] = arr[0] = 13.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= pref.length <= 105`\n\n- `0 <= pref[i] <= 106`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Consider the following equation: x ^ a = b. How can you find x?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Notice that arr[i] ^ pref[i-1] = pref[i]. This is the same as the previous equation."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "single-number-iii",
+    "count-triplets-that-can-form-two-arrays-of-equal-xor",
+    "decode-xored-array"
+  ],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,72 @@
+{
+  "id": 0,
+  "slug": "balanced-binary-tree",
+  "title": "Balanced Binary Tree",
+  "difficulty": "Easy",
+  "pattern": "trees",
+  "topics": [
+    "Tree",
+    "Depth-First Search",
+    "Binary Tree"
+  ],
+  "statementMd": "Given a binary tree, determine if it is **height-balanced**.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** root = [3,9,20,null,null,15,7]\n**Output:** true\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** root = [1,2,2,3,3,null,null,4,4]\n**Output:** false\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** root = []\n**Output:** true\n\n```\n\n \n\n**Constraints:**\n\n- The number of nodes in the tree is in the range `[0, 5000]`.\n\n- `-104 <= Node.val <= 104`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a trees to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def isBalanced(self, root: Optional[TreeNode]) -> bool:\n    if not root:\n      return True\n\n    def maxDepth(root: Optional[TreeNode]) -> int:\n      if not root:\n        return 0\n      return 1 + max(maxDepth(root.left), maxDepth(root.right))\n\n    return abs(maxDepth(root.left) - maxDepth(root.right)) <= 1 and \\\n        self.isBalanced(root.left) and self.isBalanced(root.right)",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public boolean isBalanced(TreeNode root) {\n    if (root == null)\n      return true;\n    return Math.abs(maxDepth(root.left) - maxDepth(root.right)) <= 1 &&\n           isBalanced(root.left) &&\n           isBalanced(root.right);\n  }\n\n  private int maxDepth(TreeNode root) {\n    if (root == null)\n      return 0;\n    return 1 + Math.max(maxDepth(root.left), maxDepth(root.right));\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  bool isBalanced(TreeNode* root) {\n    if (root == nullptr)\n      return true;\n    return abs(maxDepth(root->left) - maxDepth(root->right)) <= 1 &&\n           isBalanced(root->left) && isBalanced(root->right);\n  }\n\n private:\n  int maxDepth(TreeNode* root) {\n    if (root == nullptr)\n      return 0;\n    return 1 + max(maxDepth(root->left), maxDepth(root->right));\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "maximum-depth-of-binary-tree",
+    "k-th-largest-perfect-subtree-size-in-binary-tree",
+    "check-balanced-string"
+  ],
+  "hasPythonJudge": false
+}

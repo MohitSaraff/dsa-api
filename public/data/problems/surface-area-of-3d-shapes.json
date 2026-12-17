@@ -1,0 +1,69 @@
+{
+  "id": 0,
+  "slug": "surface-area-of-3d-shapes",
+  "title": "Surface Area of 3D Shapes",
+  "difficulty": "Easy",
+  "pattern": "math-geometry",
+  "topics": [
+    "Array",
+    "Math",
+    "Geometry",
+    "Matrix"
+  ],
+  "statementMd": "You are given an `n x n` `grid` where you have placed some `1 x 1 x 1` cubes. Each value `v = grid[i][j]` represents a tower of `v` cubes placed on top of cell `(i, j)`.\n\nAfter placing these cubes, you have decided to glue any directly adjacent cubes to each other, forming several irregular 3D shapes.\n\nReturn *the total surface area of the resulting shapes*.\n\n**Note:** The bottom face of each shape counts toward its surface area.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** grid = [[1,2],[3,4]]\n**Output:** 34\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** grid = [[1,1,1],[1,0,1],[1,1,1]]\n**Output:** 32\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** grid = [[2,2,2],[2,1,2],[2,2,2]]\n**Output:** 46\n\n```\n\n \n\n**Constraints:**\n\n- `n == grid.length == grid[i].length`\n\n- `1 <= n <= 50`\n\n- `0 <= grid[i][j] <= 50`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a math geometry to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def surfaceArea(self, grid: List[List[int]]) -> int:\n    ans = 0\n\n    for i in range(len(grid)):\n      for j in range(len(grid)):\n        if grid[i][j]:\n          ans += grid[i][j] * 4 + 2\n        if i > 0:\n          ans -= min(grid[i][j], grid[i - 1][j]) * 2\n        if j > 0:\n          ans -= min(grid[i][j], grid[i][j - 1]) * 2\n\n    return ans",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int surfaceArea(int[][] grid) {\n    int ans = 0;\n\n    for (int i = 0; i < grid.length; ++i)\n      for (int j = 0; j < grid.length; ++j) {\n        if (grid[i][j] > 0)\n          ans += grid[i][j] * 4 + 2;\n        if (i > 0)\n          ans -= Math.min(grid[i][j], grid[i - 1][j]) * 2;\n        if (j > 0)\n          ans -= Math.min(grid[i][j], grid[i][j - 1]) * 2;\n      }\n\n    return ans;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int surfaceArea(vector<vector<int>>& grid) {\n    int ans = 0;\n\n    for (int i = 0; i < grid.size(); ++i)\n      for (int j = 0; j < grid.size(); ++j) {\n        if (grid[i][j])\n          ans += grid[i][j] * 4 + 2;\n        if (i > 0)\n          ans -= min(grid[i][j], grid[i - 1][j]) * 2;\n        if (j > 0)\n          ans -= min(grid[i][j], grid[i][j - 1]) * 2;\n      }\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

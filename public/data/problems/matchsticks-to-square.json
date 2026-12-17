@@ -1,0 +1,104 @@
+{
+  "id": 689,
+  "slug": "matchsticks-to-square",
+  "title": "Matchsticks to Square",
+  "difficulty": "Medium",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Dynamic Programming",
+    "Backtracking",
+    "Bit Manipulation",
+    "Bitmask"
+  ],
+  "statementMd": "You are given an integer array `matchsticks` where `matchsticks[i]` is the length of the `ith` matchstick. You want to use **all the matchsticks** to make one square. You **should not break** any stick, but you can link them up, and each matchstick must be used **exactly one time**.\n\nReturn `true` if you can make this square and `false` otherwise.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** matchsticks = [1,1,2,2,2]\n**Output:** true\n**Explanation:** You can form a square with length 2, one side of the square came two sticks with length 1.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** matchsticks = [3,3,3,3,4]\n**Output:** false\n**Explanation:** You cannot find a way to form a square with all the matchsticks.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= matchsticks.length <= 15`\n\n- `1 <= matchsticks[i] <= 108`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Treat the matchsticks as an array. Can we split the array into 4 equal parts?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Every matchstick can belong to either of the 4 sides. We don't know which one. Maybe try out all options!"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "For every matchstick, we have to try out each of the 4 options i.e. which side it can belong to. We can make use of recursion for this."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n  def makesquare(self, matchsticks: List[int]) -> bool:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"nums1\":[1,3,5],\"nums2\":[2,4,6]}",
+      "expectedStdout": "[1,2,3,4,5,6]"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"nums1\":[1,2,3],\"nums2\":[]}",
+      "expectedStdout": "[1,2,3]"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"nums1\":[1,1,1],\"nums2\":[1,1,1]}",
+      "expectedStdout": "[1,1,1,1,1,1]"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"nums1\":[],\"nums2\":[1,2,3]}",
+      "expectedStdout": "[1,2,3]"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"nums1\":[5,5,5],\"nums2\":[1,2,3]}",
+      "expectedStdout": "[1,2,3,5,5,5]"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"nums1\":[1,3,5,7,9],\"nums2\":[2,4,6,8,10]}",
+      "expectedStdout": "[1,2,3,4,5,6,7,8,9,10]"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def makesquare(self, matchsticks: List[int]) -> bool:\n    if len(matchsticks) < 4:\n      return False\n\n    perimeter = sum(matchsticks)\n    if perimeter % 4 != 0:\n      return False\n\n    A = sorted(matchsticks)[::-1]\n\n    def dfs(selected: int, edges: List[int]) -> bool:\n      if selected == len(A):\n        return all(edge == edges[0] for edge in edges)\n\n      for i, edge in enumerate(edges):\n        if A[selected] > edge:\n          continue\n        edges[i] -= A[selected]\n        if dfs(selected + 1, edges):\n          return True\n        edges[i] += A[selected]\n\n      return False\n\n    return dfs(0, [perimeter // 4] * 4)",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public boolean makesquare(int[] matchsticks) {\n    if (matchsticks.length < 4)\n      return false;\n\n    final int perimeter = Arrays.stream(matchsticks).sum();\n    if (perimeter % 4 != 0)\n      return false;\n\n    int[] edges = new int[4];\n    Arrays.fill(edges, perimeter / 4);\n    Arrays.sort(edges); // can't do \"Arrays.sort(edges, (a, b) -> b - a);\" in Java\n    return dfs(matchsticks, matchsticks.length - 1, edges);\n  }\n\n  private boolean dfs(int[] matchsticks, int selected, int[] edges) {\n    if (selected == -1)\n      return Arrays.stream(edges).allMatch(edge -> edge == 0);\n\n    for (int i = 0; i < 4; ++i) {\n      if (matchsticks[selected] > edges[i])\n        continue;\n      edges[i] -= matchsticks[selected];\n      if (dfs(matchsticks, selected - 1, edges))\n        return true;\n      edges[i] += matchsticks[selected];\n    }\n\n    return false;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  bool makesquare(vector<int>& matchsticks) {\n    if (matchsticks.size() < 4)\n      return false;\n\n    const int perimeter = accumulate(begin(matchsticks), end(matchsticks), 0);\n    if (perimeter % 4 != 0)\n      return false;\n\n    sort(begin(matchsticks), end(matchsticks), greater<int>());\n    return dfs(matchsticks, 0, vector<int>(4, perimeter / 4));\n  }\n\n private:\n  bool dfs(const vector<int>& matchsticks, int selected, vector<int>&& edges) {\n    if (selected == matchsticks.size())\n      return all_of(begin(edges), end(edges),\n                    [](int edge) { return edge == 0; });\n\n    for (int i = 0; i < 4; ++i) {\n      if (matchsticks[selected] > edges[i])\n        continue;\n      edges[i] -= matchsticks[selected];\n      if (dfs(matchsticks, selected + 1, move(edges)))\n        return true;\n      edges[i] += matchsticks[selected];\n    }\n\n    return false;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "maximum-rows-covered-by-columns"
+  ],
+  "hasPythonJudge": false
+}

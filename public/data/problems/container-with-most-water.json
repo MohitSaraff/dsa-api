@@ -1,0 +1,204 @@
+{
+  "id": 17,
+  "slug": "container-with-most-water",
+  "title": "Container With Most Water",
+  "difficulty": "Medium",
+  "pattern": "two-pointers",
+  "topics": [
+    "Array",
+    "Two Pointers",
+    "Greedy"
+  ],
+  "statementMd": "# Container With Most Water\nGiven n non-negative integers a1, a2, ..., an, where each represents a point at coordinate (i, ai). n vertical lines are drawn such that the two endpoints of line i is at (i, ai) and (i, 0). Find two lines, which together with x-axis forms a container, such that the container contains the most water. Return the maximum area of water the container can contain.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "If you simulate the problem, it will be O(n^2) which is not efficient."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Try to use two-pointers. Set one pointer to the left and one to the right of the array. Always move the pointer that points to the lower line."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "How can you calculate the amount of water at each step?"
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, height: list) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 1,
+      "stdin": "{\"height\":[11]}",
+      "expectedStdout": "0"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 3,
+      "stdin": "{\"height\":[121]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"height\":[1,8,6,2,5,4,8,3,7]}",
+      "expectedStdout": "49"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"height\":[0,0,0,0,0]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"height\":[1,1,1,1,1,1,1,1,1,1]}",
+      "expectedStdout": "9"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"height\":[10,9,8,7,6,5,4,3,2,1]}",
+      "expectedStdout": "25"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"height\":[5,5,5,5,5]}",
+      "expectedStdout": "20"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"height\":[1,2,1]}",
+      "expectedStdout": "2"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"height\":[1,3,2,4,5,6,7,8,9,10]}",
+      "expectedStdout": "25"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"height\":[20,19,18,17,16,15,14,13,12,11]}",
+      "expectedStdout": "99"
+    },
+    {
+      "order": 16,
+      "stdin": "{\"height\":[4,3,2,1,4]}",
+      "expectedStdout": "16"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"height\":[1,2,3,4,5,4,3,2,1]}",
+      "expectedStdout": "12"
+    },
+    {
+      "order": 18,
+      "stdin": "{\"height\":[10,0,10]}",
+      "expectedStdout": "20"
+    },
+    {
+      "order": 19,
+      "stdin": "{\"height\":[5,10,5,10,5]}",
+      "expectedStdout": "20"
+    },
+    {
+      "order": 20,
+      "stdin": "{\"height\":[2,2,2,2,2,2]}",
+      "expectedStdout": "10"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"height\":[8,6,4,2,8,6,4,2]}",
+      "expectedStdout": "32"
+    },
+    {
+      "order": 22,
+      "stdin": "{\"height\":[15,14,13,12,11,10,9,8,7,6]}",
+      "expectedStdout": "56"
+    },
+    {
+      "order": 23,
+      "stdin": "{\"height\":[7,1,5,9,6,7,3]}",
+      "expectedStdout": "35"
+    },
+    {
+      "order": 24,
+      "stdin": "{\"height\":[1,1,1,1,1,1,1,1]}",
+      "expectedStdout": "7"
+    },
+    {
+      "order": 25,
+      "stdin": "{\"height\":[1,2,3,4,5,6,7,8,9,10,9,8,7,6,5,4,3,2,1]}",
+      "expectedStdout": "50"
+    },
+    {
+      "order": 26,
+      "stdin": "{\"height\":[0,1,0,1,0,1,0,1,0,1]}",
+      "expectedStdout": "8"
+    },
+    {
+      "order": 27,
+      "stdin": "{\"height\":[5,4,3,2,1,2,3,4,5]}",
+      "expectedStdout": "40"
+    },
+    {
+      "order": 28,
+      "stdin": "{\"height\":[9,8,7,6,5,4,3,2,1,2,3,4,5,6,7,8,9]}",
+      "expectedStdout": "144"
+    },
+    {
+      "order": 29,
+      "stdin": "{\"height\":[1,9,1,9,1,9,1,9,1,9]}",
+      "expectedStdout": "72"
+    },
+    {
+      "order": 30,
+      "stdin": "{\"height\":[3,2,1,4,5,6,7,8,9,10]}",
+      "expectedStdout": "27"
+    },
+    {
+      "order": 31,
+      "stdin": "{\"height\":[10,9,8,1,2,3,4,5,6,7]}",
+      "expectedStdout": "63"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def maxArea(self, height: List[int]) -> int:\n    ans = 0\n    l = 0\n    r = len(height) - 1\n\n    while l < r:\n      minHeight = min(height[l], height[r])\n      ans = max(ans, minHeight * (r - l))\n      if height[l] < height[r]:\n        l += 1\n      else:\n        r -= 1\n\n    return ans",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int maxArea(int[] height) {\n    int ans = 0;\n    int l = 0;\n    int r = height.length - 1;\n\n    while (l < r) {\n      final int minHeight = Math.min(height[l], height[r]);\n      ans = Math.max(ans, minHeight * (r - l));\n      if (height[l] < height[r])\n        ++l;\n      else\n        --r;\n    }\n\n    return ans;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int maxArea(vector<int>& height) {\n    int ans = 0;\n    int l = 0;\n    int r = height.size() - 1;\n\n    while (l < r) {\n      const int minHeight = min(height[l], height[r]);\n      ans = max(ans, minHeight * (r - l));\n      if (height[l] < height[r])\n        ++l;\n      else\n        --r;\n    }\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "trapping-rain-water",
+    "maximum-tastiness-of-candy-basket",
+    "house-robber-iv"
+  ],
+  "hasPythonJudge": true
+}

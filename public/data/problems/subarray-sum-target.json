@@ -1,0 +1,194 @@
+{
+  "id": 109,
+  "slug": "subarray-sum-target",
+  "title": "Subarray Sum Target",
+  "difficulty": "Easy",
+  "pattern": "sliding-window",
+  "topics": [
+    "arrays",
+    "dataset"
+  ],
+  "statementMd": "Given an array of integers `nums`, an integer `target`, and a window size `k`, return 1 if there exists a subarray of size `k` that sums up to the `target`, otherwise return 0.",
+  "constraintsMd": "- -10^9 ≤ target ≤ 10^9\n- -10^4 ≤ nums[i] ≤ 10^4\n- 1 ≤ nums.length ≤ 10^5\n- 1 ≤ k ≤ nums.length",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a sliding window to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, k: int, nums: list, target: int) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"k\":1,\"nums\":[5],\"target\":5}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"k\":5,\"nums\":[1,2,3,4,5],\"target\":15}",
+      "expectedStdout": "1"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"k\":2,\"nums\":[-1,1,-1,1],\"target\":0}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"k\":3,\"nums\":[0,0,0,0,0],\"target\":0}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"k\":1,\"nums\":[10,20,30],\"target\":20}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"k\":4,\"nums\":[-10,-20,-30,-40],\"target\":-100}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"k\":2,\"nums\":[10000,-10000,10000,-10000],\"target\":0}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"k\":10,\"nums\":[1,2,3,4,5,6,7,8,9,10],\"target\":55}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"k\":20,\"nums\":[1,2,3,4,5,6,7,8,9,10,1,2,3,4,5,6,7,8,9,10],\"target\":210}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"k\":1,\"nums\":[100,-100,100,-100],\"target\":100}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"k\":5,\"nums\":[-10,-20,-30,-40,-50,100],\"target\":-100}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"k\":3,\"nums\":[0,0,0,100,200,300],\"target\":0}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"k\":2,\"nums\":[1000,2000,3000,4000],\"target\":3000}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"k\":10,\"nums\":[5,5,5,5,5,5,5,5,5,5,5,5],\"target\":50}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"k\":4,\"nums\":[-1000,-2000,-3000,-4000,10000],\"target\":-6000}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"k\":6,\"nums\":[-1,1,-1,1,-1,1,-1,1,-1,1,-1,1],\"target\":0}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 16,
+      "stdin": "{\"k\":7,\"nums\":[10,20,30,40,50,60,70,80],\"target\":280}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"k\":3,\"nums\":[-5,-5,-5,-5,-5],\"target\":-15}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 18,
+      "stdin": "{\"k\":1,\"nums\":[10000],\"target\":10000}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 19,
+      "stdin": "{\"k\":5,\"nums\":[1,1,1,1,1,1,1,1,1,1],\"target\":5}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 20,
+      "stdin": "{\"k\":2,\"nums\":[0,0,0,0,0,0],\"target\":0}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"k\":9,\"nums\":[1,2,3,4,5,6,7,8,9,10],\"target\":45}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 22,
+      "stdin": "{\"k\":4,\"nums\":[-1000,-2000,3000,1000,2000],\"target\":0}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 23,
+      "stdin": "{\"k\":6,\"nums\":[10,-10,10,-10,10,-10,10,-10],\"target\":0}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 24,
+      "stdin": "{\"k\":8,\"nums\":[1,2,3,4,5,6,7,8,9],\"target\":36}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 25,
+      "stdin": "{\"k\":1,\"nums\":[-10000,10000,-10000,10000],\"target\":-10000}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 26,
+      "stdin": "{\"k\":3,\"nums\":[100,200,300,400,500],\"target\":900}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 27,
+      "stdin": "{\"k\":2,\"nums\":[-100,-200,-300,-400],\"target\":-500}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 28,
+      "stdin": "{\"k\":10,\"nums\":[10,20,30,40,50,60,70,80,90,100,110],\"target\":550}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 29,
+      "stdin": "{\"k\":5,\"nums\":[10000,10000,10000,10000,10000,10000],\"target\":50000}",
+      "expectedStdout": "1"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

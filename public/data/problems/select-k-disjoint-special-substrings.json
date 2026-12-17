@@ -1,0 +1,47 @@
+{
+  "id": 1185,
+  "slug": "select-k-disjoint-special-substrings",
+  "title": "Select K Disjoint Special Substrings",
+  "difficulty": "Medium",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Hash Table",
+    "String",
+    "Dynamic Programming",
+    "Greedy",
+    "Sorting"
+  ],
+  "statementMd": "Given a string `s` of length `n` and an integer `k`, determine whether it is possible to select `k` disjoint **special substrings**.\n\nA **special substring** is a substring where:\n\n- Any character present inside the substring should not appear outside it in the string.\n\n- The substring is not the entire string `s`.\n\n**Note** that all `k` substrings must be disjoint, meaning they cannot overlap.\n\nReturn `true` if it is possible to select `k` such disjoint special substrings; otherwise, return `false`.\n\n \n\n**Example 1:**\n\n**Input:** s = \"abcdbaefab\", k = 2\n\n**Output:** true\n\n**Explanation:**\n\n- We can select two disjoint special substrings: `\"cd\"` and `\"ef\"`.\n\n- `\"cd\"` contains the characters `'c'` and `'d'`, which do not appear elsewhere in `s`.\n\n- `\"ef\"` contains the characters `'e'` and `'f'`, which do not appear elsewhere in `s`.\n\n**Example 2:**\n\n**Input:** s = \"cdefdc\", k = 3\n\n**Output:** false\n\n**Explanation:**\n\nThere can be at most 2 disjoint special substrings: `\"e\"` and `\"f\"`. Since `k = 3`, the output is `false`.\n\n**Example 3:**\n\n**Input:** s = \"abeabe\", k = 0\n\n**Output:** true\n\n \n\n**Constraints:**\n\n- `2 <= n == s.length <= 5 * 104`\n\n- `0 <= k <= 26`\n\n- `s` consists only of lowercase English letters.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "There are at most 26 start points (which are the first occurrence of each letter) and at most 26 end points (which are the last occurrence of each letter) of the substring."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Starting from each character, build the smallest special substring interval containing it."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Use dynamic programming on the obtained intervals to check if it's possible to pick at least `k` disjoint intervals."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "find-longest-self-contained-substring"
+  ],
+  "hasPythonJudge": false
+}

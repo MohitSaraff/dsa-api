@@ -1,0 +1,105 @@
+{
+  "id": 748,
+  "slug": "split-array-with-same-average",
+  "title": "Split Array With Same Average",
+  "difficulty": "Hard",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Math",
+    "Dynamic Programming",
+    "Bit Manipulation",
+    "Bitmask"
+  ],
+  "statementMd": "You are given an integer array `nums`.\n\nYou should move each element of `nums` into one of the two arrays `A` and `B` such that `A` and `B` are non-empty, and `average(A) == average(B)`.\n\nReturn `true` if it is possible to achieve that and `false` otherwise.\n\n**Note** that for an array `arr`, `average(arr)` is the sum of all the elements of `arr` over the length of `arr`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** nums = [1,2,3,4,5,6,7,8]\n**Output:** true\n**Explanation:** We can split the array into [1,4,5,8] and [2,3,6,7], and both of them have an average of 4.5.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** nums = [3,1]\n**Output:** false\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= nums.length <= 30`\n\n- `0 <= nums[i] <= 104`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a dynamic programming to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n  def splitArraySameAverage(self, A: List[int]) -> bool:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"root\":{\"val\":3,\"left\":{\"val\":9,\"left\":null,\"right\":null},\"right\":{\"val\":20,\"left\":{\"val\":15,\"left\":null,\"right\":null},\"right\":{\"val\":7,\"left\":null,\"right\":null}}}}",
+      "expectedStdout": "[[9],[3,15],[20],[7]]"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"root\":{\"val\":1,\"left\":{\"val\":2,\"left\":{\"val\":4,\"left\":null,\"right\":null},\"right\":{\"val\":5,\"left\":null,\"right\":null}},\"right\":{\"val\":3,\"left\":null,\"right\":{\"val\":6,\"left\":null,\"right\":null}}}}",
+      "expectedStdout": "[[4],[2],[1,5,6],[3]]"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"root\":{\"val\":0}}",
+      "expectedStdout": "[[0]]"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"root\":null}",
+      "expectedStdout": "[]"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"root\":{\"val\":1,\"left\":null,\"right\":null}}",
+      "expectedStdout": "[[1]]"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"root\":{\"val\":1,\"left\":{\"val\":2,\"left\":null,\"right\":null},\"right\":null}}",
+      "expectedStdout": "[[1],[2]]"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def splitArraySameAverage(self, A: List[int]) -> bool:\n    n = len(A)\n    summ = sum(A)\n    if not any(i * summ % n == 0 for i in range(1, n // 2 + 1)):\n      return False\n\n    sums = [set() for _ in range(n // 2 + 1)]\n    sums[0].add(0)\n\n    for a in A:\n      for i in range(n // 2, 0, -1):\n        for val in sums[i - 1]:\n          sums[i].add(a + val)\n\n    for i in range(1, n // 2 + 1):\n      if i * summ % n == 0 and i * summ // n in sums[i]:\n        return True\n\n    return False",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public boolean splitArraySameAverage(int[] A) {\n    final int n = A.length;\n    final int sum = Arrays.stream(A).sum();\n    if (!isPossible(sum, n))\n      return false;\n\n    List<Set<Integer>> sums = new ArrayList<>();\n\n    for (int i = 0; i < n / 2 + 1; ++i)\n      sums.add(new HashSet<>());\n    sums.get(0).add(0);\n\n    for (final int a : A)\n      for (int i = n / 2; i > 0; --i)\n        for (final int num : sums.get(i - 1))\n          sums.get(i).add(a + num);\n\n    for (int i = 1; i < n / 2 + 1; ++i)\n      if (i * sum % n == 0 && sums.get(i).contains(i * sum / n))\n        return true;\n\n    return false;\n  }\n\n  private boolean isPossible(int sum, int n) {\n    for (int i = 1; i < n / 2 + 1; ++i)\n      if (i * sum % n == 0)\n        return true;\n    return false;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  bool splitArraySameAverage(vector<int>& A) {\n    const int n = A.size();\n    const int sum = accumulate(begin(A), end(A), 0);\n    if (!isPossible(sum, n))\n      return false;\n\n    vector<unordered_set<int>> sums(n / 2 + 1);\n    sums[0].insert(0);\n\n    for (const int a : A)\n      for (int i = n / 2; i > 0; --i)\n        for (const int num : sums[i - 1])\n          sums[i].insert(a + num);\n\n    for (int i = 1; i < n / 2 + 1; ++i)\n      if (i * sum % n == 0 && sums[i].count(i * sum / n))\n        return true;\n\n    return false;\n  }\n\n private:\n  bool isPossible(int sum, int n) {\n    for (int i = 1; i < n / 2 + 1; ++i)\n      if (i * sum % n == 0)\n        return true;\n    return false;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "partition-array-into-two-arrays-to-minimize-sum-difference",
+    "minimum-average-difference"
+  ],
+  "hasPythonJudge": false
+}

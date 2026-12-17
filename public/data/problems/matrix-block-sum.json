@@ -1,0 +1,47 @@
+{
+  "id": 0,
+  "slug": "matrix-block-sum",
+  "title": "Matrix Block Sum",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Matrix",
+    "Prefix Sum"
+  ],
+  "statementMd": "Given a `m x n` matrix `mat` and an integer `k`, return *a matrix* `answer` *where each* `answer[i][j]` *is the sum of all elements* `mat[r][c]` *for*:\n\n- `i - k <= r <= i + k,`\n\n- `j - k <= c <= j + k`, and\n\n- `(r, c)` is a valid position in the matrix.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** mat = [[1,2,3],[4,5,6],[7,8,9]], k = 1\n**Output:** [[12,21,16],[27,45,33],[24,39,28]]\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** mat = [[1,2,3],[4,5,6],[7,8,9]], k = 2\n**Output:** [[45,45,45],[45,45,45],[45,45,45]]\n\n```\n\n \n\n**Constraints:**\n\n- `m == mat.length`\n\n- `n == mat[i].length`\n\n- `1 <= m, n, k <= 100`\n\n- `1 <= mat[i][j] <= 100`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "How to calculate the required sum for a cell (i,j) fast ?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Use the concept of cumulative sum array."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Create a cumulative sum matrix where dp[i][j] is the sum of all cells in the rectangle from (0,0) to (i,j), use inclusion-exclusion idea."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "stamping-the-grid",
+    "maximum-sum-of-an-hourglass",
+    "design-neighbor-sum-service"
+  ],
+  "hasPythonJudge": false
+}

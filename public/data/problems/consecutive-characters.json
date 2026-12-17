@@ -1,0 +1,48 @@
+{
+  "id": 0,
+  "slug": "consecutive-characters",
+  "title": "Consecutive Characters",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "String"
+  ],
+  "statementMd": "The **power** of the string is the maximum length of a non-empty substring that contains only one unique character.\n\nGiven a string `s`, return *the **power** of* `s`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** s = \"leetcode\"\n**Output:** 2\n**Explanation:** The substring \"ee\" is of length 2 with the character 'e' only.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** s = \"abbcccddddeeeeedcba\"\n**Output:** 5\n**Explanation:** The substring \"eeeee\" is of length 5 with the character 'e' only.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= s.length <= 500`\n\n- `s` consists of only lowercase English letters.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Keep an array power where power[i] is the maximum power of the i-th character."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "The answer is max(power[i])."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "max-consecutive-ones",
+    "longest-continuous-increasing-subsequence",
+    "check-if-an-array-is-consecutive",
+    "count-number-of-homogenous-substrings",
+    "longest-substring-of-one-repeating-character",
+    "minimum-number-of-chairs-in-a-waiting-room"
+  ],
+  "hasPythonJudge": false
+}

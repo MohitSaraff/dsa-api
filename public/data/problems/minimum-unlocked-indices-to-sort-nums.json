@@ -1,0 +1,42 @@
+{
+  "id": 0,
+  "slug": "minimum-unlocked-indices-to-sort-nums",
+  "title": "Minimum Unlocked Indices to Sort Nums",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Hash Table"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "All positions between the first 2 and the last 1 should be unlocked."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "All positions between the first 3 and the last 2 should be unlocked."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "If the position of the first 3 is less than the position of the last 1, the answer is -1."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

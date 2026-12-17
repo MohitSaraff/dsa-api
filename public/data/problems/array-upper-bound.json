@@ -1,0 +1,43 @@
+{
+  "id": 0,
+  "slug": "array-upper-bound",
+  "title": "Array Upper Bound",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Inside the Array.prototype.upperBound function you have access to the \"this\" keyword. You can access array elements, values, and methods. For example \"this[0]\", \"this[1]\", \"this.length\", \"this.map()\", etc."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "The most efficient way to solve this problem is with binary search."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Choose the middle element and check if it's less than or equal to the goal value. If so, you can rule out the left side of the array."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "array-prototype-last",
+    "group-by",
+    "snail-traversal"
+  ],
+  "hasPythonJudge": false
+}

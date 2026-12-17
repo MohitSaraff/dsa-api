@@ -1,0 +1,64 @@
+{
+  "id": 0,
+  "slug": "robot-room-cleaner",
+  "title": "Robot Room Cleaner",
+  "difficulty": "Hard",
+  "pattern": "backtracking",
+  "topics": [
+    "Backtracking",
+    "Interactive"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a backtracking to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "/**\n * // This is the robot's control interface.\n * // You should not implement it, or speculate about its implementation\n * interface Robot {\n *   // Returns true if the cell in front is open and robot moves into the cell.\n *   // Returns false if the cell in front is blocked and robot stays in the current cell.\n *   public boolean move();\n *\n *   // Robot will stay in the same cell after calling turnLeft/turnRight.\n *   // Each turn will be 90 degrees.\n *   public void turnLeft();\n *   public void turnRight();\n *\n *   // Clean the current cell.\n *   public void clean();\n * }\n */\n\nclass Solution {\n  public void cleanRoom(Robot robot) {\n    dfs(robot, 0, 0, 0, new HashSet<>());\n  }\n\n  private static final int[] dirs = {0, 1, 0, -1, 0};\n\n  private void dfs(Robot robot, int d, int i, int j, Set<Pair<Integer, Integer>> seen) {\n    seen.add(new Pair<>(i, j));\n    robot.clean();\n\n    // Explore clockwise: 0: ^, 1: >, 2: v, 3: <\n    // The order is important since the idea is always turn right\n    for (int k = 0; k < 4; ++k) {\n      final int newD = (d + k) % 4;\n      final int x = i + dirs[newD];\n      final int y = j + dirs[newD + 1];\n      if (!seen.contains(new Pair<>(x, y)) && robot.move()) {\n        dfs(robot, newD, x, y, seen);\n        // Go back to the previous cell\n        robot.turnRight();\n        robot.turnRight();\n        robot.move();\n        // Go back to the original direction\n        robot.turnRight();\n        robot.turnRight();\n      }\n      robot.turnRight(); // Always turn the robot clockwise\n    }\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "/**\n * // This is the robot's control interface.\n * // You should not implement it, or speculate about its implementation\n * class Robot {\n *  public:\n *   // Returns true if the cell in front is open and robot moves into the cell.\n *   // Returns false if the cell in front is blocked and robot stays in the\n *   // Current cell. bool move();\n *\n *   // Robot will stay in the same cell after calling turnLeft/turnRight.\n *   // Each turn will be 90 degrees.\n *   void turnLeft();\n *   void turnRight();\n *\n *   // Clean the current cell.\n *   void clean();\n * };\n */\n\nclass Solution {\n public:\n  void cleanRoom(Robot& robot) {\n    dfs(robot, 0, 0, 0, unordered_set<pair<int, int>, pairHash>());\n  }\n\n private:\n  const vector<int> dirs{0, 1, 0, -1, 0};\n\n  struct pairHash {\n    size_t operator()(const pair<int, int>& p) const {\n      return p.first ^ p.second;\n    }\n  };\n\n  void dfs(Robot& robot, int i, int j, int d,\n           unordered_set<pair<int, int>, pairHash>&& seen) {\n    seen.insert({i, j});\n    robot.clean();\n\n    // Explore clockwise: 0: ^, 1: >, 2: v, 3: <\n    // The order is important since the idea is always turn right\n    for (int k = 0; k < 4; ++k) {\n      const int newD = (d + k) % 4;\n      const int x = i + dirs[newD];\n      const int y = j + dirs[newD + 1];\n      if (!seen.count({x, y}) && robot.move()) {\n        dfs(robot, x, y, newD, move(seen));\n        // Go back to the previous cell\n        robot.turnRight();\n        robot.turnRight();\n        robot.move();\n        // Go back to the original direction\n        robot.turnRight();\n        robot.turnRight();\n      }\n      robot.turnRight();  // Always turn the robot clockwise\n    }\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "walls-and-gates",
+    "shortest-path-in-a-hidden-grid",
+    "minimum-path-cost-in-a-hidden-grid",
+    "number-of-spaces-cleaning-robot-cleaned"
+  ],
+  "hasPythonJudge": false
+}

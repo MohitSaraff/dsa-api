@@ -1,0 +1,72 @@
+{
+  "id": 0,
+  "slug": "kth-smallest-element-in-a-bst",
+  "title": "Kth Smallest Element in a BST",
+  "difficulty": "Medium",
+  "pattern": "binary-search",
+  "topics": [
+    "Tree",
+    "Depth-First Search",
+    "Binary Search Tree",
+    "Binary Tree"
+  ],
+  "statementMd": "Given the `root` of a binary search tree, and an integer `k`, return *the* `kth` *smallest value (**1-indexed**) of all the values of the nodes in the tree*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** root = [3,1,4,null,2], k = 1\n**Output:** 1\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** root = [5,3,6,2,4,null,null,1], k = 3\n**Output:** 3\n\n```\n\n \n\n**Constraints:**\n\n- The number of nodes in the tree is `n`.\n\n- `1 <= k <= n <= 104`\n\n- `0 <= Node.val <= 104`\n\n \n\n**Follow up:** If the BST is modified often (i.e., we can do insert and delete operations) and you need to find the kth smallest frequently, how would you optimize?",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Try to utilize the property of a BST."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Try in-order traversal. (Credits to @chan13)"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "What if you could modify the BST node's structure?"
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def kthSmallest(self, root: Optional[TreeNode], k: int) -> int:\n    def countNodes(root: Optional[TreeNode]) -> int:\n      if not root:\n        return 0\n      return 1 + countNodes(root.left) + countNodes(root.right)\n\n    leftCount = countNodes(root.left)\n\n    if leftCount == k - 1:\n      return root.val\n    if leftCount >= k:\n      return self.kthSmallest(root.left, k)\n    return self.kthSmallest(root.right, k - 1 - leftCount)  # LeftCount < k",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int kthSmallest(TreeNode root, int k) {\n    final int leftCount = countNodes(root.left);\n\n    if (leftCount == k - 1)\n      return root.val;\n    if (leftCount >= k)\n      return kthSmallest(root.left, k);\n    return kthSmallest(root.right, k - 1 - leftCount); // LeftCount < k\n  }\n\n  private int countNodes(TreeNode root) {\n    if (root == null)\n      return 0;\n    return 1 + countNodes(root.left) + countNodes(root.right);\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int kthSmallest(TreeNode* root, int k) {\n    const int leftCount = countNodes(root->left);\n\n    if (leftCount == k - 1)\n      return root->val;\n    if (leftCount >= k)\n      return kthSmallest(root->left, k);\n    return kthSmallest(root->right, k - 1 - leftCount);  // LeftCount < k\n  }\n\n private:\n  int countNodes(TreeNode* root) {\n    if (root == nullptr)\n      return 0;\n    return 1 + countNodes(root->left) + countNodes(root->right);\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "binary-tree-inorder-traversal",
+    "second-minimum-node-in-a-binary-tree"
+  ],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,42 @@
+{
+  "id": 0,
+  "slug": "lucky-numbers-in-a-matrix",
+  "title": "Lucky Numbers in a Matrix",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Matrix"
+  ],
+  "statementMd": "Given an `m x n` matrix of **distinct **numbers, return *all **lucky numbers** in the matrix in **any **order*.\n\nA **lucky number** is an element of the matrix such that it is the minimum element in its row and maximum in its column.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** matrix = [[3,7,8],[9,11,13],[15,16,17]]\n**Output:** [15]\n**Explanation:** 15 is the only lucky number since it is the minimum in its row and the maximum in its column.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** matrix = [[1,10,4,2],[9,3,8,7],[15,16,17,12]]\n**Output:** [12]\n**Explanation:** 12 is the only lucky number since it is the minimum in its row and the maximum in its column.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** matrix = [[7,8],[1,2]]\n**Output:** [7]\n**Explanation:** 7 is the only lucky number since it is the minimum in its row and the maximum in its column.\n\n```\n\n \n\n**Constraints:**\n\n- `m == mat.length`\n\n- `n == mat[i].length`\n\n- `1 <= n, m <= 50`\n\n- `1 <= matrix[i][j] <= 105`.\n\n- All elements in the matrix are distinct.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Find out and save the minimum of each row and maximum of each column in two lists."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Then scan through the whole matrix to identify the elements that satisfy the criteria."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,48 @@
+{
+  "id": 0,
+  "slug": "split-with-minimum-sum",
+  "title": "Split With Minimum Sum",
+  "difficulty": "Easy",
+  "pattern": "greedy",
+  "topics": [
+    "Math",
+    "Greedy",
+    "Sorting"
+  ],
+  "statementMd": "Given a positive integer `num`, split it into two non-negative integers `num1` and `num2` such that:\n\n- The concatenation of `num1` and `num2` is a permutation of `num`.\n\n- In other words, the sum of the number of occurrences of each digit in `num1` and `num2` is equal to the number of occurrences of that digit in `num`.\n\n- `num1` and `num2` can contain leading zeros.\n\nReturn *the **minimum** possible sum of* `num1` *and* `num2`.\n\n**Notes:**\n\n- It is guaranteed that `num` does not contain any leading zeros.\n\n- The order of occurrence of the digits in `num1` and `num2` may differ from the order of occurrence of `num`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** num = 4325\n**Output:** 59\n**Explanation:** We can split 4325 so that `num1` is 24 and `num2` is 35, giving a sum of 59. We can prove that 59 is indeed the minimal possible sum.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** num = 687\n**Output:** 75\n**Explanation:** We can split 687 so that `num1` is 68 and `num2` is 7, which would give an optimal sum of 75.\n\n```\n\n \n\n**Constraints:**\n\n- `10 <= num <= 109`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Sort the digits of num in non decreasing order."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Assign digits to num1 and num2 alternatively."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "partition-equal-subset-sum",
+    "minimum-cost-to-move-chips-to-the-same-position",
+    "partition-array-into-two-arrays-to-minimize-sum-difference",
+    "minimum-sum-of-values-by-dividing-array"
+  ],
+  "hasPythonJudge": false
+}

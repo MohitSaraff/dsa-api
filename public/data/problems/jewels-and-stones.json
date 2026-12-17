@@ -1,0 +1,67 @@
+{
+  "id": 0,
+  "slug": "jewels-and-stones",
+  "title": "Jewels and Stones",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Hash Table",
+    "String"
+  ],
+  "statementMd": "You're given strings `jewels` representing the types of stones that are jewels, and `stones` representing the stones you have. Each character in `stones` is a type of stone you have. You want to know how many of the stones you have are also jewels.\n\nLetters are case sensitive, so `\"a\"` is considered a different type of stone from `\"A\"`.\n\n \n\n**Example 1:**\n\n```\n**Input:** jewels = \"aA\", stones = \"aAAbbbb\"\n**Output:** 3\n\n```\n**Example 2:**\n\n```\n**Input:** jewels = \"z\", stones = \"ZZ\"\n**Output:** 0\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= jewels.length, stones.length <= 50`\n\n- `jewels` and `stones` consist of only English letters.\n\n- All the characters of `jewels` are **unique**.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "For each stone, check if it is a jewel."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def numJewelsInStones(self, J: str, S: str) -> int:\n    jewels = set(J)\n    return sum(s in jewels for s in S)",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int numJewelsInStones(String J, String S) {\n    int ans = 0;\n    Set<Character> jewels = new HashSet<>();\n\n    for (char j : J.toCharArray())\n      jewels.add(j);\n\n    for (final char s : S.toCharArray())\n      if (jewels.contains(s))\n        ++ans;\n\n    return ans;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int numJewelsInStones(string J, string S) {\n    int ans = 0;\n    unordered_set<char> jewels(begin(J), end(J));\n\n    for (const char s : S)\n      if (jewels.count(s))\n        ++ans;\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

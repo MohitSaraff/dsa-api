@@ -1,0 +1,58 @@
+{
+  "id": 214,
+  "slug": "longest-path-in-a-weighted-dag",
+  "title": "Longest Path in a Weighted DAG",
+  "difficulty": "Medium",
+  "pattern": "graphs",
+  "topics": [
+    "dataset",
+    "graphs"
+  ],
+  "statementMd": "Given a weighted directed acyclic graph (DAG) represented by an adjacency list `graph` and a starting node `start`, find the length of the longest path from the `start` node to any other reachable node in the graph. The graph is represented as a dictionary where keys are nodes and values are lists of tuples, where each tuple represents an edge (neighbor, weight). Return -1 if the graph is empty.",
+  "constraintsMd": "- The graph can have up to 10 nodes.\n- Edge weights are non-negative integers.\n- Node names are represented by uppercase letters.\n- The graph is a directed acyclic graph (DAG).",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a graphs to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, graph: dict, start: str) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [
+    {
+      "order": 3,
+      "stdin": "{\"graph\":{\"A\":[]},\"start\":\"A\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"graph\":{},\"start\":\"A\"}",
+      "expectedStdout": "-1"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"graph\":{},\"start\":\"Z\"}",
+      "expectedStdout": "-1"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

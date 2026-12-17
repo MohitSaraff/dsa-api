@@ -1,0 +1,44 @@
+{
+  "id": 0,
+  "slug": "maximum-binary-string-after-change",
+  "title": "Maximum Binary String After Change",
+  "difficulty": "Medium",
+  "pattern": "greedy",
+  "topics": [
+    "String",
+    "Greedy"
+  ],
+  "statementMd": "You are given a binary string `binary` consisting of only `0`'s or `1`'s. You can apply each of the following operations any number of times:\n\n- Operation 1: If the number contains the substring `\"00\"`, you can replace it with `\"10\"`.\n\n- For example, `\"00010\" -> \"10010`\"\n\n- Operation 2: If the number contains the substring `\"10\"`, you can replace it with `\"01\"`.\n\n- For example, `\"00010\" -> \"00001\"`\n\n*Return the **maximum binary string** you can obtain after any number of operations. Binary string `x` is greater than binary string `y` if `x`'s decimal representation is greater than `y`'s decimal representation.*\n\n \n\n**Example 1:**\n\n```\n\n**Input:** binary = \"000110\"\n**Output:** \"111011\"\n**Explanation:** A valid transformation sequence can be:\n\"000110\" -> \"000101\"\n\"000101\" -> \"100101\"\n\"100101\" -> \"110101\"\n\"110101\" -> \"110011\"\n\"110011\" -> \"111011\"\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** binary = \"01\"\n**Output:** \"01\"\n**Explanation:** \"01\" cannot be transformed any further.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= binary.length <= 105`\n\n- `binary` consist of `'0'` and `'1'`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Note that with the operations, you can always make the string only contain at most 1 zero."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a greedy to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "longest-binary-subsequence-less-than-or-equal-to-k"
+  ],
+  "hasPythonJudge": false
+}

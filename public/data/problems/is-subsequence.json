@@ -1,0 +1,97 @@
+{
+  "id": 671,
+  "slug": "is-subsequence",
+  "title": "Is Subsequence",
+  "difficulty": "Easy",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Two Pointers",
+    "String",
+    "Dynamic Programming"
+  ],
+  "statementMd": "Given two strings `s` and `t`, return `true`* if *`s`* is a **subsequence** of *`t`*, or *`false`* otherwise*.\n\nA **subsequence** of a string is a new string that is formed from the original string by deleting some (can be none) of the characters without disturbing the relative positions of the remaining characters. (i.e., `\"ace\"` is a subsequence of `\"abcde\"` while `\"aec\"` is not).\n\n \n\n**Example 1:**\n\n```\n**Input:** s = \"abc\", t = \"ahbgdc\"\n**Output:** true\n\n```\n**Example 2:**\n\n```\n**Input:** s = \"axc\", t = \"ahbgdc\"\n**Output:** false\n\n```\n\n \n\n**Constraints:**\n\n- `0 <= s.length <= 100`\n\n- `0 <= t.length <= 104`\n\n- `s` and `t` consist only of lowercase English letters.\n\n \n\n**Follow up:** Suppose there are lots of incoming `s`, say `s1, s2, ..., sk` where `k >= 109`, and you want to check one by one to see if `t` has its subsequence. In this scenario, how would you change your code?",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a dynamic programming to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"seq1\":\"abcde\",\"seq2\":\"ace\"}",
+      "expectedStdout": "3"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"seq1\":\"abc\",\"seq2\":\"def\"}",
+      "expectedStdout": "0"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"seq1\":\"abcdefghijklmnopqrstuvwxyz\",\"seq2\":\"abcdefghijklmnopqrstuvwxyz\"}",
+      "expectedStdout": "26"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"seq1\":\"\",\"seq2\":\"abc\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"seq1\":\"a\",\"seq2\":\"a\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"seq1\":\"abcdefghij\",\"seq2\":\"jihgfedcba\"}",
+      "expectedStdout": "1"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public boolean isSubsequence(String s, String t) {\n    if (s.isEmpty())\n      return true;\n\n    int i = 0;\n    for (final char c : t.toCharArray())\n      if (s.charAt(i) == c && ++i == s.length())\n        return true;\n\n    return false;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  bool isSubsequence(string s, string t) {\n    if (s.empty())\n      return true;\n\n    int i = 0;\n    for (const char c : t)\n      if (s[i] == c && ++i == s.length())\n        return true;\n\n    return false;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "number-of-matching-subsequences",
+    "shortest-way-to-form-string",
+    "append-characters-to-string-to-make-subsequence",
+    "make-string-a-subsequence-using-cyclic-increments"
+  ],
+  "hasPythonJudge": false
+}

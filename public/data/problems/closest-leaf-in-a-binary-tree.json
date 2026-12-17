@@ -1,0 +1,61 @@
+{
+  "id": 0,
+  "slug": "closest-leaf-in-a-binary-tree",
+  "title": "Closest Leaf in a Binary Tree",
+  "difficulty": "Medium",
+  "pattern": "trees",
+  "topics": [
+    "Tree",
+    "Depth-First Search",
+    "Breadth-First Search",
+    "Binary Tree"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Convert the tree to a general graph, and do a breadth-first search.  Alternatively, find the closest leaf for every node on the path from root to target."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a trees to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int findClosestLeaf(TreeNode root, int k) {\n    ans = -1;\n    minDist = 1000;\n    // {node: distance to TreeNode(k)}\n    Map<TreeNode, Integer> nodeToDist = new HashMap<>();\n\n    getDists(root, k, nodeToDist);\n    getClosestLeaf(root, 0, nodeToDist);\n\n    return ans;\n  }\n\n  private int ans;\n  private int minDist;\n\n  private void getDists(TreeNode root, int k, Map<TreeNode, Integer> nodeToDist) {\n    if (root == null)\n      return;\n    if (root.val == k) {\n      nodeToDist.put(root, 0);\n      return;\n    }\n\n    getDists(root.left, k, nodeToDist);\n    if (nodeToDist.containsKey(root.left)) {\n      // The TreeNode(k) is in the left subtree\n      nodeToDist.put(root, nodeToDist.get(root.left) + 1);\n      return;\n    }\n\n    getDists(root.right, k, nodeToDist);\n    if (nodeToDist.containsKey(root.right))\n      // The TreeNode(k) is in the right subtree\n      nodeToDist.put(root, nodeToDist.get(root.right) + 1);\n  }\n\n  private void getClosestLeaf(TreeNode root, int dist, Map<TreeNode, Integer> nodeToDist) {\n    if (root == null)\n      return;\n    if (nodeToDist.containsKey(root))\n      dist = nodeToDist.get(root);\n    if (root.left == null && root.right == null) {\n      if (dist < minDist) {\n        minDist = dist;\n        ans = root.val;\n      }\n      return;\n    }\n\n    getClosestLeaf(root.left, dist + 1, nodeToDist);\n    getClosestLeaf(root.right, dist + 1, nodeToDist);\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int findClosestLeaf(TreeNode* root, int k) {\n    int ans = -1;\n    int minDist = 1000;\n    // {node: distance to TreeNode(k)}\n    unordered_map<TreeNode*, int> nodeToDist;\n\n    getDists(root, k, nodeToDist);\n    getClosestLeaf(root, 0, nodeToDist, minDist, ans);\n\n    return ans;\n  }\n\n private:\n  void getDists(TreeNode* root, int k,\n                unordered_map<TreeNode*, int>& nodeToDist) {\n    if (root == nullptr)\n      return;\n    if (root->val == k) {\n      nodeToDist[root] = 0;\n      return;\n    }\n\n    getDists(root->left, k, nodeToDist);\n    if (nodeToDist.count(root->left)) {\n      // The TreeNode(k) is in the left subtree\n      nodeToDist[root] = nodeToDist[root->left] + 1;\n      return;\n    }\n\n    getDists(root->right, k, nodeToDist);\n    if (nodeToDist.count(root->right))\n      // The TreeNode(k) is in the right subtree\n      nodeToDist[root] = nodeToDist[root->right] + 1;\n  }\n\n  void getClosestLeaf(TreeNode* root, int dist,\n                      unordered_map<TreeNode*, int>& nodeToDist, int& minDist,\n                      int& ans) {\n    if (root == nullptr)\n      return;\n    if (nodeToDist.count(root))\n      dist = nodeToDist[root];\n    if (root->left == nullptr && root->right == nullptr) {  // Is leaf\n      if (dist < minDist) {\n        minDist = dist;\n        ans = root->val;\n      }\n      return;\n    }\n\n    getClosestLeaf(root->left, dist + 1, nodeToDist, minDist, ans);\n    getClosestLeaf(root->right, dist + 1, nodeToDist, minDist, ans);\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,45 @@
+{
+  "id": 0,
+  "slug": "divide-chocolate",
+  "title": "Divide Chocolate",
+  "difficulty": "Hard",
+  "pattern": "binary-search",
+  "topics": [
+    "Array",
+    "Binary Search"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "After dividing the array into K+1 sub-arrays, you will pick the sub-array with the minimum sum."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Divide the sub-array into K+1 sub-arrays such that the minimum sub-array sum is as maximum as possible."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Use binary search with greedy check."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "split-array-largest-sum",
+    "capacity-to-ship-packages-within-d-days"
+  ],
+  "hasPythonJudge": false
+}

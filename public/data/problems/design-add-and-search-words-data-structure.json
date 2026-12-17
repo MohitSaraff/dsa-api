@@ -1,0 +1,76 @@
+{
+  "id": 0,
+  "slug": "design-add-and-search-words-data-structure",
+  "title": "Design Add and Search Words Data Structure",
+  "difficulty": "Medium",
+  "pattern": "tries",
+  "topics": [
+    "String",
+    "Depth-First Search",
+    "Design",
+    "Trie"
+  ],
+  "statementMd": "Design a data structure that supports adding new words and finding if a string matches any previously added string.\n\nImplement the `WordDictionary` class:\n\n- `WordDictionary()` Initializes the object.\n\n- `void addWord(word)` Adds `word` to the data structure, it can be matched later.\n\n- `bool search(word)` Returns `true` if there is any string in the data structure that matches `word` or `false` otherwise. `word` may contain dots `'.'` where dots can be matched with any letter.\n\n \n\n**Example:**\n\n```\n\n**Input**\n[\"WordDictionary\",\"addWord\",\"addWord\",\"addWord\",\"search\",\"search\",\"search\",\"search\"]\n[[],[\"bad\"],[\"dad\"],[\"mad\"],[\"pad\"],[\"bad\"],[\".ad\"],[\"b..\"]]\n**Output**\n[null,null,null,null,false,true,true,true]\n\n**Explanation**\nWordDictionary wordDictionary = new WordDictionary();\nwordDictionary.addWord(\"bad\");\nwordDictionary.addWord(\"dad\");\nwordDictionary.addWord(\"mad\");\nwordDictionary.search(\"pad\"); // return False\nwordDictionary.search(\"bad\"); // return True\nwordDictionary.search(\".ad\"); // return True\nwordDictionary.search(\"b..\"); // return True\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= word.length <= 25`\n\n- `word` in `addWord` consists of lowercase English letters.\n\n- `word` in `search` consist of `'.'` or lowercase English letters.\n\n- There will be at most `2` dots in `word` for `search` queries.\n\n- At most `104` calls will be made to `addWord` and `search`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "You should be familiar with how a Trie works. If not, please work on this problem: Implement Trie (Prefix Tree) first."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a tries to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass TrieNode:\n  def __init__(self):\n    self.children: Dict[str, TrieNode] = defaultdict(TrieNode)\n    self.isWord = False\n\n\nclass WordDictionary:\n  def __init__(self):\n    self.root = TrieNode()\n\n  def addWord(self, word: str) -> None:\n    node: TrieNode = self.root\n    for c in word:\n      if c not in node.children:\n        node.children[c] = TrieNode()\n      node = node.children[c]\n    node.isWord = True\n\n  def search(self, word: str) -> bool:\n    return self._dfs(word, 0, self.root)\n\n  def _dfs(self, word: str, s: int, node: TrieNode) -> bool:\n    if s == len(word):\n      return node.isWord\n    if word[s] != '.':\n      next: TrieNode = node.children[word[s]]\n      return self._dfs(word, s + 1, next) if next else False\n\n    for c in string.ascii_lowercase:\n      if c in node.children and self._dfs(word, s + 1, node.children[c]):\n        return True\n\n    return False",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class TrieNode {\n  public TrieNode[] children = new TrieNode[26];\n  public boolean isWord = false;\n}\n\nclass WordDictionary {\n  public void addWord(String word) {\n    TrieNode node = root;\n    for (final char c : word.toCharArray()) {\n      final int i = c - 'a';\n      if (node.children[i] == null)\n        node.children[i] = new TrieNode();\n      node = node.children[i];\n    }\n    node.isWord = true;\n  }\n\n  public boolean search(String word) {\n    return dfs(word, 0, root);\n  }\n\n  private TrieNode root = new TrieNode();\n\n  private boolean dfs(String word, int s, TrieNode node) {\n    if (s == word.length())\n      return node.isWord;\n    if (word.charAt(s) != '.') {\n      TrieNode next = node.children[word.charAt(s) - 'a'];\n      return next == null ? false : dfs(word, s + 1, next);\n    }\n\n    // Word.charAt(s) == '.' -> search all 26 children\n    for (int i = 0; i < 26; ++i)\n      if (node.children[i] != null && dfs(word, s + 1, node.children[i]))\n        return true;\n\n    return false;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "struct TrieNode {\n  vector<shared_ptr<TrieNode>> children;\n  bool isWord = false;\n  TrieNode() : children(26) {}\n};\n\nclass WordDictionary {\n public:\n  void addWord(const string& word) {\n    shared_ptr<TrieNode> node = root;\n    for (const char c : word) {\n      const int i = c - 'a';\n      if (node->children[i] == nullptr)\n        node->children[i] = make_shared<TrieNode>();\n      node = node->children[i];\n    }\n    node->isWord = true;\n  }\n\n  bool search(const string& word) {\n    return dfs(word, 0, root);\n  }\n\n private:\n  shared_ptr<TrieNode> root = make_shared<TrieNode>();\n\n  bool dfs(const string& word, int s, shared_ptr<TrieNode> node) {\n    if (s == word.length())\n      return node->isWord;\n    if (word[s] != '.') {\n      shared_ptr<TrieNode> next = node->children[word[s] - 'a'];\n      return next ? dfs(word, s + 1, next) : false;\n    }\n\n    // word[s] == '.' -> search all 26 children\n    for (int i = 0; i < 26; ++i)\n      if (node->children[i] && dfs(word, s + 1, node->children[i]))\n        return true;\n\n    return false;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "implement-trie-prefix-tree",
+    "prefix-and-suffix-search",
+    "match-substring-after-replacement",
+    "sum-of-prefix-scores-of-strings",
+    "count-prefix-and-suffix-pairs-ii",
+    "count-prefix-and-suffix-pairs-i"
+  ],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,70 @@
+{
+  "id": 0,
+  "slug": "design-snake-game",
+  "title": "Design Snake Game",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "Design",
+    "Queue",
+    "Simulation"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass SnakeGame:\n  def __init__(self, width: int, height: int, food: List[List[int]]):\n    \"\"\"\n    Initialize your data structure here.\n    @param width - screen width\n    @param height - screen height\n    @param food - A list of food positions\n    E.g food = [[1,1], [1,0]] means the first food is positioned at [1,1], the second is at [1,0].\n    \"\"\"\n    self.width = width\n    self.height = height\n    self.food = food\n    self.score = 0\n    self.k = 0  # food's index\n    self.lookup = set([self.getId(0, 0)])\n    self.body = deque([self.getId(0, 0)])  # snake's body\n\n  def move(self, direction: str) -> int:\n    \"\"\"\n    Moves the snake.\n    @param direction - 'U' = Up, 'L' = Left, 'R' = Right, 'D' = Down\n    @return The game's score after the move. Return -1 if game over.\n    Game over when snake crosses the screen boundary or bites its body.\n    \"\"\"\n    # Old head's position\n    i = self.body[0] // self.width\n    j = self.body[0] % self.width\n\n    # Update head's position and check if out of bound\n    if direction == \"U\":\n      i -= 1\n      if i < 0:\n        return -1\n    if direction == \"L\":\n      j -= 1\n      if j < 0:\n        return -1\n    if direction == \"R\":\n      j += 1\n      if j == self.width:\n        return -1\n    if direction == \"D\":\n      i += 1\n      if i == self.height:\n        return -1\n\n    newHead = self.getId(i, j)\n\n    # Case 1: eat food and increase size by 1\n    if self.k < len(self.food) and i == self.food[self.k][0] and j == self.food[self.k][1]:\n      self.lookup.add(newHead)\n      self.body.appendleft(newHead)\n      self.k += 1\n      self.score += 1\n      return self.score\n\n    # Case 2: new head != old tail and eat body!\n    if newHead != self.body[-1] and newHead in self.lookup:\n      return -1\n\n    # Case 3: normal case\n    # Remove old tail first(important), then add new head\n    # Because new head may be in old tail's position\n    self.lookup.remove(self.body[-1])\n    self.lookup.add(newHead)\n    self.body.pop()\n    self.body.appendleft(newHead)\n\n    return self.score\n\n  def getId(self, i: int, j: int) -> int:\n    return i * self.width + j",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class SnakeGame {\n  /**\n   * Initialize your data structure here.\n   *\n   * @param width  - screen width\n   * @param height - screen height\n   * @param food   - A list of food positions E.g food = [[1,1], [1,0]] means the\n   *               first food is positioned at [1,1], the second is at [1,0].\n   */\n  public SnakeGame(int width, int height, int[][] food) {\n    this.width = width;\n    this.height = height;\n    this.food = food;\n    lookup.add(getId(0, 0));\n    body.offerLast(getId(0, 0));\n  }\n\n  /**\n   * Moves the snake.\n   *\n   * @param direction - 'U' = Up, 'L' = Left, 'R' = Right, 'D' = Down\n   * @return The game's score after the move. Return -1 if game over. Game over\n   *         when snake crosses the screen boundary or bites its body.\n   */\n  public int move(String direction) {\n    // Old head's position\n    int i = body.peekFirst() / width;\n    int j = body.peekFirst() % width;\n\n    // Update head's position and check if out of bound\n    if (direction.equals(\"U\") && --i < 0)\n      return -1;\n    if (direction.equals(\"L\") && --j < 0)\n      return -1;\n    if (direction.equals(\"R\") && ++j == width)\n      return -1;\n    if (direction.equals(\"D\") && ++i == height)\n      return -1;\n\n    final int newHead = getId(i, j);\n\n    // Case 1: eat food and increase size by 1\n    if (k < food.length && i == food[k][0] && j == food[k][1]) {\n      lookup.add(newHead);\n      body.offerFirst(newHead);\n      ++k;\n      return ++score;\n    }\n\n    // Case 2: new head != old tail and eat body!\n    if (newHead != body.peekLast() && lookup.contains(newHead))\n      return -1;\n\n    // Case 3: normal case\n    // Remove old tail first (important), then add new head\n    // Because new head may be in old tail's position\n    lookup.remove(body.peekLast());\n    lookup.add(newHead);\n    body.pollLast();\n    body.offerFirst(newHead);\n\n    return score;\n  }\n\n  private int width;\n  private int height;\n  private int score = 0;\n  private int k = 0; // food's index\n  private int[][] food;\n  private Set<Integer> lookup = new HashSet<>();\n  private Deque<Integer> body = new ArrayDeque<>(); // snake's body\n\n  private int getId(int i, int j) {\n    return i * width + j;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class SnakeGame {\n public:\n  /** Initialize your data structure here.\n     @param width - screen width\n     @param height - screen height\n     @param food - A list of food positions\n     E.g food = [[1,1], [1,0]] means the first food is positioned at [1,1], the\n     second is at [1,0]. */\n  SnakeGame(int width, int height, vector<vector<int>>& food)\n      : width(width), height(height), food(food) {\n    lookup.insert(getId(0, 0));\n    body.push_back(getId(0, 0));\n  }\n\n  /** Moves the snake.\n      @param direction - 'U' = Up, 'L' = Left, 'R' = Right, 'D' = Down\n      @return The game's score after the move. Return -1 if game over.\n      Game over when snake crosses the screen boundary or bites its body. */\n  int move(string direction) {\n    // Old head's position\n    int i = body.front() / width;\n    int j = body.front() % width;\n\n    // Update head's position and check if out of bound\n    if (direction == \"U\" && --i < 0)\n      return -1;\n    if (direction == \"L\" && --j < 0)\n      return -1;\n    if (direction == \"R\" && ++j == width)\n      return -1;\n    if (direction == \"D\" && ++i == height)\n      return -1;\n\n    const int newHead = getId(i, j);\n\n    // Case 1: eat food and increase size by 1\n    if (k < food.size() && i == food[k][0] && j == food[k][1]) {\n      lookup.insert(newHead);\n      body.push_front(newHead);\n      ++k;\n      return ++score;\n    }\n\n    // Case 2: new head != old tail and eat body!\n    if (newHead != body.back() && lookup.count(newHead))\n      return -1;\n\n    // Case 3: normal case\n    // Remove old tail first (important), then add new head\n    // Because new head may be in old tail's position\n    lookup.erase(body.back());\n    lookup.insert(newHead);\n    body.pop_back();\n    body.push_front(newHead);\n\n    return score;\n  }\n\n private:\n  int width;\n  int height;\n  int score = 0;\n  int k = 0;  // food's index\n  vector<vector<int>> food;\n  unordered_set<int> lookup;\n  deque<int> body;  // snake's body\n\n  int getId(int i, int j) {\n    return i * width + j;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

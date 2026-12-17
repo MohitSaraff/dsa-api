@@ -1,0 +1,43 @@
+{
+  "id": 0,
+  "slug": "analyze-user-website-visit-pattern",
+  "title": "Analyze User Website Visit Pattern",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "Sorting"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Let's find for every user separately the websites he visited."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Consider all possible 3-sequences, find the number of distinct users who visited each of them."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "How to check if some user visited some 3-sequence ?"
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

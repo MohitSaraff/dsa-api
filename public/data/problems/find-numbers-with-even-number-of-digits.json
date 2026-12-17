@@ -1,0 +1,46 @@
+{
+  "id": 0,
+  "slug": "find-numbers-with-even-number-of-digits",
+  "title": "Find Numbers with Even Number of Digits",
+  "difficulty": "Easy",
+  "pattern": "math-geometry",
+  "topics": [
+    "Array",
+    "Math"
+  ],
+  "statementMd": "Given an array `nums` of integers, return how many of them contain an **even number** of digits.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** nums = [12,345,2,6,7896]\n**Output:** 2\n**Explanation:\n**12 contains 2 digits (even number of digits). \n345 contains 3 digits (odd number of digits). \n2 contains 1 digit (odd number of digits). \n6 contains 1 digit (odd number of digits). \n7896 contains 4 digits (even number of digits). \nTherefore only 12 and 7896 contain an even number of digits.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** nums = [555,901,482,1771]\n**Output:** 1\n**Explanation: **\nOnly 1771 contains an even number of digits.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= nums.length <= 500`\n\n- `1 <= nums[i] <= 105`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "How to compute the number of digits of a number ?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Divide the number by 10 again and again to get the number of digits."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "finding-3-digit-even-numbers",
+    "number-of-even-and-odd-bits",
+    "find-if-digit-game-can-be-won"
+  ],
+  "hasPythonJudge": false
+}

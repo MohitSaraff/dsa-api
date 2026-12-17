@@ -1,0 +1,45 @@
+{
+  "id": 0,
+  "slug": "maximum-frequency-score-of-a-subarray",
+  "title": "Maximum Frequency Score of a Subarray",
+  "difficulty": "Hard",
+  "pattern": "sliding-window",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "Math",
+    "Stack",
+    "Sliding Window"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Calculate the frequency score of each subarray of size k and return the maximum one."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Use the sliding window technique to keep the frequency scores."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

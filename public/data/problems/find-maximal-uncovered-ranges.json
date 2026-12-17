@@ -1,0 +1,46 @@
+{
+  "id": 0,
+  "slug": "find-maximal-uncovered-ranges",
+  "title": "Find Maximal Uncovered Ranges",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Sorting"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "The complexity of the solution is independent of the length of the array nums."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Sort ranges by their start points."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "An uncovered range should start right after the end of one of the input ranges (or starts at zero) and also ends right before the start of one of the input ranges (or ends at n)."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "missing-ranges",
+    "summary-ranges",
+    "check-if-all-the-integers-in-a-range-are-covered"
+  ],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,63 @@
+{
+  "id": 0,
+  "slug": "regions-cut-by-slashes",
+  "title": "Regions Cut By Slashes",
+  "difficulty": "Medium",
+  "pattern": "graphs",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "Depth-First Search",
+    "Breadth-First Search",
+    "Union Find",
+    "Matrix"
+  ],
+  "statementMd": "An `n x n` grid is composed of `1 x 1` squares where each `1 x 1` square consists of a `'/'`, `'\\'`, or blank space `' '`. These characters divide the square into contiguous regions.\n\nGiven the grid `grid` represented as a string array, return *the number of regions*.\n\nNote that backslash characters are escaped, so a `'\\'` is represented as `'\\\\'`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** grid = [\" /\",\"/ \"]\n**Output:** 2\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** grid = [\" /\",\"  \"]\n**Output:** 1\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** grid = [\"/\\\\\",\"\\\\/\"]\n**Output:** 5\n**Explanation: **Recall that because \\ characters are escaped, \"\\\\/\" refers to \\/, and \"/\\\\\" refers to /\\.\n\n```\n\n \n\n**Constraints:**\n\n- `n == grid.length == grid[i].length`\n\n- `1 <= n <= 30`\n\n- `grid[i][j]` is either `'/'`, `'\\'`, or `' '`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a graphs to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int regionsBySlashes(String[] grid) {\n    final int n = grid.length;\n    // G := upscaled grid\n    int[][] g = new int[n * 3][n * 3];\n\n    for (int i = 0; i < n; ++i)\n      for (int j = 0; j < n; ++j)\n        if (grid[i].charAt(j) == '/') {\n          g[i * 3][j * 3 + 2] = 1;\n          g[i * 3 + 1][j * 3 + 1] = 1;\n          g[i * 3 + 2][j * 3] = 1;\n        } else if (grid[i].charAt(j) == '\\\\') {\n          g[i * 3][j * 3] = 1;\n          g[i * 3 + 1][j * 3 + 1] = 1;\n          g[i * 3 + 2][j * 3 + 2] = 1;\n        }\n\n    int ans = 0;\n\n    for (int i = 0; i < n * 3; ++i)\n      for (int j = 0; j < n * 3; ++j)\n        if (g[i][j] == 0) {\n          dfs(g, i, j);\n          ++ans;\n        }\n\n    return ans;\n  }\n\n  private void dfs(int[][] g, int i, int j) {\n    if (i < 0 || i == g.length || j < 0 || j == g[0].length)\n      return;\n    if (g[i][j] != 0)\n      return;\n\n    g[i][j] = 2; // Mark 2 as visited\n    dfs(g, i + 1, j);\n    dfs(g, i - 1, j);\n    dfs(g, i, j + 1);\n    dfs(g, i, j - 1);\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int regionsBySlashes(vector<string>& grid) {\n    const int n = grid.size();\n    // G := upscaled grid\n    vector<vector<int>> g(n * 3, vector<int>(n * 3));\n\n    for (int i = 0; i < n; ++i)\n      for (int j = 0; j < n; ++j)\n        if (grid[i][j] == '/') {\n          g[i * 3][j * 3 + 2] = 1;\n          g[i * 3 + 1][j * 3 + 1] = 1;\n          g[i * 3 + 2][j * 3] = 1;\n        } else if (grid[i][j] == '\\\\') {\n          g[i * 3][j * 3] = 1;\n          g[i * 3 + 1][j * 3 + 1] = 1;\n          g[i * 3 + 2][j * 3 + 2] = 1;\n        }\n\n    int ans = 0;\n\n    for (int i = 0; i < n * 3; ++i)\n      for (int j = 0; j < n * 3; ++j)\n        if (g[i][j] == 0) {\n          dfs(g, i, j);\n          ++ans;\n        }\n\n    return ans;\n  }\n\n private:\n  void dfs(vector<vector<int>>& g, int i, int j) {\n    if (i < 0 || i == g.size() || j < 0 || j == g[0].size())\n      return;\n    if (g[i][j] != 0)\n      return;\n\n    g[i][j] = 2;  // Mark 2 as visited\n    dfs(g, i + 1, j);\n    dfs(g, i - 1, j);\n    dfs(g, i, j + 1);\n    dfs(g, i, j - 1);\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

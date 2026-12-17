@@ -1,0 +1,68 @@
+{
+  "id": 0,
+  "slug": "longest-substring-with-at-least-k-repeating-characters",
+  "title": "Longest Substring with At Least K Repeating Characters",
+  "difficulty": "Medium",
+  "pattern": "sliding-window",
+  "topics": [
+    "Hash Table",
+    "String",
+    "Divide and Conquer",
+    "Sliding Window"
+  ],
+  "statementMd": "Given a string `s` and an integer `k`, return *the length of the longest substring of* `s` *such that the frequency of each character in this substring is greater than or equal to* `k`.\n\nif no such substring exists, return 0.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** s = \"aaabb\", k = 3\n**Output:** 3\n**Explanation:** The longest substring is \"aaa\", as 'a' is repeated 3 times.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** s = \"ababbc\", k = 2\n**Output:** 5\n**Explanation:** The longest substring is \"ababb\", as 'a' is repeated 2 times and 'b' is repeated 3 times.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= s.length <= 104`\n\n- `s` consists of only lowercase English letters.\n\n- `1 <= k <= 105`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a sliding window to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int longestSubstring(String s, int k) {\n    int ans = 0;\n\n    for (int n = 1; n <= 26; ++n)\n      ans = Math.max(ans, longestSubstringWithNUniqueCharacters(s, k, n));\n\n    return ans;\n  }\n\n  private int longestSubstringWithNUniqueCharacters(final String s, int k, int n) {\n    int ans = 0;\n    int uniqueChars = 0; // Unique chars in current substring s[l..r]\n    int noLessThanK = 0; // # of chars >= k\n    int[] count = new int[128];\n\n    for (int l = 0, r = 0; r < s.length(); ++r) {\n      if (count[s.charAt(r)] == 0)\n        ++uniqueChars;\n      if (++count[s.charAt(r)] == k)\n        ++noLessThanK;\n      while (uniqueChars > n) {\n        if (count[s.charAt(l)] == k)\n          --noLessThanK;\n        if (--count[s.charAt(l)] == 0)\n          --uniqueChars;\n        ++l;\n      }\n      if (noLessThanK == n) // Unique chars also == n\n        ans = Math.max(ans, r - l + 1);\n    }\n\n    return ans;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int longestSubstring(string s, int k) {\n    int ans = 0;\n\n    for (int n = 1; n <= 26; ++n)\n      ans = max(ans, longestSubstringWithNUniqueCharacters(s, k, n));\n\n    return ans;\n  }\n\n private:\n  int longestSubstringWithNUniqueCharacters(const string& s, int k, int n) {\n    int ans = 0;\n    int uniqueChars = 0;  // # of unique chars in window\n    int noLessThanK = 0;  // # of chars >= k in window\n    vector<int> count(128);\n\n    for (int l = 0, r = 0; r < s.length(); ++r) {\n      if (count[s[r]] == 0)\n        ++uniqueChars;\n      if (++count[s[r]] == k)\n        ++noLessThanK;\n      while (uniqueChars > n) {\n        if (count[s[l]] == k)\n          --noLessThanK;\n        if (--count[s[l]] == 0)\n          --uniqueChars;\n        ++l;\n      }\n      if (noLessThanK == n)  // Unique chars also == n\n        ans = max(ans, r - l + 1);\n    }\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "longest-subsequence-repeated-k-times",
+    "number-of-equal-count-substrings",
+    "optimal-partition-of-string",
+    "length-of-longest-subarray-with-at-most-k-frequency",
+    "find-longest-special-substring-that-occurs-thrice-ii",
+    "find-longest-special-substring-that-occurs-thrice-i"
+  ],
+  "hasPythonJudge": false
+}

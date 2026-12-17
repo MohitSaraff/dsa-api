@@ -1,0 +1,41 @@
+{
+  "id": 0,
+  "slug": "tenth-line",
+  "title": "Tenth Line",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Shell"
+  ],
+  "statementMd": "Given a text file `file.txt`, print just the 10th line of the file.\n\n\r\n\r\n**Example:**\n\n\r\n\r\nAssume that `file.txt` has the following content:\n\n\r\n\r\n\n```\n\r\nLine 1\r\nLine 2\r\nLine 3\r\nLine 4\r\nLine 5\r\nLine 6\r\nLine 7\r\nLine 8\r\nLine 9\r\nLine 10\r\n\n```\n\r\n\r\nYour script should output the tenth line, which is:\n\n\r\n\r\n\n```\n\r\nLine 10\r\n\n```\n\r\n\r\n**Note:**\n\r\n1. If the file contains less than 10 lines, what should you output?\n\r\n2. There's at least three different solutions. Try to explore all possibilities.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

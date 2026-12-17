@@ -1,0 +1,95 @@
+{
+  "id": 700,
+  "slug": "output-contest-matches",
+  "title": "Output Contest Matches",
+  "difficulty": "Medium",
+  "pattern": "backtracking",
+  "topics": [
+    "String",
+    "Recursion",
+    "Simulation"
+  ],
+  "statementMd": "Given a list of integers and a target sum, find all pairs of keys in the list that add up to the target sum. A key is defined as a unique integer in the list. The list may contain duplicate integers, but each key should only be considered once. Return a list of tuples, where each tuple contains a pair of keys that add up to the target sum. If no such pairs exist, return an empty list.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a backtracking to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n  def findContestMatch(self, n: int) -> str:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"nums\":[1,2,3,4,5],\"target\":7}",
+      "expectedStdout": "[[2,5],[3,4]]"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"nums\":[10,20,30,40,50],\"target\":60}",
+      "expectedStdout": "[[10,50],[20,40]]"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"nums\":[5,5,5,5,5],\"target\":10}",
+      "expectedStdout": "[[5,5]]"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"nums\":[-1,0,1,2,3],\"target\":2}",
+      "expectedStdout": "[[-1,3],[0,2]]"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"nums\":[],\"target\":10}",
+      "expectedStdout": "[]"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def findContestMatch(self, n: int) -> str:\n    def generateMatches(matches: List[str]) -> str:\n      if len(matches) == 1:\n        return matches[0]\n\n      nextMatches = []\n\n      for i in range(len(matches) // 2):\n        nextMatches.append(\n            '(' + matches[i] + ',' + matches[len(matches) - 1 - i] + ')')\n\n      return generateMatches(nextMatches)\n\n    return generateMatches([str(i + 1) for i in range(n)])",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public String findContestMatch(int n) {\n    List<String> matches = new ArrayList<>();\n\n    for (int i = 1; i <= n; ++i)\n      matches.add(String.valueOf(i));\n\n    return generateMatches(matches);\n  }\n\n  private String generateMatches(List<String> matches) {\n    if (matches.size() == 1)\n      return matches.get(0);\n\n    List<String> nextMatches = new ArrayList<>();\n\n    for (int i = 0; i < matches.size() / 2; ++i)\n      nextMatches.add(\"(\" + matches.get(i) + \",\" + matches.get(matches.size() - 1 - i) + \")\");\n\n    return generateMatches(nextMatches);\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  string findContestMatch(int n) {\n    vector<string> matches(n);\n\n    for (int i = 0; i < n; ++i)\n      matches[i] = to_string(i + 1);\n\n    return generateMatches(matches);\n  }\n\n private:\n  string generateMatches(const vector<string>& matches) {\n    if (matches.size() == 1)\n      return matches[0];\n\n    vector<string> nextMatches;\n\n    for (int i = 0; i < matches.size() / 2; ++i)\n      nextMatches.push_back(\"(\" + matches[i] + \",\" +\n                            matches[matches.size() - 1 - i] + \")\");\n\n    return generateMatches(nextMatches);\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

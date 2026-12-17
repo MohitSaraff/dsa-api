@@ -1,0 +1,98 @@
+{
+  "id": 794,
+  "slug": "longest-string-chain",
+  "title": "Longest String Chain",
+  "difficulty": "Medium",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "Two Pointers",
+    "String",
+    "Dynamic Programming",
+    "Sorting"
+  ],
+  "statementMd": "You are given an array of `words` where each word consists of lowercase English letters.\n\n`wordA` is a **predecessor** of `wordB` if and only if we can insert **exactly one** letter anywhere in `wordA` **without changing the order of the other characters** to make it equal to `wordB`.\n\n- For example, `\"abc\"` is a **predecessor** of `\"abac\"`, while `\"cba\"` is not a **predecessor** of `\"bcad\"`.\n\nA **word chain*** *is a sequence of words `[word1, word2, ..., wordk]` with `k >= 1`, where `word1` is a **predecessor** of `word2`, `word2` is a **predecessor** of `word3`, and so on. A single word is trivially a **word chain** with `k == 1`.\n\nReturn *the **length** of the **longest possible word chain** with words chosen from the given list of *`words`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** words = [\"a\",\"b\",\"ba\",\"bca\",\"bda\",\"bdca\"]\n**Output:** 4\n**Explanation**: One of the longest word chains is [\"a\",\"ba\",\"bda\",\"bdca\"].\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** words = [\"xbc\",\"pcxbcf\",\"xb\",\"cxbc\",\"pcxbc\"]\n**Output:** 5\n**Explanation:** All the words can be put in a word chain [\"xb\", \"xbc\", \"cxbc\", \"pcxbc\", \"pcxbcf\"].\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** words = [\"abcd\",\"dbqca\"]\n**Output:** 1\n**Explanation:** The trivial word chain [\"abcd\"] is one of the longest word chains.\n[\"abcd\",\"dbqca\"] is not a valid word chain because the ordering of the letters is changed.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= words.length <= 1000`\n\n- `1 <= words[i].length <= 16`\n\n- `words[i]` only consists of lowercase English letters.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Instead of adding a character, try deleting a character to form a chain in reverse."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "For each word in order of length, for each word2 which is word with one character removed, length[word2] = max(length[word2], length[word] + 1)."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n  def longestStrChain(self, words: List[str]) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"root\":{\"val\":4,\"left\":null,\"right\":null}}",
+      "expectedStdout": "[4]"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"root\":{\"val\":4,\"left\":{\"val\":2,\"left\":null,\"right\":null},\"right\":{\"val\":5,\"left\":null,\"right\":null}}}",
+      "expectedStdout": "[2,4,5]"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"root\":{\"val\":1,\"left\":{\"val\":2,\"left\":{\"val\":3,\"left\":null,\"right\":null},\"right\":null},\"right\":{\"val\":4,\"left\":null,\"right\":null}}}",
+      "expectedStdout": "[3,2,4,1]"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"root\":null}",
+      "expectedStdout": "[]"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"root\":{\"val\":1,\"left\":{\"val\":2,\"left\":{\"val\":3,\"left\":{\"val\":4,\"left\":null,\"right\":null},\"right\":null},\"right\":null},\"right\":{\"val\":5,\"left\":null,\"right\":null}}}",
+      "expectedStdout": "[4,3,2,5,1]"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def longestStrChain(self, words: List[str]) -> int:\n    wordsSet = set(words)\n\n    # Dp(s) := longest chain where s is the last word\n    @functools.lru_cache(None)\n    def dp(s: str) -> int:\n      ans = 1\n      for i in range(len(s)):\n        pred = s[:i] + s[i + 1:]\n        if pred in wordsSet:\n          ans = max(ans, dp(pred) + 1)\n      return ans\n\n    return max(dp(word) for word in words)",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int longestStrChain(String[] words) {\n    Set<String> wordsSet = new HashSet<>(Arrays.asList(words));\n    int ans = 0;\n\n    for (final String word : words)\n      ans = Math.max(ans, longestStrChain(word, wordsSet));\n\n    return ans;\n  }\n  // dp[s] := longest string chain where s is the last word\n  private Map<String, Integer> dp = new HashMap<>();\n\n  private int longestStrChain(final String s, Set<String> wordsSet) {\n    if (dp.containsKey(s))\n      return dp.get(s);\n\n    int ans = 1;\n\n    for (int i = 0; i < s.length(); ++i) {\n      final String pred = s.substring(0, i) + s.substring(i + 1);\n      if (wordsSet.contains(pred))\n        ans = Math.max(ans, longestStrChain(pred, wordsSet) + 1);\n    }\n\n    dp.put(s, ans);\n    return ans;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int longestStrChain(vector<string>& words) {\n    const unordered_set<string> wordsSet{begin(words), end(words)};\n    int ans = 0;\n\n    for (const string& word : words)\n      ans = max(ans, longestStrChain(word, wordsSet));\n\n    return ans;\n  }\n\n private:\n  // dp[s] := longest string chain where s is the last word\n  unordered_map<string, int> dp;\n\n  int longestStrChain(const string& s, const unordered_set<string>& wordsSet) {\n    if (dp.count(s))\n      return dp[s];\n\n    int ans = 1;\n\n    for (int i = 0; i < s.length(); ++i) {\n      const string pred = s.substr(0, i) + s.substr(i + 1);\n      if (wordsSet.count(pred))\n        ans = max(ans, longestStrChain(pred, wordsSet) + 1);\n    }\n\n    return dp[s] = ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

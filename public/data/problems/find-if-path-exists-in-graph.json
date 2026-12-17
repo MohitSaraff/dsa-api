@@ -1,0 +1,47 @@
+{
+  "id": 0,
+  "slug": "find-if-path-exists-in-graph",
+  "title": "Find if Path Exists in Graph",
+  "difficulty": "Easy",
+  "pattern": "graphs",
+  "topics": [
+    "Depth-First Search",
+    "Breadth-First Search",
+    "Union Find",
+    "Graph"
+  ],
+  "statementMd": "There is a **bi-directional** graph with `n` vertices, where each vertex is labeled from `0` to `n - 1` (**inclusive**). The edges in the graph are represented as a 2D integer array `edges`, where each `edges[i] = [ui, vi]` denotes a bi-directional edge between vertex `ui` and vertex `vi`. Every vertex pair is connected by **at most one** edge, and no vertex has an edge to itself.\n\nYou want to determine if there is a **valid path** that exists from vertex `source` to vertex `destination`.\n\nGiven `edges` and the integers `n`, `source`, and `destination`, return `true`* if there is a **valid path** from *`source`* to *`destination`*, or *`false`* otherwise**.*\n\n \n\n**Example 1:**\n\n```\n\n**Input:** n = 3, edges = [[0,1],[1,2],[2,0]], source = 0, destination = 2\n**Output:** true\n**Explanation:** There are two paths from vertex 0 to vertex 2:\n- 0 &rarr; 1 &rarr; 2\n- 0 &rarr; 2\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** n = 6, edges = [[0,1],[0,2],[3,5],[5,4],[4,3]], source = 0, destination = 5\n**Output:** false\n**Explanation:** There is no path from vertex 0 to vertex 5.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= n <= 2 * 105`\n\n- `0 <= edges.length <= 2 * 105`\n\n- `edges[i].length == 2`\n\n- `0 <= ui, vi <= n - 1`\n\n- `ui != vi`\n\n- `0 <= source, destination <= n - 1`\n\n- There are no duplicate edges.\n\n- There are no self edges.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a graphs to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "valid-arrangement-of-pairs",
+    "paths-in-maze-that-lead-to-same-room"
+  ],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,71 @@
+{
+  "id": 819,
+  "slug": "airplane-seat-assignment-probability",
+  "title": "Airplane Seat Assignment Probability",
+  "difficulty": "Medium",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Math",
+    "Dynamic Programming",
+    "Brainteaser",
+    "Probability and Statistics"
+  ],
+  "statementMd": "`n` passengers board an airplane with exactly `n` seats. The first passenger has lost the ticket and picks a seat randomly. But after that, the rest of the passengers will:\n\n- Take their own seat if it is still available, and\n\n- Pick other seats randomly when they find their seat occupied\n\nReturn *the probability that the *`nth`* person gets his own seat*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** n = 1\n**Output:** 1.00000\n**Explanation: **The first person can only get the first seat.\n```\n\n**Example 2:**\n\n```\n\n**Input:** n = 2\n**Output:** 0.50000\n**Explanation: **The second person has a probability of 0.5 to get the second seat (when first person gets the first seat).\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= n <= 105`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Let f(n) denote the probability of the n-th person getting correct seat in n-person case, then:\r\n\r\nf(1) = 1 (base case, trivial)\r\nf(2) = 1/2 (also trivial)"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Try to calculate f(3), f(4), and f(5) using the base cases. What is the value of them?\r\nf(i) for i >= 2 will also be 1/2."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Try to proof why f(i) = 1/2 for i >= 2."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"n\":3}",
+      "expectedStdout": "7"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"n\":1}",
+      "expectedStdout": "1"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"n\":0}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"n\":-1}",
+      "expectedStdout": "Invalid input: number of disks cannot be negative"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"n\":2147483647}",
+      "expectedStdout": "2147483646"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

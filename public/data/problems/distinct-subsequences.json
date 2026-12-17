@@ -1,0 +1,96 @@
+{
+  "id": 623,
+  "slug": "distinct-subsequences",
+  "title": "Distinct Subsequences",
+  "difficulty": "Hard",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "String",
+    "Dynamic Programming"
+  ],
+  "statementMd": "Given two strings s and t, return *the number of distinct* ***subsequences**** of *s* which equals *t.\n\nThe test cases are generated so that the answer fits on a 32-bit signed integer.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** s = \"rabbbit\", t = \"rabbit\"\n**Output:** 3\n**Explanation:**\nAs shown below, there are 3 ways you can generate \"rabbit\" from s.\n`**rabb**b**it**`\n`**ra**b**bbit**`\n`**rab**b**bit**`\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** s = \"babgbag\", t = \"bag\"\n**Output:** 5\n**Explanation:**\nAs shown below, there are 5 ways you can generate \"bag\" from s.\n`**ba**b**g**bag`\n`**ba**bgba**g**`\n`**b**abgb**ag**`\n`ba**b**gb**ag**`\n`babg**bag**`\n```\n\n \n\n**Constraints:**\n\n- `1 <= s.length, t.length <= 1000`\n\n- `s` and `t` consist of English letters.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a dynamic programming to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n  def numDistinct(self, s: str, t: str) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"arr\":[1,2,3,4,2,3,5]}",
+      "expectedStdout": "[2,3]"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"arr\":[1,2,3,4,5]}",
+      "expectedStdout": "[]"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"arr\":[1,1,1,1,1]}",
+      "expectedStdout": "[1]"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"arr\":[1,2,2,3,3,3,4,4,4,4]}",
+      "expectedStdout": "[2,3,4]"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"arr\":[]}",
+      "expectedStdout": "[]"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def numDistinct(self, s: str, t: str) -> int:\n    m = len(s)\n    n = len(t)\n    dp = [[0] * (n + 1) for _ in range(m + 1)]\n\n    for i in range(m + 1):\n      dp[i][0] = 1\n\n    for i in range(1, m + 1):\n      for j in range(1, n + 1):\n        if s[i - 1] == t[j - 1]:\n          dp[i][j] = dp[i - 1][j - 1] + dp[i - 1][j]\n        else:\n          dp[i][j] = dp[i - 1][j]\n\n    return dp[m][n]",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int numDistinct(String s, String t) {\n    final int m = s.length();\n    final int n = t.length();\n    long[][] dp = new long[m + 1][n + 1];\n\n    for (int i = 0; i <= m; ++i)\n      dp[i][0] = 1;\n\n    for (int i = 1; i <= m; ++i)\n      for (int j = 1; j <= n; ++j)\n        if (s.charAt(i - 1) == t.charAt(j - 1))\n          dp[i][j] = dp[i - 1][j - 1] + dp[i - 1][j];\n        else\n          dp[i][j] = dp[i - 1][j];\n\n    return (int) dp[m][n];\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int numDistinct(string s, string t) {\n    const int m = s.length();\n    const int n = t.length();\n    vector<vector<long>> dp(m + 1, vector<long>(n + 1));\n\n    for (int i = 0; i <= m; ++i)\n      dp[i][0] = 1;\n\n    for (int i = 1; i <= m; ++i)\n      for (int j = 1; j <= n; ++j)\n        if (s[i - 1] == t[j - 1])\n          dp[i][j] = dp[i - 1][j - 1] + dp[i - 1][j];\n        else\n          dp[i][j] = dp[i - 1][j];\n\n    return dp[m][n];\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "number-of-unique-good-subsequences"
+  ],
+  "hasPythonJudge": false
+}

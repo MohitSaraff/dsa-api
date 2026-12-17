@@ -1,0 +1,46 @@
+{
+  "id": 0,
+  "slug": "frequencies-of-shortest-supersequences",
+  "title": "Frequencies of Shortest Supersequences",
+  "difficulty": "Hard",
+  "pattern": "graphs",
+  "topics": [
+    "Array",
+    "String",
+    "Bit Manipulation",
+    "Graph",
+    "Topological Sort",
+    "Enumeration"
+  ],
+  "statementMd": "You are given an array of strings `words`. Find all **shortest common supersequences (SCS)** of `words` that are not permutations of each other.\n\nA **shortest common supersequence** is a string of **minimum** length that contains each string in `words` as a subsequence.\n\nReturn a 2D array of integers `freqs` that represent all the SCSs. Each `freqs[i]` is an array of size 26, representing the frequency of each letter in the lowercase English alphabet for a single SCS. You may return the frequency arrays in any order.\n\n \n\n**Example 1:**\n\n**Input:** words = [\"ab\",\"ba\"]\n\n**Output: **[[1,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[2,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]]\n\n**Explanation:**\n\nThe two SCSs are `\"aba\"` and `\"bab\"`. The output is the letter frequencies for each one.\n\n**Example 2:**\n\n**Input:** words = [\"aa\",\"ac\"]\n\n**Output: **[[2,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]]\n\n**Explanation:**\n\nThe two SCSs are `\"aac\"` and `\"aca\"`. Since they are permutations of each other, keep only `\"aac\"`.\n\n**Example 3:**\n\n**Input:** words = [\"aa\",\"bb\",\"cc\"]\n\n**Output: **[[2,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]]\n\n**Explanation:**\n\n`\"aabbcc\"` and all its permutations are SCSs.\n\n \n\n**Constraints:**\n\n- `1 <= words.length <= 256`\n\n- `words[i].length == 2`\n\n- All strings in `words` will altogether be composed of no more than 16 unique lowercase letters.\n\n- All strings in `words` are unique.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Each SCS contains at most 2 occurrences of each character. Why?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Construct every subset of possible characters (1 or 2)."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Check if a supersequence could be constructed using Topological Sort."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

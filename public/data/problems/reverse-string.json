@@ -1,0 +1,70 @@
+{
+  "id": 0,
+  "slug": "reverse-string",
+  "title": "Reverse String",
+  "difficulty": "Easy",
+  "pattern": "two-pointers",
+  "topics": [
+    "Two Pointers",
+    "String"
+  ],
+  "statementMd": "Write a function that reverses a string. The input string is given as an array of characters `s`.\n\nYou must do this by modifying the input array in-place with `O(1)` extra memory.\n\n \n\n**Example 1:**\n\n```\n**Input:** s = [\"h\",\"e\",\"l\",\"l\",\"o\"]\n**Output:** [\"o\",\"l\",\"l\",\"e\",\"h\"]\n\n```\n**Example 2:**\n\n```\n**Input:** s = [\"H\",\"a\",\"n\",\"n\",\"a\",\"h\"]\n**Output:** [\"h\",\"a\",\"n\",\"n\",\"a\",\"H\"]\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= s.length <= 105`\n\n- `s[i]` is a printable ascii character.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "The entire logic for reversing a string is based on using the opposite directional two-pointer approach!"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a two pointers to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def reverseString(self, s: List[str]) -> None:\n    l = 0\n    r = len(s) - 1\n\n    while l < r:\n      s[l], s[r] = s[r], s[l]\n      l += 1\n      r -= 1",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public void reverseString(char[] s) {\n    int l = 0;\n    int r = s.length - 1;\n\n    while (l < r) {\n      char temp = s[l];\n      s[l++] = s[r];\n      s[r--] = temp;\n    }\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  void reverseString(vector<char>& s) {\n    int l = 0;\n    int r = s.size() - 1;\n\n    while (l < r)\n      swap(s[l++], s[r--]);\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "reverse-vowels-of-a-string",
+    "reverse-string-ii"
+  ],
+  "hasPythonJudge": false
+}

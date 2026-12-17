@@ -1,0 +1,45 @@
+{
+  "id": 0,
+  "slug": "unit-conversion-ii",
+  "title": "Unit Conversion II",
+  "difficulty": "Medium",
+  "pattern": "graphs",
+  "topics": [
+    "Array",
+    "Math",
+    "Depth-First Search",
+    "Breadth-First Search",
+    "Graph"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Using a dfs, compute an array `fromRoot` such that `fromRoot[a]` is the number of units of type `a` equivalent to a single unit of type 0."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "`answer[i] = fromRoot[unitAi]-1 * fromRoot[unitBi]`"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

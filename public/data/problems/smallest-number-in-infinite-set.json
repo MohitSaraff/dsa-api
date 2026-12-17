@@ -1,0 +1,46 @@
+{
+  "id": 0,
+  "slug": "smallest-number-in-infinite-set",
+  "title": "Smallest Number in Infinite Set",
+  "difficulty": "Medium",
+  "pattern": "heap-priority-queue",
+  "topics": [
+    "Hash Table",
+    "Design",
+    "Heap (Priority Queue)",
+    "Ordered Set"
+  ],
+  "statementMd": "You have a set which contains all positive integers `[1, 2, 3, 4, 5, ...]`.\n\nImplement the `SmallestInfiniteSet` class:\n\n- `SmallestInfiniteSet()` Initializes the **SmallestInfiniteSet** object to contain **all** positive integers.\n\n- `int popSmallest()` **Removes** and returns the smallest integer contained in the infinite set.\n\n- `void addBack(int num)` **Adds** a positive integer `num` back into the infinite set, if it is **not** already in the infinite set.\n\n \n\n**Example 1:**\n\n```\n\n**Input**\n[\"SmallestInfiniteSet\", \"addBack\", \"popSmallest\", \"popSmallest\", \"popSmallest\", \"addBack\", \"popSmallest\", \"popSmallest\", \"popSmallest\"]\n[[], [2], [], [], [], [1], [], [], []]\n**Output**\n[null, null, 1, 2, 3, null, 1, 4, 5]\n\n**Explanation**\nSmallestInfiniteSet smallestInfiniteSet = new SmallestInfiniteSet();\nsmallestInfiniteSet.addBack(2);    // 2 is already in the set, so no change is made.\nsmallestInfiniteSet.popSmallest(); // return 1, since 1 is the smallest number, and remove it from the set.\nsmallestInfiniteSet.popSmallest(); // return 2, and remove it from the set.\nsmallestInfiniteSet.popSmallest(); // return 3, and remove it from the set.\nsmallestInfiniteSet.addBack(1);    // 1 is added back to the set.\nsmallestInfiniteSet.popSmallest(); // return 1, since 1 was added back to the set and\n                                   // is the smallest number, and remove it from the set.\nsmallestInfiniteSet.popSmallest(); // return 4, and remove it from the set.\nsmallestInfiniteSet.popSmallest(); // return 5, and remove it from the set.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= num <= 1000`\n\n- At most `1000` calls will be made **in total** to `popSmallest` and `addBack`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Based on the constraints, what is the maximum element that can possibly be popped?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Maintain whether elements are in or not in the set. How many elements do we consider?"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "first-missing-positive"
+  ],
+  "hasPythonJudge": false
+}

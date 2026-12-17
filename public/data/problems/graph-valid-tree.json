@@ -1,0 +1,73 @@
+{
+  "id": 0,
+  "slug": "graph-valid-tree",
+  "title": "Graph Valid Tree",
+  "difficulty": "Medium",
+  "pattern": "graphs",
+  "topics": [
+    "Depth-First Search",
+    "Breadth-First Search",
+    "Union Find",
+    "Graph"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Given `n = 5` and `edges = [[0, 1], [1, 2], [3, 4]]`, what should your return? Is this case a valid tree?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "According to the definition of tree on Wikipedia: “a tree is an undirected graph in which any two vertices are connected by *exactly* one path. In other words, any connected graph without simple cycles is a tree.”"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def validTree(self, n: int, edges: List[List[int]]) -> bool:\n    if n == 0 or len(edges) != n - 1:\n      return False\n\n    graph = [[] for _ in range(n)]\n    q = deque([0])\n    seen = {0}\n\n    for u, v in edges:\n      graph[u].append(v)\n      graph[v].append(u)\n\n    while q:\n      u = q.popleft()\n      for v in graph[u]:\n        if v not in seen:\n          q.append(v)\n          seen.add(v)\n\n    return len(seen) == n",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public boolean validTree(int n, int[][] edges) {\n    if (n == 0 || edges.length != n - 1)\n      return false;\n\n    List<Integer>[] graph = new List[n];\n    Queue<Integer> q = new ArrayDeque<>(Arrays.asList(0));\n    Set<Integer> seen = new HashSet<>(Arrays.asList(0));\n\n    for (int i = 0; i < n; ++i)\n      graph[i] = new ArrayList<>();\n\n    for (int[] e : edges) {\n      final int u = e[0];\n      final int v = e[1];\n      graph[u].add(v);\n      graph[v].add(u);\n    }\n\n    while (!q.isEmpty()) {\n      final int u = q.poll();\n      for (final int v : graph[u])\n        if (!seen.contains(v)) {\n          q.offer(v);\n          seen.add(v);\n        }\n    }\n\n    return seen.size() == n;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  bool validTree(int n, vector<vector<int>>& edges) {\n    if (n == 0 || edges.size() != n - 1)\n      return false;\n\n    vector<vector<int>> graph(n);\n    queue<int> q{{0}};\n    unordered_set<int> seen{{0}};\n\n    for (const vector<int>& e : edges) {\n      const int u = e[0];\n      const int v = e[1];\n      graph[u].push_back(v);\n      graph[v].push_back(u);\n    }\n\n    while (!q.empty()) {\n      const int u = q.front();\n      q.pop();\n      for (const int v : graph[u])\n        if (!seen.count(v)) {\n          q.push(v);\n          seen.insert(v);\n        }\n    }\n\n    return seen.size() == n;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "course-schedule",
+    "number-of-connected-components-in-an-undirected-graph",
+    "keys-and-rooms"
+  ],
+  "hasPythonJudge": false
+}

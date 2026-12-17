@@ -1,0 +1,46 @@
+{
+  "id": 0,
+  "slug": "make-sum-divisible-by-p",
+  "title": "Make Sum Divisible by P",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "Prefix Sum"
+  ],
+  "statementMd": "Given an array of positive integers `nums`, remove the **smallest** subarray (possibly **empty**) such that the **sum** of the remaining elements is divisible by `p`. It is **not** allowed to remove the whole array.\n\nReturn *the length of the smallest subarray that you need to remove, or *`-1`* if it's impossible*.\n\nA **subarray** is defined as a contiguous block of elements in the array.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** nums = [3,1,4,2], p = 6\n**Output:** 1\n**Explanation:** The sum of the elements in nums is 10, which is not divisible by 6. We can remove the subarray [4], and the sum of the remaining elements is 6, which is divisible by 6.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** nums = [6,3,5,2], p = 9\n**Output:** 2\n**Explanation:** We cannot remove a single element to get a sum divisible by 9. The best way is to remove the subarray [5,2], leaving us with [6,3] with sum 9.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** nums = [1,2,3], p = 3\n**Output:** 0\n**Explanation:** Here the sum is 6. which is already divisible by 3. Thus we do not need to remove anything.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= nums.length <= 105`\n\n- `1 <= nums[i] <= 109`\n\n- `1 <= p <= 109`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Use prefix sums to calculate the subarray sums."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Suppose you know the remainder for the sum of the entire array. How does removing a subarray affect that remainder? What remainder does the subarray need to have in order to make the rest of the array sum up to be divisible by k?"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Use a map to keep track of the rightmost index for every prefix sum % p."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "subarray-sums-divisible-by-k",
+    "find-the-divisibility-array-of-a-string"
+  ],
+  "hasPythonJudge": false
+}

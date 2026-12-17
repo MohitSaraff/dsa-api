@@ -1,0 +1,64 @@
+{
+  "id": 0,
+  "slug": "contain-virus",
+  "title": "Contain Virus",
+  "difficulty": "Hard",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Depth-First Search",
+    "Breadth-First Search",
+    "Matrix",
+    "Simulation"
+  ],
+  "statementMd": "A virus is spreading rapidly, and your task is to quarantine the infected area by installing walls.\n\nThe world is modeled as an `m x n` binary grid `isInfected`, where `isInfected[i][j] == 0` represents uninfected cells, and `isInfected[i][j] == 1` represents cells contaminated with the virus. A wall (and only one wall) can be installed between any two **4-directionally** adjacent cells, on the shared boundary.\n\nEvery night, the virus spreads to all neighboring cells in all four directions unless blocked by a wall. Resources are limited. Each day, you can install walls around only one region (i.e., the affected area (continuous block of infected cells) that threatens the most uninfected cells the following night). There **will never be a tie**.\n\nReturn *the number of walls used to quarantine all the infected regions*. If the world will become fully infected, return the number of walls used.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** isInfected = [[0,1,0,0,0,0,0,1],[0,1,0,0,0,0,0,1],[0,0,0,0,0,0,0,1],[0,0,0,0,0,0,0,0]]\n**Output:** 10\n**Explanation:** There are 2 contaminated regions.\nOn the first day, add 5 walls to quarantine the viral region on the left. The board after the virus spreads is:\n\nOn the second day, add 5 walls to quarantine the viral region on the right. The virus is fully contained.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** isInfected = [[1,1,1],[1,0,1],[1,1,1]]\n**Output:** 4\n**Explanation:** Even though there is only one cell saved, there are 4 walls built.\nNotice that walls are only built on the shared boundary of two different cells.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** isInfected = [[1,1,1,0,0,0,0,0,0],[1,0,1,0,1,1,1,1,1],[1,1,1,0,0,0,0,0,0]]\n**Output:** 13\n**Explanation:** The region on the left only builds two new walls.\n\n```\n\n \n\n**Constraints:**\n\n- `m == isInfected.length`\n\n- `n == isInfected[i].length`\n\n- `1 <= m, n <= 50`\n\n- `isInfected[i][j]` is either `0` or `1`.\n\n- There is always a contiguous viral region throughout the described process that will **infect strictly more uncontaminated squares** in the next round.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "The implementation is long - we want to perfrom the following steps:\r\n\r\n* Find all viral regions (connected components), additionally for each region keeping track of the frontier (neighboring uncontaminated cells), and the perimeter of the region.\r\n\r\n* Disinfect the most viral region, adding it's perimeter to the answer.\r\n\r\n* Spread the virus in the remaining regions outward by 1 square."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Region {\n  // Given m = # of rows and n = # of cols, (x, y) will be hashed as x * n + y\n  public Set<Integer> infected = new HashSet<>();\n  public Set<Integer> noninfected = new HashSet<>(); // Noninfected neighbors\n  public int wallsRequired = 0;\n};\n\nclass Solution {\n  public int containVirus(int[][] grid) {\n    final int m = grid.length;\n    final int n = grid[0].length;\n    int ans = 0;\n\n    while (true) {\n      List<Region> regions = new ArrayList<>();\n      boolean[][] seen = new boolean[m][n];\n\n      for (int i = 0; i < m; ++i)\n        for (int j = 0; j < n; ++j)\n          if (grid[i][j] == 1 && !seen[i][j]) {\n            Region region = new Region();\n            dfs(grid, i, j, region, seen); // Use DFS to find all regions (1s)\n            if (!region.noninfected.isEmpty())\n              regions.add(region);\n          }\n\n      if (regions.isEmpty())\n        break; // No region causes further infection\n\n      // Region which infects most neighbors is in the back\n      Collections.sort(regions, (a, b) -> a.noninfected.size() - b.noninfected.size());\n\n      // Build walls around the region which infects most neighbors\n      Region mostInfectedRegion = regions.get(regions.size() - 1);\n      regions.remove(regions.size() - 1);\n      ans += mostInfectedRegion.wallsRequired;\n\n      for (final int neighbor : mostInfectedRegion.infected) {\n        final int i = neighbor / n;\n        final int j = neighbor % n;\n        // The grid is now contained and won't be infected anymore\n        grid[i][j] = 2;\n      }\n\n      // For remaining regions, expand (infect their neighbors)\n      for (final Region region : regions)\n        for (final int neighbor : region.noninfected) {\n          final int i = neighbor / n;\n          final int j = neighbor % n;\n          grid[i][j] = 1;\n        }\n    }\n\n    return ans;\n  }\n\n  private void dfs(int[][] grid, int i, int j, Region region, boolean[][] seen) {\n    if (i < 0 || i == grid.length || j < 0 || j == grid[0].length)\n      return;\n    if (seen[i][j] || grid[i][j] == 2)\n      return;\n    if (grid[i][j] == 0) {\n      region.noninfected.add(i * grid[0].length + j);\n      ++region.wallsRequired;\n      return;\n    }\n\n    // grid[i][j] == 1\n    seen[i][j] = true;\n    region.infected.add(i * grid[0].length + j);\n\n    dfs(grid, i + 1, j, region, seen);\n    dfs(grid, i - 1, j, region, seen);\n    dfs(grid, i, j + 1, region, seen);\n    dfs(grid, i, j - 1, region, seen);\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "struct Region {\n  // Given m = # of rows and n = # of cols, (x, y) will be hashed as x * n + y\n  unordered_set<int> infected;\n  unordered_set<int> noninfected;  // Noninfected neighbors\n  int wallsRequired = 0;\n};\n\nclass Solution {\n public:\n  int containVirus(vector<vector<int>>& grid) {\n    const int m = grid.size();\n    const int n = grid[0].size();\n    int ans = 0;\n\n    while (true) {\n      vector<Region> regions;\n      vector<vector<bool>> seen(m, vector<bool>(n));\n\n      for (int i = 0; i < m; ++i)\n        for (int j = 0; j < n; ++j)\n          if (grid[i][j] == 1 && !seen[i][j]) {\n            Region region;\n            dfs(grid, i, j, region, seen);  // Use DFS to find all regions (1s)\n            if (!region.noninfected.empty())\n              regions.push_back(region);\n          }\n\n      if (regions.empty())\n        break;  // No region causes further infection\n\n      // Region which infects most neighbors is in the back\n      sort(begin(regions), end(regions), [](const auto& a, const auto& b) {\n        return a.noninfected.size() < b.noninfected.size();\n      });\n\n      // Build walls around the region which infects most neighbors\n      Region mostInfectedRegion = regions.back();\n      regions.pop_back();\n      ans += mostInfectedRegion.wallsRequired;\n\n      for (const int neighbor : mostInfectedRegion.infected) {\n        const int i = neighbor / n;\n        const int j = neighbor % n;\n        // The grid is now contained and won't be infected anymore\n        grid[i][j] = 2;\n      }\n\n      // For remaining regions, expand (infect their neighbors)\n      for (const Region& region : regions)\n        for (const int neighbor : region.noninfected) {\n          const int i = neighbor / n;\n          const int j = neighbor % n;\n          grid[i][j] = 1;\n        }\n    }\n\n    return ans;\n  }\n\n private:\n  void dfs(const vector<vector<int>>& grid, int i, int j, Region& region,\n           vector<vector<bool>>& seen) {\n    if (i < 0 || i == grid.size() || j < 0 || j == grid[0].size())\n      return;\n    if (seen[i][j] || grid[i][j] == 2)\n      return;\n    if (grid[i][j] == 0) {\n      region.noninfected.insert(i * grid[0].size() + j);\n      ++region.wallsRequired;\n      return;\n    }\n\n    // grid[i][j] == 1\n    seen[i][j] = true;\n    region.infected.insert(i * grid[0].size() + j);\n\n    dfs(grid, i + 1, j, region, seen);\n    dfs(grid, i - 1, j, region, seen);\n    dfs(grid, i, j + 1, region, seen);\n    dfs(grid, i, j - 1, region, seen);\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "count-the-number-of-infection-sequences"
+  ],
+  "hasPythonJudge": false
+}

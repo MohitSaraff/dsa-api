@@ -1,0 +1,70 @@
+{
+  "id": 846,
+  "slug": "find-all-good-strings",
+  "title": "Find All Good Strings",
+  "difficulty": "Hard",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "String",
+    "Dynamic Programming",
+    "String Matching"
+  ],
+  "statementMd": "Given the strings `s1` and `s2` of size `n` and the string `evil`, return *the number of **good** strings*.\n\nA **good** string has size `n`, it is alphabetically greater than or equal to `s1`, it is alphabetically smaller than or equal to `s2`, and it does not contain the string `evil` as a substring. Since the answer can be a huge number, return this **modulo** `109 + 7`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** n = 2, s1 = \"aa\", s2 = \"da\", evil = \"b\"\n**Output:** 51\n**Explanation:** There are 25 good strings starting with 'a': \"aa\",\"ac\",\"ad\",...,\"az\". Then there are 25 good strings starting with 'c': \"ca\",\"cc\",\"cd\",...,\"cz\" and finally there is one good string starting with 'd': \"da\". \n\n```\n\n**Example 2:**\n\n```\n\n**Input:** n = 8, s1 = \"leetcode\", s2 = \"leetgoes\", evil = \"leet\"\n**Output:** 0\n**Explanation:** All strings greater than or equal to s1 and smaller than or equal to s2 start with the prefix \"leet\", therefore, there is not any good string.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** n = 2, s1 = \"gx\", s2 = \"gz\", evil = \"x\"\n**Output:** 2\n\n```\n\n \n\n**Constraints:**\n\n- `s1.length == n`\n\n- `s2.length == n`\n\n- `s1 <= s2`\n\n- `1 <= n <= 500`\n\n- `1 <= evil.length <= 50`\n\n- All strings consist of lowercase English letters.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Use DP with 4 states (pos: Int, posEvil: Int, equalToS1: Bool, equalToS2: Bool) which compute the number of valid strings of size \"pos\" where the maximum common suffix with string \"evil\" has size \"posEvil\". When \"equalToS1\" is \"true\", the current valid string is equal to \"S1\" otherwise it is greater. In a similar way when equalToS2 is \"true\" the current valid string is equal to \"S2\" otherwise it is smaller."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "To update the maximum common suffix with string \"evil\" use KMP preprocessing."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"graph\":[[0,1,0],[1,0,1],[0,1,0]]}",
+      "expectedStdout": "{\"0\":[\"1\"],\"1\":[\"0\",\"2\"],\"2\":[\"1\"]}"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"graph\":[[0,0,0,0],[0,0,1,0],[0,1,0,1],[0,0,1,0]]}",
+      "expectedStdout": "{\"0\":[],\"1\":[\"3\"],\"2\":[\"1\",\"3\"],\"3\":[\"2\"]}"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"graph\":[[0,1,1,0],[1,0,0,1],[1,0,0,1],[0,1,1,0]]}",
+      "expectedStdout": "{\"0\":[\"1\",\"2\"],\"1\":[\"0\",\"3\"],\"2\":[\"0\",\"3\"],\"3\":[\"1\",\"2\"]}"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"graph\":[[0,0,0,0,0],[0,0,1,0,0],[0,1,0,1,0],[0,0,1,0,1],[0,0,0,1,0]]}",
+      "expectedStdout": "{\"0\":[],\"1\":[\"2\"],\"2\":[\"1\",\"3\",\"4\"],\"3\":[\"2\",\"4\"],\"4\":[\"2\",\"3\"]}"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"graph\":[[0,1,1,1,1],[1,0,1,1,1],[1,1,0,1,1],[1,1,1,0,1],[1,1,1,1,0]]}",
+      "expectedStdout": "{\"0\":[\"1\",\"2\",\"3\",\"4\"],\"1\":[\"0\",\"2\",\"3\",\"4\"],\"2\":[\"0\",\"1\",\"3\",\"4\"],\"3\":[\"0\",\"1\",\"2\",\"4\"],\"4\":[\"0\",\"1\",\"2\",\"3\"]}"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

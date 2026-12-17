@@ -1,0 +1,73 @@
+{
+  "id": 0,
+  "slug": "island-perimeter",
+  "title": "Island Perimeter",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Depth-First Search",
+    "Breadth-First Search",
+    "Matrix"
+  ],
+  "statementMd": "You are given `row x col` `grid` representing a map where `grid[i][j] = 1` represents land and `grid[i][j] = 0` represents water.\n\nGrid cells are connected **horizontally/vertically** (not diagonally). The `grid` is completely surrounded by water, and there is exactly one island (i.e., one or more connected land cells).\n\nThe island doesn't have \"lakes\", meaning the water inside isn't connected to the water around the island. One cell is a square with side length 1. The grid is rectangular, width and height don't exceed 100. Determine the perimeter of the island.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** grid = [[0,1,0,0],[1,1,1,0],[0,1,0,0],[1,1,0,0]]\n**Output:** 16\n**Explanation:** The perimeter is the 16 yellow stripes in the image above.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** grid = [[1]]\n**Output:** 4\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** grid = [[1,0]]\n**Output:** 4\n\n```\n\n \n\n**Constraints:**\n\n- `row == grid.length`\n\n- `col == grid[i].length`\n\n- `1 <= row, col <= 100`\n\n- `grid[i][j]` is `0` or `1`.\n\n- There is exactly one island in `grid`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def islandPerimeter(self, grid: List[List[int]]) -> int:\n    m = len(grid)\n    n = len(grid[0])\n\n    islands = 0\n    neighbors = 0\n\n    for i in range(m):\n      for j in range(n):\n        if grid[i][j] == 1:\n          islands += 1\n          if i + 1 < m and grid[i + 1][j] == 1:\n            neighbors += 1\n          if j + 1 < n and grid[i][j + 1] == 1:\n            neighbors += 1\n\n    return islands * 4 - neighbors * 2",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int islandPerimeter(int[][] grid) {\n    int islands = 0;\n    int neighbors = 0;\n\n    for (int i = 0; i < grid.length; ++i)\n      for (int j = 0; j < grid[0].length; ++j)\n        if (grid[i][j] == 1) {\n          ++islands;\n          if (i - 1 >= 0 && grid[i - 1][j] == 1)\n            ++neighbors;\n          if (j - 1 >= 0 && grid[i][j - 1] == 1)\n            ++neighbors;\n        }\n\n    return islands * 4 - neighbors * 2;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int islandPerimeter(vector<vector<int>>& grid) {\n    int islands = 0;\n    int neighbors = 0;\n\n    for (int i = 0; i < grid.size(); ++i)\n      for (int j = 0; j < grid[0].size(); ++j)\n        if (grid[i][j]) {\n          ++islands;\n          if (i - 1 >= 0 && grid[i - 1][j])\n            ++neighbors;\n          if (j - 1 >= 0 && grid[i][j - 1])\n            ++neighbors;\n        }\n\n    return islands * 4 - neighbors * 2;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "max-area-of-island",
+    "flood-fill",
+    "coloring-a-border"
+  ],
+  "hasPythonJudge": false
+}

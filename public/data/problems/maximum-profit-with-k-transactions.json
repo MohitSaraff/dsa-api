@@ -1,0 +1,194 @@
+{
+  "id": 61,
+  "slug": "maximum-profit-with-k-transactions",
+  "title": "Maximum Profit with K Transactions",
+  "difficulty": "Hard",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "arrays",
+    "dataset"
+  ],
+  "statementMd": "You are given an array of integers prices where prices[i] is the price of a given stock on the i-th day. You are also given an integer k, representing the maximum number of transactions you can make (i.e., buy and sell a stock k times). Find the maximum profit you can achieve.",
+  "constraintsMd": "- 0 <= k <= 100\n- 0 <= prices[i] <= 1000\n- 1 <= prices.length <= 1000",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, k: int, prices: list) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"k\":0,\"prices\":[1,2,3,4,5]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"k\":1,\"prices\":[5,4,3,2,1]}",
+      "expectedStdout": "0"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"k\":100,\"prices\":[1000,1000,1000,1000,1000]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"k\":2,\"prices\":[10,20,10,20,10,20]}",
+      "expectedStdout": "20"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"k\":5,\"prices\":[1,10,1,10,1,10,1,10]}",
+      "expectedStdout": "36"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"k\":1,\"prices\":[100,80,60,40,20]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"k\":3,\"prices\":[7,1,5,3,6,4]}",
+      "expectedStdout": "7"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"k\":4,\"prices\":[7,6,4,3,1,8,5,2,9]}",
+      "expectedStdout": "14"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"k\":10,\"prices\":[100,200,100,300,100,400,100,500,100,600]}",
+      "expectedStdout": "1500"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"k\":0,\"prices\":[10,20,30,40,50,60,70,80,90,100]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"k\":1,\"prices\":[1000,999,998,997,996,995,994,993,992,991]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"k\":5,\"prices\":[1,2,3,4,5,4,3,2,1,0]}",
+      "expectedStdout": "4"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"k\":2,\"prices\":[500,400,300,200,100,0,100,200,300,400]}",
+      "expectedStdout": "400"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"k\":20,\"prices\":[1000,0,1000,0,1000,0,1000,0,1000,0]}",
+      "expectedStdout": "4000"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"k\":15,\"prices\":[10,20,10,20,10,20,10,20,10,20]}",
+      "expectedStdout": "50"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"k\":8,\"prices\":[5,10,5,10,5,10,5,10,5,10]}",
+      "expectedStdout": "25"
+    },
+    {
+      "order": 16,
+      "stdin": "{\"k\":3,\"prices\":[100,200,100,300,100,400,100,500,100,600,100,700]}",
+      "expectedStdout": "1500"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"k\":2,\"prices\":[5,10,5,10,5,10,5,10,5,10,5,10,5,10,5,10,5,10,5,10]}",
+      "expectedStdout": "10"
+    },
+    {
+      "order": 18,
+      "stdin": "{\"k\":1,\"prices\":[1,2,3,4,5,6,7,8,9,10,9,8,7,6,5,4,3,2,1]}",
+      "expectedStdout": "9"
+    },
+    {
+      "order": 19,
+      "stdin": "{\"k\":4,\"prices\":[10,20,10,20,10,20,10,20,10,20,10,20,10,20,10,20,10,20,10,20]}",
+      "expectedStdout": "40"
+    },
+    {
+      "order": 20,
+      "stdin": "{\"k\":5,\"prices\":[1000,0,1000,0,1000,0,1000,0,1000,0,1000,0,1000,0,1000,0,1000,0,1000,0]}",
+      "expectedStdout": "5000"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"k\":6,\"prices\":[50,100,50,100,50,100,50,100,50,100,50,100,50,100,50,100,50,100,50,100]}",
+      "expectedStdout": "300"
+    },
+    {
+      "order": 22,
+      "stdin": "{\"k\":0,\"prices\":[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 23,
+      "stdin": "{\"k\":10,\"prices\":[100,200,300,400,500,600,700,800,900,1000,900,800,700,600,500,400,300,200,100,0]}",
+      "expectedStdout": "900"
+    },
+    {
+      "order": 24,
+      "stdin": "{\"k\":1,\"prices\":[100,200,300,400,500]}",
+      "expectedStdout": "400"
+    },
+    {
+      "order": 25,
+      "stdin": "{\"k\":3,\"prices\":[10,7,5,8,11,9]}",
+      "expectedStdout": "6"
+    },
+    {
+      "order": 26,
+      "stdin": "{\"k\":0,\"prices\":[1000,999,998,997]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 27,
+      "stdin": "{\"k\":2,\"prices\":[100,80,120,130,110,140,100]}",
+      "expectedStdout": "80"
+    },
+    {
+      "order": 28,
+      "stdin": "{\"k\":5,\"prices\":[1,2,1,2,1,2,1,2]}",
+      "expectedStdout": "4"
+    },
+    {
+      "order": 29,
+      "stdin": "{\"k\":10,\"prices\":[100,200,100,200,100,200,100,200]}",
+      "expectedStdout": "400"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

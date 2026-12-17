@@ -1,0 +1,44 @@
+{
+  "id": 0,
+  "slug": "count-the-number-of-good-nodes",
+  "title": "Count the Number of Good Nodes",
+  "difficulty": "Medium",
+  "pattern": "trees",
+  "topics": [
+    "Tree",
+    "Depth-First Search"
+  ],
+  "statementMd": "There is an **undirected** tree with `n` nodes labeled from `0` to `n - 1`, and rooted at node `0`. You are given a 2D integer array `edges` of length `n - 1`, where `edges[i] = [ai, bi]` indicates that there is an edge between nodes `ai` and `bi` in the tree.\n\nA node is **good** if all the subtrees rooted at its children have the same size.\n\nReturn the number of **good** nodes in the given tree.\n\nA **subtree** of `treeName` is a tree consisting of a node in `treeName` and all of its descendants.\n\n \n\n**Example 1:**\n\n**Input:** edges = [[0,1],[0,2],[1,3],[1,4],[2,5],[2,6]]\n\n**Output:** 7\n\n**Explanation:**\n\nAll of the nodes of the given tree are good.\n\n**Example 2:**\n\n**Input:** edges = [[0,1],[1,2],[2,3],[3,4],[0,5],[1,6],[2,7],[3,8]]\n\n**Output:** 6\n\n**Explanation:**\n\nThere are 6 good nodes in the given tree. They are colored in the image above.\n\n**Example 3:**\n\n**Input:** edges = [[0,1],[1,2],[1,3],[1,4],[0,5],[5,6],[6,7],[7,8],[0,9],[9,10],[9,12],[10,11]]\n\n**Output:** 12\n\n**Explanation:**\n\nAll nodes except node 9 are good.\n\n \n\n**Constraints:**\n\n- `2 <= n <= 105`\n\n- `edges.length == n - 1`\n\n- `edges[i].length == 2`\n\n- `0 <= ai, bi < n`\n\n- The input is generated such that `edges` represents a valid tree.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Use DFS."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a trees to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "maximum-depth-of-n-ary-tree"
+  ],
+  "hasPythonJudge": false
+}

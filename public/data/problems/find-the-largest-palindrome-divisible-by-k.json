@@ -1,0 +1,48 @@
+{
+  "id": 1143,
+  "slug": "find-the-largest-palindrome-divisible-by-k",
+  "title": "Find the Largest Palindrome Divisible by K",
+  "difficulty": "Hard",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Math",
+    "String",
+    "Dynamic Programming",
+    "Greedy",
+    "Number Theory"
+  ],
+  "statementMd": "You are given two **positive** integers `n` and `k`.\n\nAn integer `x` is called **k-palindromic** if:\n\n- `x` is a palindrome.\n\n- `x` is divisible by `k`.\n\nReturn the** largest** integer having `n` digits (as a string) that is **k-palindromic**.\n\n**Note** that the integer must **not** have leading zeros.\n\n \n\n**Example 1:**\n\n**Input:** n = 3, k = 5\n\n**Output:** \"595\"\n\n**Explanation:**\n\n595 is the largest k-palindromic integer with 3 digits.\n\n**Example 2:**\n\n**Input:** n = 1, k = 4\n\n**Output:** \"8\"\n\n**Explanation:**\n\n4 and 8 are the only k-palindromic integers with 1 digit.\n\n**Example 3:**\n\n**Input:** n = 5, k = 6\n\n**Output:** \"89898\"\n\n \n\n**Constraints:**\n\n- `1 <= n <= 105`\n\n- `1 <= k <= 9`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "It must have a solution since we can have all digits equal to `k`."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Use string dp, store modulus along with length of number currently formed."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Is it possible to solve greedily using divisibility rules?"
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "palindrome-number",
+    "find-the-closest-palindrome"
+  ],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,43 @@
+{
+  "id": 0,
+  "slug": "how-many-apples-can-you-put-into-the-basket",
+  "title": "How Many Apples Can You Put into the Basket",
+  "difficulty": "Easy",
+  "pattern": "greedy",
+  "topics": [
+    "Array",
+    "Greedy",
+    "Sorting"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "What if you think in a greedy approach?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "The best apple to take in one step is the one with the smallest weight."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Sort the array and take apples with smaller weight first."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

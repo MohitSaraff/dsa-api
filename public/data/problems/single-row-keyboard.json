@@ -1,0 +1,42 @@
+{
+  "id": 0,
+  "slug": "single-row-keyboard",
+  "title": "Single-Row Keyboard",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Hash Table",
+    "String"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Can be the problem divided in parts, so solving each part and sum their solutions it should return the answer? Yes, you only need to divide the problem in finger jumps."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "In each finger jump you need to move your finger from one character to another, you need to know its index."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Map each character to it's index."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

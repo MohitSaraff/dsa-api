@@ -1,0 +1,51 @@
+{
+  "id": 1041,
+  "slug": "minimum-number-of-visited-cells-in-a-grid",
+  "title": "Minimum Number of Visited Cells in a Grid",
+  "difficulty": "Hard",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Dynamic Programming",
+    "Stack",
+    "Breadth-First Search",
+    "Union Find",
+    "Heap (Priority Queue)",
+    "Matrix",
+    "Monotonic Stack"
+  ],
+  "statementMd": "You are given a **0-indexed** `m x n` integer matrix `grid`. Your initial position is at the **top-left** cell `(0, 0)`.\n\nStarting from the cell `(i, j)`, you can move to one of the following cells:\n\n- Cells `(i, k)` with `j < k <= grid[i][j] + j` (rightward movement), or\n\n- Cells `(k, j)` with `i < k <= grid[i][j] + i` (downward movement).\n\nReturn *the minimum number of cells you need to visit to reach the **bottom-right** cell* `(m - 1, n - 1)`. If there is no valid path, return `-1`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** grid = [[3,4,2,1],[4,2,3,1],[2,1,0,0],[2,4,0,0]]\n**Output:** 4\n**Explanation:** The image above shows one of the paths that visits exactly 4 cells.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** grid = [[3,4,2,1],[4,2,1,1],[2,1,1,0],[3,4,1,0]]\n**Output:** 3\n**Explanation: **The image above shows one of the paths that visits exactly 3 cells.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** grid = [[2,1,0],[1,0,0]]\n**Output:** -1\n**Explanation:** It can be proven that no path exists.\n\n```\n\n \n\n**Constraints:**\n\n- `m == grid.length`\n\n- `n == grid[i].length`\n\n- `1 <= m, n <= 105`\n\n- `1 <= m * n <= 105`\n\n- `0 <= grid[i][j] < m * n`\n\n- `grid[m - 1][n - 1] == 0`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "For each cell (i,j), it is critical to find out the minimum number of steps to reach (i,j), denoted dis[i][j], quickly, given the tight constraint."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Calculate dis[i][j] going left to right, top to bottom."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Suppose we want to calculate dis[i][j], keep track of a priority queue that stores (dis[i][k], i, k) for all k ≤ j, and another priority queue that stores (dis[k][j], k, j) for all k ≤ i."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "jump-game-ii",
+    "jump-game"
+  ],
+  "hasPythonJudge": false
+}

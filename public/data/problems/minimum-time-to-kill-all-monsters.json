@@ -1,0 +1,48 @@
+{
+  "id": 1008,
+  "slug": "minimum-time-to-kill-all-monsters",
+  "title": "Minimum Time to Kill All Monsters",
+  "difficulty": "Hard",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Dynamic Programming",
+    "Bit Manipulation",
+    "Bitmask"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Each monster can only have two states. They are either alive or dead."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "We can use bitmasks to represent every possible combination of alive and dead monsters."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Let dp[mask] represent the minimum number of days needed to reach the state mask."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "closest-room",
+    "eliminate-maximum-number-of-monsters",
+    "number-of-ways-to-build-sturdy-brick-wall"
+  ],
+  "hasPythonJudge": false
+}

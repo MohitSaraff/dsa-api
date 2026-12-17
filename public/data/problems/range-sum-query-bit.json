@@ -1,0 +1,194 @@
+{
+  "id": 166,
+  "slug": "range-sum-query-bit",
+  "title": "Range Sum Query - BIT",
+  "difficulty": "Medium",
+  "pattern": "bit-manipulation",
+  "topics": [
+    "bit manipulation",
+    "dataset"
+  ],
+  "statementMd": "Given an array of integers nums, implement a function that returns 1 if the sum of elements from index 0 to index i (inclusive) is greater than k, and 0 otherwise, after a single update operation. The update operation consists of adding 'val' to the element at index 'index'. Use Binary Indexed Tree to solve the problem.",
+  "constraintsMd": "- -10^6 <= k <= 10^6\n- 0 <= i < nums.length\n- -10^5 <= val <= 10^5\n- 0 <= index < nums.length\n- -10^5 <= nums[i] <= 10^5\n- 1 <= nums.length <= 10^4",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a bit manipulation to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, i: int, k: int, val: int, nums: list, index: int) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"i\":0,\"k\":0,\"val\":0,\"nums\":[0],\"index\":0}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"i\":9,\"k\":100,\"val\":-10,\"nums\":[1,2,3,4,5,6,7,8,9,10],\"index\":5}",
+      "expectedStdout": "0"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"i\":4,\"k\":-10,\"val\":5,\"nums\":[-1,-2,-3,-4,-5],\"index\":3}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"i\":1,\"k\":10,\"val\":1,\"nums\":[5,5],\"index\":0}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"i\":0,\"k\":-5,\"val\":-2,\"nums\":[-1],\"index\":0}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"i\":19,\"k\":1000,\"val\":10,\"nums\":[10,20,30,40,50,60,70,80,90,100,110,120,130,140,150,160,170,180,190,200],\"index\":10}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"i\":5,\"k\":0,\"val\":0,\"nums\":[0,0,0,0,0,0],\"index\":3}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"i\":2,\"k\":5,\"val\":-1,\"nums\":[1,2,3],\"index\":1}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"i\":7,\"k\":15,\"val\":3,\"nums\":[1,2,3,4,5,6,7,8],\"index\":4}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"i\":10,\"k\":-50,\"val\":-10,\"nums\":[-10,-20,-30,-40,-50,-60,-70,-80,-90,-100,-110],\"index\":9}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"i\":3,\"k\":20,\"val\":5,\"nums\":[5,5,5,5],\"index\":2}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"i\":0,\"k\":0,\"val\":10,\"nums\":[10],\"index\":0}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"i\":9,\"k\":100,\"val\":0,\"nums\":[1,2,3,4,5,6,7,8,9,10],\"index\":0}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"i\":2,\"k\":-10,\"val\":2,\"nums\":[-5,-5,-5],\"index\":1}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"i\":4,\"k\":10,\"val\":-5,\"nums\":[1,1,1,1,1,1],\"index\":3}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"i\":6,\"k\":30,\"val\":1,\"nums\":[5,5,5,5,5,5,5],\"index\":5}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 16,
+      "stdin": "{\"i\":8,\"k\":50,\"val\":3,\"nums\":[1,2,3,4,5,6,7,8,9],\"index\":4}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"i\":1,\"k\":-1,\"val\":-1,\"nums\":[-1,0],\"index\":0}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 18,
+      "stdin": "{\"i\":0,\"k\":100,\"val\":100,\"nums\":[100],\"index\":0}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 19,
+      "stdin": "{\"i\":5,\"k\":0,\"val\":-10,\"nums\":[10,10,10,10,10,10],\"index\":2}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 20,
+      "stdin": "{\"i\":4,\"k\":-100,\"val\":10,\"nums\":[-10,-10,-10,-10,-10],\"index\":3}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"i\":3,\"k\":15,\"val\":2,\"nums\":[5,5,5,5],\"index\":2}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 22,
+      "stdin": "{\"i\":2,\"k\":10,\"val\":0,\"nums\":[5,5,5],\"index\":1}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 23,
+      "stdin": "{\"i\":9,\"k\":200,\"val\":-5,\"nums\":[20,20,20,20,20,20,20,20,20,20],\"index\":8}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 24,
+      "stdin": "{\"i\":10,\"k\":500,\"val\":10,\"nums\":[10,20,30,40,50,60,70,80,90,100,110],\"index\":5}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 25,
+      "stdin": "{\"i\":7,\"k\":100,\"val\":5,\"nums\":[10,20,30,40,50,60,70,80],\"index\":3}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 26,
+      "stdin": "{\"i\":3,\"k\":20,\"val\":2,\"nums\":[5,5,5,5],\"index\":1}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 27,
+      "stdin": "{\"i\":1,\"k\":5,\"val\":1,\"nums\":[1,2],\"index\":0}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 28,
+      "stdin": "{\"i\":9,\"k\":150,\"val\":0,\"nums\":[10,20,30,40,50,60,70,80,90,100],\"index\":4}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 29,
+      "stdin": "{\"i\":6,\"k\":-20,\"val\":10,\"nums\":[-10,-20,-30,-40,-50,-60,-70],\"index\":2}",
+      "expectedStdout": "0"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

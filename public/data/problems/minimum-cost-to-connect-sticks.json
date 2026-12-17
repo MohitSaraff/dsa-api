@@ -1,0 +1,45 @@
+{
+  "id": 0,
+  "slug": "minimum-cost-to-connect-sticks",
+  "title": "Minimum Cost to Connect Sticks",
+  "difficulty": "Medium",
+  "pattern": "heap-priority-queue",
+  "topics": [
+    "Array",
+    "Greedy",
+    "Heap (Priority Queue)"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "How many times does every stick contribute to the answer?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Some of the sticks will be used more than the others. Which sticks should be used the most/least?"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "The sticks with long lengths cost a lot so we should use these the least."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "minimum-cost-to-merge-stones"
+  ],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,43 @@
+{
+  "id": 0,
+  "slug": "minimum-cost-to-make-arrays-identical",
+  "title": "Minimum Cost to Make Arrays Identical",
+  "difficulty": "Medium",
+  "pattern": "greedy",
+  "topics": [
+    "Array",
+    "Greedy",
+    "Sorting"
+  ],
+  "statementMd": "You are given two integer arrays `arr` and `brr` of length `n`, and an integer `k`. You can perform the following operations on `arr` *any* number of times:\n\n- Split `arr` into *any* number of **contiguous** subarrays and rearrange these subarrays in *any order*. This operation has a fixed cost of `k`.\n\n-\n\tChoose any element in `arr` and add or subtract a positive integer `x` to it. The cost of this operation is `x`.\n\nReturn the **minimum **total cost to make `arr` **equal** to `brr`.\n\n \n\n**Example 1:**\n\n**Input:** arr = [-7,9,5], brr = [7,-2,-5], k = 2\n\n**Output:** 13\n\n**Explanation:**\n\n- Split `arr` into two contiguous subarrays: `[-7]` and `[9, 5]` and rearrange them as `[9, 5, -7]`, with a cost of 2.\n\n- Subtract 2 from element `arr[0]`. The array becomes `[7, 5, -7]`. The cost of this operation is 2.\n\n- Subtract 7 from element `arr[1]`. The array becomes `[7, -2, -7]`. The cost of this operation is 7.\n\n- Add 2 to element `arr[2]`. The array becomes `[7, -2, -5]`. The cost of this operation is 2.\n\nThe total cost to make the arrays equal is `2 + 2 + 7 + 2 = 13`.\n\n**Example 2:**\n\n**Input:** arr = [2,1], brr = [2,1], k = 0\n\n**Output:** 0\n\n**Explanation:**\n\nSince the arrays are already equal, no operations are needed, and the total cost is 0.\n\n \n\n**Constraints:**\n\n- `1 <= arr.length == brr.length <= 105`\n\n- `0 <= k <= 2 * 1010`\n\n- `-105 <= arr[i] <= 105`\n\n- `-105 <= brr[i] <= 105`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "What does Operation 1 (rearranging subarrays) actually accomplish?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Calculate `sum(abs(arr[i] - brr[i]))` if you do not use Operation 1."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Calculate `sum(abs(arr[i] - brr[i]))` after sorting both arrays if you use Operation 1."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,45 @@
+{
+  "id": 0,
+  "slug": "minimum-health-to-beat-game",
+  "title": "Minimum Health to Beat Game",
+  "difficulty": "Medium",
+  "pattern": "greedy",
+  "topics": [
+    "Array",
+    "Greedy"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "When should you use your armor ability?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "It is always optimal to use your armor ability on the level where you take the most amount of damage."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "dungeon-game",
+    "eliminate-maximum-number-of-monsters"
+  ],
+  "hasPythonJudge": false
+}

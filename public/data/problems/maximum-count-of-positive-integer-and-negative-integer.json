@@ -1,0 +1,46 @@
+{
+  "id": 0,
+  "slug": "maximum-count-of-positive-integer-and-negative-integer",
+  "title": "Maximum Count of Positive Integer and Negative Integer",
+  "difficulty": "Easy",
+  "pattern": "binary-search",
+  "topics": [
+    "Array",
+    "Binary Search",
+    "Counting"
+  ],
+  "statementMd": "Given an array `nums` sorted in **non-decreasing** order, return *the maximum between the number of positive integers and the number of negative integers.*\n\n- In other words, if the number of positive integers in `nums` is `pos` and the number of negative integers is `neg`, then return the maximum of `pos` and `neg`.\n\n**Note** that `0` is neither positive nor negative.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** nums = [-2,-1,-1,1,2,3]\n**Output:** 3\n**Explanation:** There are 3 positive integers and 3 negative integers. The maximum count among them is 3.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** nums = [-3,-2,-1,0,0,1,2]\n**Output:** 3\n**Explanation:** There are 2 positive integers and 3 negative integers. The maximum count among them is 3.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** nums = [5,20,66,1314]\n**Output:** 4\n**Explanation:** There are 4 positive integers and 0 negative integers. The maximum count among them is 4.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= nums.length <= 2000`\n\n- `-2000 <= nums[i] <= 2000`\n\n- `nums` is sorted in a **non-decreasing order**.\n\n \n\n**Follow up:** Can you solve the problem in `O(log(n))` time complexity?",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Count how many positive integers and negative integers are in the array."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Since the array is sorted, can we use the binary search?"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "binary-search",
+    "count-negative-numbers-in-a-sorted-matrix"
+  ],
+  "hasPythonJudge": false
+}

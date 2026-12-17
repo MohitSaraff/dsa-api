@@ -1,0 +1,42 @@
+{
+  "id": 0,
+  "slug": "find-the-highest-altitude",
+  "title": "Find the Highest Altitude",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Prefix Sum"
+  ],
+  "statementMd": "There is a biker going on a road trip. The road trip consists of `n + 1` points at different altitudes. The biker starts his trip on point `0` with altitude equal `0`.\n\nYou are given an integer array `gain` of length `n` where `gain[i]` is the **net gain in altitude** between points `i`​​​​​​ and `i + 1` for all (`0 <= i < n)`. Return *the **highest altitude** of a point.*\n\n \n\n**Example 1:**\n\n```\n\n**Input:** gain = [-5,1,5,0,-7]\n**Output:** 1\n**Explanation:** The altitudes are [0,-5,-4,1,1,-6]. The highest is 1.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** gain = [-4,-3,-2,-1,4,3,2]\n**Output:** 0\n**Explanation:** The altitudes are [0,-4,-7,-9,-10,-6,-3,-1]. The highest is 0.\n\n```\n\n \n\n**Constraints:**\n\n- `n == gain.length`\n\n- `1 <= n <= 100`\n\n- `-100 <= gain[i] <= 100`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Let's note that the altitude of an element is the sum of gains of all the elements behind it"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Getting the altitudes can be done by getting the prefix sum array of the given array"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

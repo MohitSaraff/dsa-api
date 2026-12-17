@@ -1,0 +1,71 @@
+{
+  "id": 0,
+  "slug": "set-mismatch",
+  "title": "Set Mismatch",
+  "difficulty": "Easy",
+  "pattern": "bit-manipulation",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "Bit Manipulation",
+    "Sorting"
+  ],
+  "statementMd": "You have a set of integers `s`, which originally contains all the numbers from `1` to `n`. Unfortunately, due to some error, one of the numbers in `s` got duplicated to another number in the set, which results in **repetition of one** number and **loss of another** number.\n\nYou are given an integer array `nums` representing the data status of this set after the error.\n\nFind the number that occurs twice and the number that is missing and return *them in the form of an array*.\n\n \n\n**Example 1:**\n\n```\n**Input:** nums = [1,2,2,4]\n**Output:** [2,3]\n\n```\n**Example 2:**\n\n```\n**Input:** nums = [1,1]\n**Output:** [1,2]\n\n```\n\n \n\n**Constraints:**\n\n- `2 <= nums.length <= 104`\n\n- `1 <= nums[i] <= 104`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a bit manipulation to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def findErrorNums(self, nums: List[int]) -> List[int]:\n    for num in nums:\n      if nums[abs(num) - 1] < 0:\n        duplicate = abs(num)\n      else:\n        nums[abs(num) - 1] *= -1\n\n    for i, num in enumerate(nums):\n      if num > 0:\n        return [duplicate, i + 1]",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int[] findErrorNums(int[] nums) {\n    int duplicate = 0;\n\n    for (final int num : nums) {\n      if (nums[Math.abs(num) - 1] < 0)\n        duplicate = Math.abs(num);\n      else\n        nums[Math.abs(num) - 1] *= -1;\n    }\n\n    for (int i = 0; i < nums.length; ++i)\n      if (nums[i] > 0)\n        return new int[] {duplicate, i + 1};\n\n    throw new IllegalArgumentException();\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  vector<int> findErrorNums(vector<int>& nums) {\n    int duplicate;\n\n    for (const int num : nums)\n      if (nums[abs(num) - 1] < 0)\n        duplicate = abs(num);\n      else\n        nums[abs(num) - 1] *= -1;\n\n    for (int i = 0; i < nums.size(); ++i)\n      if (nums[i] > 0)\n        return {duplicate, i + 1};\n\n    throw;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "find-the-duplicate-number"
+  ],
+  "hasPythonJudge": false
+}

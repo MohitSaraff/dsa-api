@@ -1,0 +1,194 @@
+{
+  "id": 498,
+  "slug": "word-break-with-trie",
+  "title": "Word Break with Trie",
+  "difficulty": "Medium",
+  "pattern": "tries",
+  "topics": [
+    "dataset",
+    "trie"
+  ],
+  "statementMd": "Given a string `s` and a list of words `dictionary`, determine if `s` can be segmented into a space-separated sequence of one or more dictionary words. Assume the dictionary is efficiently searchable (like in a Trie). Return 1 if it can be segmented, otherwise return 0.",
+  "constraintsMd": "- s and dictionary words consist of only lowercase English letters.\n- 1 <= dictionary[i].length <= 15\n- 1 <= dictionary.length <= 100\n- 1 <= s.length <= 100",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a tries to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, s: str, dictionary: list) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"s\":\"a\",\"dictionary\":[\"a\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"s\":\"aa\",\"dictionary\":[\"a\"]}",
+      "expectedStdout": "1"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"s\":\"ab\",\"dictionary\":[\"a\",\"b\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"s\":\"abc\",\"dictionary\":[\"ab\",\"c\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"s\":\"abcd\",\"dictionary\":[\"ab\",\"cd\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"s\":\"abcdef\",\"dictionary\":[\"ab\",\"cd\",\"ef\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"s\":\"abcdef\",\"dictionary\":[\"ab\",\"cde\",\"f\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"s\":\"abcdefghij\",\"dictionary\":[\"abc\",\"def\",\"ghi\",\"j\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"s\":\"hello\",\"dictionary\":[\"hell\",\"o\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"s\":\"world\",\"dictionary\":[\"wor\",\"ld\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"s\":\"programming\",\"dictionary\":[\"program\",\"ming\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"s\":\"test\",\"dictionary\":[\"te\",\"st\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"s\":\"dictionary\",\"dictionary\":[\"dict\",\"ion\",\"ary\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"s\":\"trie\",\"dictionary\":[\"t\",\"rie\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"s\":\"medium\",\"dictionary\":[\"med\",\"ium\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"s\":\"competitions\",\"dictionary\":[\"comp\",\"et\",\"itions\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 16,
+      "stdin": "{\"s\":\"xyz\",\"dictionary\":[\"x\",\"y\",\"z\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"s\":\"mno\",\"dictionary\":[\"mn\",\"o\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 18,
+      "stdin": "{\"s\":\"pqr\",\"dictionary\":[\"pqr\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 19,
+      "stdin": "{\"s\":\"stuv\",\"dictionary\":[\"st\",\"uv\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 20,
+      "stdin": "{\"s\":\"wxy\",\"dictionary\":[\"w\",\"xy\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"s\":\"abcd\",\"dictionary\":[\"a\",\"b\",\"c\",\"d\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 22,
+      "stdin": "{\"s\":\"efgh\",\"dictionary\":[\"ef\",\"g\",\"h\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 23,
+      "stdin": "{\"s\":\"ijkl\",\"dictionary\":[\"ij\",\"kl\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 24,
+      "stdin": "{\"s\":\"foo\",\"dictionary\":[\"f\",\"o\",\"oo\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 25,
+      "stdin": "{\"s\":\"barbaz\",\"dictionary\":[\"bar\",\"baz\",\"qux\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 26,
+      "stdin": "{\"s\":\"quux\",\"dictionary\":[\"qu\",\"ux\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 27,
+      "stdin": "{\"s\":\"corge\",\"dictionary\":[\"co\",\"rge\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 28,
+      "stdin": "{\"s\":\"grault\",\"dictionary\":[\"gr\",\"au\",\"lt\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 29,
+      "stdin": "{\"s\":\"garply\",\"dictionary\":[\"ga\",\"rp\",\"ly\"]}",
+      "expectedStdout": "1"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

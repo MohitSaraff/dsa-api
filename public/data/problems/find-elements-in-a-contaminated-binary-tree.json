@@ -1,0 +1,46 @@
+{
+  "id": 0,
+  "slug": "find-elements-in-a-contaminated-binary-tree",
+  "title": "Find Elements in a Contaminated Binary Tree",
+  "difficulty": "Medium",
+  "pattern": "trees",
+  "topics": [
+    "Hash Table",
+    "Tree",
+    "Depth-First Search",
+    "Breadth-First Search",
+    "Design",
+    "Binary Tree"
+  ],
+  "statementMd": "Given a binary tree with the following rules:\n\n- `root.val == 0`\n\n- For any `treeNode`:\n\n- If `treeNode.val` has a value `x` and `treeNode.left != null`, then `treeNode.left.val == 2 * x + 1`\n\n- If `treeNode.val` has a value `x` and `treeNode.right != null`, then `treeNode.right.val == 2 * x + 2`\n\nNow the binary tree is contaminated, which means all `treeNode.val` have been changed to `-1`.\n\nImplement the `FindElements` class:\n\n- `FindElements(TreeNode* root)` Initializes the object with a contaminated binary tree and recovers it.\n\n- `bool find(int target)` Returns `true` if the `target` value exists in the recovered binary tree.\n\n \n\n**Example 1:**\n\n```\n\n**Input**\n[\"FindElements\",\"find\",\"find\"]\n[[[-1,null,-1]],[1],[2]]\n**Output**\n[null,false,true]\n**Explanation**\nFindElements findElements = new FindElements([-1,null,-1]);\nfindElements.find(1); // return False\nfindElements.find(2); // return True\n```\n\n**Example 2:**\n\n```\n\n**Input**\n[\"FindElements\",\"find\",\"find\",\"find\"]\n[[[-1,-1,-1,-1,-1]],[1],[3],[5]]\n**Output**\n[null,true,true,false]\n**Explanation**\nFindElements findElements = new FindElements([-1,-1,-1,-1,-1]);\nfindElements.find(1); // return True\nfindElements.find(3); // return True\nfindElements.find(5); // return False\n```\n\n**Example 3:**\n\n```\n\n**Input**\n[\"FindElements\",\"find\",\"find\",\"find\",\"find\"]\n[[[-1,null,-1,-1,null,-1]],[2],[3],[4],[5]]\n**Output**\n[null,true,false,false,true]\n**Explanation**\nFindElements findElements = new FindElements([-1,null,-1,-1,null,-1]);\nfindElements.find(2); // return True\nfindElements.find(3); // return False\nfindElements.find(4); // return False\nfindElements.find(5); // return True\n\n```\n\n \n\n**Constraints:**\n\n- `TreeNode.val == -1`\n\n- The height of the binary tree is less than or equal to `20`\n\n- The total number of nodes is between `[1, 104]`\n\n- Total calls of `find()` is between `[1, 104]`\n\n- `0 <= target <= 106`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Use DFS to traverse the binary tree and recover it."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Use a hashset to store TreeNode.val for finding."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,45 @@
+{
+  "id": 921,
+  "slug": "find-the-winner-of-the-circular-game",
+  "title": "Find the Winner of the Circular Game",
+  "difficulty": "Medium",
+  "pattern": "backtracking",
+  "topics": [
+    "Array",
+    "Math",
+    "Recursion",
+    "Queue",
+    "Simulation"
+  ],
+  "statementMd": "There are `n` friends that are playing a game. The friends are sitting in a circle and are numbered from `1` to `n` in **clockwise order**. More formally, moving clockwise from the `ith` friend brings you to the `(i+1)th` friend for `1 <= i < n`, and moving clockwise from the `nth` friend brings you to the `1st` friend.\n\nThe rules of the game are as follows:\n\n- **Start** at the `1st` friend.\n\n- Count the next `k` friends in the clockwise direction **including** the friend you started at. The counting wraps around the circle and may count some friends more than once.\n\n- The last friend you counted leaves the circle and loses the game.\n\n- If there is still more than one friend in the circle, go back to step `2` **starting** from the friend **immediately clockwise** of the friend who just lost and repeat.\n\n- Else, the last friend in the circle wins the game.\n\nGiven the number of friends, `n`, and an integer `k`, return *the winner of the game*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** n = 5, k = 2\n**Output:** 3\n**Explanation:** Here are the steps of the game:\n1) Start at friend 1.\n2) Count 2 friends clockwise, which are friends 1 and 2.\n3) Friend 2 leaves the circle. Next start is friend 3.\n4) Count 2 friends clockwise, which are friends 3 and 4.\n5) Friend 4 leaves the circle. Next start is friend 5.\n6) Count 2 friends clockwise, which are friends 5 and 1.\n7) Friend 1 leaves the circle. Next start is friend 3.\n8) Count 2 friends clockwise, which are friends 3 and 5.\n9) Friend 5 leaves the circle. Only friend 3 is left, so they are the winner.\n```\n\n**Example 2:**\n\n```\n\n**Input:** n = 6, k = 5\n**Output:** 1\n**Explanation:** The friends leave in this order: 5, 4, 6, 2, 3. The winner is friend 1.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= k <= n <= 500`\n\n \n\n**Follow up:**\n\nCould you solve this problem in linear time with constant space?",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Simulate the process."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Maintain in a circular list the people who are still in the circle and the current person you are standing at."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "In each turn, count k people and remove the last person from the list."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

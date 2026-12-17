@@ -1,0 +1,71 @@
+{
+  "id": 0,
+  "slug": "copy-list-with-random-pointer",
+  "title": "Copy List with Random Pointer",
+  "difficulty": "Medium",
+  "pattern": "linked-list",
+  "topics": [
+    "Hash Table",
+    "Linked List"
+  ],
+  "statementMd": "A linked list of length `n` is given such that each node contains an additional random pointer, which could point to any node in the list, or `null`.\n\nConstruct a **deep copy** of the list. The deep copy should consist of exactly `n` **brand new** nodes, where each new node has its value set to the value of its corresponding original node. Both the `next` and `random` pointer of the new nodes should point to new nodes in the copied list such that the pointers in the original list and copied list represent the same list state. **None of the pointers in the new list should point to nodes in the original list**.\n\nFor example, if there are two nodes `X` and `Y` in the original list, where `X.random --> Y`, then for the corresponding two nodes `x` and `y` in the copied list, `x.random --> y`.\n\nReturn *the head of the copied linked list*.\n\nThe linked list is represented in the input/output as a list of `n` nodes. Each node is represented as a pair of `[val, random_index]` where:\n\n- `val`: an integer representing `Node.val`\n\n- `random_index`: the index of the node (range from `0` to `n-1`) that the `random` pointer points to, or `null` if it does not point to any node.\n\nYour code will **only** be given the `head` of the original linked list.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** head = [[7,null],[13,0],[11,4],[10,2],[1,0]]\n**Output:** [[7,null],[13,0],[11,4],[10,2],[1,0]]\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** head = [[1,1],[2,1]]\n**Output:** [[1,1],[2,1]]\n\n```\n\n**Example 3:**\n\n****\n\n```\n\n**Input:** head = [[3,null],[3,0],[3,null]]\n**Output:** [[3,null],[3,0],[3,null]]\n\n```\n\n \n\n**Constraints:**\n\n- `0 <= n <= 1000`\n\n- `-104 <= Node.val <= 104`\n\n- `Node.random` is `null` or is pointing to some node in the linked list.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Just iterate the linked list and create copies of the nodes on the go. Since a node can be referenced from multiple nodes due to the random pointers, ensure you are not making multiple copies of the same node."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "You may want to use extra space to keep old_node ---> new_node mapping to prevent creating multiple copies of the same node."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "We can avoid using extra space for old_node ---> new_node mapping by tweaking the original linked list. Simply interweave the nodes of the old and copied list. For example:\r\nOld List: A --> B --> C --> D\r\nInterWeaved List: A --> A' --> B --> B' --> C --> C' --> D --> D'"
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def copyRandomList(self, head: 'Node') -> 'Node':\n    if not head:\n      return None\n    if head in self.map:\n      return self.map[head]\n\n    newNode = Node(head.val)\n    self.map[head] = newNode\n    newNode.next = self.copyRandomList(head.next)\n    newNode.random = self.copyRandomList(head.random)\n    return newNode\n\n  map = {}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public Node copyRandomList(Node head) {\n    if (head == null)\n      return null;\n    if (map.containsKey(head))\n      return map.get(head);\n\n    Node newNode = new Node(head.val);\n    map.put(head, newNode);\n    newNode.next = copyRandomList(head.next);\n    newNode.random = copyRandomList(head.random);\n    return newNode;\n  }\n\n  private Map<Node, Node> map = new HashMap<>();\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  Node* copyRandomList(Node* head) {\n    if (head == nullptr)\n      return nullptr;\n    if (map.count(head))\n      return map[head];\n\n    Node* newNode = new Node(head->val);\n    map[head] = newNode;\n    newNode->next = copyRandomList(head->next);\n    newNode->random = copyRandomList(head->random);\n    return newNode;\n  }\n\n private:\n  unordered_map<Node*, Node*> map;\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "clone-graph",
+    "clone-binary-tree-with-random-pointer",
+    "clone-n-ary-tree"
+  ],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,45 @@
+{
+  "id": 1003,
+  "slug": "count-special-integers",
+  "title": "Count Special Integers",
+  "difficulty": "Hard",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Math",
+    "Dynamic Programming"
+  ],
+  "statementMd": "We call a positive integer **special** if all of its digits are **distinct**.\n\nGiven a **positive** integer `n`, return *the number of special integers that belong to the interval *`[1, n]`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** n = 20\n**Output:** 19\n**Explanation:** All the integers from 1 to 20, except 11, are special. Thus, there are 19 special integers.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** n = 5\n**Output:** 5\n**Explanation:** All the integers from 1 to 5 are special.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** n = 135\n**Output:** 110\n**Explanation:** There are 110 integers from 1 to 135 that are special.\nSome of the integers that are not special are: 22, 114, and 131.\n```\n\n \n\n**Constraints:**\n\n- `1 <= n <= 2 * 109`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Try to think of dynamic programming."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Use the idea of digit dynamic programming to build the numbers, in addition to a bitmask that will tell which digits you have used so far on the number that you are building."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "count-numbers-with-unique-digits",
+    "k-th-smallest-in-lexicographical-order"
+  ],
+  "hasPythonJudge": false
+}

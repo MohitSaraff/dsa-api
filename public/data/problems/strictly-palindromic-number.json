@@ -1,0 +1,46 @@
+{
+  "id": 0,
+  "slug": "strictly-palindromic-number",
+  "title": "Strictly Palindromic Number",
+  "difficulty": "Medium",
+  "pattern": "two-pointers",
+  "topics": [
+    "Math",
+    "Two Pointers",
+    "Brainteaser"
+  ],
+  "statementMd": "An integer `n` is **strictly palindromic** if, for **every** base `b` between `2` and `n - 2` (**inclusive**), the string representation of the integer `n` in base `b` is **palindromic**.\n\nGiven an integer `n`, return `true` *if *`n`* is **strictly palindromic** and *`false`* otherwise*.\n\nA string is **palindromic** if it reads the same forward and backward.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** n = 9\n**Output:** false\n**Explanation:** In base 2: 9 = 1001 (base 2), which is palindromic.\nIn base 3: 9 = 100 (base 3), which is not palindromic.\nTherefore, 9 is not strictly palindromic so we return false.\nNote that in bases 4, 5, 6, and 7, n = 9 is also not palindromic.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** n = 4\n**Output:** false\n**Explanation:** We only consider base 2: 4 = 100 (base 2), which is not palindromic.\nTherefore, we return false.\n\n```\n\n \n\n**Constraints:**\n\n- `4 <= n <= 105`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Consider the representation of the given number in the base n - 2."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "The number n in base (n - 2) is always 12, which is not palindromic."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "palindrome-number",
+    "stone-game"
+  ],
+  "hasPythonJudge": false
+}

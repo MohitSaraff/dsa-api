@@ -1,0 +1,45 @@
+{
+  "id": 0,
+  "slug": "number-of-distinct-substrings-in-a-string",
+  "title": "Number of Distinct Substrings in a String",
+  "difficulty": "Medium",
+  "pattern": "tries",
+  "topics": [
+    "String",
+    "Trie",
+    "Rolling Hash",
+    "Suffix Array",
+    "Hash Function"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Calculate the prefix hashing array for s."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Use the prefix hashing array to calculate the hashing value of each substring."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Compare the hashing values to determine the unique substrings."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

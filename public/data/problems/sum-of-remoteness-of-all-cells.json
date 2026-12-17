@@ -1,0 +1,46 @@
+{
+  "id": 0,
+  "slug": "sum-of-remoteness-of-all-cells",
+  "title": "Sum of Remoteness of All Cells",
+  "difficulty": "Medium",
+  "pattern": "graphs",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "Depth-First Search",
+    "Breadth-First Search",
+    "Union Find",
+    "Matrix"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "We consider each cell of `grid` a node on a graph, and there is an edge between two nodes if one of them doesn't contain `-1` and they share an edge on the grid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "We find the connected components of said graph."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "The nodes of each connected component have the same value for `R` and it's the sum of the values of all nodes in other connected components."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

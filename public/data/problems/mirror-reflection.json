@@ -1,0 +1,68 @@
+{
+  "id": 0,
+  "slug": "mirror-reflection",
+  "title": "Mirror Reflection",
+  "difficulty": "Medium",
+  "pattern": "math-geometry",
+  "topics": [
+    "Math",
+    "Geometry",
+    "Number Theory"
+  ],
+  "statementMd": "There is a special square room with mirrors on each of the four walls. Except for the southwest corner, there are receptors on each of the remaining corners, numbered `0`, `1`, and `2`.\n\nThe square room has walls of length `p` and a laser ray from the southwest corner first meets the east wall at a distance `q` from the `0th` receptor.\n\nGiven the two integers `p` and `q`, return *the number of the receptor that the ray meets first*.\n\nThe test cases are guaranteed so that the ray will meet a receptor eventually.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** p = 2, q = 1\n**Output:** 2\n**Explanation:** The ray meets receptor 2 the first time it gets reflected back to the left wall.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** p = 3, q = 1\n**Output:** 1\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= q <= p <= 1000`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a math geometry to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def mirrorReflection(self, p: int, q: int) -> int:\n    while p % 2 == 0 and q % 2 == 0:\n      p //= 2\n      q //= 2\n\n    if p % 2 == 0:\n      return 2\n    if q % 2 == 0:\n      return 0\n    return 1",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int mirrorReflection(int p, int q) {\n    while (p % 2 == 0 && q % 2 == 0) {\n      p /= 2;\n      q /= 2;\n    }\n\n    if (p % 2 == 0)\n      return 2;\n    if (q % 2 == 0)\n      return 0;\n    return 1;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int mirrorReflection(int p, int q) {\n    while (p % 2 == 0 && q % 2 == 0) {\n      p /= 2;\n      q /= 2;\n    }\n\n    if (p % 2 == 0)\n      return 2;\n    if (q % 2 == 0)\n      return 0;\n    return 1;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

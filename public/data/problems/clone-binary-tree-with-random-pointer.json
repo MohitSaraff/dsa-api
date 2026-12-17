@@ -1,0 +1,49 @@
+{
+  "id": 0,
+  "slug": "clone-binary-tree-with-random-pointer",
+  "title": "Clone Binary Tree With Random Pointer",
+  "difficulty": "Medium",
+  "pattern": "trees",
+  "topics": [
+    "Hash Table",
+    "Tree",
+    "Depth-First Search",
+    "Breadth-First Search",
+    "Binary Tree"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Traverse the tree, keep a hashtable with you and create a nodecopy for each node in the tree."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Start traversing the original tree again and connect the left, right and random pointers in the cloned tree the same way as the original tree with the help of the hashtable."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "clone-graph",
+    "copy-list-with-random-pointer",
+    "clone-n-ary-tree"
+  ],
+  "hasPythonJudge": false
+}

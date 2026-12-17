@@ -1,0 +1,195 @@
+{
+  "id": 521,
+  "slug": "the-mysterious-string-weaver-1786752001",
+  "title": "The Mysterious String Weaver",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [],
+  "statementMd": "In a mystical realm, a weaver is tasked with creating intricate patterns on a magical loom. The weaver starts with a sequence of strings, each representing a thread of a specific color. The threads are woven together to form a beautiful tapestry. However, the weaver has a limited number of threads of each color. Given a sequence of strings, determine the length of the longest substring that can be woven using the available threads. The weaver can use each thread only once. ### Constraints * The sequence of strings will contain at most 100 strings. * Each string will contain at most 100 characters. * The weaver has a limited number of threads of each color, which will be provided as a dictionary where the keys are the thread colors and the values are the number of threads available. ### Example If the sequence of strings is `[\"abc\", \"bca\", \"cab\"]` and the available threads are `{\"a\": 2, \"b\": 2, \"c\": 2}`, the longest substring that can be woven is \"abc\". If the sequence of strings is `[\"aaa\", \"bbb\", \"ccc\"]` and the available threads are `{\"a\": 1, \"b\": 1, \"c\": 1}`, the longest substring that can be woven is \"a\".",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, threads: dict, strings: list) -> int:\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 1,
+      "stdin": "{\"threads\":{\"a\":1,\"b\":1,\"c\":1},\"strings\":[\"abc\"]}",
+      "expectedStdout": "3"
+    },
+    {
+      "order": 2,
+      "stdin": "{\"threads\":{\"a\":2,\"b\":2,\"c\":2},\"strings\":[\"abc\",\"bca\",\"cab\"]}",
+      "expectedStdout": "3"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"threads\":{\"a\":1,\"b\":1,\"c\":1},\"strings\":[\"aaa\",\"bbb\",\"ccc\"]}",
+      "expectedStdout": "1"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 25,
+      "stdin": "{\"threads\":{\"a\":1},\"strings\":[\"a\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 26,
+      "stdin": "{\"threads\":{\"a\":1,\"b\":1},\"strings\":[\"ab\"]}",
+      "expectedStdout": "2"
+    },
+    {
+      "order": 29,
+      "stdin": "{\"threads\":{\"a\":1,\"b\":1,\"c\":1},\"strings\":[\"abc\",\"abc\",\"abc\"]}",
+      "expectedStdout": "3"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"threads\":{\"a\":2,\"b\":2,\"c\":2},\"strings\":[\"abc\",\"bca\",\"cab\",\"abc\",\"bca\",\"cab\"]}",
+      "expectedStdout": "3"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"threads\":{\"a\":1,\"b\":1,\"c\":1},\"strings\":[\"a\",\"b\",\"c\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"threads\":{\"a\":1,\"b\":1,\"c\":1},\"strings\":[\"abc\",\"bca\",\"cab\",\"abc\",\"bca\",\"cab\",\"abc\",\"bca\",\"cab\"]}",
+      "expectedStdout": "3"
+    },
+    {
+      "order": 31,
+      "stdin": "{\"threads\":{\"a\":1,\"b\":1,\"c\":1},\"strings\":[\"abc\",\"abc\",\"abc\",\"abc\",\"abc\"]}",
+      "expectedStdout": "3"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"threads\":{\"a\":2,\"b\":2,\"c\":2},\"strings\":[\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\"]}",
+      "expectedStdout": "3"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"threads\":{\"a\":1,\"b\":1,\"c\":1},\"strings\":[\"a\",\"b\",\"c\",\"a\",\"b\",\"c\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"threads\":{\"a\":1,\"b\":1,\"c\":1},\"strings\":[\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\"]}",
+      "expectedStdout": "3"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"threads\":{\"a\":2,\"b\":2,\"c\":2},\"strings\":[\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\"]}",
+      "expectedStdout": "3"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"threads\":{\"a\":1,\"b\":1,\"c\":1},\"strings\":[\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\"]}",
+      "expectedStdout": "3"
+    },
+    {
+      "order": 16,
+      "stdin": "{\"threads\":{\"a\":1,\"b\":1,\"c\":1},\"strings\":[\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\"]}",
+      "expectedStdout": "3"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"threads\":{\"a\":1,\"b\":1,\"c\":1},\"strings\":[\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\"]}",
+      "expectedStdout": "3"
+    },
+    {
+      "order": 18,
+      "stdin": "{\"threads\":{\"a\":1,\"b\":1,\"c\":1},\"strings\":[\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\"]}",
+      "expectedStdout": "3"
+    },
+    {
+      "order": 19,
+      "stdin": "{\"threads\":{\"a\":1,\"b\":1,\"c\":1},\"strings\":[\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\"]}",
+      "expectedStdout": "3"
+    },
+    {
+      "order": 20,
+      "stdin": "{\"threads\":{\"a\":1,\"b\":1,\"c\":1},\"strings\":[\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\"]}",
+      "expectedStdout": "3"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"threads\":{\"a\":1,\"b\":1,\"c\":1},\"strings\":[\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\"]}",
+      "expectedStdout": "3"
+    },
+    {
+      "order": 22,
+      "stdin": "{\"threads\":{\"a\":1,\"b\":1,\"c\":1},\"strings\":[\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\"]}",
+      "expectedStdout": "3"
+    },
+    {
+      "order": 23,
+      "stdin": "{\"threads\":{\"a\":1,\"b\":1,\"c\":1},\"strings\":[\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\"]}",
+      "expectedStdout": "3"
+    },
+    {
+      "order": 24,
+      "stdin": "{\"threads\":{\"a\":1,\"b\":1,\"c\":1},\"strings\":[\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\",\"abc\"]}",
+      "expectedStdout": "3"
+    },
+    {
+      "order": 27,
+      "stdin": "{\"threads\":{\"a\":1,\"b\":1,\"c\":1},\"strings\":[\"abc\"]}",
+      "expectedStdout": "3"
+    },
+    {
+      "order": 28,
+      "stdin": "{\"threads\":{\"a\":1,\"b\":1,\"c\":1},\"strings\":[\"abc\",\"abc\"]}",
+      "expectedStdout": "3"
+    },
+    {
+      "order": 30,
+      "stdin": "{\"threads\":{\"a\":1,\"b\":1,\"c\":1},\"strings\":[\"abc\",\"abc\",\"abc\",\"abc\"]}",
+      "expectedStdout": "3"
+    },
+    {
+      "order": 32,
+      "stdin": "{\"threads\":{},\"strings\":[\"abc\",\"abc\",\"abc\",\"abc\",\"abc\"]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 33,
+      "stdin": "{\"threads\":{\"a\":1,\"b\":1,\"c\":1},\"strings\":[]}",
+      "expectedStdout": "0"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Optimal Solution",
+      "language": "python",
+      "code": "class Solution:\n    def solve(self, threads: dict, strings: list) -> int:\n        def can_weave(substring: str) -> bool:\n            thread_count = {}\n            for char in substring:\n                if char not in thread_count:\n                    thread_count[char] = 1\n                else:\n                    thread_count[char] += 1\n                if thread_count[char] > threads.get(char, 0):\n                    return False\n            return True\n        max_length = 0\n        for string in strings:\n            for i in range(len(string)):\n                for j in range(i + 1, len(string) + 1):\n                    substring = string[i:j]\n                    if can_weave(substring) and len(substring) > max_length:\n                        max_length = len(substring)\n        return max_length",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": true
+}

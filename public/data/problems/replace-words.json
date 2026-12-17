@@ -1,0 +1,71 @@
+{
+  "id": 0,
+  "slug": "replace-words",
+  "title": "Replace Words",
+  "difficulty": "Medium",
+  "pattern": "tries",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "String",
+    "Trie"
+  ],
+  "statementMd": "In English, we have a concept called **root**, which can be followed by some other word to form another longer word - let's call this word **derivative**. For example, when the **root** `\"help\"` is followed by the word `\"ful\"`, we can form a derivative `\"helpful\"`.\n\nGiven a `dictionary` consisting of many **roots** and a `sentence` consisting of words separated by spaces, replace all the derivatives in the sentence with the **root** forming it. If a derivative can be replaced by more than one **root**, replace it with the **root** that has **the shortest length**.\n\nReturn *the `sentence`* after the replacement.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** dictionary = [\"cat\",\"bat\",\"rat\"], sentence = \"the cattle was rattled by the battery\"\n**Output:** \"the cat was rat by the bat\"\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** dictionary = [\"a\",\"b\",\"c\"], sentence = \"aadsfasf absbs bbab cadsfafs\"\n**Output:** \"a a b c\"\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= dictionary.length <= 1000`\n\n- `1 <= dictionary[i].length <= 100`\n\n- `dictionary[i]` consists of only lower-case letters.\n\n- `1 <= sentence.length <= 106`\n\n- `sentence` consists of only lower-case letters and spaces.\n\n- The number of words in `sentence` is in the range `[1, 1000]`\n\n- The length of each word in `sentence` is in the range `[1, 1000]`\n\n- Every two consecutive words in `sentence` will be separated by exactly one space.\n\n- `sentence` does not have leading or trailing spaces.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a tries to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def __init__(self):\n    self.root = {}\n\n  def insert(self, word: str) -> None:\n    node = self.root\n    for c in word:\n      if c not in node:\n        node[c] = {}\n      node = node[c]\n    node['word'] = word\n\n  def search(self, word: str) -> str:\n    node = self.root\n    for c in word:\n      if 'word' in node:\n        return node['word']\n      if c not in node:\n        return word\n      node = node[c]\n    return word\n\n  def replaceWords(self, dict: List[str], sentence: str) -> str:\n    for word in dict:\n      self.insert(word)\n\n    words = sentence.split(' ')\n    return ' '.join([self.search(word) for word in words])",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public String replaceWords(List<String> dict, String sentence) {\n    StringBuilder sb = new StringBuilder();\n\n    for (final String word : dict)\n      insert(word);\n\n    final String[] words = sentence.split(\" \");\n    for (final String word : words)\n      sb.append(' ').append(search(word));\n\n    return sb.substring(1).toString();\n  }\n\n  private class TrieNode {\n    private TrieNode[] children = new TrieNode[26];\n    private String word;\n  }\n\n  private TrieNode root = new TrieNode();\n\n  private void insert(final String word) {\n    TrieNode node = root;\n    for (char c : word.toCharArray()) {\n      final int i = c - 'a';\n      if (node.children[i] == null)\n        node.children[i] = new TrieNode();\n      node = node.children[i];\n    }\n    node.word = word;\n  }\n\n  private String search(final String word) {\n    TrieNode node = root;\n    for (char c : word.toCharArray()) {\n      if (node.word != null)\n        return node.word;\n      final int i = c - 'a';\n      if (node.children[i] == null)\n        return word;\n      node = node.children[i];\n    }\n    return word;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "struct TrieNode {\n  vector<shared_ptr<TrieNode>> children;\n  const string* word = nullptr;\n  TrieNode() : children(26) {}\n};\n\nclass Solution {\n public:\n  string replaceWords(vector<string>& dict, string sentence) {\n    for (const string& word : dict)\n      insert(word);\n\n    string ans;\n    istringstream iss(sentence);\n\n    for (string s; iss >> s;)\n      ans += search(s) + ' ';\n    ans.pop_back();\n\n    return ans;\n  }\n\n private:\n  shared_ptr<TrieNode> root = make_shared<TrieNode>();\n\n  void insert(const string& word) {\n    shared_ptr<TrieNode> node = root;\n    for (const char c : word) {\n      const int i = c - 'a';\n      if (node->children[i] == nullptr)\n        node->children[i] = make_shared<TrieNode>();\n      node = node->children[i];\n    }\n    node->word = &word;\n  }\n\n  string search(const string& word) {\n    shared_ptr<TrieNode> node = root;\n    for (const char c : word) {\n      if (node->word)\n        return *node->word;\n      const int i = c - 'a';\n      if (node->children[i] == nullptr)\n        return word;\n      node = node->children[i];\n    }\n    return word;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "implement-trie-prefix-tree"
+  ],
+  "hasPythonJudge": false
+}

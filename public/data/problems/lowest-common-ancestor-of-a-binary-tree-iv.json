@@ -1,0 +1,51 @@
+{
+  "id": 0,
+  "slug": "lowest-common-ancestor-of-a-binary-tree-iv",
+  "title": "Lowest Common Ancestor of a Binary Tree IV",
+  "difficulty": "Medium",
+  "pattern": "trees",
+  "topics": [
+    "Hash Table",
+    "Tree",
+    "Depth-First Search",
+    "Binary Tree"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Starting from the root, traverse the left and the right subtrees, checking if one of the nodes exist there."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "If one of the subtrees doesn't contain any given node, the LCA can be the node returned from the other subtree"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "If both subtrees contain nodes, the LCA node is the current node."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "lowest-common-ancestor-of-a-binary-search-tree",
+    "lowest-common-ancestor-of-a-binary-tree",
+    "lowest-common-ancestor-of-deepest-leaves",
+    "lowest-common-ancestor-of-a-binary-tree-ii",
+    "lowest-common-ancestor-of-a-binary-tree-iii",
+    "lowest-common-ancestor-of-a-binary-tree-iv"
+  ],
+  "hasPythonJudge": false
+}

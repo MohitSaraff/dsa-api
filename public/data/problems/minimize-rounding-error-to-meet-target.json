@@ -1,0 +1,70 @@
+{
+  "id": 0,
+  "slug": "minimize-rounding-error-to-meet-target",
+  "title": "Minimize Rounding Error to Meet Target",
+  "difficulty": "Medium",
+  "pattern": "greedy",
+  "topics": [
+    "Array",
+    "Math",
+    "String",
+    "Greedy",
+    "Sorting"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "If we have integer values in the array then we just need to subtract the target those integer values, so we reduced the problem."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Similarly if we have non integer values we have two options to put them flor(value) or ceil(value) = floor(value) + 1, so the idea is to just subtract floor(value)."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Now the problem is different for each position we can sum just add 0 or 1 in order to sum the target, minimizing the deltas. This can be solved with DP."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def minimizeError(self, prices: List[str], target: int) -> str:\n    # A[i] := (costCeil - costFloor, costCeil, costFloor)\n    # The lower the costCeil - costFloor, the cheaper to ceil it\n    A = []\n    sumFloored = 0\n    sumCeiled = 0\n\n    for price in map(float, prices):\n      floored = math.floor(price)\n      ceiled = math.ceil(price)\n      sumFloored += floored\n      sumCeiled += ceiled\n      costFloor = price - floored\n      costCeil = ceiled - price\n      A.append((costCeil - costFloor, costCeil, costFloor))\n\n    if not sumFloored <= target <= sumCeiled:\n      return '-1'\n\n    A.sort()\n    nCeiled = target - sumFloored\n    return '{:.3f}'.format(sum(a[1] for a in A[:nCeiled]) +\n                           sum(a[2] for a in A[nCeiled:]))",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public String minimizeError(String[] prices, int target) {\n    // A[i] := (costCeil - costFloor, costCeil, costFloor)\n    // The lower the costCeil - costFloor, the cheaper to ceil it\n    List<double[]> A = new ArrayList<>();\n    int sumFloored = 0;\n    int sumCeiled = 0;\n\n    for (final String p : prices) {\n      final double price = Double.parseDouble(p);\n      final int floored = (int) Math.floor(price);\n      final int ceiled = (int) Math.ceil(price);\n      sumFloored += floored;\n      sumCeiled += ceiled;\n      final double costFloor = price - (double) floored;\n      final double costCeil = (double) ceiled - price;\n      A.add(new double[] {costCeil - costFloor, costCeil, costFloor});\n    }\n\n    if (sumFloored > target || sumCeiled < target)\n      return \"-1\";\n\n    Collections.sort(A, new Comparator<double[]>() {\n      @Override\n      public int compare(double[] a, double[] b) {\n        return Double.compare(a[0], b[0]);\n      }\n    });\n\n    double sumError = 0.0;\n    final int nCeiled = target - sumFloored;\n    for (int i = 0; i < nCeiled; ++i)\n      sumError += A.get(i)[1];\n    for (int i = nCeiled; i < A.size(); ++i)\n      sumError += A.get(i)[2];\n\n    return String.format(\"%.3f\", sumError);\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  string minimizeError(vector<string>& prices, int target) {\n    // A[i] := (costCeil - costFloor, costCeil, costFloor)\n    // The lower the costCeil - costFloor, the cheaper to ceil it\n    vector<tuple<double, double, double>> A;\n    int sumFloored = 0;\n    int sumCeiled = 0;\n\n    for (const string& p : prices) {\n      const double price = stod(p);\n      const int floored = floor(price);\n      const int ceiled = ceil(price);\n      sumFloored += floored;\n      sumCeiled += ceiled;\n      const double costFloor = price - static_cast<double>(floored);\n      const double costCeil = static_cast<double>(ceiled) - price;\n      A.emplace_back(costCeil - costFloor, costCeil, costFloor);\n    }\n\n    if (sumFloored > target || sumCeiled < target)\n      return \"-1\";\n\n    sort(begin(A), end(A));\n\n    double sumError = 0.0;\n    const int nCeiled = target - sumFloored;\n    for (int i = 0; i < nCeiled; ++i)\n      sumError += get<1>(A[i]);\n    for (int i = nCeiled; i < A.size(); ++i)\n      sumError += get<2>(A[i]);\n\n    stringstream ss;\n    ss << std::fixed << std::setprecision(3) << sumError;\n    return ss.str();\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

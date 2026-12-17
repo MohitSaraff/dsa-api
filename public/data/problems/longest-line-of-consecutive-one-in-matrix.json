@@ -1,0 +1,95 @@
+{
+  "id": 704,
+  "slug": "longest-line-of-consecutive-one-in-matrix",
+  "title": "Longest Line of Consecutive One in Matrix",
+  "difficulty": "Medium",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Dynamic Programming",
+    "Matrix"
+  ],
+  "statementMd": "In a party of `n` people, a celebrity is a person who is known by everyone but does not know anyone. Given a list of people and a function `knows(a, b)` that returns `true` if person `a` knows person `b`, write a function to find the celebrity. If there is no celebrity, return `-1`. The function `knows(a, b)` is defined as follows: it returns `true` if person `a` knows person `b`, and `false` otherwise. You can assume that the function `knows(a, b)` is already implemented and available for use.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "One solution is to count ones in each direction separately and find the longest line. Don't you think  it will take too much lines of code?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Is it possible to use some extra space to make the solution simple?"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Can we use dynamic programming to make use of intermediate results?"
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n  def longestLine(self, mat: List[List[int]]) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"n\":3,\"knows\":[[0,0],[0,1],[1,0],[1,1]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"n\":2,\"knows\":[[0,0],[0,1],[1,0],[1,1]]}",
+      "expectedStdout": "-1"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"n\":5,\"knows\":[[0,1],[0,2],[0,3],[0,4],[1,0],[1,2],[1,3],[1,4],[2,0],[2,1],[2,3],[2,4],[3,0],[3,1],[3,2],[3,4],[4,0],[4,1],[4,2],[4,3]]}",
+      "expectedStdout": "-1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"n\":1,\"knows\":[[0,0]]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"n\":4,\"knows\":[[0,0],[0,1],[0,2],[0,3],[1,0],[1,1],[1,2],[1,3],[2,0],[2,1],[2,2],[2,3],[3,0],[3,1],[3,2],[3,3]]}",
+      "expectedStdout": "-1"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def longestLine(self, mat: List[List[int]]) -> int:\n    m = len(mat)\n    n = len(mat[0])\n    ans = 0\n    # dp[i][j][0] := horizontal\n    # dp[i][j][1] := vertical\n    # dp[i][j][2] := diagonal\n    # dp[i][j][3] := anti-diagonal\n    dp = [[[0] * 4 for j in range(n)] for _ in range(m)]\n\n    for i in range(m):\n      for j in range(n):\n        if mat[i][j] == 1:\n          dp[i][j][0] = dp[i][j - 1][0] + 1 if j > 0 else 1\n          dp[i][j][1] = dp[i - 1][j][1] + 1 if i > 0 else 1\n          dp[i][j][2] = dp[i - 1][j - 1][2] + 1 if i > 0 and j > 0 else 1\n          dp[i][j][3] = dp[i - 1][j + 1][3] + 1 if i > 0 and j < n - 1 else 1\n          ans = max(ans, max(dp[i][j]))\n\n    return ans",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int longestLine(int[][] mat) {\n    final int m = mat.length;\n    final int n = mat[0].length;\n    int ans = 0;\n    // dp[i][j][0] := horizontal\n    // dp[i][j][1] := vertical\n    // dp[i][j][2] := diagonal\n    // dp[i][j][3] := anti-diagonal\n    int[][][] dp = new int[m][n][4];\n\n    for (int i = 0; i < m; ++i)\n      for (int j = 0; j < n; ++j)\n        if (mat[i][j] == 1) {\n          dp[i][j][0] = j > 0 ? dp[i][j - 1][0] + 1 : 1;\n          dp[i][j][1] = i > 0 ? dp[i - 1][j][1] + 1 : 1;\n          dp[i][j][2] = (i > 0 && j > 0) ? dp[i - 1][j - 1][2] + 1 : 1;\n          dp[i][j][3] = (i > 0 && j < n - 1) ? dp[i - 1][j + 1][3] + 1 : 1;\n          for (int k = 0; k < 4; ++k)\n            ans = Math.max(ans, dp[i][j][k]);\n        }\n\n    return ans;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int longestLine(vector<vector<int>>& mat) {\n    const int m = mat.size();\n    const int n = mat[0].size();\n    int ans = 0;\n    // dp[i][j][0] := horizontal\n    // dp[i][j][1] := vertical\n    // dp[i][j][2] := diagonal\n    // dp[i][j][3] := anti-diagonal\n    vector<vector<vector<int>>> dp(m, vector<vector<int>>(n, vector<int>(4)));\n\n    for (int i = 0; i < m; ++i)\n      for (int j = 0; j < n; ++j)\n        if (mat[i][j] == 1) {\n          dp[i][j][0] = j > 0 ? dp[i][j - 1][0] + 1 : 1;\n          dp[i][j][1] = i > 0 ? dp[i - 1][j][1] + 1 : 1;\n          dp[i][j][2] = (i > 0 && j > 0) ? dp[i - 1][j - 1][2] + 1 : 1;\n          dp[i][j][3] = (i > 0 && j < n - 1) ? dp[i - 1][j + 1][3] + 1 : 1;\n          ans = max(ans, *max_element(begin(dp[i][j]), end(dp[i][j])));\n        }\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

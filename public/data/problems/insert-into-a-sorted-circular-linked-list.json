@@ -1,0 +1,60 @@
+{
+  "id": 0,
+  "slug": "insert-into-a-sorted-circular-linked-list",
+  "title": "Insert into a Sorted Circular Linked List",
+  "difficulty": "Medium",
+  "pattern": "linked-list",
+  "topics": [
+    "Linked List"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a linked list to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public Node insert(Node head, int insertVal) {\n    if (head == null) {\n      Node newNode = new Node(insertVal);\n      newNode.next = newNode;\n      return newNode;\n    }\n\n    Node prev = head;\n    Node curr = head.next;\n\n    while (curr != head) {\n      // Case 1: min <= insertVal <= max\n      // Case 2: insertVal >= max or insertVal <= min\n      if ((prev.val <= insertVal && insertVal <= curr.val) ||\n          (prev.val > curr.val && // Prev is max, curr is min\n           (insertVal >= prev.val || insertVal <= curr.val))) {\n        // Insert the node between prev and curr\n        prev.next = new Node(insertVal, curr);\n        return head;\n      }\n      prev = prev.next;\n      curr = curr.next;\n    }\n\n    // All vals in list are identical\n    prev.next = new Node(insertVal, curr);\n    return head;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  Node* insert(Node* head, int insertVal) {\n    if (head == nullptr) {\n      Node* newNode = new Node(insertVal);\n      newNode->next = newNode;\n      return newNode;\n    }\n\n    Node* prev = head;\n    Node* curr = head->next;\n\n    while (curr != head) {\n      // Case 1: min <= insertVal <= max\n      // Case 2: insertVal >= max or insertVal <= min\n      if ((prev->val <= insertVal && insertVal <= curr->val) ||\n          (prev->val > curr->val &&  // Prev is max, curr is min\n           (insertVal >= prev->val || insertVal <= curr->val))) {\n        // Insert the node between prev and curr\n        prev->next = new Node(insertVal, curr);\n        return head;\n      }\n      prev = prev->next;\n      curr = curr->next;\n    }\n\n    // All vals in the list are identical\n    prev->next = new Node(insertVal, curr);\n    return head;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "insertion-sort-list"
+  ],
+  "hasPythonJudge": false
+}

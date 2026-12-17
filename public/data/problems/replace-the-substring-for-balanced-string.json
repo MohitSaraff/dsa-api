@@ -1,0 +1,42 @@
+{
+  "id": 0,
+  "slug": "replace-the-substring-for-balanced-string",
+  "title": "Replace the Substring for Balanced String",
+  "difficulty": "Medium",
+  "pattern": "sliding-window",
+  "topics": [
+    "String",
+    "Sliding Window"
+  ],
+  "statementMd": "You are given a string s of length `n` containing only four kinds of characters: `'Q'`, `'W'`, `'E'`, and `'R'`.\n\nA string is said to be **balanced*** *if each of its characters appears `n / 4` times where `n` is the length of the string.\n\nReturn *the minimum length of the substring that can be replaced with **any** other string of the same length to make *`s`* **balanced***. If s is already **balanced**, return `0`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** s = \"QWER\"\n**Output:** 0\n**Explanation:** s is already balanced.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** s = \"QQWE\"\n**Output:** 1\n**Explanation:** We need to replace a 'Q' to 'R', so that \"RQWE\" (or \"QRWE\") is balanced.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** s = \"QQQW\"\n**Output:** 2\n**Explanation:** We can replace the first \"QQ\" to \"ER\".\n\n```\n\n \n\n**Constraints:**\n\n- `n == s.length`\n\n- `4 <= n <= 105`\n\n- `n` is a multiple of `4`.\n\n- `s` contains only `'Q'`, `'W'`, `'E'`, and `'R'`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Use 2-pointers algorithm to make sure all amount of characters outside the 2 pointers are smaller or equal to n/4."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "That means you need to count the amount of each letter and make sure the amount is enough."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

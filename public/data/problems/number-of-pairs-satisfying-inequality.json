@@ -1,0 +1,52 @@
+{
+  "id": 0,
+  "slug": "number-of-pairs-satisfying-inequality",
+  "title": "Number of Pairs Satisfying Inequality",
+  "difficulty": "Hard",
+  "pattern": "binary-search",
+  "topics": [
+    "Array",
+    "Binary Search",
+    "Divide and Conquer",
+    "Binary Indexed Tree",
+    "Segment Tree",
+    "Merge Sort",
+    "Ordered Set"
+  ],
+  "statementMd": "You are given two **0-indexed** integer arrays `nums1` and `nums2`, each of size `n`, and an integer `diff`. Find the number of **pairs** `(i, j)` such that:\n\n- `0 <= i < j <= n - 1` **and**\n\n- `nums1[i] - nums1[j] <= nums2[i] - nums2[j] + diff`.\n\nReturn* the **number of pairs** that satisfy the conditions.*\n\n \n\n**Example 1:**\n\n```\n\n**Input:** nums1 = [3,2,5], nums2 = [2,2,1], diff = 1\n**Output:** 3\n**Explanation:**\nThere are 3 pairs that satisfy the conditions:\n1. i = 0, j = 1: 3 - 2 <= 2 - 2 + 1. Since i < j and 1 <= 1, this pair satisfies the conditions.\n2. i = 0, j = 2: 3 - 5 <= 2 - 1 + 1. Since i < j and -2 <= 2, this pair satisfies the conditions.\n3. i = 1, j = 2: 2 - 5 <= 2 - 1 + 1. Since i < j and -3 <= 2, this pair satisfies the conditions.\nTherefore, we return 3.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** nums1 = [3,-1], nums2 = [-2,2], diff = -1\n**Output:** 0\n**Explanation:**\nSince there does not exist any pair that satisfies the conditions, we return 0.\n\n```\n\n \n\n**Constraints:**\n\n- `n == nums1.length == nums2.length`\n\n- `2 <= n <= 105`\n\n- `-104 <= nums1[i], nums2[i] <= 104`\n\n- `-104 <= diff <= 104`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Try rearranging the equation."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Once the equation is rearranged properly, think how a segment tree or a Fenwick tree can be used to solve the rearranged equation."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Iterate through the array backwards."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "k-diff-pairs-in-an-array",
+    "count-nice-pairs-in-an-array",
+    "count-number-of-bad-pairs",
+    "maximum-balanced-subsequence-sum"
+  ],
+  "hasPythonJudge": false
+}

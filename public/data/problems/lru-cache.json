@@ -1,0 +1,74 @@
+{
+  "id": 0,
+  "slug": "lru-cache",
+  "title": "LRU Cache",
+  "difficulty": "Medium",
+  "pattern": "linked-list",
+  "topics": [
+    "Hash Table",
+    "Linked List",
+    "Design",
+    "Doubly-Linked List"
+  ],
+  "statementMd": "Design a data structure that follows the constraints of a **Least Recently Used (LRU) cache**.\n\nImplement the `LRUCache` class:\n\n- `LRUCache(int capacity)` Initialize the LRU cache with **positive** size `capacity`.\n\n- `int get(int key)` Return the value of the `key` if the key exists, otherwise return `-1`.\n\n- `void put(int key, int value)` Update the value of the `key` if the `key` exists. Otherwise, add the `key-value` pair to the cache. If the number of keys exceeds the `capacity` from this operation, **evict** the least recently used key.\n\nThe functions `get` and `put` must each run in `O(1)` average time complexity.\n\n \n\n**Example 1:**\n\n```\n\n**Input**\n[\"LRUCache\", \"put\", \"put\", \"get\", \"put\", \"get\", \"put\", \"get\", \"get\", \"get\"]\n[[2], [1, 1], [2, 2], [1], [3, 3], [2], [4, 4], [1], [3], [4]]\n**Output**\n[null, null, null, 1, null, -1, null, -1, 3, 4]\n\n**Explanation**\nLRUCache lRUCache = new LRUCache(2);\nlRUCache.put(1, 1); // cache is {1=1}\nlRUCache.put(2, 2); // cache is {1=1, 2=2}\nlRUCache.get(1);    // return 1\nlRUCache.put(3, 3); // LRU key was 2, evicts key 2, cache is {1=1, 3=3}\nlRUCache.get(2);    // returns -1 (not found)\nlRUCache.put(4, 4); // LRU key was 1, evicts key 1, cache is {4=4, 3=3}\nlRUCache.get(1);    // return -1 (not found)\nlRUCache.get(3);    // return 3\nlRUCache.get(4);    // return 4\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= capacity <= 3000`\n\n- `0 <= key <= 104`\n\n- `0 <= value <= 105`\n\n- At most `2 * 105` calls will be made to `get` and `put`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a linked list to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Node:\n  def __init__(self, key: int, value: int):\n    self.key = key\n    self.value = value\n    self.prev = None\n    self.next = None\n\n\nclass LRUCache:\n  def __init__(self, capacity: int):\n    self.capacity = capacity\n    self.keyToNode = {}\n    self.head = Node(-1, -1)\n    self.tail = Node(-1, -1)\n    self.join(self.head, self.tail)\n\n  def get(self, key: int) -> int:\n    if key not in self.keyToNode:\n      return -1\n\n    node = self.keyToNode[key]\n    self.remove(node)\n    self.moveToHead(node)\n    return node.value\n\n  def put(self, key: int, value: int) -> None:\n    if key in self.keyToNode:\n      node = self.keyToNode[key]\n      node.value = value\n      self.remove(node)\n      self.moveToHead(node)\n      return\n\n    if len(self.keyToNode) == self.capacity:\n      lastNode = self.tail.prev\n      del self.keyToNode[lastNode.key]\n      self.remove(lastNode)\n\n    self.moveToHead(Node(key, value))\n    self.keyToNode[key] = self.head.next\n\n  def join(self, node1: Node, node2: Node):\n    node1.next = node2\n    node2.prev = node1\n\n  def moveToHead(self, node: Node):\n    self.join(node, self.head.next)\n    self.join(self.head, node)\n\n  def remove(self, node: Node):\n    self.join(node.prev, node.next)",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Node {\n  public int key;\n  public int value;\n\n  public Node(int key, int value) {\n    this.key = key;\n    this.value = value;\n  }\n}\n\nclass LRUCache {\n  public LRUCache(int capacity) {\n    this.capacity = capacity;\n  }\n\n  public int get(int key) {\n    if (!keyToNode.containsKey(key))\n      return -1;\n\n    Node node = keyToNode.get(key);\n    cache.remove(node);\n    cache.add(node);\n    return node.value;\n  }\n\n  public void put(int key, int value) {\n    if (keyToNode.containsKey(key)) {\n      keyToNode.get(key).value = value;\n      get(key);\n      return;\n    }\n\n    if (cache.size() == capacity) {\n      Node lastNode = cache.iterator().next();\n      cache.remove(lastNode);\n      keyToNode.remove(lastNode.key);\n    }\n\n    Node node = new Node(key, value);\n    cache.add(node);\n    keyToNode.put(key, node);\n  }\n\n  private int capacity;\n  private Set<Node> cache = new LinkedHashSet<>();\n  private Map<Integer, Node> keyToNode = new HashMap<>();\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "struct Node {\n  int key;\n  int value;\n  Node(int key, int value) : key(key), value(value) {}\n};\n\nclass LRUCache {\n public:\n  LRUCache(int capacity) : capacity(capacity) {}\n\n  int get(int key) {\n    if (!keyToIterator.count(key))\n      return -1;\n\n    const auto& it = keyToIterator[key];\n    // Move it to the front\n    cache.splice(begin(cache), cache, it);\n    return it->value;\n  }\n\n  void put(int key, int value) {\n    // No capacity issue, just update the value\n    if (keyToIterator.count(key)) {\n      const auto& it = keyToIterator[key];\n      // Move it to the front\n      cache.splice(begin(cache), cache, it);\n      it->value = value;\n      return;\n    }\n\n    // Check the capacity\n    if (cache.size() == capacity) {\n      const Node& lastNode = cache.back();\n      // that's why we store `key` in `Node`\n      keyToIterator.erase(lastNode.key);\n      cache.pop_back();\n    }\n\n    cache.emplace_front(key, value);\n    keyToIterator[key] = begin(cache);\n  }\n\n private:\n  const int capacity;\n  list<Node> cache;\n  unordered_map<int, list<Node>::iterator> keyToIterator;\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "lfu-cache",
+    "design-in-memory-file-system",
+    "design-compressed-string-iterator",
+    "design-most-recently-used-queue"
+  ],
+  "hasPythonJudge": false
+}

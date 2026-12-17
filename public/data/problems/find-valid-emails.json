@@ -1,0 +1,41 @@
+{
+  "id": 0,
+  "slug": "find-valid-emails",
+  "title": "Find Valid Emails",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Database"
+  ],
+  "statementMd": "Table: `Users`\n\n```\n\n+-----------------+---------+\n| Column Name     | Type    |\n+-----------------+---------+\n| user_id         | int     |\n| email           | varchar |\n+-----------------+---------+\n(user_id) is the unique key for this table.\nEach row contains a user's unique ID and email address.\n\n```\n\nWrite a solution to find all the **valid email addresses**. A valid email address meets the following criteria:\n\n- It contains exactly one `@` symbol.\n\n- It ends with `.com`.\n\n- The part before the `@` symbol contains only **alphanumeric** characters and **underscores**.\n\n- The part after the `@` symbol and before `.com` contains a domain name **that contains only letters**.\n\nReturn* the result table ordered by* `user_id` *in* **ascending ***order*.\n\n \n\n**Example:**\n\n**Input:**\n\nUsers table:\n\n```\n\n+---------+---------------------+\n| user_id | email               |\n+---------+---------------------+\n| 1       | alice@example.com   |\n| 2       | bob_at_example.com  |\n| 3       | charlie@example.net |\n| 4       | david@domain.com    |\n| 5       | eve@invalid         |\n+---------+---------------------+\n\n```\n\n**Output:**\n\n```\n\n+---------+-------------------+\n| user_id | email             |\n+---------+-------------------+\n| 1       | alice@example.com |\n| 4       | david@domain.com  |\n+---------+-------------------+\n\n```\n\n**Explanation:**\n\n- **alice@example.com** is valid because it contains one `@`, alice is alphanumeric, and example.com starts with a letter and ends with .com.\n\n- **bob_at_example.com** is invalid because it contains an underscore instead of an `@`.\n\n- **charlie@example.net** is invalid because the domain does not end with `.com`.\n\n- **david@domain.com** is valid because it meets all criteria.\n\n- **eve@invalid** is invalid because the domain does not end with `.com`.\n\nResult table is ordered by user_id in ascending order.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

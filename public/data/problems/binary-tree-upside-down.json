@@ -1,0 +1,70 @@
+{
+  "id": 0,
+  "slug": "binary-tree-upside-down",
+  "title": "Binary Tree Upside Down",
+  "difficulty": "Medium",
+  "pattern": "trees",
+  "topics": [
+    "Tree",
+    "Depth-First Search",
+    "Binary Tree"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a trees to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def upsideDownBinaryTree(self, root: Optional[TreeNode]) -> Optional[TreeNode]:\n    if not root or not root.left:\n      return root\n\n    newRoot = self.upsideDownBinaryTree(root.left)\n    root.left.left = root.right  # 2's left = 3 (root's right)\n    root.left.right = root  # 2's right = 1 (root)\n    root.left = None\n    root.right = None\n    return newRoot",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public TreeNode upsideDownBinaryTree(TreeNode root) {\n    if (root == null || root.left == null)\n      return root;\n\n    TreeNode newRoot = upsideDownBinaryTree(root.left);\n    root.left.left = root.right; // 2's left = 3 (root's right)\n    root.left.right = root;      // 2's right = 1 (root)\n    root.left = null;\n    root.right = null;\n    return newRoot;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  TreeNode* upsideDownBinaryTree(TreeNode* root) {\n    if (root == nullptr || root->left == nullptr)\n      return root;\n\n    TreeNode* newRoot = upsideDownBinaryTree(root->left);\n    root->left->left = root->right;  // 2's left = 3 (root's right)\n    root->left->right = root;        // 2's right = 1 (root)\n    root->left = nullptr;\n    root->right = nullptr;\n    return newRoot;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "reverse-linked-list"
+  ],
+  "hasPythonJudge": false
+}

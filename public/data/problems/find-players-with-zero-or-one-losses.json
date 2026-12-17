@@ -1,0 +1,46 @@
+{
+  "id": 0,
+  "slug": "find-players-with-zero-or-one-losses",
+  "title": "Find Players With Zero or One Losses",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "Sorting",
+    "Counting"
+  ],
+  "statementMd": "You are given an integer array `matches` where `matches[i] = [winneri, loseri]` indicates that the player `winneri` defeated player `loseri` in a match.\n\nReturn *a list *`answer`* of size *`2`* where:*\n\n- `answer[0]` is a list of all players that have **not** lost any matches.\n\n- `answer[1]` is a list of all players that have lost exactly **one** match.\n\nThe values in the two lists should be returned in **increasing** order.\n\n**Note:**\n\n- You should only consider the players that have played **at least one** match.\n\n- The testcases will be generated such that **no** two matches will have the **same** outcome.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** matches = [[1,3],[2,3],[3,6],[5,6],[5,7],[4,5],[4,8],[4,9],[10,4],[10,9]]\n**Output:** [[1,2,10],[4,5,7,8]]\n**Explanation:**\nPlayers 1, 2, and 10 have not lost any matches.\nPlayers 4, 5, 7, and 8 each have lost one match.\nPlayers 3, 6, and 9 each have lost two matches.\nThus, answer[0] = [1,2,10] and answer[1] = [4,5,7,8].\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** matches = [[2,3],[1,3],[5,4],[6,4]]\n**Output:** [[1,2,5,6],[]]\n**Explanation:**\nPlayers 1, 2, 5, and 6 have not lost any matches.\nPlayers 3 and 4 each have lost two matches.\nThus, answer[0] = [1,2,5,6] and answer[1] = [].\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= matches.length <= 105`\n\n- `matches[i].length == 2`\n\n- `1 <= winneri, loseri <= 105`\n\n- `winneri != loseri`\n\n- All `matches[i]` are **unique**.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Count the number of times a player loses while iterating through the matches."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "lowest-common-ancestor-of-a-binary-tree"
+  ],
+  "hasPythonJudge": false
+}

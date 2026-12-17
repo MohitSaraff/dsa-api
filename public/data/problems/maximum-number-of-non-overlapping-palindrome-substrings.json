@@ -1,0 +1,51 @@
+{
+  "id": 1019,
+  "slug": "maximum-number-of-non-overlapping-palindrome-substrings",
+  "title": "Maximum Number of Non-overlapping Palindrome Substrings",
+  "difficulty": "Hard",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Two Pointers",
+    "String",
+    "Dynamic Programming",
+    "Greedy"
+  ],
+  "statementMd": "You are given a string `s` and a **positive** integer `k`.\n\nSelect a set of **non-overlapping** substrings from the string `s` that satisfy the following conditions:\n\n- The **length** of each substring is **at least** `k`.\n\n- Each substring is a **palindrome**.\n\nReturn *the **maximum** number of substrings in an optimal selection*.\n\nA **substring** is a contiguous sequence of characters within a string.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** s = \"abaccdbbd\", k = 3\n**Output:** 2\n**Explanation:** We can select the substrings underlined in s = \"**aba**cc**dbbd**\". Both \"aba\" and \"dbbd\" are palindromes and have a length of at least k = 3.\nIt can be shown that we cannot find a selection with more than two valid substrings.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** s = \"adbcda\", k = 2\n**Output:** 0\n**Explanation:** There is no palindrome substring of length at least 2 in the string.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= k <= s.length <= 2000`\n\n- `s` consists of lowercase English letters.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Try to use dynamic programming to solve the problem."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "let dp[i] be the answer for the prefix s[0…i]."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "The final answer to the problem will be dp[n-1]. How do you compute this dp?"
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "longest-palindromic-substring",
+    "palindrome-partitioning",
+    "palindrome-partitioning-ii",
+    "palindrome-partitioning-iii",
+    "maximum-number-of-non-overlapping-substrings",
+    "palindrome-partitioning-iv"
+  ],
+  "hasPythonJudge": false
+}

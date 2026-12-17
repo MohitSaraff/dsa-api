@@ -1,0 +1,47 @@
+{
+  "id": 0,
+  "slug": "length-of-the-longest-alphabetical-continuous-substring",
+  "title": "Length of the Longest Alphabetical Continuous Substring",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "String"
+  ],
+  "statementMd": "An **alphabetical continuous string** is a string consisting of consecutive letters in the alphabet. In other words, it is any substring of the string `\"abcdefghijklmnopqrstuvwxyz\"`.\n\n- For example, `\"abc\"` is an alphabetical continuous string, while `\"acb\"` and `\"za\"` are not.\n\nGiven a string `s` consisting of lowercase letters only, return the *length of the **longest** alphabetical continuous substring.*\n\n \n\n**Example 1:**\n\n```\n\n**Input:** s = \"abacaba\"\n**Output:** 2\n**Explanation:** There are 4 distinct continuous substrings: \"a\", \"b\", \"c\" and \"ab\".\n\"ab\" is the longest continuous substring.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** s = \"abcde\"\n**Output:** 5\n**Explanation:** \"abcde\" is the longest continuous substring.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= s.length <= 105`\n\n- `s` consists of only English lowercase letters.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "What is the longest possible continuous substring?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "The size of the longest possible continuous substring is at most 26, so we can just brute force the answer."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "longest-consecutive-sequence",
+    "arithmetic-slices",
+    "max-consecutive-ones",
+    "maximum-number-of-vowels-in-a-substring-of-given-length",
+    "number-of-zero-filled-subarrays"
+  ],
+  "hasPythonJudge": false
+}

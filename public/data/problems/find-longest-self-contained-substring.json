@@ -1,0 +1,46 @@
+{
+  "id": 0,
+  "slug": "find-longest-self-contained-substring",
+  "title": "Find Longest Self-Contained Substring",
+  "difficulty": "Hard",
+  "pattern": "binary-search",
+  "topics": [
+    "Hash Table",
+    "String",
+    "Binary Search",
+    "Prefix Sum"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Fix the start index of the substring."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "For some fixed index `start`, let's try to find some index `end` such that this substring satisfies the property and also `end` is as maximum as possible."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Write some recursive function `shrink(start, end)` that gives a substring. If the substring is valid, then return `end`. Otherwise, it reduces <`end` to reach some valid `end`."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "select-k-disjoint-special-substrings"
+  ],
+  "hasPythonJudge": false
+}

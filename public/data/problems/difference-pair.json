@@ -1,0 +1,194 @@
+{
+  "id": 320,
+  "slug": "difference-pair",
+  "title": "Difference Pair",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "dataset",
+    "sorting"
+  ],
+  "statementMd": "Given two sorted arrays of integers, `nums1` and `nums2`, and a target difference `diff`, determine if there exists a pair of numbers, one from `nums1` and one from `nums2`, such that the absolute difference between them is exactly equal to `diff`. Return 1 if such a pair exists, and 0 otherwise.",
+  "constraintsMd": "- nums1 and nums2 are sorted in ascending order.\n- 0 ≤ diff ≤ 10^9\n- -10^9 ≤ nums1[i], nums2[i] ≤ 10^9\n- 1 ≤ nums1.length, nums2.length ≤ 10^5",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, diff: int, nums1: list, nums2: list) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"diff\":5,\"nums1\":[1,3,5],\"nums2\":[6,8,10]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"diff\":0,\"nums1\":[1,2,3],\"nums2\":[1,2,3]}",
+      "expectedStdout": "1"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"diff\":10,\"nums1\":[-5,0,5],\"nums2\":[0,5,10]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"diff\":1,\"nums1\":[1],\"nums2\":[2]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"diff\":100,\"nums1\":[100,200,300],\"nums2\":[0,100,200]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"diff\":0,\"nums1\":[10,20,30],\"nums2\":[10,20,30]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"diff\":10000,\"nums1\":[-10000,0,10000],\"nums2\":[0,10000,20000]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"diff\":1,\"nums1\":[-10,-8,-6],\"nums2\":[-9,-7,-5]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"diff\":2,\"nums1\":[1,3,5],\"nums2\":[3,5,7]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"diff\":4,\"nums1\":[-2,0,2],\"nums2\":[-4,-2,0]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"diff\":1,\"nums1\":[10,20,30],\"nums2\":[9,19,29]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"diff\":0,\"nums1\":[-10,-5,0],\"nums2\":[-10,-5,0]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"diff\":10,\"nums1\":[100,200,300],\"nums2\":[110,210,310]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"diff\":3,\"nums1\":[1,2,3],\"nums2\":[4,5,6]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"diff\":5,\"nums1\":[-100,-50,0],\"nums2\":[-95,-45,5]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"diff\":7,\"nums1\":[1,3,5,7,9],\"nums2\":[8,10,12,14,16]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 16,
+      "stdin": "{\"diff\":8,\"nums1\":[-5,0,5,10,15],\"nums2\":[-3,2,7,12,17]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"diff\":2,\"nums1\":[1,3,5,7,9,11,13,15],\"nums2\":[3,5,7,9,11,13,15,17]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 18,
+      "stdin": "{\"diff\":9,\"nums1\":[100,200,300,400,500],\"nums2\":[109,209,309,409,509]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 19,
+      "stdin": "{\"diff\":6,\"nums1\":[-10,-5,0,5,10,15],\"nums2\":[-4,1,6,11,16,21]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 20,
+      "stdin": "{\"diff\":0,\"nums1\":[5,10,15,20],\"nums2\":[5,10,15,20]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"diff\":4,\"nums1\":[1,2,3,4,5,6,7,8,9],\"nums2\":[5,6,7,8,9,10,11,12,13]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 22,
+      "stdin": "{\"diff\":1,\"nums1\":[-20,-15,-10,-5,0,5,10,15,20],\"nums2\":[-19,-14,-9,-4,1,6,11,16,21]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 23,
+      "stdin": "{\"diff\":11,\"nums1\":[-50,-25,0,25,50],\"nums2\":[-39,-14,12,38,61]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 24,
+      "stdin": "{\"diff\":7,\"nums1\":[10,20,30,40],\"nums2\":[17,27,37,47]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 25,
+      "stdin": "{\"diff\":0,\"nums1\":[-1,0,1],\"nums2\":[-1,0,1]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 26,
+      "stdin": "{\"diff\":1000,\"nums1\":[1000,2000,3000],\"nums2\":[0,1000,2000]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 27,
+      "stdin": "{\"diff\":5,\"nums1\":[-5,0,5,10],\"nums2\":[0,5,10,15]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 28,
+      "stdin": "{\"diff\":2,\"nums1\":[1,3,5,7,9],\"nums2\":[3,5,7,9,11]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 29,
+      "stdin": "{\"diff\":9,\"nums1\":[-10,-5,0,5,10],\"nums2\":[-1,4,9,14,19]}",
+      "expectedStdout": "1"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

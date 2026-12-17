@@ -1,0 +1,46 @@
+{
+  "id": 0,
+  "slug": "minimum-number-of-operations-to-convert-time",
+  "title": "Minimum Number of Operations to Convert Time",
+  "difficulty": "Easy",
+  "pattern": "greedy",
+  "topics": [
+    "String",
+    "Greedy"
+  ],
+  "statementMd": "You are given two strings `current` and `correct` representing two **24-hour times**.\n\n24-hour times are formatted as `\"HH:MM\"`, where `HH` is between `00` and `23`, and `MM` is between `00` and `59`. The earliest 24-hour time is `00:00`, and the latest is `23:59`.\n\nIn one operation you can increase the time `current` by `1`, `5`, `15`, or `60` minutes. You can perform this operation **any** number of times.\n\nReturn *the **minimum number of operations** needed to convert *`current`* to *`correct`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** current = \"02:30\", correct = \"04:35\"\n**Output:** 3\n**Explanation:\n**We can convert current to correct in 3 operations as follows:\n- Add 60 minutes to current. current becomes \"03:30\".\n- Add 60 minutes to current. current becomes \"04:30\".\n- Add 5 minutes to current. current becomes \"04:35\".\nIt can be proven that it is not possible to convert current to correct in fewer than 3 operations.\n```\n\n**Example 2:**\n\n```\n\n**Input:** current = \"11:00\", correct = \"11:01\"\n**Output:** 1\n**Explanation:** We only have to add one minute to current, so the minimum number of operations needed is 1.\n\n```\n\n \n\n**Constraints:**\n\n- `current` and `correct` are in the format `\"HH:MM\"`\n\n- `current <= correct`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Convert the times to minutes."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Use the operation with the biggest value possible at each step."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "coin-change",
+    "design-an-atm-machine",
+    "count-days-spent-together"
+  ],
+  "hasPythonJudge": false
+}

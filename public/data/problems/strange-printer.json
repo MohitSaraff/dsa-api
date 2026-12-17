@@ -1,0 +1,102 @@
+{
+  "id": 718,
+  "slug": "strange-printer",
+  "title": "Strange Printer",
+  "difficulty": "Hard",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "String",
+    "Dynamic Programming"
+  ],
+  "statementMd": "There is a strange printer with the following two special properties:\n\n- The printer can only print a sequence of **the same character** each time.\n\n- At each turn, the printer can print new characters starting from and ending at any place and will cover the original existing characters.\n\nGiven a string `s`, return *the minimum number of turns the printer needed to print it*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** s = \"aaabbb\"\n**Output:** 2\n**Explanation:** Print \"aaa\" first and then print \"bbb\".\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** s = \"aba\"\n**Output:** 2\n**Explanation:** Print \"aaa\" first and then print \"b\" from the second place of the string, which will cover the existing character 'a'.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= s.length <= 100`\n\n- `s` consists of lowercase English letters.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a dynamic programming to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n public:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"head\":[1,2,3,4,5],\"k\":2}",
+      "expectedStdout": "[2,1,4,3,5]"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"head\":[1,2,3,4,5],\"k\":3}",
+      "expectedStdout": "[3,2,1,4,5]"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"head\":[1],\"k\":1}",
+      "expectedStdout": "[1]"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"head\":[1,2,3,4,5],\"k\":5}",
+      "expectedStdout": "[5,4,3,2,1]"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"head\":[1,2,3,4,5,6],\"k\":3}",
+      "expectedStdout": "[3,2,1,6,5,4]"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"head\":[],\"k\":2}",
+      "expectedStdout": "[]"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution {\n public:\n  int strangePrinter(string s) {\n    if (s.empty())\n      return 0;\n\n    const int n = s.size();\n    // dp[i][j] := min # of turns to print s[i..j]\n    vector<vector<int>> dp(n, vector<int>(n, n));\n\n    for (int i = 0; i < n; ++i)\n      dp[i][i] = 1;\n\n    for (int j = 0; j < n; ++j)\n      for (int i = j; i >= 0; --i)\n        for (int k = i; k < j; ++k)\n          dp[i][j] = min(dp[i][j], dp[i][k] + dp[k + 1][j] - (s[k] == s[j]));\n\n    return dp[0][n - 1];\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int strangePrinter(String s) {\n    final int n = s.length();\n    // dp[i][j] := min # of turns to print s[i..j]\n    dp = new int[n][n];\n    return strangePrinter(s, 0, n - 1);\n  }\n\n  private int[][] dp;\n\n  private int strangePrinter(final String s, int i, int j) {\n    if (i > j)\n      return 0;\n    if (dp[i][j] > 0)\n      return dp[i][j];\n\n    // Print s[i]\n    dp[i][j] = strangePrinter(s, i + 1, j) + 1;\n\n    for (int k = i + 1; k <= j; ++k)\n      if (s.charAt(k) == s.charAt(i))\n        dp[i][j] = Math.min(dp[i][j], strangePrinter(s, i, k - 1) + strangePrinter(s, k + 1, j));\n\n    return dp[i][j];\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int strangePrinter(string s) {\n    const int n = s.length();\n    // dp[i][j] := min # of turns to print s[i..j]\n    dp.resize(n, vector<int>(n));\n    return strangePrinter(s, 0, n - 1);\n  }\n\n private:\n  vector<vector<int>> dp;\n\n  int strangePrinter(const string& s, int i, int j) {\n    if (i > j)\n      return 0;\n    if (dp[i][j])\n      return dp[i][j];\n\n    // Print s[i]\n    dp[i][j] = strangePrinter(s, i + 1, j) + 1;\n\n    for (int k = i + 1; k <= j; ++k)\n      if (s[k] == s[i])\n        dp[i][j] = min(dp[i][j], strangePrinter(s, i, k - 1) +\n                                     strangePrinter(s, k + 1, j));\n\n    return dp[i][j];\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "remove-boxes",
+    "strange-printer-ii"
+  ],
+  "hasPythonJudge": false
+}

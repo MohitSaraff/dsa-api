@@ -1,0 +1,72 @@
+{
+  "id": 0,
+  "slug": "bulb-switcher-ii",
+  "title": "Bulb Switcher II",
+  "difficulty": "Medium",
+  "pattern": "bit-manipulation",
+  "topics": [
+    "Math",
+    "Bit Manipulation",
+    "Depth-First Search",
+    "Breadth-First Search"
+  ],
+  "statementMd": "There is a room with `n` bulbs labeled from `1` to `n` that all are turned on initially, and **four buttons** on the wall. Each of the four buttons has a different functionality where:\n\n- **Button 1:** Flips the status of all the bulbs.\n\n- **Button 2:** Flips the status of all the bulbs with even labels (i.e., `2, 4, ...`).\n\n- **Button 3:** Flips the status of all the bulbs with odd labels (i.e., `1, 3, ...`).\n\n- **Button 4:** Flips the status of all the bulbs with a label `j = 3k + 1` where `k = 0, 1, 2, ...` (i.e., `1, 4, 7, 10, ...`).\n\nYou must make **exactly** `presses` button presses in total. For each press, you may pick **any** of the four buttons to press.\n\nGiven the two integers `n` and `presses`, return *the number of **different possible statuses** after performing all *`presses`* button presses*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** n = 1, presses = 1\n**Output:** 2\n**Explanation:** Status can be:\n- [off] by pressing button 1\n- [on] by pressing button 2\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** n = 2, presses = 1\n**Output:** 3\n**Explanation:** Status can be:\n- [off, off] by pressing button 1\n- [on, off] by pressing button 2\n- [off, on] by pressing button 3\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** n = 3, presses = 1\n**Output:** 4\n**Explanation:** Status can be:\n- [off, off, off] by pressing button 1\n- [off, on, off] by pressing button 2\n- [on, off, on] by pressing button 3\n- [off, on, on] by pressing button 4\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= n <= 1000`\n\n- `0 <= presses <= 1000`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a bit manipulation to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def flipLights(self, n: int, m: int) -> int:\n    n = min(n, 3)\n\n    if m == 0:\n      return 1\n    if m == 1:\n      return [2, 3, 4][n - 1]\n    if m == 2:\n      return [2, 4, 7][n - 1]\n\n    return [2, 4, 8][n - 1]",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int flipLights(int n, int m) {\n    n = Math.min(n, 3);\n\n    if (m == 0)\n      return 1;\n    if (m == 1)\n      return new int[] {2, 3, 4}[n - 1];\n    if (m == 2)\n      return new int[] {2, 4, 7}[n - 1];\n\n    return (int) Math.pow(2, n);\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int flipLights(int n, int m) {\n    n = min(n, 3);\n\n    if (m == 0)\n      return 1;\n    if (m == 1)\n      return vector{2, 3, 4}[n - 1];\n    if (m == 2)\n      return vector{2, 4, 7}[n - 1];\n\n    return pow(2, n);\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "bulb-switcher",
+    "number-of-times-binary-string-is-prefix-aligned"
+  ],
+  "hasPythonJudge": false
+}

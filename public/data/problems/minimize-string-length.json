@@ -1,0 +1,45 @@
+{
+  "id": 0,
+  "slug": "minimize-string-length",
+  "title": "Minimize String Length",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Hash Table",
+    "String"
+  ],
+  "statementMd": "Given a string `s`, you have two types of operation:\n\n- Choose an index `i` in the string, and let `c` be the character in position `i`. **Delete** the **closest occurrence** of `c` to the **left** of `i` (if exists).\n\n- Choose an index `i` in the string, and let `c` be the character in position `i`. **Delete** the **closest occurrence** of `c` to the **right** of `i` (if exists).\n\nYour task is to **minimize** the length of `s` by performing the above operations zero or more times.\n\nReturn an integer denoting the length of the **minimized** string.\n\n \n\n**Example 1:**\n\n**Input:** s = \"aaabc\"\n\n**Output:** 3\n\n**Explanation:**\n\n- Operation 2: we choose `i = 1` so `c` is 'a', then we remove `s[2]` as it is closest 'a' character to the right of `s[1]`.\n\n\t`s` becomes \"aabc\" after this.\n\n- Operation 1: we choose `i = 1` so `c` is 'a', then we remove `s[0]` as it is closest 'a' character to the left of `s[1]`.\n\n\t`s` becomes \"abc\" after this.\n\n**Example 2:**\n\n**Input:** s = \"cbbd\"\n\n**Output:** 3\n\n**Explanation:**\n\n- Operation 1: we choose `i = 2` so `c` is 'b', then we remove `s[1]` as it is closest 'b' character to the left of `s[1]`.\n\n\t`s` becomes \"cbd\" after this.\n\n**Example 3:**\n\n**Input:** s = \"baadccab\"\n\n**Output:** 4\n\n**Explanation:**\n\n- Operation 1: we choose `i = 6` so `c` is 'a', then we remove `s[2]` as it is closest 'a' character to the left of `s[6]`.\n\n\t`s` becomes \"badccab\" after this.\n\n- Operation 2: we choose `i = 0` so `c` is 'b', then we remove `s[6]` as it is closest 'b' character to the right of `s[0]`.\n\n\t`s` becomes \"badcca\" fter this.\n\n- Operation 2: we choose `i = 3` so `c` is 'c', then we remove `s[4]` as it is closest 'c' character to the right of `s[3]`.\n\n\t`s` becomes \"badca\" after this.\n\n- Operation 1: we choose `i = 4` so `c` is 'a', then we remove `s[1]` as it is closest 'a' character to the left of `s[4]`.\n\n\t`s` becomes \"bdca\" after this.\n\n \n\n**Constraints:**\n\n- `1 <= s.length <= 100`\n\n- `s` contains only lowercase English letters",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "The minimized string will not contain duplicate characters."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "The minimized string will contain all distinct characters of the original string."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "remove-all-adjacent-duplicates-in-string",
+    "remove-all-adjacent-duplicates-in-string-ii"
+  ],
+  "hasPythonJudge": false
+}

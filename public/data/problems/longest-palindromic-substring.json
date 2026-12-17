@@ -1,0 +1,102 @@
+{
+  "id": 600,
+  "slug": "longest-palindromic-substring",
+  "title": "Longest Palindromic Substring",
+  "difficulty": "Medium",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Two Pointers",
+    "String",
+    "Dynamic Programming"
+  ],
+  "statementMd": "Given a string `s`, return *the longest* *palindromic* *substring* in `s`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** s = \"babad\"\n**Output:** \"bab\"\n**Explanation:** \"aba\" is also a valid answer.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** s = \"cbbd\"\n**Output:** \"bb\"\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= s.length <= 1000`\n\n- `s` consist of only digits and English letters.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "How can we reuse a previously computed palindrome to compute a larger palindrome?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "If “aba” is a palindrome, is “xabax” a palindrome? Similarly is “xabay” a palindrome?"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Complexity based hint:\r\nIf we use brute-force and check whether for every start and end position a substring is a palindrome we have O(n^2) start - end pairs and O(n) palindromic checks. Can we reduce the time for palindromic checks to O(1) by reusing some previous computation."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n  def longestPalindrome(self, s: str) -> str:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"root\":{\"val\":5,\"left\":{\"val\":4,\"left\":{\"val\":11,\"left\":{\"val\":7,\"left\":null,\"right\":null},\"right\":{\"val\":2,\"left\":null,\"right\":null}},\"right\":null},\"right\":{\"val\":8,\"left\":{\"val\":13,\"left\":null,\"right\":null},\"right\":{\"val\":4,\"left\":null,\"right\":{\"val\":1,\"left\":null,\"right\":null}}}},\"targetSum\":22}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"root\":{\"val\":1,\"left\":{\"val\":2,\"left\":null,\"right\":null},\"right\":{\"val\":3,\"left\":null,\"right\":null}},\"targetSum\":5}",
+      "expectedStdout": "0"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"root\":{\"val\":10,\"left\":{\"val\":5,\"left\":{\"val\":3,\"left\":null,\"right\":null},\"right\":{\"val\":8,\"left\":null,\"right\":null}},\"right\":{\"val\":15,\"left\":null,\"right\":null}},\"targetSum\":18}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"root\":{\"val\":1,\"left\":{\"val\":2,\"left\":null,\"right\":null},\"right\":{\"val\":3,\"left\":null,\"right\":null}},\"targetSum\":6}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"root\":{\"val\":7,\"left\":null,\"right\":null},\"targetSum\":7}",
+      "expectedStdout": "1"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def longestPalindrome(self, s: str) -> str:\n    if not s:\n      return ''\n\n    indices = [0, 0]\n\n    # Returns [start, end] indices of the longest palindrome extended from s[i..j]\n    def extend(s: str, i: int, j: int) -> Tuple[int, int]:\n      while i >= 0 and j < len(s):\n        if s[i] != s[j]:\n          break\n        i -= 1\n        j += 1\n      return i + 1, j - 1\n\n    for i in range(len(s)):\n      l1, r1 = extend(s, i, i)\n      if r1 - l1 > indices[1] - indices[0]:\n        indices = l1, r1\n      if i + 1 < len(s) and s[i] == s[i + 1]:\n        l2, r2 = extend(s, i, i + 1)\n        if r2 - l2 > indices[1] - indices[0]:\n          indices = l2, r2\n\n    return s[indices[0]:indices[1] + 1]",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public String longestPalindrome(String s) {\n    if (s.isEmpty())\n      return \"\";\n\n    // [start, end] indices of the longest palindrome in s\n    int[] indices = {0, 0};\n\n    for (int i = 0; i < s.length(); ++i) {\n      int[] indices1 = extend(s, i, i);\n      if (indices1[1] - indices1[0] > indices[1] - indices[0])\n        indices = indices1;\n      if (i + 1 < s.length() && s.charAt(i) == s.charAt(i + 1)) {\n        int[] indices2 = extend(s, i, i + 1);\n        if (indices2[1] - indices2[0] > indices[1] - indices[0])\n          indices = indices2;\n      }\n    }\n\n    return s.substring(indices[0], indices[1] + 1);\n  }\n\n  // Returns [start, end] indices of the longest palindrome extended from s[i..j]\n  private int[] extend(final String s, int i, int j) {\n    for (; i >= 0 && j < s.length(); --i, ++j)\n      if (s.charAt(i) != s.charAt(j))\n        break;\n    return new int[] {i + 1, j - 1};\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  string longestPalindrome(string s) {\n    if (s.empty())\n      return \"\";\n\n    // [start, end] indices of the longest palindrome in s\n    pair<int, int> indices{0, 0};\n\n    for (int i = 0; i < s.length(); ++i) {\n      const auto [l1, r1] = extend(s, i, i);\n      if (r1 - l1 > indices.second - indices.first)\n        indices = {l1, r1};\n      if (i + 1 < s.length() && s[i] == s[i + 1]) {\n        const auto [l2, r2] = extend(s, i, i + 1);\n        if (r2 - l2 > indices.second - indices.first)\n          indices = {l2, r2};\n      }\n    }\n\n    return s.substr(indices.first, indices.second - indices.first + 1);\n  }\n\n private:\n  // Returns [start, end] indices of the longest palindrome extended from\n  // s[i..j]\n  pair<int, int> extend(const string& s, int i, int j) {\n    for (; i >= 0 && j < s.length(); --i, ++j)\n      if (s[i] != s[j])\n        break;\n    return {i + 1, j - 1};\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "shortest-palindrome",
+    "palindrome-permutation",
+    "palindrome-pairs",
+    "longest-palindromic-subsequence",
+    "palindromic-substrings",
+    "maximum-number-of-non-overlapping-palindrome-substrings"
+  ],
+  "hasPythonJudge": false
+}

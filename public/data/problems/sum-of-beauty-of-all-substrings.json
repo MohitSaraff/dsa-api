@@ -1,0 +1,45 @@
+{
+  "id": 0,
+  "slug": "sum-of-beauty-of-all-substrings",
+  "title": "Sum of Beauty of All Substrings",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Hash Table",
+    "String",
+    "Counting"
+  ],
+  "statementMd": "The **beauty** of a string is the difference in frequencies between the most frequent and least frequent characters.\n\n- For example, the beauty of `\"abaacc\"` is `3 - 1 = 2`.\n\nGiven a string `s`, return *the sum of **beauty** of all of its substrings.*\n\n \n\n**Example 1:**\n\n```\n\n**Input:** s = \"aabcb\"\n**Output:** 5\n**Explanation: **The substrings with non-zero beauty are [\"aab\",\"aabc\",\"aabcb\",\"abcb\",\"bcb\"], each with beauty equal to 1.\n```\n\n**Example 2:**\n\n```\n\n**Input:** s = \"aabcbaa\"\n**Output:** 17\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= s.length <= 500`\n\n- `s` consists of only lowercase English letters.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Maintain a prefix sum for the frequencies of characters."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "You can iterate over all substring then iterate over the alphabet and find which character appears most and which appears least using the prefix sum array"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "substrings-that-begin-and-end-with-the-same-letter"
+  ],
+  "hasPythonJudge": false
+}

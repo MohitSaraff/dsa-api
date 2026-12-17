@@ -1,0 +1,73 @@
+{
+  "id": 0,
+  "slug": "design-hashset",
+  "title": "Design HashSet",
+  "difficulty": "Easy",
+  "pattern": "linked-list",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "Linked List",
+    "Design",
+    "Hash Function"
+  ],
+  "statementMd": "Design a HashSet without using any built-in hash table libraries.\n\nImplement `MyHashSet` class:\n\n- `void add(key)` Inserts the value `key` into the HashSet.\n\n- `bool contains(key)` Returns whether the value `key` exists in the HashSet or not.\n\n- `void remove(key)` Removes the value `key` in the HashSet. If `key` does not exist in the HashSet, do nothing.\n\n \n\n**Example 1:**\n\n```\n\n**Input**\n[\"MyHashSet\", \"add\", \"add\", \"contains\", \"contains\", \"add\", \"contains\", \"remove\", \"contains\"]\n[[], [1], [2], [1], [3], [2], [2], [2], [2]]\n**Output**\n[null, null, null, true, false, null, true, null, false]\n\n**Explanation**\nMyHashSet myHashSet = new MyHashSet();\nmyHashSet.add(1);      // set = [1]\nmyHashSet.add(2);      // set = [1, 2]\nmyHashSet.contains(1); // return True\nmyHashSet.contains(3); // return False, (not found)\nmyHashSet.add(2);      // set = [1, 2]\nmyHashSet.contains(2); // return True\nmyHashSet.remove(2);   // set = [1]\nmyHashSet.contains(2); // return False, (already removed)\n```\n\n \n\n**Constraints:**\n\n- `0 <= key <= 106`\n\n- At most `104` calls will be made to `add`, `remove`, and `contains`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a linked list to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass MyHashSet:\n  def __init__(self):\n    self.set = [False] * 1000001\n\n  def add(self, key: int) -> None:\n    self.set[key] = True\n\n  def remove(self, key: int) -> None:\n    self.set[key] = False\n\n  def contains(self, key: int) -> bool:\n    return self.set[key]",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class MyHashSet {\n  /** Initialize your data structure here. */\n  public MyHashSet() {\n    set = new boolean[1000001];\n  }\n\n  public void add(int key) {\n    set[key] = true;\n  }\n\n  public void remove(int key) {\n    set[key] = false;\n  }\n\n  /** Returns true if this set contains the specified element */\n  public boolean contains(int key) {\n    return set[key];\n  }\n\n  private boolean[] set = new boolean[1000001];\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class MyHashSet {\n public:\n  /** Initialize your data structure here. */\n  MyHashSet() : set(1000001) {}\n\n  void add(int key) {\n    set[key] = true;\n  }\n\n  void remove(int key) {\n    set[key] = false;\n  }\n\n  /** Returns true if this set contains the specified element */\n  bool contains(int key) {\n    return set[key];\n  }\n\n private:\n  vector<bool> set;\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "design-hashmap",
+    "design-skiplist"
+  ],
+  "hasPythonJudge": false
+}

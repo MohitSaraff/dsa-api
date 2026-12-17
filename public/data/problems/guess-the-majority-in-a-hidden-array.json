@@ -1,0 +1,43 @@
+{
+  "id": 0,
+  "slug": "guess-the-majority-in-a-hidden-array",
+  "title": "Guess the Majority in a Hidden Array",
+  "difficulty": "Medium",
+  "pattern": "math-geometry",
+  "topics": [
+    "Array",
+    "Math",
+    "Interactive"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "If you find that 2 indexes in the array (id1, id2) have the same value (nums [id1] == nums [id2]), you could infer the values of (x, y) based on the results of query (id1, id2, x, y)."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a math geometry to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

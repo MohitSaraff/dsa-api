@@ -1,0 +1,48 @@
+{
+  "id": 0,
+  "slug": "check-if-array-pairs-are-divisible-by-k",
+  "title": "Check If Array Pairs Are Divisible by k",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "Counting"
+  ],
+  "statementMd": "Given an array of integers `arr` of even length `n` and an integer `k`.\n\nWe want to divide the array into exactly `n / 2` pairs such that the sum of each pair is divisible by `k`.\n\nReturn `true`* If you can find a way to do that or *`false`* otherwise*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** arr = [1,2,3,4,5,10,6,7,8,9], k = 5\n**Output:** true\n**Explanation:** Pairs are (1,9),(2,8),(3,7),(4,6) and (5,10).\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** arr = [1,2,3,4,5,6], k = 7\n**Output:** true\n**Explanation:** Pairs are (1,6),(2,5) and(3,4).\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** arr = [1,2,3,4,5,6], k = 10\n**Output:** false\n**Explanation:** You can try all possible pairs to see that there is no way to divide arr into 3 pairs each with sum divisible by 10.\n\n```\n\n \n\n**Constraints:**\n\n- `arr.length == n`\n\n- `1 <= n <= 105`\n\n- `n` is even.\n\n- `-109 <= arr[i] <= 109`\n\n- `1 <= k <= 105`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Keep an array of the frequencies of ((x % k) + k) % k for each x in arr."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "for each i in [0, k - 1] we need to check if freq[i] == freq[k - i]"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Take care of the case when i == k - i and when i == 0"
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "count-array-pairs-divisible-by-k",
+    "minimum-deletions-to-make-array-divisible",
+    "count-pairs-that-form-a-complete-day-ii",
+    "count-pairs-that-form-a-complete-day-i"
+  ],
+  "hasPythonJudge": false
+}

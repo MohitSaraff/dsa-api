@@ -1,0 +1,44 @@
+{
+  "id": 0,
+  "slug": "shortest-uncommon-substring-in-an-array",
+  "title": "Shortest Uncommon Substring in an Array",
+  "difficulty": "Medium",
+  "pattern": "tries",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "String",
+    "Trie"
+  ],
+  "statementMd": "You are given an array `arr` of size `n` consisting of **non-empty** strings.\n\nFind a string array `answer` of size `n` such that:\n\n- `answer[i]` is the **shortest** substring of `arr[i]` that does **not** occur as a substring in any other string in `arr`. If multiple such substrings exist, `answer[i]` should be the lexicographically smallest. And if no such substring exists, `answer[i]` should be an empty string.\n\nReturn *the array *`answer`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** arr = [\"cab\",\"ad\",\"bad\",\"c\"]\n**Output:** [\"ab\",\"\",\"ba\",\"\"]\n**Explanation:** We have the following:\n- For the string \"cab\", the shortest substring that does not occur in any other string is either \"ca\" or \"ab\", we choose the lexicographically smaller substring, which is \"ab\".\n- For the string \"ad\", there is no substring that does not occur in any other string.\n- For the string \"bad\", the shortest substring that does not occur in any other string is \"ba\".\n- For the string \"c\", there is no substring that does not occur in any other string.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** arr = [\"abc\",\"bcd\",\"abcd\"]\n**Output:** [\"\",\"\",\"abcd\"]\n**Explanation:** We have the following:\n- For the string \"abc\", there is no substring that does not occur in any other string.\n- For the string \"bcd\", there is no substring that does not occur in any other string.\n- For the string \"abcd\", the shortest substring that does not occur in any other string is \"abcd\".\n\n```\n\n \n\n**Constraints:**\n\n- `n == arr.length`\n\n- `2 <= n <= 100`\n\n- `1 <= arr[i].length <= 20`\n\n- `arr[i]` consists only of lowercase English letters.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Try a brute force solution where you check every substring."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Use a Hash map to keep track of the substrings."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,65 @@
+{
+  "id": 0,
+  "slug": "unique-paths-iii",
+  "title": "Unique Paths III",
+  "difficulty": "Hard",
+  "pattern": "backtracking",
+  "topics": [
+    "Array",
+    "Backtracking",
+    "Bit Manipulation",
+    "Matrix"
+  ],
+  "statementMd": "You are given an `m x n` integer array `grid` where `grid[i][j]` could be:\n\n- `1` representing the starting square. There is exactly one starting square.\n\n- `2` representing the ending square. There is exactly one ending square.\n\n- `0` representing empty squares we can walk over.\n\n- `-1` representing obstacles that we cannot walk over.\n\nReturn *the number of 4-directional walks from the starting square to the ending square, that walk over every non-obstacle square exactly once*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** grid = [[1,0,0,0],[0,0,0,0],[0,0,2,-1]]\n**Output:** 2\n**Explanation:** We have the following two paths:\n1. (0,0),(0,1),(0,2),(0,3),(1,3),(1,2),(1,1),(1,0),(2,0),(2,1),(2,2)\n2. (0,0),(1,0),(2,0),(2,1),(1,1),(0,1),(0,2),(0,3),(1,3),(1,2),(2,2)\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** grid = [[1,0,0,0],[0,0,0,0],[0,0,0,2]]\n**Output:** 4\n**Explanation:** We have the following four paths:\n1. (0,0),(0,1),(0,2),(0,3),(1,3),(1,2),(1,1),(1,0),(2,0),(2,1),(2,2),(2,3)\n2. (0,0),(0,1),(1,1),(1,0),(2,0),(2,1),(2,2),(1,2),(0,2),(0,3),(1,3),(2,3)\n3. (0,0),(1,0),(2,0),(2,1),(2,2),(1,2),(1,1),(0,1),(0,2),(0,3),(1,3),(2,3)\n4. (0,0),(1,0),(2,0),(2,1),(1,1),(0,1),(0,2),(0,3),(1,3),(1,2),(2,2),(2,3)\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** grid = [[0,1],[2,0]]\n**Output:** 0\n**Explanation:** There is no path that walks over every empty square exactly once.\nNote that the starting and ending square can be anywhere in the grid.\n\n```\n\n \n\n**Constraints:**\n\n- `m == grid.length`\n\n- `n == grid[i].length`\n\n- `1 <= m, n <= 20`\n\n- `1 <= m * n <= 20`\n\n- `-1 <= grid[i][j] <= 2`\n\n- There is exactly one starting cell and one ending cell.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a backtracking to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int uniquePathsIII(int[][] grid) {\n    int empty = 1;\n    int sx = -1;\n    int sy = -1;\n    int ex = -1;\n    int ey = -1;\n\n    for (int i = 0; i < grid.length; ++i)\n      for (int j = 0; j < grid[0].length; ++j)\n        if (grid[i][j] == 0) {\n          ++empty;\n        } else if (grid[i][j] == 1) {\n          sx = i;\n          sy = j;\n        } else if (grid[i][j] == 2) {\n          ex = i;\n          ey = j;\n        }\n\n    dfs(grid, empty, sx, sy, ex, ey);\n\n    return ans;\n  }\n\n  private int ans = 0;\n\n  private void dfs(int[][] grid, int empty, int i, int j, int ex, int ey) {\n    if (i < 0 || i == grid.length || j < 0 || j == grid[0].length)\n      return;\n    if (grid[i][j] < 0)\n      return;\n    if (i == ex && j == ey) {\n      if (empty == 0)\n        ++ans;\n      return;\n    }\n\n    grid[i][j] = -2;\n    dfs(grid, empty - 1, i + 1, j, ex, ey);\n    dfs(grid, empty - 1, i - 1, j, ex, ey);\n    dfs(grid, empty - 1, i, j + 1, ex, ey);\n    dfs(grid, empty - 1, i, j - 1, ex, ey);\n    grid[i][j] = 0;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int uniquePathsIII(vector<vector<int>>& grid) {\n    int ans = 0;\n    int empty = 1;\n    int sx;\n    int sy;\n    int ex;\n    int ey;\n\n    for (int i = 0; i < grid.size(); ++i)\n      for (int j = 0; j < grid[0].size(); ++j)\n        if (grid[i][j] == 0) {\n          ++empty;\n        } else if (grid[i][j] == 1) {\n          sx = i;\n          sy = j;\n        } else if (grid[i][j] == 2) {\n          ex = i;\n          ey = j;\n        }\n\n    dfs(grid, empty, sx, sy, ex, ey, ans);\n\n    return ans;\n  }\n\n private:\n  void dfs(vector<vector<int>>& grid, int empty, int i, int j, int ex, int ey,\n           int& ans) {\n    if (i < 0 || i == grid.size() || j < 0 || j == grid[0].size())\n      return;\n    if (grid[i][j] < 0)\n      return;\n    if (i == ex && j == ey) {\n      if (empty == 0)\n        ++ans;\n      return;\n    }\n\n    grid[i][j] = -2;\n    dfs(grid, empty - 1, i + 1, j, ex, ey, ans);\n    dfs(grid, empty - 1, i - 1, j, ex, ey, ans);\n    dfs(grid, empty - 1, i, j + 1, ex, ey, ans);\n    dfs(grid, empty - 1, i, j - 1, ex, ey, ans);\n    grid[i][j] = 0;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "sudoku-solver",
+    "unique-paths-ii",
+    "word-search-ii"
+  ],
+  "hasPythonJudge": false
+}

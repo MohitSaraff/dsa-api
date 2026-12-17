@@ -1,0 +1,62 @@
+{
+  "id": 0,
+  "slug": "diagonal-traverse",
+  "title": "Diagonal Traverse",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Matrix",
+    "Simulation"
+  ],
+  "statementMd": "Given an `m x n` matrix `mat`, return *an array of all the elements of the array in a diagonal order*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** mat = [[1,2,3],[4,5,6],[7,8,9]]\n**Output:** [1,2,4,7,5,3,6,8,9]\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** mat = [[1,2],[3,4]]\n**Output:** [1,2,3,4]\n\n```\n\n \n\n**Constraints:**\n\n- `m == mat.length`\n\n- `n == mat[i].length`\n\n- `1 <= m, n <= 104`\n\n- `1 <= m * n <= 104`\n\n- `-105 <= mat[i][j] <= 105`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int[] findDiagonalOrder(int[][] matrix) {\n    final int m = matrix.length;\n    final int n = matrix[0].length;\n    int[] ans = new int[m * n];\n    int d = 1; // Left-bottom -> right-top\n    int row = 0;\n    int col = 0;\n\n    for (int i = 0; i < m * n; ++i) {\n      ans[i] = matrix[row][col];\n      row -= d;\n      col += d;\n      // Out of bound\n      if (row == m) {\n        row = m - 1;\n        col += 2;\n        d = -d;\n      }\n      if (col == n) {\n        col = n - 1;\n        row += 2;\n        d = -d;\n      }\n      if (row < 0) {\n        row = 0;\n        d = -d;\n      }\n      if (col < 0) {\n        col = 0;\n        d = -d;\n      }\n    }\n\n    return ans;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  vector<int> findDiagonalOrder(vector<vector<int>>& matrix) {\n    const int m = matrix.size();\n    const int n = matrix[0].size();\n    vector<int> ans(m * n);\n    int d = 1;  // Left-bottom -> right-top\n    int row = 0;\n    int col = 0;\n\n    for (int i = 0; i < m * n; ++i) {\n      ans[i] = matrix[row][col];\n      row -= d;\n      col += d;\n      // Out of bound\n      if (row == m)\n        row = m - 1, col += 2, d = -d;\n      if (col == n)\n        col = n - 1, row += 2, d = -d;\n      if (row < 0)\n        row = 0, d = -d;\n      if (col < 0)\n        col = 0, d = -d;\n    }\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "decode-the-slanted-ciphertext"
+  ],
+  "hasPythonJudge": false
+}

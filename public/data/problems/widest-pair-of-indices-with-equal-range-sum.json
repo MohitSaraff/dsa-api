@@ -1,0 +1,43 @@
+{
+  "id": 0,
+  "slug": "widest-pair-of-indices-with-equal-range-sum",
+  "title": "Widest Pair of Indices With Equal Range Sum",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "Prefix Sum"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Keep prefix sums of both arrays."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Can the difference between the prefix sums at an index help us?"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "What happens if the difference between the two prefix sums at an index a is x, and x again at a different index b?"
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

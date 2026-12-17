@@ -1,0 +1,74 @@
+{
+  "id": 0,
+  "slug": "binary-subarrays-with-sum",
+  "title": "Binary Subarrays With Sum",
+  "difficulty": "Medium",
+  "pattern": "sliding-window",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "Sliding Window",
+    "Prefix Sum"
+  ],
+  "statementMd": "Given a binary array `nums` and an integer `goal`, return *the number of non-empty **subarrays** with a sum* `goal`.\n\nA **subarray** is a contiguous part of the array.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** nums = [1,0,1,0,1], goal = 2\n**Output:** 4\n**Explanation:** The 4 subarrays are bolded and underlined below:\n[**1,0,1**,0,1]\n[**1,0,1,0**,1]\n[1,**0,1,0,1**]\n[1,0,**1,0,1**]\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** nums = [0,0,0,0,0], goal = 0\n**Output:** 15\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= nums.length <= 3 * 104`\n\n- `nums[i]` is either `0` or `1`.\n\n- `0 <= goal <= nums.length`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a sliding window to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def numSubarraysWithSum(self, A: List[int], S: int) -> int:\n    ans = 0\n    prefix = 0\n    count = Counter({0: 1})\n\n    for a in A:\n      prefix += a\n      ans += count[prefix - S]\n      count[prefix] += 1\n\n    return ans",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int numSubarraysWithSum(int[] A, int S) {\n    int ans = 0;\n    int prefix = 0;\n    Map<Integer, Integer> count = new HashMap<>();\n\n    count.put(0, 1);\n\n    for (int a : A) {\n      prefix += a;\n      if (count.containsKey(prefix - S))\n        ans += count.get(prefix - S);\n      count.put(prefix, count.getOrDefault(prefix, 0) + 1);\n    }\n\n    return ans;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int numSubarraysWithSum(vector<int>& A, int S) {\n    int ans = 0;\n    int prefix = 0;\n    unordered_map<int, int> count{{0, 1}};\n\n    for (int a : A) {\n      prefix += a;\n      if (count.count(prefix - S))\n        ans += count[prefix - S];\n      ++count[prefix];\n    }\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "count-subarrays-with-score-less-than-k",
+    "ways-to-split-array-into-good-subarrays",
+    "find-all-possible-stable-binary-arrays-i",
+    "find-all-possible-stable-binary-arrays-ii"
+  ],
+  "hasPythonJudge": false
+}

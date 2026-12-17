@@ -1,0 +1,62 @@
+{
+  "id": 0,
+  "slug": "exam-room",
+  "title": "Exam Room",
+  "difficulty": "Medium",
+  "pattern": "heap-priority-queue",
+  "topics": [
+    "Design",
+    "Heap (Priority Queue)",
+    "Ordered Set"
+  ],
+  "statementMd": "There is an exam room with `n` seats in a single row labeled from `0` to `n - 1`.\n\nWhen a student enters the room, they must sit in the seat that maximizes the distance to the closest person. If there are multiple such seats, they sit in the seat with the lowest number. If no one is in the room, then the student sits at seat number `0`.\n\nDesign a class that simulates the mentioned exam room.\n\nImplement the `ExamRoom` class:\n\n- `ExamRoom(int n)` Initializes the object of the exam room with the number of the seats `n`.\n\n- `int seat()` Returns the label of the seat at which the next student will set.\n\n- `void leave(int p)` Indicates that the student sitting at seat `p` will leave the room. It is guaranteed that there will be a student sitting at seat `p`.\n\n \n\n**Example 1:**\n\n```\n\n**Input**\n[\"ExamRoom\", \"seat\", \"seat\", \"seat\", \"seat\", \"leave\", \"seat\"]\n[[10], [], [], [], [], [4], []]\n**Output**\n[null, 0, 9, 4, 2, null, 5]\n\n**Explanation**\nExamRoom examRoom = new ExamRoom(10);\nexamRoom.seat(); // return 0, no one is in the room, then the student sits at seat number 0.\nexamRoom.seat(); // return 9, the student sits at the last seat number 9.\nexamRoom.seat(); // return 4, the student sits at the last seat number 4.\nexamRoom.seat(); // return 2, the student sits at the last seat number 2.\nexamRoom.leave(4);\nexamRoom.seat(); // return 5, the student sits at the last seat number 5.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= n <= 109`\n\n- It is guaranteed that there is a student sitting at seat `p`.\n\n- At most `104` calls will be made to `seat` and `leave`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a heap priority queue to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Node {\n  public Node prev;\n  public Node next;\n  public int value;\n\n  public Node(int value) {\n    this.value = value;\n  }\n}\n\nclass ExamRoom {\n  public ExamRoom(int N) {\n    this.N = N;\n    join(head, tail);\n  }\n\n  public int seat() {\n    if (head.next == tail) {\n      Node node = new Node(0);\n      join(head, node);\n      join(node, tail);\n      map.put(0, node);\n      return 0;\n    }\n\n    int prevStudent = -1;\n    int maxDistToClosest = 0;\n    int val = 0;     // Inserted val\n    Node pos = null; // Inserted position\n\n    for (Node node = head; node != tail; node = node.next) {\n      if (prevStudent == -1) {         // doesn't insert before\n        maxDistToClosest = node.value; // Distance between it and the begining\n        pos = node;\n      } else if ((node.value - prevStudent) / 2 > maxDistToClosest) {\n        maxDistToClosest = (node.value - prevStudent) / 2;\n        val = (node.value + prevStudent) / 2;\n        pos = node;\n      }\n      prevStudent = node.value;\n    }\n\n    if (N - 1 - tail.prev.value > maxDistToClosest) {\n      pos = tail;\n      val = N - 1;\n    }\n\n    Node insertedNode = new Node(val);\n    join(pos.prev, insertedNode);\n    join(insertedNode, pos);\n\n    map.put(val, insertedNode);\n\n    return val;\n  }\n\n  public void leave(int p) {\n    Node removedNode = map.get(p);\n    join(removedNode.prev, removedNode.next);\n  }\n\n  private int N;\n  private Node head = new Node(-1);\n  private Node tail = new Node(-1);\n  private Map<Integer, Node> map = new HashMap<>(); // {p: student iterator}\n\n  private void join(Node node1, Node node2) {\n    node1.next = node2;\n    node2.prev = node1;\n  }\n\n  private void remove(Node node) {\n    join(node.prev, node.next);\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class ExamRoom {\n public:\n  ExamRoom(int N) : N(N) {}\n\n  int seat() {\n    if (students.empty()) {\n      students.push_back(0);\n      map[0] = begin(students);\n      return 0;\n    }\n\n    int prevStudent = -1;\n    int maxDistToClosest = 0;\n    int val = 0;              // Inserted val\n    list<int>::iterator pos;  // Inserted position\n\n    for (auto it = begin(students); it != end(students); ++it) {\n      if (prevStudent == -1) {   // doesn't insert before\n        maxDistToClosest = *it;  // Distance between it and the begining\n        pos = it;\n      } else if ((*it - prevStudent) / 2 > maxDistToClosest) {\n        maxDistToClosest = (*it - prevStudent) / 2;\n        val = (*it + prevStudent) / 2;\n        pos = it;\n      }\n      prevStudent = *it;\n    }\n\n    if (N - 1 - students.back() > maxDistToClosest) {\n      pos = end(students);\n      val = N - 1;\n    }\n\n    map[val] = students.insert(pos, val);\n    return val;\n  }\n\n  void leave(int p) {\n    students.erase(map[p]);\n  }\n\n private:\n  int N;\n  list<int> students;\n  unordered_map<int, list<int>::iterator> map;  // {p: student iterator}\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "maximize-distance-to-closest-person"
+  ],
+  "hasPythonJudge": false
+}

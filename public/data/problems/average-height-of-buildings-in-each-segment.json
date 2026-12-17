@@ -1,0 +1,49 @@
+{
+  "id": 0,
+  "slug": "average-height-of-buildings-in-each-segment",
+  "title": "Average Height of Buildings in Each Segment",
+  "difficulty": "Medium",
+  "pattern": "heap-priority-queue",
+  "topics": [
+    "Array",
+    "Greedy",
+    "Sorting",
+    "Heap (Priority Queue)"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Try sorting the start and end points of each building."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "The naive solution is to go through each position on the street and keep track of the sum of all the buildings at that position and the number of buildings at that position."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "How could we optimize that solution to pass?"
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "average-waiting-time",
+    "describe-the-painting",
+    "amount-of-new-area-painted-each-day",
+    "divide-intervals-into-minimum-number-of-groups"
+  ],
+  "hasPythonJudge": false
+}

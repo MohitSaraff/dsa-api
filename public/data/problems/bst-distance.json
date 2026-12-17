@@ -1,0 +1,42 @@
+{
+  "id": 123,
+  "slug": "bst-distance",
+  "title": "BST Distance",
+  "difficulty": "Medium",
+  "pattern": "binary-search",
+  "topics": [
+    "binary search",
+    "dataset"
+  ],
+  "statementMd": "Given a Binary Search Tree (BST) represented by its root node and two integer values `node1` and `node2`, find the distance between the nodes with values `node1` and `node2`. The distance is the number of edges on the path between the two nodes. If either `node1` or `node2` is not present in the BST, return -1. Assume that `node1` and `node2` are distinct.",
+  "constraintsMd": "- node1 != node2\n- 0 <= node2 <= 10^5\n- 0 <= node1 <= 10^5\n- 0 <= Node.val <= 10^5\n- The number of nodes in the tree is in the range [1, 10^4].",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a binary search to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, root: list, node1: int, node2: int) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

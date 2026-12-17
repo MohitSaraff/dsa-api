@@ -1,0 +1,87 @@
+{
+  "id": 741,
+  "slug": "k-th-symbol-in-grammar",
+  "title": "K-th Symbol in Grammar",
+  "difficulty": "Medium",
+  "pattern": "backtracking",
+  "topics": [
+    "Math",
+    "Bit Manipulation",
+    "Recursion"
+  ],
+  "statementMd": "We build a table of `n` rows (**1-indexed**). We start by writing `0` in the `1st` row. Now in every subsequent row, we look at the previous row and replace each occurrence of `0` with `01`, and each occurrence of `1` with `10`.\n\n- For example, for `n = 3`, the `1st` row is `0`, the `2nd` row is `01`, and the `3rd` row is `0110`.\n\nGiven two integer `n` and `k`, return the `kth` (**1-indexed**) symbol in the `nth` row of a table of `n` rows.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** n = 1, k = 1\n**Output:** 0\n**Explanation:** row 1: 0\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** n = 2, k = 1\n**Output:** 0\n**Explanation:**\nrow 1: 0\nrow 2: 01\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** n = 2, k = 2\n**Output:** 1\n**Explanation:**\nrow 1: 0\nrow 2: 01\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= n <= 30`\n\n- `1 <= k <= 2n - 1`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Try to represent the current (N, K) in terms of some (N-1, prevK).  What is prevK ?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a backtracking to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"nums\":[1,2,2,3,4,2],\"target\":2}",
+      "expectedStdout": "3"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"nums\":[5,5,5,5,5],\"target\":5}",
+      "expectedStdout": "5"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"nums\":[],\"target\":1}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"nums\":[1,1,1,1,1],\"target\":2}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"nums\":[10,20,30,40,50],\"target\":30}",
+      "expectedStdout": "1"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int kthGrammar(int N, int K) {\n    if (N == 1)\n      return 0;\n    if (K % 2 == 1)\n      return kthGrammar(N - 1, (K + 1) / 2) == 0 ? 0 : 1; // Left node\n    return kthGrammar(N - 1, K / 2) == 0 ? 1 : 0;         // Right node\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int kthGrammar(int N, int K) {\n    if (N == 1)\n      return 0;\n    if (K & 1)\n      return kthGrammar(N - 1, (K + 1) / 2) != 0;  // Left node\n    return kthGrammar(N - 1, K / 2) == 0;          // Right node\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

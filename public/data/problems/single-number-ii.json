@@ -1,0 +1,223 @@
+{
+  "id": 167,
+  "slug": "single-number-ii",
+  "title": "Single Number II",
+  "difficulty": "Medium",
+  "pattern": "bit-manipulation",
+  "topics": [
+    "Array",
+    "Bit Manipulation"
+  ],
+  "statementMd": "Given an integer array nums where every element appears three times except for one, which appears exactly once. Find the single number and return it. Your solution should have a linear runtime complexity. Implement it without using extra memory.",
+  "constraintsMd": "- Each element in nums appears three times except for one element which appears once.\n- -10^4 <= nums[i] <= 10^4\n- 1 <= nums.length <= 3 * 10^4",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a bit manipulation to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, nums: list) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"nums\":[1,1,1,2]}",
+      "expectedStdout": "2"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"nums\":[-10,-10,-10,5]}",
+      "expectedStdout": "5"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"nums\":[0,0,0,-5]}",
+      "expectedStdout": "-5"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"nums\":[10000,10000,10000,1]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"nums\":[-10000,-10000,-10000,-1]}",
+      "expectedStdout": "-1"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"nums\":[5,5,5,0]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"nums\":[1,1,1,10000]}",
+      "expectedStdout": "10000"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"nums\":[-10000,-10000,-10000,10000]}",
+      "expectedStdout": "10000"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"nums\":[2,2,2,5,5,5,8]}",
+      "expectedStdout": "8"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"nums\":[1,1,1,-1,-1,-1,0]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"nums\":[-10,-10,-10,100,100,100,7]}",
+      "expectedStdout": "7"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"nums\":[0,0,0,1,1,1,-10]}",
+      "expectedStdout": "-10"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"nums\":[5,5,5,10,10,10,15]}",
+      "expectedStdout": "15"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"nums\":[1000,1000,1000,2000,2000,2000,3]}",
+      "expectedStdout": "3"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"nums\":[-5,-5,-5,-3,-3,-3,2]}",
+      "expectedStdout": "2"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"nums\":[7,7,7,-7,-7,-7,9]}",
+      "expectedStdout": "9"
+    },
+    {
+      "order": 16,
+      "stdin": "{\"nums\":[2,2,2,3,3,3,5]}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"nums\":[-1,-1,-1,0,0,0,1]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 18,
+      "stdin": "{\"nums\":[10,10,10,20,20,20,30]}",
+      "expectedStdout": "30"
+    },
+    {
+      "order": 19,
+      "stdin": "{\"nums\":[-100,-100,-100,100,100,100,50]}",
+      "expectedStdout": "50"
+    },
+    {
+      "order": 20,
+      "stdin": "{\"nums\":[5,5,5,10,10,10,-15]}",
+      "expectedStdout": "-15"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"nums\":[9999,9999,9999,8888,8888,8888,7777]}",
+      "expectedStdout": "7777"
+    },
+    {
+      "order": 22,
+      "stdin": "{\"nums\":[-9999,-9999,-9999,-8888,-8888,-8888,-7777]}",
+      "expectedStdout": "-7777"
+    },
+    {
+      "order": 23,
+      "stdin": "{\"nums\":[0,0,0,1,1,1,-9999]}",
+      "expectedStdout": "-9999"
+    },
+    {
+      "order": 24,
+      "stdin": "{\"nums\":[4,4,4,6,6,6,7]}",
+      "expectedStdout": "7"
+    },
+    {
+      "order": 25,
+      "stdin": "{\"nums\":[1,1,1,-1,-1,-1,-2]}",
+      "expectedStdout": "-2"
+    },
+    {
+      "order": 26,
+      "stdin": "{\"nums\":[8,8,8,9,9,9,10]}",
+      "expectedStdout": "10"
+    },
+    {
+      "order": 27,
+      "stdin": "{\"nums\":[-3,-3,-3,4,4,4,5]}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 28,
+      "stdin": "{\"nums\":[6,6,6,-7,-7,-7,8]}",
+      "expectedStdout": "8"
+    },
+    {
+      "order": 29,
+      "stdin": "{\"nums\":[9,9,9,-10,-10,-10,-11]}",
+      "expectedStdout": "-11"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def singleNumber(self, nums: List[int]) -> int:\n    ones = 0\n    twos = 0\n\n    for num in nums:\n      ones ^= num & ~twos\n      twos ^= num & ~ones\n\n    return ones",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int singleNumber(int[] nums) {\n    int ans = 0;\n\n    for (int i = 0; i < 32; ++i) {\n      int sum = 0;\n      for (final int num : nums)\n        sum += num >> i & 1;\n      sum %= 3;\n      ans |= sum << i;\n    }\n\n    return ans;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int singleNumber(vector<int>& nums) {\n    int ans = 0;\n\n    for (int i = 0; i < 32; ++i) {\n      int sum = 0;\n      for (const int num : nums)\n        sum += num >> i & 1;\n      sum %= 3;\n      ans |= sum << i;\n    }\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "single-number",
+    "single-number-iii",
+    "find-the-xor-of-numbers-which-appear-twice"
+  ],
+  "hasPythonJudge": true
+}

@@ -1,0 +1,49 @@
+{
+  "id": 1106,
+  "slug": "find-the-maximum-sum-of-node-values",
+  "title": "Find the Maximum Sum of Node Values",
+  "difficulty": "Hard",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Dynamic Programming",
+    "Greedy",
+    "Bit Manipulation",
+    "Tree",
+    "Sorting"
+  ],
+  "statementMd": "There exists an **undirected** tree with `n` nodes numbered `0` to `n - 1`. You are given a **0-indexed** 2D integer array `edges` of length `n - 1`, where `edges[i] = [ui, vi]` indicates that there is an edge between nodes `ui` and `vi` in the tree. You are also given a **positive** integer `k`, and a **0-indexed** array of **non-negative** integers `nums` of length `n`, where `nums[i]` represents the **value** of the node numbered `i`.\n\nAlice wants the sum of values of tree nodes to be **maximum**, for which Alice can perform the following operation **any** number of times (**including zero**) on the tree:\n\n- Choose any edge `[u, v]` connecting the nodes `u` and `v`, and update their values as follows:\n\n- `nums[u] = nums[u] XOR k`\n\n- `nums[v] = nums[v] XOR k`\n\nReturn *the **maximum** possible **sum** of the **values** Alice can achieve by performing the operation **any** number of times*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** nums = [1,2,1], k = 3, edges = [[0,1],[0,2]]\n**Output:** 6\n**Explanation:** Alice can achieve the maximum sum of 6 using a single operation:\n- Choose the edge [0,2]. nums[0] and nums[2] become: 1 XOR 3 = 2, and the array nums becomes: [1,2,1] -> [2,2,2].\nThe total sum of values is 2 + 2 + 2 = 6.\nIt can be shown that 6 is the maximum achievable sum of values.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** nums = [2,3], k = 7, edges = [[0,1]]\n**Output:** 9\n**Explanation:** Alice can achieve the maximum sum of 9 using a single operation:\n- Choose the edge [0,1]. nums[0] becomes: 2 XOR 7 = 5 and nums[1] become: 3 XOR 7 = 4, and the array nums becomes: [2,3] -> [5,4].\nThe total sum of values is 5 + 4 = 9.\nIt can be shown that 9 is the maximum achievable sum of values.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** nums = [7,7,7,7,7,7], k = 3, edges = [[0,1],[0,2],[0,3],[0,4],[0,5]]\n**Output:** 42\n**Explanation:** The maximum achievable sum is 42 which can be achieved by Alice performing no operations.\n\n```\n\n \n\n**Constraints:**\n\n- `2 <= n == nums.length <= 2 * 104`\n\n- `1 <= k <= 109`\n\n- `0 <= nums[i] <= 109`\n\n- `edges.length == n - 1`\n\n- `edges[i].length == 2`\n\n- `0 <= edges[i][0], edges[i][1] <= n - 1`\n\n- The input is generated such that `edges` represent a valid tree.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Select any node as the root."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Let `dp[x][c]` be the maximum sum we can get for the subtree rooted at node `x`, where `c` is a boolean representing whether the edge between node `x` and its parent (if any) is selected or not."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "`dp[x][c] = max(sum(dp[y][cy]) + v(nums[x], sum(cy) + c))`\r\nwhere `cy` is `0` or `1`. \r\nWhen `sum(cy) + c` is odd, `v(nums[x], sum(cy) + c) = nums[x] XOR k`. \r\nWhen `sum(cy) + c` is even, `v(nums[x], sum(cy) + c) = nums[x]`."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "maximum-score-after-applying-operations-on-a-tree",
+    "find-number-of-coins-to-place-in-tree-nodes"
+  ],
+  "hasPythonJudge": false
+}

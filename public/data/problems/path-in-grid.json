@@ -1,0 +1,194 @@
+{
+  "id": 243,
+  "slug": "path-in-grid",
+  "title": "Path in Grid",
+  "difficulty": "Medium",
+  "pattern": "graphs",
+  "topics": [
+    "dataset",
+    "graphs"
+  ],
+  "statementMd": "Given a 2D grid representing a maze, where 0 represents a path and 1 represents a wall, determine if there is a path from the top-left corner (0, 0) to the bottom-right corner (R-1, C-1). You can move up, down, left, or right. Return 1 if a path exists, otherwise return 0.",
+  "constraintsMd": "- grid[i][j] is either 0 or 1.\n- 1 <= R, C <= 100, where R is the number of rows and C is the number of columns in the grid.",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a graphs to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, grid: list) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"grid\":[[0,0,0],[1,1,0],[1,1,0]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"grid\":[[0,0,0],[1,1,1],[0,0,0]]}",
+      "expectedStdout": "0"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"grid\":[[0,1,0],[0,1,0],[0,0,0]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"grid\":[[0,0,1],[0,0,1],[0,0,0]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"grid\":[[0,0,0,0],[0,1,1,0],[0,1,1,0],[0,0,0,0]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"grid\":[[0,0,0,0],[0,1,0,0],[0,1,0,0],[0,0,0,0]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"grid\":[[0]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"grid\":[[1,1,1],[1,0,1],[1,1,1]]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"grid\":[[0,0],[0,0]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"grid\":[[0,1,0,0,0],[0,1,0,1,0],[0,0,0,1,0],[0,1,0,1,0],[0,0,0,0,0]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"grid\":[[1,0,0],[1,1,0],[1,1,0]]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"grid\":[[0,1,1],[0,0,0],[0,1,1]]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"grid\":[[1,1,1],[0,0,0],[1,1,1]]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"grid\":[[0,0,0,0,0],[1,1,1,1,0],[0,0,0,0,0],[0,1,1,0,0],[0,0,0,0,0]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"grid\":[[0,0,0],[1,0,1],[0,0,0]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"grid\":[[0,0,0,0],[0,1,1,0],[0,0,1,0],[0,0,0,0]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 16,
+      "stdin": "{\"grid\":[[0,1,1,1],[0,0,0,0],[1,1,1,0],[0,0,0,0]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"grid\":[[0,0,1,0],[0,0,1,0],[0,0,1,0],[0,0,0,0]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 18,
+      "stdin": "{\"grid\":[[1,0,0,0],[1,0,1,0],[1,0,1,0],[0,0,0,0]]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 19,
+      "stdin": "{\"grid\":[[0,1,0,0],[0,1,0,0],[0,1,0,0],[0,0,0,0]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 20,
+      "stdin": "{\"grid\":[[0,0,0],[0,1,0],[0,1,0]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"grid\":[[0,0,0,0],[0,1,0,0],[0,1,0,0],[0,1,0,0]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 22,
+      "stdin": "{\"grid\":[[0,0,0,0,0],[0,1,1,1,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 23,
+      "stdin": "{\"grid\":[[0,0],[1,1]]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 24,
+      "stdin": "{\"grid\":[[0,0,0,0,0],[0,0,0,0,0],[1,1,1,1,1],[0,0,0,0,0],[0,0,0,0,0]]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 25,
+      "stdin": "{\"grid\":[[0,0,0,0,0],[0,1,1,1,0],[0,0,0,0,0],[0,1,0,1,0],[0,0,0,0,0]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 26,
+      "stdin": "{\"grid\":[[1,1,1,1,1],[1,0,0,0,1],[1,0,1,0,1],[1,0,0,0,1],[1,1,1,1,1]]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 27,
+      "stdin": "{\"grid\":[[0,0,0],[0,0,0],[0,0,0]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 28,
+      "stdin": "{\"grid\":[[0,1,0,0],[0,0,0,0],[0,1,1,0],[0,0,0,0]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 29,
+      "stdin": "{\"grid\":[[1,0,0,0],[0,1,0,0],[0,0,1,0],[0,0,0,0]]}",
+      "expectedStdout": "0"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

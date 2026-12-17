@@ -1,0 +1,194 @@
+{
+  "id": 138,
+  "slug": "red-black-tree-root-color",
+  "title": "Red-Black Tree Root Color",
+  "difficulty": "Easy",
+  "pattern": "binary-search",
+  "topics": [
+    "binary search",
+    "dataset"
+  ],
+  "statementMd": "Given a binary search tree represented as a JSON object, determine if the root node is colored black. Return 1 if the root is black, and 0 otherwise. Assume the tree is represented by its root node, which is a JSON object with a 'color' attribute. The 'color' attribute can be either 'red' or 'black'.",
+  "constraintsMd": "- The root node will have a 'color' attribute which is either 'red' or 'black'.\n- The input JSON object will contain a 'root' key representing the root node of a binary search tree.",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a binary search to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, root: dict) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"root\":{\"left\":null,\"color\":\"black\",\"right\":null,\"value\":10}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"root\":{\"left\":null,\"color\":\"red\",\"right\":null,\"value\":5}}",
+      "expectedStdout": "0"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"root\":{\"left\":{\"left\":null,\"color\":\"red\",\"right\":null,\"value\":3},\"color\":\"black\",\"right\":null,\"value\":10}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"root\":{\"left\":null,\"color\":\"black\",\"right\":{\"left\":null,\"color\":\"red\",\"right\":null,\"value\":15},\"value\":10}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"root\":{\"left\":{\"left\":null,\"color\":\"black\",\"right\":null,\"value\":3},\"color\":\"red\",\"right\":{\"left\":null,\"color\":\"black\",\"right\":null,\"value\":15},\"value\":10}}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"root\":{\"left\":null,\"color\":\"black\",\"right\":null,\"value\":0}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"root\":{\"left\":null,\"color\":\"red\",\"right\":null,\"value\":-5}}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"root\":{\"left\":{\"left\":null,\"color\":\"red\",\"right\":null,\"value\":-3},\"color\":\"black\",\"right\":{\"left\":null,\"color\":\"red\",\"right\":null,\"value\":15},\"value\":10}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"root\":{\"left\":{\"left\":null,\"color\":\"black\",\"right\":null,\"value\":-10},\"color\":\"black\",\"right\":{\"left\":null,\"color\":\"red\",\"right\":null,\"value\":20},\"value\":0}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"root\":{\"left\":{\"left\":null,\"color\":\"red\",\"right\":null,\"value\":25},\"color\":\"red\",\"right\":{\"left\":null,\"color\":\"black\",\"right\":null,\"value\":30},\"value\":10}}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"root\":{\"left\":null,\"color\":\"black\",\"right\":{\"left\":{\"left\":null,\"color\":\"red\",\"right\":null,\"value\":12},\"color\":\"black\",\"right\":null,\"value\":15},\"value\":10}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"root\":{\"left\":{\"left\":null,\"color\":\"black\",\"right\":null,\"value\":8},\"color\":\"black\",\"right\":{\"left\":null,\"color\":\"red\",\"right\":null,\"value\":12},\"value\":10}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"root\":{\"left\":null,\"color\":\"red\",\"right\":{\"left\":null,\"color\":\"black\",\"right\":null,\"value\":8},\"value\":5}}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"root\":{\"left\":{\"left\":null,\"color\":\"red\",\"right\":null,\"value\":-8},\"color\":\"black\",\"right\":{\"left\":null,\"color\":\"red\",\"right\":null,\"value\":8},\"value\":0}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"root\":{\"left\":{\"left\":null,\"color\":\"black\",\"right\":null,\"value\":12},\"color\":\"red\",\"right\":{\"left\":null,\"color\":\"black\",\"right\":null,\"value\":15},\"value\":10}}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"root\":{\"left\":null,\"color\":\"black\",\"right\":null,\"value\":-10}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 16,
+      "stdin": "{\"root\":{\"left\":null,\"color\":\"black\",\"right\":null,\"value\":100}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"root\":{\"left\":null,\"color\":\"red\",\"right\":null,\"value\":-100}}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 18,
+      "stdin": "{\"root\":{\"left\":{\"left\":null,\"color\":\"black\",\"right\":null,\"value\":50},\"color\":\"black\",\"right\":null,\"value\":100}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 19,
+      "stdin": "{\"root\":{\"left\":null,\"color\":\"black\",\"right\":{\"left\":null,\"color\":\"red\",\"right\":null,\"value\":150},\"value\":100}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 20,
+      "stdin": "{\"root\":{\"left\":{\"left\":null,\"color\":\"red\",\"right\":null,\"value\":-50},\"color\":\"black\",\"right\":{\"left\":null,\"color\":\"red\",\"right\":null,\"value\":150},\"value\":100}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"root\":{\"left\":{\"left\":null,\"color\":\"black\",\"right\":null,\"value\":-50},\"color\":\"red\",\"right\":{\"left\":null,\"color\":\"black\",\"right\":null,\"value\":150},\"value\":100}}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 22,
+      "stdin": "{\"root\":{\"left\":null,\"color\":\"black\",\"right\":{\"left\":{\"left\":null,\"color\":\"red\",\"right\":null,\"value\":120},\"color\":\"black\",\"right\":null,\"value\":150},\"value\":100}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 23,
+      "stdin": "{\"root\":{\"left\":{\"left\":null,\"color\":\"black\",\"right\":null,\"value\":80},\"color\":\"black\",\"right\":{\"left\":null,\"color\":\"red\",\"right\":null,\"value\":120},\"value\":100}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 24,
+      "stdin": "{\"root\":{\"left\":null,\"color\":\"black\",\"right\":null,\"value\":-1000}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 25,
+      "stdin": "{\"root\":{\"left\":{\"left\":null,\"color\":\"black\",\"right\":null,\"value\":200},\"color\":\"black\",\"right\":null,\"value\":250}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 26,
+      "stdin": "{\"root\":{\"left\":null,\"color\":\"red\",\"right\":{\"left\":null,\"color\":\"black\",\"right\":null,\"value\":200},\"value\":150}}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 27,
+      "stdin": "{\"root\":{\"left\":{\"left\":null,\"color\":\"red\",\"right\":null,\"value\":-200},\"color\":\"black\",\"right\":{\"left\":null,\"color\":\"red\",\"right\":null,\"value\":300},\"value\":250}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 28,
+      "stdin": "{\"root\":{\"left\":null,\"color\":\"black\",\"right\":{\"left\":{\"left\":null,\"color\":\"red\",\"right\":null,\"value\":220},\"color\":\"black\",\"right\":null,\"value\":250},\"value\":200}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 29,
+      "stdin": "{\"root\":{\"left\":{\"left\":null,\"color\":\"black\",\"right\":null,\"value\":220},\"color\":\"red\",\"right\":{\"left\":null,\"color\":\"black\",\"right\":null,\"value\":280},\"value\":250}}",
+      "expectedStdout": "0"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,72 @@
+{
+  "id": 0,
+  "slug": "permutation-in-string",
+  "title": "Permutation in String",
+  "difficulty": "Medium",
+  "pattern": "sliding-window",
+  "topics": [
+    "Hash Table",
+    "Two Pointers",
+    "String",
+    "Sliding Window"
+  ],
+  "statementMd": "Given two strings `s1` and `s2`, return `true` if `s2` contains a permutation of `s1`, or `false` otherwise.\n\nIn other words, return `true` if one of `s1`'s permutations is the substring of `s2`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** s1 = \"ab\", s2 = \"eidbaooo\"\n**Output:** true\n**Explanation:** s2 contains one permutation of s1 (\"ba\").\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** s1 = \"ab\", s2 = \"eidboaoo\"\n**Output:** false\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= s1.length, s2.length <= 104`\n\n- `s1` and `s2` consist of lowercase English letters.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Obviously, brute force will result in TLE. Think of something else."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "How will you check whether one string is a permutation of another string?"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "One way is to sort the string and then compare. But, Is there a better way?"
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution {\n public:\n  bool checkInclusion(string s1, string s2) {\n    vector<int> count(128);\n    int required = s1.length();\n\n    for (const char c : s1)\n      ++count[c];\n\n    for (int r = 0; r < s2.length(); ++r) {\n      if (--count[s2[r]] >= 0)\n        --required;\n      if (r >= s1.length())  // The window is oversized\n        if (++count[s2[r - s1.length()]] > 0)\n          ++required;\n      if (required == 0)\n        return true;\n    }\n\n    return false;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public boolean checkInclusion(String s1, String s2) {\n    int[] count = new int[128];\n    int required = s1.length();\n\n    for (final char c : s1.toCharArray())\n      ++count[c];\n\n    for (int l = 0, r = 0; r < s2.length(); ++r) {\n      if (--count[s2.charAt(r)] >= 0)\n        --required;\n      while (required == 0) {\n        if (r - l + 1 == s1.length())\n          return true;\n        if (++count[s2.charAt(l++)] > 0)\n          ++required;\n      }\n    }\n\n    return false;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  bool checkInclusion(string s1, string s2) {\n    vector<int> count(128);\n    int required = s1.length();\n\n    for (const char c : s1)\n      ++count[c];\n\n    for (int l = 0, r = 0; r < s2.length(); ++r) {\n      if (--count[s2[r]] >= 0)\n        --required;\n      while (required == 0) {\n        if (r - l + 1 == s1.length())\n          return true;\n        if (++count[s2[l++]] > 0)\n          ++required;\n      }\n    }\n\n    return false;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "minimum-window-substring",
+    "find-all-anagrams-in-a-string"
+  ],
+  "hasPythonJudge": false
+}

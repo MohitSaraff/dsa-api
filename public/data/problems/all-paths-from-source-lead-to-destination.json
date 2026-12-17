@@ -1,0 +1,59 @@
+{
+  "id": 0,
+  "slug": "all-paths-from-source-lead-to-destination",
+  "title": "All Paths from Source Lead to Destination",
+  "difficulty": "Medium",
+  "pattern": "graphs",
+  "topics": [
+    "Graph",
+    "Topological Sort"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "What if we can reach to a cycle from the source node?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Then the answer will be false, because we eventually get trapped in the cycle forever."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "What if the we can't reach to a cycle from the source node? Then we need to ensure that from all visited nodes from source the unique node with indegree = 0 is the destination node."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "enum State { kInit, kVisiting, kVisited }\n\nclass Solution {\n  public boolean leadsToDestination(int n, int[][] edges, int source, int destination) {\n    List<Integer>[] graph = new List[n];\n    State[] state = new State[n];\n\n    for (int i = 0; i < n; ++i)\n      graph[i] = new ArrayList<>();\n\n    for (int[] e : edges)\n      graph[e[0]].add(e[1]);\n\n    return acyclic(graph, source, destination, state);\n  }\n\n  private boolean acyclic(List<Integer>[] graph, int u, int dest, State[] state) {\n    if (graph[u].isEmpty())\n      return u == dest;\n    if (state[u] == State.kVisiting)\n      return false;\n    if (state[u] == State.kVisited)\n      return true;\n\n    state[u] = State.kVisiting;\n    for (final int v : graph[u])\n      if (!acyclic(graph, v, dest, state))\n        return false;\n    state[u] = State.kVisited;\n\n    return true;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "enum class State { kInit, kVisiting, kVisited };\n\nclass Solution {\n public:\n  bool leadsToDestination(int n, vector<vector<int>>& edges, int source,\n                          int destination) {\n    vector<vector<int>> graph(n);\n    vector<State> state(n);\n\n    for (const vector<int>& e : edges)\n      graph[e[0]].push_back(e[1]);\n\n    return acyclic(graph, source, destination, state);\n  }\n\n private:\n  bool acyclic(const vector<vector<int>>& graph, int u, int dest,\n               vector<State>& state) {\n    if (graph[u].empty())\n      return u == dest;\n    if (state[u] == State::kVisiting)\n      return false;\n    if (state[u] == State::kVisited)\n      return true;\n\n    state[u] = State::kVisiting;\n    for (const int v : graph[u])\n      if (!acyclic(graph, v, dest, state))\n        return false;\n    state[u] = State::kVisited;\n\n    return true;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

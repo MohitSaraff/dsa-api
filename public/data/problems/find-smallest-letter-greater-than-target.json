@@ -1,0 +1,69 @@
+{
+  "id": 0,
+  "slug": "find-smallest-letter-greater-than-target",
+  "title": "Find Smallest Letter Greater Than Target",
+  "difficulty": "Easy",
+  "pattern": "binary-search",
+  "topics": [
+    "Array",
+    "Binary Search"
+  ],
+  "statementMd": "You are given an array of characters `letters` that is sorted in **non-decreasing order**, and a character `target`. There are **at least two different** characters in `letters`.\n\nReturn *the smallest character in *`letters`* that is lexicographically greater than *`target`. If such a character does not exist, return the first character in `letters`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** letters = [\"c\",\"f\",\"j\"], target = \"a\"\n**Output:** \"c\"\n**Explanation:** The smallest character that is lexicographically greater than 'a' in letters is 'c'.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** letters = [\"c\",\"f\",\"j\"], target = \"c\"\n**Output:** \"f\"\n**Explanation:** The smallest character that is lexicographically greater than 'c' in letters is 'f'.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** letters = [\"x\",\"x\",\"y\",\"y\"], target = \"z\"\n**Output:** \"x\"\n**Explanation:** There are no characters in letters that is lexicographically greater than 'z' so we return letters[0].\n\n```\n\n \n\n**Constraints:**\n\n- `2 <= letters.length <= 104`\n\n- `letters[i]` is a lowercase English letter.\n\n- `letters` is sorted in **non-decreasing** order.\n\n- `letters` contains at least two different characters.\n\n- `target` is a lowercase English letter.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Try to find whether each of 26 next letters are in the given string array."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a binary search to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def nextGreatestLetter(self, letters: List[str], target: str) -> str:\n    l = 0\n    r = len(letters)\n\n    while l < r:\n      m = (l + r) >> 1\n      if letters[m] <= target:\n        l = m + 1\n      else:\n        r = m\n\n    return letters[l % len(letters)]",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public char nextGreatestLetter(char[] letters, char target) {\n    int l = 0;\n    int r = letters.length;\n\n    while (l < r) {\n      final int m = (l + r) / 2;\n      if (letters[m] > target)\n        r = m;\n      else\n        l = m + 1;\n    }\n\n    return letters[l % letters.length];\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  char nextGreatestLetter(vector<char>& letters, char target) {\n    int l = 0;\n    int r = letters.size();\n\n    while (l < r) {\n      const int m = (l + r) / 2;\n      if (letters[m] > target)\n        r = m;\n      else\n        l = m + 1;\n    }\n\n    return letters[l % letters.size()];\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "count-elements-with-strictly-smaller-and-greater-elements"
+  ],
+  "hasPythonJudge": false
+}

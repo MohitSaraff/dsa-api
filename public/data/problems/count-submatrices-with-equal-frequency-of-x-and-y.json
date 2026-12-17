@@ -1,0 +1,46 @@
+{
+  "id": 0,
+  "slug": "count-submatrices-with-equal-frequency-of-x-and-y",
+  "title": "Count Submatrices With Equal Frequency of X and Y",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Matrix",
+    "Prefix Sum"
+  ],
+  "statementMd": "Given a 2D character matrix `grid`, where `grid[i][j]` is either `'X'`, `'Y'`, or `'.'`, return the number of submatrices that contain:\n\n- `grid[0][0]`\n\n- an **equal** frequency of `'X'` and `'Y'`.\n\n- **at least** one `'X'`.\n\n \n\n**Example 1:**\n\n**Input:** grid = [[\"X\",\"Y\",\".\"],[\"Y\",\".\",\".\"]]\n\n**Output:** 3\n\n**Explanation:**\n\n****\n\n**Example 2:**\n\n**Input:** grid = [[\"X\",\"X\"],[\"X\",\"Y\"]]\n\n**Output:** 0\n\n**Explanation:**\n\nNo submatrix has an equal frequency of `'X'` and `'Y'`.\n\n**Example 3:**\n\n**Input:** grid = [[\".\",\".\"],[\".\",\".\"]]\n\n**Output:** 0\n\n**Explanation:**\n\nNo submatrix has at least one `'X'`.\n\n \n\n**Constraints:**\n\n- `1 <= grid.length, grid[i].length <= 1000`\n\n- `grid[i][j]` is either `'X'`, `'Y'`, or `'.'`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Replace `’X’` with 1, `’Y’` with -1 and `’.’` with 0."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "You need to find how many submatrices `grid[0..x][0..y]` have a sum of 0 and at least one `’X’`."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Use prefix sum to calculate submatrices sum."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "maximum-equal-frequency",
+    "count-submatrices-with-all-ones"
+  ],
+  "hasPythonJudge": false
+}

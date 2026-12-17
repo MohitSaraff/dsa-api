@@ -1,0 +1,194 @@
+{
+  "id": 224,
+  "slug": "path-between-nodes",
+  "title": "Path Between Nodes",
+  "difficulty": "Medium",
+  "pattern": "graphs",
+  "topics": [
+    "dataset",
+    "graphs"
+  ],
+  "statementMd": "Given a directed graph represented as an adjacency list and two nodes, 'start' and 'end', determine if there is a path from 'start' to 'end'. Return 1 if a path exists, otherwise return 0.",
+  "constraintsMd": "- Start and end nodes will be within the range of the graph's nodes.\n- Node values will be non-negative integers.\n- The graph will contain at most 100 nodes, labeled 0 to 99.",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a graphs to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, end: int, graph: dict, start: int) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"start\":0,\"end\":0,\"graph\":{\"0\":[1],\"1\":[]}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"start\":0,\"end\":5,\"graph\":{\"0\":[1],\"1\":[2],\"2\":[3],\"3\":[4],\"4\":[5],\"5\":[]}}",
+      "expectedStdout": "1"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"start\":3,\"end\":0,\"graph\":{\"0\":[],\"1\":[0],\"2\":[1],\"3\":[2]}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"start\":0,\"end\":1,\"graph\":{\"0\":[1],\"1\":[0]}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"start\":0,\"end\":2,\"graph\":{\"0\":[1,2],\"1\":[2],\"2\":[]}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"start\":0,\"end\":3,\"graph\":{\"0\":[1],\"1\":[2],\"2\":[3],\"3\":[0]}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"start\":1,\"end\":1,\"graph\":{\"0\":[1],\"1\":[]}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"start\":0,\"end\":4,\"graph\":{\"0\":[1],\"1\":[2],\"2\":[3],\"3\":[],\"4\":[]}}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"start\":5,\"end\":0,\"graph\":{\"0\":[1],\"1\":[2],\"2\":[3],\"3\":[4],\"4\":[5],\"5\":[0]}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"start\":0,\"end\":0,\"graph\":{\"0\":[]}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"start\":1,\"end\":3,\"graph\":{\"0\":[1],\"1\":[2],\"2\":[3],\"3\":[1]}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"start\":0,\"end\":3,\"graph\":{\"0\":[1,2],\"1\":[],\"2\":[3],\"3\":[]}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"start\":0,\"end\":1,\"graph\":{\"0\":[1],\"1\":[0,2],\"2\":[]}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"start\":2,\"end\":0,\"graph\":{\"0\":[1,2],\"1\":[0],\"2\":[1]}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"start\":0,\"end\":2,\"graph\":{\"0\":[1],\"1\":[2],\"2\":[0]}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"start\":3,\"end\":3,\"graph\":{\"0\":[1],\"1\":[2],\"2\":[3],\"3\":[3]}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 16,
+      "stdin": "{\"start\":0,\"end\":5,\"graph\":{\"0\":[1],\"1\":[2],\"2\":[3],\"3\":[4],\"4\":[5],\"5\":[0]}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"start\":0,\"end\":0,\"graph\":{\"0\":[1,2],\"1\":[0],\"2\":[0]}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 18,
+      "stdin": "{\"start\":0,\"end\":3,\"graph\":{\"0\":[1,3],\"1\":[2],\"2\":[],\"3\":[0]}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 19,
+      "stdin": "{\"start\":1,\"end\":0,\"graph\":{\"0\":[1],\"1\":[2],\"2\":[]}}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 20,
+      "stdin": "{\"start\":0,\"end\":4,\"graph\":{\"0\":[1],\"1\":[2],\"2\":[3],\"3\":[4],\"4\":[]}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"start\":3,\"end\":1,\"graph\":{\"0\":[1],\"1\":[2],\"2\":[3],\"3\":[0]}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 22,
+      "stdin": "{\"start\":1,\"end\":4,\"graph\":{\"0\":[1,2],\"1\":[2,3],\"2\":[3],\"3\":[4],\"4\":[]}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 23,
+      "stdin": "{\"start\":2,\"end\":0,\"graph\":{\"0\":[2],\"1\":[],\"2\":[1]}}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 24,
+      "stdin": "{\"start\":0,\"end\":3,\"graph\":{\"0\":[1],\"1\":[2],\"2\":[3],\"3\":[1,2]}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 25,
+      "stdin": "{\"start\":1,\"end\":0,\"graph\":{\"0\":[2],\"1\":[0],\"2\":[1]}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 26,
+      "stdin": "{\"start\":0,\"end\":1,\"graph\":{\"0\":[2],\"1\":[],\"2\":[1]}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 27,
+      "stdin": "{\"start\":0,\"end\":4,\"graph\":{\"0\":[],\"1\":[2],\"2\":[3],\"3\":[4],\"4\":[]}}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 28,
+      "stdin": "{\"start\":3,\"end\":0,\"graph\":{\"0\":[1],\"1\":[2],\"2\":[],\"3\":[0,1]}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 29,
+      "stdin": "{\"start\":0,\"end\":5,\"graph\":{\"0\":[1],\"1\":[2,3],\"2\":[4],\"3\":[5],\"4\":[],\"5\":[0]}}",
+      "expectedStdout": "1"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

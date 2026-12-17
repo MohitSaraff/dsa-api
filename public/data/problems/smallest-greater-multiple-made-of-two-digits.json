@@ -1,0 +1,42 @@
+{
+  "id": 0,
+  "slug": "smallest-greater-multiple-made-of-two-digits",
+  "title": "Smallest Greater Multiple Made of Two Digits",
+  "difficulty": "Medium",
+  "pattern": "math-geometry",
+  "topics": [
+    "Math",
+    "Enumeration"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Could you generate all the different numbers comprised of only digit1 and digit2 with the constraints?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Going from least to greatest, check if the number you generated is greater than k and a multiple of k."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

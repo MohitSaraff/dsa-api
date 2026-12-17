@@ -1,0 +1,79 @@
+{
+  "id": 497,
+  "slug": "word-break-trie",
+  "title": "Word Break Trie",
+  "difficulty": "Medium",
+  "pattern": "tries",
+  "topics": [
+    "dataset",
+    "trie"
+  ],
+  "statementMd": "Given a dictionary of words (a list of strings) and a target string, determine if the target string can be segmented into a space-separated sequence of one or more dictionary words. Return 1 if it is possible to segment the target string, otherwise return 0. You should use a Trie data structure to solve this problem efficiently.",
+  "constraintsMd": "- dictionary[i] and target consist of only lowercase English letters.\n- 1 ≤ target.length ≤ 300\n- 1 ≤ dictionary[i].length ≤ 100\n- 1 ≤ dictionary.length ≤ 1000",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a tries to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, target: str, dictionary: list) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"target\":\"pineapplepenapple\",\"dictionary\":[\"apple\",\"pen\",\"applepen\",\"pine\",\"pineapple\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"target\":\"catsandog\",\"dictionary\":[\"cats\",\"dog\",\"sand\",\"and\",\"cat\"]}",
+      "expectedStdout": "0"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"target\":\"leetcode\",\"dictionary\":[\"leetcode\",\"code\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"target\":\"leetcode\",\"dictionary\":[\"leet\",\"code\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"target\":\"applespear\",\"dictionary\":[\"apple\",\"apples\",\"pear\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"target\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaab\",\"dictionary\":[\"a\",\"aa\",\"aaa\",\"aaaa\",\"aaaaa\",\"aaaaaa\",\"aaaaaaa\",\"aaaaaaaa\",\"aaaaaaaaa\",\"aaaaaaaaaa\"]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"target\":\"ab\",\"dictionary\":[\"a\",\"b\"]}",
+      "expectedStdout": "1"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

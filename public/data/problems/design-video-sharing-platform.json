@@ -1,0 +1,48 @@
+{
+  "id": 0,
+  "slug": "design-video-sharing-platform",
+  "title": "Design Video Sharing Platform",
+  "difficulty": "Hard",
+  "pattern": "stack",
+  "topics": [
+    "Hash Table",
+    "Stack",
+    "Design",
+    "Ordered Set"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "How can we keep track of the videoId’s of removed videos?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "When you remove a video, keep track of its videoId in an array called usedId. When a new video is uploaded, first check if usedId contains any elements, if it does, use the smallest value in usedId."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "tweet-counts-per-frequency",
+    "design-browser-history",
+    "most-popular-video-creator"
+  ],
+  "hasPythonJudge": false
+}

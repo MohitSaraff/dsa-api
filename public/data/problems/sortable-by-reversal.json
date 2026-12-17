@@ -1,0 +1,194 @@
+{
+  "id": 343,
+  "slug": "sortable-by-reversal",
+  "title": "Sortable by Reversal",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "dataset",
+    "sorting"
+  ],
+  "statementMd": "Given an array of distinct integers, determine if it is possible to sort the array in ascending order by reversing at most one contiguous subarray. Return 1 if it is possible, and 0 otherwise.",
+  "constraintsMd": "- All elements in nums are distinct.\n- -10^9 ≤ nums[i] ≤ 10^9\n- 1 ≤ nums.length ≤ 10^4",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, nums: list) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"nums\":[5,4,3,2,1]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"nums\":[1,3,2]}",
+      "expectedStdout": "1"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"nums\":[-5,-2,-8,-3]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"nums\":[10,9,8,7,6,5,4,3,2,1]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"nums\":[1]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"nums\":[1,2,3,4,5]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"nums\":[-10,-9,-8,7,6,5,4,3,2,1]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"nums\":[10,1,2,3,4,5,6,7,8,9]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"nums\":[1,2,3,5,4]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"nums\":[-1,0,1,2,3]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"nums\":[10,8,6,4,2,0]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"nums\":[1,3,5,7,9,2,4,6,8]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"nums\":[-5,-4,-3,-2,-1]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"nums\":[10000,9999,9998,9997,9996]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"nums\":[1,3,2,4,5,6,7,8,9,10,11,12]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"nums\":[1,2,3,4,5,6,7,8,9,10,20,19,18,17,16,15,14,13,12,11]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 16,
+      "stdin": "{\"nums\":[1,2,3,6,5,4]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"nums\":[-10,9,8,7,6,5,4,3,2,1]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 18,
+      "stdin": "{\"nums\":[1,2,3,4,5,6,7,8,9,10,11]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 19,
+      "stdin": "{\"nums\":[10,9,8,1,2,3,4,5,6,7]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 20,
+      "stdin": "{\"nums\":[1,3,5,2,4]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"nums\":[-1,2,-3,4,-5,6]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 22,
+      "stdin": "{\"nums\":[5,4,1,2,3]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 23,
+      "stdin": "{\"nums\":[1,2,3,4,10,9,8,7,6,5]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 24,
+      "stdin": "{\"nums\":[6,5,4,3,2,1]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 25,
+      "stdin": "{\"nums\":[10,20,30,40,50]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 26,
+      "stdin": "{\"nums\":[1,3,5,7,9,11,13,15,17,19,21,2,4,6,8,10,12,14,16,18,20]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 27,
+      "stdin": "{\"nums\":[100,99,98,97,96,95,94,93,92,91]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 28,
+      "stdin": "{\"nums\":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 29,
+      "stdin": "{\"nums\":[-1000,-999,-998,-997,-996,-995,-994,-993,-992,-991]}",
+      "expectedStdout": "1"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

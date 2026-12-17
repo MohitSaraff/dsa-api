@@ -1,0 +1,46 @@
+{
+  "id": 0,
+  "slug": "number-of-subarrays-with-gcd-equal-to-k",
+  "title": "Number of Subarrays With GCD Equal to K",
+  "difficulty": "Medium",
+  "pattern": "math-geometry",
+  "topics": [
+    "Array",
+    "Math",
+    "Number Theory"
+  ],
+  "statementMd": "Given an integer array `nums` and an integer `k`, return *the number of **subarrays** of *`nums`* where the greatest common divisor of the subarray's elements is *`k`.\n\nA **subarray** is a contiguous non-empty sequence of elements within an array.\n\nThe **greatest common divisor of an array** is the largest integer that evenly divides all the array elements.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** nums = [9,3,1,2,6,3], k = 3\n**Output:** 4\n**Explanation:** The subarrays of nums where 3 is the greatest common divisor of all the subarray's elements are:\n- [9,**3**,1,2,6,3]\n- [9,3,1,2,6,**3**]\n- [**9,3**,1,2,6,3]\n- [9,3,1,2,**6,3**]\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** nums = [4], k = 7\n**Output:** 0\n**Explanation:** There are no subarrays of nums where 7 is the greatest common divisor of all the subarray's elements.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= nums.length <= 1000`\n\n- `1 <= nums[i], k <= 109`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "The constraints on nums.length are small. It is possible to check every subarray."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "To calculate GCD, you can use a built-in function or the Euclidean Algorithm."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "find-greatest-common-divisor-of-array",
+    "number-of-subarrays-with-lcm-equal-to-k"
+  ],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,43 @@
+{
+  "id": 0,
+  "slug": "maximum-profitable-triplets-with-increasing-prices-ii",
+  "title": "Maximum Profitable Triplets With Increasing Prices II",
+  "difficulty": "Hard",
+  "pattern": "trees",
+  "topics": [
+    "Array",
+    "Binary Indexed Tree",
+    "Segment Tree"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Let's fix the middle chosen item for instance index `j`."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Let’s define an array `max_right`, where `max_right[j]` represents the maximum `profit[k]` for every index `k > j` such that `prices[k] > prices[j]`."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Consider using a Fenwick tree to fill the `max_right`."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

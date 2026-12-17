@@ -1,0 +1,79 @@
+{
+  "id": 397,
+  "slug": "validate-phone-number",
+  "title": "Validate Phone Number",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "dataset",
+    "strings"
+  ],
+  "statementMd": "Given a string representing a phone number, determine if it is valid according to the following criteria:\n\n1.  It must start with an optional '+' followed by the country code (1-3 digits).\n2.  It must be followed by an optional space or hyphen.\n3.  It must then have an area code of 3 digits.\n4.  It must be followed by an optional space or hyphen.\n5.  It must then have a 3-digit prefix.\n6.  It must be followed by an optional space or hyphen.\n7.  It must then have a 4-digit line number.\n\nReturn 1 if the phone number is valid, and 0 otherwise.",
+  "constraintsMd": "- The length of the input string will not exceed 30.\n- The input string will only contain digits, '+', '-', and spaces.",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, phone_number: str) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"phone_number\":\"+1-555-123-4567\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"phone_number\":\"555-123-4567\"}",
+      "expectedStdout": "1"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"phone_number\":\"1234567890\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"phone_number\":\"+44 20 7946 0500\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"phone_number\":\"+1 555 123 4567\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"phone_number\":\"1-555-123-4567\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"phone_number\":\"+123-456-789-0123\"}",
+      "expectedStdout": "1"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

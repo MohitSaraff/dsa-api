@@ -1,0 +1,43 @@
+{
+  "id": 0,
+  "slug": "reverse-subarray-to-maximize-array-value",
+  "title": "Reverse Subarray To Maximize Array Value",
+  "difficulty": "Hard",
+  "pattern": "greedy",
+  "topics": [
+    "Array",
+    "Math",
+    "Greedy"
+  ],
+  "statementMd": "You are given an integer array `nums`. The *value* of this array is defined as the sum of `|nums[i] - nums[i + 1]|` for all `0 <= i < nums.length - 1`.\n\nYou are allowed to select any subarray of the given array and reverse it. You can perform this operation **only once**.\n\nFind maximum possible value of the final array.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** nums = [2,3,1,5,4]\n**Output:** 10\n**Explanation: **By reversing the subarray [3,1,5] the array becomes [2,5,1,3,4] whose value is 10.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** nums = [2,4,9,24,2,1,10]\n**Output:** 68\n\n```\n\n \n\n**Constraints:**\n\n- `2 <= nums.length <= 3 * 104`\n\n- `-105 <= nums[i] <= 105`\n\n- The answer is guaranteed to fit in a 32-bit integer.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "What's the score after reversing a sub-array [L, R] ?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "It's the score without reversing it + abs(a[R] - a[L-1]) + abs(a[L] - a[R+1]) - abs(a[L] - a[L-1]) - abs(a[R] - a[R+1])"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "How to maximize that formula given that abs(x - y) = max(x - y, y - x) ?"
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

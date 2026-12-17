@@ -1,0 +1,45 @@
+{
+  "id": 0,
+  "slug": "number-of-same-end-substrings",
+  "title": "Number of Same-End Substrings",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "String",
+    "Counting",
+    "Prefix Sum"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "If there are `t` occurrences of a character in a substring, there exists `t * (t + 1) / 2` Same-End substrings with that character."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Try to calculate the number of occurrences of a character in a substring in `O(1)` using partial sum."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

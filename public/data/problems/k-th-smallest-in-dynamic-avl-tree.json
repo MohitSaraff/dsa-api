@@ -1,0 +1,79 @@
+{
+  "id": 432,
+  "slug": "k-th-smallest-in-dynamic-avl-tree",
+  "title": "K-th Smallest in Dynamic AVL Tree",
+  "difficulty": "Hard",
+  "pattern": "trees",
+  "topics": [
+    "dataset",
+    "trees"
+  ],
+  "statementMd": "Implement a function to find the k-th smallest element in a dynamically changing AVL tree. The tree initially starts empty. You will be given a series of operations, each being one of the following types:\n\n'insert x': Insert the integer x into the AVL tree.\n'delete x': Delete the integer x from the AVL tree. If x is not present, the tree remains unchanged.\n'query k': Find and return the k-th smallest element currently in the AVL tree. If k is not a valid rank (i.e., k  size of tree), return -1.\n\nFor each 'query k' operation, you need to return the result. You need to maintain a valid AVL tree after each insertion and deletion to ensure efficiency.",
+  "constraintsMd": "- 1 ≤ k ≤ 10^5 for query operations\n- -10^9 ≤ x ≤ 10^9 for insert and delete operations\n- 1 ≤ Number of operations ≤ 10^5",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a trees to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, operations: list) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"operations\":[\"insert 5\",\"insert 3\",\"insert 7\",\"query 2\"]}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"operations\":[\"insert 10\",\"insert 5\",\"delete 5\",\"query 1\"]}",
+      "expectedStdout": "10"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"operations\":[\"insert 20\",\"insert 10\",\"insert 30\",\"insert 5\",\"insert 15\",\"delete 10\",\"query 3\"]}",
+      "expectedStdout": "20"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"operations\":[\"insert 1\",\"query 0\"]}",
+      "expectedStdout": "-1"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"operations\":[\"insert 1\",\"query 2\"]}",
+      "expectedStdout": "-1"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"operations\":[\"insert 5\",\"insert 2\",\"insert 8\",\"insert 1\",\"insert 3\",\"insert 7\",\"insert 9\",\"query 4\"]}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"operations\":[\"insert 5\",\"insert 5\",\"query 1\"]}",
+      "expectedStdout": "5"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,43 @@
+{
+  "id": 0,
+  "slug": "delete-characters-to-make-fancy-string",
+  "title": "Delete Characters to Make Fancy String",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "String"
+  ],
+  "statementMd": "A **fancy string** is a string where no **three** **consecutive** characters are equal.\n\nGiven a string `s`, delete the **minimum** possible number of characters from `s` to make it **fancy**.\n\nReturn *the final string after the deletion*. It can be shown that the answer will always be **unique**.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** s = \"leeetcode\"\n**Output:** \"leetcode\"\n**Explanation:**\nRemove an 'e' from the first group of 'e's to create \"leetcode\".\nNo three consecutive characters are equal, so return \"leetcode\".\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** s = \"aaabaaaa\"\n**Output:** \"aabaa\"\n**Explanation:**\nRemove an 'a' from the first group of 'a's to create \"aabaaaa\".\nRemove two 'a's from the second group of 'a's to create \"aabaa\".\nNo three consecutive characters are equal, so return \"aabaa\".\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** s = \"aab\"\n**Output:** \"aab\"\n**Explanation:** No three consecutive characters are equal, so return \"aab\".\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= s.length <= 105`\n\n- `s` consists only of lowercase English letters.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "What's the optimal way to delete characters if three or more consecutive characters are equal?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "If three or more consecutive characters are equal, keep two of them and delete the rest."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "find-maximum-removals-from-source-string"
+  ],
+  "hasPythonJudge": false
+}

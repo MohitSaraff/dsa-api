@@ -1,0 +1,43 @@
+{
+  "id": 0,
+  "slug": "number-of-ships-in-a-rectangle",
+  "title": "Number of Ships in a Rectangle",
+  "difficulty": "Hard",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Divide and Conquer",
+    "Interactive"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Use divide and conquer technique."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Divide the query rectangle into 4 rectangles."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Use recursion to continue with the rectangles that has ships only."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

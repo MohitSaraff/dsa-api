@@ -1,0 +1,46 @@
+{
+  "id": 1134,
+  "slug": "maximum-score-from-grid-operations",
+  "title": "Maximum Score From Grid Operations",
+  "difficulty": "Hard",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Dynamic Programming",
+    "Matrix",
+    "Prefix Sum"
+  ],
+  "statementMd": "You are given a 2D matrix `grid` of size `n x n`. Initially, all cells of the grid are colored white. In one operation, you can select any cell of indices `(i, j)`, and color black all the cells of the `jth` column starting from the top row down to the `ith` row.\n\nThe grid score is the sum of all `grid[i][j]` such that cell `(i, j)` is white and it has a horizontally adjacent black cell.\n\nReturn the **maximum** score that can be achieved after some number of operations.\n\n \n\n**Example 1:**\n\n**Input:** grid = [[0,0,0,0,0],[0,0,3,0,0],[0,1,0,0,0],[5,0,0,3,0],[0,0,0,0,2]]\n\n**Output:** 11\n\n**Explanation:**\n\nIn the first operation, we color all cells in column 1 down to row 3, and in the second operation, we color all cells in column 4 down to the last row. The score of the resulting grid is `grid[3][0] + grid[1][2] + grid[3][3]` which is equal to 11.\n\n**Example 2:**\n\n**Input:** grid = [[10,9,0,0,15],[7,1,0,8,0],[5,20,0,11,0],[0,0,0,1,2],[8,12,1,10,3]]\n\n**Output:** 94\n\n**Explanation:**\n\nWe perform operations on 1, 2, and 3 down to rows 1, 4, and 0, respectively. The score of the resulting grid is `grid[0][0] + grid[1][0] + grid[2][1] + grid[4][1] + grid[1][3] + grid[2][3] + grid[3][3] + grid[4][3] + grid[0][4]` which is equal to 94.\n\n \n\n**Constraints:**\n\n- `1 <= n == grid.length <= 100`\n\n- `n == grid[i].length`\n\n- `0 <= grid[i][j] <= 109`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Use dynamic programming."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Solve the problem in O(N^4) using a 3-states dp."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Let `dp[i][lastHeight][beforeLastHeight]` denote the maximum score if the grid was limited to column `i`, and the height of column `i - 1` is `lastHeight` and the height of column `i - 2` is `beforeLastHeight`."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "maximum-difference-score-in-a-grid"
+  ],
+  "hasPythonJudge": false
+}

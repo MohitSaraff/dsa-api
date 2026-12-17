@@ -1,0 +1,69 @@
+{
+  "id": 0,
+  "slug": "encode-and-decode-tinyurl",
+  "title": "Encode and Decode TinyURL",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Hash Table",
+    "String",
+    "Design",
+    "Hash Function"
+  ],
+  "statementMd": "Note: This is a companion problem to the System Design problem: Design TinyURL.\n\nTinyURL is a URL shortening service where you enter a URL such as `https://leetcode.com/problems/design-tinyurl` and it returns a short URL such as `http://tinyurl.com/4e9iAk`. Design a class to encode a URL and decode a tiny URL.\n\nThere is no restriction on how your encode/decode algorithm should work. You just need to ensure that a URL can be encoded to a tiny URL and the tiny URL can be decoded to the original URL.\n\nImplement the `Solution` class:\n\n- `Solution()` Initializes the object of the system.\n\n- `String encode(String longUrl)` Returns a tiny URL for the given `longUrl`.\n\n- `String decode(String shortUrl)` Returns the original long URL for the given `shortUrl`. It is guaranteed that the given `shortUrl` was encoded by the same object.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** url = \"https://leetcode.com/problems/design-tinyurl\"\n**Output:** \"https://leetcode.com/problems/design-tinyurl\"\n\n**Explanation:**\nSolution obj = new Solution();\nstring tiny = obj.encode(url); // returns the encoded tiny url.\nstring ans = obj.decode(tiny); // returns the original url after decoding it.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= url.length <= 104`\n\n- `url` is guranteed to be a valid URL.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Codec:\n  alphabets = string.ascii_letters + '0123456789'\n  urlToCode = {}\n  codeToUrl = {}\n\n  def encode(self, longUrl: str) -> str:\n    while longUrl not in self.urlToCode:\n      code = ''.join(random.choice(self.alphabets) for _ in range(6))\n      if code not in self.codeToUrl:\n        self.codeToUrl[code] = longUrl\n        self.urlToCode[longUrl] = code\n    return 'http://tinyurl.com/' + self.urlToCode[longUrl]\n\n  def decode(self, shortUrl: str) -> str:\n    return self.codeToUrl[shortUrl[-6:]]",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "public class Codec {\n  public String encode(String longUrl) {\n    while (!urlToCode.containsKey(longUrl)) {\n      StringBuilder sb = new StringBuilder();\n      for (int i = 0; i < 6; ++i) {\n        final char nextChar = alphabets.charAt(rand.nextInt(alphabets.length()));\n        sb.append(nextChar);\n      }\n      final String code = sb.toString();\n      if (!codeToUrl.containsKey(code)) {\n        codeToUrl.put(code, longUrl);\n        urlToCode.put(longUrl, code);\n        return \"http://tinyurl.com/\" + code;\n      }\n    }\n\n    throw new IllegalArgumentException();\n  }\n\n  public String decode(String shortUrl) {\n    return codeToUrl.get(shortUrl.substring(19));\n  }\n\n  private static final String alphabets =\n      \"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789\";\n  private Map<String, String> urlToCode = new HashMap<>();\n  private Map<String, String> codeToUrl = new HashMap<>();\n  private Random rand = new Random();\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  string encode(string longUrl) {\n    while (!urlToCode.count(longUrl)) {\n      string code;\n      for (int i = 0; i < 6; ++i)\n        code += alphabets[rand() % alphabets.size()];\n      if (!codeToUrl.count(code)) {\n        codeToUrl[code] = longUrl;\n        urlToCode[longUrl] = code;\n        return \"http://tinyurl.com/\" + code;\n      }\n    }\n\n    throw;\n  }\n\n  string decode(string shortUrl) {\n    return codeToUrl[shortUrl.substr(19)];\n  }\n\n private:\n  const string alphabets =\n      \"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789\";\n  unordered_map<string, string> urlToCode;\n  unordered_map<string, string> codeToUrl;\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

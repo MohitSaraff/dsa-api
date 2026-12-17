@@ -1,0 +1,44 @@
+{
+  "id": 0,
+  "slug": "maximize-profit-from-task-assignment",
+  "title": "Maximize Profit from Task Assignment",
+  "difficulty": "Medium",
+  "pattern": "heap-priority-queue",
+  "topics": [
+    "Array",
+    "Greedy",
+    "Sorting",
+    "Heap (Priority Queue)"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Use a hashmap to group the tasks by their required skill level `tasks[i][0]`"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "For each worker, assign the highest profit task from the hashmap that matches their exact skill requirement"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Assign the task with the maximum profit among the unassigned tasks to the extra worker"
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

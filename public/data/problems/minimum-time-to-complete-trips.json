@@ -1,0 +1,50 @@
+{
+  "id": 0,
+  "slug": "minimum-time-to-complete-trips",
+  "title": "Minimum Time to Complete Trips",
+  "difficulty": "Medium",
+  "pattern": "binary-search",
+  "topics": [
+    "Array",
+    "Binary Search"
+  ],
+  "statementMd": "You are given an array `time` where `time[i]` denotes the time taken by the `ith` bus to complete **one trip**.\n\nEach bus can make multiple trips **successively**; that is, the next trip can start **immediately after** completing the current trip. Also, each bus operates **independently**; that is, the trips of one bus do not influence the trips of any other bus.\n\nYou are also given an integer `totalTrips`, which denotes the number of trips all buses should make **in total**. Return *the **minimum time** required for all buses to complete **at least** *`totalTrips`* trips*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** time = [1,2,3], totalTrips = 5\n**Output:** 3\n**Explanation:**\n- At time t = 1, the number of trips completed by each bus are [1,0,0].\n  The total number of trips completed is 1 + 0 + 0 = 1.\n- At time t = 2, the number of trips completed by each bus are [2,1,0].\n  The total number of trips completed is 2 + 1 + 0 = 3.\n- At time t = 3, the number of trips completed by each bus are [3,1,1].\n  The total number of trips completed is 3 + 1 + 1 = 5.\nSo the minimum time needed for all buses to complete at least 5 trips is 3.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** time = [2], totalTrips = 1\n**Output:** 2\n**Explanation:**\nThere is only one bus, and it will complete its first trip at t = 2.\nSo the minimum time needed to complete 1 trip is 2.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= time.length <= 105`\n\n- `1 <= time[i], totalTrips <= 107`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "For a given amount of time, how can we count the total number of trips completed by all buses within that time?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Consider using binary search."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "maximum-candies-allocated-to-k-children",
+    "minimum-speed-to-arrive-on-time",
+    "minimized-maximum-of-products-distributed-to-any-store",
+    "maximum-running-time-of-n-computers",
+    "maximum-number-of-robots-within-budget",
+    "minimize-maximum-of-array",
+    "minimum-amount-of-damage-dealt-to-bob"
+  ],
+  "hasPythonJudge": false
+}

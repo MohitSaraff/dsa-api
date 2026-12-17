@@ -1,0 +1,68 @@
+{
+  "id": 703,
+  "slug": "optimal-division",
+  "title": "Optimal Division",
+  "difficulty": "Medium",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Math",
+    "Dynamic Programming"
+  ],
+  "statementMd": "You are given an integer array `nums`. The adjacent integers in `nums` will perform the float division.\n\n- For example, for `nums = [2,3,4]`, we will evaluate the expression `\"2/3/4\"`.\n\nHowever, you can add any number of parenthesis at any position to change the priority of operations. You want to add these parentheses such the value of the expression after the evaluation is maximum.\n\nReturn *the corresponding expression that has the maximum value in string format*.\n\n**Note:** your expression should not contain redundant parenthesis.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** nums = [1000,100,10,2]\n**Output:** \"1000/(100/10/2)\"\n**Explanation:** 1000/(100/10/2) = 1000/((100/10)/2) = 200\nHowever, the bold parenthesis in \"1000/(**(**100/10**)**/2)\" are redundant since they do not influence the operation priority.\nSo you should return \"1000/(100/10/2)\".\nOther cases:\n1000/(100/10)/2 = 50\n1000/(100/(10/2)) = 50\n1000/100/10/2 = 0.5\n1000/100/(10/2) = 2\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** nums = [2,3,4]\n**Output:** \"2/(3/4)\"\n**Explanation:** (2/(3/4)) = 8/3 = 2.667\nIt can be shown that after trying all possibilities, we cannot get an expression with evaluation greater than 2.667\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= nums.length <= 10`\n\n- `2 <= nums[i] <= 1000`\n\n- There is only one optimal division for the given input.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a dynamic programming to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n  def optimalDivision(self, nums: List[int]) -> str:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def optimalDivision(self, nums: List[int]) -> str:\n    ans = str(nums[0])\n\n    if len(nums) == 1:\n      return ans\n    if len(nums) == 2:\n      return ans + '/' + str(nums[1])\n\n    ans += '/(' + str(nums[1])\n    for i in range(2, len(nums)):\n      ans += '/' + str(nums[i])\n    ans += ')'\n    return ans",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public String optimalDivision(int[] nums) {\n    StringBuilder sb = new StringBuilder(String.valueOf(nums[0]));\n\n    if (nums.length == 1)\n      return sb.toString();\n    if (nums.length == 2)\n      return sb.append('/').append(nums[1]).toString();\n\n    sb.append(\"/(\").append(nums[1]);\n    for (int i = 2; i < nums.length; ++i)\n      sb.append('/').append(nums[i]);\n    sb.append(')');\n    return sb.toString();\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  string optimalDivision(vector<int>& nums) {\n    string ans = to_string(nums[0]);\n\n    if (nums.size() == 1)\n      return ans;\n    if (nums.size() == 2)\n      return ans + \"/\" + to_string(nums[1]);\n\n    ans += \"/(\" + to_string(nums[1]);\n    for (int i = 2; i < nums.size(); ++i)\n      ans += \"/\" + to_string(nums[i]);\n    ans += \")\";\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

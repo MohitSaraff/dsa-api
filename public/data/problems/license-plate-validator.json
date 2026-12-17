@@ -1,0 +1,194 @@
+{
+  "id": 363,
+  "slug": "license-plate-validator",
+  "title": "License Plate Validator",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "dataset",
+    "strings"
+  ],
+  "statementMd": "Given a string, determine if it is a valid license plate. A valid license plate consists of exactly 3 uppercase letters followed by exactly 4 digits.",
+  "constraintsMd": "- license_plate consists of uppercase letters, lowercase letters, and digits.\n- 1 ≤ license_plate.length ≤ 10",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, license_plate: str) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"license_plate\":\"ABC1234\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"license_plate\":\"XYZ9012\"}",
+      "expectedStdout": "1"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"license_plate\":\"ABC123\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"license_plate\":\"1234\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"license_plate\":\"ABCDE1234\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"license_plate\":\"ABC12345\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"license_plate\":\"AB1234\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"license_plate\":\"ABCd1234\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"license_plate\":\"DEF5678\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"license_plate\":\"123\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"license_plate\":\"XYZ0000\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"license_plate\":\"LLL1111\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"license_plate\":\"123ABC\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"license_plate\":\"ABCDE12\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"license_plate\":\"ABC123a\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"license_plate\":\"XYZ9999\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 16,
+      "stdin": "{\"license_plate\":\"LLL2222\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"license_plate\":\"XYZ1111\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 18,
+      "stdin": "{\"license_plate\":\"ABC12344\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 19,
+      "stdin": "{\"license_plate\":\"ABC1234A\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 20,
+      "stdin": "{\"license_plate\":\"LLL00000\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"license_plate\":\"XYZ\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 22,
+      "stdin": "{\"license_plate\":\"AAA0000\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 23,
+      "stdin": "{\"license_plate\":\"ZZZ9999\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 24,
+      "stdin": "{\"license_plate\":\"ABC\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 25,
+      "stdin": "{\"license_plate\":\"12345\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 26,
+      "stdin": "{\"license_plate\":\"abcdefghi\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 27,
+      "stdin": "{\"license_plate\":\"ABCDEFGHIJ\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 28,
+      "stdin": "{\"license_plate\":\"1234567890\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 29,
+      "stdin": "{\"license_plate\":\"LLL11111\"}",
+      "expectedStdout": "0"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

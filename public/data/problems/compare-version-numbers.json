@@ -1,0 +1,67 @@
+{
+  "id": 0,
+  "slug": "compare-version-numbers",
+  "title": "Compare Version Numbers",
+  "difficulty": "Medium",
+  "pattern": "two-pointers",
+  "topics": [
+    "Two Pointers",
+    "String"
+  ],
+  "statementMd": "Given two **version strings**, `version1` and `version2`, compare them. A version string consists of **revisions** separated by dots `'.'`. The **value of the revision** is its **integer conversion** ignoring leading zeros.\n\nTo compare version strings, compare their revision values in **left-to-right order**. If one of the version strings has fewer revisions, treat the missing revision values as `0`.\n\nReturn the following:\n\n- If `version1 < version2`, return -1.\n\n- If `version1 > version2`, return 1.\n\n- Otherwise, return 0.\n\n \n\n**Example 1:**\n\n**Input:** version1 = \"1.2\", version2 = \"1.10\"\n\n**Output:** -1\n\n**Explanation:**\n\nversion1's second revision is \"2\" and version2's second revision is \"10\": 2 < 10, so version1 < version2.\n\n**Example 2:**\n\n**Input:** version1 = \"1.01\", version2 = \"1.001\"\n\n**Output:** 0\n\n**Explanation:**\n\nIgnoring leading zeroes, both \"01\" and \"001\" represent the same integer \"1\".\n\n**Example 3:**\n\n**Input:** version1 = \"1.0\", version2 = \"1.0.0.0\"\n\n**Output:** 0\n\n**Explanation:**\n\nversion1 has less revisions, which means every missing revision are treated as \"0\".\n\n \n\n**Constraints:**\n\n- `1 <= version1.length, version2.length <= 500`\n\n- `version1` and `version2` only contain digits and `'.'`.\n\n- `version1` and `version2` **are valid version numbers**.\n\n- All the given revisions in `version1` and `version2` can be stored in a **32-bit integer**.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "You can use two pointers for each version string to traverse them together while comparing the corresponding segments."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Utilize the substring method to extract each version segment delimited by '.'. Ensure you're extracting the segments correctly by adjusting the start and end indices accordingly."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def compareVersion(self, version1: str, version2: str) -> int:\n    levels1 = version1.split('.')\n    levels2 = version2.split('.')\n    length = max(len(levels1), len(levels2))\n\n    for i in range(length):\n      v1 = int(levels1[i]) if i < len(levels1) else 0\n      v2 = int(levels2[i]) if i < len(levels2) else 0\n      if v1 < v2:\n        return -1\n      if v1 > v2:\n        return 1\n\n    return 0",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int compareVersion(String version1, String version2) {\n    final String[] levels1 = version1.split(\"\\\\.\");\n    final String[] levels2 = version2.split(\"\\\\.\");\n    final int length = Math.max(levels1.length, levels2.length);\n\n    for (int i = 0; i < length; ++i) {\n      final Integer v1 = i < levels1.length ? Integer.parseInt(levels1[i]) : 0;\n      final Integer v2 = i < levels2.length ? Integer.parseInt(levels2[i]) : 0;\n      final int compare = v1.compareTo(v2);\n      if (compare != 0)\n        return compare;\n    }\n\n    return 0;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int compareVersion(string version1, string version2) {\n    istringstream iss1(version1);\n    istringstream iss2(version2);\n    int v1;\n    int v2;\n    char dotChar;\n\n    while (bool(iss1 >> v1) + bool(iss2 >> v2)) {\n      if (v1 < v2)\n        return -1;\n      if (v1 > v2)\n        return 1;\n      iss1 >> dotChar;\n      iss2 >> dotChar;\n      v1 = 0;\n      v2 = 0;\n    }\n\n    return 0;\n  };\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

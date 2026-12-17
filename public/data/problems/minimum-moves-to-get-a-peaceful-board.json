@@ -1,0 +1,47 @@
+{
+  "id": 0,
+  "slug": "minimum-moves-to-get-a-peaceful-board",
+  "title": "Minimum Moves to Get a Peaceful Board",
+  "difficulty": "Medium",
+  "pattern": "greedy",
+  "topics": [
+    "Array",
+    "Greedy",
+    "Sorting",
+    "Counting Sort"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Think of a greedy method."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "First, distribute the rooks in individual rows."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "You can do this by sorting all rooks by their rows. Then assign the first one to the first row, the second one to the second row, and so on."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "transform-to-chessboard",
+    "most-stones-removed-with-same-row-or-column"
+  ],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,45 @@
+{
+  "id": 0,
+  "slug": "minimum-operations-to-make-columns-strictly-increasing",
+  "title": "Minimum Operations to Make Columns Strictly Increasing",
+  "difficulty": "Easy",
+  "pattern": "greedy",
+  "topics": [
+    "Array",
+    "Greedy",
+    "Matrix"
+  ],
+  "statementMd": "You are given a `m x n` matrix `grid` consisting of **non-negative** integers.\n\nIn one operation, you can increment the value of any `grid[i][j]` by 1.\n\nReturn the **minimum** number of operations needed to make all columns of `grid` **strictly increasing**.\n\n \n\n**Example 1:**\n\n**Input:** grid = [[3,2],[1,3],[3,4],[0,1]]\n\n**Output:** 15\n\n**Explanation:**\n\n- To make the `0th` column strictly increasing, we can apply 3 operations on `grid[1][0]`, 2 operations on `grid[2][0]`, and 6 operations on `grid[3][0]`.\n\n- To make the `1st` column strictly increasing, we can apply 4 operations on `grid[3][1]`.\n\n**Example 2:**\n\n**Input:** grid = [[3,2,1],[2,1,0],[1,2,3]]\n\n**Output:** 12\n\n**Explanation:**\n\n- To make the `0th` column strictly increasing, we can apply 2 operations on `grid[1][0]`, and 4 operations on `grid[2][0]`.\n\n- To make the `1st` column strictly increasing, we can apply 2 operations on `grid[1][1]`, and 2 operations on `grid[2][1]`.\n\n- To make the `2nd` column strictly increasing, we can apply 2 operations on `grid[1][2]`.\n\n \n\n**Constraints:**\n\n- `m == grid.length`\n\n- `n == grid[i].length`\n\n- `1 <= m, n <= 50`\n\n- `0 <= grid[i][j] < 2500`\n\n \n\n```\n\n \n```",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "`grid[i + 1][j]` must be at least equal to grid[i][j] + 1."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Iterate on `i` in increasing order, and set grid[i + 1][j] = max(grid[i][j]+1, grid[i + 1][j])."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "minimum-operations-to-make-the-array-increasing"
+  ],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,42 @@
+{
+  "id": 0,
+  "slug": "string-transforms-into-another-string",
+  "title": "String Transforms Into Another String",
+  "difficulty": "Hard",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Hash Table",
+    "String"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Model the problem as a graph problem. Add an edge from one character to another if you need to convert between them."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "What if one character needs to be converted into more than one character?"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "There would be no solution. Thus, every node can have at most one outgoing edge."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

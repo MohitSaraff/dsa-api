@@ -1,0 +1,49 @@
+{
+  "id": 935,
+  "slug": "count-ways-to-build-rooms-in-an-ant-colony",
+  "title": "Count Ways to Build Rooms in an Ant Colony",
+  "difficulty": "Hard",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Math",
+    "Dynamic Programming",
+    "Tree",
+    "Graph",
+    "Topological Sort",
+    "Combinatorics"
+  ],
+  "statementMd": "You are an ant tasked with adding `n` new rooms numbered `0` to `n-1` to your colony. You are given the expansion plan as a **0-indexed** integer array of length `n`, `prevRoom`, where `prevRoom[i]` indicates that you must build room `prevRoom[i]` before building room `i`, and these two rooms must be connected **directly**. Room `0` is already built, so `prevRoom[0] = -1`. The expansion plan is given such that once all the rooms are built, every room will be reachable from room `0`.\n\n\r\n\r\nYou can only build **one room** at a time, and you can travel freely between rooms you have **already built** only if they are **connected**. You can choose to build **any room** as long as its **previous room** is already built.\n\n\r\n\r\nReturn *the **number of different orders** you can build all the rooms in*. Since the answer may be large, return it **modulo** `109 + 7`.\n\n\r\n\r\n \n\n\r\n**Example 1:**\n\n\r\n\r\n\n```\n\r\n**Input:** prevRoom = [-1,0,1]\r\n**Output:** 1\r\n**Explanation:** There is only one way to build the additional rooms: 0 &rarr; 1 &rarr; 2\r\n\n```\n\r\n\r\n**Example 2:**\n\n\r\n****\r\n\r\n\n```\n\r\n**Input:** prevRoom = [-1,0,0,1,2]\r\n**Output:** 6\r\n**Explanation:\r\n**The 6 ways are:\r\n0 &rarr; 1 &rarr; 3 &rarr; 2 &rarr; 4\r\n0 &rarr; 2 &rarr; 4 &rarr; 1 &rarr; 3\r\n0 &rarr; 1 &rarr; 2 &rarr; 3 &rarr; 4\r\n0 &rarr; 1 &rarr; 2 &rarr; 4 &rarr; 3\r\n0 &rarr; 2 &rarr; 1 &rarr; 3 &rarr; 4\r\n0 &rarr; 2 &rarr; 1 &rarr; 4 &rarr; 3\r\n\n```\n\r\n\r\n \n\n\r\n**Constraints:**\n\n\r\n\r\n\r\n\n- `n == prevRoom.length`\r\n\n- `2 <= n <= 105`\r\n\n- `prevRoom[0] == -1`\r\n\n- `0 <= prevRoom[i] < n` for all `1 <= i < n`\r\n\n- Every room is reachable from room `0` once all the rooms are built.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Use dynamic programming."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Let dp[i] be the number of ways to solve the problem for the subtree of node i."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Imagine you are trying to fill an array with the order of traversal, dp[i] equals the multiplications of the number of ways to distribute the subtrees of the children of i on the array using combinatorics, multiplied bu their dp values."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "count-anagrams",
+    "count-the-number-of-good-subsequences"
+  ],
+  "hasPythonJudge": false
+}

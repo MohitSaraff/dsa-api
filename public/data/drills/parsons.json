@@ -1,0 +1,39 @@
+[
+  {
+    "id": "par-1",
+    "problemSlug": "array-contains-duplicate",
+    "title": "Array Contains Duplicate",
+    "difficulty": "Easy",
+    "pattern": "arrays-hashing",
+    "language": "python",
+    "promptSummaryMd": "Reassemble the verified Python approach for Array Contains Duplicate.",
+    "blocks": [
+      {
+        "id": "b3",
+        "code": "    return 1\nseen.add(num)",
+        "indentLevel": 2
+      },
+      {
+        "id": "b4",
+        "code": "return 0",
+        "indentLevel": 1
+      },
+      {
+        "id": "b1",
+        "code": "def contains_duplicates(nums):\n    seen = set()",
+        "indentLevel": 0
+      },
+      {
+        "id": "b2",
+        "code": "for num in nums:\n    if num in seen:",
+        "indentLevel": 1
+      }
+    ],
+    "correctOrder": [
+      "b1",
+      "b2",
+      "b3",
+      "b4"
+    ]
+  }
+]

@@ -1,0 +1,221 @@
+{
+  "id": 354,
+  "slug": "valid-parentheses",
+  "title": "Valid Parentheses",
+  "difficulty": "Easy",
+  "pattern": "stack",
+  "topics": [
+    "String",
+    "Stack"
+  ],
+  "statementMd": "Given a string s containing just the characters '(', ')', '{', '}', '[' and ']', determine if the input string is valid.\n\nAn input string is valid if:\n\n1. Open brackets must be closed by the same type of brackets.\n2. Open brackets must be closed in the correct order.\n3. Every close bracket has a corresponding open bracket of the same type.\n\nReturn 1 if the string is valid, and 0 otherwise.",
+  "constraintsMd": "- s consists of parentheses only '()[]{}'.\n- 1 <= s.length <= 10^4",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Use a stack of characters."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "When you encounter an opening bracket, push it to the top of the stack."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "When you encounter a closing bracket, check if the top of the stack was the opening for it. If yes, pop it from the stack. Otherwise, return false."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, s: str) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"s\":\"({[]})\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"s\":\"(\"}",
+      "expectedStdout": "0"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"s\":\")\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"s\":\"({)}\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"s\":\"([)]\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"s\":\"{[()]}\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"s\":\"[()]{}\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"s\":\"()[]{}\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"s\":\"(())\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"s\":\"[]{}()\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"s\":\"({})\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"s\":\")(\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"s\":\"[({})]\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"s\":\"{[()]([)]}\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"s\":\"({})[]\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"s\":\"([)](\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 16,
+      "stdin": "{\"s\":\")()(\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"s\":\"[({})]({})\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 18,
+      "stdin": "{\"s\":\"{[()]}()[]\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 19,
+      "stdin": "{\"s\":\"((()))\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 20,
+      "stdin": "{\"s\":\"[()]{}({})\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"s\":\"){}(\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 22,
+      "stdin": "{\"s\":\"(())[]{}\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 23,
+      "stdin": "{\"s\":\"{[()]([)]}()\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 24,
+      "stdin": "{\"s\":\"(()){}[()]\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 25,
+      "stdin": "{\"s\":\")()[]{}\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 26,
+      "stdin": "{\"s\":\"{[()]()[()]}\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 27,
+      "stdin": "{\"s\":\"[()]([)]\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 28,
+      "stdin": "{\"s\":\"(()())[]{}\"}",
+      "expectedStdout": "1"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def isValid(self, s: str) -> bool:\n    stack = []\n\n    for c in s:\n      if c == '(':\n        stack.append(')')\n      elif c == '{':\n        stack.append('}')\n      elif c == '[':\n        stack.append(']')\n      elif not stack or stack.pop() != c:\n        return False\n\n    return not stack",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public boolean isValid(String s) {\n    Deque<Character> stack = new ArrayDeque<>();\n\n    for (final char c : s.toCharArray())\n      if (c == '(')\n        stack.push(')');\n      else if (c == '{')\n        stack.push('}');\n      else if (c == '[')\n        stack.push(']');\n      else if (stack.isEmpty() || stack.pop() != c)\n        return false;\n\n    return stack.isEmpty();\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  bool isValid(string s) {\n    stack<char> stack;\n\n    for (const char c : s)\n      if (c == '(')\n        stack.push(')');\n      else if (c == '{')\n        stack.push('}');\n      else if (c == '[')\n        stack.push(']');\n      else if (stack.empty() || pop(stack) != c)\n        return false;\n\n    return stack.empty();\n  }\n\n private:\n  int pop(stack<char>& stack) {\n    const int c = stack.top();\n    stack.pop();\n    return c;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "generate-parentheses",
+    "longest-valid-parentheses",
+    "remove-invalid-parentheses",
+    "check-if-word-is-valid-after-substitutions",
+    "check-if-a-parentheses-string-can-be-valid",
+    "move-pieces-to-obtain-a-string"
+  ],
+  "hasPythonJudge": true
+}

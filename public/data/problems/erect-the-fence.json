@@ -1,0 +1,71 @@
+{
+  "id": 0,
+  "slug": "erect-the-fence",
+  "title": "Erect the Fence",
+  "difficulty": "Hard",
+  "pattern": "math-geometry",
+  "topics": [
+    "Array",
+    "Math",
+    "Geometry"
+  ],
+  "statementMd": "You are given an array `trees` where `trees[i] = [xi, yi]` represents the location of a tree in the garden.\n\nFence the entire garden using the minimum length of rope, as it is expensive. The garden is well-fenced only if **all the trees are enclosed**.\n\nReturn *the coordinates of trees that are exactly located on the fence perimeter*. You may return the answer in **any order**.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** trees = [[1,1],[2,2],[2,0],[2,4],[3,3],[4,2]]\n**Output:** [[1,1],[2,0],[4,2],[3,3],[2,4]]\n**Explanation:** All the trees will be on the perimeter of the fence except the tree at [2, 2], which will be inside the fence.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** trees = [[1,2],[2,2],[4,2]]\n**Output:** [[4,2],[2,2],[1,2]]\n**Explanation:** The fence forms a line that passes through all the trees.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= trees.length <= 3000`\n\n- `trees[i].length == 2`\n\n- `0 <= xi, yi <= 100`\n\n- All the given positions are **unique**.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a math geometry to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def outerTrees(self, trees: List[List[int]]) -> List[List[int]]:\n    hull = []\n\n    trees.sort(key=lambda x: (x[0], x[1]))\n\n    def cross(p: List[int], q: List[int], r: List[int]) -> int:\n      return (q[1] - p[1]) * (r[0] - q[0]) - (q[0] - p[0]) * (r[1] - q[1])\n\n    # Build lower hull: left-to-right scan\n    for tree in trees:\n      while len(hull) > 1 and cross(hull[-1], hull[-2], tree) > 0:\n        hull.pop()\n      hull.append(tuple(tree))\n    hull.pop()\n\n    # Build upper hull: right-to-left scan\n    for tree in reversed(trees):\n      while len(hull) > 1 and cross(hull[-1], hull[-2], tree) > 0:\n        hull.pop()\n      hull.append(tuple(tree))\n\n    # Remove redundant elements from the stack\n    return list(set(hull))",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "// Monotone Chain\nclass Solution {\n  public int[][] outerTrees(int[][] trees) {\n    Stack<int[]> hull = new Stack<>();\n\n    Arrays.sort(trees, (a, b) -> a[0] == b[0] ? a[1] - b[1] : a[0] - b[0]);\n\n    // Build lower hull: left-to-right scan\n    for (int[] tree : trees) {\n      while (hull.size() > 1 && cross(hull.peek(), hull.get(hull.size() - 2), tree) > 0)\n        hull.pop();\n      hull.push(tree);\n    }\n    hull.pop();\n\n    // Build upper hull: right-to-left scan\n    for (int i = trees.length - 1; i >= 0; --i) {\n      while (hull.size() > 1 && cross(hull.peek(), hull.get(hull.size() - 2), trees[i]) > 0)\n        hull.pop();\n      hull.push(trees[i]);\n    }\n\n    // Remove redundant elements from the stack\n    HashSet<int[]> unique = new HashSet<>(hull);\n    return unique.toArray(new int[unique.size()][]);\n  }\n\n  private int cross(int[] p, int[] q, int[] r) {\n    return (q[1] - p[1]) * (r[0] - q[0]) - (q[0] - p[0]) * (r[1] - q[1]);\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "// Monotone Chain\nclass Solution {\n public:\n  vector<vector<int>> outerTrees(vector<vector<int>>& trees) {\n    vector<vector<int>> hull;\n\n    sort(begin(trees), end(trees), [](const auto& a, const auto& b) {\n      return a[0] == b[0] ? a[1] < b[1] : a[0] < b[0];\n    });\n\n    // Build lower hull: left-to-right scan\n    for (const auto& tree : trees) {\n      while (hull.size() > 1 &&\n             cross(hull.back(), hull[hull.size() - 2], tree) > 0)\n        hull.pop_back();\n      hull.push_back(tree);\n    }\n    hull.pop_back();\n\n    // Build upper hull: right-to-left scan\n    for (int i = trees.size() - 1; i >= 0; --i) {\n      while (hull.size() > 1 &&\n             cross(hull.back(), hull[hull.size() - 2], trees[i]) > 0)\n        hull.pop_back();\n      hull.push_back(trees[i]);\n    }\n\n    // Remove redundant elements from the stack\n    sort(begin(hull), end(hull), [](const auto& a, const auto& b) {\n      return a[0] == b[0] ? a[1] < b[1] : a[0] < b[0];\n    });\n    hull.erase(\n        unique(begin(hull), end(hull),\n               [](const auto& a,\n                  const auto& b) { return a[0] == b[0] && a[1] == b[1]; }),\n        end(hull));\n    return hull;\n  }\n\n private:\n  int cross(const vector<int>& p, const vector<int>& q, const vector<int>& r) {\n    return (q[1] - p[1]) * (r[0] - q[0]) - (q[0] - p[0]) * (r[1] - q[1]);\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "erect-the-fence-ii",
+    "sort-the-students-by-their-kth-score"
+  ],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,44 @@
+{
+  "id": 0,
+  "slug": "longest-word-with-all-prefixes",
+  "title": "Longest Word With All Prefixes",
+  "difficulty": "Medium",
+  "pattern": "tries",
+  "topics": [
+    "Depth-First Search",
+    "Trie"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Add all the words to a trie."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Check the longest path where all the nodes are words."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "longest-word-in-dictionary"
+  ],
+  "hasPythonJudge": false
+}

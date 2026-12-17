@@ -1,0 +1,42 @@
+{
+  "id": 0,
+  "slug": "divide-array-into-increasing-sequences",
+  "title": "Divide Array Into Increasing Sequences",
+  "difficulty": "Hard",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Counting"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Think in the frequency of the numbers and how this affects the number of sequences needed."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "What is the minimum number of sequences we need to form? Considering frequency of the numbers."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Think about the least number of sequences to maximize the lengths."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

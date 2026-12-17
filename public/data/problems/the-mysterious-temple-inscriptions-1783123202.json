@@ -1,0 +1,200 @@
+{
+  "id": 503,
+  "slug": "the-mysterious-temple-inscriptions-1783123202",
+  "title": "The Mysterious Temple Inscriptions",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [],
+  "statementMd": "In the heart of a mysterious temple, archaeologists have discovered a series of ancient inscriptions. Each inscription is a string consisting of only two distinct characters: `A` and `B`. The temple has `n` inscriptions, and for each inscription, the archaeologists want to find the minimum number of operations required to make all characters in the string the same. An operation is defined as changing a single character from `A` to `B` or vice versa.\n   Given a list of `n` inscriptions, where each inscription is a string of `A`s and `B`s, find the total minimum number of operations required to make all characters in each inscription the same.\n   **Constraints:**\n   - `1 <= n <= 100`\n   - `1 <= length of each inscription <= 100`\n   **Example:**\n   If the inscriptions are `['AB', 'AAA', 'BBB']`, the minimum number of operations required for each inscription is `[1, 0, 0]`, so the total minimum number of operations is `1`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, inscriptions: List[str]) -> int:\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 1,
+      "stdin": "{\"inscriptions\":[\"AB\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 2,
+      "stdin": "{\"inscriptions\":[\"AAA\"]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"inscriptions\":[\"BBB\"]}",
+      "expectedStdout": "0"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 4,
+      "stdin": "{\"inscriptions\":[\"AB\",\"AAA\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"inscriptions\":[\"AB\",\"BBB\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"inscriptions\":[\"AAA\",\"BBB\"]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"inscriptions\":[\"A\",\"B\"]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"inscriptions\":[\"A\",\"AA\"]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"inscriptions\":[\"B\",\"BB\"]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"inscriptions\":[\"ABAB\",\"ABABAB\"]}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"inscriptions\":[\"AAAA\",\"BBBB\"]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"inscriptions\":[\"AB\",\"AB\",\"AB\"]}",
+      "expectedStdout": "3"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"inscriptions\":[\"A\",\"B\",\"A\",\"B\"]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"inscriptions\":[\"ABABABABAB\",\"BABABABABA\"]}",
+      "expectedStdout": "10"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"inscriptions\":[\"A\",\"B\",\"AB\",\"BA\"]}",
+      "expectedStdout": "2"
+    },
+    {
+      "order": 16,
+      "stdin": "{\"inscriptions\":[\"AAA\",\"BBB\",\"AB\",\"BA\"]}",
+      "expectedStdout": "2"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"inscriptions\":[\"ABABABAB\",\"BABABABA\"]}",
+      "expectedStdout": "8"
+    },
+    {
+      "order": 18,
+      "stdin": "{\"inscriptions\":[\"ABABABABABABAB\",\"BABABABABABABAB\"]}",
+      "expectedStdout": "14"
+    },
+    {
+      "order": 19,
+      "stdin": "{\"inscriptions\":[\"AB\",\"AB\",\"AB\",\"AB\",\"AB\",\"AB\",\"AB\",\"AB\",\"AB\",\"AB\"]}",
+      "expectedStdout": "10"
+    },
+    {
+      "order": 20,
+      "stdin": "{\"inscriptions\":[\"A\",\"B\",\"A\",\"B\",\"A\",\"B\",\"A\",\"B\",\"A\",\"B\"]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"inscriptions\":[\"ABABABABABABABABABAB\",\"BABABABABABABABABABA\"]}",
+      "expectedStdout": "20"
+    },
+    {
+      "order": 22,
+      "stdin": "{\"inscriptions\":[\"ABABABABAB\",\"BABABABABA\",\"ABABABABAB\",\"BABABABABA\"]}",
+      "expectedStdout": "20"
+    },
+    {
+      "order": 23,
+      "stdin": "{\"inscriptions\":[\"A\",\"B\",\"A\",\"B\",\"A\",\"B\",\"A\",\"B\",\"A\",\"B\",\"A\",\"B\",\"A\",\"B\",\"A\",\"B\"]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 24,
+      "stdin": "{\"inscriptions\":[\"AB\",\"AB\",\"AB\",\"AB\",\"AB\",\"AB\",\"AB\",\"AB\",\"AB\",\"AB\",\"AB\",\"AB\",\"AB\",\"AB\",\"AB\",\"AB\"]}",
+      "expectedStdout": "16"
+    },
+    {
+      "order": 25,
+      "stdin": "{\"inscriptions\":[\"ABABABABABABABABABABAB\",\"BABABABABABABABABABABAB\"]}",
+      "expectedStdout": "22"
+    },
+    {
+      "order": 26,
+      "stdin": "{\"inscriptions\":[\"ABABABABABABABABABABABABAB\",\"BABABABABABABABABABABABABAB\"]}",
+      "expectedStdout": "26"
+    },
+    {
+      "order": 27,
+      "stdin": "{\"inscriptions\":[\"ABABABABABABABABABABABABABAB\",\"BABABABABABABABABABABABABABAB\"]}",
+      "expectedStdout": "28"
+    },
+    {
+      "order": 28,
+      "stdin": "{\"inscriptions\":[\"ABABABABABABABABABABABABABABAB\",\"BABABABABABABABABABABABABABABAB\"]}",
+      "expectedStdout": "30"
+    },
+    {
+      "order": 29,
+      "stdin": "{\"inscriptions\":[\"A\",\"B\",\"A\",\"B\",\"A\",\"B\",\"A\",\"B\",\"A\",\"B\",\"A\",\"B\",\"A\",\"B\",\"A\",\"B\",\"A\",\"B\",\"A\",\"B\"]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 30,
+      "stdin": "{\"inscriptions\":[\"AB\",\"AB\",\"AB\",\"AB\",\"AB\",\"AB\",\"AB\",\"AB\",\"AB\",\"AB\",\"AB\",\"AB\",\"AB\",\"AB\",\"AB\",\"AB\",\"AB\",\"AB\",\"AB\",\"AB\"]}",
+      "expectedStdout": "20"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Optimal Solution",
+      "language": "python",
+      "code": "class Solution:\n    def solve(self, inscriptions: List[str]) -> int:\n        total_operations = 0\n        for inscription in inscriptions:\n            count_a = inscription.count('A')\n            count_b = inscription.count('B')\n            total_operations += min(count_a, count_b)\n        return total_operations",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": true
+}

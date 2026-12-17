@@ -1,0 +1,45 @@
+{
+  "id": 0,
+  "slug": "minimum-adjacent-swaps-to-reach-the-kth-smallest-number",
+  "title": "Minimum Adjacent Swaps to Reach the Kth Smallest Number",
+  "difficulty": "Medium",
+  "pattern": "two-pointers",
+  "topics": [
+    "Two Pointers",
+    "String",
+    "Greedy"
+  ],
+  "statementMd": "You are given a string `num`, representing a large integer, and an integer `k`.\n\nWe call some integer **wonderful** if it is a **permutation** of the digits in `num` and is **greater in value** than `num`. There can be many wonderful integers. However, we only care about the **smallest-valued** ones.\n\n- For example, when `num = \"5489355142\"`:\n\n- The 1st smallest wonderful integer is `\"5489355214\"`.\n\n- The 2nd smallest wonderful integer is `\"5489355241\"`.\n\n- The 3rd smallest wonderful integer is `\"5489355412\"`.\n\n- The 4th smallest wonderful integer is `\"5489355421\"`.\n\nReturn *the **minimum number of adjacent digit swaps** that needs to be applied to *`num`* to reach the *`kth`*** smallest wonderful** integer*.\n\nThe tests are generated in such a way that `kth` smallest wonderful integer exists.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** num = \"5489355142\", k = 4\n**Output:** 2\n**Explanation:** The 4th smallest wonderful number is \"5489355421\". To get this number:\n- Swap index 7 with index 8: \"5489355142\" -> \"5489355412\"\n- Swap index 8 with index 9: \"5489355412\" -> \"5489355421\"\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** num = \"11112\", k = 4\n**Output:** 4\n**Explanation:** The 4th smallest wonderful number is \"21111\". To get this number:\n- Swap index 3 with index 4: \"11112\" -> \"11121\"\n- Swap index 2 with index 3: \"11121\" -> \"11211\"\n- Swap index 1 with index 2: \"11211\" -> \"12111\"\n- Swap index 0 with index 1: \"12111\" -> \"21111\"\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** num = \"00123\", k = 1\n**Output:** 1\n**Explanation:** The 1st smallest wonderful number is \"00132\". To get this number:\n- Swap index 3 with index 4: \"00123\" -> \"00132\"\n\n```\n\n \n\n**Constraints:**\n\n- `2 <= num.length <= 1000`\n\n- `1 <= k <= 1000`\n\n- `num` only consists of digits.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Find the next permutation of the given string k times."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Try to move each element to its correct position and calculate the number of steps."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "next-permutation"
+  ],
+  "hasPythonJudge": false
+}

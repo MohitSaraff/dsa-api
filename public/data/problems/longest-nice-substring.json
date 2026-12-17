@@ -1,0 +1,47 @@
+{
+  "id": 0,
+  "slug": "longest-nice-substring",
+  "title": "Longest Nice Substring",
+  "difficulty": "Easy",
+  "pattern": "sliding-window",
+  "topics": [
+    "Hash Table",
+    "String",
+    "Divide and Conquer",
+    "Bit Manipulation",
+    "Sliding Window"
+  ],
+  "statementMd": "A string `s` is **nice** if, for every letter of the alphabet that `s` contains, it appears **both** in uppercase and lowercase. For example, `\"abABB\"` is nice because `'A'` and `'a'` appear, and `'B'` and `'b'` appear. However, `\"abA\"` is not because `'b'` appears, but `'B'` does not.\n\nGiven a string `s`, return *the longest **substring** of `s` that is **nice**. If there are multiple, return the substring of the **earliest** occurrence. If there are none, return an empty string*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** s = \"YazaAay\"\n**Output:** \"aAa\"\n**Explanation: **\"aAa\" is a nice string because 'A/a' is the only letter of the alphabet in s, and both 'A' and 'a' appear.\n\"aAa\" is the longest nice substring.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** s = \"Bb\"\n**Output:** \"Bb\"\n**Explanation:** \"Bb\" is a nice string because both 'B' and 'b' appear. The whole string is a substring.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** s = \"c\"\n**Output:** \"\"\n**Explanation:** There are no nice substrings.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= s.length <= 100`\n\n- `s` consists of uppercase and lowercase English letters.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Brute force and check each substring to see if it is nice."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a sliding window to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "number-of-good-paths"
+  ],
+  "hasPythonJudge": false
+}

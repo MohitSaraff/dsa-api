@@ -1,0 +1,68 @@
+{
+  "id": 0,
+  "slug": "reorder-data-in-log-files",
+  "title": "Reorder Data in Log Files",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "String",
+    "Sorting"
+  ],
+  "statementMd": "You are given an array of `logs`. Each log is a space-delimited string of words, where the first word is the **identifier**.\n\nThere are two types of logs:\n\n- **Letter-logs**: All words (except the identifier) consist of lowercase English letters.\n\n- **Digit-logs**: All words (except the identifier) consist of digits.\n\nReorder these logs so that:\n\n- The **letter-logs** come before all **digit-logs**.\n\n- The **letter-logs** are sorted lexicographically by their contents. If their contents are the same, then sort them lexicographically by their identifiers.\n\n- The **digit-logs** maintain their relative ordering.\n\nReturn *the final order of the logs*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** logs = [\"dig1 8 1 5 1\",\"let1 art can\",\"dig2 3 6\",\"let2 own kit dig\",\"let3 art zero\"]\n**Output:** [\"let1 art can\",\"let3 art zero\",\"let2 own kit dig\",\"dig1 8 1 5 1\",\"dig2 3 6\"]\n**Explanation:**\nThe letter-log contents are all different, so their ordering is \"art can\", \"art zero\", \"own kit dig\".\nThe digit-logs have a relative order of \"dig1 8 1 5 1\", \"dig2 3 6\".\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** logs = [\"a1 9 2 3 1\",\"g1 act car\",\"zo4 4 7\",\"ab1 off key dog\",\"a8 act zoo\"]\n**Output:** [\"g1 act car\",\"a8 act zoo\",\"ab1 off key dog\",\"a1 9 2 3 1\",\"zo4 4 7\"]\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= logs.length <= 100`\n\n- `3 <= logs[i].length <= 100`\n\n- All the tokens of `logs[i]` are separated by a **single** space.\n\n- `logs[i]` is guaranteed to have an identifier and at least one word after the identifier.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def reorderLogFiles(self, logs: List[str]) -> List[str]:\n    digitLogs = []\n    letterLogs = []\n\n    for log in logs:\n      i = log.index(' ')\n      if log[i + 1].isdigit():\n        digitLogs.append(log)\n      else:\n        letterLogs.append((log[:i], log[i + 1:]))\n\n    letterLogs.sort(key=lambda l: (l[1], l[0]))\n\n    return [identifier + ' ' + letters for identifier, letters in letterLogs] + digitLogs",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public String[] reorderLogFiles(String[] logs) {\n    List<String> ans = new ArrayList<>();\n    List<String> digitLogs = new ArrayList<>();\n    List<String[]> letterLogs = new ArrayList<>();\n\n    for (final String log : logs) {\n      final int i = log.indexOf(' ');\n      if (Character.isDigit(log.charAt(i + 1)))\n        digitLogs.add(log);\n      else\n        letterLogs.add(new String[] {log.substring(0, i), log.substring(i + 1)});\n    }\n\n    Collections.sort(letterLogs, new Comparator<String[]>() {\n      @Override\n      public int compare(String[] l1, String[] l2) {\n        return l1[1].compareTo(l2[1]) == 0 ? l1[0].compareTo(l2[0]) : l1[1].compareTo(l2[1]);\n      }\n    });\n\n    for (String[] letterLog : letterLogs)\n      ans.add(letterLog[0] + \" \" + letterLog[1]);\n\n    for (final String digitLog : digitLogs)\n      ans.add(digitLog);\n\n    return ans.toArray(new String[0]);\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  vector<string> reorderLogFiles(vector<string>& logs) {\n    vector<string> ans;\n    vector<string> digitLogs;\n    vector<pair<string, string>> letterLogs;\n\n    for (const string& log : logs) {\n      const int i = log.find_first_of(' ');\n      if (isdigit(log[i + 1]))\n        digitLogs.push_back(log);\n      else\n        letterLogs.emplace_back(log.substr(0, i), log.substr(i + 1));\n    }\n\n    sort(begin(letterLogs), end(letterLogs), [](const auto& a, const auto& b) {\n      return a.second == b.second ? a.first < b.first : a.second < b.second;\n    });\n\n    for (const auto& [identifier, letters] : letterLogs)\n      ans.push_back(identifier + ' ' + letters);\n\n    for (const string& digitLog : digitLogs)\n      ans.push_back(digitLog);\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

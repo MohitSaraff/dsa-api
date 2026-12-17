@@ -1,0 +1,45 @@
+{
+  "id": 0,
+  "slug": "smallest-number-with-given-digit-product",
+  "title": "Smallest Number With Given Digit Product",
+  "difficulty": "Medium",
+  "pattern": "greedy",
+  "topics": [
+    "Math",
+    "Greedy"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Find the prime factors of `n`."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "If there is a prime factor `p` such that `p >= 11`, the answer is `-1`. Since there are no digits whose products equal `p`."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Factors `5` and `7` should be included in the answer since their product with any number bigger than `1` is a 2-digit number."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "smallest-divisible-digit-product-i",
+    "smallest-divisible-digit-product-ii"
+  ],
+  "hasPythonJudge": false
+}

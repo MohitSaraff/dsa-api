@@ -1,0 +1,42 @@
+{
+  "id": 0,
+  "slug": "check-if-the-sentence-is-pangram",
+  "title": "Check if the Sentence Is Pangram",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Hash Table",
+    "String"
+  ],
+  "statementMd": "A **pangram** is a sentence where every letter of the English alphabet appears at least once.\n\nGiven a string `sentence` containing only lowercase English letters, return* *`true`* if *`sentence`* is a **pangram**, or *`false`* otherwise.*\n\n \n\n**Example 1:**\n\n```\n\n**Input:** sentence = \"thequickbrownfoxjumpsoverthelazydog\"\n**Output:** true\n**Explanation:** sentence contains at least one of every letter of the English alphabet.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** sentence = \"leetcode\"\n**Output:** false\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= sentence.length <= 1000`\n\n- `sentence` consists of lowercase English letters.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Iterate over the string and mark each character as found (using a boolean array, bitmask, or any other similar way)."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Check if the number of found characters equals the alphabet length."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

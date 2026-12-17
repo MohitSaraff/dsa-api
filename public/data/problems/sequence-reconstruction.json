@@ -1,0 +1,70 @@
+{
+  "id": 0,
+  "slug": "sequence-reconstruction",
+  "title": "Sequence Reconstruction",
+  "difficulty": "Medium",
+  "pattern": "graphs",
+  "topics": [
+    "Array",
+    "Graph",
+    "Topological Sort"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a graphs to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def sequenceReconstruction(self, org: List[int], seqs: List[List[int]]) -> bool:\n    if not seqs:\n      return False\n\n    n = len(org)\n    graph = [[] for _ in range(n)]\n    inDegree = [0] * n\n\n    # Build graph\n    for seq in seqs:\n      if len(seq) == 1 and seq[0] < 1 or seq[0] > n:\n        return False\n      else:\n        for u, v in zip(seq, seq[1:]):\n          if u < 1 or u > n or v < 1 or v > n:\n            return False\n          graph[u - 1].append(v - 1)\n          inDegree[v - 1] += 1\n\n    # Topology\n    q = deque([i for i, d in enumerate(inDegree) if d == 0])\n    i = 0  # org's index\n\n    while q:\n      if len(q) > 1:\n        return False\n      u = q.popleft()\n      if u != org[i] - 1:\n        return False\n      i += 1\n      for v in graph[u]:\n        inDegree[v] -= 1\n        if inDegree[v] == 0:\n          q.append(v)\n\n    return i == n",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public boolean sequenceReconstruction(int[] org, List<List<Integer>> seqs) {\n    if (seqs.isEmpty())\n      return false;\n\n    final int n = org.length;\n    List<Integer>[] graph = new List[n];\n    int[] inDegree = new int[n];\n\n    for (int i = 0; i < n; ++i)\n      graph[i] = new ArrayList<>();\n\n    // Build graph\n    for (List<Integer> seq : seqs) {\n      if (seq.size() == 1 && seq.get(0) < 1 || seq.get(0) > n) {\n        return false;\n      } else {\n        for (int i = 0; i + 1 < seq.size(); ++i) {\n          final int u = seq.get(i);\n          final int v = seq.get(i + 1);\n          if (u < 1 || u > n || v < 1 || v > n)\n            return false;\n          graph[u - 1].add(v - 1);\n          ++inDegree[v - 1];\n        }\n      }\n    }\n\n    // Topology\n    Queue<Integer> q = IntStream.range(0, n)\n                           .filter(i -> inDegree[i] == 0)\n                           .boxed()\n                           .collect(Collectors.toCollection(ArrayDeque::new));\n\n    int i = 0; // org's index\n\n    while (!q.isEmpty()) {\n      if (q.size() > 1)\n        return false;\n      final int u = q.poll();\n      if (u != org[i] - 1)\n        return false;\n      ++i;\n      for (final int v : graph[u])\n        if (--inDegree[v] == 0)\n          q.offer(v);\n    }\n\n    return i == n;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  bool sequenceReconstruction(vector<int>& org, vector<vector<int>>& seqs) {\n    if (seqs.empty())\n      return false;\n\n    const int n = org.size();\n    vector<vector<int>> graph(n);\n    vector<int> inDegree(n);\n\n    // Build graph\n    for (const vector<int>& seq : seqs) {\n      if (seq.size() == 1 && seq[0] < 1 || seq[0] > n) {\n        return false;\n      } else {\n        for (int i = 0; i + 1 < seq.size(); ++i) {\n          const int u = seq[i];\n          const int v = seq[i + 1];\n          if (u < 1 || u > n || v < 1 || v > n)\n            return false;\n          graph[u - 1].push_back(v - 1);\n          ++inDegree[v - 1];\n        }\n      }\n    }\n\n    // Topology\n    queue<int> q;\n\n    for (int i = 0; i < n; ++i)\n      if (inDegree[i] == 0)\n        q.push(i);\n\n    int i = 0;  // org's index\n\n    while (!q.empty()) {\n      if (q.size() > 1)\n        return false;\n      const int u = q.front();\n      q.pop();\n      if (u != org[i] - 1)\n        return false;\n      ++i;\n      for (const int v : graph[u])\n        if (--inDegree[v] == 0)\n          q.push(v);\n    }\n\n    return i == n;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "course-schedule-ii"
+  ],
+  "hasPythonJudge": false
+}

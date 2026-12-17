@@ -1,0 +1,71 @@
+{
+  "id": 820,
+  "slug": "toss-strange-coins",
+  "title": "Toss Strange Coins",
+  "difficulty": "Medium",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Math",
+    "Dynamic Programming",
+    "Probability and Statistics"
+  ],
+  "statementMd": "# First Negative Integer in Every Subarray of Length K\n## Problem Statement\n\nGiven an array of integers `arr` and an integer `k`, find the index of the first negative integer in every subarray of length `k`.",
+  "constraintsMd": "* The array indices are **0-based**.\n* The length of the array `n` is such that `1 ≤ n ≤ 10^5`.\n* The value of `k` is such that `1 ≤ k ≤ n`.\n* The array elements are integers in the range `-10^9 ≤ arr[i] ≤ 10^9`.",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "What about solving the problem with DP?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Use DP with two states dp[pos][cnt], where pos represents the pos-th coin and cnt is the number of heads seen so far."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "You can do the transitions with a little bit math."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"arr\":[1,2,3,4,5],\"k\":3}",
+      "expectedStdout": "-1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"arr\":[-1,2,3,4,5],\"k\":3}",
+      "expectedStdout": "0"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"arr\":[1,2,3,-4,5],\"k\":3}",
+      "expectedStdout": "2"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"arr\":[1,2,3,4,-5],\"k\":3}",
+      "expectedStdout": "3"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"arr\":[1,2,3,4,5],\"k\":5}",
+      "expectedStdout": "-1"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

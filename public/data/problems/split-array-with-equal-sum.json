@@ -1,0 +1,63 @@
+{
+  "id": 0,
+  "slug": "split-array-with-equal-sum",
+  "title": "Split Array with Equal Sum",
+  "difficulty": "Hard",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "Prefix Sum"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public boolean splitArray(int[] nums) {\n    final int n = nums.length;\n    if (n < 7)\n      return false;\n\n    int[] prefix = new int[n];\n\n    for (int i = 0; i < n; ++i)\n      prefix[i] = i == 0 ? nums[0] : prefix[i - 1] + nums[i];\n\n    for (int j = 3; j < n - 3; ++j) {\n      HashSet<Integer> seen = new HashSet<>();\n      for (int i = 1; i < j - 1; ++i)\n        if (prefix[i - 1] == prefix[j - 1] - prefix[i])\n          seen.add(prefix[i - 1]);\n      for (int k = j + 2; k < n - 1; ++k)\n        if (prefix[n - 1] - prefix[k] == prefix[k - 1] - prefix[j] &&\n            seen.contains(prefix[k - 1] - prefix[j]))\n          return true;\n    }\n\n    return false;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  bool splitArray(vector<int>& nums) {\n    const int n = nums.size();\n    if (n < 7)\n      return false;\n\n    vector<int> prefix(n);\n\n    partial_sum(begin(nums), end(nums), begin(prefix));\n\n    for (int j = 3; j < n - 3; ++j) {\n      unordered_set<int> seen;\n      for (int i = 1; i < j - 1; ++i)\n        if (prefix[i - 1] == prefix[j - 1] - prefix[i])\n          seen.insert(prefix[i - 1]);\n      for (int k = j + 2; k < n - 1; ++k)\n        if (prefix[n - 1] - prefix[k] == prefix[k - 1] - prefix[j] &&\n            seen.count(prefix[k - 1] - prefix[j]))\n          return true;\n    }\n\n    return false;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "fair-distribution-of-cookies",
+    "number-of-ways-to-split-a-string"
+  ],
+  "hasPythonJudge": false
+}

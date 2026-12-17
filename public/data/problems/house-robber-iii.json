@@ -1,0 +1,99 @@
+{
+  "id": 661,
+  "slug": "house-robber-iii",
+  "title": "House Robber III",
+  "difficulty": "Medium",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Dynamic Programming",
+    "Tree",
+    "Depth-First Search",
+    "Binary Tree"
+  ],
+  "statementMd": "The thief has found himself a new place for his thievery again. There is only one entrance to this area, called `root`.\n\nBesides the `root`, each house has one and only one parent house. After a tour, the smart thief realized that all houses in this place form a binary tree. It will automatically contact the police if **two directly-linked houses were broken into on the same night**.\n\nGiven the `root` of the binary tree, return *the maximum amount of money the thief can rob **without alerting the police***.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** root = [3,2,3,null,3,null,1]\n**Output:** 7\n**Explanation:** Maximum amount of money the thief can rob = 3 + 3 + 1 = 7.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** root = [3,4,5,1,3,null,1]\n**Output:** 9\n**Explanation:** Maximum amount of money the thief can rob = 4 + 5 = 9.\n\n```\n\n \n\n**Constraints:**\n\n- The number of nodes in the tree is in the range `[1, 104]`.\n\n- `0 <= Node.val <= 104`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a dynamic programming to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n  def rob(self, root: Optional[TreeNode]) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"s\":\"hello world\"}",
+      "expectedStdout": "world hello"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"s\":\"python is fun\"}",
+      "expectedStdout": "fun is python"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"s\":\"a b c d e f g\"}",
+      "expectedStdout": "g f e d c b a"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"s\":\"single\"}",
+      "expectedStdout": "single"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"s\":\"multiple   spaces   are   not   allowed\"}",
+      "expectedStdout": "allowed not are spaces multiple"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def rob(self, root: Optional[TreeNode]) -> int:\n    def robOrNot(root: Optional[TreeNode]) -> tuple:\n      if not root:\n        return (0, 0)\n\n      robLeft, notRobLeft = robOrNot(root.left)\n      robRight, notRobRight = robOrNot(root.right)\n\n      return (root.val + notRobLeft + notRobRight,\n              max(robLeft, notRobLeft) + max(robRight, notRobRight))\n\n    return max(robOrNot(root))",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class T {\n  public int robRoot;\n  public int notRobRoot;\n\n  public T(int robRoot, int notRobRoot) {\n    this.robRoot = robRoot;\n    this.notRobRoot = notRobRoot;\n  }\n}\n\nclass Solution {\n  public int rob(TreeNode root) {\n    T t = robOrNotRob(root);\n    return Math.max(t.robRoot, t.notRobRoot);\n  }\n\n  private T robOrNotRob(TreeNode root) {\n    if (root == null)\n      return new T(0, 0);\n\n    T l = robOrNotRob(root.left);\n    T r = robOrNotRob(root.right);\n\n    return new T(root.val + l.notRobRoot + r.notRobRoot,\n                 Math.max(l.robRoot, l.notRobRoot) + Math.max(r.robRoot, r.notRobRoot));\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "struct T {\n  int robRoot;\n  int notRobRoot;\n};\n\nclass Solution {\n public:\n  int rob(TreeNode* root) {\n    const auto& [robRoot, notRobRoot] = robOrNotRob(root);\n    return max(robRoot, notRobRoot);\n  }\n\n private:\n  T robOrNotRob(TreeNode* root) {\n    if (root == nullptr)\n      return {0, 0};\n    const T l = robOrNotRob(root->left);\n    const T r = robOrNotRob(root->right);\n    return {root->val + l.notRobRoot + r.notRobRoot,\n            max(l.robRoot, l.notRobRoot) + max(r.robRoot, r.notRobRoot)};\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "house-robber",
+    "house-robber-ii"
+  ],
+  "hasPythonJudge": false
+}

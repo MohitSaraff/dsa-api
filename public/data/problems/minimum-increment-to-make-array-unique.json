@@ -1,0 +1,73 @@
+{
+  "id": 0,
+  "slug": "minimum-increment-to-make-array-unique",
+  "title": "Minimum Increment to Make Array Unique",
+  "difficulty": "Medium",
+  "pattern": "greedy",
+  "topics": [
+    "Array",
+    "Greedy",
+    "Sorting",
+    "Counting"
+  ],
+  "statementMd": "You are given an integer array `nums`. In one move, you can pick an index `i` where `0 <= i < nums.length` and increment `nums[i]` by `1`.\n\nReturn *the minimum number of moves to make every value in *`nums`* **unique***.\n\nThe test cases are generated so that the answer fits in a 32-bit integer.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** nums = [1,2,2]\n**Output:** 1\n**Explanation:** After 1 move, the array could be [1, 2, 3].\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** nums = [3,2,1,2,1,7]\n**Output:** 6\n**Explanation:** After 6 moves, the array could be [3, 4, 1, 2, 5, 7].\nIt can be shown that it is impossible for the array to have all unique values with 5 or less moves.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= nums.length <= 105`\n\n- `0 <= nums[i] <= 105`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a greedy to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def minIncrementForUnique(self, A: List[int]) -> int:\n    ans = 0\n    minAvailable = 0\n\n    A.sort()\n\n    for a in A:\n      ans += max(minAvailable - a, 0)\n      minAvailable = max(minAvailable, a) + 1\n\n    return ans",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int minIncrementForUnique(int[] A) {\n    int ans = 0;\n    int minAvailable = 0;\n\n    Arrays.sort(A);\n\n    for (int a : A) {\n      ans += Math.max(minAvailable - a, 0);\n      minAvailable = Math.max(minAvailable, a) + 1;\n    }\n\n    return ans;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int minIncrementForUnique(vector<int>& A) {\n    int ans = 0;\n    int minAvailable = 0;\n\n    sort(begin(A), end(A));\n\n    for (int a : A) {\n      ans += max(minAvailable - a, 0);\n      minAvailable = max(minAvailable, a) + 1;\n    }\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "minimum-operations-to-make-the-array-increasing",
+    "maximum-product-after-k-increments",
+    "minimum-number-of-operations-to-make-elements-in-array-distinct"
+  ],
+  "hasPythonJudge": false
+}

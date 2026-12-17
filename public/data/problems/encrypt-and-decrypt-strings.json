@@ -1,0 +1,50 @@
+{
+  "id": 0,
+  "slug": "encrypt-and-decrypt-strings",
+  "title": "Encrypt and Decrypt Strings",
+  "difficulty": "Hard",
+  "pattern": "tries",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "String",
+    "Design",
+    "Trie"
+  ],
+  "statementMd": "You are given a character array `keys` containing **unique** characters and a string array `values` containing strings of length 2. You are also given another string array `dictionary` that contains all permitted original strings after decryption. You should implement a data structure that can encrypt or decrypt a **0-indexed** string.\n\nA string is **encrypted** with the following process:\n\n- For each character `c` in the string, we find the index `i` satisfying `keys[i] == c` in `keys`.\n\n- Replace `c` with `values[i]` in the string.\n\nNote that in case a character of the string is **not present** in `keys`, the encryption process cannot be carried out, and an empty string `\"\"` is returned.\n\nA string is **decrypted** with the following process:\n\n- For each substring `s` of length 2 occurring at an even index in the string, we find an `i` such that `values[i] == s`. If there are multiple valid `i`, we choose **any** one of them. This means a string could have multiple possible strings it can decrypt to.\n\n- Replace `s` with `keys[i]` in the string.\n\nImplement the `Encrypter` class:\n\n- `Encrypter(char[] keys, String[] values, String[] dictionary)` Initializes the `Encrypter` class with `keys, values`, and `dictionary`.\n\n- `String encrypt(String word1)` Encrypts `word1` with the encryption process described above and returns the encrypted string.\n\n- `int decrypt(String word2)` Returns the number of possible strings `word2` could decrypt to that also appear in `dictionary`.\n\n \n\n**Example 1:**\n\n```\n\n**Input**\n[\"Encrypter\", \"encrypt\", \"decrypt\"]\n[[['a', 'b', 'c', 'd'], [\"ei\", \"zf\", \"ei\", \"am\"], [\"abcd\", \"acbd\", \"adbc\", \"badc\", \"dacb\", \"cadb\", \"cbda\", \"abad\"]], [\"abcd\"], [\"eizfeiam\"]]\n**Output**\n[null, \"eizfeiam\", 2]\n\n**Explanation**\nEncrypter encrypter = new Encrypter([['a', 'b', 'c', 'd'], [\"ei\", \"zf\", \"ei\", \"am\"], [\"abcd\", \"acbd\", \"adbc\", \"badc\", \"dacb\", \"cadb\", \"cbda\", \"abad\"]);\nencrypter.encrypt(\"abcd\"); // return \"eizfeiam\".\n                           // 'a' maps to \"ei\", 'b' maps to \"zf\", 'c' maps to \"ei\", and 'd' maps to \"am\".\nencrypter.decrypt(\"eizfeiam\"); // return 2.\n                              // \"ei\" can map to 'a' or 'c', \"zf\" maps to 'b', and \"am\" maps to 'd'.\n                              // Thus, the possible strings after decryption are \"abad\", \"cbad\", \"abcd\", and \"cbcd\".\n                              // 2 of those strings, \"abad\" and \"abcd\", appear in dictionary, so the answer is 2.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= keys.length == values.length <= 26`\n\n- `values[i].length == 2`\n\n- `1 <= dictionary.length <= 100`\n\n- `1 <= dictionary[i].length <= 100`\n\n- All `keys[i]` and `dictionary[i]` are **unique**.\n\n- `1 <= word1.length <= 2000`\n\n- `2 <= word2.length <= 200`\n\n- All `word1[i]` appear in `keys`.\n\n- `word2.length` is even.\n\n- `keys`, `values[i]`, `dictionary[i]`, `word1`, and `word2` only contain lowercase English letters.\n\n- At most `200` calls will be made to `encrypt` and `decrypt` **in total**.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "For encryption, use hashmap to map each char of word1 to its value."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "For decryption, use trie to prune when necessary."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "implement-trie-prefix-tree",
+    "word-search-ii",
+    "implement-trie-ii-prefix-tree",
+    "find-the-sum-of-encrypted-integers"
+  ],
+  "hasPythonJudge": false
+}

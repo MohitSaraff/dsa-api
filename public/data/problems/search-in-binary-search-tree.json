@@ -1,0 +1,58 @@
+{
+  "id": 141,
+  "slug": "search-in-binary-search-tree",
+  "title": "Search in Binary Search Tree",
+  "difficulty": "Easy",
+  "pattern": "binary-search",
+  "topics": [
+    "binary search",
+    "dataset"
+  ],
+  "statementMd": "Given the root of a binary search tree (BST) represented as an array and an integer target, return 1 if the target exists in the BST, otherwise return 0.\n\nIn the array representation of the BST, the first element is the root. For a node at index i, its left child is at index 2*i + 1 and its right child is at index 2*i + 2, if they exist. 'null' indicates no node at that position.",
+  "constraintsMd": "- -10^4 ≤ target ≤ 10^4\n- -10^4 ≤ Node.val ≤ 10^4\n- 1 ≤ number of nodes in the tree ≤ 100",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a binary search to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, root: list, target: int) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"root\":[2,1,3],\"target\":2}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"root\":[2,1,3],\"target\":4}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"root\":[1],\"target\":1}",
+      "expectedStdout": "1"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

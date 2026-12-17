@@ -1,0 +1,47 @@
+{
+  "id": 1156,
+  "slug": "find-maximum-removals-from-source-string",
+  "title": "Find Maximum Removals From Source String",
+  "difficulty": "Medium",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "Two Pointers",
+    "String",
+    "Dynamic Programming"
+  ],
+  "statementMd": "You are given a string `source` of size `n`, a string `pattern` that is a subsequence of `source`, and a **sorted** integer array `targetIndices` that contains **distinct** numbers in the range `[0, n - 1]`.\n\nWe define an **operation** as removing a character at an index `idx` from `source` such that:\n\n- `idx` is an element of `targetIndices`.\n\n- `pattern` remains a subsequence of `source` after removing the character.\n\nPerforming an operation **does not** change the indices of the other characters in `source`. For example, if you remove `'c'` from `\"acb\"`, the character at index 2 would still be `'b'`.\n\nReturn the **maximum** number of *operations* that can be performed.\n\n \n\n**Example 1:**\n\n**Input:** source = \"abbaa\", pattern = \"aba\", targetIndices = [0,1,2]\n\n**Output:** 1\n\n**Explanation:**\n\nWe can't remove `source[0]` but we can do either of these two operations:\n\n- Remove `source[1]`, so that `source` becomes `\"a_baa\"`.\n\n- Remove `source[2]`, so that `source` becomes `\"ab_aa\"`.\n\n**Example 2:**\n\n**Input:** source = \"bcda\", pattern = \"d\", targetIndices = [0,3]\n\n**Output:** 2\n\n**Explanation:**\n\nWe can remove `source[0]` and `source[3]` in two operations.\n\n**Example 3:**\n\n**Input:** source = \"dda\", pattern = \"dda\", targetIndices = [0,1,2]\n\n**Output:** 0\n\n**Explanation:**\n\nWe can't remove any character from `source`.\n\n**Example 4:**\n\n**Input:** source = \"yeyeykyded\", pattern = \"yeyyd\", targetIndices = [0,2,3,4]\n\n**Output:** 2\n\n**Explanation:**\n\nWe can remove `source[2]` and `source[3]` in two operations.\n\n \n\n**Constraints:**\n\n- `1 <= n == source.length <= 3 * 103`\n\n- `1 <= pattern.length <= n`\n\n- `1 <= targetIndices.length <= n`\n\n- `targetIndices` is sorted in ascending order.\n\n- The input is generated such that `targetIndices` contains distinct elements in the range `[0, n - 1]`.\n\n- `source` and `pattern` consist only of lowercase English letters.\n\n- The input is generated such that `pattern` appears as a subsequence in `source`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Use dynamic programming."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "At each index in `targetIndices`, make the choice to remove or not remove the character."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "delete-characters-to-make-fancy-string"
+  ],
+  "hasPythonJudge": false
+}

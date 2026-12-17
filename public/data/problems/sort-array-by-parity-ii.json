@@ -1,0 +1,74 @@
+{
+  "id": 0,
+  "slug": "sort-array-by-parity-ii",
+  "title": "Sort Array By Parity II",
+  "difficulty": "Easy",
+  "pattern": "two-pointers",
+  "topics": [
+    "Array",
+    "Two Pointers",
+    "Sorting"
+  ],
+  "statementMd": "Given an array of integers `nums`, half of the integers in `nums` are **odd**, and the other half are **even**.\n\nSort the array so that whenever `nums[i]` is odd, `i` is **odd**, and whenever `nums[i]` is even, `i` is **even**.\n\nReturn *any answer array that satisfies this condition*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** nums = [4,2,5,7]\n**Output:** [4,5,2,7]\n**Explanation:** [4,7,2,5], [2,5,4,7], [2,7,4,5] would also have been accepted.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** nums = [2,3]\n**Output:** [2,3]\n\n```\n\n \n\n**Constraints:**\n\n- `2 <= nums.length <= 2 * 104`\n\n- `nums.length` is even.\n\n- Half of the integers in `nums` are even.\n\n- `0 <= nums[i] <= 1000`\n\n \n\n**Follow Up:** Could you solve it in-place?",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a two pointers to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def sortArrayByParityII(self, A: List[int]) -> List[int]:\n    n = len(A)\n\n    i = 0\n    j = 1\n    while i < n:\n      while i < n and A[i] % 2 == 0:\n        i += 2\n      while j < n and A[j] % 2 == 1:\n        j += 2\n      if i < n:\n        A[i], A[j] = A[j], A[i]\n      i += 2\n      j += 2\n\n    return A",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int[] sortArrayByParityII(int[] A) {\n    final int n = A.length;\n\n    for (int i = 0, j = 1; i < n; i += 2, j += 2) {\n      while (i < n && A[i] % 2 == 0)\n        i += 2;\n      while (j < n && A[j] % 2 == 1)\n        j += 2;\n      if (i < n) {\n        int temp = A[i];\n        A[i] = A[j];\n        A[j] = temp;\n      }\n    }\n\n    return A;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  vector<int> sortArrayByParityII(vector<int>& A) {\n    const int n = A.size();\n\n    for (int i = 0, j = 1; i < n; i += 2, j += 2) {\n      while (i < n && A[i] % 2 == 0)\n        i += 2;\n      while (j < n && A[j] % 2 == 1)\n        j += 2;\n      if (i < n)\n        swap(A[i], A[j]);\n    }\n\n    return A;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "sort-array-by-parity",
+    "rearrange-array-elements-by-sign",
+    "sort-even-and-odd-indices-independently",
+    "largest-number-after-digit-swaps-by-parity",
+    "find-the-number-of-k-even-arrays"
+  ],
+  "hasPythonJudge": false
+}

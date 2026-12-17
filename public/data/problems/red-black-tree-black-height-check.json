@@ -1,0 +1,69 @@
+{
+  "id": 463,
+  "slug": "red-black-tree-black-height-check",
+  "title": "Red-Black Tree Black Height Check",
+  "difficulty": "Easy",
+  "pattern": "trees",
+  "topics": [
+    "dataset",
+    "trees"
+  ],
+  "statementMd": "Given a binary tree represented by nodes with 'value', 'color' ('red' or 'black'), 'left', and 'right' children (or null), determine if the black height is the same for all paths from the root to leaf nodes. A leaf node is a node with no children (both left and right are null). Return 1 if the black height is consistent across all root-to-leaf paths, otherwise return 0.",
+  "constraintsMd": "- Null children are represented as null.\n- Node colors are either 'red' or 'black'.\n- The input is a valid binary tree structure.",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a trees to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, root: dict) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"root\":{\"left\":{\"left\":null,\"color\":\"red\",\"right\":null,\"value\":5},\"color\":\"black\",\"right\":{\"left\":null,\"color\":\"black\",\"right\":null,\"value\":15},\"value\":10}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"root\":{\"left\":{\"left\":null,\"color\":\"red\",\"right\":null,\"value\":5},\"color\":\"black\",\"right\":{\"left\":null,\"color\":\"black\",\"right\":{\"left\":null,\"color\":\"red\",\"right\":null,\"value\":20},\"value\":15},\"value\":10}}",
+      "expectedStdout": "0"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"root\":{\"left\":null,\"color\":\"black\",\"right\":null,\"value\":5}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"root\":{\"left\":{\"left\":null,\"color\":\"black\",\"right\":null,\"value\":10},\"color\":\"black\",\"right\":{\"left\":{\"left\":null,\"color\":\"red\",\"right\":null,\"value\":25},\"color\":\"black\",\"right\":null,\"value\":30},\"value\":20}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"root\":{\"left\":{\"left\":null,\"color\":\"black\",\"right\":null,\"value\":10},\"color\":\"black\",\"right\":{\"left\":{\"left\":null,\"color\":\"black\",\"right\":null,\"value\":25},\"color\":\"red\",\"right\":null,\"value\":30},\"value\":20}}",
+      "expectedStdout": "0"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

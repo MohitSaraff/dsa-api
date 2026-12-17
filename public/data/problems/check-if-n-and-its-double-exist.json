@@ -1,0 +1,47 @@
+{
+  "id": 0,
+  "slug": "check-if-n-and-its-double-exist",
+  "title": "Check If N and Its Double Exist",
+  "difficulty": "Easy",
+  "pattern": "two-pointers",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "Two Pointers",
+    "Binary Search",
+    "Sorting"
+  ],
+  "statementMd": "Given an array `arr` of integers, check if there exist two indices `i` and `j` such that :\n\n- `i != j`\n\n- `0 <= i, j < arr.length`\n\n- `arr[i] == 2 * arr[j]`\n\n \n\n**Example 1:**\n\n```\n\n**Input:** arr = [10,2,5,3]\n**Output:** true\n**Explanation:** For i = 0 and j = 2, arr[i] == 10 == 2 * 5 == 2 * arr[j]\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** arr = [3,1,7,11]\n**Output:** false\n**Explanation:** There is no i and j that satisfy the conditions.\n\n```\n\n \n\n**Constraints:**\n\n- `2 <= arr.length <= 500`\n\n- `-103 <= arr[i] <= 103`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Loop from i = 0 to arr.length, maintaining in a hashTable the array elements from [0, i - 1]."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "On each step of the loop check if we have seen the element `2 * arr[i]` so far."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Also check if we have seen `arr[i] / 2` in case `arr[i] % 2 == 0`."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "keep-multiplying-found-values-by-two"
+  ],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,45 @@
+{
+  "id": 0,
+  "slug": "convert-doubly-linked-list-to-array-i",
+  "title": "Convert Doubly Linked List to Array I",
+  "difficulty": "Easy",
+  "pattern": "linked-list",
+  "topics": [
+    "Array",
+    "Linked List",
+    "Doubly-Linked List"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a linked list to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "remove-linked-list-elements"
+  ],
+  "hasPythonJudge": false
+}

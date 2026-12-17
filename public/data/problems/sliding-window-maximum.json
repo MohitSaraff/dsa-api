@@ -1,0 +1,79 @@
+{
+  "id": 0,
+  "slug": "sliding-window-maximum",
+  "title": "Sliding Window Maximum",
+  "difficulty": "Hard",
+  "pattern": "sliding-window",
+  "topics": [
+    "Array",
+    "Queue",
+    "Sliding Window",
+    "Heap (Priority Queue)",
+    "Monotonic Queue"
+  ],
+  "statementMd": "You are given an array of integers `nums`, there is a sliding window of size `k` which is moving from the very left of the array to the very right. You can only see the `k` numbers in the window. Each time the sliding window moves right by one position.\n\nReturn *the max sliding window*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** nums = [1,3,-1,-3,5,3,6,7], k = 3\n**Output:** [3,3,5,5,6,7]\n**Explanation:**\nWindow position                Max\n---------------               -----\n[1  3  -1] -3  5  3  6  7       **3**\n 1 [3  -1  -3] 5  3  6  7       **3**\n 1  3 [-1  -3  5] 3  6  7      ** 5**\n 1  3  -1 [-3  5  3] 6  7       **5**\n 1  3  -1  -3 [5  3  6] 7       **6**\n 1  3  -1  -3  5 [3  6  7]      **7**\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** nums = [1], k = 1\n**Output:** [1]\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= nums.length <= 105`\n\n- `-104 <= nums[i] <= 104`\n\n- `1 <= k <= nums.length`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "How about using a data structure such as deque (double-ended queue)?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "The queue size need not be the same as the window’s size."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Remove redundant elements and the queue should store only elements that need to be considered."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def maxSlidingWindow(self, nums: List[int], k: int) -> List[int]:\n    ans = []\n    q = deque()  # Max queue\n\n    for i, num in enumerate(nums):\n      while q and q[-1] < num:\n        q.pop()\n      q.append(num)\n      if i >= k and nums[i - k] == q[0]:  # Out of bound\n        q.popleft()\n      if i >= k - 1:\n        ans.append(q[0])\n\n    return ans",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int[] maxSlidingWindow(int[] nums, int k) {\n    int[] ans = new int[nums.length - k + 1];\n    Deque<Integer> q = new ArrayDeque<>(); // Max queue\n\n    for (int i = 0; i < nums.length; ++i) {\n      while (!q.isEmpty() && q.peekLast() < nums[i])\n        q.pollLast();\n      q.offerLast(nums[i]);\n      if (i >= k && nums[i - k] == q.peekFirst()) // Out of bound\n        q.pollFirst();\n      if (i >= k - 1)\n        ans[i - k + 1] = q.peekFirst();\n    }\n\n    return ans;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  vector<int> maxSlidingWindow(vector<int>& nums, int k) {\n    vector<int> ans;\n    deque<int> q;  // Max queue\n\n    for (int i = 0; i < nums.size(); ++i) {\n      while (!q.empty() && q.back() < nums[i])\n        q.pop_back();\n      q.push_back(nums[i]);\n      if (i >= k && nums[i - k] == q.front())  // Out of bound\n        q.pop_front();\n      if (i >= k - 1)\n        ans.push_back(q.front());\n    }\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "minimum-window-substring",
+    "min-stack",
+    "longest-substring-with-at-most-two-distinct-characters",
+    "paint-house-ii",
+    "jump-game-vi",
+    "maximum-number-of-robots-within-budget",
+    "maximum-tastiness-of-candy-basket",
+    "maximal-score-after-applying-k-operations"
+  ],
+  "hasPythonJudge": false
+}

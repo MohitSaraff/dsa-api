@@ -1,0 +1,44 @@
+{
+  "id": 0,
+  "slug": "memoize",
+  "title": "Memoize",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [],
+  "statementMd": "Given a function `fn`, return a **memoized** version of that function.\n\nA **memoized **function is a function that will never be called twice with the same inputs. Instead it will return a cached value.\n\nYou can assume there are **3 **possible input functions: `sum`**, **`fib`**, **and `factorial`**.**\n\n- `sum`** **accepts two integers `a` and `b` and returns `a + b`. Assume that if a value has already been cached for the arguments `(b, a)` where `a != b`, it cannot be used for the arguments `(a, b)`. For example, if the arguments are `(3, 2)` and `(2, 3)`, two separate calls should be made.\n\n- `fib`** **accepts a single integer `n` and returns `1` if `n <= 1` or `fib(n - 1) + fib(n - 2)` otherwise.\n\n- `factorial` accepts a single integer `n` and returns `1` if `n <= 1` or `factorial(n - 1) * n` otherwise.\n\n \n\n**Example 1:**\n\n```\n\n**Input:**\nfnName = \"sum\"\nactions = [\"call\",\"call\",\"getCallCount\",\"call\",\"getCallCount\"]\nvalues = [[2,2],[2,2],[],[1,2],[]]\n**Output:** [4,4,1,3,2]\n**Explanation:**\nconst sum = (a, b) => a + b;\nconst memoizedSum = memoize(sum);\nmemoizedSum(2, 2); // \"call\" - returns 4. sum() was called as (2, 2) was not seen before.\nmemoizedSum(2, 2); // \"call\" - returns 4. However sum() was not called because the same inputs were seen before.\n// \"getCallCount\" - total call count: 1\nmemoizedSum(1, 2); // \"call\" - returns 3. sum() was called as (1, 2) was not seen before.\n// \"getCallCount\" - total call count: 2\n\n```\n\n**Example 2:**\n\n```\n\n**Input:\n**fnName = \"factorial\"\nactions = [\"call\",\"call\",\"call\",\"getCallCount\",\"call\",\"getCallCount\"]\nvalues = [[2],[3],[2],[],[3],[]]\n**Output:** [2,6,2,2,6,2]\n**Explanation:**\nconst factorial = (n) => (n <= 1) ? 1 : (n * factorial(n - 1));\nconst memoFactorial = memoize(factorial);\nmemoFactorial(2); // \"call\" - returns 2.\nmemoFactorial(3); // \"call\" - returns 6.\nmemoFactorial(2); // \"call\" - returns 2. However factorial was not called because 2 was seen before.\n// \"getCallCount\" - total call count: 2\nmemoFactorial(3); // \"call\" - returns 6. However factorial was not called because 3 was seen before.\n// \"getCallCount\" - total call count: 2\n\n```\n\n**Example 3:**\n\n```\n\n**Input:\n**fnName = \"fib\"\nactions = [\"call\",\"getCallCount\"]\nvalues = [[5],[]]\n**Output:** [8,1]\n**Explanation:\n**fib(5) = 8 // \"call\"\n// \"getCallCount\" - total call count: 1\n\n```\n\n \n\n**Constraints:**\n\n- `0 <= a, b <= 105`\n\n- `1 <= n <= 10`\n\n- `1 <= actions.length <= 105`\n\n- `actions.length === values.length`\n\n- `actions[i]` is one of \"call\" and \"getCallCount\"\n\n- `fnName` is one of \"sum\", \"factorial\" and \"fib\"",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "You can create copy of a function by spreading function parameters. \r\n\r\nfunction outerFunction(passedFunction) {\r\n  return newFunction(...params) {\r\n    return passedFunction(...params);\r\n  };\r\n}"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "params is an array. Since you know all values in the array are numbers, you can turn it into a string with JSON.stringify()."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "In the outerFunction, you can declare a Map or Object. In the inner function you can avoid executing the passed function if the params have already been passed before."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "counter",
+    "curry",
+    "function-composition",
+    "memoize-ii"
+  ],
+  "hasPythonJudge": false
+}

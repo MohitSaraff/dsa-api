@@ -1,0 +1,56 @@
+{
+  "id": 0,
+  "slug": "cousins-in-binary-tree",
+  "title": "Cousins in Binary Tree",
+  "difficulty": "Easy",
+  "pattern": "trees",
+  "topics": [
+    "Tree",
+    "Depth-First Search",
+    "Breadth-First Search",
+    "Binary Tree"
+  ],
+  "statementMd": "Given the `root` of a binary tree with unique values and the values of two different nodes of the tree `x` and `y`, return `true` *if the nodes corresponding to the values *`x`* and *`y`* in the tree are **cousins**, or *`false`* otherwise.*\n\nTwo nodes of a binary tree are **cousins** if they have the same depth with different parents.\n\nNote that in a binary tree, the root node is at the depth `0`, and children of each depth `k` node are at the depth `k + 1`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** root = [1,2,3,4], x = 4, y = 3\n**Output:** false\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** root = [1,2,3,null,4,null,5], x = 5, y = 4\n**Output:** true\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** root = [1,2,3,null,4], x = 2, y = 3\n**Output:** false\n\n```\n\n \n\n**Constraints:**\n\n- The number of nodes in the tree is in the range `[2, 100]`.\n\n- `1 <= Node.val <= 100`\n\n- Each node has a **unique** value.\n\n- `x != y`\n\n- `x` and `y` are exist in the tree.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a trees to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  bool isCousins(TreeNode* root, int x, int y) {\n    if (root == nullptr)\n      return false;\n\n    queue<TreeNode*> queue{{root}};\n\n    while (!queue.empty()) {\n      bool isFindX = false;\n      bool isFindY = false;\n      for (int i = queue.size(); i > 0; --i) {\n        root = queue.front(), queue.pop();\n        if (root->val == x)\n          isFindX = true;\n        else if (root->val == y)\n          isFindY = true;\n        else if (root->left && root->right) {\n          if (root->left->val == x && root->right->val == y)\n            return false;\n          if (root->left->val == y && root->right->val == x)\n            return false;\n        }\n        if (root->left)\n          queue.push(root->left);\n        if (root->right)\n          queue.push(root->right);\n      }\n      if (isFindX && isFindY)\n        return true;\n      else if (isFindX || isFindY)\n        return false;\n    }\n\n    return false;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "binary-tree-level-order-traversal",
+    "cousins-in-binary-tree-ii"
+  ],
+  "hasPythonJudge": false
+}

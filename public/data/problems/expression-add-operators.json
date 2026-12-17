@@ -1,0 +1,74 @@
+{
+  "id": 0,
+  "slug": "expression-add-operators",
+  "title": "Expression Add Operators",
+  "difficulty": "Hard",
+  "pattern": "backtracking",
+  "topics": [
+    "Math",
+    "String",
+    "Backtracking"
+  ],
+  "statementMd": "Given a string `num` that contains only digits and an integer `target`, return ***all possibilities** to insert the binary operators *`'+'`*, *`'-'`*, and/or *`'*'`* between the digits of *`num`* so that the resultant expression evaluates to the *`target`* value*.\n\nNote that operands in the returned expressions **should not** contain leading zeros.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** num = \"123\", target = 6\n**Output:** [\"1*2*3\",\"1+2+3\"]\n**Explanation:** Both \"1*2*3\" and \"1+2+3\" evaluate to 6.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** num = \"232\", target = 8\n**Output:** [\"2*3+2\",\"2+3*2\"]\n**Explanation:** Both \"2*3+2\" and \"2+3*2\" evaluate to 8.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** num = \"3456237490\", target = 9191\n**Output:** []\n**Explanation:** There are no expressions that can be created from \"3456237490\" to evaluate to 9191.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= num.length <= 10`\n\n- `num` consists of only digits.\n\n- `-231 <= target <= 231 - 1`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Note that a number can contain multiple digits."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Since the question asks us to find **all** of the valid expressions, we need a way to iterate over all of them. (**Hint:** Recursion!)"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "We can keep track of the expression string and evaluate it at the very end. But that would take a lot of time. Can we keep track of the expression's value as well so as to avoid the evaluation at the very end of recursion?"
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def addOperators(self, num: str, target: int) -> List[str]:\n    ans = []\n\n    # Start index, prev value, current evaluated value\n    def dfs(start: int, prev: int, eval: int, path: List[str]) -> None:\n      if start == len(num):\n        if eval == target:\n          ans.append(''.join(path))\n        return\n\n      for i in range(start, len(num)):\n        if i > start and num[start] == '0':\n          return\n        s = num[start:i + 1]\n        curr = int(s)\n        if start == 0:\n          path.append(s)\n          dfs(i + 1, curr, curr, path)\n          path.pop()\n        else:\n          for op in ['+', '-', '*']:\n            path.append(op + s)\n            if op == '+':\n              dfs(i + 1, curr, eval + curr, path)\n            elif op == '-':\n              dfs(i + 1, -curr, eval - curr, path)\n            else:\n              dfs(i + 1, prev * curr, eval - prev + prev * curr, path)\n            path.pop()\n\n    dfs(0, 0, 0, [])\n    return ans",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public List<String> addOperators(String num, int target) {\n    List<String> ans = new ArrayList<>();\n    dfs(num, target, 0, 0, 0, new StringBuilder(), ans);\n    return ans;\n  }\n\n  private void dfs(String num, int target, int s, long prev, long eval, StringBuilder sb,\n                   List<String> ans) {\n    if (s == num.length()) {\n      if (eval == target)\n        ans.add(sb.toString());\n      return;\n    }\n\n    for (int i = s; i < num.length(); ++i) {\n      if (i > s && num.charAt(s) == '0')\n        return;\n      final long curr = Long.parseLong(num.substring(s, i + 1));\n      final int length = sb.length();\n      if (s == 0) { // First num\n        dfs(num, target, i + 1, curr, curr, sb.append(curr), ans);\n        sb.setLength(length);\n      } else {\n        dfs(num, target, i + 1, curr, eval + curr, sb.append(\"+\").append(curr), ans);\n        sb.setLength(length);\n        dfs(num, target, i + 1, -curr, eval - curr, sb.append(\"-\").append(curr), ans);\n        sb.setLength(length);\n        dfs(num, target, i + 1, prev * curr, eval - prev + prev * curr, sb.append(\"*\").append(curr),\n            ans);\n        sb.setLength(length);\n      }\n    }\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  vector<string> addOperators(string num, int target) {\n    vector<string> ans;\n    dfs(num, target, 0, 0, 0, {}, ans);\n    return ans;\n  }\n\n private:\n  string join(const vector<string>& path) {\n    string joined;\n    for (const string& s : path)\n      joined += s;\n    return joined;\n  }\n\n  // Start index, prev value, current evaluated value\n  void dfs(const string& num, int target, int start, long prev, long eval,\n           vector<string>&& path, vector<string>& ans) {\n    if (start == num.length()) {\n      if (eval == target)\n        ans.push_back(join(path));\n      return;\n    }\n\n    for (int i = start; i < num.length(); ++i) {\n      if (i > start && num[start] == '0')\n        return;\n      const string& s = num.substr(start, i - start + 1);\n      const long curr = stol(s);\n      if (start == 0) {\n        path.push_back(s);\n        dfs(num, target, i + 1, curr, curr, move(path), ans);\n        path.pop_back();\n      } else {\n        for (const string& op : {\"+\", \"-\", \"*\"}) {\n          path.push_back(op + s);\n          if (op == \"+\")\n            dfs(num, target, i + 1, curr, eval + curr, move(path), ans);\n          else if (op == \"-\")\n            dfs(num, target, i + 1, -curr, eval - curr, move(path), ans);\n          else\n            dfs(num, target, i + 1, prev * curr, eval - prev + prev * curr,\n                move(path), ans);\n          path.pop_back();\n        }\n      }\n    }\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "evaluate-reverse-polish-notation",
+    "basic-calculator",
+    "basic-calculator-ii",
+    "different-ways-to-add-parentheses",
+    "target-sum"
+  ],
+  "hasPythonJudge": false
+}

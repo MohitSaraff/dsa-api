@@ -1,0 +1,43 @@
+{
+  "id": 0,
+  "slug": "remove-trailing-zeros-from-a-string",
+  "title": "Remove Trailing Zeros From a String",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "String"
+  ],
+  "statementMd": "Given a **positive** integer `num` represented as a string, return *the integer *`num`* without trailing zeros as a string*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** num = \"51230100\"\n**Output:** \"512301\"\n**Explanation:** Integer \"51230100\" has 2 trailing zeros, we remove them and return integer \"512301\".\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** num = \"123\"\n**Output:** \"123\"\n**Explanation:** Integer \"123\" has no trailing zeros, we return integer \"123\".\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= num.length <= 1000`\n\n- `num` consists of only digits.\n\n- `num` doesn't have any leading zeros.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Find the last non-zero digit in num."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "check-if-bitwise-or-has-trailing-zeros"
+  ],
+  "hasPythonJudge": false
+}

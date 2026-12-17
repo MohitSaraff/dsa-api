@@ -1,0 +1,194 @@
+{
+  "id": 383,
+  "slug": "string-contains-only-digits",
+  "title": "String Contains Only Digits",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "dataset",
+    "strings"
+  ],
+  "statementMd": "Given a string, return 1 if the string contains only digits (0-9), otherwise return 0.",
+  "constraintsMd": "- 0 ≤ text.length ≤ 100",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, text: str) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"text\":\"123\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"text\":\"123abc\"}",
+      "expectedStdout": "0"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"text\":\"0\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"text\":\"99999\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"text\":\"abcdefghij\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"text\":\"1234567890\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"text\":\"\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"text\":\"0123456789\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"text\":\"11111\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"text\":\"123a\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"text\":\"-123\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"text\":\"123.45\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"text\":\"00000\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"text\":\"9\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"text\":\"123abc123\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"text\":\"123 456\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 16,
+      "stdin": "{\"text\":\"1234\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"text\":\"000\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 18,
+      "stdin": "{\"text\":\"5\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 19,
+      "stdin": "{\"text\":\"123abc123abc\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 20,
+      "stdin": "{\"text\":\"123.0\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"text\":\"123-456\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 22,
+      "stdin": "{\"text\":\"123 123\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 23,
+      "stdin": "{\"text\":\"a123b456c789\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 24,
+      "stdin": "{\"text\":\"123e45\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 25,
+      "stdin": "{\"text\":\"12345.0e10\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 26,
+      "stdin": "{\"text\":\"000000\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 27,
+      "stdin": "{\"text\":\"9a8b7c6d5\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 28,
+      "stdin": "{\"text\":\"123abc123def\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 29,
+      "stdin": "{\"text\":\"12345678901234\"}",
+      "expectedStdout": "1"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

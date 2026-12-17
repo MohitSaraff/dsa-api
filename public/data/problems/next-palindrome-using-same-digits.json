@@ -1,0 +1,45 @@
+{
+  "id": 0,
+  "slug": "next-palindrome-using-same-digits",
+  "title": "Next Palindrome Using Same Digits",
+  "difficulty": "Hard",
+  "pattern": "two-pointers",
+  "topics": [
+    "Two Pointers",
+    "String"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Is it possible to swap one character in the first half of the palindrome to make the next one?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Are there different cases for when the length is odd and even?"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "next-greater-element-iii",
+    "find-the-closest-palindrome"
+  ],
+  "hasPythonJudge": false
+}

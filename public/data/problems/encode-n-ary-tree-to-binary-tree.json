@@ -1,0 +1,72 @@
+{
+  "id": 0,
+  "slug": "encode-n-ary-tree-to-binary-tree",
+  "title": "Encode N-ary Tree to Binary Tree",
+  "difficulty": "Hard",
+  "pattern": "trees",
+  "topics": [
+    "Tree",
+    "Depth-First Search",
+    "Breadth-First Search",
+    "Design",
+    "Binary Tree"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a trees to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Codec:\n  # Encodes an n-ary tree to a binary tree.\n  def encode(self, root: 'Node') -> Optional[TreeNode]:\n    if not root:\n      return None\n\n    rootTreeNode = TreeNode(root.val)\n    q = deque([(root, rootTreeNode)])\n\n    while q:\n      parentNode, parentTreeNode = q.popleft()\n      prevTreeNode = None\n      headTreeNode = None\n      for child in parentNode.children:\n        currTreeNode = TreeNode(child.val)\n        if prevTreeNode:\n          prevTreeNode.right = currTreeNode\n        else:\n          headTreeNode = currTreeNode\n        prevTreeNode = currTreeNode\n        q.append((child, currTreeNode))\n      parentTreeNode.left = headTreeNode\n\n    return rootTreeNode\n\n  # Decodes your binary tree to an n-ary tree.\n  def decode(self, root: Optional[TreeNode]) -> 'Node':\n    if not root:\n      return None\n\n    rootNode = Node(root.val, [])\n    q = deque([(rootNode, root)])\n\n    while q:\n      parentNode, parentTreeNode = q.popleft()\n      sibling = parentTreeNode.left\n      while sibling:\n        currNode = Node(sibling.val, [])\n        parentNode.children.append(currNode)\n        q.append((currNode, sibling))\n        sibling = sibling.right\n\n    return rootNode",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Codec {\n  // Encodes an n-ary tree to a binary tree.\n  public TreeNode encode(Node root) {\n    if (root == null)\n      return null;\n\n    TreeNode rootTreeNode = new TreeNode(root.val);\n    Queue<Pair<Node, TreeNode>> q = new ArrayDeque<>(Arrays.asList(new Pair<>(root, rootTreeNode)));\n\n    while (!q.isEmpty()) {\n      Node parentNode = q.peek().getKey();\n      TreeNode parentTreeNode = q.poll().getValue();\n      TreeNode prevTreeNode = null;\n      TreeNode headTreeNode = null;\n      for (Node child : parentNode.children) {\n        TreeNode currTreeNode = new TreeNode(child.val);\n        if (prevTreeNode == null)\n          headTreeNode = currTreeNode;\n        else\n          prevTreeNode.right = currTreeNode;\n        prevTreeNode = currTreeNode;\n        q.offer(new Pair<>(child, currTreeNode));\n      }\n      parentTreeNode.left = headTreeNode;\n    }\n\n    return rootTreeNode;\n  }\n\n  // Decodes your binary tree to an n-ary tree.\n  public Node decode(TreeNode root) {\n    if (root == null)\n      return null;\n\n    Node rootNode = new Node(root.val, new ArrayList<>());\n    Queue<Pair<Node, TreeNode>> q = new ArrayDeque<>(Arrays.asList(new Pair<>(rootNode, root)));\n\n    while (!q.isEmpty()) {\n      Node parentNode = q.peek().getKey();\n      TreeNode parentTreeNode = q.poll().getValue();\n      TreeNode sibling = parentTreeNode.left;\n      while (sibling != null) {\n        Node currNode = new Node(sibling.val, new ArrayList<>());\n        parentNode.children.add(currNode);\n        q.offer(new Pair<>(currNode, sibling));\n        sibling = sibling.right;\n      }\n    }\n\n    return rootNode;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Codec {\n public:\n  // Encodes an n-ary tree to a binary tree.\n  TreeNode* encode(Node* root) {\n    if (root == nullptr)\n      return nullptr;\n\n    TreeNode* rootTreeNode = new TreeNode(root->val);\n    queue<pair<Node*, TreeNode*>> q{{{root, rootTreeNode}}};\n\n    while (!q.empty()) {\n      const auto [parentNode, parentTreeNode] = q.front();\n      q.pop();\n      TreeNode* prevTreeNode = nullptr;\n      TreeNode* headTreeNode = nullptr;\n      for (Node* child : parentNode->children) {\n        TreeNode* currTreeNode = new TreeNode(child->val);\n        if (prevTreeNode != nullptr)\n          prevTreeNode->right = currTreeNode;\n        else\n          headTreeNode = currTreeNode;\n        prevTreeNode = currTreeNode;\n        q.emplace(child, currTreeNode);\n      }\n      parentTreeNode->left = headTreeNode;\n    }\n\n    return rootTreeNode;\n  }\n\n  // Decodes your binary tree to an n-ary tree.\n  Node* decode(TreeNode* root) {\n    if (root == nullptr)\n      return nullptr;\n\n    Node* rootNode = new Node(root->val);\n    queue<pair<Node*, TreeNode*>> q{{{rootNode, root}}};\n\n    while (!q.empty()) {\n      const auto [parentNode, parentTreeNode] = q.front();\n      q.pop();\n      TreeNode* sibling = parentTreeNode->left;\n      while (sibling) {\n        Node* currNode = new Node(sibling->val);\n        parentNode->children.push_back(currNode);\n        q.emplace(currNode, sibling);\n        sibling = sibling->right;\n      }\n    }\n\n    return rootNode;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "serialize-and-deserialize-n-ary-tree"
+  ],
+  "hasPythonJudge": false
+}

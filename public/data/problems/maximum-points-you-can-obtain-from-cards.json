@@ -1,0 +1,48 @@
+{
+  "id": 0,
+  "slug": "maximum-points-you-can-obtain-from-cards",
+  "title": "Maximum Points You Can Obtain from Cards",
+  "difficulty": "Medium",
+  "pattern": "sliding-window",
+  "topics": [
+    "Array",
+    "Sliding Window",
+    "Prefix Sum"
+  ],
+  "statementMd": "There are several cards **arranged in a row**, and each card has an associated number of points. The points are given in the integer array `cardPoints`.\n\nIn one step, you can take one card from the beginning or from the end of the row. You have to take exactly `k` cards.\n\nYour score is the sum of the points of the cards you have taken.\n\nGiven the integer array `cardPoints` and the integer `k`, return the *maximum score* you can obtain.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** cardPoints = [1,2,3,4,5,6,1], k = 3\n**Output:** 12\n**Explanation:** After the first step, your score will always be 1. However, choosing the rightmost card first will maximize your total score. The optimal strategy is to take the three cards on the right, giving a final score of 1 + 6 + 5 = 12.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** cardPoints = [2,2,2], k = 2\n**Output:** 4\n**Explanation:** Regardless of which two cards you take, your score will always be 4.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** cardPoints = [9,7,7,9,7,7,9], k = 7\n**Output:** 55\n**Explanation:** You have to take all the cards. Your score is the sum of points of all cards.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= cardPoints.length <= 105`\n\n- `1 <= cardPoints[i] <= 104`\n\n- `1 <= k <= cardPoints.length`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Let the sum of all points be total_pts. You need to remove a sub-array from cardPoints with length n - k."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Keep a window of size n - k over the array. The answer is max(answer, total_pts - sumOfCurrentWindow)"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "maximum-score-from-performing-multiplication-operations",
+    "removing-minimum-and-maximum-from-array",
+    "minimum-recolors-to-get-k-consecutive-black-blocks",
+    "maximum-spending-after-buying-items"
+  ],
+  "hasPythonJudge": false
+}

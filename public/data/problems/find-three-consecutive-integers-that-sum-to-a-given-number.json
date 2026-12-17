@@ -1,0 +1,45 @@
+{
+  "id": 0,
+  "slug": "find-three-consecutive-integers-that-sum-to-a-given-number",
+  "title": "Find Three Consecutive Integers That Sum to a Given Number",
+  "difficulty": "Medium",
+  "pattern": "math-geometry",
+  "topics": [
+    "Math",
+    "Simulation"
+  ],
+  "statementMd": "Given an integer `num`, return *three consecutive integers (as a sorted array)** that **sum** to *`num`. If `num` cannot be expressed as the sum of three consecutive integers, return* an **empty** array.*\n\n \n\n**Example 1:**\n\n```\n\n**Input:** num = 33\n**Output:** [10,11,12]\n**Explanation:** 33 can be expressed as 10 + 11 + 12 = 33.\n10, 11, 12 are 3 consecutive integers, so we return [10, 11, 12].\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** num = 4\n**Output:** []\n**Explanation:** There is no way to express 4 as the sum of 3 consecutive integers.\n\n```\n\n \n\n**Constraints:**\n\n- `0 <= num <= 1015`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Notice that if a solution exists, we can represent them as x-1, x, x+1. What does this tell us about the number?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Notice the sum of the numbers will be 3x. Can you solve for x?"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "longest-consecutive-sequence",
+    "number-of-ways-to-buy-pens-and-pencils"
+  ],
+  "hasPythonJudge": false
+}

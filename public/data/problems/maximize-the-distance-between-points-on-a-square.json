@@ -1,0 +1,46 @@
+{
+  "id": 0,
+  "slug": "maximize-the-distance-between-points-on-a-square",
+  "title": "Maximize the Distance Between Points on a Square",
+  "difficulty": "Hard",
+  "pattern": "binary-search",
+  "topics": [
+    "Array",
+    "Binary Search",
+    "Greedy"
+  ],
+  "statementMd": "You are given an integer `side`, representing the edge length of a square with corners at `(0, 0)`, `(0, side)`, `(side, 0)`, and `(side, side)` on a Cartesian plane.\n\nYou are also given a **positive** integer `k` and a 2D integer array `points`, where `points[i] = [xi, yi]` represents the coordinate of a point lying on the **boundary** of the square.\n\nYou need to select `k` elements among `points` such that the **minimum** Manhattan distance between any two points is **maximized**.\n\nReturn the **maximum** possible **minimum** Manhattan distance between the selected `k` points.\n\nThe Manhattan Distance between two cells `(xi, yi)` and `(xj, yj)` is `|xi - xj| + |yi - yj|`.\n\n \n\n**Example 1:**\n\n**Input:** side = 2, points = [[0,2],[2,0],[2,2],[0,0]], k = 4\n\n**Output:** 2\n\n**Explanation:**\n\nSelect all four points.\n\n**Example 2:**\n\n**Input:** side = 2, points = [[0,0],[1,2],[2,0],[2,2],[2,1]], k = 4\n\n**Output:** 1\n\n**Explanation:**\n\nSelect the points `(0, 0)`, `(2, 0)`, `(2, 2)`, and `(2, 1)`.\n\n**Example 3:**\n\n**Input:** side = 2, points = [[0,0],[0,1],[0,2],[1,2],[2,0],[2,2],[2,1]], k = 5\n\n**Output:** 1\n\n**Explanation:**\n\nSelect the points `(0, 0)`, `(0, 1)`, `(0, 2)`, `(1, 2)`, and `(2, 2)`.\n\n \n\n**Constraints:**\n\n- `1 <= side <= 109`\n\n- `4 <= points.length <= min(4 * side, 15 * 103)`\n\n- `points[i] == [xi, yi]`\n\n- The input is generated such that:\n\n- `points[i]` lies on the boundary of the square.\n\n- All `points[i]` are **unique**.\n\n- `4 <= k <= min(25, points.length)`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Can we use binary search for this problem?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Think of the coordinates on a straight line in clockwise order."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Binary search on the minimum Manhattan distance `x`."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "maximum-number-of-integers-to-choose-from-a-range-ii",
+    "maximum-points-inside-the-square"
+  ],
+  "hasPythonJudge": false
+}

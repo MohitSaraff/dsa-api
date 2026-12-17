@@ -1,0 +1,44 @@
+{
+  "id": 0,
+  "slug": "fizz-buzz-multithreaded",
+  "title": "Fizz Buzz Multithreaded",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Concurrency"
+  ],
+  "statementMd": "You have the four functions:\n\n- `printFizz` that prints the word `\"fizz\"` to the console,\n\n- `printBuzz` that prints the word `\"buzz\"` to the console,\n\n- `printFizzBuzz` that prints the word `\"fizzbuzz\"` to the console, and\n\n- `printNumber` that prints a given integer to the console.\n\nYou are given an instance of the class `FizzBuzz` that has four functions: `fizz`, `buzz`, `fizzbuzz` and `number`. The same instance of `FizzBuzz` will be passed to four different threads:\n\n- **Thread A:** calls `fizz()` that should output the word `\"fizz\"`.\n\n- **Thread B:** calls `buzz()` that should output the word `\"buzz\"`.\n\n- **Thread C:** calls `fizzbuzz()` that should output the word `\"fizzbuzz\"`.\n\n- **Thread D:** calls `number()` that should only output the integers.\n\nModify the given class to output the series `[1, 2, \"fizz\", 4, \"buzz\", ...]` where the `ith` token (**1-indexed**) of the series is:\n\n- `\"fizzbuzz\"` if `i` is divisible by `3` and `5`,\n\n- `\"fizz\"` if `i` is divisible by `3` and not `5`,\n\n- `\"buzz\"` if `i` is divisible by `5` and not `3`, or\n\n- `i` if `i` is not divisible by `3` or `5`.\n\nImplement the `FizzBuzz` class:\n\n- `FizzBuzz(int n)` Initializes the object with the number `n` that represents the length of the sequence that should be printed.\n\n- `void fizz(printFizz)` Calls `printFizz` to output `\"fizz\"`.\n\n- `void buzz(printBuzz)` Calls `printBuzz` to output `\"buzz\"`.\n\n- `void fizzbuzz(printFizzBuzz)` Calls `printFizzBuzz` to output `\"fizzbuzz\"`.\n\n- `void number(printNumber)` Calls `printnumber` to output the numbers.\n\n \n\n**Example 1:**\n\n```\n**Input:** n = 15\n**Output:** [1,2,\"fizz\",4,\"buzz\",\"fizz\",7,8,\"fizz\",\"buzz\",11,\"fizz\",13,14,\"fizzbuzz\"]\n\n```\n**Example 2:**\n\n```\n**Input:** n = 5\n**Output:** [1,2,\"fizz\",4,\"buzz\"]\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= n <= 50`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "fizz-buzz",
+    "print-zero-even-odd"
+  ],
+  "hasPythonJudge": false
+}

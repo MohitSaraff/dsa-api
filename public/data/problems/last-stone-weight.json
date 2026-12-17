@@ -1,0 +1,42 @@
+{
+  "id": 0,
+  "slug": "last-stone-weight",
+  "title": "Last Stone Weight",
+  "difficulty": "Easy",
+  "pattern": "heap-priority-queue",
+  "topics": [
+    "Array",
+    "Heap (Priority Queue)"
+  ],
+  "statementMd": "You are given an array of integers `stones` where `stones[i]` is the weight of the `ith` stone.\n\nWe are playing a game with the stones. On each turn, we choose the **heaviest two stones** and smash them together. Suppose the heaviest two stones have weights `x` and `y` with `x <= y`. The result of this smash is:\n\n- If `x == y`, both stones are destroyed, and\n\n- If `x != y`, the stone of weight `x` is destroyed, and the stone of weight `y` has new weight `y - x`.\n\nAt the end of the game, there is **at most one** stone left.\n\nReturn *the weight of the last remaining stone*. If there are no stones left, return `0`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** stones = [2,7,4,1,8,1]\n**Output:** 1\n**Explanation:**\nWe combine 7 and 8 to get 1 so the array converts to [2,4,1,1,1] then,\nwe combine 2 and 4 to get 2 so the array converts to [2,1,1,1] then,\nwe combine 2 and 1 to get 1 so the array converts to [1,1,1] then,\nwe combine 1 and 1 to get 0 so the array converts to [1] then that's the value of the last stone.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** stones = [1]\n**Output:** 1\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= stones.length <= 30`\n\n- `1 <= stones[i] <= 1000`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Simulate the process.  We can do it with a heap, or by sorting some list of stones every time we take a turn."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a heap priority queue to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

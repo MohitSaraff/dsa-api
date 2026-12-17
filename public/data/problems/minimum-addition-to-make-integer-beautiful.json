@@ -1,0 +1,44 @@
+{
+  "id": 0,
+  "slug": "minimum-addition-to-make-integer-beautiful",
+  "title": "Minimum Addition to Make Integer Beautiful",
+  "difficulty": "Medium",
+  "pattern": "greedy",
+  "topics": [
+    "Math",
+    "Greedy"
+  ],
+  "statementMd": "You are given two positive integers `n` and `target`.\n\nAn integer is considered **beautiful** if the sum of its digits is less than or equal to `target`.\n\nReturn the *minimum **non-negative** integer *`x`* such that *`n + x`* is beautiful*. The input will be generated such that it is always possible to make `n` beautiful.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** n = 16, target = 6\n**Output:** 4\n**Explanation:** Initially n is 16 and its digit sum is 1 + 6 = 7. After adding 4, n becomes 20 and digit sum becomes 2 + 0 = 2. It can be shown that we can not make n beautiful with adding non-negative integer less than 4.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** n = 467, target = 6\n**Output:** 33\n**Explanation:** Initially n is 467 and its digit sum is 4 + 6 + 7 = 17. After adding 33, n becomes 500 and digit sum becomes 5 + 0 + 0 = 5. It can be shown that we can not make n beautiful with adding non-negative integer less than 33.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** n = 1, target = 1\n**Output:** 0\n**Explanation:** Initially n is 1 and its digit sum is 1, which is already smaller than or equal to target.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= n <= 1012`\n\n- `1 <= target <= 150`\n\n- The input will be generated such that it is always possible to make `n` beautiful.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Think about each digit independently."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Turn the rightmost non-zero digit to zero until the digit sum is greater than target."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "happy-number"
+  ],
+  "hasPythonJudge": false
+}

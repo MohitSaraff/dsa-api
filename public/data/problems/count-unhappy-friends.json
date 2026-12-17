@@ -1,0 +1,42 @@
+{
+  "id": 0,
+  "slug": "count-unhappy-friends",
+  "title": "Count Unhappy Friends",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Simulation"
+  ],
+  "statementMd": "You are given a list of `preferences` for `n` friends, where `n` is always **even**.\n\nFor each person `i`, `preferences[i]` contains a list of friends **sorted** in the **order of preference**. In other words, a friend earlier in the list is more preferred than a friend later in the list. Friends in each list are denoted by integers from `0` to `n-1`.\n\nAll the friends are divided into pairs. The pairings are given in a list `pairs`, where `pairs[i] = [xi, yi]` denotes `xi` is paired with `yi` and `yi` is paired with `xi`.\n\nHowever, this pairing may cause some of the friends to be unhappy. A friend `x` is unhappy if `x` is paired with `y` and there exists a friend `u` who is paired with `v` but:\n\n- `x` prefers `u` over `y`, and\n\n- `u` prefers `x` over `v`.\n\nReturn *the number of unhappy friends*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** n = 4, preferences = [[1, 2, 3], [3, 2, 0], [3, 1, 0], [1, 2, 0]], pairs = [[0, 1], [2, 3]]\n**Output:** 2\n**Explanation:**\nFriend 1 is unhappy because:\n- 1 is paired with 0 but prefers 3 over 0, and\n- 3 prefers 1 over 2.\nFriend 3 is unhappy because:\n- 3 is paired with 2 but prefers 1 over 2, and\n- 1 prefers 3 over 0.\nFriends 0 and 2 are happy.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** n = 2, preferences = [[1], [0]], pairs = [[1, 0]]\n**Output:** 0\n**Explanation:** Both friends 0 and 1 are happy.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** n = 4, preferences = [[1, 3, 2], [2, 3, 0], [1, 3, 0], [0, 2, 1]], pairs = [[1, 3], [0, 2]]\n**Output:** 4\n\n```\n\n \n\n**Constraints:**\n\n- `2 <= n <= 500`\n\n- `n` is even.\n\n- `preferences.length == n`\n\n- `preferences[i].length == n - 1`\n\n- `0 <= preferences[i][j] <= n - 1`\n\n- `preferences[i]` does not contain `i`.\n\n- All values in `preferences[i]` are unique.\n\n- `pairs.length == n/2`\n\n- `pairs[i].length == 2`\n\n- `xi != yi`\n\n- `0 <= xi, yi <= n - 1`\n\n- Each person is contained in **exactly one** pair.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Create a matrix “rank” where rank[i][j] holds how highly friend ‘i' views ‘j’. This allows for O(1) comparisons between people"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

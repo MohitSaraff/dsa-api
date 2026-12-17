@@ -1,0 +1,44 @@
+{
+  "id": 0,
+  "slug": "alert-using-same-key-card-three-or-more-times-in-a-one-hour-period",
+  "title": "Alert Using Same Key-Card Three or More Times in a One Hour Period",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "String",
+    "Sorting"
+  ],
+  "statementMd": "LeetCode company workers use key-cards to unlock office doors. Each time a worker uses their key-card, the security system saves the worker's name and the time when it was used. The system emits an **alert** if any worker uses the key-card **three or more times** in a one-hour period.\n\nYou are given a list of strings `keyName` and `keyTime` where `[keyName[i], keyTime[i]]` corresponds to a person's name and the time when their key-card was used **in a** **single day**.\n\nAccess times are given in the **24-hour time format \"HH:MM\"**, such as `\"23:51\"` and `\"09:49\"`.\n\nReturn a *list of unique worker names who received an alert for frequent keycard use*. Sort the names in **ascending order alphabetically**.\n\nNotice that `\"10:00\"` - `\"11:00\"` is considered to be within a one-hour period, while `\"22:51\"` - `\"23:52\"` is not considered to be within a one-hour period.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** keyName = [\"daniel\",\"daniel\",\"daniel\",\"luis\",\"luis\",\"luis\",\"luis\"], keyTime = [\"10:00\",\"10:40\",\"11:00\",\"09:00\",\"11:00\",\"13:00\",\"15:00\"]\n**Output:** [\"daniel\"]\n**Explanation:** \"daniel\" used the keycard 3 times in a one-hour period (\"10:00\",\"10:40\", \"11:00\").\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** keyName = [\"alice\",\"alice\",\"alice\",\"bob\",\"bob\",\"bob\",\"bob\"], keyTime = [\"12:01\",\"12:00\",\"18:00\",\"21:00\",\"21:20\",\"21:30\",\"23:00\"]\n**Output:** [\"bob\"]\n**Explanation:** \"bob\" used the keycard 3 times in a one-hour period (\"21:00\",\"21:20\", \"21:30\").\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= keyName.length, keyTime.length <= 105`\n\n- `keyName.length == keyTime.length`\n\n- `keyTime[i]` is in the format **\"HH:MM\"**.\n\n- `[keyName[i], keyTime[i]]` is **unique**.\n\n- `1 <= keyName[i].length <= 10`\n\n- `keyName[i] contains only lowercase English letters.`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Group the times by the name of the card user, then sort each group"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

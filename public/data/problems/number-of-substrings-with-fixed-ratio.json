@@ -1,0 +1,46 @@
+{
+  "id": 0,
+  "slug": "number-of-substrings-with-fixed-ratio",
+  "title": "Number of Substrings With Fixed Ratio",
+  "difficulty": "Medium",
+  "pattern": "math-geometry",
+  "topics": [
+    "Hash Table",
+    "Math",
+    "String",
+    "Prefix Sum"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Let Func(i) denote the number of 0’s in the prefix [0…i]. We want to find the number of pairs of indices L and R such that Func(R) - Func(L) : R - L - Func(R) + Func(L) = num1 : num2."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "It is better to simplify the formula."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Func(R) * (num1 + num2) - R * num1 = Func(L) * (num1 + num2) - L * num1."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "count-binary-substrings"
+  ],
+  "hasPythonJudge": false
+}

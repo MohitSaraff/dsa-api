@@ -1,0 +1,43 @@
+{
+  "id": 0,
+  "slug": "alt-and-tab-simulation",
+  "title": "Alt and Tab Simulation",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "Simulation"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Let’s answer the queries offline."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Start from the **last** query until you reach the first query."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Each time, append the value of that query to a `ans` array if it wasn’t already appended."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

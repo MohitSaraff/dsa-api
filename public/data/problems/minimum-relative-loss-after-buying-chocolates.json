@@ -1,0 +1,44 @@
+{
+  "id": 0,
+  "slug": "minimum-relative-loss-after-buying-chocolates",
+  "title": "Minimum Relative Loss After Buying Chocolates",
+  "difficulty": "Hard",
+  "pattern": "binary-search",
+  "topics": [
+    "Array",
+    "Binary Search",
+    "Sorting",
+    "Prefix Sum"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "First sort `prices`."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "For one query, imagine `mi` is `1`. It can be shown that Bob should select either the first one (the cheapest one) or the last one (the most expensive)."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Now if `mi > 1`, separate the chocolates into two parts. The first part is chocolates having a price less than or equal to `k`, the rest would be in the second part."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

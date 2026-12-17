@@ -1,0 +1,44 @@
+{
+  "id": 0,
+  "slug": "make-string-anti-palindrome",
+  "title": "Make String Anti-palindrome",
+  "difficulty": "Hard",
+  "pattern": "greedy",
+  "topics": [
+    "String",
+    "Greedy",
+    "Sorting",
+    "Counting Sort"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Sort the string."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Check if there are equivalent characters in the middle, if there are, shift the ones from the right side more to the right until they don't overlap."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

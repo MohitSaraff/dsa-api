@@ -1,0 +1,41 @@
+{
+  "id": 1193,
+  "slug": "count-beautiful-numbers",
+  "title": "Count Beautiful Numbers",
+  "difficulty": "Hard",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Dynamic Programming"
+  ],
+  "statementMd": "You are given two positive integers, `l` and `r`. A positive integer is called **beautiful** if the product of its digits is divisible by the sum of its digits.\n\nReturn the count of **beautiful** numbers between `l` and `r`, inclusive.\n\n \n\n**Example 1:**\n\n**Input:** l = 10, r = 20\n\n**Output:** 2\n\n**Explanation:**\n\nThe beautiful numbers in the range are 10 and 20.\n\n**Example 2:**\n\n**Input:** l = 1, r = 15\n\n**Output:** 10\n\n**Explanation:**\n\nThe beautiful numbers in the range are 1, 2, 3, 4, 5, 6, 7, 8, 9, and 10.\n\n \n\n**Constraints:**\n\n- `1 <= l <= r < 109`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Use digit dynamic programming."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a dynamic programming to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,45 @@
+{
+  "id": 0,
+  "slug": "minimum-moves-to-convert-string",
+  "title": "Minimum Moves to Convert String",
+  "difficulty": "Easy",
+  "pattern": "greedy",
+  "topics": [
+    "String",
+    "Greedy"
+  ],
+  "statementMd": "You are given a string `s` consisting of `n` characters which are either `'X'` or `'O'`.\n\nA **move** is defined as selecting **three** **consecutive characters** of `s` and converting them to `'O'`. Note that if a move is applied to the character `'O'`, it will stay the **same**.\n\nReturn *the **minimum** number of moves required so that all the characters of *`s`* are converted to *`'O'`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** s = \"XXX\"\n**Output:** 1\n**Explanation:** XXX -> OOO\nWe select all the 3 characters and convert them in one move.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** s = \"XXOX\"\n**Output:** 2\n**Explanation:** XXOX -> OOOX -> OOOO\nWe select the first 3 characters in the first move, and convert them to `'O'`.\nThen we select the last 3 characters and convert them so that the final string contains all `'O'`s.\n```\n\n**Example 3:**\n\n```\n\n**Input:** s = \"OOOO\"\n**Output:** 0\n**Explanation:** There are no `'X's` in `s` to convert.\n\n```\n\n \n\n**Constraints:**\n\n- `3 <= s.length <= 1000`\n\n- `s[i]` is either `'X'` or `'O'`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Find the smallest substring you need to consider at a time."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Try delaying a move as long as possible."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "minimum-cost-to-convert-string-i",
+    "minimum-cost-to-convert-string-ii"
+  ],
+  "hasPythonJudge": false
+}

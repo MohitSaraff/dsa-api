@@ -1,0 +1,68 @@
+{
+  "id": 0,
+  "slug": "self-crossing",
+  "title": "Self Crossing",
+  "difficulty": "Hard",
+  "pattern": "math-geometry",
+  "topics": [
+    "Array",
+    "Math",
+    "Geometry"
+  ],
+  "statementMd": "You are given an array of integers `distance`.\n\nYou start at the point `(0, 0)` on an **X-Y plane,** and you move `distance[0]` meters to the north, then `distance[1]` meters to the west, `distance[2]` meters to the south, `distance[3]` meters to the east, and so on. In other words, after each move, your direction changes counter-clockwise.\n\nReturn `true` *if your path crosses itself or *`false`* if it does not*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** distance = [2,1,1,2]\n**Output:** true\n**Explanation:** The path crosses itself at the point (0, 1).\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** distance = [1,2,3,4]\n**Output:** false\n**Explanation:** The path does not cross itself at any point.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** distance = [1,1,1,2,1]\n**Output:** true\n**Explanation:** The path crosses itself at the point (0, 0).\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= distance.length <= 105`\n\n- `1 <= distance[i] <= 105`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a math geometry to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def isSelfCrossing(self, x: List[int]) -> bool:\n    if len(x) <= 3:\n      return False\n\n    for i in range(3, len(x)):\n      if x[i - 2] <= x[i] and x[i - 1] <= x[i - 3]:\n        return True\n      if i >= 4 and x[i - 1] == x[i - 3] and x[i - 2] <= x[i] + x[i - 4]:\n        return True\n      if i >= 5 and x[i - 4] <= x[i - 2] and x[i - 2] <= x[i] + x[i - 4] and x[i - 1] <= x[i - 3] and x[i - 3] <= x[i - 1] + x[i - 5]:\n        return True\n\n    return False",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public boolean isSelfCrossing(int[] x) {\n    if (x.length <= 3)\n      return false;\n\n    for (int i = 3; i < x.length; ++i) {\n      if (x[i - 2] <= x[i] && x[i - 1] <= x[i - 3])\n        return true;\n      if (i >= 4 && x[i - 1] == x[i - 3] && x[i - 2] <= x[i] + x[i - 4])\n        return true;\n      if (i >= 5 && x[i - 4] <= x[i - 2] && x[i - 2] <= x[i] + x[i - 4] && x[i - 1] <= x[i - 3] &&\n          x[i - 3] <= x[i - 1] + x[i - 5])\n        return true;\n    }\n\n    return false;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  bool isSelfCrossing(vector<int>& x) {\n    if (x.size() <= 3)\n      return false;\n\n    for (int i = 3; i < x.size(); ++i) {\n      if (x[i - 2] <= x[i] && x[i - 1] <= x[i - 3])\n        return true;\n      if (i >= 4 && x[i - 1] == x[i - 3] && x[i - 2] <= x[i] + x[i - 4])\n        return true;\n      if (i >= 5 && x[i - 4] <= x[i - 2] && x[i - 2] <= x[i] + x[i - 4] &&\n          x[i - 1] <= x[i - 3] && x[i - 3] <= x[i - 1] + x[i - 5])\n        return true;\n    }\n\n    return false;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

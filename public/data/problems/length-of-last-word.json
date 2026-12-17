@@ -1,0 +1,66 @@
+{
+  "id": 0,
+  "slug": "length-of-last-word",
+  "title": "Length of Last Word",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "String"
+  ],
+  "statementMd": "Given a string `s` consisting of words and spaces, return *the length of the **last** word in the string.*\n\nA **word** is a maximal substring consisting of non-space characters only.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** s = \"Hello World\"\n**Output:** 5\n**Explanation:** The last word is \"World\" with length 5.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** s = \"   fly me   to   the moon  \"\n**Output:** 4\n**Explanation:** The last word is \"moon\" with length 4.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** s = \"luffy is still joyboy\"\n**Output:** 6\n**Explanation:** The last word is \"joyboy\" with length 6.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= s.length <= 104`\n\n- `s` consists of only English letters and spaces `' '`.\n\n- There will be at least one word in `s`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def lengthOfLastWord(self, s: str) -> int:\n    i = len(s) - 1\n\n    while i >= 0 and s[i] == ' ':\n      i -= 1\n    lastIndex = i\n    while i >= 0 and s[i] != ' ':\n      i -= 1\n\n    return lastIndex - i",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int lengthOfLastWord(String s) {\n    int i = s.length() - 1;\n\n    while (i >= 0 && s.charAt(i) == ' ')\n      --i;\n    final int lastIndex = i;\n    while (i >= 0 && s.charAt(i) != ' ')\n      --i;\n\n    return lastIndex - i;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int lengthOfLastWord(string s) {\n    int i = s.length() - 1;\n\n    while (i >= 0 && s[i] == ' ')\n      --i;\n    const int lastIndex = i;\n    while (i >= 0 && s[i] != ' ')\n      --i;\n\n    return lastIndex - i;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

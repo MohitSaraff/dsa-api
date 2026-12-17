@@ -1,0 +1,164 @@
+{
+  "id": 376,
+  "slug": "regex-crossword-solver",
+  "title": "Regex Crossword Solver",
+  "difficulty": "Hard",
+  "pattern": "intervals",
+  "topics": [
+    "dataset",
+    "strings"
+  ],
+  "statementMd": "Given a crossword puzzle grid (represented as a list of strings) and a list of regular expressions, determine if the crossword puzzle can be solved such that each row and column matches the corresponding regular expression. Return 1 if solvable, otherwise 0. Assume '.' matches any single character, '*' matches zero or more occurrences of the preceding character, and '+' matches one or more occurrences of the preceding character. '^' and '$' denote the start and end of the string, respectively. The regular expressions are anchored (i.e., they implicitly start with '^' and end with '$').",
+  "constraintsMd": "- col_regexes.length == grid.length\n- 1 <= col_regexes.length <= 10\n- row_regexes.length == grid.length\n- 1 <= row_regexes.length <= 10\n- grid[i].length == grid.length for all i\n- 1 <= grid.length <= 10",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a intervals to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, grid: list, col_regexes: list, row_regexes: list) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"grid\":[\"a\",\"b\",\"c\"],\"col_regexes\":[\"a\",\"b\",\"c\"],\"row_regexes\":[\"a\",\"b\",\"c\"]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"grid\":[\"abc\",\"def\",\"ghi\"],\"col_regexes\":[\"a.c\",\"b.f\",\"c.i\"],\"row_regexes\":[\"a.c\",\"d.f\",\"g.i\"]}",
+      "expectedStdout": "0"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"grid\":[\"aaaa\",\"bbbb\",\"cccc\",\"dddd\"],\"col_regexes\":[\"a*\",\"b*\",\"c*\",\"d*\"],\"row_regexes\":[\"a+\",\"b+\",\"c+\",\"d+\"]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"grid\":[\"xyz\",\"pqr\",\"stu\"],\"col_regexes\":[\"x.p.s\",\"y.q.t\",\"z.r.u\"],\"row_regexes\":[\"x..\",\"p..\",\"s..\"]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"grid\":[\"aa\",\"bb\"],\"col_regexes\":[\"a+\",\"b+\"],\"row_regexes\":[\"a+\",\"b+\"]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"grid\":[\"a\",\"a\",\"a\"],\"col_regexes\":[\"a\",\"a\",\"a\"],\"row_regexes\":[\"a\",\"a\",\"a\"]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"grid\":[\"abcd\",\"efgh\",\"ijkl\",\"mnop\"],\"col_regexes\":[\"a.e.i.m\",\"b.f.j.n\",\"c.g.k.o\",\"d.h.l.p\"],\"row_regexes\":[\"a...d\",\"e...h\",\"i...l\",\"m...p\"]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"grid\":[\"ab\",\"cd\"],\"col_regexes\":[\"a.c\",\"b.d\"],\"row_regexes\":[\"a.b\",\"c.d\"]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"grid\":[\"xyz\",\"abc\",\"def\"],\"col_regexes\":[\"x.a.d\",\"y.b.e\",\"z.c.f\"],\"row_regexes\":[\"x..\",\"a..\",\"d..\"]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"grid\":[\"aaaa\",\"bbbb\",\"cccc\",\"dddd\",\"eeee\"],\"col_regexes\":[\"a*\",\"b*\",\"c*\",\"d*\",\"e*\"],\"row_regexes\":[\"a+\",\"b+\",\"c+\",\"d+\",\"e+\"]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"grid\":[\"abcde\",\"fghij\",\"klmno\",\"pqrst\",\"uvwxy\"],\"col_regexes\":[\"a.f.k.p.u\",\"b.g.l.q.v\",\"c.h.m.r.w\",\"d.i.n.s.x\",\"e.j.o.t.y\"],\"row_regexes\":[\"a....e\",\"f....j\",\"k....o\",\"p....t\",\"u....y\"]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"grid\":[\"ab\",\"cd\"],\"col_regexes\":[\"a.c\",\"b.d\"],\"row_regexes\":[\"a.c\",\"c.d\"]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"grid\":[\"abc\",\"def\",\"ghi\"],\"col_regexes\":[\"[adg]\",\"[beh]\",\"[cfi]\"],\"row_regexes\":[\"a.c\",\"d.f\",\"g.i\"]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"grid\":[\"aaaa\",\"bbbb\",\"cccc\"],\"col_regexes\":[\"a*\",\"b*\",\"c*\"],\"row_regexes\":[\"a+\",\"b+\",\"c+\"]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"grid\":[\"abcd\",\"efgh\",\"ijkl\"],\"col_regexes\":[\"a.e.i\",\"b.f.j\",\"c.g.k\",\"d.h.l\"],\"row_regexes\":[\"a...d\",\"e...h\",\"i...l\"]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"grid\":[\"ab\",\"cd\"],\"col_regexes\":[\"a.d\",\"b.c\"],\"row_regexes\":[\"a.c\",\"b.d\"]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 16,
+      "stdin": "{\"grid\":[\"aaaa\",\"bbbb\",\"cccc\",\"dddd\"],\"col_regexes\":[\"a*\",\"b*\",\"c*\",\"d*\"],\"row_regexes\":[\"a+\",\"b+\",\"c+\",\"d*\"]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"grid\":[\"abc\",\"def\",\"ghi\"],\"col_regexes\":[\"[adg]\",\"[beh]\",\"[cfi]\"],\"row_regexes\":[\"a.*c\",\"d.*f\",\"g.*i\"]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 18,
+      "stdin": "{\"grid\":[\"ab\",\"cd\",\"ef\"],\"col_regexes\":[\"a.e\",\"b.f\",\"c.d\"],\"row_regexes\":[\"a..\",\"c..\",\"e..\"]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 19,
+      "stdin": "{\"grid\":[\"aaaa\",\"bbbb\",\"cccc\"],\"col_regexes\":[\"a+\",\"b+\",\"c+\"],\"row_regexes\":[\"a*\",\"b*\",\"c*\"]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 20,
+      "stdin": "{\"grid\":[\"aa\",\"bb\",\"cc\"],\"col_regexes\":[\"a+\",\"b+\",\"c+\"],\"row_regexes\":[\"a+\",\"b+\",\"c+\"]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"grid\":[\"ab\",\"cd\",\"ef\",\"gh\"],\"col_regexes\":[\"a.e.g\",\"b.f.h\",\"c.d\"],\"row_regexes\":[\"a..\",\"c..\",\"e..\",\"g..\"]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 22,
+      "stdin": "{\"grid\":[\"aaaa\",\"bbbb\",\"cccc\",\"dddd\",\"eeee\"],\"col_regexes\":[\"a*\",\"b*\",\"c*\",\"d*\",\"e*\"],\"row_regexes\":[\"a+\",\"b+\",\"c+\",\"d+\",\"e*\"]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 23,
+      "stdin": "{\"grid\":[\"ab\",\"cd\"],\"col_regexes\":[\"a.c\",\"b.d\"],\"row_regexes\":[\"a.c\",\"d.c\"]}",
+      "expectedStdout": "0"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

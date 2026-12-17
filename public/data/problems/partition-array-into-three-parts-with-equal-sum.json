@@ -1,0 +1,69 @@
+{
+  "id": 0,
+  "slug": "partition-array-into-three-parts-with-equal-sum",
+  "title": "Partition Array Into Three Parts With Equal Sum",
+  "difficulty": "Easy",
+  "pattern": "greedy",
+  "topics": [
+    "Array",
+    "Greedy"
+  ],
+  "statementMd": "Given an array of integers `arr`, return `true` if we can partition the array into three **non-empty** parts with equal sums.\n\nFormally, we can partition the array if we can find indexes `i + 1 < j` with `(arr[0] + arr[1] + ... + arr[i] == arr[i + 1] + arr[i + 2] + ... + arr[j - 1] == arr[j] + arr[j + 1] + ... + arr[arr.length - 1])`\n\n \n\n**Example 1:**\n\n```\n\n**Input:** arr = [0,2,1,-6,6,-7,9,1,2,0,1]\n**Output:** true\n**Explanation: **0 + 2 + 1 = -6 + 6 - 7 + 9 + 1 = 2 + 0 + 1\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** arr = [0,2,1,-6,6,7,9,-1,2,0,1]\n**Output:** false\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** arr = [3,3,6,5,-2,2,5,1,-9,4]\n**Output:** true\n**Explanation: **3 + 3 = 6 = 5 - 2 + 2 + 5 + 1 - 9 + 4\n\n```\n\n \n\n**Constraints:**\n\n- `3 <= arr.length <= 5 * 104`\n\n- `-104 <= arr[i] <= 104`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "If we have three parts with the same sum, what is the sum of each?\r\nIf you can find the first part, can you find the second part?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a greedy to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def canThreePartsEqualSum(self, A: List[int]) -> bool:\n    summ = sum(A)\n    prefix = 0\n    parts = 1\n\n    for a in A:\n      prefix += a\n      if prefix == summ * parts // 3:\n        parts += 1\n\n    return summ % 3 == 0 and parts >= 3",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public boolean canThreePartsEqualSum(int[] A) {\n    int sum = Arrays.stream(A).sum();\n    int prefix = 0;\n    int parts = 1;\n\n    for (int a : A) {\n      prefix += a;\n      if (prefix == sum * parts / 3)\n        ++parts;\n    }\n\n    return sum % 3 == 0 && parts >= 3;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  bool canThreePartsEqualSum(vector<int>& A) {\n    int sum = accumulate(begin(A), end(A), 0);\n    int prefix = 0;\n    int parts = 1;\n\n    for (int a : A) {\n      prefix += a;\n      if (prefix == sum * parts / 3)\n        ++parts;\n    }\n\n    return sum % 3 == 0 && parts >= 3;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "find-the-middle-index-in-array"
+  ],
+  "hasPythonJudge": false
+}

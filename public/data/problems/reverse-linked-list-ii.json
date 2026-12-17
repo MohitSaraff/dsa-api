@@ -1,0 +1,68 @@
+{
+  "id": 0,
+  "slug": "reverse-linked-list-ii",
+  "title": "Reverse Linked List II",
+  "difficulty": "Medium",
+  "pattern": "linked-list",
+  "topics": [
+    "Linked List"
+  ],
+  "statementMd": "Given the `head` of a singly linked list and two integers `left` and `right` where `left <= right`, reverse the nodes of the list from position `left` to position `right`, and return *the reversed list*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** head = [1,2,3,4,5], left = 2, right = 4\n**Output:** [1,4,3,2,5]\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** head = [5], left = 1, right = 1\n**Output:** [5]\n\n```\n\n \n\n**Constraints:**\n\n- The number of nodes in the list is `n`.\n\n- `1 <= n <= 500`\n\n- `-500 <= Node.val <= 500`\n\n- `1 <= left <= right <= n`\n\n \n\n**Follow up:** Could you do it in one pass?",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a linked list to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def reverseBetween(self, head: Optional[ListNode], left: int, right: int) -> Optional[ListNode]:\n    if left == 1:\n      return self.reverseN(head, right)\n\n    head.next = self.reverseBetween(head.next, left - 1, right - 1)\n    return head\n\n  def reverseN(self, head: Optional[ListNode], n: int) -> Optional[ListNode]:\n    if n == 1:\n      return head\n\n    newHead = self.reverseN(head.next, n - 1)\n    headNext = head.next\n    head.next = headNext.next\n    headNext.next = head\n    return newHead",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public ListNode reverseBetween(ListNode head, int left, int right) {\n    if (left == 1)\n      return reverseN(head, right);\n\n    head.next = reverseBetween(head.next, left - 1, right - 1);\n\n    return head;\n  }\n\n  private ListNode reverseN(ListNode head, int n) {\n    if (n == 1)\n      return head;\n\n    ListNode newHead = reverseN(head.next, n - 1);\n    ListNode headNext = head.next;\n    head.next = headNext.next;\n    headNext.next = head;\n\n    return newHead;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  ListNode* reverseBetween(ListNode* head, int left, int right) {\n    if (left == 1)\n      return reverseN(head, right);\n\n    head->next = reverseBetween(head->next, left - 1, right - 1);\n\n    return head;\n  }\n\n private:\n  ListNode* reverseN(ListNode* head, int n) {\n    if (n == 1)\n      return head;\n\n    ListNode* newHead = reverseN(head->next, n - 1);\n    ListNode* headNext = head->next;\n    head->next = headNext->next;\n    headNext->next = head;\n\n    return newHead;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "reverse-linked-list"
+  ],
+  "hasPythonJudge": false
+}

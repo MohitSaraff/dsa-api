@@ -1,0 +1,98 @@
+{
+  "id": 645,
+  "slug": "strobogrammatic-number-iii",
+  "title": "Strobogrammatic Number III",
+  "difficulty": "Hard",
+  "pattern": "backtracking",
+  "topics": [
+    "Array",
+    "String",
+    "Recursion"
+  ],
+  "statementMd": "Detect cycle in a directed graph using Depth-First Search (DFS). Given a directed graph represented as an adjacency list, determine if a cycle exists in the graph. A cycle is a path that starts and ends at the same vertex, and passes through at least one edge. Your function should return `true` if a cycle is detected, and `false` otherwise. The graph is represented as a dictionary where each key is a node and its corresponding value is a list of its neighbors. For example, the graph `{0: [1, 2], 1: [2], 2: [0, 3], 3: []}` represents a graph with 4 nodes and 5 edges.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a backtracking to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n  def strobogrammaticInRange(self, low: str, high: str) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"graph\":{\"0\":[1,2],\"1\":[2],\"2\":[0,3],\"3\":[]}}",
+      "expectedStdout": "true"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"graph\":{\"0\":[1],\"1\":[2],\"2\":[]}}",
+      "expectedStdout": "false"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"graph\":{\"0\":[1,2,3],\"1\":[2],\"2\":[3],\"3\":[0]}}",
+      "expectedStdout": "true"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"graph\":{\"0\":[],\"1\":[],\"2\":[]}}",
+      "expectedStdout": "false"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"graph\":{\"0\":[1],\"1\":[2],\"2\":[3],\"3\":[4],\"4\":[5],\"5\":[0]}}",
+      "expectedStdout": "true"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def strobogrammaticInRange(self, low: str, high: str) -> int:\n    pairs = [['0', '0'], ['1', '1'], ['6', '9'], ['8', '8'], ['9', '6']]\n    ans = 0\n\n    def dfs(s: List[chr], l: int, r: int) -> None:\n      nonlocal ans\n      if l > r:\n        if len(s) == len(low) and ''.join(s) < low:\n          return\n        if len(s) == len(high) and ''.join(s) > high:\n          return\n        ans += 1\n        return\n\n      for leftDigit, rightDigit in pairs:\n        if l == r and leftDigit != rightDigit:\n          continue\n        s[l] = leftDigit\n        s[r] = rightDigit\n        if len(s) > 1 and s[0] == '0':\n          continue\n        dfs(s, l + 1, r - 1)\n\n    for n in range(len(low), len(high) + 1):\n      dfs([' '] * n, 0, n - 1)\n\n    return ans",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int strobogrammaticInRange(String low, String high) {\n    for (int n = low.length(); n <= high.length(); ++n) {\n      char[] c = new char[n];\n      dfs(low, high, c, 0, n - 1);\n    }\n\n    return ans;\n  }\n\n  private int ans = 0;\n\n  private static final char[][] pairs = {\n      {'0', '0'}, {'1', '1'}, {'6', '9'}, {'8', '8'}, {'9', '6'}};\n\n  private void dfs(final String low, final String high, char[] c, int l, int r) {\n    if (l > r) {\n      final String s = new String(c);\n      if (s.length() == low.length() && s.compareTo(low) < 0)\n        return;\n      if (s.length() == high.length() && s.compareTo(high) > 0)\n        return;\n      ++ans;\n      return;\n    }\n\n    for (char[] pair : pairs) {\n      if (l == r && pair[0] != pair[1])\n        continue;\n      c[l] = pair[0];\n      c[r] = pair[1];\n      if (c.length > 1 && c[0] == '0')\n        continue;\n      dfs(low, high, c, l + 1, r - 1);\n    }\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int strobogrammaticInRange(string low, string high) {\n    int ans = 0;\n\n    for (int n = low.length(); n <= high.length(); ++n) {\n      string s(n, ' ');\n      dfs(low, high, s, 0, n - 1, ans);\n    }\n\n    return ans;\n  }\n\n private:\n  const vector<pair<char, char>> pairs{\n      {'0', '0'}, {'1', '1'}, {'6', '9'}, {'8', '8'}, {'9', '6'}};\n\n  void dfs(const string& low, const string& high, string& s, int l, int r,\n           int& ans) {\n    if (l > r) {\n      if (s.length() == low.length() && s < low)\n        return;\n      if (s.length() == high.length() && s > high)\n        return;\n      ++ans;\n      return;\n    }\n\n    for (const auto& [leftDigit, rightDigit] : pairs) {\n      if (l == r && leftDigit != rightDigit)\n        continue;\n      s[l] = leftDigit;\n      s[r] = rightDigit;\n      if (s.length() > 1 && s[0] == '0')\n        continue;\n      dfs(low, high, s, l + 1, r - 1, ans);\n    }\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "strobogrammatic-number",
+    "strobogrammatic-number-ii"
+  ],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,71 @@
+{
+  "id": 0,
+  "slug": "reconstruct-itinerary",
+  "title": "Reconstruct Itinerary",
+  "difficulty": "Hard",
+  "pattern": "graphs",
+  "topics": [
+    "Depth-First Search",
+    "Graph",
+    "Eulerian Circuit"
+  ],
+  "statementMd": "You are given a list of airline `tickets` where `tickets[i] = [fromi, toi]` represent the departure and the arrival airports of one flight. Reconstruct the itinerary in order and return it.\n\nAll of the tickets belong to a man who departs from `\"JFK\"`, thus, the itinerary must begin with `\"JFK\"`. If there are multiple valid itineraries, you should return the itinerary that has the smallest lexical order when read as a single string.\n\n- For example, the itinerary `[\"JFK\", \"LGA\"]` has a smaller lexical order than `[\"JFK\", \"LGB\"]`.\n\nYou may assume all tickets form at least one valid itinerary. You must use all the tickets once and only once.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** tickets = [[\"MUC\",\"LHR\"],[\"JFK\",\"MUC\"],[\"SFO\",\"SJC\"],[\"LHR\",\"SFO\"]]\n**Output:** [\"JFK\",\"MUC\",\"LHR\",\"SFO\",\"SJC\"]\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** tickets = [[\"JFK\",\"SFO\"],[\"JFK\",\"ATL\"],[\"SFO\",\"ATL\"],[\"ATL\",\"JFK\"],[\"ATL\",\"SFO\"]]\n**Output:** [\"JFK\",\"ATL\",\"JFK\",\"SFO\",\"ATL\",\"SFO\"]\n**Explanation:** Another possible reconstruction is [\"JFK\",\"SFO\",\"ATL\",\"JFK\",\"ATL\",\"SFO\"] but it is larger in lexical order.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= tickets.length <= 300`\n\n- `tickets[i].length == 2`\n\n- `fromi.length == 3`\n\n- `toi.length == 3`\n\n- `fromi` and `toi` consist of uppercase English letters.\n\n- `fromi != toi`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a graphs to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def findItinerary(self, tickets: List[List[str]]) -> List[str]:\n    ans = []\n    graph = defaultdict(list)\n\n    for a, b in reversed(sorted(tickets)):\n      graph[a].append(b)\n\n    def dfs(u: str) -> None:\n      while u in graph and graph[u]:\n        dfs(graph[u].pop())\n      ans.append(u)\n\n    dfs('JFK')\n    return ans[::-1]",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public List<String> findItinerary(List<List<String>> tickets) {\n    LinkedList<String> ans = new LinkedList<>();\n    Map<String, Queue<String>> graph = new HashMap<>();\n\n    for (final List<String> ticket : tickets) {\n      graph.putIfAbsent(ticket.get(0), new PriorityQueue<>());\n      graph.get(ticket.get(0)).offer(ticket.get(1));\n    }\n\n    dfs(graph, \"JFK\", ans);\n    return ans;\n  }\n\n  private void dfs(Map<String, Queue<String>> graph, final String u, LinkedList<String> ans) {\n    final Queue<String> arrivals = graph.get(u);\n    while (arrivals != null && !arrivals.isEmpty())\n      dfs(graph, arrivals.poll(), ans);\n    ans.addFirst(u);\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  vector<string> findItinerary(vector<vector<string>>& tickets) {\n    vector<string> ans;\n    unordered_map<string, multiset<string>> graph;\n\n    for (const vector<string>& ticket : tickets)\n      graph[ticket[0]].insert(ticket[1]);\n\n    dfs(graph, \"JFK\", ans);\n    reverse(begin(ans), end(ans));\n    return ans;\n  }\n\n private:\n  void dfs(unordered_map<string, multiset<string>>& graph, const string& u,\n           vector<string>& ans) {\n    while (graph.count(u) && !graph[u].empty()) {\n      const string v = *begin(graph[u]);\n      graph[u].erase(begin(graph[u]));\n      dfs(graph, v, ans);\n    }\n    ans.push_back(u);\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "longest-common-subpath",
+    "valid-arrangement-of-pairs"
+  ],
+  "hasPythonJudge": false
+}

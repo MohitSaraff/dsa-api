@@ -1,0 +1,49 @@
+{
+  "id": 1022,
+  "slug": "remove-nodes-from-linked-list",
+  "title": "Remove Nodes From Linked List",
+  "difficulty": "Medium",
+  "pattern": "backtracking",
+  "topics": [
+    "Linked List",
+    "Stack",
+    "Recursion",
+    "Monotonic Stack"
+  ],
+  "statementMd": "You are given the `head` of a linked list.\n\nRemove every node which has a node with a greater value anywhere to the right side of it.\n\nReturn *the *`head`* of the modified linked list.*\n\n \n\n**Example 1:**\n\n```\n\n**Input:** head = [5,2,13,3,8]\n**Output:** [13,8]\n**Explanation:** The nodes that should be removed are 5, 2 and 3.\n- Node 13 is to the right of node 5.\n- Node 13 is to the right of node 2.\n- Node 8 is to the right of node 3.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** head = [1,1,1,1]\n**Output:** [1,1,1,1]\n**Explanation:** Every node has value 1, so no nodes are removed.\n\n```\n\n \n\n**Constraints:**\n\n- The number of the nodes in the given list is in the range `[1, 105]`.\n\n- `1 <= Node.val <= 105`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Iterate on nodes in reversed order."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "When iterating in reversed order, save the maximum value that was passed before."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "reverse-linked-list",
+    "delete-node-in-a-linked-list",
+    "next-greater-element-i",
+    "delete-nodes-from-linked-list-present-in-array"
+  ],
+  "hasPythonJudge": false
+}

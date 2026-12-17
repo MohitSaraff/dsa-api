@@ -1,0 +1,43 @@
+{
+  "id": 0,
+  "slug": "apply-transform-over-each-element-in-array",
+  "title": "Apply Transform Over Each Element in Array",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [],
+  "statementMd": "Given an integer array `arr` and a mapping function `fn`, return a new array with a transformation applied to each element.\n\nThe returned array should be created such that `returnedArray[i] = fn(arr[i], i)`.\n\nPlease solve it without the built-in `Array.map` method.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** arr = [1,2,3], fn = function plusone(n) { return n + 1; }\n**Output:** [2,3,4]\n**Explanation:**\nconst newArray = map(arr, plusone); // [2,3,4]\nThe function increases each value in the array by one.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** arr = [1,2,3], fn = function plusI(n, i) { return n + i; }\n**Output:** [1,3,5]\n**Explanation:** The function increases each value by the index it resides in.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** arr = [10,20,30], fn = function constant() { return 42; }\n**Output:** [42,42,42]\n**Explanation:** The function always returns 42.\n\n```\n\n \n\n**Constraints:**\n\n- `0 <= arr.length <= 1000`\n\n- `-109 <= arr[i] <= 109`\n\n- `fn` returns an integer.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Start by creating an array that will eventually be returned."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Loop over each element in the passed array. Push fn(arr[i]) to the returned array."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "group-by",
+    "filter-elements-from-array",
+    "array-reduce-transformation"
+  ],
+  "hasPythonJudge": false
+}

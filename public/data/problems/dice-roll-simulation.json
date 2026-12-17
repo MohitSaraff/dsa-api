@@ -1,0 +1,72 @@
+{
+  "id": 818,
+  "slug": "dice-roll-simulation",
+  "title": "Dice Roll Simulation",
+  "difficulty": "Hard",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Dynamic Programming"
+  ],
+  "statementMd": "A die simulator generates a random number from `1` to `6` for each roll. You introduced a constraint to the generator such that it cannot roll the number `i` more than `rollMax[i]` (**1-indexed**) consecutive times.\n\nGiven an array of integers `rollMax` and an integer `n`, return *the number of distinct sequences that can be obtained with exact *`n`* rolls*. Since the answer may be too large, return it **modulo** `109 + 7`.\n\nTwo sequences are considered different if at least one element differs from each other.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** n = 2, rollMax = [1,1,2,2,2,3]\n**Output:** 34\n**Explanation:** There will be 2 rolls of die, if there are no constraints on the die, there are 6 * 6 = 36 possible combinations. In this case, looking at rollMax array, the numbers 1 and 2 appear at most once consecutively, therefore sequences (1,1) and (2,2) cannot occur, so the final answer is 36-2 = 34.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** n = 2, rollMax = [1,1,1,1,1,1]\n**Output:** 30\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** n = 3, rollMax = [1,1,1,2,2,3]\n**Output:** 181\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= n <= 5000`\n\n- `rollMax.length == 6`\n\n- `1 <= rollMax[i] <= 15`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Think on Dynamic Programming."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "DP(pos, last) which means we are at the position pos having as last the last character seen."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"n\":3}",
+      "expectedStdout": "6"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"n\":5}",
+      "expectedStdout": "120"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"n\":0}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"n\":1}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"n\":20}",
+      "expectedStdout": "2432902008176640000"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [
+    "find-missing-observations",
+    "number-of-distinct-roll-sequences"
+  ],
+  "hasPythonJudge": false
+}

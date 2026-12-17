@@ -1,0 +1,70 @@
+{
+  "id": 0,
+  "slug": "maximum-product-of-three-numbers",
+  "title": "Maximum Product of Three Numbers",
+  "difficulty": "Easy",
+  "pattern": "math-geometry",
+  "topics": [
+    "Array",
+    "Math",
+    "Sorting"
+  ],
+  "statementMd": "Given an integer array `nums`, *find three numbers whose product is maximum and return the maximum product*.\n\n \n\n**Example 1:**\n\n```\n**Input:** nums = [1,2,3]\n**Output:** 6\n\n```\n**Example 2:**\n\n```\n**Input:** nums = [1,2,3,4]\n**Output:** 24\n\n```\n**Example 3:**\n\n```\n**Input:** nums = [-1,-2,-3]\n**Output:** -6\n\n```\n\n \n\n**Constraints:**\n\n- `3 <= nums.length <= 104`\n\n- `-1000 <= nums[i] <= 1000`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a math geometry to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def maximumProduct(self, nums: List[int]) -> int:\n    nums.sort()\n    return max(nums[-1] * nums[0] * nums[1],\n               nums[-1] * nums[-2] * nums[-3])",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int maximumProduct(int[] nums) {\n    final int n = nums.length;\n    Arrays.sort(nums);\n    return Math.max(nums[n - 1] * nums[0] * nums[1], nums[n - 1] * nums[n - 2] * nums[n - 3]);\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int maximumProduct(vector<int>& nums) {\n    const int n = nums.size();\n    sort(begin(nums), end(nums));\n    return max(nums[n - 1] * nums[0] * nums[1],\n               nums[n - 1] * nums[n - 2] * nums[n - 3]);\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "maximum-product-subarray"
+  ],
+  "hasPythonJudge": false
+}

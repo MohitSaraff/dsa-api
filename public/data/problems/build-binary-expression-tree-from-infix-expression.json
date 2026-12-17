@@ -1,0 +1,47 @@
+{
+  "id": 0,
+  "slug": "build-binary-expression-tree-from-infix-expression",
+  "title": "Build Binary Expression Tree From Infix Expression",
+  "difficulty": "Hard",
+  "pattern": "stack",
+  "topics": [
+    "String",
+    "Stack",
+    "Tree",
+    "Binary Tree"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Convert infix expression to postfix expression."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Build an expression tree from the postfix expression."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "basic-calculator-iii",
+    "check-if-two-expression-trees-are-equivalent"
+  ],
+  "hasPythonJudge": false
+}

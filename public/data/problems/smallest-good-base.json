@@ -1,0 +1,67 @@
+{
+  "id": 0,
+  "slug": "smallest-good-base",
+  "title": "Smallest Good Base",
+  "difficulty": "Hard",
+  "pattern": "binary-search",
+  "topics": [
+    "Math",
+    "Binary Search"
+  ],
+  "statementMd": "Given an integer `n` represented as a string, return *the smallest **good base** of* `n`.\n\nWe call `k >= 2` a **good base** of `n`, if all digits of `n` base `k` are `1`'s.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** n = \"13\"\n**Output:** \"3\"\n**Explanation:** 13 base 3 is 111.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** n = \"4681\"\n**Output:** \"8\"\n**Explanation:** 4681 base 8 is 11111.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** n = \"1000000000000000000\"\n**Output:** \"999999999999999999\"\n**Explanation:** 1000000000000000000 base 999999999999999999 is 11.\n\n```\n\n \n\n**Constraints:**\n\n- `n` is an integer in the range `[3, 1018]`.\n\n- `n` does not contain any leading zeros.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a binary search to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def smallestGoodBase(self, n: str) -> str:\n    n = int(n)\n\n    for m in range(int(math.log(n, 2)), 1, -1):\n      k = int(n**m**-1)\n      if (k**(m + 1) - 1) // (k - 1) == n:\n        return str(k)\n\n    return str(n - 1)",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public String smallestGoodBase(String n) {\n    final long num = Long.parseLong(n);\n    final int log2 = (int) (Math.log(num) / Math.log(2));\n\n    for (int m = log2; m >= 2; --m) {\n      int k = (int) Math.floor(Math.pow(num, 1.0 / m));\n      long sum = 1;\n      long prod = 1;\n      for (int i = 0; i < m; ++i) {\n        prod *= k;\n        sum += prod;\n      }\n      if (sum == num)\n        return String.valueOf(k);\n    }\n\n    return String.valueOf(num - 1);\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  string smallestGoodBase(string n) {\n    const long num = stol(n);\n\n    for (int m = log2(num); m >= 2; --m) {\n      const int k = pow(num, 1.0 / m);\n      long sum = 1;\n      long prod = 1;\n      for (int i = 0; i < m; ++i) {\n        prod *= k;\n        sum += prod;\n      }\n      if (sum == num)\n        return to_string(k);\n    }\n\n    return to_string(num - 1);\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

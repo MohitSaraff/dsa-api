@@ -1,0 +1,102 @@
+{
+  "id": 657,
+  "slug": "super-ugly-number",
+  "title": "Super Ugly Number",
+  "difficulty": "Medium",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Math",
+    "Dynamic Programming"
+  ],
+  "statementMd": "A **super ugly number** is a positive integer whose prime factors are in the array `primes`.\n\nGiven an integer `n` and an array of integers `primes`, return *the* `nth` ***super ugly number***.\n\nThe `nth` **super ugly number** is **guaranteed** to fit in a **32-bit** signed integer.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** n = 12, primes = [2,7,13,19]\n**Output:** 32\n**Explanation:** [1,2,4,7,8,13,14,16,19,26,28,32] is the sequence of the first 12 super ugly numbers given primes = [2,7,13,19].\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** n = 1, primes = [2,3,5]\n**Output:** 1\n**Explanation:** 1 has no prime factors, therefore all of its prime factors are in the array primes = [2,3,5].\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= n <= 105`\n\n- `1 <= primes.length <= 100`\n\n- `2 <= primes[i] <= 1000`\n\n- `primes[i]` is **guaranteed** to be a prime number.\n\n- All the values of `primes` are **unique** and sorted in **ascending order**.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a dynamic programming to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n  def nthSuperUglyNumber(self, n: int, primes: List[int]) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"head\":[1,2,3,2,1]}",
+      "expectedStdout": "true"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"head\":[1,2,3,4,5]}",
+      "expectedStdout": "false"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"head\":[1]}",
+      "expectedStdout": "true"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"head\":[]}",
+      "expectedStdout": "true"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"head\":[1,1]}",
+      "expectedStdout": "true"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"head\":[1,2,1]}",
+      "expectedStdout": "true"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def nthSuperUglyNumber(self, n: int, primes: List[int]) -> int:\n    k = len(primes)\n    nums = [1]\n    indices = [0] * k\n\n    while len(nums) < n:\n      nexts = [0] * k\n      for i in range(k):\n        nexts[i] = nums[indices[i]] * primes[i]\n      next = min(nexts)\n      for i in range(k):\n        if next == nexts[i]:\n          indices[i] += 1\n      nums.append(next)\n\n    return nums[-1]",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int nthSuperUglyNumber(int n, int[] primes) {\n    final int k = primes.length;\n    int[] indices = new int[k];\n    int[] uglyNums = new int[n];\n    uglyNums[0] = 1;\n\n    for (int i = 1; i < n; ++i) {\n      int[] nexts = new int[k];\n      for (int j = 0; j < k; ++j)\n        nexts[j] = uglyNums[indices[j]] * primes[j];\n      final int next = Arrays.stream(nexts).min().getAsInt();\n      for (int j = 0; j < k; ++j)\n        if (next == nexts[j])\n          ++indices[j];\n      uglyNums[i] = next;\n    }\n\n    return uglyNums[n - 1];\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int nthSuperUglyNumber(int n, vector<int>& primes) {\n    const int k = primes.size();\n    vector<int> indices(k);\n    vector<int> uglyNums{1};\n\n    while (uglyNums.size() < n) {\n      vector<int> nexts(k);\n      for (int i = 0; i < k; ++i)\n        nexts[i] = uglyNums[indices[i]] * primes[i];\n      const int next = *min_element(begin(nexts), end(nexts));\n      for (int i = 0; i < k; ++i)\n        if (next == nexts[i])\n          ++indices[i];\n      uglyNums.push_back(next);\n    }\n\n    return uglyNums.back();\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "ugly-number-ii"
+  ],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,100 @@
+{
+  "id": 665,
+  "slug": "russian-doll-envelopes",
+  "title": "Russian Doll Envelopes",
+  "difficulty": "Hard",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Binary Search",
+    "Dynamic Programming",
+    "Sorting"
+  ],
+  "statementMd": "You are given a 2D array of integers `envelopes` where `envelopes[i] = [wi, hi]` represents the width and the height of an envelope.\n\nOne envelope can fit into another if and only if both the width and height of one envelope are greater than the other envelope's width and height.\n\nReturn *the maximum number of envelopes you can Russian doll (i.e., put one inside the other)*.\n\n**Note:** You cannot rotate an envelope.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** envelopes = [[5,4],[6,4],[6,7],[2,3]]\n**Output:** 3\n**Explanation:** The maximum number of envelopes you can Russian doll is `3` ([2,3] => [5,4] => [6,7]).\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** envelopes = [[1,1],[1,1],[1,1]]\n**Output:** 1\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= envelopes.length <= 105`\n\n- `envelopes[i].length == 2`\n\n- `1 <= wi, hi <= 105`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a dynamic programming to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n  def maxEnvelopes(self, envelopes: List[List[int]]) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"arr\":[1,2,3,4,5],\"target\":3}",
+      "expectedStdout": "2"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"arr\":[1,2,3,4,5],\"target\":6}",
+      "expectedStdout": "-1"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"arr\":[],\"target\":5}",
+      "expectedStdout": "-1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"arr\":[5],\"target\":5}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"arr\":[1,2,3,4,5],\"target\":1}",
+      "expectedStdout": "0"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def maxEnvelopes(self, envelopes: List[List[int]]) -> int:\n    envelopes.sort(key=lambda x: (x[0], -x[1]))\n    # Same as 300. Longest Increasing Subsequence\n    ans = 0\n    dp = [0] * len(envelopes)\n\n    for _, h in envelopes:\n      l = 0\n      r = ans\n      while l < r:\n        m = (l + r) // 2\n        if dp[m] >= h:\n          r = m\n        else:\n          l = m + 1\n      dp[l] = h\n      if l == ans:\n        ans += 1\n\n    return ans",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int maxEnvelopes(int[][] envelopes) {\n    Arrays.sort(envelopes, (a, b) -> a[0] == b[0] ? b[1] - a[1] : a[0] - b[0]);\n\n    // Same as 300. Longest Increasing Subsequence\n    int ans = 0;\n    int[] dp = new int[envelopes.length];\n\n    for (int[] e : envelopes) {\n      int i = Arrays.binarySearch(dp, 0, ans, e[1]);\n      if (i < 0)\n        i = -(i + 1);\n      dp[i] = e[1];\n      if (i == ans)\n        ++ans;\n    }\n\n    return ans;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int maxEnvelopes(vector<vector<int>>& envelopes) {\n    sort(begin(envelopes), end(envelopes), [](const auto& a, const auto& b) {\n      return a[0] == b[0] ? a[1] > b[1] : a[0] < b[0];\n    });\n\n    // Same as 300. Longest Increasing Subsequence\n    int ans = 0;\n    vector<int> dp(envelopes.size());\n\n    for (const vector<int>& e : envelopes) {\n      int l = 0;\n      int r = ans;\n      while (l < r) {\n        const int m = (l + r) / 2;\n        if (dp[m] >= e[1])\n          r = m;\n        else\n          l = m + 1;\n      }\n      dp[l] = e[1];\n      if (l == ans)\n        ++ans;\n    }\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "longest-increasing-subsequence",
+    "the-number-of-weak-characters-in-the-game",
+    "longest-non-decreasing-subarray-from-two-arrays"
+  ],
+  "hasPythonJudge": false
+}

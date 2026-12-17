@@ -1,0 +1,43 @@
+{
+  "id": 0,
+  "slug": "find-nearest-right-node-in-binary-tree",
+  "title": "Find Nearest Right Node in Binary Tree",
+  "difficulty": "Medium",
+  "pattern": "trees",
+  "topics": [
+    "Tree",
+    "Breadth-First Search",
+    "Binary Tree"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Use BFS, traverse the tree level by level and always push the left node first"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "When you reach the target node, mark  a boolean variable true"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "If you meet another node in the same level after marking the boolean true, return this node."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

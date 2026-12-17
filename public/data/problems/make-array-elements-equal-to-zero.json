@@ -1,0 +1,43 @@
+{
+  "id": 0,
+  "slug": "make-array-elements-equal-to-zero",
+  "title": "Make Array Elements Equal to Zero",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Simulation",
+    "Prefix Sum"
+  ],
+  "statementMd": "You are given an integer array `nums`.\n\nStart by selecting a starting position `curr` such that `nums[curr] == 0`, and choose a movement **direction** of either left or right.\n\nAfter that, you repeat the following process:\n\n- If `curr` is out of the range `[0, n - 1]`, this process ends.\n\n- If `nums[curr] == 0`, move in the current direction by **incrementing** `curr` if you are moving right, or **decrementing** `curr` if you are moving left.\n\n- Else if `nums[curr] > 0`:\n\n- Decrement `nums[curr]` by 1.\n\n- **Reverse** your movement direction (left becomes right and vice versa).\n\n- Take a step in your new direction.\n\nA selection of the initial position `curr` and movement direction is considered **valid** if every element in `nums` becomes 0 by the end of the process.\n\nReturn the number of possible **valid** selections.\n\n \n\n**Example 1:**\n\n**Input:** nums = [1,0,2,0,3]\n\n**Output:** 2\n\n**Explanation:**\n\nThe only possible valid selections are the following:\n\n- Choose `curr = 3`, and a movement direction to the left.\n\n- `[1,0,2,**0**,3] -> [1,0,**2**,0,3] -> [1,0,1,**0**,3] -> [1,0,1,0,**3**] -> [1,0,1,**0**,2] -> [1,0,**1**,0,2] -> [1,0,0,**0**,2] -> [1,0,0,0,**2**] -> [1,0,0,**0**,1] -> [1,0,**0**,0,1] -> [1,**0**,0,0,1] -> [**1**,0,0,0,1] -> [0,**0**,0,0,1] -> [0,0,**0**,0,1] -> [0,0,0,**0**,1] -> [0,0,0,0,**1**] -> [0,0,0,0,0]`.\n\n- Choose `curr = 3`, and a movement direction to the right.\n\n- `[1,0,2,**0**,3] -> [1,0,2,0,**3**] -> [1,0,2,**0**,2] -> [1,0,**2**,0,2] -> [1,0,1,**0**,2] -> [1,0,1,0,**2**] -> [1,0,1,**0**,1] -> [1,0,**1**,0,1] -> [1,0,0,**0**,1] -> [1,0,0,0,**1**] -> [1,0,0,**0**,0] -> [1,0,**0**,0,0] -> [1,**0**,0,0,0] -> [**1**,0,0,0,0] -> [0,0,0,0,0].`\n\n**Example 2:**\n\n**Input:** nums = [2,3,4,0,4,1,0]\n\n**Output:** 0\n\n**Explanation:**\n\nThere are no possible valid selections.\n\n \n\n**Constraints:**\n\n- `1 <= nums.length <= 100`\n\n- `0 <= nums[i] <= 100`\n\n- There is at least one element `i` where `nums[i] == 0`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Since the constraints are very small, you can simulate the process described."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

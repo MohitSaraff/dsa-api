@@ -1,0 +1,39 @@
+{
+  "id": 0,
+  "slug": "select-data",
+  "title": "Select Data",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [],
+  "statementMd": "```\n\nDataFrame students\n+-------------+--------+\n| Column Name | Type   |\n+-------------+--------+\n| student_id  | int    |\n| name        | object |\n| age         | int    |\n+-------------+--------+\n\n```\n\nWrite a solution to select the name and age of the student with `student_id = 101`.\n\nThe result format is in the following example.\n\n \n\n```\n\n**Example 1:\nInput:**\n+------------+---------+-----+\n| student_id | name    | age |\n+------------+---------+-----+\n| 101        | Ulysses | 13  |\n| 53         | William | 10  |\n| 128        | Henry   | 6   |\n| 3          | Henry   | 11  |\n+------------+---------+-----+\n**Output:**\n+---------+-----+\n| name    | age |\n+---------+-----+\n| Ulysses | 13  |\n+---------+-----+\n**Explanation:\n**Student Ulysses has student_id = 101, we select the name and age.\n```",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Consider applying both row and column filtering to select the desired data."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

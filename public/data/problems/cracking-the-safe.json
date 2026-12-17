@@ -1,0 +1,68 @@
+{
+  "id": 0,
+  "slug": "cracking-the-safe",
+  "title": "Cracking the Safe",
+  "difficulty": "Hard",
+  "pattern": "graphs",
+  "topics": [
+    "Depth-First Search",
+    "Graph",
+    "Eulerian Circuit"
+  ],
+  "statementMd": "There is a safe protected by a password. The password is a sequence of `n` digits where each digit can be in the range `[0, k - 1]`.\n\nThe safe has a peculiar way of checking the password. When you enter in a sequence, it checks the **most recent **`n`** digits** that were entered each time you type a digit.\n\n- For example, the correct password is `\"345\"` and you enter in `\"012345\"`:\n\n- After typing `0`, the most recent `3` digits is `\"0\"`, which is incorrect.\n\n- After typing `1`, the most recent `3` digits is `\"01\"`, which is incorrect.\n\n- After typing `2`, the most recent `3` digits is `\"012\"`, which is incorrect.\n\n- After typing `3`, the most recent `3` digits is `\"123\"`, which is incorrect.\n\n- After typing `4`, the most recent `3` digits is `\"234\"`, which is incorrect.\n\n- After typing `5`, the most recent `3` digits is `\"345\"`, which is correct and the safe unlocks.\n\nReturn *any string of **minimum length** that will unlock the safe **at some point** of entering it*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** n = 1, k = 2\n**Output:** \"10\"\n**Explanation:** The password is a single digit, so enter each digit. \"01\" would also unlock the safe.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** n = 2, k = 2\n**Output:** \"01100\"\n**Explanation:** For each possible password:\n- \"00\" is typed in starting from the 4th digit.\n- \"01\" is typed in starting from the 1st digit.\n- \"10\" is typed in starting from the 3rd digit.\n- \"11\" is typed in starting from the 2nd digit.\nThus \"01100\" will unlock the safe. \"10011\", and \"11001\" would also unlock the safe.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= n <= 4`\n\n- `1 <= k <= 10`\n\n- `1 <= kn <= 4096`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "We can think of this problem as the problem of finding an Euler path (a path visiting every edge exactly once) on the following graph: there are $$k^{n-1}$$ nodes with each node having $$k$$ edges.  It turns out this graph always has an Eulerian circuit (path starting where it ends.)\r\n\r\nWe should visit each node in \"post-order\" so as to not get stuck in the graph prematurely."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a graphs to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def crackSafe(self, n: int, k: int) -> str:\n    passwordSize = k**n\n    path = '0' * n\n    seen = set()\n    seen.add(path)\n\n    def dfs(path: str) -> str:\n      if len(seen) == passwordSize:\n        return path\n\n      for c in map(str, range(k)):\n        node = path[-n + 1:] + c if n > 1 else c\n        if node not in seen:\n          seen.add(node)\n          res = dfs(path + c)\n          if res:\n            return res\n          seen.remove(node)\n\n    return dfs(path)",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public String crackSafe(int n, int k) {\n    final String allZeros = \"0\".repeat(n);\n    StringBuilder sb = new StringBuilder(allZeros);\n    dfs((int) Math.pow(k, n), n, k, new HashSet<>(Arrays.asList(allZeros)), sb);\n    return sb.toString();\n  }\n\n  private boolean dfs(int passwordSize, int n, int k, Set<String> seen, StringBuilder path) {\n    if (seen.size() == passwordSize)\n      return true;\n\n    StringBuilder prefix = new StringBuilder(path.substring(path.length() - n + 1));\n\n    for (char c = '0'; c < '0' + k; ++c) {\n      prefix.append(c);\n      final String prefixStr = prefix.toString();\n      if (!seen.contains(prefixStr)) {\n        seen.add(prefixStr);\n        path.append(c);\n        if (dfs(passwordSize, n, k, seen, path))\n          return true;\n        path.deleteCharAt(path.length() - 1);\n        seen.remove(prefixStr);\n      }\n      prefix.deleteCharAt(prefix.length() - 1);\n    }\n\n    return false;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  string crackSafe(int n, int k) {\n    string ans(n, '0');\n    dfs(pow(k, n), n, k, {ans}, ans);\n    return ans;\n  }\n\n private:\n  bool dfs(int passwordSize, int n, int k, unordered_set<string>&& seen,\n           string& path) {\n    if (seen.size() == passwordSize)\n      return true;\n\n    string prefix = path.substr(path.length() - n + 1);\n\n    for (char c = '0'; c < '0' + k; ++c) {\n      prefix.push_back(c);\n      if (!seen.count(prefix)) {\n        seen.insert(prefix);\n        path.push_back(c);\n        if (dfs(passwordSize, n, k, move(seen), path))\n          return true;\n        path.pop_back();\n        seen.erase(prefix);\n      }\n      prefix.pop_back();\n    }\n\n    return false;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

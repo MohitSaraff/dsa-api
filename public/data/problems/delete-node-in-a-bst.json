@@ -1,0 +1,70 @@
+{
+  "id": 0,
+  "slug": "delete-node-in-a-bst",
+  "title": "Delete Node in a BST",
+  "difficulty": "Medium",
+  "pattern": "binary-search",
+  "topics": [
+    "Tree",
+    "Binary Search Tree",
+    "Binary Tree"
+  ],
+  "statementMd": "Given a root node reference of a BST and a key, delete the node with the given key in the BST. Return *the **root node reference** (possibly updated) of the BST*.\n\nBasically, the deletion can be divided into two stages:\n\n- Search for a node to remove.\n\n- If the node is found, delete the node.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** root = [5,3,6,2,4,null,7], key = 3\n**Output:** [5,4,6,2,null,null,7]\n**Explanation:** Given key to delete is 3. So we find the node with value 3 and delete it.\nOne valid answer is [5,4,6,2,null,null,7], shown in the above BST.\nPlease notice that another valid answer is [5,2,6,null,4,null,7] and it's also accepted.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** root = [5,3,6,2,4,null,7], key = 0\n**Output:** [5,3,6,2,4,null,7]\n**Explanation:** The tree does not contain a node with value = 0.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** root = [], key = 0\n**Output:** []\n\n```\n\n \n\n**Constraints:**\n\n- The number of nodes in the tree is in the range `[0, 104]`.\n\n- `-105 <= Node.val <= 105`\n\n- Each node has a **unique** value.\n\n- `root` is a valid binary search tree.\n\n- `-105 <= key <= 105`\n\n \n\n**Follow up:** Could you solve it with time complexity `O(height of tree)`?",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a binary search to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def deleteNode(self, root: Optional[TreeNode], key: int) -> Optional[TreeNode]:\n    if not root:\n      return None\n    if root.val == key:\n      if not root.left:\n        return root.right\n      if not root.right:\n        return root.left\n      minNode = self._getMin(root.right)\n      root.right = self.deleteNode(root.right, minNode.val)\n      minNode.left = root.left\n      minNode.right = root.right\n      root = minNode\n    elif root.val < key:\n      root.right = self.deleteNode(root.right, key)\n    else:  # Root.val > key\n      root.left = self.deleteNode(root.left, key)\n    return root\n\n  def _getMin(self, node: Optional[TreeNode]) -> Optional[TreeNode]:\n    while node.left:\n      node = node.left\n    return node",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public TreeNode deleteNode(TreeNode root, int key) {\n    if (root == null)\n      return null;\n    if (root.val == key) {\n      if (root.left == null)\n        return root.right;\n      if (root.right == null)\n        return root.left;\n      TreeNode minNode = getMin(root.right);\n      root.right = deleteNode(root.right, minNode.val);\n      minNode.left = root.left;\n      minNode.right = root.right;\n      root = minNode;\n    } else if (root.val < key) {\n      root.right = deleteNode(root.right, key);\n    } else { root.val > key\n      root.left = deleteNode(root.left, key);\n    }\n    return root;\n  }\n\n  private TreeNode getMin(TreeNode node) {\n    while (node.left != null)\n      node = node.left;\n    return node;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  TreeNode* deleteNode(TreeNode* root, int key) {\n    if (root == nullptr)\n      return nullptr;\n    if (root->val == key) {\n      if (root->left == nullptr)\n        return root->right;\n      if (root->right == nullptr)\n        return root->left;\n      TreeNode* minNode = getMin(root->right);\n      root->right = deleteNode(root->right, minNode->val);\n      minNode->left = root->left;\n      minNode->right = root->right;\n      root = minNode;\n    } else if (root->val < key) {\n      root->right = deleteNode(root->right, key);\n    } else {\n      root->val > key root->left = deleteNode(root->left, key);\n    }\n    return root;\n  }\n\n private:\n  TreeNode* getMin(TreeNode* node) {\n    while (node->left)\n      node = node->left;\n    return node;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "split-bst"
+  ],
+  "hasPythonJudge": false
+}

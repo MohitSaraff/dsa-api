@@ -1,0 +1,44 @@
+{
+  "id": 0,
+  "slug": "course-schedule-iv",
+  "title": "Course Schedule IV",
+  "difficulty": "Medium",
+  "pattern": "graphs",
+  "topics": [
+    "Depth-First Search",
+    "Breadth-First Search",
+    "Graph",
+    "Topological Sort"
+  ],
+  "statementMd": "There are a total of `numCourses` courses you have to take, labeled from `0` to `numCourses - 1`. You are given an array `prerequisites` where `prerequisites[i] = [ai, bi]` indicates that you **must** take course `ai` first if you want to take course `bi`.\n\n- For example, the pair `[0, 1]` indicates that you have to take course `0` before you can take course `1`.\n\nPrerequisites can also be **indirect**. If course `a` is a prerequisite of course `b`, and course `b` is a prerequisite of course `c`, then course `a` is a prerequisite of course `c`.\n\nYou are also given an array `queries` where `queries[j] = [uj, vj]`. For the `jth` query, you should answer whether course `uj` is a prerequisite of course `vj` or not.\n\nReturn *a boolean array *`answer`*, where *`answer[j]`* is the answer to the *`jth`* query.*\n\n \n\n**Example 1:**\n\n```\n\n**Input:** numCourses = 2, prerequisites = [[1,0]], queries = [[0,1],[1,0]]\n**Output:** [false,true]\n**Explanation:** The pair [1, 0] indicates that you have to take course 1 before you can take course 0.\nCourse 0 is not a prerequisite of course 1, but the opposite is true.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** numCourses = 2, prerequisites = [], queries = [[1,0],[0,1]]\n**Output:** [false,false]\n**Explanation:** There are no prerequisites, and each course is independent.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** numCourses = 3, prerequisites = [[1,2],[1,0],[2,0]], queries = [[1,0],[1,2]]\n**Output:** [true,true]\n\n```\n\n \n\n**Constraints:**\n\n- `2 <= numCourses <= 100`\n\n- `0 <= prerequisites.length <= (numCourses * (numCourses - 1) / 2)`\n\n- `prerequisites[i].length == 2`\n\n- `0 <= ai, bi <= numCourses - 1`\n\n- `ai != bi`\n\n- All the pairs `[ai, bi]` are **unique**.\n\n- The prerequisites graph has no cycles.\n\n- `1 <= queries.length <= 104`\n\n- `0 <= ui, vi <= numCourses - 1`\n\n- `ui != vi`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Imagine if the courses are nodes of a graph. We need to build an array isReachable[i][j]."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Start a bfs from each course i and assign for each course j you visit isReachable[i][j] = True."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Answer the queries from the isReachable array."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

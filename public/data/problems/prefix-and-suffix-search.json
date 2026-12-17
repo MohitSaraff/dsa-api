@@ -1,0 +1,224 @@
+{
+  "id": 90,
+  "slug": "prefix-and-suffix-search",
+  "title": "Prefix and Suffix Search",
+  "difficulty": "Medium",
+  "pattern": "tries",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "String",
+    "Design",
+    "Trie"
+  ],
+  "statementMd": "Given a list of words and a query word, determine if there exists at least one word in the list that starts with the prefix of the query word and ends with the suffix of the query word.  The query word is split into prefix and suffix at a given index. You need to efficiently check for the existence of such a word in the given list.",
+  "constraintsMd": "- words[i] and query consist of lowercase English letters.\n- 0 ≤ split_index ≤ query.length\n- 1 ≤ query.length ≤ 20\n- 1 ≤ words[i].length ≤ 10\n- 1 ≤ words.length ≤ 10^4",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Take \"apple\" as an example, we will insert add \"apple{apple\", \"pple{apple\", \"ple{apple\", \"le{apple\", \"e{apple\", \"{apple\" into the Trie Tree."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "If the query is: prefix = \"app\", suffix = \"le\", we can find it by querying our trie for\r\n\"le { app\"."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "We use '{' because in ASCii Table, '{' is next to 'z', so we just need to create new TrieNode[27] instead of 26. Also, compared with traditional Trie, we add the attribute weight in class TrieNode.\r\nYou can still choose any different character."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, query: str, words: list, split_index: int) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"query\":\"abcdefghij\",\"words\":[\"abcde\",\"fghij\",\"abcdefg\",\"hijklmn\"],\"split_index\":5}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"query\":\"a\",\"words\":[\"a\",\"b\",\"c\"],\"split_index\":0}",
+      "expectedStdout": "1"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"query\":\"abcdefgh\",\"words\":[\"abcdef\",\"ghijkl\",\"abcdefg\",\"hijklmn\"],\"split_index\":6}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"query\":\"bananapeel\",\"words\":[\"banana\",\"peel\",\"bananapeel\",\"apple\"],\"split_index\":6}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"query\":\"applepie\",\"words\":[\"apple\",\"apply\",\"banana\",\"appeal\"],\"split_index\":5}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"query\":\"abcdefghij\",\"words\":[\"abcdefghij\",\"fghij\",\"abcdefg\",\"hijklmn\"],\"split_index\":0}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"query\":\"ab\",\"words\":[\"a\",\"b\",\"ab\"],\"split_index\":1}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"query\":\"abcdefgh\",\"words\":[\"abcdef\",\"gh\",\"abcdefg\",\"hijklmn\"],\"split_index\":3}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"query\":\"hello\",\"words\":[\"hel\",\"lo\",\"hello\"],\"split_index\":3}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"query\":\"xyz\",\"words\":[\"xy\",\"z\",\"xyz\"],\"split_index\":2}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"query\":\"abcdefghijklmnopqrstuvwxyz\",\"words\":[\"abc\",\"def\",\"ghi\"],\"split_index\":3}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"query\":\"test\",\"words\":[\"tes\",\"t\",\"test\"],\"split_index\":0}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"query\":\"example\",\"words\":[\"ex\",\"ample\",\"example\"],\"split_index\":2}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"query\":\"short\",\"words\":[\"sh\",\"ort\",\"short\"],\"split_index\":2}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"query\":\"longerword\",\"words\":[\"long\",\"erword\",\"longer\"],\"split_index\":4}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"query\":\"endwith\",\"words\":[\"end\",\"with\",\"endwith\"],\"split_index\":3}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 16,
+      "stdin": "{\"query\":\"abcdef\",\"words\":[\"ab\",\"cdef\",\"abcdef\",\"xyz\"],\"split_index\":3}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"query\":\"abcdefghi\",\"words\":[\"abcdefghi\",\"abc\",\"defghi\",\"abcdefgh\"],\"split_index\":6}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 18,
+      "stdin": "{\"query\":\"shortest\",\"words\":[\"short\",\"est\",\"shortest\",\"tall\"],\"split_index\":6}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 19,
+      "stdin": "{\"query\":\"longword\",\"words\":[\"long\",\"word\",\"longword\",\"short\"],\"split_index\":5}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 20,
+      "stdin": "{\"query\":\"prefixsuffix\",\"words\":[\"prefix\",\"suffix\",\"prefixsuffix\",\"middle\"],\"split_index\":6}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"query\":\"exampleword\",\"words\":[\"example\",\"word\",\"exampleword\",\"diff\"],\"split_index\":7}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 22,
+      "stdin": "{\"query\":\"single\",\"words\":[\"single\",\"s\",\"ingle\",\"double\"],\"split_index\":2}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 23,
+      "stdin": "{\"query\":\"abcdefgh\",\"words\":[\"abcd\",\"efgh\",\"abcdef\",\"hijklmn\"],\"split_index\":4}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 24,
+      "stdin": "{\"query\":\"xyz\",\"words\":[\"xy\",\"z\",\"xyz\",\"ab\"],\"split_index\":2}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 25,
+      "stdin": "{\"query\":\"apple\",\"words\":[\"app\",\"le\",\"apple\",\"banana\"],\"split_index\":3}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 26,
+      "stdin": "{\"query\":\"hello\",\"words\":[\"hell\",\"o\",\"hello\",\"world\"],\"split_index\":4}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 27,
+      "stdin": "{\"query\":\"short\",\"words\":[\"shor\",\"t\",\"short\",\"long\"],\"split_index\":4}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 28,
+      "stdin": "{\"query\":\"abcdefg\",\"words\":[\"abcdefg\",\"abc\",\"defg\",\"hijklmn\"],\"split_index\":0}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 29,
+      "stdin": "{\"query\":\"example\",\"words\":[\"ex\",\"ample\",\"example\",\"test\"],\"split_index\":2}",
+      "expectedStdout": "1"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nstruct TrieNode {\n  vector<shared_ptr<TrieNode>> children;\n  int weight = -1;\n  TrieNode() : children(27) {}\n};\n\nclass Trie {\n public:\n  void insert(const string& word, int weight) {\n    shared_ptr<TrieNode> node = root;\n    for (const char c : word) {\n      const int i = c - 'a';\n      if (node->children[i] == nullptr)\n        node->children[i] = make_shared<TrieNode>();\n      node = node->children[i];\n      node->weight = weight;\n    }\n  }\n\n  int startsWith(const string& word) {\n    shared_ptr<TrieNode> node = root;\n    for (const char c : word) {\n      const int i = c - 'a';\n      if (node->children[i] == nullptr)\n        return -1;\n      node = node->children[i];\n    }\n    return node->weight;\n  }\n\n private:\n  shared_ptr<TrieNode> root = make_shared<TrieNode>();\n};\n\nclass WordFilter {\n public:\n  WordFilter(vector<string>& words) {\n    for (int i = 0; i < words.size(); ++i)\n      for (int j = 0; j <= words[i].length(); ++j)\n        trie.insert(words[i].substr(j) + '{' + words[i], i);\n  }\n\n  int f(string prefix, string suffix) {\n    return trie.startsWith(suffix + '{' + prefix);\n  }\n\n private:\n  Trie trie;\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class WordFilter {\n  public WordFilter(String[] words) {\n    for (int i = 0; i < words.length; ++i) {\n      final String word = words[i];\n      List<String> prefixes = new ArrayList<>();\n      List<String> suffixes = new ArrayList<>();\n      for (int j = 0; j <= word.length(); ++j) {\n        final String prefix = word.substring(0, j);\n        final String suffix = word.substring(j);\n        prefixes.add(prefix);\n        suffixes.add(suffix);\n      }\n      for (final String prefix : prefixes)\n        for (final String suffix : suffixes)\n          keyToIndex.put(prefix + '_' + suffix, i);\n    }\n  }\n\n  public int f(String prefix, String suffix) {\n    final String key = prefix + '_' + suffix;\n    if (keyToIndex.containsKey(key))\n      return keyToIndex.get(key);\n    return -1;\n  }\n\n  private Map<String, Integer> keyToIndex = new HashMap<>();\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class WordFilter {\n public:\n  WordFilter(vector<string>& words) {\n    for (int i = 0; i < words.size(); ++i) {\n      const string& word = words[i];\n      vector<string> prefixes;\n      vector<string> suffixes;\n      for (int j = 0; j <= word.length(); ++j) {\n        const string prefix = word.substr(0, j);\n        const string suffix = word.substr(j);\n        prefixes.push_back(prefix);\n        suffixes.push_back(suffix);\n      }\n      for (const string& prefix : prefixes)\n        for (const string& suffix : suffixes)\n          keyToIndex[prefix + '_' + suffix] = i;\n    }\n  }\n\n  int f(string prefix, string suffix) {\n    const string key = prefix + '_' + suffix;\n    if (keyToIndex.count(key))\n      return keyToIndex[key];\n    return -1;\n  }\n\n private:\n  unordered_map<string, int> keyToIndex;\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "design-add-and-search-words-data-structure"
+  ],
+  "hasPythonJudge": false
+}

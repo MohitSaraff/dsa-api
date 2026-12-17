@@ -1,0 +1,42 @@
+{
+  "id": 0,
+  "slug": "curry",
+  "title": "Curry",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "You can access the count of parameters expected to passed into a function with \"fn.length\"."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "You can use recursion. If the length of params passed is equal to fn.length, you are done. Just pass those params to fn. Otherwise return a function that is includes the previous passed params plus the new params. The new function should contain a recursive call to curry()."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "memoize",
+    "memoize-ii"
+  ],
+  "hasPythonJudge": false
+}

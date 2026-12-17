@@ -1,0 +1,42 @@
+{
+  "id": 0,
+  "slug": "number-of-divisible-triplet-sums",
+  "title": "Number of Divisible Triplet Sums",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Hash Table"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Fix index `L` to be the leftmost element of a triplet."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Starting from `L`, go forward and add the remainder of each element to a map."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Now when you are at index `R`, consider `nums[L] + nums[R]` and calculate what the remainder of the third element should be."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,47 @@
+{
+  "id": 0,
+  "slug": "intersection-of-three-sorted-arrays",
+  "title": "Intersection of Three Sorted Arrays",
+  "difficulty": "Easy",
+  "pattern": "binary-search",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "Binary Search",
+    "Counting"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Count the frequency of all elements in the three arrays."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "The elements that appeared in all the arrays would have a frequency of 3."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "intersection-of-two-arrays",
+    "intersection-of-multiple-arrays"
+  ],
+  "hasPythonJudge": false
+}

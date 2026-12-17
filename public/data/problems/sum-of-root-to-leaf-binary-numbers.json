@@ -1,0 +1,43 @@
+{
+  "id": 0,
+  "slug": "sum-of-root-to-leaf-binary-numbers",
+  "title": "Sum of Root To Leaf Binary Numbers",
+  "difficulty": "Easy",
+  "pattern": "trees",
+  "topics": [
+    "Tree",
+    "Depth-First Search",
+    "Binary Tree"
+  ],
+  "statementMd": "You are given the `root` of a binary tree where each node has a value `0` or `1`. Each root-to-leaf path represents a binary number starting with the most significant bit.\n\n- For example, if the path is `0 -> 1 -> 1 -> 0 -> 1`, then this could represent `01101` in binary, which is `13`.\n\nFor all leaves in the tree, consider the numbers represented by the path from the root to that leaf. Return *the sum of these numbers*.\n\nThe test cases are generated so that the answer fits in a **32-bits** integer.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** root = [1,0,1,0,1,0,1]\n**Output:** 22\n**Explanation: **(100) + (101) + (110) + (111) = 4 + 5 + 6 + 7 = 22\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** root = [0]\n**Output:** 0\n\n```\n\n \n\n**Constraints:**\n\n- The number of nodes in the tree is in the range `[1, 1000]`.\n\n- `Node.val` is `0` or `1`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Find each path, then transform that path to an integer in base 10."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a trees to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

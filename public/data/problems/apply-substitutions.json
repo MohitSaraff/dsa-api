@@ -1,0 +1,49 @@
+{
+  "id": 0,
+  "slug": "apply-substitutions",
+  "title": "Apply Substitutions",
+  "difficulty": "Medium",
+  "pattern": "graphs",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "String",
+    "Depth-First Search",
+    "Breadth-First Search",
+    "Graph",
+    "Topological Sort"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Build a dependency graph where each key is a node, and add an edge from key `X` to key `Y` if the replacement value for `Y` contains the placeholder `%X%`. Then perform a topological sort to determine a valid order for substitution."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Process the keys in the topologically sorted order by replacing placeholders in each replacement value with its fully expanded value. Finally, substitute the placeholders in the text using these computed values."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "evaluate-the-bracket-pairs-of-a-string"
+  ],
+  "hasPythonJudge": false
+}

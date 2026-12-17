@@ -1,0 +1,70 @@
+{
+  "id": 0,
+  "slug": "reverse-words-in-a-string-ii",
+  "title": "Reverse Words in a String II",
+  "difficulty": "Medium",
+  "pattern": "two-pointers",
+  "topics": [
+    "Two Pointers",
+    "String"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a two pointers to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def reverseWords(self, s: List[str]) -> None:\n    def reverse(l: int, r: int) -> None:\n      while l < r:\n        s[l], s[r] = s[r], s[l]\n        l += 1\n        r -= 1\n\n    def reverseWords(n: int) -> None:\n      i = 0\n      j = 0\n\n      while i < n:\n        while i < j or (i < n and s[i] == ' '):  # Skip spaces\n          i += 1\n        while j < i or (j < n and s[j] != ' '):  # Skip non spaces\n          j += 1\n        reverse(i, j - 1)  # Reverse the word\n\n    reverse(0, len(s) - 1)  # Reverse the whole string\n    reverseWords(len(s))  # Reverse each word",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public void reverseWords(char[] s) {\n    reverse(s, 0, s.length - 1); // Reverse the whole string\n    reverseWords(s, s.length);   // Reverse each word\n  }\n\n  private void reverse(char[] s, int l, int r) {\n    while (l < r) {\n      final char c = s[l];\n      s[l++] = s[r];\n      s[r--] = c;\n    }\n  }\n\n  private void reverseWords(char[] s, int n) {\n    int i = 0;\n    int j = 0;\n\n    while (i < n) {\n      while (i < j || i < n && s[i] == ' ') // Skip spaces\n        ++i;\n      while (j < i || j < n && s[j] != ' ') // Skip non spaces\n        ++j;\n      reverse(s, i, j - 1); // Reverse the word\n    }\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  void reverseWords(vector<char>& s) {\n    reverse(begin(s), end(s));  // Reverse the whole string\n    reverseWords(s, s.size());  // Reverse each word\n  }\n\n private:\n  void reverseWords(vector<char>& s, int n) {\n    int i = 0;\n    int j = 0;\n\n    while (i < n) {\n      while (i < j || i < n && s[i] == ' ')  // Skip spaces\n        ++i;\n      while (j < i || j < n && s[j] != ' ')  // Skip non spaces\n        ++j;\n      reverse(begin(s) + i, begin(s) + j);  // Reverse the word\n    }\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "reverse-words-in-a-string",
+    "rotate-array"
+  ],
+  "hasPythonJudge": false
+}

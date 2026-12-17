@@ -1,0 +1,49 @@
+{
+  "id": 1032,
+  "slug": "count-increasing-quadruplets",
+  "title": "Count Increasing Quadruplets",
+  "difficulty": "Hard",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Dynamic Programming",
+    "Binary Indexed Tree",
+    "Enumeration",
+    "Prefix Sum"
+  ],
+  "statementMd": "Given a **0-indexed** integer array `nums` of size `n` containing all numbers from `1` to `n`, return *the number of increasing quadruplets*.\n\nA quadruplet `(i, j, k, l)` is increasing if:\n\n- `0 <= i < j < k < l < n`, and\n\n- `nums[i] < nums[k] < nums[j] < nums[l]`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** nums = [1,3,2,4,5]\n**Output:** 2\n**Explanation:**\n- When i = 0, j = 1, k = 2, and l = 3, nums[i] < nums[k] < nums[j] < nums[l].\n- When i = 0, j = 1, k = 2, and l = 4, nums[i] < nums[k] < nums[j] < nums[l].\nThere are no other quadruplets, so we return 2.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** nums = [1,2,3,4]\n**Output:** 0\n**Explanation:** There exists only one quadruplet with i = 0, j = 1, k = 2, l = 3, but since nums[j] < nums[k], we return 0.\n\n```\n\n \n\n**Constraints:**\n\n- `4 <= nums.length <= 4000`\n\n- `1 <= nums[i] <= nums.length`\n\n- All the integers of `nums` are **unique**. `nums` is a permutation.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Can you loop over all possible (j, k) and find the answer?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "We can pre-compute all possible (i, j) and (k, l) and store them in 2 matrices."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "The answer will the sum of prefix[j][k] * suffix[k][j]."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "increasing-triplet-subsequence",
+    "count-special-quadruplets",
+    "count-good-triplets-in-an-array"
+  ],
+  "hasPythonJudge": false
+}

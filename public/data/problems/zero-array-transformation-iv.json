@@ -1,0 +1,46 @@
+{
+  "id": 1192,
+  "slug": "zero-array-transformation-iv",
+  "title": "Zero Array Transformation IV",
+  "difficulty": "Medium",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Dynamic Programming"
+  ],
+  "statementMd": "You are given an integer array `nums` of length `n` and a 2D array `queries`, where `queries[i] = [li, ri, vali]`.\n\nEach `queries[i]` represents the following action on `nums`:\n\n- Select a subset of indices in the range `[li, ri]` from `nums`.\n\n- Decrement the value at each selected index by **exactly** `vali`.\n\nA **Zero Array** is an array with all its elements equal to 0.\n\nReturn the **minimum** possible **non-negative** value of `k`, such that after processing the first `k` queries in **sequence**, `nums` becomes a **Zero Array**. If no such `k` exists, return -1.\n\n \n\n**Example 1:**\n\n**Input:** nums = [2,0,2], queries = [[0,2,1],[0,2,1],[1,1,3]]\n\n**Output:** 2\n\n**Explanation:**\n\n- **For query 0 (l = 0, r = 2, val = 1):**\n\n- Decrement the values at indices `[0, 2]` by 1.\n\n- The array will become `[1, 0, 1]`.\n\n- **For query 1 (l = 0, r = 2, val = 1):**\n\n- Decrement the values at indices `[0, 2]` by 1.\n\n- The array will become `[0, 0, 0]`, which is a Zero Array. Therefore, the minimum value of `k` is 2.\n\n**Example 2:**\n\n**Input:** nums = [4,3,2,1], queries = [[1,3,2],[0,2,1]]\n\n**Output:** -1\n\n**Explanation:**\n\nIt is impossible to make nums a Zero Array even after all the queries.\n\n**Example 3:**\n\n**Input:** nums = [1,2,3,2,1], queries = [[0,1,1],[1,2,1],[2,3,2],[3,4,1],[4,4,1]]\n\n**Output:** 4\n\n**Explanation:**\n\n- **For query 0 (l = 0, r = 1, val = 1):**\n\n- Decrement the values at indices `[0, 1]` by `1`.\n\n- The array will become `[0, 1, 3, 2, 1]`.\n\n- **For query 1 (l = 1, r = 2, val = 1):**\n\n- Decrement the values at indices `[1, 2]` by 1.\n\n- The array will become `[0, 0, 2, 2, 1]`.\n\n- **For query 2 (l = 2, r = 3, val = 2):**\n\n- Decrement the values at indices `[2, 3]` by 2.\n\n- The array will become `[0, 0, 0, 0, 1]`.\n\n- **For query 3 (l = 3, r = 4, val = 1):**\n\n- Decrement the value at index 4 by 1.\n\n- The array will become `[0, 0, 0, 0, 0]`. Therefore, the minimum value of `k` is 4.\n\n**Example 4:**\n\n**Input:** nums = [1,2,3,2,6], queries = [[0,1,1],[0,2,1],[1,4,2],[4,4,4],[3,4,1],[4,4,5]]\n\n**Output:** 4\n\n \n\n**Constraints:**\n\n- `1 <= nums.length <= 10`\n\n- `0 <= nums[i] <= 1000`\n\n- `1 <= queries.length <= 1000`\n\n- `queries[i] = [li, ri, vali]`\n\n- `0 <= li <= ri < nums.length`\n\n- `1 <= vali <= 10`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Use dynamic programming."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "For each `nums[i]`, use DP to check whether the `queries[.][2]` values (i.e., the `val` values) of the queries that affect it can form a combination with a sum equal to `nums[i]`."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "zero-array-transformation-i",
+    "zero-array-transformation-ii",
+    "zero-array-transformation-iii"
+  ],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,75 @@
+{
+  "id": 0,
+  "slug": "kth-smallest-element-in-a-sorted-matrix",
+  "title": "Kth Smallest Element in a Sorted Matrix",
+  "difficulty": "Medium",
+  "pattern": "binary-search",
+  "topics": [
+    "Array",
+    "Binary Search",
+    "Sorting",
+    "Heap (Priority Queue)",
+    "Matrix"
+  ],
+  "statementMd": "Given an `n x n` `matrix` where each of the rows and columns is sorted in ascending order, return *the* `kth` *smallest element in the matrix*.\n\nNote that it is the `kth` smallest element **in the sorted order**, not the `kth` **distinct** element.\n\nYou must find a solution with a memory complexity better than `O(n2)`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** matrix = [[1,5,9],[10,11,13],[12,13,15]], k = 8\n**Output:** 13\n**Explanation:** The elements in the matrix are [1,5,9,10,11,12,13,**13**,15], and the 8th smallest number is 13\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** matrix = [[-5]], k = 1\n**Output:** -5\n\n```\n\n \n\n**Constraints:**\n\n- `n == matrix.length == matrix[i].length`\n\n- `1 <= n <= 300`\n\n- `-109 <= matrix[i][j] <= 109`\n\n- All the rows and columns of `matrix` are **guaranteed** to be sorted in **non-decreasing order**.\n\n- `1 <= k <= n2`\n\n \n\n**Follow up:**\n\n- Could you solve the problem with a constant memory (i.e., `O(1)` memory complexity)?\n\n- Could you solve the problem in `O(n)` time complexity? The solution may be too advanced for an interview but you may find reading this paper fun.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a binary search to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def kthSmallest(self, matrix: List[List[int]], k: int) -> int:\n    minHeap = []  # (matrix[i][j], i, j)\n\n    i = 0\n    while i < k and i < len(matrix):\n      heapq.heappush(minHeap, (matrix[i][0], i, 0))\n      i += 1\n\n    while k > 1:\n      k -= 1\n      _, i, j = heapq.heappop(minHeap)\n      if j + 1 < len(matrix[0]):\n        heapq.heappush(minHeap, (matrix[i][j + 1], i, j + 1))\n\n    return minHeap[0][0]",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class T {\n  public int i;\n  public int j;\n  public int num; // matrix[i][j]\n  public T(int i, int j, int num) {\n    this.i = i;\n    this.j = j;\n    this.num = num;\n  }\n}\n\nclass Solution {\n  public int kthSmallest(int[][] matrix, int k) {\n    Queue<T> minHeap = new PriorityQueue<>((a, b) -> a.num - b.num);\n\n    for (int i = 0; i < k && i < matrix.length; ++i)\n      minHeap.offer(new T(i, 0, matrix[i][0]));\n\n    while (k-- > 1) {\n      final int i = minHeap.peek().i;\n      final int j = minHeap.poll().j;\n      if (j + 1 < matrix[0].length)\n        minHeap.offer(new T(i, j + 1, matrix[i][j + 1]));\n    }\n\n    return minHeap.peek().num;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "struct T {\n  int i;\n  int j;\n  int num;  // matrix[i][j]\n  T(int i, int j, int num) : i(i), j(j), num(num) {}\n};\n\nclass Solution {\n public:\n  int kthSmallest(vector<vector<int>>& matrix, int k) {\n    auto compare = [&](const T& a, const T& b) { return a.num > b.num; };\n    priority_queue<T, vector<T>, decltype(compare)> minHeap(compare);\n\n    for (int i = 0; i < k && i < matrix.size(); ++i)\n      minHeap.emplace(i, 0, matrix[i][0]);\n\n    while (k-- > 1) {\n      const auto [i, j, _] = minHeap.top();\n      minHeap.pop();\n      if (j + 1 < matrix[0].size())\n        minHeap.emplace(i, j + 1, matrix[i][j + 1]);\n    }\n\n    return minHeap.top().num;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "find-k-pairs-with-smallest-sums",
+    "kth-smallest-number-in-multiplication-table",
+    "find-k-th-smallest-pair-distance",
+    "k-th-smallest-prime-fraction"
+  ],
+  "hasPythonJudge": false
+}

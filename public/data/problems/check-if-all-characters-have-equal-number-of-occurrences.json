@@ -1,0 +1,46 @@
+{
+  "id": 0,
+  "slug": "check-if-all-characters-have-equal-number-of-occurrences",
+  "title": "Check if All Characters Have Equal Number of Occurrences",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Hash Table",
+    "String",
+    "Counting"
+  ],
+  "statementMd": "Given a string `s`, return `true`* if *`s`* is a **good** string, or *`false`* otherwise*.\n\nA string `s` is **good** if **all** the characters that appear in `s` have the **same** number of occurrences (i.e., the same frequency).\n\n \n\n**Example 1:**\n\n```\n\n**Input:** s = \"abacbc\"\n**Output:** true\n**Explanation:** The characters that appear in s are 'a', 'b', and 'c'. All characters occur 2 times in s.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** s = \"aaabb\"\n**Output:** false\n**Explanation:** The characters that appear in s are 'a' and 'b'.\n'a' occurs 3 times while 'b' occurs 2 times, which is not the same number of times.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= s.length <= 1000`\n\n- `s` consists of lowercase English letters.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Build a dictionary containing the frequency of each character appearing in s"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Check if all values in the dictionary are the same."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "rings-and-rods",
+    "make-number-of-distinct-characters-equal"
+  ],
+  "hasPythonJudge": false
+}

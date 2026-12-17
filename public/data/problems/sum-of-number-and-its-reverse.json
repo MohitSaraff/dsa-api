@@ -1,0 +1,44 @@
+{
+  "id": 0,
+  "slug": "sum-of-number-and-its-reverse",
+  "title": "Sum of Number and Its Reverse",
+  "difficulty": "Medium",
+  "pattern": "math-geometry",
+  "topics": [
+    "Math",
+    "Enumeration"
+  ],
+  "statementMd": "Given a **non-negative** integer `num`, return `true`* if *`num`* can be expressed as the sum of any **non-negative** integer and its reverse, or *`false`* otherwise.*\n\n \n\n**Example 1:**\n\n```\n\n**Input:** num = 443\n**Output:** true\n**Explanation:** 172 + 271 = 443 so we return true.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** num = 63\n**Output:** false\n**Explanation:** 63 cannot be expressed as the sum of a non-negative integer and its reverse so we return false.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** num = 181\n**Output:** true\n**Explanation:** 140 + 041 = 181 so we return true. Note that when a number is reversed, there may be leading zeros.\n\n```\n\n \n\n**Constraints:**\n\n- `0 <= num <= 105`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "The constraints are small enough that we can check every number."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "To reverse a number, first convert it to a string. Then, create a new string that is the reverse of the first one. Finally, convert the new string back into a number."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "sum-of-numbers-with-units-digit-k"
+  ],
+  "hasPythonJudge": false
+}

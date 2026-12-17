@@ -1,0 +1,221 @@
+{
+  "id": 42,
+  "slug": "largest-divisible-subset",
+  "title": "Largest Divisible Subset",
+  "difficulty": "Medium",
+  "pattern": "math-geometry",
+  "topics": [
+    "Array",
+    "Math",
+    "Dynamic Programming",
+    "Sorting"
+  ],
+  "statementMd": "Given a set of distinct positive integers, find the size of the largest subset such that every pair of elements (Si, Sj) in this subset satisfies: Si % Sj == 0 or Sj % Si == 0. Return the size of the largest divisible subset.",
+  "constraintsMd": "- All the integers in nums are distinct.\n- 1 <= nums[i] <= 2 * 10^9\n- 1 <= nums.length <= 1000",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a math geometry to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, nums: list) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"nums\":[1,2,4,8]}",
+      "expectedStdout": "4"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"nums\":[3,6,9,12]}",
+      "expectedStdout": "3"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"nums\":[1,3,5,7,9]}",
+      "expectedStdout": "3"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"nums\":[2,4,6,8,10]}",
+      "expectedStdout": "3"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"nums\":[10,20,30,40]}",
+      "expectedStdout": "3"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"nums\":[5,10,15,20,25]}",
+      "expectedStdout": "3"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"nums\":[7,14,21,28]}",
+      "expectedStdout": "3"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"nums\":[1,2,3,4,5,6,7,8,9,10,12,15,18,20,24]}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"nums\":[1,2,4,16]}",
+      "expectedStdout": "4"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"nums\":[3,6,12,24]}",
+      "expectedStdout": "4"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"nums\":[1,5,25,125]}",
+      "expectedStdout": "4"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"nums\":[2,6,18,54]}",
+      "expectedStdout": "4"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"nums\":[7,14,28,56,112]}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"nums\":[1,3,9,27,81]}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"nums\":[4,8,16,32,64,128]}",
+      "expectedStdout": "6"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"nums\":[11,22,44,88,176,352,704]}",
+      "expectedStdout": "7"
+    },
+    {
+      "order": 16,
+      "stdin": "{\"nums\":[1,2,6]}",
+      "expectedStdout": "3"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"nums\":[5,10,15,30]}",
+      "expectedStdout": "3"
+    },
+    {
+      "order": 18,
+      "stdin": "{\"nums\":[7,21,63]}",
+      "expectedStdout": "3"
+    },
+    {
+      "order": 19,
+      "stdin": "{\"nums\":[9,18,36,72]}",
+      "expectedStdout": "4"
+    },
+    {
+      "order": 20,
+      "stdin": "{\"nums\":[2,4,8,16,32]}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"nums\":[3,9,27,81,243]}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 22,
+      "stdin": "{\"nums\":[1,5,25]}",
+      "expectedStdout": "3"
+    },
+    {
+      "order": 23,
+      "stdin": "{\"nums\":[8,16,32,64]}",
+      "expectedStdout": "4"
+    },
+    {
+      "order": 24,
+      "stdin": "{\"nums\":[1,3,6,12,24,48]}",
+      "expectedStdout": "6"
+    },
+    {
+      "order": 25,
+      "stdin": "{\"nums\":[2,4,8,16,32,64,128,256]}",
+      "expectedStdout": "8"
+    },
+    {
+      "order": 26,
+      "stdin": "{\"nums\":[5,10,15,25,50,100]}",
+      "expectedStdout": "4"
+    },
+    {
+      "order": 27,
+      "stdin": "{\"nums\":[7,14,28,56,112,224]}",
+      "expectedStdout": "6"
+    },
+    {
+      "order": 28,
+      "stdin": "{\"nums\":[1,2,4,8,16]}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 29,
+      "stdin": "{\"nums\":[3,6,9,18,36,72]}",
+      "expectedStdout": "5"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def largestDivisibleSubset(self, nums: List[int]) -> List[int]:\n    n = len(nums)\n    ans = []\n    count = [1] * n\n    prevIndex = [-1] * n\n    maxCount = 0\n    index = -1\n\n    nums.sort()\n\n    for i, num in enumerate(nums):\n      for j in reversed(range(i)):\n        if num % nums[j] == 0 and count[i] < count[j] + 1:\n          count[i] = count[j] + 1\n          prevIndex[i] = j\n      if count[i] > maxCount:\n        maxCount = count[i]\n        index = i\n\n    while index != -1:\n      ans.append(nums[index])\n      index = prevIndex[index]\n\n    return ans",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public List<Integer> largestDivisibleSubset(int[] nums) {\n    final int n = nums.length;\n    List<Integer> ans = new ArrayList<>();\n    // sizeEndsAt[i] := largest size ends at nums[i]\n    int[] sizeEndsAt = new int[n];\n    // prevIndex[i] := the best index s.t.\n    // 1. nums[i] % nums[prevIndex[i]] == 0 and\n    // 2. can increase the size of the subset\n    int[] prevIndex = new int[n];\n    int maxSize = 0; // Max size of the subset\n    int index = -1;  // Track the best ending index\n\n    Arrays.fill(sizeEndsAt, 1);\n    Arrays.fill(prevIndex, -1);\n    Arrays.sort(nums);\n\n    // Fix max ending num in the subset first\n    for (int i = 0; i < n; ++i) {\n      for (int j = i - 1; j >= 0; --j)\n        if (nums[i] % nums[j] == 0 && sizeEndsAt[i] < sizeEndsAt[j] + 1) {\n          sizeEndsAt[i] = sizeEndsAt[j] + 1;\n          prevIndex[i] = j;\n        }\n      // Find a new subset that has a bigger size\n      if (maxSize < sizeEndsAt[i]) {\n        maxSize = sizeEndsAt[i];\n        index = i; // Update the best ending index\n      }\n    }\n\n    // Loop from back to front\n    while (index != -1) {\n      ans.add(nums[index]);\n      index = prevIndex[index];\n    }\n\n    return ans;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  vector<int> largestDivisibleSubset(vector<int>& nums) {\n    const int n = nums.size();\n    vector<int> ans;\n    // sizeEndsAt[i] := largest size ends at nums[i]\n    vector<int> sizeEndsAt(n, 1);\n    // prevIndex[i] := the best index s.t.\n    // 1. nums[i] % nums[prevIndex[i]] == 0 and\n    // 2. can increase the size of the subset\n    vector<int> prevIndex(n, -1);\n    int maxSize = 0;  // Max size of the subset\n    int index = -1;   // Track the best ending index\n\n    sort(begin(nums), end(nums));\n\n    // Fix max ending num in the subset first\n    for (int i = 0; i < n; ++i) {\n      for (int j = i - 1; j >= 0; --j)\n        if (nums[i] % nums[j] == 0 && sizeEndsAt[i] < sizeEndsAt[j] + 1) {\n          sizeEndsAt[i] = sizeEndsAt[j] + 1;\n          prevIndex[i] = j;\n        }\n      // Find a new subset that has a bigger size\n      if (maxSize < sizeEndsAt[i]) {\n        maxSize = sizeEndsAt[i];\n        index = i;  // Update the best ending index\n      }\n    }\n\n    // Loop from back to front\n    while (index != -1) {\n      ans.push_back(nums[index]);\n      index = prevIndex[index];\n    }\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

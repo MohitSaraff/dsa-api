@@ -1,0 +1,225 @@
+{
+  "id": 171,
+  "slug": "array-partition",
+  "title": "Array Partition",
+  "difficulty": "Easy",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Greedy",
+    "Sorting",
+    "Counting Sort"
+  ],
+  "statementMd": "Given an array of 2n integers, group these integers into n pairs of integer, say (a1, b1), (a2, b2), ..., (an, bn) which makes sum of min(ai, bi) for all i from 1 to n as large as possible. Return this largest possible sum.",
+  "constraintsMd": "- -10^4 <= nums[i] <= 10^4\n- nums.length == 2 * n\n- 1 <= n <= 10^4",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Obviously, brute force won't help here. Think of something else, take some example like 1,2,3,4."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "How will you make pairs to get the result? There must be some pattern."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Did you observe that- Minimum element gets add into the result in sacrifice of maximum element."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n  def arrayPairSum(self, nums: List[int]) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"nums\":[1,1]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"nums\":[-1,-1,1,1]}",
+      "expectedStdout": "0"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"nums\":[10,10,10,10]}",
+      "expectedStdout": "20"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"nums\":[10000,-10000,10000,-10000]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"nums\":[5,5,5,5,5,5,5,5,5,5]}",
+      "expectedStdout": "25"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"nums\":[1,2,3,4,5,6,7,8]}",
+      "expectedStdout": "16"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"nums\":[-10,-9,-8,-7,-6,-5,-4,-3,-2,-1,1,2,3,4,5,6,7,8,9,10]}",
+      "expectedStdout": "-5"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"nums\":[1,3,2,4,6,5,7,8]}",
+      "expectedStdout": "16"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"nums\":[0,0,0,0]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"nums\":[10,9,8,7,6,5,4,3,2,1,0,-1,-2,-3,-4,-5,-6,-7,-8,-9]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"nums\":[100,200,300,400]}",
+      "expectedStdout": "400"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"nums\":[-1000,1000,-2000,2000]}",
+      "expectedStdout": "-1000"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"nums\":[1,1,1,1,1,1,1,1,2,2,2,2,2,2,2,2]}",
+      "expectedStdout": "12"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"nums\":[5,5,5,5,10,10,10,10]}",
+      "expectedStdout": "30"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"nums\":[1,3,5,7,9,2,4,6,8,10]}",
+      "expectedStdout": "25"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"nums\":[-5,-3,-1,1,3,5,-10,-8,-6,-4,-2,2,4,6,8,10,12,14,16,18]}",
+      "expectedStdout": "23"
+    },
+    {
+      "order": 16,
+      "stdin": "{\"nums\":[4,3,2,1]}",
+      "expectedStdout": "4"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"nums\":[6,6,6,6,2,2,2,2]}",
+      "expectedStdout": "16"
+    },
+    {
+      "order": 18,
+      "stdin": "{\"nums\":[-100,-50,-20,-10,10,20,50,100]}",
+      "expectedStdout": "-60"
+    },
+    {
+      "order": 19,
+      "stdin": "{\"nums\":[1000,1000,1000,1000,2000,2000,2000,2000]}",
+      "expectedStdout": "6000"
+    },
+    {
+      "order": 20,
+      "stdin": "{\"nums\":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20]}",
+      "expectedStdout": "100"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"nums\":[-10,-10,-10,-10,10,10,10,10,0,0,0,0]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 22,
+      "stdin": "{\"nums\":[1,1,1,1,1,1,10,10,10,10,10,10,100,100,100,100,100,100,1000,1000]}",
+      "expectedStdout": "1333"
+    },
+    {
+      "order": 23,
+      "stdin": "{\"nums\":[-5000,-4000,-3000,-2000,-1000,1000,2000,3000,4000,5000,-5000,-4000,-3000,-2000,-1000,1000,2000,3000,4000,5000]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 24,
+      "stdin": "{\"nums\":[1,2,3,4,5,6]}",
+      "expectedStdout": "9"
+    },
+    {
+      "order": 25,
+      "stdin": "{\"nums\":[-100,-200,-300,-400,100,200,300,400]}",
+      "expectedStdout": "-200"
+    },
+    {
+      "order": 26,
+      "stdin": "{\"nums\":[0,0,0,0,0,0,0,0]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 27,
+      "stdin": "{\"nums\":[10,9,8,7,6,5,4,3,2,1]}",
+      "expectedStdout": "25"
+    },
+    {
+      "order": 28,
+      "stdin": "{\"nums\":[-1,-2,-3,-4,-5,-6,-7,-8]}",
+      "expectedStdout": "-20"
+    },
+    {
+      "order": 29,
+      "stdin": "{\"nums\":[10000,9999,9998,9997,9996,9995,9994,9993]}",
+      "expectedStdout": "39984"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def arrayPairSum(self, nums: List[int]) -> int:\n    return sum(sorted(nums)[::2])",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int arrayPairSum(int[] nums) {\n    int ans = 0;\n\n    Arrays.sort(nums);\n\n    for (int i = 0; i < nums.length; i += 2)\n      ans += nums[i];\n\n    return ans;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int arrayPairSum(vector<int>& nums) {\n    int ans = 0;\n\n    sort(begin(nums), end(nums));\n\n    for (int i = 0; i < nums.size(); i += 2)\n      ans += nums[i];\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "minimum-difference-between-highest-and-lowest-of-k-scores",
+    "minimum-cost-of-buying-candies-with-discount",
+    "all-divisions-with-the-highest-score-of-a-binary-array"
+  ],
+  "hasPythonJudge": true
+}

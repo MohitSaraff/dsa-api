@@ -1,0 +1,67 @@
+{
+  "id": 0,
+  "slug": "nth-magical-number",
+  "title": "Nth Magical Number",
+  "difficulty": "Hard",
+  "pattern": "binary-search",
+  "topics": [
+    "Math",
+    "Binary Search"
+  ],
+  "statementMd": "A positive integer is *magical* if it is divisible by either `a` or `b`.\n\nGiven the three integers `n`, `a`, and `b`, return the `nth` magical number. Since the answer may be very large, **return it modulo **`109 + 7`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** n = 1, a = 2, b = 3\n**Output:** 2\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** n = 4, a = 2, b = 3\n**Output:** 6\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= n <= 109`\n\n- `2 <= a, b <= 4 * 104`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a binary search to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def nthMagicalNumber(self, n: int, a: int, b: int) -> int:\n    lcm = a * b // math.gcd(a, b)\n    l = min(a, b)\n    r = min(a, b) * n\n\n    while l < r:\n      m = (l + r) // 2\n      if m // a + m // b - m // lcm >= n:\n        r = m\n      else:\n        l = m + 1\n\n    return l % (10**9 + 7)",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int nthMagicalNumber(long n, long a, long b) {\n    final int kMod = 1_000_000_007;\n    final long lcm = a * b / gcd(a, b);\n    long l = Math.min(a, b);\n    long r = Math.min(a, b) * n;\n\n    while (l < r) {\n      final long m = (l + r) / 2;\n      if (m / a + m / b - m / lcm >= n)\n        r = m;\n      else\n        l = m + 1;\n    }\n\n    return (int) (l % kMod);\n  }\n\n  private long gcd(long a, long b) {\n    return b == 0 ? a : gcd(b, a % b);\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int nthMagicalNumber(long n, long a, long b) {\n    constexpr int kMod = 1'000'000'007;\n    const long lcm = a * b / __gcd(a, b);\n    long l = min(a, b);\n    long r = min(a, b) * n;\n\n    while (l < r) {\n      const long m = (l + r) / 2;\n      if (m / a + m / b - m / lcm >= n)\n        r = m;\n      else\n        l = m + 1;\n    }\n\n    return l % kMod;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

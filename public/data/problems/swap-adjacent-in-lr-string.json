@@ -1,0 +1,61 @@
+{
+  "id": 0,
+  "slug": "swap-adjacent-in-lr-string",
+  "title": "Swap Adjacent in LR String",
+  "difficulty": "Medium",
+  "pattern": "two-pointers",
+  "topics": [
+    "Two Pointers",
+    "String"
+  ],
+  "statementMd": "In a string composed of `'L'`, `'R'`, and `'X'` characters, like `\"RXXLRXRXL\"`, a move consists of either replacing one occurrence of `\"XL\"` with `\"LX\"`, or replacing one occurrence of `\"RX\"` with `\"XR\"`. Given the starting string `start` and the ending string `result`, return `True` if and only if there exists a sequence of moves to transform `start` to `result`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** start = \"RXXLRXRXL\", result = \"XRLXXRRLX\"\n**Output:** true\n**Explanation:** We can transform start to result following these steps:\nRXXLRXRXL ->\nXRXLRXRXL ->\nXRLXRXRXL ->\nXRLXXRRXL ->\nXRLXXRRLX\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** start = \"X\", result = \"L\"\n**Output:** false\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= start.length <= 104`\n\n- `start.length == result.length`\n\n- Both `start` and `result` will only consist of characters in `'L'`, `'R'`, and `'X'`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Think of the L and R's as people on a horizontal line, where X is a space.  The people can't cross each other, and also you can't go from XRX to RXX."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a two pointers to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public boolean canTransform(String start, String end) {\n    if (!start.replace(\"X\", \"\").equals(end.replace(\"X\", \"\")))\n      return false;\n\n    int i = 0; // start's index\n    int j = 0; // end's index\n\n    while (i < start.length() && j < end.length()) {\n      while (i < start.length() && start.charAt(i) == 'X')\n        ++i;\n      while (j < end.length() && end.charAt(j) == 'X')\n        ++j;\n      if (i == start.length() && j == end.length())\n        return true;\n      if (i == start.length() || j == end.length())\n        return false;\n      if (start.charAt(i) == 'L' && i < j)\n        return false;\n      if (start.charAt(i) == 'R' && i > j)\n        return false;\n      ++i;\n      ++j;\n    }\n\n    return true;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  bool canTransform(string start, string end) {\n    if (removeX(start) != removeX(end))\n      return false;\n\n    int i = 0;  // start's index\n    int j = 0;  // end's index\n\n    while (i < start.length() && j < end.length()) {\n      while (i < start.length() && start[i] == 'X')\n        ++i;\n      while (j < end.length() && end[j] == 'X')\n        ++j;\n      if (i == start.length() && j == end.length())\n        return true;\n      if (i == start.length() || j == end.length())\n        return false;\n      if (start[i] == 'L' && i < j)\n        return false;\n      if (start[i] == 'R' && i > j)\n        return false;\n      ++i;\n      ++j;\n    }\n\n    return true;\n  }\n\n private:\n  string removeX(const string& s) {\n    string t = s;\n    t.erase(remove(begin(t), end(t), 'X'), end(t));\n    return t;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "move-pieces-to-obtain-a-string"
+  ],
+  "hasPythonJudge": false
+}

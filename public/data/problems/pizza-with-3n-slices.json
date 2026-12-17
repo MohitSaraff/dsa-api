@@ -1,0 +1,76 @@
+{
+  "id": 844,
+  "slug": "pizza-with-3n-slices",
+  "title": "Pizza With 3n Slices",
+  "difficulty": "Hard",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Dynamic Programming",
+    "Greedy",
+    "Heap (Priority Queue)"
+  ],
+  "statementMd": "There is a pizza with `3n` slices of varying size, you and your friends will take slices of pizza as follows:\n\n- You will pick **any** pizza slice.\n\n- Your friend Alice will pick the next slice in the anti-clockwise direction of your pick.\n\n- Your friend Bob will pick the next slice in the clockwise direction of your pick.\n\n- Repeat until there are no more slices of pizzas.\n\nGiven an integer array `slices` that represent the sizes of the pizza slices in a clockwise direction, return *the maximum possible sum of slice sizes that you can pick*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** slices = [1,2,3,4,5,6]\n**Output:** 10\n**Explanation:** Pick pizza slice of size 4, Alice and Bob will pick slices with size 3 and 5 respectively. Then Pick slices with size 6, finally Alice and Bob will pick slice of size 2 and 1 respectively. Total = 4 + 6.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** slices = [8,9,8,6,1,1]\n**Output:** 16\n**Explanation:** Pick pizza slice of size 8 in each turn. If you pick slice with size 9 your partners will pick slices of size 8.\n\n```\n\n \n\n**Constraints:**\n\n- `3 * n == slices.length`\n\n- `1 <= slices.length <= 500`\n\n- `1 <= slices[i] <= 1000`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "By studying the pattern of the operations, we can find out that the problem is equivalent to: Given an integer array with size 3N, select N integers with maximum sum and any selected integers are not next to each other in the array."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "The first one in the array is considered next to the last one in the array. Use Dynamic Programming to solve it."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"queue\":[],\"operation\":\"enqueue\",\"value\":1}",
+      "expectedStdout": "{\"queue\":[1]}"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"queue\":[1],\"operation\":\"dequeue\"}",
+      "expectedStdout": "{\"queue\":[],\"removed\":1}"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"queue\":[1,2,3],\"operation\":\"peek\"}",
+      "expectedStdout": "{\"queue\":[1,2,3],\"front\":1}"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"queue\":[1,2,3],\"operation\":\"enqueue\",\"value\":4}",
+      "expectedStdout": "{\"queue\":[1,2,3,4]}"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"queue\":[1,2,3],\"operation\":\"dequeue\",\"times\":2}",
+      "expectedStdout": "{\"queue\":[3],\"removed\":[2,1]}"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"queue\":[1,2,3,4,5],\"operation\":\"dequeue\",\"times\":5}",
+      "expectedStdout": "{\"queue\":[],\"removed\":[1,2,3,4,5]}"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

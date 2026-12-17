@@ -1,0 +1,88 @@
+{
+  "id": 670,
+  "slug": "elimination-game",
+  "title": "Elimination Game",
+  "difficulty": "Medium",
+  "pattern": "backtracking",
+  "topics": [
+    "Math",
+    "Recursion"
+  ],
+  "statementMd": "You have a list `arr` of all integers in the range `[1, n]` sorted in a strictly increasing order. Apply the following algorithm on `arr`:\n\n- Starting from left to right, remove the first number and every other number afterward until you reach the end of the list.\n\n- Repeat the previous step again, but this time from right to left, remove the rightmost number and every other number from the remaining numbers.\n\n- Keep repeating the steps again, alternating left to right and right to left, until a single number remains.\n\nGiven the integer `n`, return *the last number that remains in* `arr`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** n = 9\n**Output:** 6\n**Explanation:**\narr = [1, 2, 3, 4, 5, 6, 7, 8, 9]\narr = [2, 4, 6, 8]\narr = [2, 6]\narr = [6]\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** n = 1\n**Output:** 1\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= n <= 109`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a backtracking to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"prices\":[7,1,5,3,6,4]}",
+      "expectedStdout": "7"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"prices\":[7,6,4,3,1]}",
+      "expectedStdout": "0"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"prices\":[1,2,3,4,5]}",
+      "expectedStdout": "4"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"prices\":[5,4,3,2,1]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"prices\":[1,1,1,1,1]}",
+      "expectedStdout": "0"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int lastRemaining(int n) {\n    return n == 1 ? 1 : 2 * (1 + n / 2 - lastRemaining(n / 2));\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int lastRemaining(int n) {\n    return n == 1 ? 1 : 2 * (1 + n / 2 - lastRemaining(n / 2));\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "min-max-game"
+  ],
+  "hasPythonJudge": false
+}

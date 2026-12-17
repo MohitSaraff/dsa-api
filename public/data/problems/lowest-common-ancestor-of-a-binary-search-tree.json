@@ -1,0 +1,75 @@
+{
+  "id": 0,
+  "slug": "lowest-common-ancestor-of-a-binary-search-tree",
+  "title": "Lowest Common Ancestor of a Binary Search Tree",
+  "difficulty": "Medium",
+  "pattern": "binary-search",
+  "topics": [
+    "Tree",
+    "Depth-First Search",
+    "Binary Search Tree",
+    "Binary Tree"
+  ],
+  "statementMd": "Given a binary search tree (BST), find the lowest common ancestor (LCA) node of two given nodes in the BST.\n\nAccording to the definition of LCA on Wikipedia: &ldquo;The lowest common ancestor is defined between two nodes `p` and `q` as the lowest node in `T` that has both `p` and `q` as descendants (where we allow **a node to be a descendant of itself**).&rdquo;\n\n \n\n**Example 1:**\n\n```\n\n**Input:** root = [6,2,8,0,4,7,9,null,null,3,5], p = 2, q = 8\n**Output:** 6\n**Explanation:** The LCA of nodes 2 and 8 is 6.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** root = [6,2,8,0,4,7,9,null,null,3,5], p = 2, q = 4\n**Output:** 2\n**Explanation:** The LCA of nodes 2 and 4 is 2, since a node can be a descendant of itself according to the LCA definition.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** root = [2,1], p = 2, q = 1\n**Output:** 2\n\n```\n\n \n\n**Constraints:**\n\n- The number of nodes in the tree is in the range `[2, 105]`.\n\n- `-109 <= Node.val <= 109`\n\n- All `Node.val` are **unique**.\n\n- `p != q`\n\n- `p` and `q` will exist in the BST.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a binary search to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def lowestCommonAncestor(self, root: 'TreeNode', p: 'TreeNode', q: 'TreeNode') -> 'TreeNode':\n    if root.val > max(p.val, q.val):\n      return self.lowestCommonAncestor(root.left, p, q)\n    if root.val < min(p.val, q.val):\n      return self.lowestCommonAncestor(root.right, p, q)\n    return root",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public TreeNode lowestCommonAncestor(TreeNode root, TreeNode p, TreeNode q) {\n    if (root.val > Math.max(p.val, q.val))\n      return lowestCommonAncestor(root.left, p, q);\n    if (root.val < Math.min(p.val, q.val))\n      return lowestCommonAncestor(root.right, p, q);\n    return root;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  TreeNode* lowestCommonAncestor(TreeNode* root, TreeNode* p, TreeNode* q) {\n    if (root->val > max(p->val, q->val))\n      return lowestCommonAncestor(root->left, p, q);\n    if (root->val < min(p->val, q->val))\n      return lowestCommonAncestor(root->right, p, q);\n    return root;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "lowest-common-ancestor-of-a-binary-tree",
+    "smallest-common-region",
+    "lowest-common-ancestor-of-a-binary-tree-ii",
+    "lowest-common-ancestor-of-a-binary-tree-iii",
+    "lowest-common-ancestor-of-a-binary-tree-iv"
+  ],
+  "hasPythonJudge": false
+}

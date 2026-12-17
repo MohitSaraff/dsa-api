@@ -1,0 +1,59 @@
+{
+  "id": 0,
+  "slug": "numbers-with-same-consecutive-differences",
+  "title": "Numbers With Same Consecutive Differences",
+  "difficulty": "Medium",
+  "pattern": "backtracking",
+  "topics": [
+    "Backtracking",
+    "Breadth-First Search"
+  ],
+  "statementMd": "Given two integers n and k, return *an array of all the integers of length *`n`* where the difference between every two consecutive digits is *`k`. You may return the answer in **any order**.\n\nNote that the integers should not have leading zeros. Integers as `02` and `043` are not allowed.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** n = 3, k = 7\n**Output:** [181,292,707,818,929]\n**Explanation:** Note that 070 is not a valid number, because it has leading zeroes.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** n = 2, k = 1\n**Output:** [10,12,21,23,32,34,43,45,54,56,65,67,76,78,87,89,98]\n\n```\n\n \n\n**Constraints:**\n\n- `2 <= n <= 9`\n\n- `0 <= k <= 9`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a backtracking to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int[] numsSameConsecDiff(int n, int k) {\n    if (n == 1)\n      return new int[] {0, 1, 2, 3, 4, 5, 6, 7, 8, 9};\n\n    List<Integer> ans = new ArrayList<>();\n\n    if (k == 0) {\n      for (char c = '1'; c <= '9'; ++c) {\n        final String s = String.valueOf(c).repeat(n);\n        ans.add(Integer.parseInt(s));\n      }\n      return ans.stream().mapToInt(Integer::intValue).toArray();\n    }\n\n    for (int num = 1; num <= 9; ++num)\n      dfs(n - 1, k, num, ans);\n\n    return ans.stream().mapToInt(Integer::intValue).toArray();\n  }\n\n  private void dfs(int n, int k, int num, List<Integer> ans) {\n    if (n == 0) {\n      ans.add(num);\n      return;\n    }\n\n    final int lastDigit = num % 10;\n\n    for (final int nextDigit : new int[] {lastDigit - k, lastDigit + k})\n      if (0 <= nextDigit && nextDigit <= 9)\n        dfs(n - 1, k, num * 10 + nextDigit, ans);\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  vector<int> numsSameConsecDiff(int n, int k) {\n    if (n == 1)\n      return {0, 1, 2, 3, 4, 5, 6, 7, 8, 9};\n\n    vector<int> ans;\n\n    if (k == 0) {\n      for (char c = '1'; c <= '9'; ++c)\n        ans.push_back(stoi(string(n, c)));\n      return ans;\n    }\n\n    for (int num = 1; num <= 9; ++num)\n      dfs(n - 1, k, num, ans);\n\n    return ans;\n  }\n\n private:\n  void dfs(int n, int k, int num, vector<int>& ans) {\n    if (n == 0) {\n      ans.push_back(num);\n      return;\n    }\n\n    const int lastDigit = num % 10;\n\n    for (const int nextDigit : {lastDigit - k, lastDigit + k})\n      if (0 <= nextDigit && nextDigit <= 9)\n        dfs(n - 1, k, num * 10 + nextDigit, ans);\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

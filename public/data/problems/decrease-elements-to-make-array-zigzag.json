@@ -1,0 +1,42 @@
+{
+  "id": 0,
+  "slug": "decrease-elements-to-make-array-zigzag",
+  "title": "Decrease Elements To Make Array Zigzag",
+  "difficulty": "Medium",
+  "pattern": "greedy",
+  "topics": [
+    "Array",
+    "Greedy"
+  ],
+  "statementMd": "Given an array `nums` of integers, a *move* consists of choosing any element and **decreasing it by 1**.\n\nAn array `A` is a *zigzag array* if either:\n\n- Every even-indexed element is greater than adjacent elements, ie. `A[0] > A[1] < A[2] > A[3] < A[4] > ...`\n\n- OR, every odd-indexed element is greater than adjacent elements, ie. `A[0] < A[1] > A[2] < A[3] > A[4] < ...`\n\nReturn the minimum number of moves to transform the given array `nums` into a zigzag array.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** nums = [1,2,3]\n**Output:** 2\n**Explanation:** We can decrease 2 to 0 or 3 to 1.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** nums = [9,6,1,6,2]\n**Output:** 4\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= nums.length <= 1000`\n\n- `1 <= nums[i] <= 1000`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Do each case (even indexed is greater, odd indexed is greater) separately. In say the even case, you should decrease each even-indexed element until it is lower than its immediate neighbors."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a greedy to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

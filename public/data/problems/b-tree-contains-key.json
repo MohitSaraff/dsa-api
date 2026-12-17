@@ -1,0 +1,84 @@
+{
+  "id": 409,
+  "slug": "b-tree-contains-key",
+  "title": "B-Tree Contains Key",
+  "difficulty": "Medium",
+  "pattern": "trees",
+  "topics": [
+    "dataset",
+    "trees"
+  ],
+  "statementMd": "Given a B-Tree and a key, determine if the key exists in the B-Tree. You are given the root node of the B-Tree, the key to search for, and the minimum degree t of the B-Tree. Return 1 if the key exists, and 0 otherwise. Assume the B-Tree node structure has the following attributes: keys (a list of keys), children (a list of child nodes, which can be null), and is_leaf (a boolean indicating if the node is a leaf node).",
+  "constraintsMd": "- The minimum degree t will be greater than or equal to 2.\n- All keys in the B-Tree will be integers.\n- The B-Tree will have a valid structure.",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a trees to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, t: int, key: int, root: dict) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"t\":2,\"key\":10,\"root\":{\"keys\":[10,20],\"is_leaf\":true,\"children\":[]}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"t\":3,\"key\":25,\"root\":{\"keys\":[10,20,30],\"is_leaf\":false,\"children\":[{\"keys\":[5],\"is_leaf\":true,\"children\":[]},{\"keys\":[15,25],\"is_leaf\":true,\"children\":[]},{\"keys\":[35],\"is_leaf\":true,\"children\":[]}]}}",
+      "expectedStdout": "0"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"t\":2,\"key\":15,\"root\":{\"keys\":[10,20],\"is_leaf\":false,\"children\":[{\"keys\":[5],\"is_leaf\":true,\"children\":[]},{\"keys\":[12,15],\"is_leaf\":true,\"children\":[]},{\"keys\":[25,30],\"is_leaf\":true,\"children\":[]}]}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"t\":3,\"key\":5,\"root\":{\"keys\":[10,20],\"is_leaf\":false,\"children\":[{\"keys\":[5],\"is_leaf\":true,\"children\":[]},{\"keys\":[12,15],\"is_leaf\":true,\"children\":[]},{\"keys\":[25,30],\"is_leaf\":true,\"children\":[]}]}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"t\":2,\"key\":30,\"root\":{\"keys\":[20,30],\"is_leaf\":true,\"children\":[]}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"t\":2,\"key\":17,\"root\":{\"keys\":[10,20],\"is_leaf\":false,\"children\":[{\"keys\":[5],\"is_leaf\":true,\"children\":[]},{\"keys\":[12,15],\"is_leaf\":true,\"children\":[]},{\"keys\":[25,30],\"is_leaf\":true,\"children\":[]}]}}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"t\":3,\"key\":40,\"root\":{\"keys\":[10,20,30],\"is_leaf\":false,\"children\":[{\"keys\":[5],\"is_leaf\":true,\"children\":[]},{\"keys\":[12,15],\"is_leaf\":true,\"children\":[]},{\"keys\":[25,30,35],\"is_leaf\":true,\"children\":[]},{\"keys\":[40,45],\"is_leaf\":true,\"children\":[]}]}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"t\":2,\"key\":50,\"root\":{\"keys\":[40,50],\"is_leaf\":true,\"children\":[]}}",
+      "expectedStdout": "1"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

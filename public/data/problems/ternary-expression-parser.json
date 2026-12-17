@@ -1,0 +1,99 @@
+{
+  "id": 680,
+  "slug": "ternary-expression-parser",
+  "title": "Ternary Expression Parser",
+  "difficulty": "Medium",
+  "pattern": "backtracking",
+  "topics": [
+    "String",
+    "Stack",
+    "Recursion"
+  ],
+  "statementMd": "# Subset Check of Two Arrays\n## Problem Statement\n\nGiven two input arrays `arr1` and `arr2`, determine if one array is a subset of the other in both directions.\n\n## Task\nWrite a function `is_subset` that checks if `arr1` is a subset of `arr2` and if `arr2` is a subset of `arr1`. The function should return a tuple of two boolean values: `(arr1_is_subset_of_arr2, arr2_is_subset_of_arr1)`.\n\n## Definitions\n- An array A is considered a subset of array B if every element in A can be found in B, regardless of the number of occurrences. This means that duplicate elements in A do not need to be matched by duplicate elements in B; a single occurrence of each element in A within B is sufficient.\n\n## Function Signature\nThe function should take two parameters:\n- `arr1`: The first input array.\n- `arr2`: The second input array.\n\n## Input/Output Format\n- Input: Two arrays `arr1` and `arr2` of arbitrary elements.\n- Output: A tuple of two boolean values.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a backtracking to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n  def parseTernary(self, expression: str) -> str:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"arr1\":[1,2,3],\"arr2\":[1,2,3,4,5]}",
+      "expectedStdout": "true"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"arr1\":[1,2,3],\"arr2\":[4,5,6]}",
+      "expectedStdout": "false"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"arr1\":[],\"arr2\":[1,2,3]}",
+      "expectedStdout": "true"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"arr1\":[1,2,3],\"arr2\":[]}",
+      "expectedStdout": "false"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"arr1\":[1,2,3],\"arr2\":[1,2,3]}",
+      "expectedStdout": "true"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def parseTernary(self, expression: str) -> str:\n    c = expression[self.i]\n\n    if self.i + 1 == len(expression) or expression[self.i + 1] == ':':\n      self.i += 2\n      return str(c)\n\n    self.i += 2\n    first = self.parseTernary(expression)\n    second = self.parseTernary(expression)\n\n    return first if c == 'T' else second\n\n  i = 0",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public String parseTernary(String expression) {\n    final char c = expression.charAt(i);\n\n    if (i + 1 == expression.length() || expression.charAt(i + 1) == ':') {\n      i += 2; // Skip ':'\n      return String.valueOf(c);\n    }\n\n    i += 2; // Skip '?'\n    final String first = parseTernary(expression);\n    final String second = parseTernary(expression);\n    return c == 'T' ? first : second;\n  }\n\n  private int i = 0;\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  string parseTernary(string expression) {\n    const char c = expression[i];\n\n    if (i + 1 == expression.length() || expression[i + 1] == ':') {\n      i += 2;  // Skip ':'\n      return string(1, c);\n    }\n\n    i += 2;  // Skip '?'\n    const string& first = parseTernary(expression);\n    const string& second = parseTernary(expression);\n    return c == 'T' ? first : second;\n  }\n\n private:\n  int i = 0;\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "mini-parser",
+    "remove-comments",
+    "parse-lisp-expression"
+  ],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,88 @@
+{
+  "id": 736,
+  "slug": "largest-plus-sign",
+  "title": "Largest Plus Sign",
+  "difficulty": "Medium",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Dynamic Programming"
+  ],
+  "statementMd": "You are given an integer `n`. You have an `n x n` binary grid `grid` with all values initially `1`'s except for some indices given in the array `mines`. The `ith` element of the array `mines` is defined as `mines[i] = [xi, yi]` where `grid[xi][yi] == 0`.\n\nReturn *the order of the largest **axis-aligned** plus sign of *1*'s contained in *`grid`. If there is none, return `0`.\n\nAn **axis-aligned plus sign** of `1`'s of order `k` has some center `grid[r][c] == 1` along with four arms of length `k - 1` going up, down, left, and right, and made of `1`'s. Note that there could be `0`'s or `1`'s beyond the arms of the plus sign, only the relevant area of the plus sign is checked for `1`'s.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** n = 5, mines = [[4,2]]\n**Output:** 2\n**Explanation:** In the above grid, the largest plus sign can only be of order 2. One of them is shown.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** n = 1, mines = [[0,0]]\n**Output:** 0\n**Explanation:** There is no plus sign, so return 0.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= n <= 500`\n\n- `1 <= mines.length <= 5000`\n\n- `0 <= xi, yi < n`\n\n- All the pairs `(xi, yi)` are **unique**.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "For each direction such as \"left\", find left[r][c] = the number of 1s you will see before a zero starting at r, c and walking left.  You can find this in N^2 time with a dp.  The largest plus sign at r, c is just the minimum of left[r][c], up[r][c] etc."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a dynamic programming to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"n\":11}",
+      "expectedStdout": "true"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"n\":15}",
+      "expectedStdout": "false"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"n\":2}",
+      "expectedStdout": "true"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"n\":1}",
+      "expectedStdout": "false"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"n\":0}",
+      "expectedStdout": "false"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int orderOfLargestPlusSign(int N, int[][] mines) {\n    int[][] grid = new int[N][N];\n    Arrays.stream(grid).forEach(row -> Arrays.fill(row, N));\n\n    for (int[] mine : mines)\n      grid[mine[0]][mine[1]] = 0;\n\n    // Extend four directions, if meet 0, need to start over from 0\n    for (int i = 0; i < N; ++i) {\n      for (int j = 0, leftToRight = 0; j < N; ++j) {\n        leftToRight = (grid[i][j] == 0 ? 0 : leftToRight + 1);\n        grid[i][j] = Math.min(grid[i][j], leftToRight);\n      }\n      for (int j = N - 1, rightToLeft = 0; j >= 0; --j) {\n        rightToLeft = (grid[i][j] == 0 ? 0 : rightToLeft + 1);\n        grid[i][j] = Math.min(grid[i][j], rightToLeft);\n      }\n      for (int j = 0, upToDown = 0; j < N; ++j) {\n        upToDown = (grid[j][i] == 0 ? 0 : upToDown + 1);\n        grid[j][i] = Math.min(grid[j][i], upToDown);\n      }\n      for (int j = N - 1, downToUp = 0; j >= 0; --j) {\n        downToUp = (grid[j][i] == 0) ? 0 : downToUp + 1;\n        grid[j][i] = Math.min(grid[j][i], downToUp);\n      }\n    }\n\n    int ans = 0;\n\n    for (int[] row : grid)\n      ans = Math.max(ans, Arrays.stream(row).max().getAsInt());\n\n    return ans;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int orderOfLargestPlusSign(int N, vector<vector<int>>& mines) {\n    vector<vector<int>> grid(N, vector<int>(N, N));\n\n    for (const vector<int>& mine : mines)\n      grid[mine[0]][mine[1]] = 0;\n\n    // Extend four directions, if meet 0, need to start over from 0\n    for (int i = 0; i < N; ++i) {\n      for (int j = 0, leftToRight = 0; j < N; ++j) {\n        leftToRight = (grid[i][j] == 0 ? 0 : leftToRight + 1);\n        grid[i][j] = min(grid[i][j], leftToRight);\n      }\n      for (int j = N - 1, rightToLeft = 0; j >= 0; --j) {\n        rightToLeft = (grid[i][j] == 0 ? 0 : rightToLeft + 1);\n        grid[i][j] = min(grid[i][j], rightToLeft);\n      }\n      for (int j = 0, upToDown = 0; j < N; ++j) {\n        upToDown = (grid[j][i] == 0 ? 0 : upToDown + 1);\n        grid[j][i] = min(grid[j][i], upToDown);\n      }\n      for (int j = N - 1, downToUp = 0; j >= 0; --j) {\n        downToUp = (grid[j][i] == 0) ? 0 : downToUp + 1;\n        grid[j][i] = min(grid[j][i], downToUp);\n      }\n    }\n\n    int ans = 0;\n\n    for (const vector<int>& row : grid)\n      ans = max(ans, *max_element(begin(row), end(row)));\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "maximal-square"
+  ],
+  "hasPythonJudge": false
+}

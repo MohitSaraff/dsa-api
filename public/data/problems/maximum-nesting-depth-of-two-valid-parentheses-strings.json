@@ -1,0 +1,44 @@
+{
+  "id": 0,
+  "slug": "maximum-nesting-depth-of-two-valid-parentheses-strings",
+  "title": "Maximum Nesting Depth of Two Valid Parentheses Strings",
+  "difficulty": "Medium",
+  "pattern": "stack",
+  "topics": [
+    "String",
+    "Stack"
+  ],
+  "statementMd": "A string is a *valid parentheses string* (denoted VPS) if and only if it consists of `\"(\"` and `\")\"` characters only, and:\n\n\r\n\r\n\r\n\n- It is the empty string, or\r\n\n- It can be written as `AB` (`A` concatenated with `B`), where `A` and `B` are VPS's, or\r\n\n- It can be written as `(A)`, where `A` is a VPS.\r\n\r\n\r\nWe can similarly define the *nesting depth* `depth(S)` of any VPS `S` as follows:\n\n\r\n\r\n\r\n\n- `depth(\"\") = 0`\r\n\n- `depth(A + B) = max(depth(A), depth(B))`, where `A` and `B` are VPS's\r\n\n- `depth(\"(\" + A + \")\") = 1 + depth(A)`, where `A` is a VPS.\r\n\r\n\r\nFor example,  `\"\"`, `\"()()\"`, and `\"()(()())\"` are VPS's (with nesting depths 0, 1, and 2), and `\")(\"` and `\"(()\"` are not VPS's.\n\n\r\n\r\n \n\n\r\n\r\nGiven a VPS seq, split it into two disjoint subsequences `A` and `B`, such that `A` and `B` are VPS's (and `A.length + B.length = seq.length`).\n\n\r\n\r\nNow choose **any** such `A` and `B` such that `max(depth(A), depth(B))` is the minimum possible value.\n\n\r\n\r\nReturn an `answer` array (of length `seq.length`) that encodes such a choice of `A` and `B`:  `answer[i] = 0` if `seq[i]` is part of `A`, else `answer[i] = 1`.  Note that even though multiple answers may exist, you may return any of them.\n\n\r\n\n \n\n**Example 1:**\n\n```\n\n**Input:** seq = \"(()())\"\n**Output:** [0,1,1,1,1,0]\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** seq = \"()(())()\"\n**Output:** [0,0,0,1,1,0,1,1]\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= seq.size <= 10000`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a stack to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "maximum-nesting-depth-of-the-parentheses"
+  ],
+  "hasPythonJudge": false
+}

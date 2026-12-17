@@ -1,0 +1,100 @@
+{
+  "id": 730,
+  "slug": "parse-lisp-expression",
+  "title": "Parse Lisp Expression",
+  "difficulty": "Hard",
+  "pattern": "backtracking",
+  "topics": [
+    "Hash Table",
+    "String",
+    "Stack",
+    "Recursion"
+  ],
+  "statementMd": "You are given a string expression representing a Lisp-like expression to return the integer value of.\n\nThe syntax for these expressions is given as follows.\n\n- An expression is either an integer, let expression, add expression, mult expression, or an assigned variable. Expressions always evaluate to a single integer.\n\n- (An integer could be positive or negative.)\n\n- A let expression takes the form `\"(let v1 e1 v2 e2 ... vn en expr)\"`, where let is always the string `\"let\"`, then there are one or more pairs of alternating variables and expressions, meaning that the first variable `v1` is assigned the value of the expression `e1`, the second variable `v2` is assigned the value of the expression `e2`, and so on sequentially; and then the value of this let expression is the value of the expression `expr`.\n\n- An add expression takes the form `\"(add e1 e2)\"` where add is always the string `\"add\"`, there are always two expressions `e1`, `e2` and the result is the addition of the evaluation of `e1` and the evaluation of `e2`.\n\n- A mult expression takes the form `\"(mult e1 e2)\"` where mult is always the string `\"mult\"`, there are always two expressions `e1`, `e2` and the result is the multiplication of the evaluation of e1 and the evaluation of e2.\n\n- For this question, we will use a smaller subset of variable names. A variable starts with a lowercase letter, then zero or more lowercase letters or digits. Additionally, for your convenience, the names `\"add\"`, `\"let\"`, and `\"mult\"` are protected and will never be used as variable names.\n\n- Finally, there is the concept of scope. When an expression of a variable name is evaluated, within the context of that evaluation, the innermost scope (in terms of parentheses) is checked first for the value of that variable, and then outer scopes are checked sequentially. It is guaranteed that every expression is legal. Please see the examples for more details on the scope.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** expression = \"(let x 2 (mult x (let x 3 y 4 (add x y))))\"\n**Output:** 14\n**Explanation:** In the expression (add x y), when checking for the value of the variable x,\nwe check from the innermost scope to the outermost in the context of the variable we are trying to evaluate.\nSince x = 3 is found first, the value of x is 3.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** expression = \"(let x 3 x 2 x)\"\n**Output:** 2\n**Explanation:** Assignment in let statements is processed sequentially.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** expression = \"(let x 1 y 2 x (add x y) (add x y))\"\n**Output:** 5\n**Explanation:** The first (add x y) evaluates as 3, and is assigned to x.\nThe second (add x y) evaluates as 3+2 = 5.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= expression.length <= 2000`\n\n- There are no leading or trailing spaces in `expression`.\n\n- All tokens are separated by a single space in `expression`.\n\n- The answer and all intermediate calculations of that answer are guaranteed to fit in a **32-bit** integer.\n\n- The expression is guaranteed to be legal and evaluate to an integer.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "* If the expression starts with a digit or '-', it's an integer: return it.\r\n\r\n* If the expression starts with a letter, it's a variable.  Recall it by checking the current scope in reverse order.\r\n\r\n* Otherwise, group the tokens (variables or expressions) within this expression by counting the \"balance\" `bal` of the occurrences of `'('` minus the number of occurrences of `')'`.  When the balance is zero, we have ended a token.  For example, `(add 1 (add 2 3))` should have tokens `'1'` and `'(add 2 3)'`.\r\n\r\n* For add and mult expressions, evaluate each token and return the addition or multiplication of them.\r\n\r\n* For let expressions, evaluate each expression sequentially and assign it to the variable in the current scope, then return the evaluation of the final expression."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a backtracking to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n  def evaluate(self, expression: str) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"items\":[{\"weight\":10,\"value\":60},{\"weight\":20,\"value\":100},{\"weight\":30,\"value\":120}],\"capacity\":50}",
+      "expectedStdout": "240.0"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"items\":[{\"weight\":10,\"value\":10},{\"weight\":20,\"value\":20},{\"weight\":30,\"value\":30}],\"capacity\":10}",
+      "expectedStdout": "10.0"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"items\":[{\"weight\":1,\"value\":1},{\"weight\":1,\"value\":1},{\"weight\":1,\"value\":1}],\"capacity\":2}",
+      "expectedStdout": "2.0"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"items\":[{\"weight\":0,\"value\":10},{\"weight\":20,\"value\":100},{\"weight\":30,\"value\":120}],\"capacity\":50}",
+      "expectedStdout": "230.0"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"items\":[],\"capacity\":50}",
+      "expectedStdout": "0.0"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def evaluate(self, expression: str) -> int:\n    def evaluate(e: str, prevScope: dict) -> int:\n      if e[0].isdigit() or e[0] == '-':\n        return int(e)\n      if e in prevScope:\n        return prevScope[e]\n\n      scope = prevScope.copy()\n      nextExpression = e[e.index(' ') + 1:-1]\n      tokens = parse(nextExpression)\n\n      if e[1] == 'a':\n        return evaluate(tokens[0], scope) + evaluate(tokens[1], scope)\n      if e[1] == 'm':\n        return evaluate(tokens[0], scope) * evaluate(tokens[1], scope)\n\n      for i in range(0, len(tokens) - 2, 2):\n        scope[tokens[i]] = evaluate(tokens[i + 1], scope)\n\n      return evaluate(tokens[-1], scope)\n\n    def parse(e: str):\n      tokens = []\n      s = ''\n      parenthesis = 0\n\n      for c in e:\n        if c == '(':\n          parenthesis += 1\n        elif c == ')':\n          parenthesis -= 1\n        if parenthesis == 0 and c == ' ':\n          tokens.append(s)\n          s = ''\n        else:\n          s += c\n\n      if len(s) > 0:\n        tokens.append(s)\n      return tokens\n\n    return evaluate(expression, {})",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int evaluate(String expression) {\n    return evaluate(expression, new HashMap<>());\n  }\n\n  private int evaluate(final String e, Map<String, Integer> prevScope) {\n    if (Character.isDigit(e.charAt(0)) || e.charAt(0) == '-')\n      return Integer.parseInt(e);\n    if (prevScope.containsKey(e))\n      return prevScope.get(e);\n\n    Map<String, Integer> scope = new HashMap<>();\n    scope.putAll(prevScope);\n\n    final int spaceIndex = e.indexOf(' ');\n    final String nextExpression = e.substring(spaceIndex + 1, e.length() - 1); // -2: \"()\"\n    List<String> tokens = split(nextExpression);\n\n    if (e.startsWith(\"(m\")) // Mult\n      return evaluate(tokens.get(0), scope) * evaluate(tokens.get(1), scope);\n    if (e.startsWith(\"(a\")) // Add\n      return evaluate(tokens.get(0), scope) + evaluate(tokens.get(1), scope);\n\n    // Let\n    for (int i = 0; i < tokens.size() - 2; i += 2)\n      scope.put(tokens.get(i), evaluate(tokens.get(i + 1), scope));\n    return evaluate(tokens.get(tokens.size() - 1), scope);\n  }\n\n  private List<String> split(final String s) {\n    List<String> tokens = new ArrayList<>();\n    StringBuilder sb = new StringBuilder();\n    int parenthesis = 0;\n\n    for (char c : s.toCharArray()) {\n      if (c == '(')\n        ++parenthesis;\n      else if (c == ')')\n        --parenthesis;\n      if (parenthesis == 0 && c == ' ') {\n        tokens.add(sb.toString());\n        sb.setLength(0);\n      } else {\n        sb.append(c);\n      }\n    }\n\n    if (sb.length() > 0)\n      tokens.add(sb.toString());\n    return tokens;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int evaluate(string expression) {\n    return evaluate(expression, unordered_map<string, int>());\n  }\n\n private:\n  int evaluate(const string& e, unordered_map<string, int> scope) {\n    if (isdigit(e[0]) || e[0] == '-')\n      return stoi(e);\n    if (scope.count(e))\n      return scope[e];\n\n    const int spaceIndex = e.find_first_of(' ');\n    const string nextExpression =\n        e.substr(spaceIndex + 1, e.length() - spaceIndex - 2);  // -2: \"()\"\n    const vector<string> tokens = split(nextExpression);\n\n    // Note that e[0] == '('\n    if (e[1] == 'm')  // Mult\n      return evaluate(tokens[0], scope) * evaluate(tokens[1], scope);\n    if (e[1] == 'a')  // Add\n      return evaluate(tokens[0], scope) + evaluate(tokens[1], scope);\n\n    // Let\n    for (int i = 0; i + 1 < tokens.size(); i += 2)\n      scope[tokens[i]] = evaluate(tokens[i + 1], scope);\n    return evaluate(tokens.back(), scope);\n  };\n\n  vector<string> split(const string& e) {\n    vector<string> tokens;\n    string s;\n    int parenthesis = 0;\n\n    for (const char c : e) {\n      if (c == '(')\n        ++parenthesis;\n      else if (c == ')')\n        --parenthesis;\n      if (parenthesis == 0 && c == ' ') {\n        tokens.push_back(s);\n        s = \"\";\n      } else {\n        s += c;\n      }\n    }\n\n    if (!s.empty())\n      tokens.push_back(s);\n    return tokens;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "ternary-expression-parser",
+    "number-of-atoms",
+    "basic-calculator-iv"
+  ],
+  "hasPythonJudge": false
+}

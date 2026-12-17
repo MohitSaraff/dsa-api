@@ -1,0 +1,62 @@
+{
+  "id": 0,
+  "slug": "valid-word-square",
+  "title": "Valid Word Square",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Matrix"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public boolean validWordSquare(List<String> words) {\n    for (int i = 0; i < words.size(); ++i)\n      for (int j = 0; j < words.get(i).length(); ++j) {\n        if (words.size() <= j || words.get(j).length() <= i) // Out of bound\n          return false;\n        if (words.get(i).charAt(j) != words.get(j).charAt(i))\n          return false;\n      }\n\n    return true;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  bool validWordSquare(vector<string>& words) {\n    for (int i = 0; i < words.size(); ++i)\n      for (int j = 0; j < words[i].size(); ++j) {\n        if (words.size() <= j || words[j].size() <= i)  // Out of bound\n          return false;\n        if (words[i][j] != words[j][i])\n          return false;\n      }\n\n    return true;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "word-squares",
+    "toeplitz-matrix"
+  ],
+  "hasPythonJudge": false
+}

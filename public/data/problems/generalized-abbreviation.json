@@ -1,0 +1,72 @@
+{
+  "id": 0,
+  "slug": "generalized-abbreviation",
+  "title": "Generalized Abbreviation",
+  "difficulty": "Medium",
+  "pattern": "backtracking",
+  "topics": [
+    "String",
+    "Backtracking",
+    "Bit Manipulation"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a backtracking to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def generateAbbreviations(self, word: str) -> List[str]:\n    ans = []\n\n    def getCountString(count: int) -> str:\n      return str(count) if count > 0 else ''\n\n    def dfs(i: int, count: int, path: List[str]) -> None:\n      if i == len(word):\n        ans.append(''.join(path) + getCountString(count))\n        return\n\n      # Abbreviate word[i]\n      dfs(i + 1, count + 1, path)\n      # Keep word[i], so consume the count as a string\n      path.append(getCountString(count) + word[i])\n      dfs(i + 1, 0, path)  # Reset count to 0\n      path.pop()\n\n    dfs(0, 0, [])\n    return ans",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public List<String> generateAbbreviations(String word) {\n    List<String> ans = new ArrayList<>();\n    dfs(word, 0, 0, new StringBuilder(), ans);\n    return ans;\n  }\n\n  private void dfs(final String word, int i, int count, StringBuilder sb, List<String> ans) {\n    if (i == word.length()) {\n      final int length = sb.length();\n      ans.add(sb.append(getCountString(count)).toString());\n      sb.setLength(length);\n      return;\n    }\n\n    // Abbreviate word.charAt(i)\n    dfs(word, i + 1, count + 1, sb, ans);\n    // Keep word.charAt(i), so consume the count as a string\n    final int length = sb.length();\n    // Reset count to 0\n    dfs(word, i + 1, 0, sb.append(getCountString(count)).append(word.charAt(i)), ans);\n    sb.setLength(length);\n  }\n\n  private String getCountString(int count) {\n    return count > 0 ? String.valueOf(count) : \"\";\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  vector<string> generateAbbreviations(string word) {\n    vector<string> ans;\n    dfs(word, 0, 0, {}, ans);\n    return ans;\n  }\n\n private:\n  void dfs(const string& word, int i, int count, vector<string>&& path,\n           vector<string>& ans) {\n    if (i == word.length()) {\n      ans.push_back(join(path) + getCountString(count));\n      return;\n    }\n\n    // Abbreviate word[i]\n    dfs(word, i + 1, count + 1, move(path), ans);\n    // Keep word[i], so consume the count as a string\n    path.push_back(getCountString(count) + word[i]);\n    dfs(word, i + 1, 0, move(path), ans);  // Reset count to 0\n    path.pop_back();\n  }\n\n  string getCountString(int count) {\n    return count > 0 ? to_string(count) : \"\";\n  }\n\n  string join(const vector<string>& path) {\n    string joined;\n    for (const string& s : path)\n      joined += s;\n    return joined;\n  };\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "subsets",
+    "unique-word-abbreviation",
+    "minimum-unique-word-abbreviation"
+  ],
+  "hasPythonJudge": false
+}

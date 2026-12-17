@@ -1,0 +1,45 @@
+{
+  "id": 0,
+  "slug": "count-substrings-that-satisfy-k-constraint-ii",
+  "title": "Count Substrings That Satisfy K-Constraint II",
+  "difficulty": "Hard",
+  "pattern": "sliding-window",
+  "topics": [
+    "Array",
+    "String",
+    "Binary Search",
+    "Sliding Window",
+    "Prefix Sum"
+  ],
+  "statementMd": "You are given a **binary** string `s` and an integer `k`.\n\nYou are also given a 2D integer array `queries`, where `queries[i] = [li, ri]`.\n\nA **binary string** satisfies the **k-constraint** if **either** of the following conditions holds:\n\n- The number of `0`'s in the string is at most `k`.\n\n- The number of `1`'s in the string is at most `k`.\n\nReturn an integer array `answer`, where `answer[i]` is the number of substrings of `s[li..ri]` that satisfy the **k-constraint**.\n\n \n\n**Example 1:**\n\n**Input:** s = \"0001111\", k = 2, queries = [[0,6]]\n\n**Output:** [26]\n\n**Explanation:**\n\nFor the query `[0, 6]`, all substrings of `s[0..6] = \"0001111\"` satisfy the k-constraint except for the substrings `s[0..5] = \"000111\"` and `s[0..6] = \"0001111\"`.\n\n**Example 2:**\n\n**Input:** s = \"010101\", k = 1, queries = [[0,5],[1,4],[2,3]]\n\n**Output:** [15,9,3]\n\n**Explanation:**\n\nThe substrings of `s` with a length greater than 3 do not satisfy the k-constraint.\n\n \n\n**Constraints:**\n\n- `1 <= s.length <= 105`\n\n- `s[i]` is either `'0'` or `'1'`.\n\n- `1 <= k <= s.length`\n\n- `1 <= queries.length <= 105`\n\n- `queries[i] == [li, ri]`\n\n- `0 <= li <= ri < s.length`\n\n- All queries are distinct.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Answering online queries is tough. Try to answer them offline since the queries are known beforehand."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "For each index, how do you calculate the left boundary so that the given condition is satisfied?"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Using the precomputed left boundaries and a range data structure, you can now answer the queries optimally."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

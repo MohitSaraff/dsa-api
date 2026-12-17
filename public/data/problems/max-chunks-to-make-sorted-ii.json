@@ -1,0 +1,72 @@
+{
+  "id": 0,
+  "slug": "max-chunks-to-make-sorted-ii",
+  "title": "Max Chunks To Make Sorted II",
+  "difficulty": "Hard",
+  "pattern": "stack",
+  "topics": [
+    "Array",
+    "Stack",
+    "Greedy",
+    "Sorting",
+    "Monotonic Stack"
+  ],
+  "statementMd": "You are given an integer array `arr`.\n\nWe split `arr` into some number of **chunks** (i.e., partitions), and individually sort each chunk. After concatenating them, the result should equal the sorted array.\n\nReturn *the largest number of chunks we can make to sort the array*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** arr = [5,4,3,2,1]\n**Output:** 1\n**Explanation:**\nSplitting into two or more chunks will not return the required result.\nFor example, splitting into [5, 4], [3, 2, 1] will result in [4, 5, 1, 2, 3], which isn't sorted.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** arr = [2,1,3,4,4]\n**Output:** 4\n**Explanation:**\nWe can split into two chunks, such as [2, 1], [3, 4, 4].\nHowever, splitting into [2, 1], [3], [4], [4] is the highest number of chunks possible.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= arr.length <= 2000`\n\n- `0 <= arr[i] <= 108`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Each k for which some permutation of arr[:k] is equal to sorted(arr)[:k] is where we should cut each chunk."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a stack to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def maxChunksToSorted(self, arr: List[int]) -> int:\n    n = len(arr)\n    ans = 0\n    maxi = -math.inf\n    mini = [arr[-1]] * n\n\n    for i in reversed(range(n - 1)):\n      mini[i] = min(mini[i + 1], arr[i])\n\n    for i in range(n - 1):\n      maxi = max(maxi, arr[i])\n      if maxi <= mini[i + 1]:\n        ans += 1\n\n    return ans + 1",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int maxChunksToSorted(int[] arr) {\n    final int n = arr.length;\n    int ans = 0;\n    int[] maxL = new int[n]; // l[i] := max(arr[0..i])\n    int[] minR = new int[n]; // r[i] := min(arr[i..n))\n\n    for (int i = 0; i < n; ++i)\n      maxL[i] = i == 0 ? arr[i] : Math.max(arr[i], maxL[i - 1]);\n\n    for (int i = n - 1; i >= 0; --i)\n      minR[i] = i == n - 1 ? arr[i] : Math.min(arr[i], minR[i + 1]);\n\n    for (int i = 0; i + 1 < n; ++i)\n      if (maxL[i] <= minR[i + 1])\n        ++ans;\n\n    return ans + 1;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int maxChunksToSorted(vector<int>& arr) {\n    const int n = arr.size();\n    int ans = 0;\n    vector<int> maxL(n);  // l[i] := max(arr[0..i])\n    vector<int> minR(n);  // r[i] := min(arr[i..n))\n\n    for (int i = 0; i < n; ++i)\n      maxL[i] = i == 0 ? arr[i] : max(arr[i], maxL[i - 1]);\n\n    for (int i = n - 1; i >= 0; --i)\n      minR[i] = i == n - 1 ? arr[i] : min(arr[i], minR[i + 1]);\n\n    for (int i = 0; i + 1 < n; ++i)\n      if (maxL[i] <= minR[i + 1])\n        ++ans;\n\n    return ans + 1;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "max-chunks-to-make-sorted"
+  ],
+  "hasPythonJudge": false
+}

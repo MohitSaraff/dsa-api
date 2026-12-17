@@ -1,0 +1,77 @@
+{
+  "id": 0,
+  "slug": "task-scheduler",
+  "title": "Task Scheduler",
+  "difficulty": "Medium",
+  "pattern": "heap-priority-queue",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "Greedy",
+    "Sorting",
+    "Heap (Priority Queue)",
+    "Counting"
+  ],
+  "statementMd": "You are given an array of CPU `tasks`, each labeled with a letter from A to Z, and a number `n`. Each CPU interval can be idle or allow the completion of one task. Tasks can be completed in any order, but there's a constraint: there has to be a gap of **at least** `n` intervals between two tasks with the same label.\n\nReturn the **minimum** number of CPU intervals required to complete all tasks.\n\n \n\n**Example 1:**\n\n**Input:** tasks = [\"A\",\"A\",\"A\",\"B\",\"B\",\"B\"], n = 2\n\n**Output:** 8\n\n**Explanation:** A possible sequence is: A -> B -> idle -> A -> B -> idle -> A -> B.\n\nAfter completing task A, you must wait two intervals before doing A again. The same applies to task B. In the 3rd interval, neither A nor B can be done, so you idle. By the 4th interval, you can do A again as 2 intervals have passed.\n\n**Example 2:**\n\n**Input:** tasks = [\"A\",\"C\",\"A\",\"B\",\"D\",\"B\"], n = 1\n\n**Output:** 6\n\n**Explanation:** A possible sequence is: A -> B -> C -> D -> A -> B.\n\nWith a cooling interval of 1, you can repeat a task after just one other task.\n\n**Example 3:**\n\n**Input:** tasks = [\"A\",\"A\",\"A\", \"B\",\"B\",\"B\"], n = 3\n\n**Output:** 10\n\n**Explanation:** A possible sequence is: A -> B -> idle -> idle -> A -> B -> idle -> idle -> A -> B.\n\nThere are only two types of tasks, A and B, which need to be separated by 3 intervals. This leads to idling twice between repetitions of these tasks.\n\n \n\n**Constraints:**\n\n- `1 <= tasks.length <= 104`\n\n- `tasks[i]` is an uppercase English letter.\n\n- `0 <= n <= 100`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "There are many different solutions for this problem, including a greedy algorithm."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "For every cycle, find the most frequent letter that can be placed in this cycle. After placing, decrease the frequency of that letter by one."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Use Priority Queue."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def leastInterval(self, tasks: List[str], n: int) -> int:\n    count = Counter(tasks)\n    maxFreq = max(count.values())\n    # Put the most frequent task in the slot first\n    maxFreqTaskOccupy = (maxFreq - 1) * (n + 1)\n    # Get # Of tasks with same frequency as maxFreq,\n    # we'll append them after maxFreqTaskOccupy\n    nMaxFreq = sum(value == maxFreq for value in count.values())\n    # Max(\n    #   the most frequent task is frequent enough to force some idle slots,\n    #   the most frequent task is not frequent enough to force idle slots\n    # )\n    return max(maxFreqTaskOccupy + nMaxFreq, len(tasks))",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int leastInterval(char[] tasks, int n) {\n    int[] count = new int[26];\n\n    for (final char task : tasks)\n      ++count[task - 'A'];\n\n    final int maxFreq = Arrays.stream(count).max().getAsInt();\n    // Put the most frequent task in the slot first\n    final int maxFreqTaskOccupy = (maxFreq - 1) * (n + 1);\n    // Get # of tasks with same frequency as maxFreq,\n    // we'll append them after maxFreqTaskOccupy\n    final int nMaxFreq = (int) Arrays.stream(count).filter(c -> c == maxFreq).count();\n    // Max(\n    //   the most frequent task is frequent enough to force some idle slots,\n    //   the most frequent task is not frequent enough to force idle slots\n    // )\n    return Math.max(maxFreqTaskOccupy + nMaxFreq, tasks.length);\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int leastInterval(vector<char>& tasks, int n) {\n    if (n == 0)\n      return tasks.size();\n\n    vector<int> count(26);\n\n    for (const char task : tasks)\n      ++count[task - 'A'];\n\n    const int maxFreq = *max_element(begin(count), end(count));\n    // Put the most frequent task in the slot first\n    const int maxFreqTaskOccupy = (maxFreq - 1) * (n + 1);\n    // Get # of tasks with same frequency as maxFreq,\n    // we'll append them after maxFreqTaskOccupy\n    const int nMaxFreq = std::count(begin(count), end(count), maxFreq);\n    // Max(\n    //   the most frequent task is frequent enough to force some idle slots,\n    //   the most frequent task is not frequent enough to force idle slots\n    // )\n    return max(maxFreqTaskOccupy + nMaxFreq, static_cast<int>(tasks.size()));\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "rearrange-string-k-distance-apart",
+    "reorganize-string",
+    "maximum-number-of-weeks-for-which-you-can-work",
+    "find-minimum-time-to-finish-all-jobs-ii",
+    "task-scheduler-ii"
+  ],
+  "hasPythonJudge": false
+}

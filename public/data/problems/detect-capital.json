@@ -1,0 +1,70 @@
+{
+  "id": 0,
+  "slug": "detect-capital",
+  "title": "Detect Capital",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "String"
+  ],
+  "statementMd": "We define the usage of capitals in a word to be right when one of the following cases holds:\n\n- All letters in this word are capitals, like `\"USA\"`.\n\n- All letters in this word are not capitals, like `\"leetcode\"`.\n\n- Only the first letter in this word is capital, like `\"Google\"`.\n\nGiven a string `word`, return `true` if the usage of capitals in it is right.\n\n \n\n**Example 1:**\n\n```\n**Input:** word = \"USA\"\n**Output:** true\n\n```\n**Example 2:**\n\n```\n**Input:** word = \"FlaG\"\n**Output:** false\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= word.length <= 100`\n\n- `word` consists of lowercase and uppercase English letters.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def detectCapitalUse(self, word: str) -> bool:\n    return word.isupper() or word.islower() or word.istitle()",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public boolean detectCapitalUse(String word) {\n    return word.equals(word.toUpperCase()) ||\n        word.substring(1).equals(word.substring(1).toLowerCase());\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  bool detectCapitalUse(string word) {\n    for (int i = 1; i < word.length(); ++i)\n      if (isupper(word[1]) != isupper(word[i]) ||\n          islower(word[0]) && isupper(word[i]))\n        return false;\n    return true;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "capitalize-the-title",
+    "count-the-number-of-special-characters-ii",
+    "count-the-number-of-special-characters-i"
+  ],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,103 @@
+{
+  "id": 754,
+  "slug": "sum-of-distances-in-tree",
+  "title": "Sum of Distances in Tree",
+  "difficulty": "Hard",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Dynamic Programming",
+    "Tree",
+    "Depth-First Search",
+    "Graph"
+  ],
+  "statementMd": "There is an undirected connected tree with `n` nodes labeled from `0` to `n - 1` and `n - 1` edges.\n\nYou are given the integer `n` and the array `edges` where `edges[i] = [ai, bi]` indicates that there is an edge between nodes `ai` and `bi` in the tree.\n\nReturn an array `answer` of length `n` where `answer[i]` is the sum of the distances between the `ith` node in the tree and all other nodes.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** n = 6, edges = [[0,1],[0,2],[2,3],[2,4],[2,5]]\n**Output:** [8,12,6,10,10,10]\n**Explanation:** The tree is shown above.\nWe can see that dist(0,1) + dist(0,2) + dist(0,3) + dist(0,4) + dist(0,5)\nequals 1 + 1 + 2 + 2 + 2 = 8.\nHence, answer[0] = 8, and so on.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** n = 1, edges = []\n**Output:** [0]\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** n = 2, edges = [[1,0]]\n**Output:** [1,1]\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= n <= 3 * 104`\n\n- `edges.length == n - 1`\n\n- `edges[i].length == 2`\n\n- `0 <= ai, bi < n`\n\n- `ai != bi`\n\n- The given input represents a valid tree.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a dynamic programming to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n  def sumOfDistancesInTree(self, N: int, edges: List[List[int]]) -> List[int]:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"n\":9}",
+      "expectedStdout": "YES"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"n\":10}",
+      "expectedStdout": "YES"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"n\":1}",
+      "expectedStdout": "NO"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"n\":27}",
+      "expectedStdout": "YES"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"n\":37}",
+      "expectedStdout": "NO"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def sumOfDistancesInTree(self, N: int, edges: List[List[int]]) -> List[int]:\n    ans = [0] * N\n    count = [1] * N\n    tree = defaultdict(set)\n\n    for u, v in edges:\n      tree[u].add(v)\n      tree[v].add(u)\n\n    def postorder(node, parent=None):\n      for child in tree[node]:\n        if child == parent:\n          continue\n        postorder(child, node)\n        count[node] += count[child]\n        ans[node] += ans[child] + count[child]\n\n    def preorder(node, parent=None):\n      for child in tree[node]:\n        if child == parent:\n          continue\n        # count[child] nodes are 1 step closer from child than parent\n        # (N - count[child]) nodes are 1 step farther from child than parent\n        ans[child] = ans[node] - count[child] + (N - count[child])\n        preorder(child, node)\n\n    postorder(0)\n    preorder(0)\n    return ans",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int[] sumOfDistancesInTree(int N, int[][] edges) {\n    int[] ans = new int[N];\n    int[] count = new int[N];\n    Set<Integer>[] tree = new Set[N];\n\n    Arrays.fill(count, 1);\n\n    for (int i = 0; i < N; ++i)\n      tree[i] = new HashSet<>();\n\n    for (int[] e : edges) {\n      final int u = e[0];\n      final int v = e[1];\n      tree[u].add(v);\n      tree[v].add(u);\n    }\n\n    postorder(tree, 0, -1, count, ans);\n    preorder(tree, 0, -1, count, ans);\n    return ans;\n  }\n\n  private void postorder(Set<Integer>[] tree, int node, int parent, int[] count, int[] ans) {\n    for (final int child : tree[node]) {\n      if (child == parent)\n        continue;\n      postorder(tree, child, node, count, ans);\n      count[node] += count[child];\n      ans[node] += ans[child] + count[child];\n    }\n  }\n\n  private void preorder(Set<Integer>[] tree, int node, int parent, int[] count, int[] ans) {\n    for (final int child : tree[node]) {\n      if (child == parent)\n        continue;\n      // count[child] nodes are 1 step closer from child than parent\n      // (N - count[child]) nodes are 1 step farther from child than parent\n      ans[child] = ans[node] - count[child] + (tree.length - count[child]);\n      preorder(tree, child, node, count, ans);\n    }\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  vector<int> sumOfDistancesInTree(int N, vector<vector<int>>& edges) {\n    vector<int> ans(N);\n    vector<int> count(N, 1);\n    vector<unordered_set<int>> tree(N);\n\n    for (const vector<int>& e : edges) {\n      const int u = e[0];\n      const int v = e[1];\n      tree[u].insert(v);\n      tree[v].insert(u);\n    }\n\n    postorder(tree, 0, -1, count, ans);\n    preorder(tree, 0, -1, count, ans);\n    return ans;\n  }\n\n private:\n  void postorder(const vector<unordered_set<int>>& tree, int node, int parent,\n                 vector<int>& count, vector<int>& ans) {\n    for (const int child : tree[node]) {\n      if (child == parent)\n        continue;\n      postorder(tree, child, node, count, ans);\n      count[node] += count[child];\n      ans[node] += ans[child] + count[child];\n    }\n  }\n\n  void preorder(const vector<unordered_set<int>>& tree, int node, int parent,\n                vector<int>& count, vector<int>& ans) {\n    for (const int child : tree[node]) {\n      if (child == parent)\n        continue;\n      // count[child] nodes are 1 step closer from child than parent\n      // (N - count[child]) nodes are 1 step farther from child than parent\n      ans[child] = ans[node] - count[child] + (tree.size() - count[child]);\n      preorder(tree, child, node, count, ans);\n    }\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "distribute-coins-in-binary-tree",
+    "count-nodes-with-the-highest-score",
+    "collect-coins-in-a-tree",
+    "maximum-score-after-applying-operations-on-a-tree",
+    "count-pairs-of-connectable-servers-in-a-weighted-tree-network",
+    "time-taken-to-mark-all-nodes"
+  ],
+  "hasPythonJudge": false
+}

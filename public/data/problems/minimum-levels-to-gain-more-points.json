@@ -1,0 +1,44 @@
+{
+  "id": 0,
+  "slug": "minimum-levels-to-gain-more-points",
+  "title": "Minimum Levels to Gain More Points",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Prefix Sum"
+  ],
+  "statementMd": "You are given a binary array `possible` of length `n`.\n\nAlice and Bob are playing a game that consists of `n` levels. Some of the levels in the game are **impossible** to clear while others can **always** be cleared. In particular, if `possible[i] == 0`, then the `ith` level is **impossible** to clear for **both** the players. A player gains `1` point on clearing a level and loses `1` point if the player fails to clear it.\n\nAt the start of the game, Alice will play some levels in the **given order** starting from the `0th` level, after which Bob will play for the rest of the levels.\n\nAlice wants to know the **minimum** number of levels she should play to gain more points than Bob, if both players play optimally to **maximize** their points.\n\nReturn *the **minimum** number of levels Alice should play to gain more points*. *If this is **not** possible, return* `-1`.\n\n**Note** that each player must play at least `1` level.\n\n \n\n**Example 1:**\n\n**Input:** possible = [1,0,1,0]\n\n**Output:** 1\n\n**Explanation:**\n\nLet's look at all the levels that Alice can play up to:\n\n- If Alice plays only level 0 and Bob plays the rest of the levels, Alice has 1 point, while Bob has -1 + 1 - 1 = -1 point.\n\n- If Alice plays till level 1 and Bob plays the rest of the levels, Alice has 1 - 1 = 0 points, while Bob has 1 - 1 = 0 points.\n\n- If Alice plays till level 2 and Bob plays the rest of the levels, Alice has 1 - 1 + 1 = 1 point, while Bob has -1 point.\n\nAlice must play a minimum of 1 level to gain more points.\n\n**Example 2:**\n\n**Input:** possible = [1,1,1,1,1]\n\n**Output:** 3\n\n**Explanation:**\n\nLet's look at all the levels that Alice can play up to:\n\n- If Alice plays only level 0 and Bob plays the rest of the levels, Alice has 1 point, while Bob has 4 points.\n\n- If Alice plays till level 1 and Bob plays the rest of the levels, Alice has 2 points, while Bob has 3 points.\n\n- If Alice plays till level 2 and Bob plays the rest of the levels, Alice has 3 points, while Bob has 2 points.\n\n- If Alice plays till level 3 and Bob plays the rest of the levels, Alice has 4 points, while Bob has 1 point.\n\nAlice must play a minimum of 3 levels to gain more points.\n\n**Example 3:**\n\n**Input:** possible = [0,0]\n\n**Output:** -1\n\n**Explanation:**\n\nThe only possible way is for both players to play 1 level each. Alice plays level 0 and loses 1 point. Bob plays level 1 and loses 1 point. As both players have equal points, Alice can't gain more points than Bob.\n\n \n\n**Constraints:**\n\n- `2 <= n == possible.length <= 105`\n\n- `possible[i]` is either `0` or `1`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Change all `0` in possible array into `-1`."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "We need to find the shortest non-empty prefix of the new possible array such that the sum of elements in it is strictly larger than the remaining part."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "minimum-rounds-to-complete-all-tasks"
+  ],
+  "hasPythonJudge": false
+}

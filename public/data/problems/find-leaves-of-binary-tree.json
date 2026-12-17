@@ -1,0 +1,60 @@
+{
+  "id": 0,
+  "slug": "find-leaves-of-binary-tree",
+  "title": "Find Leaves of Binary Tree",
+  "difficulty": "Medium",
+  "pattern": "trees",
+  "topics": [
+    "Tree",
+    "Depth-First Search",
+    "Binary Tree"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a trees to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public List<List<Integer>> findLeaves(TreeNode root) {\n    List<List<Integer>> ans = new ArrayList<>();\n\n    depth(root, ans);\n    return ans;\n  }\n\n  // Depth of root (0-indexed)\n  private int depth(TreeNode root, List<List<Integer>> ans) {\n    if (root == null)\n      return -1;\n\n    final int l = depth(root.left, ans);\n    final int r = depth(root.right, ans);\n    final int h = 1 + Math.max(l, r);\n    if (ans.size() == h) // Meet leaf\n      ans.add(new ArrayList<>());\n\n    ans.get(h).add(root.val);\n    return h;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  vector<vector<int>> findLeaves(TreeNode* root) {\n    vector<vector<int>> ans;\n\n    depth(root, ans);\n    return ans;\n  }\n\n private:\n  // Depth of root (0-indexed)\n  int depth(TreeNode* root, vector<vector<int>>& ans) {\n    if (root == nullptr)\n      return -1;\n\n    const int l = depth(root->left, ans);\n    const int r = depth(root->right, ans);\n    const int h = 1 + max(l, r);\n    if (ans.size() == h)  // Meet leaf\n      ans.push_back({});\n\n    ans[h].push_back(root->val);\n    return h;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

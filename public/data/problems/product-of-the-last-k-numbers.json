@@ -1,0 +1,45 @@
+{
+  "id": 0,
+  "slug": "product-of-the-last-k-numbers",
+  "title": "Product of the Last K Numbers",
+  "difficulty": "Medium",
+  "pattern": "math-geometry",
+  "topics": [
+    "Array",
+    "Math",
+    "Design",
+    "Data Stream",
+    "Prefix Sum"
+  ],
+  "statementMd": "Design an algorithm that accepts a stream of integers and retrieves the product of the last `k` integers of the stream.\n\nImplement the `ProductOfNumbers` class:\n\n- `ProductOfNumbers()` Initializes the object with an empty stream.\n\n- `void add(int num)` Appends the integer `num` to the stream.\n\n- `int getProduct(int k)` Returns the product of the last `k` numbers in the current list. You can assume that always the current list has at least `k` numbers.\n\nThe test cases are generated so that, at any time, the product of any contiguous sequence of numbers will fit into a single 32-bit integer without overflowing.\n\n \n\n**Example:**\n\n```\n\n**Input**\n[\"ProductOfNumbers\",\"add\",\"add\",\"add\",\"add\",\"add\",\"getProduct\",\"getProduct\",\"getProduct\",\"add\",\"getProduct\"]\n[[],[3],[0],[2],[5],[4],[2],[3],[4],[8],[2]]\n\n**Output**\n[null,null,null,null,null,null,20,40,0,null,32]\n\n**Explanation**\nProductOfNumbers productOfNumbers = new ProductOfNumbers();\nproductOfNumbers.add(3);        // [3]\nproductOfNumbers.add(0);        // [3,0]\nproductOfNumbers.add(2);        // [3,0,2]\nproductOfNumbers.add(5);        // [3,0,2,5]\nproductOfNumbers.add(4);        // [3,0,2,5,4]\nproductOfNumbers.getProduct(2); // return 20. The product of the last 2 numbers is 5 * 4 = 20\nproductOfNumbers.getProduct(3); // return 40. The product of the last 3 numbers is 2 * 5 * 4 = 40\nproductOfNumbers.getProduct(4); // return 0. The product of the last 4 numbers is 0 * 2 * 5 * 4 = 0\nproductOfNumbers.add(8);        // [3,0,2,5,4,8]\nproductOfNumbers.getProduct(2); // return 32. The product of the last 2 numbers is 4 * 8 = 32\n\n```\n\n \n\n**Constraints:**\n\n- `0 <= num <= 100`\n\n- `1 <= k <= 4 * 104`\n\n- At most `4 * 104` calls will be made to `add` and `getProduct`.\n\n- The product of the stream at any point in time will fit in a **32-bit** integer.\n\n \n\n**Follow-up: **Can you implement **both** `GetProduct` and `Add` to work in `O(1)` time complexity instead of `O(k)` time complexity?",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Keep all prefix products of numbers in an array, then calculate the product of last K elements in O(1) complexity."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "When a zero number is added, clean the array of prefix products."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

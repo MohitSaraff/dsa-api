@@ -1,0 +1,73 @@
+{
+  "id": 0,
+  "slug": "alien-dictionary",
+  "title": "Alien Dictionary",
+  "difficulty": "Hard",
+  "pattern": "graphs",
+  "topics": [
+    "Array",
+    "String",
+    "Depth-First Search",
+    "Breadth-First Search",
+    "Graph",
+    "Topological Sort"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a graphs to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def alienOrder(self, words: List[str]) -> str:\n    graph = {}\n    inDegree = [0] * 26\n\n    self._buildGraph(graph, words, inDegree)\n    return self._topology(graph, inDegree)\n\n  def _buildGraph(self, graph: Dict[chr, Set[chr]], words: List[str], inDegree: List[int]) -> None:\n    # Create node for each character in each word\n    for word in words:\n      for c in word:\n        if c not in graph:\n          graph[c] = set()\n\n    for first, second in zip(words, words[1:]):\n      length = min(len(first), len(second))\n      for j in range(length):\n        u = first[j]\n        v = second[j]\n        if u != v:\n          if v not in graph[u]:\n            graph[u].add(v)\n            inDegree[ord(v) - ord('a')] += 1\n          break  # Later characters' order are meaningless\n        # First = 'ab', second = 'a' . invalid\n        if j == length - 1 and len(first) > len(second):\n          graph.clear()\n          return\n\n  def _topology(self, graph: Dict[chr, Set[chr]], inDegree: List[int]) -> str:\n    s = ''\n    q = deque()\n\n    for c in graph:\n      if inDegree[ord(c) - ord('a')] == 0:\n        q.append(c)\n\n    while q:\n      u = q.pop()\n      s += u\n      for v in graph[u]:\n        inDegree[ord(v) - ord('a')] -= 1\n        if inDegree[ord(v) - ord('a')] == 0:\n          q.append(v)\n\n    # Words = ['z', 'x', 'y', 'x']\n    return s if len(s) == len(graph) else ''",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public String alienOrder(String[] words) {\n    Map<Character, Set<Character>> graph = new HashMap<>();\n    int[] inDegree = new int[26];\n    buildGraph(graph, words, inDegree);\n    return topology(graph, inDegree);\n  }\n\n  private void buildGraph(Map<Character, Set<Character>> graph, String[] words, int[] inDegree) {\n    // Create node for each character in each word\n    for (final String word : words)\n      for (final char c : word.toCharArray())\n        graph.putIfAbsent(c, new HashSet<>());\n\n    for (int i = 1; i < words.length; ++i) {\n      final String first = words[i - 1];\n      final String second = words[i];\n      final int length = Math.min(first.length(), second.length());\n      for (int j = 0; j < length; ++j) {\n        final char u = first.charAt(j);\n        final char v = second.charAt(j);\n        if (u != v) {\n          if (!graph.get(u).contains(v)) {\n            graph.get(u).add(v);\n            ++inDegree[v - 'a'];\n          }\n          break; // Later characters' order are meaningless\n        }\n        // First = \"ab\", second = \"a\" -> invalid\n        if (j == length - 1 && first.length() > second.length()) {\n          graph.clear();\n          return;\n        }\n      }\n    }\n  }\n\n  private String topology(Map<Character, Set<Character>> graph, int[] inDegree) {\n    StringBuilder sb = new StringBuilder();\n    Queue<Character> q = graph.keySet()\n                             .stream()\n                             .filter(c -> inDegree[c - 'a'] == 0)\n                             .collect(Collectors.toCollection(ArrayDeque::new));\n\n    while (!q.isEmpty()) {\n      final char u = q.poll();\n      sb.append(u);\n      for (final char v : graph.get(u))\n        if (--inDegree[v - 'a'] == 0)\n          q.offer(v);\n    }\n\n    // Words = [\"z\", \"x\", \"y\", \"x\"]\n    return sb.length() == graph.size() ? sb.toString() : \"\";\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  string alienOrder(vector<string>& words) {\n    unordered_map<char, unordered_set<char>> graph;\n    vector<int> inDegree(26);\n    buildGraph(graph, words, inDegree);\n    return topology(graph, inDegree);\n  }\n\n private:\n  void buildGraph(unordered_map<char, unordered_set<char>>& graph,\n                  const vector<string>& words, vector<int>& inDegree) {\n    // Create node for each character in each word\n    for (const string& word : words)\n      for (const char c : word)\n        if (!graph.count(c))\n          graph[c] = unordered_set<char>();\n\n    for (int i = 1; i < words.size(); ++i) {\n      const string& first = words[i - 1];\n      const string& second = words[i];\n      const int length = min(first.length(), second.length());\n      for (int j = 0; j < length; ++j) {\n        const char u = first[j];\n        const char v = second[j];\n        if (u != v) {\n          if (!graph[u].count(v)) {\n            graph[u].insert(v);\n            ++inDegree[v - 'a'];\n          }\n          break;  // Later characters' order are meaningless\n        }\n        // First = \"ab\", second = \"a\" -> invalid\n        if (j == length - 1 && first.length() > second.length()) {\n          graph.clear();\n          return;\n        }\n      }\n    }\n  }\n\n  string topology(unordered_map<char, unordered_set<char>>& graph,\n                  vector<int>& inDegree) {\n    string s;\n    queue<char> q;\n\n    for (const auto& [c, _] : graph)\n      if (inDegree[c - 'a'] == 0)\n        q.push(c);\n\n    while (!q.empty()) {\n      const char u = q.front();\n      q.pop();\n      s += u;\n      for (const char v : graph[u])\n        if (--inDegree[v - 'a'] == 0)\n          q.push(v);\n    }\n\n    // Words = [\"z\", \"x\", \"y\", \"x\"]\n    return s.length() == graph.size() ? s : \"\";\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "course-schedule-ii"
+  ],
+  "hasPythonJudge": false
+}

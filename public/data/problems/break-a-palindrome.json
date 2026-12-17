@@ -1,0 +1,42 @@
+{
+  "id": 0,
+  "slug": "break-a-palindrome",
+  "title": "Break a Palindrome",
+  "difficulty": "Medium",
+  "pattern": "greedy",
+  "topics": [
+    "String",
+    "Greedy"
+  ],
+  "statementMd": "Given a palindromic string of lowercase English letters `palindrome`, replace **exactly one** character with any lowercase English letter so that the resulting string is **not** a palindrome and that it is the **lexicographically smallest** one possible.\n\nReturn *the resulting string. If there is no way to replace a character to make it not a palindrome, return an **empty string**.*\n\nA string `a` is lexicographically smaller than a string `b` (of the same length) if in the first position where `a` and `b` differ, `a` has a character strictly smaller than the corresponding character in `b`. For example, `\"abcc\"` is lexicographically smaller than `\"abcd\"` because the first position they differ is at the fourth character, and `'c'` is smaller than `'d'`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** palindrome = \"abccba\"\n**Output:** \"aaccba\"\n**Explanation:** There are many ways to make \"abccba\" not a palindrome, such as \"zbccba\", \"aaccba\", and \"abacba\".\nOf all the ways, \"aaccba\" is the lexicographically smallest.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** palindrome = \"a\"\n**Output:** \"\"\n**Explanation:** There is no way to replace a single character to make \"a\" not a palindrome, so return an empty string.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= palindrome.length <= 1000`\n\n- `palindrome` consists of only lowercase English letters.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "How to detect if there is impossible to perform the replacement? Only when the length = 1."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Change the first non 'a' character to 'a'."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "What if the string has only 'a'?"
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

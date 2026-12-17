@@ -1,0 +1,44 @@
+{
+  "id": 0,
+  "slug": "maximum-array-hopping-score-ii",
+  "title": "Maximum Array Hopping Score II",
+  "difficulty": "Medium",
+  "pattern": "stack",
+  "topics": [
+    "Array",
+    "Stack",
+    "Greedy",
+    "Monotonic Stack"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "It’s always optimal to jump to index `j` with the maximum value."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Keep an array `suffixMax` and store the maximum of each suffix of the array along with its index."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,71 @@
+{
+  "id": 0,
+  "slug": "score-after-flipping-matrix",
+  "title": "Score After Flipping Matrix",
+  "difficulty": "Medium",
+  "pattern": "greedy",
+  "topics": [
+    "Array",
+    "Greedy",
+    "Bit Manipulation",
+    "Matrix"
+  ],
+  "statementMd": "You are given an `m x n` binary matrix `grid`.\n\nA **move** consists of choosing any row or column and toggling each value in that row or column (i.e., changing all `0`'s to `1`'s, and all `1`'s to `0`'s).\n\nEvery row of the matrix is interpreted as a binary number, and the **score** of the matrix is the sum of these numbers.\n\nReturn *the highest possible **score** after making any number of **moves** (including zero moves)*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** grid = [[0,0,1,1],[1,0,1,0],[1,1,0,0]]\n**Output:** 39\n**Explanation:** 0b1111 + 0b1001 + 0b1111 = 15 + 9 + 15 = 39\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** grid = [[0]]\n**Output:** 1\n\n```\n\n \n\n**Constraints:**\n\n- `m == grid.length`\n\n- `n == grid[i].length`\n\n- `1 <= m, n <= 20`\n\n- `grid[i][j]` is either `0` or `1`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a greedy to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def matrixScore(self, grid: List[List[int]]) -> int:\n    # Flip rows with leading 0\n    for row in grid:\n      if row[0] == 0:\n        self._flip(row)\n\n    # Flip cols with 1s < 0s\n    for j, col in enumerate(list(zip(*grid))):\n      if sum(col) * 2 < len(grid):\n        self._flipCol(grid, j)\n\n    # Add binary number for each row\n    return sum(self._binary(row) for row in grid)\n\n  def _flip(self, row: List[int]) -> None:\n    for i in range(len(row)):\n      row[i] ^= 1\n\n  def _flipCol(self, grid: List[List[int]], j: int) -> None:\n    for i in range(len(grid)):\n      grid[i][j] ^= 1\n\n  def _binary(self, row: List[int]) -> int:\n    res = row[0]\n    for j in range(1, len(row)):\n      res = res * 2 + row[j]\n    return res",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int matrixScore(int[][] grid) {\n    final int m = grid.length;\n    final int n = grid[0].length;\n    int ans = 0;\n\n    // Flip rows with leading 0\n    for (int[] row : grid)\n      if (row[0] == 0)\n        flip(row);\n\n    // Flip cols with 1s < 0s\n    for (int j = 0; j < n; ++j)\n      if (onesColCount(grid, j) * 2 < m)\n        flipCol(grid, j);\n\n    // Add binary number for each row\n    for (int[] row : grid)\n      ans += binary(row);\n\n    return ans;\n  }\n\n  private void flip(int[] row) {\n    for (int i = 0; i < row.length; ++i)\n      row[i] ^= 1;\n  }\n\n  private int onesColCount(int[][] grid, int j) {\n    int ones = 0;\n    for (int i = 0; i < grid.length; ++i)\n      ones += grid[i][j];\n    return ones;\n  }\n\n  private void flipCol(int[][] grid, int j) {\n    for (int i = 0; i < grid.length; ++i)\n      grid[i][j] ^= 1;\n  }\n\n  private int binary(int[] row) {\n    int res = row[0];\n    for (int j = 1; j < row.length; ++j)\n      res = res * 2 + row[j];\n    return res;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int matrixScore(vector<vector<int>>& grid) {\n    const int m = grid.size();\n    const int n = grid[0].size();\n    int ans = 0;\n\n    // Flip rows with leading 0\n    for (auto& row : grid)\n      if (row[0] == 0)\n        flip(row);\n\n    // Flip cols with 1s < 0s\n    for (int j = 0; j < n; ++j)\n      if (onesColCount(grid, j) * 2 < m)\n        flipCol(grid, j);\n\n    // Add binary number for each row\n    for (const vector<int>& row : grid)\n      ans += binary(row);\n\n    return ans;\n  }\n\n private:\n  void flip(vector<int>& row) {\n    for (int i = 0; i < row.size(); ++i)\n      row[i] ^= 1;\n  }\n\n  int onesColCount(const vector<vector<int>>& grid, int j) {\n    int ones = 0;\n    for (int i = 0; i < grid.size(); ++i)\n      ones += grid[i][j];\n    return ones;\n  }\n\n  void flipCol(vector<vector<int>>& grid, int j) {\n    for (int i = 0; i < grid.size(); ++i)\n      grid[i][j] ^= 1;\n  }\n\n  int binary(const vector<int>& row) {\n    int res = row[0];\n    for (int j = 1; j < row.size(); ++j)\n      res = res * 2 + row[j];\n    return res;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "remove-all-ones-with-row-and-column-flips"
+  ],
+  "hasPythonJudge": false
+}

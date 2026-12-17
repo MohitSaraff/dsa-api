@@ -1,0 +1,98 @@
+{
+  "id": 679,
+  "slug": "sentence-screen-fitting",
+  "title": "Sentence Screen Fitting",
+  "difficulty": "Medium",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "String",
+    "Dynamic Programming"
+  ],
+  "statementMd": "Given three linked lists, find the intersection point of the three lists. The intersection point is the node where the three lists merge into a single list. If no intersection point exists, return `null`. The lists are Y-shaped, meaning that if an intersection point exists, all three lists will have the same nodes after the intersection point. The lists are represented as objects with `val` and `next` properties, where `val` is the value of the node and `next` is the next node in the list. The function should return the intersection point node, or `null` if no intersection point exists.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a dynamic programming to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n  def wordsTyping(self, sentence: List[str], rows: int, cols: int) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"list1\":{\"val\":1,\"next\":{\"val\":2,\"next\":{\"val\":3,\"next\":null}}},\"list2\":{\"val\":4,\"next\":{\"val\":2,\"next\":{\"val\":3,\"next\":null}}},\"list3\":{\"val\":5,\"next\":{\"val\":2,\"next\":{\"val\":3,\"next\":null}}}}",
+      "expectedStdout": "{\"val\":2,\"next\":{\"val\":3,\"next\":null}}"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"list1\":{\"val\":1,\"next\":{\"val\":2,\"next\":{\"val\":3,\"next\":null}}},\"list2\":{\"val\":4,\"next\":{\"val\":5,\"next\":{\"val\":6,\"next\":null}}},\"list3\":{\"val\":7,\"next\":{\"val\":8,\"next\":{\"val\":9,\"next\":null}}}}",
+      "expectedStdout": "null"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"list1\":{\"val\":1,\"next\":{\"val\":2,\"next\":{\"val\":3,\"next\":{\"val\":4,\"next\":null}}}},\"list2\":{\"val\":5,\"next\":{\"val\":6,\"next\":{\"val\":3,\"next\":{\"val\":4,\"next\":null}}}},\"list3\":{\"val\":7,\"next\":{\"val\":8,\"next\":{\"val\":3,\"next\":{\"val\":4,\"next\":null}}}}}",
+      "expectedStdout": "{\"val\":3,\"next\":{\"val\":4,\"next\":null}}"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"list1\":{\"val\":1,\"next\":null},\"list2\":{\"val\":2,\"next\":null},\"list3\":{\"val\":3,\"next\":null}}",
+      "expectedStdout": "null"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"list1\":{\"val\":1,\"next\":{\"val\":2,\"next\":{\"val\":3,\"next\":{\"val\":4,\"next\":null}}}},\"list2\":{\"val\":5,\"next\":{\"val\":2,\"next\":{\"val\":3,\"next\":{\"val\":4,\"next\":null}}}},\"list3\":{\"val\":6,\"next\":{\"val\":7,\"next\":{\"val\":8,\"next\":null}}}}",
+      "expectedStdout": "{\"val\":2,\"next\":{\"val\":3,\"next\":{\"val\":4,\"next\":null}}}"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def wordsTyping(self, sentence: List[str], rows: int, cols: int) -> int:\n    combined = ' '.join(sentence) + ' '\n    n = len(combined)\n    i = 0\n\n    for _ in range(rows):\n      i += cols\n      if combined[i % n] == ' ':\n        i += 1\n      else:\n        while i > 0 and combined[(i - 1) % n] != ' ':\n          i -= 1\n\n    return i // n",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int wordsTyping(String[] sentence, int rows, int cols) {\n    final String combined = String.join(\" \", sentence) + \" \";\n    final int n = combined.length();\n    int i = 0; // (i % n) points to the index of combined in each row\n\n    while (rows-- > 0) {\n      i += cols;\n      if (combined.charAt(i % n) == ' ') {\n        ++i;\n      } else {\n        while (i > 0 && combined.charAt((i - 1) % n) != ' ')\n          --i;\n      }\n    }\n\n    return i / n;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int wordsTyping(vector<string>& sentence, int rows, int cols) {\n    const string& combined = getCombined(sentence);\n    const int n = combined.length();\n    int i = 0;  // (i % n) points to the index of combined in each row\n\n    while (rows--) {\n      i += cols;\n      if (combined[i % n] == ' ') {\n        ++i;\n      } else {\n        while (i > 0 && combined[(i - 1) % n] != ' ')\n          --i;\n      }\n    }\n\n    return i / n;\n  }\n\n private:\n  string getCombined(const vector<string>& sentence) {\n    string combined;\n    for (const string& word : sentence)\n      combined += (word + ' ');\n    return combined;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "minimum-cost-to-separate-sentence-into-rows",
+    "split-message-based-on-limit"
+  ],
+  "hasPythonJudge": false
+}

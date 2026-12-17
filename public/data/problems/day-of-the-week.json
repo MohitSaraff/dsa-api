@@ -1,0 +1,41 @@
+{
+  "id": 0,
+  "slug": "day-of-the-week",
+  "title": "Day of the Week",
+  "difficulty": "Easy",
+  "pattern": "math-geometry",
+  "topics": [
+    "Math"
+  ],
+  "statementMd": "Given a date, return the corresponding day of the week for that date.\n\nThe input is given as three integers representing the `day`, `month` and `year` respectively.\n\nReturn the answer as one of the following values `{\"Sunday\", \"Monday\", \"Tuesday\", \"Wednesday\", \"Thursday\", \"Friday\", \"Saturday\"}`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** day = 31, month = 8, year = 2019\n**Output:** \"Saturday\"\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** day = 18, month = 7, year = 1999\n**Output:** \"Sunday\"\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** day = 15, month = 8, year = 1993\n**Output:** \"Sunday\"\n\n```\n\n \n\n**Constraints:**\n\n- The given dates are valid dates between the years `1971` and `2100`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Sum up the number of days for the years before the given year."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Handle the case of a leap year."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Find the number of days for each month of the given year."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

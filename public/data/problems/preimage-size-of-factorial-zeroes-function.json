@@ -1,0 +1,61 @@
+{
+  "id": 0,
+  "slug": "preimage-size-of-factorial-zeroes-function",
+  "title": "Preimage Size of Factorial Zeroes Function",
+  "difficulty": "Hard",
+  "pattern": "binary-search",
+  "topics": [
+    "Math",
+    "Binary Search"
+  ],
+  "statementMd": "Let `f(x)` be the number of zeroes at the end of `x!`. Recall that `x! = 1 * 2 * 3 * ... * x` and by convention, `0! = 1`.\n\n- For example, `f(3) = 0` because `3! = 6` has no zeroes at the end, while `f(11) = 2` because `11! = 39916800` has two zeroes at the end.\n\nGiven an integer `k`, return the number of non-negative integers `x` have the property that `f(x) = k`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** k = 0\n**Output:** 5\n**Explanation:** 0!, 1!, 2!, 3!, and 4! end with k = 0 zeroes.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** k = 5\n**Output:** 0\n**Explanation:** There is no x such that x! ends in k = 5 zeroes.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** k = 3\n**Output:** 5\n\n```\n\n \n\n**Constraints:**\n\n- `0 <= k <= 109`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a binary search to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int preimageSizeFZF(int k) {\n    long l = 0;\n    long r = 5 * (long) k;\n\n    while (l < r) {\n      final long m = (l + r) / 2;\n      if (trailingZeroes(m) >= k)\n        r = m;\n      else\n        l = m + 1;\n    }\n\n    return trailingZeroes(l) == k ? 5 : 0;\n  }\n\n  // 172. Factorial Trailing Zeroes\n  private int trailingZeroes(long n) {\n    return n == 0 ? 0 : (int) (n / 5 + trailingZeroes(n / 5));\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int preimageSizeFZF(int k) {\n    long l = 0;\n    long r = 5L * k;\n\n    while (l < r) {\n      const long m = (l + r) / 2;\n      if (trailingZeroes(m) >= k)\n        r = m;\n      else\n        l = m + 1;\n    }\n\n    return trailingZeroes(l) == k ? 5 : 0;\n  }\n\n private:\n  // 172. Factorial Trailing Zeroes\n  int trailingZeroes(long n) {\n    return n == 0 ? 0 : n / 5 + trailingZeroes(n / 5);\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "factorial-trailing-zeroes"
+  ],
+  "hasPythonJudge": false
+}

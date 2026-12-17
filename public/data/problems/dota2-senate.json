@@ -1,0 +1,54 @@
+{
+  "id": 0,
+  "slug": "dota2-senate",
+  "title": "Dota2 Senate",
+  "difficulty": "Medium",
+  "pattern": "greedy",
+  "topics": [
+    "String",
+    "Greedy",
+    "Queue"
+  ],
+  "statementMd": "In the world of Dota2, there are two parties: the Radiant and the Dire.\n\nThe Dota2 senate consists of senators coming from two parties. Now the Senate wants to decide on a change in the Dota2 game. The voting for this change is a round-based procedure. In each round, each senator can exercise **one** of the two rights:\n\n- **Ban one senator's right:** A senator can make another senator lose all his rights in this and all the following rounds.\n\n- **Announce the victory:** If this senator found the senators who still have rights to vote are all from the same party, he can announce the victory and decide on the change in the game.\n\nGiven a string `senate` representing each senator's party belonging. The character `'R'` and `'D'` represent the Radiant party and the Dire party. Then if there are `n` senators, the size of the given string will be `n`.\n\nThe round-based procedure starts from the first senator to the last senator in the given order. This procedure will last until the end of voting. All the senators who have lost their rights will be skipped during the procedure.\n\nSuppose every senator is smart enough and will play the best strategy for his own party. Predict which party will finally announce the victory and change the Dota2 game. The output should be `\"Radiant\"` or `\"Dire\"`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** senate = \"RD\"\n**Output:** \"Radiant\"\n**Explanation:**\nThe first senator comes from Radiant and he can just ban the next senator's right in round 1.\nAnd the second senator can't exercise any rights anymore since his right has been banned.\nAnd in round 2, the first senator can just announce the victory since he is the only guy in the senate who can vote.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** senate = \"RDD\"\n**Output:** \"Dire\"\n**Explanation:**\nThe first senator comes from Radiant and he can just ban the next senator's right in round 1.\nAnd the second senator can't exercise any rights anymore since his right has been banned.\nAnd the third senator comes from Dire and he can ban the first senator's right in round 1.\nAnd in round 2, the third senator can just announce the victory since he is the only guy in the senate who can vote.\n\n```\n\n \n\n**Constraints:**\n\n- `n == senate.length`\n\n- `1 <= n <= 104`\n\n- `senate[i]` is either `'R'` or `'D'`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a greedy to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  string predictPartyVictory(string senate) {\n    const int n = senate.length();\n    queue<int> qR;\n    queue<int> qD;\n\n    for (int i = 0; i < n; ++i)\n      if (senate[i] == 'R')\n        qR.push(i);\n      else\n        qD.push(i);\n\n    while (!qR.empty() && !qD.empty()) {\n      const int indexR = qR.front();\n      qR.pop();\n      const int indexD = qD.front();\n      qD.pop();\n      if (indexR < indexD)\n        qR.push(indexR + n);\n      else\n        qD.push(indexD + n);\n    }\n\n    return qR.empty() ? \"Dire\" : \"Radiant\";\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "teemo-attacking"
+  ],
+  "hasPythonJudge": false
+}

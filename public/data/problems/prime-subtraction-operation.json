@@ -1,0 +1,45 @@
+{
+  "id": 0,
+  "slug": "prime-subtraction-operation",
+  "title": "Prime Subtraction Operation",
+  "difficulty": "Medium",
+  "pattern": "binary-search",
+  "topics": [
+    "Array",
+    "Math",
+    "Binary Search",
+    "Greedy",
+    "Number Theory"
+  ],
+  "statementMd": "You are given a **0-indexed** integer array `nums` of length `n`.\n\nYou can perform the following operation as many times as you want:\n\n- Pick an index `i` that you haven&rsquo;t picked before, and pick a prime `p` **strictly less than** `nums[i]`, then subtract `p` from `nums[i]`.\n\nReturn *true if you can make `nums` a strictly increasing array using the above operation and false otherwise.*\n\nA **strictly increasing array** is an array whose each element is strictly greater than its preceding element.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** nums = [4,9,6,10]\n**Output:** true\n**Explanation:** In the first operation: Pick i = 0 and p = 3, and then subtract 3 from nums[0], so that nums becomes [1,9,6,10].\nIn the second operation: i = 1, p = 7, subtract 7 from nums[1], so nums becomes equal to [1,2,6,10].\nAfter the second operation, nums is sorted in strictly increasing order, so the answer is true.\n```\n\n**Example 2:**\n\n```\n\n**Input:** nums = [6,8,11,12]\n**Output:** true\n**Explanation: **Initially nums is sorted in strictly increasing order, so we don't need to make any operations.\n```\n\n**Example 3:**\n\n```\n\n**Input:** nums = [5,8,3]\n**Output:** false\n**Explanation:** It can be proven that there is no way to perform operations to make nums sorted in strictly increasing order, so the answer is false.\n```\n\n \n\n**Constraints:**\n\n- `1 <= nums.length <= 1000`\n\n- `1 <= nums[i] <= 1000`\n\n- `nums.length == n`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Think about if we have many primes to subtract from nums[i]. Which prime is more optimal?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "The most optimal prime to subtract from nums[i] is the one that makes nums[i] the smallest as possible and greater than nums[i-1]."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

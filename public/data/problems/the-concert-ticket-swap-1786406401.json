@@ -1,0 +1,90 @@
+{
+  "id": 518,
+  "slug": "the-concert-ticket-swap-1786406401",
+  "title": "The Concert Ticket Swap",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [],
+  "statementMd": "In a concert venue, there are `n` people waiting in line to get their tickets checked. Each person has a ticket with a unique number from `1` to `n`. The tickets are arranged in ascending order, but some of them are facing upwards and some are facing downwards. The venue staff wants to rearrange the tickets so that all the tickets are facing upwards and are in ascending order. The staff can only swap two tickets at a time, and they can only swap tickets that are next to each other in the line. Write a function to find the minimum number of swaps required to arrange the tickets in ascending order with all tickets facing upwards.\n   The input is a list of integers where a positive number represents a ticket facing upwards and a negative number represents a ticket facing downwards. The absolute value of the number represents the ticket number.\n   For example, if the input is `[1, -2, 3, -4]`, it means that ticket `1` is facing upwards, ticket `2` is facing downwards, ticket `3` is facing upwards, and ticket `4` is facing downwards.\n   The output should be the minimum number of swaps required to arrange the tickets in ascending order with all tickets facing upwards.\n   Constraints:\n   * `1` <= `n` <= `1000`\n   * The input list will contain `n` integers\n   * Each integer in the input list will be between `-n` and `n`\n   * Each absolute value from `1` to `n` will appear exactly once in the input list",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, tickets: list[int]) -> int:\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 1,
+      "stdin": "{\"tickets\":[1]}",
+      "expectedStdout": "0"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 5,
+      "stdin": "{\"tickets\":[1,2,3]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"tickets\":[1,2,3,4,5]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"tickets\":[1,2,3,4,5,6,7,8,9,10]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"tickets\":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"tickets\":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 25,
+      "stdin": "{\"tickets\":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 29,
+      "stdin": "{\"tickets\":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30]}",
+      "expectedStdout": "0"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Optimal Solution",
+      "language": "python",
+      "code": "class Solution:\n    def solve(self, tickets: list[int]) -> int:\n        n = len(tickets)\n        swaps = 0\n        for i in range(n):\n            while tickets[i] != i + 1:\n                j = abs(tickets[i]) - 1\n                tickets[i], tickets[j] = tickets[j], tickets[i]\n                swaps += 1\n        return swaps",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": true
+}

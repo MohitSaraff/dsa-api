@@ -1,0 +1,69 @@
+{
+  "id": 413,
+  "slug": "b-tree-node-search",
+  "title": "B-Tree Node Search",
+  "difficulty": "Easy",
+  "pattern": "trees",
+  "topics": [
+    "dataset",
+    "trees"
+  ],
+  "statementMd": "Given a B-Tree node represented as a JSON object with a 'keys' array and an integer value, determine if the value exists within the 'keys' array of the B-Tree node. Return 1 if the value is found, and 0 otherwise.",
+  "constraintsMd": "- The 'value' will be between -1000 and 1000.\n- Each key in 'keys' will be between -1000 and 1000.\n- The 'keys' array length will be between 0 and 100.\n- The 'value' will be an integer.\n- The 'keys' array in btree_node will contain integers.",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a trees to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, value: int, btree_node: dict) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"value\":20,\"btree_node\":{\"keys\":[10,20,30]}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"value\":7,\"btree_node\":{\"keys\":[5,15,25]}}",
+      "expectedStdout": "0"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"value\":2,\"btree_node\":{\"keys\":[2,4,6,8]}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"value\":5,\"btree_node\":{\"keys\":[]}}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"value\":100,\"btree_node\":{\"keys\":[100]}}",
+      "expectedStdout": "1"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

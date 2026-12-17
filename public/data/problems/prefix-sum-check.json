@@ -1,0 +1,84 @@
+{
+  "id": 457,
+  "slug": "prefix-sum-check",
+  "title": "Prefix Sum Check",
+  "difficulty": "Easy",
+  "pattern": "trees",
+  "topics": [
+    "dataset",
+    "trees"
+  ],
+  "statementMd": "Given an array of integers nums and an integer target, return 1 if there exists a prefix sum of the array that is greater than or equal to the target, otherwise return 0. You should use a Binary Indexed Tree (Fenwick Tree) to calculate prefix sums, although for this easy problem, a simple prefix sum calculation would also suffice.",
+  "constraintsMd": "- -10^9 ≤ target ≤ 10^9\n- -10^9 ≤ nums[i] ≤ 10^9\n- 1 ≤ nums.length ≤ 10^4",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a trees to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, nums: list, target: int) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"nums\":[1,2,3,4],\"target\":5}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"nums\":[-1,-2,-3],\"target\":0}",
+      "expectedStdout": "0"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"nums\":[10,20,30],\"target\":50}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"nums\":[-10,-20,-30],\"target\":-10}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"nums\":[1,1,1,1],\"target\":2}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"nums\":[0,0,0,0],\"target\":0}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"nums\":[100,-200,300],\"target\":200}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"nums\":[-1000000000,1000000000],\"target\":0}",
+      "expectedStdout": "1"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

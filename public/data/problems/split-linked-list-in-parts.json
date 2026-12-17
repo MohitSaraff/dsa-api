@@ -1,0 +1,70 @@
+{
+  "id": 0,
+  "slug": "split-linked-list-in-parts",
+  "title": "Split Linked List in Parts",
+  "difficulty": "Medium",
+  "pattern": "linked-list",
+  "topics": [
+    "Linked List"
+  ],
+  "statementMd": "Given the `head` of a singly linked list and an integer `k`, split the linked list into `k` consecutive linked list parts.\n\nThe length of each part should be as equal as possible: no two parts should have a size differing by more than one. This may lead to some parts being null.\n\nThe parts should be in the order of occurrence in the input list, and parts occurring earlier should always have a size greater than or equal to parts occurring later.\n\nReturn *an array of the *`k`* parts*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** head = [1,2,3], k = 5\n**Output:** [[1],[2],[3],[],[]]\n**Explanation:**\nThe first element output[0] has output[0].val = 1, output[0].next = null.\nThe last element output[4] is null, but its string representation as a ListNode is [].\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** head = [1,2,3,4,5,6,7,8,9,10], k = 3\n**Output:** [[1,2,3,4],[5,6,7],[8,9,10]]\n**Explanation:**\nThe input has been split into consecutive parts with size difference at most 1, and earlier parts are a larger size than the later parts.\n\n```\n\n \n\n**Constraints:**\n\n- The number of nodes in the list is in the range `[0, 1000]`.\n\n- `0 <= Node.val <= 1000`\n\n- `1 <= k <= 50`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "If there are N nodes in the list, and k parts, then every part has N/k elements, except the first N%k parts have an extra one."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a linked list to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def splitListToParts(self, root: ListNode, k: int) -> List[ListNode]:\n    ans = [[] for _ in range(k)]\n    length = 0\n    curr = root\n    while curr:\n      length += 1\n      curr = curr.next\n    subLength = length // k\n    remainder = length % k\n\n    prev = None\n    head = root\n\n    for i in range(k):\n      ans[i] = head\n      for j in range(subLength + (1 if remainder > 0 else 0)):\n        prev = head\n        head = head.next\n      if prev:\n        prev.next = None\n      remainder -= 1\n\n    return ans",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public ListNode[] splitListToParts(ListNode root, int k) {\n    ListNode[] ans = new ListNode[k];\n    final int length = getLength(root);\n    final int subLength = length / k;\n    int remainder = length % k;\n\n    ListNode prev = null;\n    ListNode head = root;\n\n    for (int i = 0; i < k; ++i, --remainder) {\n      ans[i] = head;\n      for (int j = 0; j < subLength + (remainder > 0 ? 1 : 0); ++j) {\n        prev = head;\n        head = head.next;\n      }\n      if (prev != null)\n        prev.next = null;\n    }\n\n    return ans;\n  }\n\n  private int getLength(ListNode root) {\n    int length = 0;\n    for (ListNode curr = root; curr != null; curr = curr.next)\n      ++length;\n    return length;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  vector<ListNode*> splitListToParts(ListNode* root, int k) {\n    vector<ListNode*> ans(k);\n    const int length = getLength(root);\n    const int subLength = length / k;\n    int remainder = length % k;\n\n    ListNode* prev = nullptr;\n    ListNode* head = root;\n\n    for (int i = 0; i < k; ++i, --remainder) {\n      ans[i] = head;\n      for (int j = 0; j < subLength + (remainder > 0); ++j) {\n        prev = head;\n        head = head->next;\n      }\n      if (prev != nullptr)\n        prev->next = nullptr;\n    }\n\n    return ans;\n  }\n\n private:\n  int getLength(ListNode* root) {\n    int length = 0;\n    for (ListNode* curr = root; curr; curr = curr->next)\n      ++length;\n    return length;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "rotate-list",
+    "odd-even-linked-list",
+    "split-a-circular-linked-list"
+  ],
+  "hasPythonJudge": false
+}

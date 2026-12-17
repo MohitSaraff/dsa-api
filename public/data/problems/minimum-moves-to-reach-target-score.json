@@ -1,0 +1,45 @@
+{
+  "id": 0,
+  "slug": "minimum-moves-to-reach-target-score",
+  "title": "Minimum Moves to Reach Target Score",
+  "difficulty": "Medium",
+  "pattern": "greedy",
+  "topics": [
+    "Math",
+    "Greedy"
+  ],
+  "statementMd": "You are playing a game with integers. You start with the integer `1` and you want to reach the integer `target`.\n\nIn one move, you can either:\n\n- **Increment** the current integer by one (i.e., `x = x + 1`).\n\n- **Double** the current integer (i.e., `x = 2 * x`).\n\nYou can use the **increment** operation **any** number of times, however, you can only use the **double** operation **at most** `maxDoubles` times.\n\nGiven the two integers `target` and `maxDoubles`, return *the minimum number of moves needed to reach *`target`* starting with *`1`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** target = 5, maxDoubles = 0\n**Output:** 4\n**Explanation:** Keep incrementing by 1 until you reach target.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** target = 19, maxDoubles = 2\n**Output:** 7\n**Explanation:** Initially, x = 1\nIncrement 3 times so x = 4\nDouble once so x = 8\nIncrement once so x = 9\nDouble again so x = 18\nIncrement once so x = 19\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** target = 10, maxDoubles = 4\n**Output:** 4\n**Explanation:**** **Initially, x = 1\nIncrement once so x = 2\nDouble once so x = 4\nIncrement once so x = 5\nDouble again so x = 10\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= target <= 109`\n\n- `0 <= maxDoubles <= 100`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Solve the opposite problem: start at the given score and move to 1."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "It is better to use the move of the second type once we can to lose more scores fast."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "number-of-steps-to-reduce-a-number-to-zero",
+    "number-of-steps-to-reduce-a-number-in-binary-representation-to-one"
+  ],
+  "hasPythonJudge": false
+}

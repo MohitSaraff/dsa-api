@@ -1,0 +1,43 @@
+{
+  "id": 0,
+  "slug": "maximum-number-of-balloons",
+  "title": "Maximum Number of Balloons",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Hash Table",
+    "String",
+    "Counting"
+  ],
+  "statementMd": "Given a string `text`, you want to use the characters of `text` to form as many instances of the word **\"balloon\"** as possible.\n\nYou can use each character in `text` **at most once**. Return the maximum number of instances that can be formed.\n\n \n\n**Example 1:**\n\n****\n\n```\n\n**Input:** text = \"nlaebolko\"\n**Output:** 1\n\n```\n\n**Example 2:**\n\n****\n\n```\n\n**Input:** text = \"loonbalxballpoon\"\n**Output:** 2\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** text = \"leetcode\"\n**Output:** 0\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= text.length <= 104`\n\n- `text` consists of lower case English letters only.\n\n \n\n**Note:** This question is the same as  2287: Rearrange Characters to Make Target String.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Count the frequency of letters in the given string."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Find the letter than can make the minimum number of instances of the word \"balloon\"."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,194 @@
+{
+  "id": 218,
+  "slug": "minimum-cost-path-with-forbidden-nodes",
+  "title": "Minimum Cost Path with Forbidden Nodes",
+  "difficulty": "Medium",
+  "pattern": "graphs",
+  "topics": [
+    "dataset",
+    "graphs"
+  ],
+  "statementMd": "Given a weighted directed graph represented by an adjacency list 'graph', a starting node 'start', an ending node 'end', and a set of forbidden nodes 'forbidden', find the minimum cost path from 'start' to 'end'. You are not allowed to traverse any of the forbidden nodes. If no path exists, return -1.",
+  "constraintsMd": "- start != end\n- 0 ≤ edge weight ≤ 1000\n- 0 ≤ node value < number of nodes\n- 1 ≤ number of nodes in graph ≤ 100",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a graphs to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, end: int, graph: dict, start: int, forbidden: list) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"end\":4,\"graph\":{\"0\":[[1,5],[2,10]],\"1\":[[3,2]],\"2\":[[3,1]],\"3\":[[4,5]],\"4\":[]},\"start\":0,\"forbidden\":[]}",
+      "expectedStdout": "12"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"end\":5,\"graph\":{\"0\":[[1,1],[2,4]],\"1\":[[3,2]],\"2\":[[3,3]],\"3\":[[4,2],[5,1]],\"4\":[[5,3]],\"5\":[]},\"start\":0,\"forbidden\":[3]}",
+      "expectedStdout": "-1"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"end\":3,\"graph\":{\"0\":[[1,10]],\"1\":[[2,10]],\"2\":[[3,10]],\"3\":[]},\"start\":0,\"forbidden\":[1,2]}",
+      "expectedStdout": "-1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"end\":4,\"graph\":{\"0\":[[1,5]],\"1\":[[2,10]],\"2\":[[3,1]],\"3\":[[4,5]],\"4\":[]},\"start\":0,\"forbidden\":[2]}",
+      "expectedStdout": "-1"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"end\":3,\"graph\":{\"0\":[[1,5],[2,10]],\"1\":[[3,2]],\"2\":[[3,1]],\"3\":[]},\"start\":0,\"forbidden\":[1]}",
+      "expectedStdout": "11"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"end\":5,\"graph\":{\"0\":[[1,10],[2,10]],\"1\":[[3,2]],\"2\":[[3,3]],\"3\":[[4,2],[5,1]],\"4\":[[5,3]],\"5\":[]},\"start\":0,\"forbidden\":[0]}",
+      "expectedStdout": "-1"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"end\":2,\"graph\":{\"0\":[[1,5],[2,10]],\"1\":[[2,2]],\"2\":[]},\"start\":0,\"forbidden\":[1]}",
+      "expectedStdout": "10"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"end\":4,\"graph\":{\"0\":[[1,1],[2,4]],\"1\":[[3,2]],\"2\":[[3,3]],\"3\":[[4,2]],\"4\":[]},\"start\":0,\"forbidden\":[2]}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"end\":5,\"graph\":{\"0\":[[1,10],[2,5]],\"1\":[[3,2]],\"2\":[[3,3]],\"3\":[[4,2],[5,1]],\"4\":[[5,3]],\"5\":[]},\"start\":0,\"forbidden\":[3,4]}",
+      "expectedStdout": "-1"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"end\":6,\"graph\":{\"0\":[[1,1]],\"1\":[[2,4]],\"2\":[[3,3]],\"3\":[[4,2],[5,1]],\"4\":[[5,3],[6,5]],\"5\":[[6,1]],\"6\":[]},\"start\":0,\"forbidden\":[2,5]}",
+      "expectedStdout": "-1"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"end\":2,\"graph\":{\"0\":[[1,2]],\"1\":[[2,1]],\"2\":[]},\"start\":0,\"forbidden\":[1]}",
+      "expectedStdout": "-1"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"end\":4,\"graph\":{\"0\":[[1,10],[2,5]],\"1\":[[3,2]],\"2\":[[3,3]],\"3\":[[4,2]],\"4\":[]},\"start\":0,\"forbidden\":[3]}",
+      "expectedStdout": "-1"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"end\":7,\"graph\":{\"0\":[[1,5],[2,10]],\"1\":[[3,2]],\"2\":[[3,3]],\"3\":[[4,2],[5,1]],\"4\":[[5,3],[6,5]],\"5\":[[6,1]],\"6\":[[7,5]],\"7\":[]},\"start\":0,\"forbidden\":[1,4]}",
+      "expectedStdout": "20"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"end\":3,\"graph\":{\"0\":[[1,2]],\"1\":[[2,1]],\"2\":[[3,1]],\"3\":[]},\"start\":0,\"forbidden\":[2]}",
+      "expectedStdout": "-1"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"end\":6,\"graph\":{\"0\":[[1,2]],\"1\":[[2,5]],\"2\":[[3,1]],\"3\":[[4,10]],\"4\":[[5,2]],\"5\":[[6,1]],\"6\":[]},\"start\":0,\"forbidden\":[4]}",
+      "expectedStdout": "-1"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"end\":5,\"graph\":{\"0\":[[1,10],[2,5]],\"1\":[[3,2]],\"2\":[[3,3]],\"3\":[[4,2],[5,1]],\"4\":[[5,3]],\"5\":[]},\"start\":0,\"forbidden\":[0,3]}",
+      "expectedStdout": "-1"
+    },
+    {
+      "order": 16,
+      "stdin": "{\"end\":6,\"graph\":{\"0\":[[11]],\"1\":[[24]],\"2\":[[33]],\"3\":[[42],[51]],\"4\":[[53]],\"5\":[[61]],\"6\":[]},\"start\":0,\"forbidden\":[0]}",
+      "expectedStdout": "-1"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"end\":4,\"graph\":{\"0\":[[1,5],[2,10]],\"1\":[[3,2]],\"2\":[[3,3]],\"3\":[[4,2]],\"4\":[]},\"start\":0,\"forbidden\":[0]}",
+      "expectedStdout": "-1"
+    },
+    {
+      "order": 18,
+      "stdin": "{\"end\":3,\"graph\":{\"0\":[[1,2],[2,5]],\"1\":[[2,1],[3,10]],\"2\":[[3,3]],\"3\":[]},\"start\":0,\"forbidden\":[1,2]}",
+      "expectedStdout": "-1"
+    },
+    {
+      "order": 19,
+      "stdin": "{\"end\":5,\"graph\":{\"0\":[[1,10],[2,5]],\"1\":[[3,2]],\"2\":[[3,3]],\"3\":[[4,2],[5,1]],\"4\":[[5,3]],\"5\":[]},\"start\":0,\"forbidden\":[2]}",
+      "expectedStdout": "13"
+    },
+    {
+      "order": 20,
+      "stdin": "{\"end\":6,\"graph\":{\"0\":[[1,1]],\"1\":[[2,4]],\"2\":[[3,3]],\"3\":[[4,2],[5,1]],\"4\":[[5,3],[6,5]],\"5\":[[6,1]],\"6\":[]},\"start\":0,\"forbidden\":[1,3]}",
+      "expectedStdout": "-1"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"end\":3,\"graph\":{\"0\":[[1,5]],\"1\":[[2,10]],\"2\":[[3,1]],\"3\":[]},\"start\":0,\"forbidden\":[2]}",
+      "expectedStdout": "-1"
+    },
+    {
+      "order": 22,
+      "stdin": "{\"end\":7,\"graph\":{\"0\":[[1,5],[2,10]],\"1\":[[3,2]],\"2\":[[3,3]],\"3\":[[4,2],[5,1]],\"4\":[[5,3],[6,5]],\"5\":[[6,1]],\"6\":[[7,5]],\"7\":[]},\"start\":0,\"forbidden\":[1]}",
+      "expectedStdout": "20"
+    },
+    {
+      "order": 23,
+      "stdin": "{\"end\":5,\"graph\":{\"0\":[[1,10],[2,5]],\"1\":[[3,2]],\"2\":[[3,3]],\"3\":[[4,2],[5,1]],\"4\":[[5,3]],\"5\":[]},\"start\":0,\"forbidden\":[0,4]}",
+      "expectedStdout": "-1"
+    },
+    {
+      "order": 24,
+      "stdin": "{\"end\":4,\"graph\":{\"0\":[[1,1],[2,4]],\"1\":[[3,2]],\"2\":[[3,3]],\"3\":[[4,2]],\"4\":[]},\"start\":0,\"forbidden\":[3]}",
+      "expectedStdout": "-1"
+    },
+    {
+      "order": 25,
+      "stdin": "{\"end\":6,\"graph\":{\"0\":[[1,10],[2,5]],\"1\":[[3,2]],\"2\":[[3,3]],\"3\":[[4,2],[5,1]],\"4\":[[5,3],[6,5]],\"5\":[[6,1]],\"6\":[]},\"start\":0,\"forbidden\":[4,1]}",
+      "expectedStdout": "10"
+    },
+    {
+      "order": 26,
+      "stdin": "{\"end\":4,\"graph\":{\"0\":[[1,5],[2,10]],\"1\":[[3,2]],\"2\":[[3,3]],\"3\":[[4,2]],\"4\":[]},\"start\":0,\"forbidden\":[0,2]}",
+      "expectedStdout": "-1"
+    },
+    {
+      "order": 27,
+      "stdin": "{\"end\":7,\"graph\":{\"0\":[[1,5],[2,10]],\"1\":[[3,2]],\"2\":[[3,3]],\"3\":[[4,2],[5,1]],\"4\":[[5,3],[6,5]],\"5\":[[6,1]],\"6\":[[7,5]],\"7\":[]},\"start\":0,\"forbidden\":[0,3]}",
+      "expectedStdout": "-1"
+    },
+    {
+      "order": 28,
+      "stdin": "{\"end\":3,\"graph\":{\"0\":[[1,2],[2,5]],\"1\":[[2,1],[3,10]],\"2\":[[3,3]],\"3\":[]},\"start\":0,\"forbidden\":[1]}",
+      "expectedStdout": "8"
+    },
+    {
+      "order": 29,
+      "stdin": "{\"end\":6,\"graph\":{\"0\":[[1,2]],\"1\":[[2,4]],\"2\":[[3,3]],\"3\":[[4,2],[5,1]],\"4\":[[5,3],[6,5]],\"5\":[[6,1]],\"6\":[]},\"start\":0,\"forbidden\":[2,5]}",
+      "expectedStdout": "-1"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

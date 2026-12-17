@@ -1,0 +1,97 @@
+{
+  "id": 692,
+  "slug": "zuma-game",
+  "title": "Zuma Game",
+  "difficulty": "Hard",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "String",
+    "Dynamic Programming",
+    "Stack",
+    "Breadth-First Search",
+    "Memoization"
+  ],
+  "statementMd": "You are playing a variation of the game Zuma.\n\nIn this variation of Zuma, there is a **single row** of colored balls on a board, where each ball can be colored red `'R'`, yellow `'Y'`, blue `'B'`, green `'G'`, or white `'W'`. You also have several colored balls in your hand.\n\nYour goal is to **clear all** of the balls from the board. On each turn:\n\n- Pick **any** ball from your hand and insert it in between two balls in the row or on either end of the row.\n\n- If there is a group of **three or more consecutive balls** of the **same color**, remove the group of balls from the board.\n\n- If this removal causes more groups of three or more of the same color to form, then continue removing each group until there are none left.\n\n- If there are no more balls on the board, then you win the game.\n\n- Repeat this process until you either win or do not have any more balls in your hand.\n\nGiven a string `board`, representing the row of balls on the board, and a string `hand`, representing the balls in your hand, return *the **minimum** number of balls you have to insert to clear all the balls from the board. If you cannot clear all the balls from the board using the balls in your hand, return *`-1`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** board = \"WRRBBW\", hand = \"RB\"\n**Output:** -1\n**Explanation:** It is impossible to clear all the balls. The best you can do is:\n- Insert 'R' so the board becomes WRRRBBW. WRRRBBW -> WBBW.\n- Insert 'B' so the board becomes WBBBW. WBBBW -> WW.\nThere are still balls remaining on the board, and you are out of balls to insert.\n```\n\n**Example 2:**\n\n```\n\n**Input:** board = \"WWRRBBWW\", hand = \"WRBRW\"\n**Output:** 2\n**Explanation:** To make the board empty:\n- Insert 'R' so the board becomes WWRRRBBWW. WWRRRBBWW -> WWBBWW.\n- Insert 'B' so the board becomes WWBBBWW. WWBBBWW -> WWWW -> empty.\n2 balls from your hand were needed to clear the board.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** board = \"G\", hand = \"GGGGG\"\n**Output:** 2\n**Explanation:** To make the board empty:\n- Insert 'G' so the board becomes GG.\n- Insert 'G' so the board becomes GGG. GGG -> empty.\n2 balls from your hand were needed to clear the board.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= board.length <= 16`\n\n- `1 <= hand.length <= 5`\n\n- `board` and `hand` consist of the characters `'R'`, `'Y'`, `'B'`, `'G'`, and `'W'`.\n\n- The initial row of balls on the board will **not** have any groups of three or more consecutive balls of the same color.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a dynamic programming to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n  def findMinStep(self, board: str, hand: str) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"arr\":[1,2,-3,4,-5]}",
+      "expectedStdout": "2"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"arr\":[0,0,0,0]}",
+      "expectedStdout": "10"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"arr\":[-1,1,-1,1]}",
+      "expectedStdout": "4"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"arr\":[5,5,5,5]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"arr\":[]}",
+      "expectedStdout": "0"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def findMinStep(self, board: str, hand: str) -> int:\n    def deDup(board):\n      start = 0  # Start index of a color sequenece\n      for i, c in enumerate(board):\n        if c != board[start]:\n          if i - start >= 3:\n            return deDup(board[:start] + board[i:])\n          start = i  # Meet a new sequence\n      return board\n\n    @functools.lru_cache(None)\n    def dfs(board: str, hand: str):\n      board = deDup(board)\n      if board == '#':\n        return 0\n\n      boardSet = set(board)\n      # Hand that in board\n      hand = ''.join(h for h in hand if h in boardSet)\n      if not hand:  # Infeasible\n        return math.inf\n\n      ans = math.inf\n\n      for i in range(len(board)):\n        for j, h in enumerate(hand):\n          # Place hs[j] in board[i]\n          newHand = hand[:j] + hand[j + 1:]\n          newBoard = board[:i] + h + board[i:]\n          ans = min(ans, 1 + dfs(newBoard, newHand))\n\n      return ans\n\n    ans = dfs(board + '#', hand)\n    return -1 if ans == math.inf else ans",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int findMinStep(String board, String hand) {\n    Map<String, Integer> memo = new HashMap<>();\n    final int ans = dfs(board + '#', hand, memo);\n    return ans == Integer.MAX_VALUE ? -1 : ans;\n  }\n\n  private int dfs(String board, final String hand, Map<String, Integer> memo) {\n    final String hashKey = board + '#' + hand;\n    if (memo.containsKey(hashKey))\n      return memo.get(hashKey);\n    board = deDup(board);\n    if (board.equals(\"#\"))\n      return 0;\n\n    Set<Character> boardSet = new HashSet<>();\n    for (final char c : board.toCharArray())\n      boardSet.add(c);\n\n    StringBuilder sb = new StringBuilder();\n    for (final char h : hand.toCharArray())\n      if (boardSet.contains(h))\n        sb.append(h);\n    final String hs = sb.toString();\n    if (sb.length() == 0) // Infeasible\n      return Integer.MAX_VALUE;\n\n    int ans = Integer.MAX_VALUE;\n\n    for (int i = 0; i < board.length(); ++i)\n      for (int j = 0; j < hs.length(); ++j) {\n        // Place hs[j] in board[i]\n        final String newHand = hs.substring(0, j) + hs.substring(j + 1);\n        String newBoard = board.substring(0, i) + hs.charAt(j) + board.substring(i);\n        final int res = dfs(newBoard, newHand, memo);\n        if (res < Integer.MAX_VALUE)\n          ans = Math.min(ans, 1 + res);\n      }\n\n    memo.put(hashKey, ans);\n    return ans;\n  }\n\n  private String deDup(String board) {\n    int start = 0; // Start index of a color sequenece\n    for (int i = 0; i < board.length(); ++i)\n      if (board.charAt(i) != board.charAt(start)) {\n        if (i - start >= 3)\n          return deDup(board.substring(0, start) + board.substring(i));\n        start = i; // Meet a new sequence\n      }\n    return board;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int findMinStep(string board, string hand) {\n    const int ans = dfs(board + \"#\", hand, {});\n    return ans == INT_MAX ? -1 : ans;\n  }\n\n private:\n  int dfs(string&& board, const string& hand,\n          unordered_map<string, int>&& memo) {\n    const string& hashKey = board + '#' + hand;\n    if (memo.count(hashKey))\n      return memo[hashKey];\n    board = deDup(board);\n    if (board == \"#\")\n      return 0;\n\n    unordered_set<char> boardSet = unordered_set(begin(board), end(board));\n\n    string hs;  // Hand that in board\n    for (const char h : hand)\n      if (boardSet.count(h))\n        hs += h;\n    if (hs.empty())  // Infeasible\n      return INT_MAX;\n\n    int ans = INT_MAX;\n\n    for (int i = 0; i < board.size(); ++i)\n      for (int j = 0; j < hs.size(); ++j) {\n        // Place hs[j] in board[i]\n        const string& newHand = hs.substr(0, j) + hs.substr(j + 1);\n        string newBoard = board.substr(0, i) + hs[j] + board.substr(i);\n        const int res = dfs(move(newBoard), newHand, move(memo));\n        if (res < INT_MAX)\n          ans = min(ans, 1 + res);\n      }\n\n    return memo[hashKey] = ans;\n  }\n\n  string deDup(string board) {\n    int start = 0;  // Start index of a color sequenece\n    for (int i = 0; i < board.size(); ++i)\n      if (board[i] != board[start]) {\n        if (i - start >= 3)\n          return deDup(board.substr(0, start) + board.substr(i));\n        start = i;  // Meet a new sequence\n      }\n    return board;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

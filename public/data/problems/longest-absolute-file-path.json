@@ -1,0 +1,60 @@
+{
+  "id": 0,
+  "slug": "longest-absolute-file-path",
+  "title": "Longest Absolute File Path",
+  "difficulty": "Medium",
+  "pattern": "stack",
+  "topics": [
+    "String",
+    "Stack",
+    "Depth-First Search"
+  ],
+  "statementMd": "Suppose we have a file system that stores both files and directories. An example of one system is represented in the following picture:\n\nHere, we have `dir` as the only directory in the root. `dir` contains two subdirectories, `subdir1` and `subdir2`. `subdir1` contains a file `file1.ext` and subdirectory `subsubdir1`. `subdir2` contains a subdirectory `subsubdir2`, which contains a file `file2.ext`.\n\nIn text form, it looks like this (with ⟶ representing the tab character):\n\n```\n\ndir\n⟶ subdir1\n⟶ ⟶ file1.ext\n⟶ ⟶ subsubdir1\n⟶ subdir2\n⟶ ⟶ subsubdir2\n⟶ ⟶ ⟶ file2.ext\n\n```\n\nIf we were to write this representation in code, it will look like this: `\"dir\\n\\tsubdir1\\n\\t\\tfile1.ext\\n\\t\\tsubsubdir1\\n\\tsubdir2\\n\\t\\tsubsubdir2\\n\\t\\t\\tfile2.ext\"`. Note that the `'\\n'` and `'\\t'` are the new-line and tab characters.\n\nEvery file and directory has a unique **absolute path** in the file system, which is the order of directories that must be opened to reach the file/directory itself, all concatenated by `'/'s`. Using the above example, the **absolute path** to `file2.ext` is `\"dir/subdir2/subsubdir2/file2.ext\"`. Each directory name consists of letters, digits, and/or spaces. Each file name is of the form `name.extension`, where `name` and `extension` consist of letters, digits, and/or spaces.\n\nGiven a string `input` representing the file system in the explained format, return *the length of the **longest absolute path** to a **file** in the abstracted file system*. If there is no file in the system, return `0`.\n\n**Note** that the testcases are generated such that the file system is valid and no file or directory name has length 0.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** input = \"dir\\n\\tsubdir1\\n\\tsubdir2\\n\\t\\tfile.ext\"\n**Output:** 20\n**Explanation:** We have only one file, and the absolute path is \"dir/subdir2/file.ext\" of length 20.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** input = \"dir\\n\\tsubdir1\\n\\t\\tfile1.ext\\n\\t\\tsubsubdir1\\n\\tsubdir2\\n\\t\\tsubsubdir2\\n\\t\\t\\tfile2.ext\"\n**Output:** 32\n**Explanation:** We have two files:\n\"dir/subdir1/file1.ext\" of length 21\n\"dir/subdir2/subsubdir2/file2.ext\" of length 32.\nWe return 32 since it is the longest absolute path to a file.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** input = \"a\"\n**Output:** 0\n**Explanation:** We do not have any files, just a single directory named \"a\".\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= input.length <= 104`\n\n- `input` may contain lowercase or uppercase English letters, a new line character `'\\n'`, a tab character `'\\t'`, a dot `'.'`, a space `' '`, and digits.\n\n- All file and directory names have **positive** length.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a stack to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class T {\n  public int depth;\n  public int length;\n  public T(int depth, int length) {\n    this.depth = depth;\n    this.length = length;\n  }\n}\n\nclass Solution {\n  public int lengthLongestPath(String input) {\n    int ans = 0;\n    Deque<T> stack = new ArrayDeque<>();\n    stack.push(new T(-1, 0));\n\n    for (String token : input.split(\"\\n\")) {\n      final int depth = getDepth(token);\n      token = token.replace(\"\\t\", \"\");\n      while (depth <= stack.peek().depth)\n        stack.pop();\n      if (token.contains(\".\")) // File\n        ans = Math.max(ans, stack.peek().length + token.length());\n      else // Directory + '/'\n        stack.push(new T(depth, stack.peek().length + token.length() + 1));\n    }\n\n    return ans;\n  }\n\n  private int getDepth(final String token) {\n    return (int) token.chars().filter(c -> c == '\\t').count();\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "struct T {\n  int depth;\n  size_t length;\n  T(int depth, size_t length) : depth(depth), length(length) {}\n};\n\nclass Solution {\n public:\n  int lengthLongestPath(string input) {\n    size_t ans = 0;\n    stack<T> stack{{{-1, 0}}};  // Placeholder\n    istringstream iss(input);\n\n    for (string token; getline(iss, token, '\\n');) {\n      const int depth =\n          count_if(begin(token), end(token), [](char c) { return c == '\\t'; });\n      token.erase(remove(begin(token), end(token), '\\t'), end(token));\n      while (depth <= stack.top().depth)\n        stack.pop();\n      if (isFile(token))\n        ans = max(ans, stack.top().length + token.length());\n      else  // Directory + '/'\n        stack.emplace(depth, stack.top().length + token.length() + 1);\n    }\n\n    return ans;\n  }\n\n private:\n  bool isFile(const string& token) {\n    return token.find('.') != string::npos;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,45 @@
+{
+  "id": 0,
+  "slug": "smallest-palindromic-rearrangement-ii",
+  "title": "Smallest Palindromic Rearrangement II",
+  "difficulty": "Hard",
+  "pattern": "math-geometry",
+  "topics": [
+    "Hash Table",
+    "Math",
+    "String",
+    "Combinatorics",
+    "Counting"
+  ],
+  "statementMd": "You are given a **palindromic** string `s` and an integer `k`.\n\nReturn the **k-th** **lexicographically smallest** palindromic permutation of `s`. If there are fewer than `k` distinct palindromic permutations, return an empty string.\n\n**Note:** Different rearrangements that yield the same palindromic string are considered identical and are counted once.\n\n \n\n**Example 1:**\n\n**Input:** s = \"abba\", k = 2\n\n**Output:** \"baab\"\n\n**Explanation:**\n\n- The two distinct palindromic rearrangements of `\"abba\"` are `\"abba\"` and `\"baab\"`.\n\n- Lexicographically, `\"abba\"` comes before `\"baab\"`. Since `k = 2`, the output is `\"baab\"`.\n\n**Example 2:**\n\n**Input:** s = \"aa\", k = 2\n\n**Output:** \"\"\n\n**Explanation:**\n\n- There is only one palindromic rearrangement: `\"aa\"`.\n\n- The output is an empty string since `k = 2` exceeds the number of possible rearrangements.\n\n**Example 3:**\n\n**Input:** s = \"bacab\", k = 1\n\n**Output:** \"abcba\"\n\n**Explanation:**\n\n- The two distinct palindromic rearrangements of `\"bacab\"` are `\"abcba\"` and `\"bacab\"`.\n\n- Lexicographically, `\"abcba\"` comes before `\"bacab\"`. Since `k = 1`, the output is `\"abcba\"`.\n\n \n\n**Constraints:**\n\n- `1 <= s.length <= 104`\n\n- `s` consists of lowercase English letters.\n\n- `s` is guaranteed to be palindromic.\n\n- `1 <= k <= 106`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Only build `floor(n / 2)` characters (the rest are determined by symmetry)."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Count character frequencies and use half the counts for construction."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Incrementally choose each character (from smallest to largest) and calculate how many valid arrangements result if that character is chosen at the current index."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

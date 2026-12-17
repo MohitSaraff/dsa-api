@@ -1,0 +1,72 @@
+{
+  "id": 0,
+  "slug": "employee-free-time",
+  "title": "Employee Free Time",
+  "difficulty": "Hard",
+  "pattern": "heap-priority-queue",
+  "topics": [
+    "Array",
+    "Line Sweep",
+    "Sorting",
+    "Heap (Priority Queue)"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Take all the intervals and do an \"events\" (or \"line sweep\") approach - an event of (x, OPEN) increases the number of active intervals, while (x, CLOSE) decreases it.\r\n\r\nProcessing in sorted order from left to right, if the number of active intervals is zero, then you crossed a region of common free time."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a heap priority queue to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def employeeFreeTime(self, schedule: '[[Interval]]') -> '[Interval]':\n    ans = []\n    intervals = []\n\n    for s in schedule:\n      intervals.extend(s)\n\n    intervals.sort(key=lambda x: x.start)\n\n    prevEnd = intervals[0].end\n\n    for interval in intervals:\n      if interval.start > prevEnd:\n        ans.append(Interval(prevEnd, interval.start))\n      prevEnd = max(prevEnd, interval.end)\n\n    return ans",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public List<Interval> employeeFreeTime(List<List<Interval>> schedule) {\n    List<Interval> ans = new ArrayList<>();\n    List<Interval> intervals = new ArrayList<>();\n\n    schedule.forEach(s -> intervals.addAll(s));\n    Collections.sort(intervals, (a, b) -> a.start - b.start);\n\n    int prevEnd = intervals.get(0).end;\n\n    for (Interval interval : intervals) {\n      if (interval.start > prevEnd)\n        ans.add(new Interval(prevEnd, interval.start));\n      prevEnd = Math.max(prevEnd, interval.end);\n    }\n\n    return ans;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  vector<Interval> employeeFreeTime(vector<vector<Interval>> schedule) {\n    vector<Interval> ans;\n    vector<Interval> intervals;\n\n    for (const vector<Interval>& s : schedule)\n      intervals.insert(end(intervals), begin(s), end(s));\n\n    sort(begin(intervals), end(intervals),\n         [](const auto& a, const auto& b) { return a.start < b.start; });\n\n    int prevEnd = intervals[0].end;\n\n    for (const auto& [start, end] : intervals) {\n      if (start > prevEnd)\n        ans.emplace_back(prevEnd, start);\n      prevEnd = max(prevEnd, end);\n    }\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "merge-intervals",
+    "interval-list-intersections"
+  ],
+  "hasPythonJudge": false
+}

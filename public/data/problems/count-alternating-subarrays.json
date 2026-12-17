@@ -1,0 +1,42 @@
+{
+  "id": 0,
+  "slug": "count-alternating-subarrays",
+  "title": "Count Alternating Subarrays",
+  "difficulty": "Medium",
+  "pattern": "math-geometry",
+  "topics": [
+    "Array",
+    "Math"
+  ],
+  "statementMd": "You are given a binary array `nums`.\n\nWe call a subarray **alternating** if **no** two **adjacent** elements in the subarray have the **same** value.\n\nReturn *the number of alternating subarrays in *`nums`.\n\n \n\n**Example 1:**\n\n**Input:** nums = [0,1,1,1]\n\n**Output:** 5\n\n**Explanation:**\n\nThe following subarrays are alternating: `[0]`, `[1]`, `[1]`, `[1]`, and `[0,1]`.\n\n**Example 2:**\n\n**Input:** nums = [1,0,1,0]\n\n**Output:** 10\n\n**Explanation:**\n\nEvery subarray of the array is alternating. There are 10 possible subarrays that we can choose.\n\n \n\n**Constraints:**\n\n- `1 <= nums.length <= 105`\n\n- `nums[i]` is either `0` or `1`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Try using dynamic programming."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Let `dp[i]` be the number of alternating subarrays ending at index `i`."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "The final answer is the sum of `dp[i]` over all  indices `i` from `0` to `n - 1`."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

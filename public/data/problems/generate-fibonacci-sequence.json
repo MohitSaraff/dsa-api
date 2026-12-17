@@ -1,0 +1,42 @@
+{
+  "id": 0,
+  "slug": "generate-fibonacci-sequence",
+  "title": "Generate Fibonacci Sequence",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [],
+  "statementMd": "Write a generator function that returns a generator object which yields the **fibonacci sequence**.\n\nThe **fibonacci sequence** is defined by the relation `Xn = Xn-1 + Xn-2`.\n\nThe first few numbers of the series are `0, 1, 1, 2, 3, 5, 8, 13`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** callCount = 5\n**Output:** [0,1,1,2,3]\n**Explanation:**\nconst gen = fibGenerator();\ngen.next().value; // 0\ngen.next().value; // 1\ngen.next().value; // 1\ngen.next().value; // 2\ngen.next().value; // 3\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** callCount = 0\n**Output:** []\n**Explanation:** gen.next() is never called so nothing is outputted\n\n```\n\n \n\n**Constraints:**\n\n- `0 <= callCount <= 50`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Javascript has the concept of generators. They are critical to this problem."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "First yield 0 and 1."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Create an infinite \"while(true)\" loop."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "nested-array-generator",
+    "design-cancellable-function"
+  ],
+  "hasPythonJudge": false
+}

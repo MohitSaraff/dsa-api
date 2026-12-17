@@ -1,0 +1,46 @@
+{
+  "id": 853,
+  "slug": "number-of-ways-to-wear-different-hats-to-each-other",
+  "title": "Number of Ways to Wear Different Hats to Each Other",
+  "difficulty": "Hard",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Dynamic Programming",
+    "Bit Manipulation",
+    "Bitmask"
+  ],
+  "statementMd": "There are `n` people and `40` types of hats labeled from `1` to `40`.\n\nGiven a 2D integer array `hats`, where `hats[i]` is a list of all hats preferred by the `ith` person.\n\nReturn the number of ways that `n` people can wear **different** hats from each other.\n\nSince the answer may be too large, return it modulo `109 + 7`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** hats = [[3,4],[4,5],[5]]\n**Output:** 1\n**Explanation:** There is only one way to choose hats given the conditions.\nFirst person choose hat 3, Second person choose hat 4 and last one hat 5.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** hats = [[3,5,1],[3,5]]\n**Output:** 4\n**Explanation:** There are 4 ways to choose hats:\n(3,5), (5,3), (1,3) and (1,5)\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** hats = [[1,2,3,4],[1,2,3,4],[1,2,3,4],[1,2,3,4]]\n**Output:** 24\n**Explanation:** Each person can choose hats labeled from 1 to 4.\nNumber of Permutations of (1,2,3,4) = 24.\n\n```\n\n \n\n**Constraints:**\n\n- `n == hats.length`\n\n- `1 <= n <= 10`\n\n- `1 <= hats[i].length <= 40`\n\n- `1 <= hats[i][j] <= 40`\n\n- `hats[i]` contains a list of **unique** integers.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Dynamic programming + bitmask."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "dp(peopleMask, idHat) number of ways to wear different hats given a bitmask (people visited) and used hats from 1 to idHat-1."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "the-number-of-good-subsets"
+  ],
+  "hasPythonJudge": false
+}

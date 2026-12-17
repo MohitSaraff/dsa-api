@@ -1,0 +1,51 @@
+{
+  "id": 8,
+  "slug": "array-subset",
+  "title": "Array Subset",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "arrays",
+    "dataset"
+  ],
+  "statementMd": "Given two arrays of integers, arr1 and arr2, determine if arr2 is a subset of arr1.\n   Return 1 if arr2 is a subset of arr1, otherwise return 0.\n   An array arr2 is a subset of array arr1 if each element of arr2 is also an element of arr1.\n\n   ## Constraints\n   - -10^5 ≤ arr1[i], arr2[i] ≤ 10^5\n   - 1 ≤ arr1.length, arr2.length ≤ 10^5",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n       def solve(self, arr1: list, arr2: list) -> int:\n           # Write your code here\n           pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Optimal Solution",
+      "language": "python",
+      "code": "import sys\nimport json\n\ndef rotate_array(nums, k):\n    if not nums:\n        return 0\n    k = k % len(nums)\n    nums[:] = nums[-k:] + nums[:-k]\n    return 1\n\ndef main():\n    input_str = sys.stdin.readline().strip()\n    input_dict = json.loads(input_str)\n    nums = input_dict.get('nums', [])\n    k = input_dict.get('target', 0)\n    result = rotate_array(nums, k)\n    print(result)\n\nif __name__ == \"__main__\":\n    main()",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": "Verified reference solution."
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

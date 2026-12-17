@@ -1,0 +1,44 @@
+{
+  "id": 0,
+  "slug": "shortest-matching-substring",
+  "title": "Shortest Matching Substring",
+  "difficulty": "Hard",
+  "pattern": "two-pointers",
+  "topics": [
+    "Two Pointers",
+    "String",
+    "Binary Search",
+    "String Matching"
+  ],
+  "statementMd": "You are given a string `s` and a pattern string `p`, where `p` contains **exactly two** `'*'` characters.\n\nThe `'*'` in `p` matches any sequence of zero or more characters.\n\nReturn the length of the **shortest** substring in `s` that matches `p`. If there is no such substring, return -1.\n\n**Note:** The empty substring is considered valid.\n \n\n**Example 1:**\n\n**Input:** s = \"abaacbaecebce\", p = \"ba*c*ce\"\n\n**Output:** 8\n\n**Explanation:**\n\nThe shortest matching substring of `p` in `s` is `\"**ba**e**c**eb**ce**\"`.\n\n**Example 2:**\n\n**Input:** s = \"baccbaadbc\", p = \"cc*baa*adb\"\n\n**Output:** -1\n\n**Explanation:**\n\nThere is no matching substring in `s`.\n\n**Example 3:**\n\n**Input:** s = \"a\", p = \"**\"\n\n**Output:** 0\n\n**Explanation:**\n\nThe empty substring is the shortest matching substring.\n\n**Example 4:**\n\n**Input:** s = \"madlogic\", p = \"*adlogi*\"\n\n**Output:** 6\n\n**Explanation:**\n\nThe shortest matching substring of `p` in `s` is `\"**adlogi**\"`.\n\n \n\n**Constraints:**\n\n- `1 <= s.length <= 105`\n\n- `2 <= p.length <= 105`\n\n- `s` contains only lowercase English letters.\n\n- `p` contains only lowercase English letters and exactly two `'*'`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "The pattern string `p` can be divided into three segments."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Use the KMP algorithm to locate all occurrences of each segment in `s`."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

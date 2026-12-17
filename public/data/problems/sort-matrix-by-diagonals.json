@@ -1,0 +1,45 @@
+{
+  "id": 0,
+  "slug": "sort-matrix-by-diagonals",
+  "title": "Sort Matrix by Diagonals",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Sorting",
+    "Matrix"
+  ],
+  "statementMd": "You are given an `n x n` square matrix of integers `grid`. Return the matrix such that:\n\n- The diagonals in the **bottom-left triangle** (including the middle diagonal) are sorted in **non-increasing order**.\n\n- The diagonals in the **top-right triangle** are sorted in **non-decreasing order**.\n\n \n\n**Example 1:**\n\n**Input:** grid = [[1,7,3],[9,8,2],[4,5,6]]\n\n**Output:** [[8,2,3],[9,6,7],[4,5,1]]\n\n**Explanation:**\n\nThe diagonals with a black arrow (bottom-left triangle) should be sorted in non-increasing order:\n\n- `[1, 8, 6]` becomes `[8, 6, 1]`.\n\n- `[9, 5]` and `[4]` remain unchanged.\n\nThe diagonals with a blue arrow (top-right triangle) should be sorted in non-decreasing order:\n\n- `[7, 2]` becomes `[2, 7]`.\n\n- `[3]` remains unchanged.\n\n**Example 2:**\n\n**Input:** grid = [[0,1],[1,2]]\n\n**Output:** [[2,1],[1,0]]\n\n**Explanation:**\n\nThe diagonals with a black arrow must be non-increasing, so `[0, 2]` is changed to `[2, 0]`. The other diagonals are already in the correct order.\n\n**Example 3:**\n\n**Input:** grid = [[1]]\n\n**Output:** [[1]]\n\n**Explanation:**\n\nDiagonals with exactly one element are already in order, so no changes are needed.\n\n \n\n**Constraints:**\n\n- `grid.length == grid[i].length == n`\n\n- `1 <= n <= 10`\n\n- `-105 <= grid[i][j] <= 105`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Use a data structure to store all values in each diagonal."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Sort and replace them in the matrix."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "sort-the-matrix-diagonally"
+  ],
+  "hasPythonJudge": false
+}

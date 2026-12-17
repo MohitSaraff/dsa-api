@@ -1,0 +1,77 @@
+{
+  "id": 0,
+  "slug": "k-diff-pairs-in-an-array",
+  "title": "K-diff Pairs in an Array",
+  "difficulty": "Medium",
+  "pattern": "two-pointers",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "Two Pointers",
+    "Binary Search",
+    "Sorting"
+  ],
+  "statementMd": "Given an array of integers `nums` and an integer `k`, return *the number of **unique** k-diff pairs in the array*.\n\nA **k-diff** pair is an integer pair `(nums[i], nums[j])`, where the following are true:\n\n- `0 <= i, j < nums.length`\n\n- `i != j`\n\n- `|nums[i] - nums[j]| == k`\n\n**Notice** that `|val|` denotes the absolute value of `val`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** nums = [3,1,4,1,5], k = 2\n**Output:** 2\n**Explanation:** There are two 2-diff pairs in the array, (1, 3) and (3, 5).\nAlthough we have two 1s in the input, we should only return the number of **unique** pairs.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** nums = [1,2,3,4,5], k = 1\n**Output:** 4\n**Explanation:** There are four 1-diff pairs in the array, (1, 2), (2, 3), (3, 4) and (4, 5).\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** nums = [1,3,1,5,4], k = 0\n**Output:** 1\n**Explanation:** There is one 0-diff pair in the array, (1, 1).\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= nums.length <= 104`\n\n- `-107 <= nums[i] <= 107`\n\n- `0 <= k <= 107`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a two pointers to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def findPairs(self, nums: List[int], k: int) -> int:\n    ans = 0\n    numToIndex = {num: i for i, num in enumerate(nums)}\n\n    for i, num in enumerate(nums):\n      target = num + k\n      if target in numToIndex and numToIndex[target] != i:\n        ans += 1\n        del numToIndex[target]\n\n    return ans",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int findPairs(int[] nums, int k) {\n    int ans = 0;\n    Map<Integer, Integer> numToIndex = new HashMap<>();\n\n    for (int i = 0; i < nums.length; ++i)\n      numToIndex.put(nums[i], i);\n\n    for (int i = 0; i < nums.length; ++i) {\n      final int target = nums[i] + k;\n      if (numToIndex.containsKey(target) && numToIndex.get(target) != i) {\n        ++ans;\n        numToIndex.remove(target);\n      }\n    }\n\n    return ans;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int findPairs(vector<int>& nums, int k) {\n    int ans = 0;\n    unordered_map<int, int> numToIndex;\n\n    for (int i = 0; i < nums.size(); ++i)\n      numToIndex[nums[i]] = i;\n\n    for (int i = 0; i < nums.size(); ++i) {\n      const int target = nums[i] + k;\n      if (numToIndex.count(target) && numToIndex[target] != i) {\n        ++ans;\n        numToIndex.erase(target);\n      }\n    }\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "minimum-absolute-difference-in-bst",
+    "count-number-of-pairs-with-absolute-difference-k",
+    "kth-smallest-product-of-two-sorted-arrays",
+    "count-number-of-bad-pairs",
+    "number-of-pairs-satisfying-inequality",
+    "minimum-absolute-difference-between-elements-with-constraint"
+  ],
+  "hasPythonJudge": false
+}

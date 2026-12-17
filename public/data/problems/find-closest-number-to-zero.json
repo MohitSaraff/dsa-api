@@ -1,0 +1,43 @@
+{
+  "id": 0,
+  "slug": "find-closest-number-to-zero",
+  "title": "Find Closest Number to Zero",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array"
+  ],
+  "statementMd": "Given an integer array `nums` of size `n`, return *the number with the value **closest** to *`0`* in *`nums`. If there are multiple answers, return *the number with the **largest** value*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** nums = [-4,-2,1,4,8]\n**Output:** 1\n**Explanation:**\nThe distance from -4 to 0 is |-4| = 4.\nThe distance from -2 to 0 is |-2| = 2.\nThe distance from 1 to 0 is |1| = 1.\nThe distance from 4 to 0 is |4| = 4.\nThe distance from 8 to 0 is |8| = 8.\nThus, the closest number to 0 in the array is 1.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** nums = [2,-1,1]\n**Output:** 1\n**Explanation:** 1 and -1 are both the closest numbers to 0, so 1 being larger is returned.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= n <= 1000`\n\n- `-105 <= nums[i] <= 105`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Keep track of the number closest to 0 as you iterate through the array."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Ensure that if multiple numbers are closest to 0, you store the one with the largest value."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "find-k-closest-elements"
+  ],
+  "hasPythonJudge": false
+}

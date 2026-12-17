@@ -1,0 +1,201 @@
+{
+  "id": 191,
+  "slug": "minimum-cost-to-reach-destination-in-time",
+  "title": "Minimum Cost to Reach Destination in Time",
+  "difficulty": "Hard",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Dynamic Programming",
+    "Graph"
+  ],
+  "statementMd": "You are given an integer maxTime which represents the maximum time you have to reach the destination, an integer n which represents the number of cities, and a 0-indexed 2D integer array edges where edges[i] = [ui, vi, timei] indicates that there is a bidirectional road between the ui city and the vi city that takes timei minutes to travel. You are also given an integer array passingFees where passingFees[i] is the amount of money you need to pay when you pass the ith city. The cost to reach the destination is the sum of the passing fees of all the cities that you visit along the path (including the starting and the destination cities).\n\nReturn the minimum cost to reach the destination city n - 1 starting from the city 0 within maxTime minutes, or -1 if it is impossible to reach the destination city within the given time.",
+  "constraintsMd": "- 1 <= passingFees[i] <= 1000\n- 1 <= timei <= 1000\n- 0 <= ui, vi < n\n- edges[i].length == 3\n- 0 <= edges.length <= 1000\n- 1 <= n <= 1000\n- 1 <= maxTime <= 1000",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Consider a new graph where each node is one of the old nodes at a specific time. For example, node 0 at time 5."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "You need to find the shortest path in the new graph."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, n: int, edges: list, maxTime: int, passingFees: list) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"n\":1,\"edges\":[],\"maxTime\":10,\"passingFees\":[0]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"n\":5,\"edges\":[[0,1,10],[1,2,10],[0,2,10],[2,3,10],[3,4,10]],\"maxTime\":50,\"passingFees\":[0,3,5,2,10]}",
+      "expectedStdout": "17"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"n\":10,\"edges\":[[0,1,5],[1,2,5],[2,3,5],[3,4,5],[4,5,5],[5,6,5],[6,7,5],[7,8,5],[8,9,5]],\"maxTime\":100,\"passingFees\":[1,2,3,4,5,6,7,8,9,10]}",
+      "expectedStdout": "55"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"n\":3,\"edges\":[[0,1,10],[1,2,10]],\"maxTime\":10,\"passingFees\":[0,3,5]}",
+      "expectedStdout": "-1"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"n\":2,\"edges\":[[0,1,10]],\"maxTime\":5,\"passingFees\":[0,10]}",
+      "expectedStdout": "-1"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"n\":4,\"edges\":[[0,1,10],[1,2,10],[2,3,10]],\"maxTime\":30,\"passingFees\":[0,3,5,2]}",
+      "expectedStdout": "10"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"n\":6,\"edges\":[[0,1,10],[1,2,10],[0,2,10],[2,3,10],[3,4,10],[4,5,10]],\"maxTime\":60,\"passingFees\":[0,3,5,2,10,15]}",
+      "expectedStdout": "32"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"n\":8,\"edges\":[[0,1,10],[1,2,10],[2,3,10],[3,4,10],[4,5,10],[5,6,10],[6,7,10]],\"maxTime\":70,\"passingFees\":[0,3,5,2,10,15,20,25]}",
+      "expectedStdout": "80"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"n\":9,\"edges\":[],\"maxTime\":50,\"passingFees\":[1,2,3,4,5,6,7,8,9]}",
+      "expectedStdout": "-1"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"n\":7,\"edges\":[[0,1,5],[1,2,10],[2,3,5],[3,4,10],[4,5,5],[5,6,10]],\"maxTime\":50,\"passingFees\":[10,5,2,8,15,20,25]}",
+      "expectedStdout": "85"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"n\":6,\"edges\":[[0,1,10],[0,2,5],[1,3,10],[2,3,5],[3,4,10],[4,5,5]],\"maxTime\":40,\"passingFees\":[0,10,5,2,8,15]}",
+      "expectedStdout": "30"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"n\":5,\"edges\":[[0,1,10],[1,2,10],[0,2,10],[2,3,10],[3,4,5]],\"maxTime\":35,\"passingFees\":[5,2,8,15,20]}",
+      "expectedStdout": "48"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"n\":8,\"edges\":[[0,1,5],[1,2,10],[2,3,5],[3,4,10],[4,5,5],[5,6,10],[6,7,5]],\"maxTime\":60,\"passingFees\":[1,2,3,4,5,6,7,8]}",
+      "expectedStdout": "36"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"n\":4,\"edges\":[[0,1,10],[1,2,5],[2,3,10]],\"maxTime\":25,\"passingFees\":[10,5,2,15]}",
+      "expectedStdout": "32"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"n\":3,\"edges\":[[0,1,10],[1,2,5]],\"maxTime\":15,\"passingFees\":[5,2,10]}",
+      "expectedStdout": "17"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"n\":10,\"edges\":[],\"maxTime\":10,\"passingFees\":[1,2,3,4,5,6,7,8,9,10]}",
+      "expectedStdout": "-1"
+    },
+    {
+      "order": 16,
+      "stdin": "{\"n\":2,\"edges\":[[0,1,5]],\"maxTime\":10,\"passingFees\":[0,10]}",
+      "expectedStdout": "10"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"n\":15,\"edges\":[[0,1,5],[1,2,5],[2,3,5],[3,4,5],[4,5,5],[5,6,5],[6,7,5],[7,8,5],[8,9,5],[9,10,5],[10,11,5],[11,12,5],[12,13,5],[13,14,5]],\"maxTime\":100,\"passingFees\":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]}",
+      "expectedStdout": "120"
+    },
+    {
+      "order": 18,
+      "stdin": "{\"n\":20,\"edges\":[],\"maxTime\":50,\"passingFees\":[100,200,300,400,500,600,700,800,900,1000,100,200,300,400,500,600,700,800,900,1000]}",
+      "expectedStdout": "-1"
+    },
+    {
+      "order": 19,
+      "stdin": "{\"n\":8,\"edges\":[[0,1,10],[1,2,10],[2,3,10],[3,4,10],[4,5,10],[5,6,10],[6,7,10]],\"maxTime\":80,\"passingFees\":[0,100,200,300,400,500,600,700]}",
+      "expectedStdout": "2800"
+    },
+    {
+      "order": 20,
+      "stdin": "{\"n\":12,\"edges\":[[0,1,5],[1,2,5],[2,3,5],[3,4,5],[4,5,5],[5,6,5],[6,7,5],[7,8,5],[8,9,5],[9,10,5],[10,11,5]],\"maxTime\":70,\"passingFees\":[10,20,30,40,50,60,70,80,90,100,110,120]}",
+      "expectedStdout": "780"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"n\":18,\"edges\":[[0,1,10],[1,2,10],[2,3,10],[3,4,10],[4,5,10],[5,6,10],[6,7,10],[7,8,10],[8,9,10],[9,10,10],[10,11,10],[11,12,10],[12,13,10],[13,14,10],[14,15,10],[15,16,10],[16,17,10]],\"maxTime\":200,\"passingFees\":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18]}",
+      "expectedStdout": "171"
+    },
+    {
+      "order": 22,
+      "stdin": "{\"n\":11,\"edges\":[],\"maxTime\":10,\"passingFees\":[1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000]}",
+      "expectedStdout": "-1"
+    },
+    {
+      "order": 23,
+      "stdin": "{\"n\":7,\"edges\":[[0,1,5],[1,2,5],[2,3,5],[3,4,5],[4,5,5],[5,6,5]],\"maxTime\":40,\"passingFees\":[0,0,0,0,0,0,0]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 24,
+      "stdin": "{\"n\":6,\"edges\":[[0,1,10],[0,2,5],[1,3,10],[2,3,5],[3,4,10],[4,5,5]],\"maxTime\":30,\"passingFees\":[100,200,300,400,500,600]}",
+      "expectedStdout": "1900"
+    },
+    {
+      "order": 25,
+      "stdin": "{\"n\":5,\"edges\":[[0,1,5],[1,2,10],[2,3,5],[3,4,5]],\"maxTime\":25,\"passingFees\":[100,200,300,400,500]}",
+      "expectedStdout": "1500"
+    },
+    {
+      "order": 26,
+      "stdin": "{\"n\":10,\"edges\":[[0,1,10],[1,2,10],[2,3,10],[3,4,10],[4,5,10],[5,6,10],[6,7,10],[7,8,10],[8,9,5]],\"maxTime\":100,\"passingFees\":[1,2,3,4,5,6,7,8,9,10]}",
+      "expectedStdout": "55"
+    },
+    {
+      "order": 27,
+      "stdin": "{\"n\":8,\"edges\":[],\"maxTime\":50,\"passingFees\":[10,20,30,40,50,60,70,80]}",
+      "expectedStdout": "-1"
+    },
+    {
+      "order": 28,
+      "stdin": "{\"n\":4,\"edges\":[[0,1,5],[1,2,5],[2,3,10]],\"maxTime\":20,\"passingFees\":[0,0,0,0]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 29,
+      "stdin": "{\"n\":6,\"edges\":[[0,1,10],[0,2,5],[1,3,10],[2,3,5],[3,4,5],[4,5,10]],\"maxTime\":40,\"passingFees\":[1000,1000,1000,1000,1000,1000]}",
+      "expectedStdout": "5000"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [
+    "maximum-cost-of-trip-with-k-highways",
+    "maximum-path-quality-of-a-graph",
+    "minimum-cost-to-reach-city-with-discounts",
+    "find-minimum-time-to-reach-last-room-i",
+    "find-minimum-time-to-reach-last-room-ii"
+  ],
+  "hasPythonJudge": false
+}

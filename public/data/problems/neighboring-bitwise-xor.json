@@ -1,0 +1,44 @@
+{
+  "id": 0,
+  "slug": "neighboring-bitwise-xor",
+  "title": "Neighboring Bitwise XOR",
+  "difficulty": "Medium",
+  "pattern": "bit-manipulation",
+  "topics": [
+    "Array",
+    "Bit Manipulation"
+  ],
+  "statementMd": "A **0-indexed** array `derived` with length `n` is derived by computing the **bitwise XOR** (&oplus;) of adjacent values in a **binary array** `original` of length `n`.\n\nSpecifically, for each index `i` in the range `[0, n - 1]`:\n\n- If `i = n - 1`, then `derived[i] = original[i] &oplus; original[0]`.\n\n- Otherwise, `derived[i] = original[i] &oplus; original[i + 1]`.\n\nGiven an array `derived`, your task is to determine whether there exists a **valid binary array** `original` that could have formed `derived`.\n\nReturn ***true** if such an array exists or **false** otherwise.*\n\n- A binary array is an array containing only **0's** and **1's**\n\n \n\n**Example 1:**\n\n```\n\n**Input:** derived = [1,1,0]\n**Output:** true\n**Explanation:** A valid original array that gives derived is [0,1,0].\nderived[0] = original[0] &oplus; original[1] = 0 &oplus; 1 = 1\nderived[1] = original[1] &oplus; original[2] = 1 &oplus; 0 = 1\nderived[2] = original[2] &oplus; original[0] = 0 &oplus; 0 = 0\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** derived = [1,1]\n**Output:** true\n**Explanation:** A valid original array that gives derived is [0,1].\nderived[0] = original[0] &oplus; original[1] = 1\nderived[1] = original[1] &oplus; original[0] = 1\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** derived = [1,0]\n**Output:** false\n**Explanation:** There is no valid original array that gives derived.\n\n```\n\n \n\n**Constraints:**\n\n- `n == derived.length`\n\n- `1 <= n <= 105`\n\n- The values in `derived` are either **0's** or **1's**",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Understand that from the original element, we are using each element twice to construct the derived array"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "The xor-sum of the derived array should be 0 since there is always a duplicate occurrence of each element."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "bitwise-or-of-adjacent-elements"
+  ],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,70 @@
+{
+  "id": 0,
+  "slug": "ugly-number",
+  "title": "Ugly Number",
+  "difficulty": "Easy",
+  "pattern": "math-geometry",
+  "topics": [
+    "Math"
+  ],
+  "statementMd": "An **ugly number** is a *positive* integer which does not have a prime factor other than 2, 3, and 5.\n\nGiven an integer `n`, return `true` *if* `n` *is an **ugly number***.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** n = 6\n**Output:** true\n**Explanation:** 6 = 2 &times; 3\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** n = 1\n**Output:** true\n**Explanation:** 1 has no prime factors.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** n = 14\n**Output:** false\n**Explanation:** 14 is not ugly since it includes the prime factor 7.\n\n```\n\n \n\n**Constraints:**\n\n- `-231 <= n <= 231 - 1`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a math geometry to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def isUgly(self, n: int) -> bool:\n    if n == 0:\n      return False\n\n    for prime in 2, 3, 5:\n      while n % prime == 0:\n        n //= prime\n\n    return n == 1",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public boolean isUgly(int n) {\n    if (n == 0)\n      return false;\n\n    for (final int prime : new int[] {2, 3, 5})\n      while (n % prime == 0)\n        n /= prime;\n\n    return n == 1;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  bool isUgly(int n) {\n    if (n == 0)\n      return false;\n\n    for (const int prime : {2, 3, 5})\n      while (n % prime == 0)\n        n /= prime;\n\n    return n == 1;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "happy-number",
+    "count-primes",
+    "ugly-number-ii"
+  ],
+  "hasPythonJudge": false
+}

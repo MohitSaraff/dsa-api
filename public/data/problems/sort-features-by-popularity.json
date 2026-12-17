@@ -1,0 +1,47 @@
+{
+  "id": 0,
+  "slug": "sort-features-by-popularity",
+  "title": "Sort Features by Popularity",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "String",
+    "Sorting"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Use a hash map to count the frequency of each word of each string."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Use the map for sorting the features."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "top-k-frequent-elements",
+    "top-k-frequent-words"
+  ],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,52 @@
+{
+  "id": 1150,
+  "slug": "minimum-number-of-valid-strings-to-form-target-i",
+  "title": "Minimum Number of Valid Strings to Form Target I",
+  "difficulty": "Medium",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "String",
+    "Binary Search",
+    "Dynamic Programming",
+    "Trie",
+    "Segment Tree",
+    "Rolling Hash",
+    "String Matching",
+    "Hash Function"
+  ],
+  "statementMd": "You are given an array of strings `words` and a string `target`.\n\nA string `x` is called **valid** if `x` is a prefix of **any** string in `words`.\n\nReturn the **minimum** number of **valid** strings that can be *concatenated* to form `target`. If it is **not** possible to form `target`, return `-1`.\n\n \n\n**Example 1:**\n\n**Input:** words = [\"abc\",\"aaaaa\",\"bcdef\"], target = \"aabcdabc\"\n\n**Output:** 3\n\n**Explanation:**\n\nThe target string can be formed by concatenating:\n\n- Prefix of length 2 of `words[1]`, i.e. `\"aa\"`.\n\n- Prefix of length 3 of `words[2]`, i.e. `\"bcd\"`.\n\n- Prefix of length 3 of `words[0]`, i.e. `\"abc\"`.\n\n**Example 2:**\n\n**Input:** words = [\"abababab\",\"ab\"], target = \"ababaababa\"\n\n**Output:** 2\n\n**Explanation:**\n\nThe target string can be formed by concatenating:\n\n- Prefix of length 5 of `words[0]`, i.e. `\"ababa\"`.\n\n- Prefix of length 5 of `words[0]`, i.e. `\"ababa\"`.\n\n**Example 3:**\n\n**Input:** words = [\"abcdef\"], target = \"xyz\"\n\n**Output:** -1\n\n \n\n**Constraints:**\n\n- `1 <= words.length <= 100`\n\n- `1 <= words[i].length <= 5 * 103`\n\n- The input is generated such that `sum(words[i].length) <= 105`.\n\n- `words[i]` consists only of lowercase English letters.\n\n- `1 <= target.length <= 5 * 103`\n\n- `target` consists only of lowercase English letters.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Let `dp[i]` be the minimum cost to form the prefix of length `i` of `target`."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "If `target[(i + 1)..j]` matches any prefix, update the range `dp[(i + 1)..j]` to minimum between original value and `dp[i] + 1`."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Use a Trie to check prefix matching."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "minimum-cost-to-convert-string-ii",
+    "construct-string-with-minimum-cost"
+  ],
+  "hasPythonJudge": false
+}

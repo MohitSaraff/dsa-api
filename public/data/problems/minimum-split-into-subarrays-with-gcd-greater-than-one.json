@@ -1,0 +1,47 @@
+{
+  "id": 1014,
+  "slug": "minimum-split-into-subarrays-with-gcd-greater-than-one",
+  "title": "Minimum Split Into Subarrays With GCD Greater Than One",
+  "difficulty": "Medium",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Math",
+    "Dynamic Programming",
+    "Greedy",
+    "Number Theory"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "How does the GCD of an array change when you add more elements to a subarray?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "The GCD will always decrease when increasing the size of the subarray,"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Keep adding elements to a subarray and if adding a new element will make the GCD = 1, add a new split and a new subarray."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "minimum-subarrays-in-a-valid-split"
+  ],
+  "hasPythonJudge": false
+}

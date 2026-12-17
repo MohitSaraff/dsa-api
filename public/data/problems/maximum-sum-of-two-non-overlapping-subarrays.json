@@ -1,0 +1,95 @@
+{
+  "id": 790,
+  "slug": "maximum-sum-of-two-non-overlapping-subarrays",
+  "title": "Maximum Sum of Two Non-Overlapping Subarrays",
+  "difficulty": "Medium",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Dynamic Programming",
+    "Sliding Window"
+  ],
+  "statementMd": "Given an integer array `nums` and two integers `firstLen` and `secondLen`, return *the maximum sum of elements in two non-overlapping **subarrays** with lengths *`firstLen`* and *`secondLen`.\n\nThe array with length `firstLen` could occur before or after the array with length `secondLen`, but they have to be non-overlapping.\n\nA **subarray** is a **contiguous** part of an array.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** nums = [0,6,5,2,2,5,1,9,4], firstLen = 1, secondLen = 2\n**Output:** 20\n**Explanation:** One choice of subarrays is [9] with length 1, and [6,5] with length 2.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** nums = [3,8,1,3,2,1,8,9,0], firstLen = 3, secondLen = 2\n**Output:** 29\n**Explanation:** One choice of subarrays is [3,8,1] with length 3, and [8,9] with length 2.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** nums = [2,1,5,6,0,9,5,0,3,8], firstLen = 4, secondLen = 3\n**Output:** 31\n**Explanation:** One choice of subarrays is [5,6,0,9] with length 4, and [0,3,8] with length 3.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= firstLen, secondLen <= 1000`\n\n- `2 <= firstLen + secondLen <= 1000`\n\n- `firstLen + secondLen <= nums.length <= 1000`\n\n- `0 <= nums[i] <= 1000`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "We can use prefix sums to calculate any subarray sum quickly.\r\nFor each L length subarray, find the best possible M length subarray that occurs before and after it."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a dynamic programming to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n  def maxSumTwoNoOverlap(self, nums: List[int], firstLen: int, secondLen: int) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"edges\":[[1,2],[2,3],[3,4]],\"n\":5}",
+      "expectedStdout": "true"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"edges\":[[1,2],[2,3],[3,1]],\"n\":4}",
+      "expectedStdout": "false"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"edges\":[[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9],[9,10],[10,1]],\"n\":10}",
+      "expectedStdout": "true"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"edges\":[[1,2],[2,3],[3,1],[4,5],[5,6],[6,7],[7,8],[8,9],[9,10],[10,1],[1,11]],\"n\":11}",
+      "expectedStdout": "false"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"edges\":[[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9],[9,10],[10,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9],[9,10],[10,1]],\"n\":10}",
+      "expectedStdout": "false"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def maxSumTwoNoOverlap(self, nums: List[int], firstLen: int, secondLen: int) -> int:\n    def helper(l: int, r: int) -> int:\n      n = len(nums)\n      left = [0] * n\n      summ = 0\n\n      for i in range(n):\n        summ += nums[i]\n        if i >= l:\n          summ -= nums[i - l]\n        if i >= l - 1:\n          left[i] = max(left[i - 1], summ) if i > 0 else summ\n\n      right = [0] * n\n      summ = 0\n\n      for i in reversed(range(n)):\n        summ += nums[i]\n        if i <= n - r - 1:\n          summ -= nums[i + r]\n        if i <= n - r:\n          right[i] = max(right[i + 1], summ) if i < n - 1 else summ\n\n      return max(left[i] + right[i + 1] for i in range(n - 1))\n\n    return max(helper(firstLen, secondLen), helper(secondLen, firstLen))",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int maxSumTwoNoOverlap(int[] nums, int firstLen, int secondLen) {\n    return Math.max(helper(nums, firstLen, secondLen), helper(nums, secondLen, firstLen));\n  }\n\n  private int helper(int[] A, int l, int r) {\n    final int n = A.length;\n    int[] left = new int[n];\n    int sum = 0;\n\n    for (int i = 0; i < n; ++i) {\n      sum += A[i];\n      if (i >= l)\n        sum -= A[i - l];\n      if (i >= l - 1)\n        left[i] = i > 0 ? Math.max(left[i - 1], sum) : sum;\n    }\n\n    int[] right = new int[n];\n    sum = 0;\n\n    for (int i = n - 1; i >= 0; --i) {\n      sum += A[i];\n      if (i <= n - r - 1)\n        sum -= A[i + r];\n      if (i <= n - r)\n        right[i] = i < n - 1 ? Math.max(right[i + 1], sum) : sum;\n    }\n\n    int ans = 0;\n\n    for (int i = 0; i < n - 1; ++i)\n      ans = Math.max(ans, left[i] + right[i + 1]);\n\n    return ans;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int maxSumTwoNoOverlap(vector<int>& nums, int firstLen, int secondLen) {\n    return max(helper(nums, firstLen, secondLen),\n               helper(nums, secondLen, firstLen));\n  }\n\n private:\n  int helper(vector<int>& A, int l, int r) {\n    const int n = A.size();\n    vector<int> left(n);\n    int sum = 0;\n\n    for (int i = 0; i < n; ++i) {\n      sum += A[i];\n      if (i >= l)\n        sum -= A[i - l];\n      if (i >= l - 1)\n        left[i] = i > 0 ? max(left[i - 1], sum) : sum;\n    }\n\n    vector<int> right(n);\n    sum = 0;\n\n    for (int i = n - 1; i >= 0; --i) {\n      sum += A[i];\n      if (i <= n - r - 1)\n        sum -= A[i + r];\n      if (i <= n - r)\n        right[i] = i < n - 1 ? max(right[i + 1], sum) : sum;\n    }\n\n    int ans = 0;\n\n    for (int i = 0; i < n - 1; ++i)\n      ans = max(ans, left[i] + right[i + 1]);\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,69 @@
+{
+  "id": 422,
+  "slug": "check-if-two-nodes-are-cousins",
+  "title": "Check if Two Nodes are Cousins",
+  "difficulty": "Medium",
+  "pattern": "trees",
+  "topics": [
+    "dataset",
+    "trees"
+  ],
+  "statementMd": "Given a binary tree, a node x, and a node y, determine if x and y are cousins. Two nodes are cousins if they have the same depth but different parents. Return 1 if they are cousins, and 0 otherwise.",
+  "constraintsMd": "- x and y are exist in the tree\n- All node values are distinct.\n- 1 <= Node.val <= 100\n- The number of nodes in the tree is in the range [2, 100].",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a trees to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, x: int, y: int, root: dict  # node dict; use TreeNode.from_dict() / ListNode.from_list()) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"x\":4,\"y\":5,\"root\":{\"val\":1,\"left\":{\"val\":2,\"left\":{\"val\":4,\"left\":null,\"right\":null},\"right\":null},\"right\":{\"val\":3,\"left\":{\"val\":5,\"left\":null,\"right\":null},\"right\":null}}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"x\":4,\"y\":5,\"root\":{\"val\":1,\"left\":{\"val\":2,\"left\":null,\"right\":{\"val\":4,\"left\":null,\"right\":null}},\"right\":{\"val\":3,\"left\":null,\"right\":{\"val\":5,\"left\":null,\"right\":null}}}}",
+      "expectedStdout": "0"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"x\":2,\"y\":3,\"root\":{\"val\":1,\"left\":{\"val\":2,\"left\":null,\"right\":null},\"right\":{\"val\":3,\"left\":null,\"right\":null}}}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"x\":4,\"y\":3,\"root\":{\"val\":1,\"left\":{\"val\":2,\"left\":{\"val\":4,\"left\":null,\"right\":null},\"right\":null},\"right\":{\"val\":3,\"left\":null,\"right\":null}}}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"x\":2,\"y\":4,\"root\":{\"val\":1,\"left\":{\"val\":2,\"left\":null,\"right\":null},\"right\":{\"val\":3,\"left\":null,\"right\":{\"val\":4,\"left\":null,\"right\":null}}}}",
+      "expectedStdout": "0"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

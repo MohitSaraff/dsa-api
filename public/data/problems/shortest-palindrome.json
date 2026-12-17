@@ -1,0 +1,75 @@
+{
+  "id": 0,
+  "slug": "shortest-palindrome",
+  "title": "Shortest Palindrome",
+  "difficulty": "Hard",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "String",
+    "Rolling Hash",
+    "String Matching",
+    "Hash Function"
+  ],
+  "statementMd": "You are given a string `s`. You can convert `s` to a palindrome by adding characters in front of it.\n\nReturn *the shortest palindrome you can find by performing this transformation*.\n\n \n\n**Example 1:**\n\n```\n**Input:** s = \"aacecaaa\"\n**Output:** \"aaacecaaa\"\n\n```\n**Example 2:**\n\n```\n**Input:** s = \"abcd\"\n**Output:** \"dcbabcd\"\n\n```\n\n \n\n**Constraints:**\n\n- `0 <= s.length <= 5 * 104`\n\n- `s` consists of lowercase English letters only.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def shortestPalindrome(self, s: str) -> str:\n    t = s[::-1]\n\n    for i in range(len(t)):\n      if s.startswith(t[i:]):\n        return t[:i] + s\n\n    return t + s",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public String shortestPalindrome(String s) {\n    final String t = new StringBuilder(s).reverse().toString();\n\n    for (int i = 0; i < t.length(); ++i)\n      if (s.startsWith(t.substring(i)))\n        return t.substring(0, i) + s;\n\n    return t + s;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  string shortestPalindrome(string s) {\n    string t = s;\n    reverse(begin(t), end(t));\n\n    const string_view sv_s(s);\n    const string_view sv_t(t);\n\n    for (int i = 0; i < s.length(); ++i)\n      if (sv_s.substr(0, s.length() - i) == sv_t.substr(i))\n        return t.substr(0, i) + s;\n\n    return t + s;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "longest-palindromic-substring",
+    "find-the-index-of-the-first-occurrence-in-a-string",
+    "palindrome-pairs",
+    "maximum-deletions-on-a-string",
+    "smallest-palindromic-rearrangement-i"
+  ],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,79 @@
+{
+  "id": 377,
+  "slug": "regex-dfa-simulation",
+  "title": "Regex DFA Simulation",
+  "difficulty": "Hard",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "dataset",
+    "strings"
+  ],
+  "statementMd": "Given a regular expression (regex) and a string, determine if the string matches the regex. You are provided with a simplified regex language consisting of the following:\n\n*   `.` (dot): Matches any single character.\n*   `*` (asterisk): Matches zero or more occurrences of the preceding character.\n*   Lowercase English letters: Matches the literal character.\n\nImplement a function that simulates a Deterministic Finite Automaton (DFA) to check if the given string matches the regex. The function should return 1 if the string matches the regex, and 0 otherwise.",
+  "constraintsMd": "- If '*' appears in the regex, it will be preceded by a valid character (either a lowercase letter or '.').\n- string consists of lowercase English letters.\n- regex consists of lowercase English letters, '.', and '*'.\n- 1 <= string.length <= 30\n- 1 <= regex.length <= 30",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, regex: str, string: str) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"regex\":\"a.*b\",\"string\":\"acb\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"regex\":\"c*a\",\"string\":\"ca\"}",
+      "expectedStdout": "1"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"regex\":\"a.*b\",\"string\":\"axxb\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"regex\":\"a.*b\",\"string\":\"axxc\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"regex\":\"a.*b\",\"string\":\"ab\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"regex\":\".*\",\"string\":\"abc\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"regex\":\"a\",\"string\":\"abc\"}",
+      "expectedStdout": "0"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

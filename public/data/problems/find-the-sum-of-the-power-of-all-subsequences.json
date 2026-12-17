@@ -1,0 +1,44 @@
+{
+  "id": 1108,
+  "slug": "find-the-sum-of-the-power-of-all-subsequences",
+  "title": "Find the Sum of the Power of All Subsequences",
+  "difficulty": "Hard",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Dynamic Programming"
+  ],
+  "statementMd": "You are given an integer array `nums` of length `n` and a **positive** integer `k`.\n\nThe **power** of an array of integers is defined as the number of subsequences with their sum **equal** to `k`.\n\nReturn *the **sum** of **power** of all subsequences of* `nums`*.*\n\nSince the answer may be very large, return it **modulo** `109 + 7`.\n\n \n\n**Example 1:**\n\n**Input: **  nums = [1,2,3], k = 3\n\n**Output: **  6\n\n**Explanation:**\n\nThere are `5` subsequences of nums with non-zero power:\n\n- The subsequence `[**1**,**2**,**3**]` has `2` subsequences with `sum == 3`: `[1,2,3]` and `[1,2,3]`.\n\n- The subsequence `[**1**,2,**3**]` has `1` subsequence with `sum == 3`: `[1,2,3]`.\n\n- The subsequence `[1,**2**,**3**]` has `1` subsequence with `sum == 3`: `[1,2,3]`.\n\n- The subsequence `[**1**,**2**,3]` has `1` subsequence with `sum == 3`: `[1,2,3]`.\n\n- The subsequence `[1,2,**3**]` has `1` subsequence with `sum == 3`: `[1,2,3]`.\n\nHence the answer is `2 + 1 + 1 + 1 + 1 = 6`.\n\n**Example 2:**\n\n**Input: **  nums = [2,3,3], k = 5\n\n**Output: **  4\n\n**Explanation:**\n\nThere are `3` subsequences of nums with non-zero power:\n\n- The subsequence `[**2**,**3**,**3**]` has 2 subsequences with `sum == 5`: `[2,3,3]` and `[2,3,3]`.\n\n- The subsequence `[**2**,3,**3**]` has 1 subsequence with `sum == 5`: `[2,3,3]`.\n\n- The subsequence `[**2**,**3**,3]` has 1 subsequence with `sum == 5`: `[2,3,3]`.\n\nHence the answer is `2 + 1 + 1 = 4`.\n\n**Example 3:**\n\n**Input: **  nums = [1,2,3], k = 7\n\n**Output: **  0\n\n**Explanation: **There exists no subsequence with sum `7`. Hence all subsequences of nums have `power = 0`.\n\n \n\n**Constraints:**\n\n- `1 <= n <= 100`\n\n- `1 <= nums[i] <= 104`\n\n- `1 <= k <= 100`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "If there is a subsequence of length `j` with the sum of elements `k`, it contributes `2n - j` to the answer."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Let `dp[i][j]` represent the number of subsequences in the subarray `nums[0..i]` which have a sum of `j`."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "We can find the `dp[i][k]` for all `0 n - j` to get final answer."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "number-of-subsequences-that-satisfy-the-given-sum-condition"
+  ],
+  "hasPythonJudge": false
+}

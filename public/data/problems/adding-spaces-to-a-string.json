@@ -1,0 +1,44 @@
+{
+  "id": 0,
+  "slug": "adding-spaces-to-a-string",
+  "title": "Adding Spaces to a String",
+  "difficulty": "Medium",
+  "pattern": "two-pointers",
+  "topics": [
+    "Array",
+    "Two Pointers",
+    "String",
+    "Simulation"
+  ],
+  "statementMd": "You are given a **0-indexed** string `s` and a **0-indexed** integer array `spaces` that describes the indices in the original string where spaces will be added. Each space should be inserted **before** the character at the given index.\n\n- For example, given `s = \"EnjoyYourCoffee\"` and `spaces = [5, 9]`, we place spaces before `'Y'` and `'C'`, which are at indices `5` and `9` respectively. Thus, we obtain `\"Enjoy **Y**our **C**offee\"`.\n\nReturn** ***the modified string **after** the spaces have been added.*\n\n \n\n**Example 1:**\n\n```\n\n**Input:** s = \"LeetcodeHelpsMeLearn\", spaces = [8,13,15]\n**Output:** \"Leetcode Helps Me Learn\"\n**Explanation:**\nThe indices 8, 13, and 15 correspond to the underlined characters in \"Leetcode**H**elps**M**e**L**earn\".\nWe then place spaces before those characters.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** s = \"icodeinpython\", spaces = [1,5,7,9]\n**Output:** \"i code in py thon\"\n**Explanation:**\nThe indices 1, 5, 7, and 9 correspond to the underlined characters in \"i**c**ode**i**n**p**y**t**hon\".\nWe then place spaces before those characters.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** s = \"spacing\", spaces = [0,1,2,3,4,5,6]\n**Output:** \" s p a c i n g\"\n**Explanation:**\nWe are also able to place spaces before the first character of the string.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= s.length <= 3 * 105`\n\n- `s` consists only of lowercase and uppercase English letters.\n\n- `1 <= spaces.length <= 3 * 105`\n\n- `0 <= spaces[i] <= s.length - 1`\n\n- All the values of `spaces` are **strictly increasing**.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Create a new string, initially empty, as the modified string. Iterate through the original string and append each character of the original string to the new string. However, each time you reach a character that requires a space before it, append a space before appending the character."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Since the array of indices for the space locations is sorted, use a pointer to keep track of the next index to place a space. Only increment the pointer once a space has been appended."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Ensure that your append operation can be done in O(1)."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

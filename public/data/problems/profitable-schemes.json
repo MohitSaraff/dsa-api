@@ -1,0 +1,94 @@
+{
+  "id": 762,
+  "slug": "profitable-schemes",
+  "title": "Profitable Schemes",
+  "difficulty": "Hard",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Dynamic Programming"
+  ],
+  "statementMd": "There is a group of `n` members, and a list of various crimes they could commit. The `ith` crime generates a `profit[i]` and requires `group[i]` members to participate in it. If a member participates in one crime, that member can't participate in another crime.\n\nLet's call a **profitable scheme** any subset of these crimes that generates at least `minProfit` profit, and the total number of members participating in that subset of crimes is at most `n`.\n\nReturn the number of schemes that can be chosen. Since the answer may be very large, **return it modulo** `109 + 7`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** n = 5, minProfit = 3, group = [2,2], profit = [2,3]\n**Output:** 2\n**Explanation:** To make a profit of at least 3, the group could either commit crimes 0 and 1, or just crime 1.\nIn total, there are 2 schemes.\n```\n\n**Example 2:**\n\n```\n\n**Input:** n = 10, minProfit = 5, group = [2,3,5], profit = [6,7,8]\n**Output:** 7\n**Explanation:** To make a profit of at least 5, the group could commit any crimes, as long as they commit one.\nThere are 7 possible schemes: (0), (1), (2), (0,1), (0,2), (1,2), and (0,1,2).\n```\n\n \n\n**Constraints:**\n\n- `1 <= n <= 100`\n\n- `0 <= minProfit <= 100`\n\n- `1 <= group.length <= 100`\n\n- `1 <= group[i] <= 100`\n\n- `profit.length == group.length`\n\n- `0 <= profit[i] <= 100`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a dynamic programming to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n public:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"root\":{\"value\":1,\"left\":{\"value\":2,\"left\":null,\"right\":null},\"right\":{\"value\":3,\"left\":null,\"right\":null}},\"p\":{\"value\":2,\"left\":null,\"right\":null},\"q\":{\"value\":3,\"left\":null,\"right\":null}}",
+      "expectedStdout": "{\"value\":1,\"left\":{\"value\":2,\"left\":null,\"right\":null},\"right\":{\"value\":3,\"left\":null,\"right\":null}}"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"root\":{\"value\":1,\"left\":{\"value\":2,\"left\":{\"value\":4,\"left\":null,\"right\":null},\"right\":{\"value\":5,\"left\":null,\"right\":null}},\"right\":{\"value\":3,\"left\":null,\"right\":null}},\"p\":{\"value\":4,\"left\":null,\"right\":null},\"q\":{\"value\":5,\"left\":null,\"right\":null}}",
+      "expectedStdout": "{\"value\":2,\"left\":{\"value\":4,\"left\":null,\"right\":null},\"right\":{\"value\":5,\"left\":null,\"right\":null}}"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"root\":{\"value\":1,\"left\":{\"value\":2,\"left\":null,\"right\":null},\"right\":null},\"p\":{\"value\":1,\"left\":null,\"right\":null},\"q\":{\"value\":2,\"left\":null,\"right\":null}}",
+      "expectedStdout": "{\"value\":1,\"left\":{\"value\":2,\"left\":null,\"right\":null},\"right\":null}"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"root\":{\"value\":1,\"left\":null,\"right\":{\"value\":2,\"left\":null,\"right\":null}},\"p\":{\"value\":1,\"left\":null,\"right\":null},\"q\":{\"value\":2,\"left\":null,\"right\":null}}",
+      "expectedStdout": "{\"value\":1,\"left\":null,\"right\":{\"value\":2,\"left\":null,\"right\":null}}"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"root\":{\"value\":1,\"left\":{\"value\":2,\"left\":null,\"right\":null},\"right\":{\"value\":3,\"left\":null,\"right\":null}},\"p\":{\"value\":1,\"left\":null,\"right\":null},\"q\":{\"value\":1,\"left\":null,\"right\":null}}",
+      "expectedStdout": "{\"value\":1,\"left\":{\"value\":2,\"left\":null,\"right\":null},\"right\":{\"value\":3,\"left\":null,\"right\":null}}"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution {\n public:\n  int profitableSchemes(int n, int minProfit, vector<int>& group,\n                        vector<int>& profit) {\n    constexpr int kMod = 1'000'000'007;\n    // dp[i][j] := # of schemes w/ AT MOST i members and at least j profits\n    vector<vector<int>> dp(n + 1, vector<int>(minProfit + 1));\n\n    for (int i = 0; i <= n; ++i)\n      dp[i][0] = 1;\n\n    for (int k = 1; k <= group.size(); ++k) {\n      const int g = group[k - 1];\n      const int p = profit[k - 1];\n      for (int i = n; i >= g; --i)\n        for (int j = minProfit; j >= 0; --j) {\n          dp[i][j] += dp[i - g][max(0, j - p)];\n          dp[i][j] %= kMod;\n        }\n    }\n\n    return dp[n][minProfit];\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int profitableSchemes(int n, int minProfit, int[] group, int[] profit) {\n    final int kMod = 1_000_000_007;\n    // dp[k][i][j] := # of schemes w/ first k crimes, AT MOST i members, and at\n    // Least j profits\n    int[][][] dp = new int[group.length + 1][n + 1][minProfit + 1];\n\n    // No crimes, no profits, and any # of members\n    for (int i = 0; i <= n; ++i)\n      dp[0][i][0] = 1;\n\n    for (int k = 1; k <= group.length; ++k) {\n      final int g = group[k - 1];\n      final int p = profit[k - 1];\n      for (int i = 0; i <= n; ++i)\n        for (int j = 0; j <= minProfit; ++j)\n          if (i < g) {\n            dp[k][i][j] = dp[k - 1][i][j];\n          } else {\n            dp[k][i][j] = dp[k - 1][i][j] + dp[k - 1][i - g][Math.max(0, j - p)];\n            dp[k][i][j] %= kMod;\n          }\n    }\n\n    return dp[group.length][n][minProfit];\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int profitableSchemes(int n, int minProfit, vector<int>& group,\n                        vector<int>& profit) {\n    constexpr int kMod = 1'000'000'007;\n    // dp[k][i][j] := # of schemes w/ first k crimes, AT MOST i members, and at\n    // Least j profits\n    vector<vector<vector<int>>> dp(\n        group.size() + 1,\n        vector<vector<int>>(n + 1, vector<int>(minProfit + 1)));\n\n    // No crimes, no profits, and any # of members\n    for (int i = 0; i <= n; ++i)\n      dp[0][i][0] = 1;\n\n    for (int k = 1; k <= group.size(); ++k) {\n      const int g = group[k - 1];\n      const int p = profit[k - 1];\n      for (int i = 0; i <= n; ++i)\n        for (int j = 0; j <= minProfit; ++j)\n          if (i < g) {\n            dp[k][i][j] = dp[k - 1][i][j];\n          } else {\n            dp[k][i][j] = dp[k - 1][i][j] + dp[k - 1][i - g][max(0, j - p)];\n            dp[k][i][j] %= kMod;\n          }\n    }\n\n    return dp[group.size()][n][minProfit];\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

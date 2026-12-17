@@ -1,0 +1,68 @@
+{
+  "id": 0,
+  "slug": "shortest-completing-word",
+  "title": "Shortest Completing Word",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "String"
+  ],
+  "statementMd": "Given a string `licensePlate` and an array of strings `words`, find the **shortest completing** word in `words`.\n\nA **completing** word is a word that **contains all the letters** in `licensePlate`. **Ignore numbers and spaces** in `licensePlate`, and treat letters as **case insensitive**. If a letter appears more than once in `licensePlate`, then it must appear in the word the same number of times or more.\n\nFor example, if `licensePlate`` = \"aBc 12c\"`, then it contains letters `'a'`, `'b'` (ignoring case), and `'c'` twice. Possible **completing** words are `\"abccdef\"`, `\"caaacab\"`, and `\"cbca\"`.\n\nReturn *the shortest **completing** word in *`words`*.* It is guaranteed an answer exists. If there are multiple shortest **completing** words, return the **first** one that occurs in `words`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** licensePlate = \"1s3 PSt\", words = [\"step\",\"steps\",\"stripe\",\"stepple\"]\n**Output:** \"steps\"\n**Explanation:** licensePlate contains letters 's', 'p', 's' (ignoring case), and 't'.\n\"step\" contains 't' and 'p', but only contains 1 's'.\n\"steps\" contains 't', 'p', and both 's' characters.\n\"stripe\" is missing an 's'.\n\"stepple\" is missing an 's'.\nSince \"steps\" is the only word containing all the letters, that is the answer.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** licensePlate = \"1s3 456\", words = [\"looks\",\"pest\",\"stew\",\"show\"]\n**Output:** \"pest\"\n**Explanation:** licensePlate only contains the letter 's'. All the words contain 's', but among these \"pest\", \"stew\", and \"show\" are shortest. The answer is \"pest\" because it is the word that appears earliest of the 3.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= licensePlate.length <= 7`\n\n- `licensePlate` contains digits, letters (uppercase or lowercase), or space `' '`.\n\n- `1 <= words.length <= 1000`\n\n- `1 <= words[i].length <= 15`\n\n- `words[i]` consists of lower case English letters.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Count only the letters (possibly converted to lowercase) of each word.  If a word is shorter and the count of each letter is at least the count of that letter in the licensePlate, it is the best answer we've seen yet."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def shortestCompletingWord(self, licensePlate: str, words: List[str]) -> str:\n    def isMatch(word: str) -> bool:\n      wordCount = Counter(word)\n      return False if any(wordCount[i] < count[i] for i in string.ascii_letters) else True\n\n    ans = '*' * 16\n    count = defaultdict(int)\n\n    for c in licensePlate:\n      if c.isalpha():\n        count[c.lower()] += 1\n\n    for word in words:\n      if len(word) < len(ans) and isMatch(word):\n        ans = word\n\n    return ans",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public String shortestCompletingWord(String licensePlate, String[] words) {\n    String ans = \"****************\";\n    int[] count = new int[26];\n\n    for (char c : licensePlate.toCharArray())\n      if (Character.isLetter(c))\n        ++count[Character.toLowerCase(c) - 'a'];\n\n    for (final String word : words)\n      if (word.length() < ans.length() && isComplete(count, getCount(word)))\n        ans = word;\n\n    return ans;\n  }\n\n  // Check if c1 is a subset of c2\n  private boolean isComplete(int[] c1, int[] c2) {\n    for (int i = 0; i < 26; ++i)\n      if (c1[i] > c2[i])\n        return false;\n    return true;\n  }\n\n  private int[] getCount(final String word) {\n    int[] count = new int[26];\n    for (final char c : word.toCharArray())\n      ++count[c - 'a'];\n    return count;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  string shortestCompletingWord(string licensePlate, vector<string>& words) {\n    string ans(16, '.');\n    vector<int> count(26);\n\n    for (const char c : licensePlate)\n      if (isalpha(c))\n        ++count[tolower(c) - 'a'];\n\n    for (const string& word : words)\n      if (word.length() < ans.length() && isComplete(count, getCount(word)))\n        ans = word;\n\n    return ans;\n  }\n\n private:\n  // Check if c1 is a subset of c2\n  bool isComplete(const vector<int>& c1, const vector<int> c2) {\n    for (int i = 0; i < 26; ++i)\n      if (c1[i] > c2[i])\n        return false;\n    return true;\n  }\n\n  vector<int> getCount(const string& word) {\n    vector<int> count(26);\n    for (const char c : word)\n      ++count[c - 'a'];\n    return count;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

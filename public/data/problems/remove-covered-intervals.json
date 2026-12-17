@@ -1,0 +1,42 @@
+{
+  "id": 0,
+  "slug": "remove-covered-intervals",
+  "title": "Remove Covered Intervals",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Sorting"
+  ],
+  "statementMd": "Given an array `intervals` where `intervals[i] = [li, ri]` represent the interval `[li, ri)`, remove all intervals that are covered by another interval in the list.\n\nThe interval `[a, b)` is covered by the interval `[c, d)` if and only if `c <= a` and `b <= d`.\n\nReturn *the number of remaining intervals*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** intervals = [[1,4],[3,6],[2,8]]\n**Output:** 2\n**Explanation:** Interval [3,6] is covered by [2,8], therefore it is removed.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** intervals = [[1,4],[2,3]]\n**Output:** 1\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= intervals.length <= 1000`\n\n- `intervals[i].length == 2`\n\n- `0 <= li < ri <= 105`\n\n- All the given intervals are **unique**.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "How to check if an interval is covered by another?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Compare each interval to all others and check if it is covered by any interval."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

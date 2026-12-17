@@ -1,0 +1,194 @@
+{
+  "id": 52,
+  "slug": "maximum-bipartite-matching",
+  "title": "Maximum Bipartite Matching",
+  "difficulty": "Hard",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "arrays",
+    "dataset"
+  ],
+  "statementMd": "Given two sets of items, set A and set B, and a list of allowed pairings between items from set A and set B, determine if it's possible to find a matching such that every item in set A is matched with a unique item in set B. Return 1 if possible, 0 otherwise.",
+  "constraintsMd": "- Each item in setA and setB is a unique integer.\n- 0 <= pairings.length <= 1000\n- 1 <= setB.length <= 100\n- 1 <= setA.length <= 100",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, setA: list, setB: list, pairings: list) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"setA\":[1,2,3],\"setB\":[4,5,6],\"pairings\":[[1,4],[2,5],[3,6]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"setA\":[1],\"setB\":[2,3,4],\"pairings\":[[1,2],[1,3],[1,4]]}",
+      "expectedStdout": "1"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"setA\":[1,2],\"setB\":[3],\"pairings\":[[1,3],[2,3]]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"setA\":[],\"setB\":[1,2],\"pairings\":[]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"setA\":[1,2,3],\"setB\":[4,5],\"pairings\":[[1,4],[2,4],[3,5]]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"setA\":[10],\"setB\":[20],\"pairings\":[[10,20]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"setA\":[1,2,3,4],\"setB\":[5,6,7,8],\"pairings\":[[1,5],[2,6],[3,7],[4,8]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"setA\":[1,2,3,4,5],\"setB\":[6,7,8,9,10],\"pairings\":[[1,6],[2,7],[3,8],[4,9],[5,10]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"setA\":[100],\"setB\":[1],\"pairings\":[[100,1]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"setA\":[1,2,3,4,5],\"setB\":[6,7,8,9,10,11],\"pairings\":[[1,6],[2,7],[3,8],[4,9],[5,10]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"setA\":[1,2],\"setB\":[3],\"pairings\":[[1,3]]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"setA\":[10,20,30],\"setB\":[40,50],\"pairings\":[[10,40],[20,50],[30,40]]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"setA\":[1,2,3],\"setB\":[4,5,6,7,8],\"pairings\":[[1,4],[2,5],[3,6],[1,7],[2,8]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"setA\":[1],\"setB\":[],\"pairings\":[]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"setA\":[1,2,3,4,5],\"setB\":[6,7,8,9,10],\"pairings\":[[1,6],[2,7],[3,8],[1,9],[4,10],[5,6]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"setA\":[0,1,2],\"setB\":[3,4,5],\"pairings\":[[0,3],[1,4],[2,5],[0,4]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 16,
+      "stdin": "{\"setA\":[1,2,3,4],\"setB\":[5,6,7,8,9],\"pairings\":[[1,5],[2,6],[3,7],[4,8]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"setA\":[10,20,30,40,50],\"setB\":[60,70,80],\"pairings\":[[10,60],[20,70],[30,80],[40,60]]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 18,
+      "stdin": "{\"setA\":[1,2,3],\"setB\":[4,5],\"pairings\":[[1,4],[2,5]]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 19,
+      "stdin": "{\"setA\":[1,2,3,4,5,6],\"setB\":[7,8,9,10,11,12],\"pairings\":[[1,7],[2,8],[3,9],[4,10],[5,11],[6,12]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 20,
+      "stdin": "{\"setA\":[1,2,3,4],\"setB\":[5,6,7,8,9,10],\"pairings\":[[1,5],[2,6],[3,7],[4,8],[1,9]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"setA\":[100,200],\"setB\":[300,400,500],\"pairings\":[[100,300],[200,400]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 22,
+      "stdin": "{\"setA\":[1],\"setB\":[2,3,4,5],\"pairings\":[[1,2],[1,3],[1,4],[1,5]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 23,
+      "stdin": "{\"setA\":[10,20],\"setB\":[30,40],\"pairings\":[[10,30],[20,40],[10,40]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 24,
+      "stdin": "{\"setA\":[5,6,7],\"setB\":[8,9,10,11],\"pairings\":[[5,8],[6,9],[7,10],[5,11]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 25,
+      "stdin": "{\"setA\":[1,2],\"setB\":[3,4,5,6,7],\"pairings\":[[1,3],[2,4]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 26,
+      "stdin": "{\"setA\":[10,20],\"setB\":[30,40,50],\"pairings\":[[10,30],[20,40],[10,50]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 27,
+      "stdin": "{\"setA\":[1,2,3],\"setB\":[4,5,6,7],\"pairings\":[[1,4],[2,5],[3,6]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 28,
+      "stdin": "{\"setA\":[0],\"setB\":[1,2,3,4,5,6,7,8,9,10],\"pairings\":[[0,1],[0,2],[0,3],[0,4],[0,5],[0,6],[0,7],[0,8],[0,9],[0,10]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 29,
+      "stdin": "{\"setA\":[1,2,3,4,5],\"setB\":[6,7,8,9,10,11,12,13,14,15,16,17,18,19,20],\"pairings\":[[1,6],[2,7],[3,8],[4,9],[5,10]]}",
+      "expectedStdout": "1"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

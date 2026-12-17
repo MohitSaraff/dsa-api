@@ -1,0 +1,47 @@
+{
+  "id": 961,
+  "slug": "vowels-of-all-substrings",
+  "title": "Vowels of All Substrings",
+  "difficulty": "Medium",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Math",
+    "String",
+    "Dynamic Programming",
+    "Combinatorics"
+  ],
+  "statementMd": "Given a string `word`, return *the **sum of the number of vowels** (*`'a'`, `'e'`*,* `'i'`*,* `'o'`*, and* `'u'`*)* *in every substring of *`word`.\n\nA **substring** is a contiguous (non-empty) sequence of characters within a string.\n\n**Note:** Due to the large constraints, the answer may not fit in a signed 32-bit integer. Please be careful during the calculations.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** word = \"aba\"\n**Output:** 6\n**Explanation:**\nAll possible substrings are: \"a\", \"ab\", \"aba\", \"b\", \"ba\", and \"a\".\n- \"b\" has 0 vowels in it\n- \"a\", \"ab\", \"ba\", and \"a\" have 1 vowel each\n- \"aba\" has 2 vowels in it\nHence, the total sum of vowels = 0 + 1 + 1 + 1 + 1 + 2 = 6.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** word = \"abc\"\n**Output:** 3\n**Explanation:**\nAll possible substrings are: \"a\", \"ab\", \"abc\", \"b\", \"bc\", and \"c\".\n- \"a\", \"ab\", and \"abc\" have 1 vowel each\n- \"b\", \"bc\", and \"c\" have 0 vowels each\nHence, the total sum of vowels = 1 + 1 + 1 + 0 + 0 + 0 = 3.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** word = \"ltcd\"\n**Output:** 0\n**Explanation:** There are no vowels in any substring of \"ltcd\".\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= word.length <= 105`\n\n- `word` consists of lowercase English letters.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Since generating substrings is not an option, can we count the number of substrings a vowel appears in?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "How much does each vowel contribute to the total sum?"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "number-of-substrings-containing-all-three-characters",
+    "total-appeal-of-a-string"
+  ],
+  "hasPythonJudge": false
+}

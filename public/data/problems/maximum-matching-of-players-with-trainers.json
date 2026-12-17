@@ -1,0 +1,53 @@
+{
+  "id": 0,
+  "slug": "maximum-matching-of-players-with-trainers",
+  "title": "Maximum Matching of Players With Trainers",
+  "difficulty": "Medium",
+  "pattern": "two-pointers",
+  "topics": [
+    "Array",
+    "Two Pointers",
+    "Greedy",
+    "Sorting"
+  ],
+  "statementMd": "You are given a **0-indexed** integer array `players`, where `players[i]` represents the **ability** of the `ith` player. You are also given a **0-indexed** integer array `trainers`, where `trainers[j]` represents the **training capacity **of the `jth` trainer.\n\nThe `ith` player can **match** with the `jth` trainer if the player's ability is **less than or equal to** the trainer's training capacity. Additionally, the `ith` player can be matched with at most one trainer, and the `jth` trainer can be matched with at most one player.\n\nReturn *the **maximum** number of matchings between *`players`* and *`trainers`* that satisfy these conditions.*\n\n \n\n**Example 1:**\n\n```\n\n**Input:** players = [4,7,9], trainers = [8,2,5,8]\n**Output:** 2\n**Explanation:**\nOne of the ways we can form two matchings is as follows:\n- players[0] can be matched with trainers[0] since 4 <= 8.\n- players[1] can be matched with trainers[3] since 7 <= 8.\nIt can be proven that 2 is the maximum number of matchings that can be formed.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** players = [1,1,1], trainers = [10]\n**Output:** 1\n**Explanation:**\nThe trainer can be matched with any of the 3 players.\nEach player can only be matched with one trainer, so the maximum answer is 1.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= players.length, trainers.length <= 105`\n\n- `1 <= players[i], trainers[j] <= 109`\n\n \n\n**Note:** This question is the same as  445: Assign Cookies.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Sort both the arrays."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Construct the matching greedily."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "most-profit-assigning-work",
+    "long-pressed-name",
+    "interval-list-intersections",
+    "largest-merge-of-two-strings",
+    "maximum-number-of-tasks-you-can-assign",
+    "successful-pairs-of-spells-and-potions",
+    "the-latest-time-to-catch-a-bus",
+    "maximize-greatness-of-an-array"
+  ],
+  "hasPythonJudge": false
+}

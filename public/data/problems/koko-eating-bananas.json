@@ -1,0 +1,73 @@
+{
+  "id": 0,
+  "slug": "koko-eating-bananas",
+  "title": "Koko Eating Bananas",
+  "difficulty": "Medium",
+  "pattern": "binary-search",
+  "topics": [
+    "Array",
+    "Binary Search"
+  ],
+  "statementMd": "Koko loves to eat bananas. There are `n` piles of bananas, the `ith` pile has `piles[i]` bananas. The guards have gone and will come back in `h` hours.\n\nKoko can decide her bananas-per-hour eating speed of `k`. Each hour, she chooses some pile of bananas and eats `k` bananas from that pile. If the pile has less than `k` bananas, she eats all of them instead and will not eat any more bananas during this hour.\n\nKoko likes to eat slowly but still wants to finish eating all the bananas before the guards return.\n\nReturn *the minimum integer* `k` *such that she can eat all the bananas within* `h` *hours*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** piles = [3,6,7,11], h = 8\n**Output:** 4\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** piles = [30,11,23,4,20], h = 5\n**Output:** 30\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** piles = [30,11,23,4,20], h = 6\n**Output:** 23\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= piles.length <= 104`\n\n- `piles.length <= h <= 109`\n\n- `1 <= piles[i] <= 109`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a binary search to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def minEatingSpeed(self, piles: List[int], h: int) -> int:\n    l = 1\n    r = max(piles)\n\n    # Hours to eat all piles with speed m\n    def eatHours(m: int) -> int:\n      return sum((pile - 1) // m + 1 for pile in piles)\n\n    while l < r:\n      m = (l + r) // 2\n      if eatHours(m) <= h:\n        r = m\n      else:\n        l = m + 1\n\n    return l",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int minEatingSpeed(int[] piles, int h) {\n    int l = 1;\n    int r = Arrays.stream(piles).max().getAsInt();\n\n    while (l < r) {\n      final int m = (l + r) / 2;\n      if (eatHours(piles, m) <= h)\n        r = m;\n      else\n        l = m + 1;\n    }\n\n    return l;\n  }\n\n  // Hours to eat all piles with speed m\n  private int eatHours(int[] piles, int m) {\n    return Arrays.stream(piles).reduce(\n        0, (subtotal, pile) -> subtotal + (pile - 1) / m + 1); // Math.ceil(pile / m)\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int minEatingSpeed(vector<int>& piles, int h) {\n    int l = 1;\n    int r = *max_element(begin(piles), end(piles));\n\n    while (l < r) {\n      const int m = (l + r) / 2;\n      if (eatHours(piles, m) <= h)\n        r = m;\n      else\n        l = m + 1;\n    }\n\n    return l;\n  }\n\n private:\n  // Hours to eat all piles with speed m\n  int eatHours(const vector<int>& piles, int m) {\n    return accumulate(begin(piles), end(piles), 0, [&](int subtotal, int pile) {\n      return subtotal + (pile - 1) / m + 1;  // Ceil(pile / m)\n    });\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "minimize-max-distance-to-gas-station",
+    "maximum-candies-allocated-to-k-children",
+    "minimized-maximum-of-products-distributed-to-any-store",
+    "frog-jump-ii",
+    "minimum-time-to-repair-cars"
+  ],
+  "hasPythonJudge": false
+}

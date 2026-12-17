@@ -1,0 +1,69 @@
+{
+  "id": 0,
+  "slug": "toeplitz-matrix",
+  "title": "Toeplitz Matrix",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Matrix"
+  ],
+  "statementMd": "Given an `m x n` `matrix`, return *`true` if the matrix is Toeplitz. Otherwise, return `false`.*\n\nA matrix is **Toeplitz** if every diagonal from top-left to bottom-right has the same elements.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** matrix = [[1,2,3,4],[5,1,2,3],[9,5,1,2]]\n**Output:** true\n**Explanation:**\nIn the above grid, the diagonals are:\n\"[9]\", \"[5, 5]\", \"[1, 1, 1]\", \"[2, 2, 2]\", \"[3, 3]\", \"[4]\".\nIn each diagonal all elements are the same, so the answer is True.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** matrix = [[1,2],[2,2]]\n**Output:** false\n**Explanation:**\nThe diagonal \"[1, 2]\" has different elements.\n\n```\n\n \n\n**Constraints:**\n\n- `m == matrix.length`\n\n- `n == matrix[i].length`\n\n- `1 <= m, n <= 20`\n\n- `0 <= matrix[i][j] <= 99`\n\n \n\n**Follow up:**\n\n- What if the `matrix` is stored on disk, and the memory is limited such that you can only load at most one row of the matrix into the memory at once?\n\n- What if the `matrix` is so large that you can only load up a partial row into the memory at once?",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Check whether each value is equal to the value of it's top-left neighbor."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def isToeplitzMatrix(self, matrix: List[List[int]]) -> bool:\n    for i in range(len(matrix) - 1):\n      for j in range(len(matrix[0]) - 1):\n        if matrix[i][j] != matrix[i + 1][j + 1]:\n          return False\n\n    return True",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public boolean isToeplitzMatrix(int[][] matrix) {\n    for (int i = 0; i + 1 < matrix.length; ++i)\n      for (int j = 0; j + 1 < matrix[0].length; ++j)\n        if (matrix[i][j] != matrix[i + 1][j + 1])\n          return false;\n    return true;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  bool isToeplitzMatrix(vector<vector<int>>& matrix) {\n    for (int i = 0; i + 1 < matrix.size(); ++i)\n      for (int j = 0; j + 1 < matrix[0].size(); ++j)\n        if (matrix[i][j] != matrix[i + 1][j + 1])\n          return false;\n    return true;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "valid-word-square"
+  ],
+  "hasPythonJudge": false
+}

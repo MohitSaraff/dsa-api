@@ -1,0 +1,69 @@
+{
+  "id": 467,
+  "slug": "red-black-tree-range-query",
+  "title": "Red-Black Tree Range Query",
+  "difficulty": "Hard",
+  "pattern": "trees",
+  "topics": [
+    "dataset",
+    "trees"
+  ],
+  "statementMd": "Given a sequence of integers, implement a Red-Black Tree data structure and perform range queries. You are given an array of integers representing insertion operations into the Red-Black Tree. After all insertions are performed, you will be given a lower bound 'low' and an upper bound 'high'. Your task is to count the number of nodes in the Red-Black Tree whose values fall within the inclusive range [low, high]. Return 1 if the count is greater than 0, otherwise return 0.",
+  "constraintsMd": "- -10^9 <= low <= high <= 10^9\n- -10^9 <= insertions[i] <= 10^9\n- 1 <= insertions.length <= 10^4",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a trees to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, low: int, high: int, insertions: list) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"low\":6,\"high\":13,\"insertions\":[10,5,15,2,7,12,20]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"low\":4,\"high\":6,\"insertions\":[3,1,4,1,5,9,2,6,5,3,5]}",
+      "expectedStdout": "1"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"low\":6,\"high\":7,\"insertions\":[1,2,3,4,5]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"low\":5,\"high\":5,\"insertions\":[5,5,5,5,5]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"low\":76,\"high\":124,\"insertions\":[100,50,150,25,75,125,175]}",
+      "expectedStdout": "0"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

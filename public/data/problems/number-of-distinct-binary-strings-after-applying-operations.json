@@ -1,0 +1,44 @@
+{
+  "id": 0,
+  "slug": "number-of-distinct-binary-strings-after-applying-operations",
+  "title": "Number of Distinct Binary Strings After Applying Operations",
+  "difficulty": "Medium",
+  "pattern": "math-geometry",
+  "topics": [
+    "Math",
+    "String"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Notice that any string of the same length as s will always have the same answer, so only the length of the string matters."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "For each substring of size k, you can decide whether to flip or not. Every string s resulting from this process will be unique."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "How do you find the number of possible combinations?"
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "minimum-number-of-k-consecutive-bit-flips"
+  ],
+  "hasPythonJudge": false
+}

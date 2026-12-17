@@ -1,0 +1,47 @@
+{
+  "id": 965,
+  "slug": "number-of-smooth-descent-periods-of-a-stock",
+  "title": "Number of Smooth Descent Periods of a Stock",
+  "difficulty": "Medium",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Math",
+    "Dynamic Programming"
+  ],
+  "statementMd": "You are given an integer array `prices` representing the daily price history of a stock, where `prices[i]` is the stock price on the `ith` day.\n\nA **smooth descent period** of a stock consists of **one or more contiguous** days such that the price on each day is **lower** than the price on the **preceding day** by **exactly** `1`. The first day of the period is exempted from this rule.\n\nReturn *the number of **smooth descent periods***.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** prices = [3,2,1,4]\n**Output:** 7\n**Explanation:** There are 7 smooth descent periods:\n[3], [2], [1], [4], [3,2], [2,1], and [3,2,1]\nNote that a period with one day is a smooth descent period by the definition.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** prices = [8,6,7,7]\n**Output:** 4\n**Explanation:** There are 4 smooth descent periods: [8], [6], [7], and [7]\nNote that [8,6] is not a smooth descent period as 8 - 6 &ne; 1.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** prices = [1]\n**Output:** 1\n**Explanation:** There is 1 smooth descent period: [1]\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= prices.length <= 105`\n\n- `1 <= prices[i] <= 105`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Any array is a series of adjacent longest possible smooth descent periods. For example, [5,3,2,1,7,6] is [5] + [3,2,1] + [7,6]."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Think of a 2-pointer approach to traverse the array and find each longest possible period."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Suppose you found the longest possible period with a length of k. How many periods are within that period? How can you count them quickly? Think of the formula to calculate the sum of 1, 2, 3, ..., k."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "subarray-product-less-than-k",
+    "number-of-valid-subarrays",
+    "number-of-zero-filled-subarrays"
+  ],
+  "hasPythonJudge": false
+}

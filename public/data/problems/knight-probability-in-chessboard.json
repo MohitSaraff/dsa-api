@@ -1,0 +1,96 @@
+{
+  "id": 721,
+  "slug": "knight-probability-in-chessboard",
+  "title": "Knight Probability in Chessboard",
+  "difficulty": "Medium",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Dynamic Programming"
+  ],
+  "statementMd": "On an `n x n` chessboard, a knight starts at the cell `(row, column)` and attempts to make exactly `k` moves. The rows and columns are **0-indexed**, so the top-left cell is `(0, 0)`, and the bottom-right cell is `(n - 1, n - 1)`.\n\nA chess knight has eight possible moves it can make, as illustrated below. Each move is two cells in a cardinal direction, then one cell in an orthogonal direction.\n\nEach time the knight is to move, it chooses one of eight possible moves uniformly at random (even if the piece would go off the chessboard) and moves there.\n\nThe knight continues moving until it has made exactly `k` moves or has moved off the chessboard.\n\nReturn *the probability that the knight remains on the board after it has stopped moving*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** n = 3, k = 2, row = 0, column = 0\n**Output:** 0.06250\n**Explanation:** There are two moves (to (1,2), (2,1)) that will keep the knight on the board.\nFrom each of those positions, there are also two moves that will keep the knight on the board.\nThe total probability the knight stays on the board is 0.0625.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** n = 1, k = 0, row = 0, column = 0\n**Output:** 1.00000\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= n <= 25`\n\n- `0 <= k <= 100`\n\n- `0 <= row, column <= n - 1`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a dynamic programming to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n  def knightProbability(self, N: int, K: int, r: int, c: int) -> float:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"arr\":[1,2,3,4]}",
+      "expectedStdout": "2"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"arr\":[1,1,1,1]}",
+      "expectedStdout": "0"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"arr\":[10,20,30,40,50]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"arr\":[1,2,3,4,5,6]}",
+      "expectedStdout": "6"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"arr\":[5,5,5,5,5,5,5,5]}",
+      "expectedStdout": "0"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def knightProbability(self, N: int, K: int, r: int, c: int) -> float:\n    dirs = [(1, 2), (2, 1), (2, -1), (1, -2),\n            (-1, -2), (-2, -1), (-2, 1), (-1, 2)]\n\n    # dp[i][j] := probability to stand on (i, j)\n    dp = [[0] * N for _ in range(N)]\n    dp[r][c] = 1\n\n    for _ in range(K):\n      newDp = [[0] * N for _ in range(N)]\n      for i in range(N):\n        for j in range(N):\n          for dx, dy in dirs:\n            x = i + dx\n            y = j + dy\n            if 0 <= x < N and 0 <= y < N:\n              newDp[i][j] += dp[x][y]\n      dp = newDp\n\n    return sum(map(sum, dp)) / 8**K",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public double knightProbability(int N, int K, int r, int c) {\n    final double kProb = 0.125;\n    final int[][] dirs = {{-2, 1}, {-1, 2}, {1, 2}, {2, 1}, {2, -1}, {1, -2}, {-1, -2}, {-2, -1}};\n\n    // dp[i][j] := probability to stand on (i, j)\n    double[][] dp = new double[N][N];\n    dp[r][c] = 1.0;\n\n    for (int k = 0; k < K; ++k) {\n      double[][] newDp = new double[N][N];\n      for (int i = 0; i < N; ++i)\n        for (int j = 0; j < N; ++j)\n          if (dp[i][j] > 0.0) {\n            for (int[] dir : dirs) {\n              final int x = i + dir[0];\n              final int y = j + dir[1];\n              if (x < 0 || x >= N || y < 0 || y >= N)\n                continue;\n              newDp[x][y] += dp[i][j] * kProb;\n            }\n          }\n      dp = newDp;\n    }\n\n    double ans = 0.0;\n\n    for (double[] row : dp)\n      ans += Arrays.stream(row).sum();\n\n    return ans;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  double knightProbability(int N, int K, int r, int c) {\n    constexpr double kProb = 0.125;\n    const vector<pair<int, int>> dirs{{-2, 1}, {-1, 2}, {1, 2},   {2, 1},\n                                      {2, -1}, {1, -2}, {-1, -2}, {-2, -1}};\n\n    // dp[i][j] := probability to stand on (i, j)\n    vector<vector<double>> dp(N, vector<double>(N));\n    dp[r][c] = 1.0;\n\n    for (int k = 0; k < K; ++k) {\n      vector<vector<double>> newDp(N, vector<double>(N));\n      for (int i = 0; i < N; ++i)\n        for (int j = 0; j < N; ++j)\n          if (dp[i][j] > 0.0) {\n            for (const auto& [dx, dy] : dirs) {\n              const int x = i + dx;\n              const int y = j + dy;\n              if (x < 0 || x >= N || y < 0 || y >= N)\n                continue;\n              newDp[x][y] += dp[i][j] * kProb;\n            }\n          }\n      dp = move(newDp);\n    }\n\n    return accumulate(begin(dp), end(dp), 0.0,\n                      [](double s, vector<double>& row) {\n      return s + accumulate(begin(row), end(row), 0.0);\n    });\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "out-of-boundary-paths",
+    "maximum-number-of-moves-to-kill-all-pawns"
+  ],
+  "hasPythonJudge": false
+}

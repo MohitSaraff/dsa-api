@@ -1,0 +1,90 @@
+{
+  "id": 728,
+  "slug": "minimum-window-subsequence",
+  "title": "Minimum Window Subsequence",
+  "difficulty": "Hard",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "String",
+    "Dynamic Programming",
+    "Sliding Window"
+  ],
+  "statementMd": "Given a sorted array of integers and a target value, find the largest index `k` such that the element at index `k` is less than or equal to the target value. If no such index exists, return -1. The array is 0-indexed and may contain duplicate elements. Your task is to write a function that efficiently finds the floor in the sorted array.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Let dp[j][e] = s be the largest index for which S[s:e+1] has T[:j] as a substring."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a dynamic programming to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"arr\":[1,2,3,4,5],\"target\":3}",
+      "expectedStdout": "2"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"arr\":[1,2,3,4,5],\"target\":6}",
+      "expectedStdout": "4"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"arr\":[1,1,1,1,1],\"target\":0}",
+      "expectedStdout": "-1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"arr\":[1,2,3,4,5],\"target\":1}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"arr\":[],\"target\":5}",
+      "expectedStdout": "-1"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public String minWindow(String S, String T) {\n    final int m = T.length();\n    final int n = S.length();\n    // dp[i][j] := start index (1-indexed) of\n    // The minimum window of T[0..i] and S[0..j)\n    int[][] dp = new int[m + 1][n + 1];\n\n    // Fill in placeholder values\n    for (int j = 0; j <= n; ++j)\n      dp[0][j] = j + 1;\n\n    for (int i = 1; i <= m; ++i)\n      for (int j = 1; j <= n; ++j)\n        if (T.charAt(i - 1) == S.charAt(j - 1))\n          dp[i][j] = dp[i - 1][j - 1];\n        else\n          dp[i][j] = dp[i][j - 1];\n\n    int bestLeft = 0;\n    int minLength = Integer.MAX_VALUE;\n\n    for (int j = 1; j <= n; ++j)\n      if (dp[m][j] > 0 && j - dp[m][j] + 1 < minLength) {\n        bestLeft = dp[m][j] - 1;\n        minLength = j - dp[m][j] + 1;\n      }\n\n    return minLength == Integer.MAX_VALUE ? \"\" : S.substring(bestLeft, bestLeft + minLength);\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  string minWindow(string S, string T) {\n    const int m = T.length();\n    const int n = S.length();\n    // dp[i][j] := start index (1-indexed) of\n    // The minimum window of T[0..i] and S[0..j)\n    vector<vector<int>> dp(m + 1, vector<int>(n + 1));\n\n    // Fill in placeholder values\n    for (int j = 0; j <= n; ++j)\n      dp[0][j] = j + 1;\n\n    for (int i = 1; i <= m; ++i)\n      for (int j = 1; j <= n; ++j)\n        if (T[i - 1] == S[j - 1])\n          dp[i][j] = dp[i - 1][j - 1];\n        else\n          dp[i][j] = dp[i][j - 1];\n\n    int bestLeft = 0;\n    int minLength = INT_MAX;\n\n    for (int j = 1; j <= n; ++j)\n      if (dp[m][j] > 0 && j - dp[m][j] + 1 < minLength) {\n        bestLeft = dp[m][j] - 1;\n        minLength = j - dp[m][j] + 1;\n      }\n\n    return minLength == INT_MAX ? \"\" : S.substr(bestLeft, minLength);\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "minimum-window-substring",
+    "longest-continuous-increasing-subsequence"
+  ],
+  "hasPythonJudge": false
+}

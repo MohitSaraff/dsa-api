@@ -1,0 +1,45 @@
+{
+  "id": 0,
+  "slug": "find-the-k-or-of-an-array",
+  "title": "Find the K-or of an Array",
+  "difficulty": "Easy",
+  "pattern": "bit-manipulation",
+  "topics": [
+    "Array",
+    "Bit Manipulation"
+  ],
+  "statementMd": "You are given an integer array `nums`, and an integer `k`. Let's introduce **K-or** operation by extending the standard bitwise OR. In K-or, a bit position in the result is set to `1` if at least `k` numbers in `nums` have a `1` in that position.\n\nReturn *the K-or of* `nums`.\n\n \n\n**Example 1: **\n\n**Input:** nums = [7,12,9,8,9,15], k = 4\n\n**Output:** 9\n\n**Explanation: **\n\nRepresent numbers in binary:\n\n\t\t\t**Number**\n\t\t\tBit 3\n\t\t\tBit 2\n\t\t\tBit 1\n\t\t\tBit 0\n\n\t\t\t**7**\n\t\t\t0\n\t\t\t1\n\t\t\t1\n\t\t\t1\n\n\t\t\t**12**\n\t\t\t1\n\t\t\t1\n\t\t\t0\n\t\t\t0\n\n\t\t\t**9**\n\t\t\t1\n\t\t\t0\n\t\t\t0\n\t\t\t1\n\n\t\t\t**8**\n\t\t\t1\n\t\t\t0\n\t\t\t0\n\t\t\t0\n\n\t\t\t**9**\n\t\t\t1\n\t\t\t0\n\t\t\t0\n\t\t\t1\n\n\t\t\t**15**\n\t\t\t1\n\t\t\t1\n\t\t\t1\n\t\t\t1\n\n\t\t\t**Result = 9**\n\t\t\t1\n\t\t\t0\n\t\t\t0\n\t\t\t1\n\nBit 0 is set in 7, 9, 9, and 15. Bit 3 is set in 12, 9, 8, 9, and 15.\n\nOnly bits 0 and 3 qualify. The result is `(1001)2 = 9`.\n\n**Example 2: **\n\n**Input:** nums = [2,12,1,11,4,5], k = 6\n\n**Output:** 0\n\n**Explanation: **No bit appears as 1 in all six array numbers, as required for K-or with `k = 6`. Thus, the result is 0.\n\n**Example 3: **\n\n**Input:** nums = [10,8,5,9,11,6,8], k = 1\n\n**Output:** 15\n\n**Explanation: ** Since `k == 1`, the 1-or of the array is equal to the bitwise OR of all its elements. Hence, the answer is `10 OR 8 OR 5 OR 9 OR 11 OR 6 OR 8 = 15`.\n\n \n\n**Constraints:**\n\n- `1 <= nums.length <= 50`\n\n- `0 <= nums[i] < 231`\n\n- `1 <= k <= nums.length`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Fix a `bit` from the range `[0, 31]`, then count the number of elements of `nums` that have `bit` set in them."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "`bit` is set in integer `x` if and only if `2bit AND x == 2bit`, where `AND` is the bitwise `AND` operation."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "counting-bits",
+    "sum-of-values-at-indices-with-k-set-bits"
+  ],
+  "hasPythonJudge": false
+}

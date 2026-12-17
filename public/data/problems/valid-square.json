@@ -1,0 +1,67 @@
+{
+  "id": 0,
+  "slug": "valid-square",
+  "title": "Valid Square",
+  "difficulty": "Medium",
+  "pattern": "math-geometry",
+  "topics": [
+    "Math",
+    "Geometry"
+  ],
+  "statementMd": "Given the coordinates of four points in 2D space `p1`, `p2`, `p3` and `p4`, return `true` *if the four points construct a square*.\n\nThe coordinate of a point `pi` is represented as `[xi, yi]`. The input is **not** given in any order.\n\nA **valid square** has four equal sides with positive length and four equal angles (90-degree angles).\n\n \n\n**Example 1:**\n\n```\n\n**Input:** p1 = [0,0], p2 = [1,1], p3 = [1,0], p4 = [0,1]\n**Output:** true\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** p1 = [0,0], p2 = [1,1], p3 = [1,0], p4 = [0,12]\n**Output:** false\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** p1 = [1,0], p2 = [-1,0], p3 = [0,1], p4 = [0,-1]\n**Output:** true\n\n```\n\n \n\n**Constraints:**\n\n- `p1.length == p2.length == p3.length == p4.length == 2`\n\n- `-104 <= xi, yi <= 104`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a math geometry to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def validSquare(self, p1: List[int], p2: List[int], p3: List[int], p4: List[int]) -> bool:\n    def dist(p1: List[int], p2: List[int]) -> int:\n      return (p1[0] - p2[0])**2 + (p1[1] - p2[1])**2\n\n    distSet = set([dist(*pair)\n                   for pair in list(itertools.combinations([p1, p2, p3, p4], 2))])\n\n    return 0 not in distSet and len(distSet) == 2",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public boolean validSquare(int[] p1, int[] p2, int[] p3, int[] p4) {\n    Set<Integer> distSet = new HashSet<>();\n    int[][] points = {p1, p2, p3, p4};\n\n    for (int i = 0; i < 4; ++i)\n      for (int j = i + 1; j < 4; ++j)\n        distSet.add(dist(points[i], points[j]));\n\n    return !distSet.contains(0) && distSet.size() == 2;\n  }\n\n  private int dist(int[] p1, int[] p2) {\n    return (p1[0] - p2[0]) * (p1[0] - p2[0]) + (p1[1] - p2[1]) * (p1[1] - p2[1]);\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  bool validSquare(vector<int>& p1, vector<int>& p2,\n                   vector<int>& p3, vector<int>& p4) {\n    unordered_set<int> distSet;\n    vector<vector<int>> points{p1, p2, p3, p4};\n\n    for (int i = 0; i < 4; ++i)\n      for (int j = i + 1; j < 4; ++j)\n        distSet.insert(dist(points[i], points[j]));\n\n    return !distSet.count(0) && distSet.size() == 2;\n  }\n\n private:\n  int dist(vector<int>& p1, vector<int>& p2) {\n    return (p1[0] - p2[0]) * (p1[0] - p2[0]) +\n           (p1[1] - p2[1]) * (p1[1] - p2[1]);\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

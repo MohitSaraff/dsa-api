@@ -1,0 +1,231 @@
+{
+  "id": 173,
+  "slug": "climbing-stairs",
+  "title": "Climbing Stairs",
+  "difficulty": "Medium",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Math",
+    "Dynamic Programming",
+    "Memoization"
+  ],
+  "statementMd": "You are climbing a staircase. It takes n steps to reach the top. Each time you can either climb 1 or 2 steps. How many distinct ways can you climb to the top? Return the number of distinct ways modulo 1000000007.",
+  "constraintsMd": "- 1 <= n <= 45",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "To reach nth step, what could have been your previous steps? (Think about the step sizes)"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a dynamic programming to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n  def climbStairs(self, n: int) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"n\":1}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"n\":45}",
+      "expectedStdout": "836311896"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"n\":20}",
+      "expectedStdout": "10946"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"n\":4}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"n\":10}",
+      "expectedStdout": "89"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"n\":3}",
+      "expectedStdout": "3"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"n\":15}",
+      "expectedStdout": "987"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"n\":30}",
+      "expectedStdout": "1346269"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"n\":2}",
+      "expectedStdout": "2"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"n\":5}",
+      "expectedStdout": "8"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"n\":8}",
+      "expectedStdout": "34"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"n\":12}",
+      "expectedStdout": "233"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"n\":18}",
+      "expectedStdout": "4181"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"n\":22}",
+      "expectedStdout": "28657"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"n\":28}",
+      "expectedStdout": "514229"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"n\":40}",
+      "expectedStdout": "165580141"
+    },
+    {
+      "order": 16,
+      "stdin": "{\"n\":6}",
+      "expectedStdout": "13"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"n\":9}",
+      "expectedStdout": "55"
+    },
+    {
+      "order": 18,
+      "stdin": "{\"n\":11}",
+      "expectedStdout": "144"
+    },
+    {
+      "order": 19,
+      "stdin": "{\"n\":7}",
+      "expectedStdout": "21"
+    },
+    {
+      "order": 20,
+      "stdin": "{\"n\":14}",
+      "expectedStdout": "610"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"n\":16}",
+      "expectedStdout": "1597"
+    },
+    {
+      "order": 22,
+      "stdin": "{\"n\":25}",
+      "expectedStdout": "121393"
+    },
+    {
+      "order": 23,
+      "stdin": "{\"n\":38}",
+      "expectedStdout": "63245986"
+    },
+    {
+      "order": 24,
+      "stdin": "{\"n\":13}",
+      "expectedStdout": "377"
+    },
+    {
+      "order": 25,
+      "stdin": "{\"n\":24}",
+      "expectedStdout": "75025"
+    },
+    {
+      "order": 26,
+      "stdin": "{\"n\":31}",
+      "expectedStdout": "2178309"
+    },
+    {
+      "order": 27,
+      "stdin": "{\"n\":36}",
+      "expectedStdout": "24157817"
+    },
+    {
+      "order": 28,
+      "stdin": "{\"n\":42}",
+      "expectedStdout": "433494437"
+    },
+    {
+      "order": 29,
+      "stdin": "{\"n\":26}",
+      "expectedStdout": "196418"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def climbStairs(self, n: int) -> int:\n    # dp[i] := # Of distinct ways to climb to i-th stair\n    dp = [1, 1] + [0] * (n - 1)\n\n    for i in range(2, n + 1):\n      dp[i] = dp[i - 1] + dp[i - 2]\n\n    return dp[n]",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int climbStairs(int n) {\n    // dp[i] := # of distinct ways to climb to i-th stair\n    int[] dp = new int[n + 1];\n    dp[0] = 1;\n    dp[1] = 1;\n\n    for (int i = 2; i <= n; ++i)\n      dp[i] = dp[i - 1] + dp[i - 2];\n\n    return dp[n];\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int climbStairs(int n) {\n    // dp[i] := # of distinct ways to climb to i-th stair\n    vector<int> dp(n + 1);\n    dp[0] = 1;\n    dp[1] = 1;\n\n    for (int i = 2; i <= n; ++i)\n      dp[i] = dp[i - 1] + dp[i - 2];\n\n    return dp[n];\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "min-cost-climbing-stairs",
+    "fibonacci-number",
+    "n-th-tribonacci-number",
+    "minimum-rounds-to-complete-all-tasks",
+    "count-number-of-ways-to-place-houses",
+    "number-of-ways-to-reach-a-position-after-exactly-k-steps",
+    "count-ways-to-build-good-strings",
+    "frog-jump-ii",
+    "find-number-of-ways-to-reach-the-k-th-stair",
+    "the-number-of-ways-to-make-the-sum"
+  ],
+  "hasPythonJudge": false
+}

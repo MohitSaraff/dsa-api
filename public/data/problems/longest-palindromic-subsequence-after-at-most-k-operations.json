@@ -1,0 +1,42 @@
+{
+  "id": 1189,
+  "slug": "longest-palindromic-subsequence-after-at-most-k-operations",
+  "title": "Longest Palindromic Subsequence After at Most K Operations",
+  "difficulty": "Medium",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "String",
+    "Dynamic Programming"
+  ],
+  "statementMd": "You are given a string `s` and an integer `k`.\n\nIn one operation, you can replace the character at any position with the next or previous letter in the alphabet (wrapping around so that `'a'` is after `'z'`). For example, replacing `'a'` with the next letter results in `'b'`, and replacing `'a'` with the previous letter results in `'z'`. Similarly, replacing `'z'` with the next letter results in `'a'`, and replacing `'z'` with the previous letter results in `'y'`.\n\nReturn the length of the **longest palindromic subsequence** of `s` that can be obtained after performing **at most** `k` operations.\n\n \n\n**Example 1:**\n\n**Input:** s = \"abced\", k = 2\n\n**Output:** 3\n\n**Explanation:**\n\n- Replace `s[1]` with the next letter, and `s` becomes `\"acced\"`.\n\n- Replace `s[4]` with the previous letter, and `s` becomes `\"accec\"`.\n\nThe subsequence `\"ccc\"` forms a palindrome of length 3, which is the maximum.\n\n**Example 2:**\n\n**Input:** s = \"aaazzz\", k = 4\n\n**Output:** 6\n\n**Explanation:**\n\n- Replace `s[0]` with the previous letter, and `s` becomes `\"zaazzz\"`.\n\n- Replace `s[4]` with the next letter, and `s` becomes `\"zaazaz\"`.\n\n- Replace `s[3]` with the next letter, and `s` becomes `\"zaaaaz\"`.\n\nThe entire string forms a palindrome of length 6.\n\n \n\n**Constraints:**\n\n- `1 <= s.length <= 200`\n\n- `1 <= k <= 200`\n\n- `s` consists of only lowercase English letters.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Use dynamic programming."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "`dp[i][j][k]` is the length of the longest palindromic subsequence in substring `[i..j]` with cost at most `k`."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "`dp[i][j][k] = max(dp[i + 1][j][k], dp[i][j - 1][k], dp[i + 1][j - 1][k - dist(s[i], s[j])] + 2)`, where `dist(x, y)` is the minimum cyclic distance between `x` and `y`."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

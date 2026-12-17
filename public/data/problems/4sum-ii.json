@@ -1,0 +1,69 @@
+{
+  "id": 0,
+  "slug": "4sum-ii",
+  "title": "4Sum II",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Hash Table"
+  ],
+  "statementMd": "Given four integer arrays `nums1`, `nums2`, `nums3`, and `nums4` all of length `n`, return the number of tuples `(i, j, k, l)` such that:\n\n- `0 <= i, j, k, l < n`\n\n- `nums1[i] + nums2[j] + nums3[k] + nums4[l] == 0`\n\n \n\n**Example 1:**\n\n```\n\n**Input:** nums1 = [1,2], nums2 = [-2,-1], nums3 = [-1,2], nums4 = [0,2]\n**Output:** 2\n**Explanation:**\nThe two tuples are:\n1. (0, 0, 0, 1) -> nums1[0] + nums2[0] + nums3[0] + nums4[1] = 1 + (-2) + (-1) + 2 = 0\n2. (1, 1, 0, 0) -> nums1[1] + nums2[1] + nums3[0] + nums4[0] = 2 + (-1) + (-1) + 0 = 0\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** nums1 = [0], nums2 = [0], nums3 = [0], nums4 = [0]\n**Output:** 1\n\n```\n\n \n\n**Constraints:**\n\n- `n == nums1.length`\n\n- `n == nums2.length`\n\n- `n == nums3.length`\n\n- `n == nums4.length`\n\n- `1 <= n <= 200`\n\n- `-228 <= nums1[i], nums2[i], nums3[i], nums4[i] <= 228`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def fourSumCount(self, A: List[int], B: List[int], C: List[int], D: List[int]) -> int:\n    count = Counter(a + b for a in A for b in B)\n\n    return sum(count[-c - d] for c in C for d in D)",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int fourSumCount(int[] A, int[] B, int[] C, int[] D) {\n    int ans = 0;\n    Map<Integer, Integer> count = new HashMap<>();\n\n    for (final int a : A)\n      for (final int b : B)\n        count.put(a + b, count.getOrDefault(a + b, 0) + 1);\n\n    for (final int c : C)\n      for (final int d : D)\n        if (count.containsKey(-c - d))\n          ans += count.get(-c - d);\n\n    return ans;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int fourSumCount(vector<int>& A, vector<int>& B,\n                   vector<int>& C, vector<int>& D) {\n    int ans = 0;\n    unordered_map<int, int> count;\n\n    for (const int a : A)\n      for (const int b : B)\n        ++count[a + b];\n\n    for (const int c : C)\n      for (const int d : D)\n        if (count.count(-c - d))\n          ans += count[-c - d];\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "4sum"
+  ],
+  "hasPythonJudge": false
+}

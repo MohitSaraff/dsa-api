@@ -1,0 +1,46 @@
+{
+  "id": 0,
+  "slug": "minimize-hamming-distance-after-swap-operations",
+  "title": "Minimize Hamming Distance After Swap Operations",
+  "difficulty": "Medium",
+  "pattern": "graphs",
+  "topics": [
+    "Array",
+    "Depth-First Search",
+    "Union Find"
+  ],
+  "statementMd": "You are given two integer arrays, `source` and `target`, both of length `n`. You are also given an array `allowedSwaps` where each `allowedSwaps[i] = [ai, bi]` indicates that you are allowed to swap the elements at index `ai` and index `bi` **(0-indexed)** of array `source`. Note that you can swap elements at a specific pair of indices **multiple** times and in **any** order.\n\nThe **Hamming distance** of two arrays of the same length, `source` and `target`, is the number of positions where the elements are different. Formally, it is the number of indices `i` for `0 <= i <= n-1` where `source[i] != target[i]` **(0-indexed)**.\n\nReturn *the **minimum Hamming distance** of *`source`* and *`target`* after performing **any** amount of swap operations on array *`source`*.*\n\n \n\n**Example 1:**\n\n```\n\n**Input:** source = [1,2,3,4], target = [2,1,4,5], allowedSwaps = [[0,1],[2,3]]\n**Output:** 1\n**Explanation:** source can be transformed the following way:\n- Swap indices 0 and 1: source = [2,1,3,4]\n- Swap indices 2 and 3: source = [2,1,4,3]\nThe Hamming distance of source and target is 1 as they differ in 1 position: index 3.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** source = [1,2,3,4], target = [1,3,2,4], allowedSwaps = []\n**Output:** 2\n**Explanation:** There are no allowed swaps.\nThe Hamming distance of source and target is 2 as they differ in 2 positions: index 1 and index 2.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** source = [5,1,2,4,3], target = [1,5,4,2,3], allowedSwaps = [[0,4],[4,2],[1,3],[1,4]]\n**Output:** 0\n\n```\n\n \n\n**Constraints:**\n\n- `n == source.length == target.length`\n\n- `1 <= n <= 105`\n\n- `1 <= source[i], target[i] <= 105`\n\n- `0 <= allowedSwaps.length <= 105`\n\n- `allowedSwaps[i].length == 2`\n\n- `0 <= ai, bi <= n - 1`\n\n- `ai != bi`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "The source array can be imagined as a graph where each index is a node and each allowedSwaps[i] is an edge."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Nodes within the same component can be freely swapped with each other."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "For each component, find the number of common elements. The elements that are not in common will contribute to the total Hamming distance."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "smallest-string-with-swaps",
+    "make-lexicographically-smallest-array-by-swapping-elements"
+  ],
+  "hasPythonJudge": false
+}

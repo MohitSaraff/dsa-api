@@ -1,0 +1,42 @@
+{
+  "id": 0,
+  "slug": "maximum-69-number",
+  "title": "Maximum 69 Number",
+  "difficulty": "Easy",
+  "pattern": "greedy",
+  "topics": [
+    "Math",
+    "Greedy"
+  ],
+  "statementMd": "You are given a positive integer `num` consisting only of digits `6` and `9`.\n\nReturn *the maximum number you can get by changing **at most** one digit (*`6`* becomes *`9`*, and *`9`* becomes *`6`*)*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** num = 9669\n**Output:** 9969\n**Explanation:**\nChanging the first digit results in 6669.\nChanging the second digit results in 9969.\nChanging the third digit results in 9699.\nChanging the fourth digit results in 9666.\nThe maximum number is 9969.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** num = 9996\n**Output:** 9999\n**Explanation:** Changing the last digit 6 to 9 results in the maximum number.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** num = 9999\n**Output:** 9999\n**Explanation:** It is better not to apply any change.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= num <= 104`\n\n- `num` consists of only `6` and `9` digits.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Convert the number in an array of its digits."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Brute force on every digit to get the maximum number."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

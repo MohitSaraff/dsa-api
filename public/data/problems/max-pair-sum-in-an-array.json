@@ -1,0 +1,42 @@
+{
+  "id": 0,
+  "slug": "max-pair-sum-in-an-array",
+  "title": "Max Pair Sum in an Array",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Hash Table"
+  ],
+  "statementMd": "You are given an integer array `nums`. You have to find the **maximum** sum of a pair of numbers from `nums` such that the **largest digit **in both numbers is equal.\n\nFor example, 2373 is made up of three distinct digits: 2, 3, and 7, where 7 is the largest among them.\n\nReturn the **maximum** sum or -1 if no such pair exists.\n\n \n\n**Example 1:**\n\n**Input:** nums = [112,131,411]\n\n**Output:** -1\n\n**Explanation:**\n\nEach numbers largest digit in order is [2,3,4].\n\n**Example 2:**\n\n**Input:** nums = [2536,1613,3366,162]\n\n**Output:** 5902\n\n**Explanation:**\n\nAll the numbers have 6 as their largest digit, so the answer is 2536 + 3366 = 5902.\n\n**Example 3:**\n\n**Input:** nums = [51,71,17,24,42]\n\n**Output:** 88\n\n**Explanation:**\n\nEach number's largest digit in order is [5,7,7,4,4].\n\nSo we have only two possible pairs, 71 + 17 = 88 and 24 + 42 = 66.\n\n \n\n**Constraints:**\n\n- `2 <= nums.length <= 100`\n\n- `1 <= nums[i] <= 104`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Find the largest and second largest element with maximum digits equal to x where 1<=x<=9."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

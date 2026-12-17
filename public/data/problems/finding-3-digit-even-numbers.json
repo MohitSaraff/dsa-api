@@ -1,0 +1,46 @@
+{
+  "id": 0,
+  "slug": "finding-3-digit-even-numbers",
+  "title": "Finding 3-Digit Even Numbers",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "Sorting",
+    "Enumeration"
+  ],
+  "statementMd": "You are given an integer array `digits`, where each element is a digit. The array may contain duplicates.\n\nYou need to find **all** the **unique** integers that follow the given requirements:\n\n- The integer consists of the **concatenation** of **three** elements from `digits` in **any** arbitrary order.\n\n- The integer does not have **leading zeros**.\n\n- The integer is **even**.\n\nFor example, if the given `digits` were `[1, 2, 3]`, integers `132` and `312` follow the requirements.\n\nReturn *a **sorted** array of the unique integers.*\n\n \n\n**Example 1:**\n\n```\n\n**Input:** digits = [2,1,3,0]\n**Output:** [102,120,130,132,210,230,302,310,312,320]\n**Explanation:** All the possible integers that follow the requirements are in the output array.\nNotice that there are no **odd** integers or integers with **leading zeros**.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** digits = [2,2,8,8,2]\n**Output:** [222,228,282,288,822,828,882]\n**Explanation:** The same digit can be used as many times as it appears in digits.\nIn this example, the digit 8 is used twice each time in 288, 828, and 882.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** digits = [3,7,5]\n**Output:** []\n**Explanation:** No **even** integers can be formed using the given digits.\n\n```\n\n \n\n**Constraints:**\n\n- `3 <= digits.length <= 100`\n\n- `0 <= digits[i] <= 9`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "The range of possible answers includes all even numbers between 100 and 999 inclusive. Could you check each possible answer to see if it could be formed from the digits in the array?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "find-numbers-with-even-number-of-digits"
+  ],
+  "hasPythonJudge": false
+}

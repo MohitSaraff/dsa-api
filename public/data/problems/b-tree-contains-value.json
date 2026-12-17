@@ -1,0 +1,84 @@
+{
+  "id": 410,
+  "slug": "b-tree-contains-value",
+  "title": "B-Tree Contains Value",
+  "difficulty": "Medium",
+  "pattern": "trees",
+  "topics": [
+    "dataset",
+    "trees"
+  ],
+  "statementMd": "Given a B-Tree represented as a nested dictionary and a target value, determine if the value exists within the B-Tree. Return 1 if the value exists, otherwise return 0. Assume the B-Tree node structure is {'value': int, 'children': list of B-Tree nodes}. If a node has no children, the 'children' list will be empty.",
+  "constraintsMd": "- Node values are integers.\n- The B-Tree will always be valid.",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a trees to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, btree: dict, target: int) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"btree\":{\"value\":5,\"children\":[]},\"target\":5}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"btree\":{\"value\":10,\"children\":[{\"value\":5,\"children\":[]},{\"value\":15,\"children\":[]}]},\"target\":15}",
+      "expectedStdout": "1"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"btree\":{\"value\":20,\"children\":[{\"value\":10,\"children\":[]},{\"value\":30,\"children\":[]}]},\"target\":25}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"btree\":{\"value\":20,\"children\":[{\"value\":10,\"children\":[{\"value\":5,\"children\":[]}]},{\"value\":30,\"children\":[]}]},\"target\":10}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"btree\":{\"value\":0,\"children\":[{\"value\":-5,\"children\":[]},{\"value\":5,\"children\":[]}]},\"target\":0}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"btree\":{\"value\":10,\"children\":[{\"value\":5,\"children\":[{\"value\":2,\"children\":[]},{\"value\":7,\"children\":[]}]},{\"value\":15,\"children\":[]}]},\"target\":7}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"btree\":{\"value\":10,\"children\":[{\"value\":5,\"children\":[]},{\"value\":15,\"children\":[{\"value\":12,\"children\":[]},{\"value\":20,\"children\":[]}]}]},\"target\":12}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"btree\":{\"value\":10,\"children\":[{\"value\":5,\"children\":[]},{\"value\":15,\"children\":[]}]},\"target\":20}",
+      "expectedStdout": "0"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

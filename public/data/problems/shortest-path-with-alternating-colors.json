@@ -1,0 +1,42 @@
+{
+  "id": 0,
+  "slug": "shortest-path-with-alternating-colors",
+  "title": "Shortest Path with Alternating Colors",
+  "difficulty": "Medium",
+  "pattern": "graphs",
+  "topics": [
+    "Breadth-First Search",
+    "Graph"
+  ],
+  "statementMd": "You are given an integer `n`, the number of nodes in a directed graph where the nodes are labeled from `0` to `n - 1`. Each edge is red or blue in this graph, and there could be self-edges and parallel edges.\n\nYou are given two arrays `redEdges` and `blueEdges` where:\n\n- `redEdges[i] = [ai, bi]` indicates that there is a directed red edge from node `ai` to node `bi` in the graph, and\n\n- `blueEdges[j] = [uj, vj]` indicates that there is a directed blue edge from node `uj` to node `vj` in the graph.\n\nReturn an array `answer` of length `n`, where each `answer[x]` is the length of the shortest path from node `0` to node `x` such that the edge colors alternate along the path, or `-1` if such a path does not exist.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** n = 3, redEdges = [[0,1],[1,2]], blueEdges = []\n**Output:** [0,1,-1]\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** n = 3, redEdges = [[0,1]], blueEdges = [[2,1]]\n**Output:** [0,1,-1]\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= n <= 100`\n\n- `0 <= redEdges.length, blueEdges.length <= 400`\n\n- `redEdges[i].length == blueEdges[j].length == 2`\n\n- `0 <= ai, bi, uj, vj < n`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Do a breadth-first search, where the \"nodes\" are actually (Node, color of last edge taken)."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a graphs to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

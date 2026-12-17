@@ -1,0 +1,43 @@
+{
+  "id": 0,
+  "slug": "minimum-swaps-to-arrange-a-binary-grid",
+  "title": "Minimum Swaps to Arrange a Binary Grid",
+  "difficulty": "Medium",
+  "pattern": "greedy",
+  "topics": [
+    "Array",
+    "Greedy",
+    "Matrix"
+  ],
+  "statementMd": "Given an `n x n` binary `grid`, in one step you can choose two **adjacent rows** of the grid and swap them.\n\nA grid is said to be **valid** if all the cells above the main diagonal are **zeros**.\n\nReturn *the minimum number of steps* needed to make the grid valid, or **-1** if the grid cannot be valid.\n\nThe main diagonal of a grid is the diagonal that starts at cell `(1, 1)` and ends at cell `(n, n)`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** grid = [[0,0,1],[1,1,0],[1,0,0]]\n**Output:** 3\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** grid = [[0,1,1,0],[0,1,1,0],[0,1,1,0],[0,1,1,0]]\n**Output:** -1\n**Explanation:** All rows are similar, swaps have no effect on the grid.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** grid = [[1,0,0],[1,1,0],[1,1,1]]\n**Output:** 0\n\n```\n\n \n\n**Constraints:**\n\n- `n == grid.length` `== grid[i].length`\n\n- `1 <= n <= 200`\n\n- `grid[i][j]` is either `0` or `1`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "For each row of the grid calculate the most right 1 in the grid in the array maxRight."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "To check if there exist answer, sort maxRight and check if maxRight[i] ≤ i for all possible i's."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "If there exist an answer, simulate the swaps."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

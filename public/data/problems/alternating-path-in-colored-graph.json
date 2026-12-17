@@ -1,0 +1,42 @@
+{
+  "id": 199,
+  "slug": "alternating-path-in-colored-graph",
+  "title": "Alternating Path in Colored Graph",
+  "difficulty": "Medium",
+  "pattern": "graphs",
+  "topics": [
+    "dataset",
+    "graphs"
+  ],
+  "statementMd": "Given a directed graph where each node is colored either 0 or 1, determine if there exists a path from a given source node to a given destination node such that the colors of the nodes along the path alternate. The path must start with the color of the source node. Return 1 if such a path exists, and 0 otherwise.",
+  "constraintsMd": "- Source and destination nodes are valid nodes in the graph.\n- Node colors are either 0 or 1.\n- Number of edges in the graph is between 0 and 5000.\n- Number of nodes in the graph is between 1 and 100.",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a graphs to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, graph: dict, colors: list, source: str, destination: str) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,75 @@
+{
+  "id": 0,
+  "slug": "sort-list",
+  "title": "Sort List",
+  "difficulty": "Medium",
+  "pattern": "two-pointers",
+  "topics": [
+    "Linked List",
+    "Two Pointers",
+    "Divide and Conquer",
+    "Sorting",
+    "Merge Sort"
+  ],
+  "statementMd": "Given the `head` of a linked list, return *the list after sorting it in **ascending order***.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** head = [4,2,1,3]\n**Output:** [1,2,3,4]\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** head = [-1,5,3,4,0]\n**Output:** [-1,0,3,4,5]\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** head = []\n**Output:** []\n\n```\n\n \n\n**Constraints:**\n\n- The number of nodes in the list is in the range `[0, 5 * 104]`.\n\n- `-105 <= Node.val <= 105`\n\n \n\n**Follow up:** Can you sort the linked list in `O(n logn)` time and `O(1)` memory (i.e. constant space)?",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a two pointers to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def sortList(self, head: ListNode) -> ListNode:\n    def split(head: ListNode, k: int) -> ListNode:\n      while k > 1 and head:\n        head = head.next\n        k -= 1\n      rest = head.next if head else None\n      if head:\n        head.next = None\n      return rest\n\n    def merge(l1: ListNode, l2: ListNode) -> tuple:\n      dummy = ListNode(0)\n      tail = dummy\n\n      while l1 and l2:\n        if l1.val > l2.val:\n          l1, l2 = l2, l1\n        tail.next = l1\n        l1 = l1.next\n        tail = tail.next\n      tail.next = l1 if l1 else l2\n      while tail.next:\n        tail = tail.next\n\n      return dummy.next, tail\n\n    length = 0\n    curr = head\n    while curr:\n      length += 1\n      curr = curr.next\n\n    dummy = ListNode(0, head)\n\n    k = 1\n    while k < length:\n      curr = dummy.next\n      tail = dummy\n      while curr:\n        l = curr\n        r = split(l, k)\n        curr = split(r, k)\n        mergedHead, mergedTail = merge(l, r)\n        tail.next = mergedHead\n        tail = mergedTail\n      k *= 2\n\n    return dummy.next",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public ListNode sortList(ListNode head) {\n    final int length = getLength(head);\n    ListNode dummy = new ListNode(0, head);\n\n    for (int k = 1; k < length; k *= 2) {\n      ListNode curr = dummy.next;\n      ListNode tail = dummy;\n      while (curr != null) {\n        ListNode l = curr;\n        ListNode r = split(l, k);\n        curr = split(r, k);\n        ListNode[] merged = merge(l, r);\n        tail.next = merged[0];\n        tail = merged[1];\n      }\n    }\n\n    return dummy.next;\n  }\n\n  private int getLength(ListNode head) {\n    int length = 0;\n    for (ListNode curr = head; curr != null; curr = curr.next)\n      ++length;\n    return length;\n  }\n\n  private ListNode split(ListNode head, int k) {\n    while (--k > 0 && head != null)\n      head = head.next;\n    ListNode rest = head == null ? null : head.next;\n    if (head != null)\n      head.next = null;\n    return rest;\n  }\n\n  private ListNode[] merge(ListNode l1, ListNode l2) {\n    ListNode dummy = new ListNode(0);\n    ListNode tail = dummy;\n\n    while (l1 != null && l2 != null) {\n      if (l1.val > l2.val) {\n        ListNode temp = l1;\n        l1 = l2;\n        l2 = temp;\n      }\n      tail.next = l1;\n      l1 = l1.next;\n      tail = tail.next;\n    }\n    tail.next = l1 == null ? l2 : l1;\n    while (tail.next != null)\n      tail = tail.next;\n\n    return new ListNode[] {dummy.next, tail};\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  ListNode* sortList(ListNode* head) {\n    const int length = getLength(head);\n    ListNode dummy(0, head);\n\n    for (int k = 1; k < length; k *= 2) {\n      ListNode* curr = dummy.next;\n      ListNode* tail = &dummy;\n      while (curr) {\n        ListNode* l = curr;\n        ListNode* r = split(l, k);\n        curr = split(r, k);\n        auto [mergedHead, mergedTail] = merge(l, r);\n        tail->next = mergedHead;\n        tail = mergedTail;\n      }\n    }\n\n    return dummy.next;\n  }\n\n private:\n  int getLength(ListNode* head) {\n    int length = 0;\n    for (ListNode* curr = head; curr; curr = curr->next)\n      ++length;\n    return length;\n  }\n\n  ListNode* split(ListNode* head, int k) {\n    while (--k && head)\n      head = head->next;\n    ListNode* rest = head ? head->next : nullptr;\n    if (head != nullptr)\n      head->next = nullptr;\n    return rest;\n  }\n\n  pair<ListNode*, ListNode*> merge(ListNode* l1, ListNode* l2) {\n    ListNode dummy(0);\n    ListNode* tail = &dummy;\n\n    while (l1 && l2) {\n      if (l1->val > l2->val)\n        swap(l1, l2);\n      tail->next = l1;\n      l1 = l1->next;\n      tail = tail->next;\n    }\n    tail->next = l1 ? l1 : l2;\n    while (tail->next)\n      tail = tail->next;\n\n    return {dummy.next, tail};\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "merge-two-sorted-lists",
+    "sort-colors",
+    "insertion-sort-list",
+    "sort-linked-list-already-sorted-using-absolute-values"
+  ],
+  "hasPythonJudge": false
+}

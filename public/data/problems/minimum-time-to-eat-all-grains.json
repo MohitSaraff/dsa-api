@@ -1,0 +1,46 @@
+{
+  "id": 0,
+  "slug": "minimum-time-to-eat-all-grains",
+  "title": "Minimum Time to Eat All Grains",
+  "difficulty": "Hard",
+  "pattern": "two-pointers",
+  "topics": [
+    "Array",
+    "Two Pointers",
+    "Binary Search",
+    "Sorting"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Binary search the answer."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "To check if an answer is possible, for the ith hen check how far right it can go after ensuring that it eats the leftmost uneaten grain."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "If the last grain is eaten in this process, the answer is possible."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "kth-smallest-number-in-multiplication-table"
+  ],
+  "hasPythonJudge": false
+}

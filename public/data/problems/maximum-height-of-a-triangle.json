@@ -1,0 +1,42 @@
+{
+  "id": 0,
+  "slug": "maximum-height-of-a-triangle",
+  "title": "Maximum Height of a Triangle",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Enumeration"
+  ],
+  "statementMd": "You are given two integers `red` and `blue` representing the count of red and blue colored balls. You have to arrange these balls to form a triangle such that the 1st row will have 1 ball, the 2nd row will have 2 balls, the 3rd row will have 3 balls, and so on.\n\nAll the balls in a particular row should be the **same** color, and adjacent rows should have **different** colors.\n\nReturn the **maximum*** height of the triangle* that can be achieved.\n\n \n\n**Example 1:**\n\n**Input:** red = 2, blue = 4\n\n**Output:** 3\n\n**Explanation:**\n\nThe only possible arrangement is shown above.\n\n**Example 2:**\n\n**Input:** red = 2, blue = 1\n\n**Output:** 2\n\n**Explanation:**\n\nThe only possible arrangement is shown above.\n\n**Example 3:**\n\n**Input:** red = 1, blue = 1\n\n**Output:** 1\n\n**Example 4:**\n\n**Input:** red = 10, blue = 1\n\n**Output:** 2\n\n**Explanation:**\n\nThe only possible arrangement is shown above.\n\n \n\n**Constraints:**\n\n- `1 <= red, blue <= 100`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Count the max height using both possibilities. That is, red ball as top and blue ball as top."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "For counting the max height, use a simple for loop and remove the number of balls required at this level."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

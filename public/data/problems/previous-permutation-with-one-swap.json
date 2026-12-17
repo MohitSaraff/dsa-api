@@ -1,0 +1,67 @@
+{
+  "id": 0,
+  "slug": "previous-permutation-with-one-swap",
+  "title": "Previous Permutation With One Swap",
+  "difficulty": "Medium",
+  "pattern": "greedy",
+  "topics": [
+    "Array",
+    "Greedy"
+  ],
+  "statementMd": "Given an array of positive integers `arr` (not necessarily distinct), return *the **lexicographically** largest permutation that is smaller than* `arr`, that can be **made with exactly one swap**. If it cannot be done, then return the same array.\n\n**Note** that a *swap* exchanges the positions of two numbers `arr[i]` and `arr[j]`\n\n \n\n**Example 1:**\n\n```\n\n**Input:** arr = [3,2,1]\n**Output:** [3,1,2]\n**Explanation:** Swapping 2 and 1.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** arr = [1,1,5]\n**Output:** [1,1,5]\n**Explanation:** This is already the smallest permutation.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** arr = [1,9,4,6,7]\n**Output:** [1,7,4,6,9]\n**Explanation:** Swapping 9 and 7.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= arr.length <= 104`\n\n- `1 <= arr[i] <= 104`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "You need to swap two values, one larger than the other.  Where is the larger one located?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a greedy to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def prevPermOpt1(self, A: List[int]) -> List[int]:\n    n = len(A)\n    l = n - 2\n    r = n - 1\n\n    while l >= 0 and A[l] <= A[l + 1]:\n      l -= 1\n    if l < 0:\n      return A\n    while A[r] >= A[l] or A[r] == A[r - 1]:\n      r -= 1\n    A[l], A[r] = A[r], A[l]\n\n    return A",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int[] prevPermOpt1(int[] A) {\n    final int n = A.length;\n    int l = n - 2;\n    int r = n - 1;\n\n    while (l >= 0 && A[l] <= A[l + 1])\n      l--;\n    if (l < 0)\n      return A;\n    while (A[r] >= A[l] || A[r] == A[r - 1])\n      r--;\n    swap(A, l, r);\n\n    return A;\n  }\n\n  private void swap(int[] A, int l, int r) {\n    int temp = A[l];\n    A[l] = A[r];\n    A[r] = temp;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  vector<int> prevPermOpt1(vector<int>& A) {\n    const int n = A.size();\n    int l = n - 2;\n    int r = n - 1;\n\n    while (l >= 0 && A[l] <= A[l + 1])\n      l--;\n    if (l < 0)\n      return A;\n    while (A[r] >= A[l] || A[r] == A[r - 1])\n      r--;\n    swap(A[l], A[r]);\n\n    return A;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

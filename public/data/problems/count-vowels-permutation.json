@@ -1,0 +1,70 @@
+{
+  "id": 817,
+  "slug": "count-vowels-permutation",
+  "title": "Count Vowels Permutation",
+  "difficulty": "Hard",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Dynamic Programming"
+  ],
+  "statementMd": "Given an integer `n`, your task is to count how many strings of length `n` can be formed under the following rules:\n\n- Each character is a lower case vowel (`'a'`, `'e'`, `'i'`, `'o'`, `'u'`)\n\n- Each vowel `'a'` may only be followed by an `'e'`.\n\n- Each vowel `'e'` may only be followed by an `'a'` or an `'i'`.\n\n- Each vowel `'i'` **may not** be followed by another `'i'`.\n\n- Each vowel `'o'` may only be followed by an `'i'` or a `'u'`.\n\n- Each vowel `'u'` may only be followed by an `'a'`.\n\nSince the answer may be too large, return it modulo `10^9 + 7`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** n = 1\n**Output:** 5\n**Explanation:** All possible strings are: \"a\", \"e\", \"i\" , \"o\" and \"u\".\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** n = 2\n**Output:** 10\n**Explanation:** All possible strings are: \"ae\", \"ea\", \"ei\", \"ia\", \"ie\", \"io\", \"iu\", \"oi\", \"ou\" and \"ua\".\n\n```\n\n**Example 3: **\n\n```\n\n**Input:** n = 5\n**Output:** 68\n```\n\n \n\n**Constraints:**\n\n- `1 <= n <= 2 * 10^4`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Use dynamic programming."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Let dp[i][j] be the number of strings of length i that ends with the j-th vowel."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Deduce the recurrence from the given relations between vowels."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"nums\":[1,2,3,2,1]}",
+      "expectedStdout": "true"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"nums\":[1,2,3,4,5]}",
+      "expectedStdout": "false"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"nums\":[]}",
+      "expectedStdout": "true"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"nums\":[1]}",
+      "expectedStdout": "true"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"nums\":[1,2,3,4,5,6,7,8,9,0]}",
+      "expectedStdout": "false"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [
+    "number-of-strings-which-can-be-rearranged-to-contain-substring"
+  ],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,42 @@
+{
+  "id": 1102,
+  "slug": "maximum-number-of-removal-queries-that-can-be-processed-i",
+  "title": "Maximum Number of Removal Queries That Can Be Processed I",
+  "difficulty": "Hard",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Dynamic Programming"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Think of dynamic programming."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "The definition of `dp` is a little unusual. Try to think more."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Let `dp[l][r]` be the maximum number of queries we can process if we want `a[l], a[l + 1], ..., a[r - 1]` not to be removed after processing `dp[l][r]` queries."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

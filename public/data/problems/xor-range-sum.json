@@ -1,0 +1,194 @@
+{
+  "id": 168,
+  "slug": "xor-range-sum",
+  "title": "XOR Range Sum",
+  "difficulty": "Easy",
+  "pattern": "bit-manipulation",
+  "topics": [
+    "bit manipulation",
+    "dataset"
+  ],
+  "statementMd": "Given two integers L and R, calculate the XOR sum of all numbers in the inclusive range [L, R].",
+  "constraintsMd": "- 1 ≤ L ≤ R ≤ 10^9",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a bit manipulation to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, L: int, R: int) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"L\":1,\"R\":1}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"L\":10,\"R\":10}",
+      "expectedStdout": "10"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"L\":1,\"R\":10}",
+      "expectedStdout": "11"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"L\":100,\"R\":1000}",
+      "expectedStdout": "1000"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"L\":5,\"R\":20}",
+      "expectedStdout": "16"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"L\":999999990,\"R\":1000000000}",
+      "expectedStdout": "1000000001"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"L\":2,\"R\":100}",
+      "expectedStdout": "101"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"L\":500000000,\"R\":500000005}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"L\":7,\"R\":11}",
+      "expectedStdout": "7"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"L\":3,\"R\":3}",
+      "expectedStdout": "3"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"L\":1000,\"R\":2000}",
+      "expectedStdout": "2000"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"L\":999999995,\"R\":1000000000}",
+      "expectedStdout": "1019"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"L\":12345,\"R\":67890}",
+      "expectedStdout": "80139"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"L\":100000,\"R\":100010}",
+      "expectedStdout": "100011"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"L\":50,\"R\":100}",
+      "expectedStdout": "101"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"L\":987654321,\"R\":987654325}",
+      "expectedStdout": "987654321"
+    },
+    {
+      "order": 16,
+      "stdin": "{\"L\":9,\"R\":15}",
+      "expectedStdout": "8"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"L\":1005,\"R\":2010}",
+      "expectedStdout": "1079"
+    },
+    {
+      "order": 18,
+      "stdin": "{\"L\":4,\"R\":4}",
+      "expectedStdout": "4"
+    },
+    {
+      "order": 19,
+      "stdin": "{\"L\":250,\"R\":300}",
+      "expectedStdout": "301"
+    },
+    {
+      "order": 20,
+      "stdin": "{\"L\":87654321,\"R\":87654325}",
+      "expectedStdout": "87654321"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"L\":33,\"R\":66}",
+      "expectedStdout": "99"
+    },
+    {
+      "order": 22,
+      "stdin": "{\"L\":199,\"R\":299}",
+      "expectedStdout": "199"
+    },
+    {
+      "order": 23,
+      "stdin": "{\"L\":888,\"R\":999}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 24,
+      "stdin": "{\"L\":42,\"R\":42}",
+      "expectedStdout": "42"
+    },
+    {
+      "order": 25,
+      "stdin": "{\"L\":13,\"R\":31}",
+      "expectedStdout": "12"
+    },
+    {
+      "order": 26,
+      "stdin": "{\"L\":1,\"R\":1000000000}",
+      "expectedStdout": "1000000000"
+    },
+    {
+      "order": 27,
+      "stdin": "{\"L\":54321,\"R\":54325}",
+      "expectedStdout": "54321"
+    },
+    {
+      "order": 28,
+      "stdin": "{\"L\":8,\"R\":16}",
+      "expectedStdout": "16"
+    },
+    {
+      "order": 29,
+      "stdin": "{\"L\":999,\"R\":1001}",
+      "expectedStdout": "998"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

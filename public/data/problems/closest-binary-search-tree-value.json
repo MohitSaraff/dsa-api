@@ -1,0 +1,75 @@
+{
+  "id": 0,
+  "slug": "closest-binary-search-tree-value",
+  "title": "Closest Binary Search Tree Value",
+  "difficulty": "Easy",
+  "pattern": "binary-search",
+  "topics": [
+    "Binary Search",
+    "Tree",
+    "Depth-First Search",
+    "Binary Search Tree",
+    "Binary Tree"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a binary search to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def closestValue(self, root: Optional[TreeNode], target: float) -> int:\n    # If target < root.val, search left subtree\n    if target < root.val and root.left:\n      left = self.closestValue(root.left, target)\n      if abs(left - target) < abs(root.val - target):\n        return left\n\n    # If target > root.val, search right subtree\n    if target > root.val and root.right:\n      right = self.closestValue(root.right, target)\n      if abs(right - target) < abs(root.val - target):\n        return right\n\n    return root.val",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int closestValue(TreeNode root, double target) {\n    // If target < root.val, search left subtree\n    if (target < root.val && root.left != null) {\n      final int left = closestValue(root.left, target);\n      if (Math.abs(left - target) < Math.abs(root.val - target))\n        return left;\n    }\n\n    // If target > root.val, search right subtree\n    if (target > root.val && root.right != null) {\n      final int right = closestValue(root.right, target);\n      if (Math.abs(right - target) < Math.abs(root.val - target))\n        return right;\n    }\n\n    return root.val;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int closestValue(TreeNode* root, double target) {\n    // If target < root->val, search left subtree\n    if (target < root->val && root->left) {\n      const int left = closestValue(root->left, target);\n      if (abs(left - target) < abs(root->val - target))\n        return left;\n    }\n\n    // If target > root->val, search right subtree\n    if (target > root->val && root->right) {\n      const int right = closestValue(root->right, target);\n      if (abs(right - target) < abs(root->val - target))\n        return right;\n    }\n\n    return root->val;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "count-complete-tree-nodes",
+    "closest-binary-search-tree-value-ii",
+    "search-in-a-binary-search-tree",
+    "closest-nodes-queries-in-a-binary-search-tree"
+  ],
+  "hasPythonJudge": false
+}

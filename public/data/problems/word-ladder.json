@@ -1,0 +1,72 @@
+{
+  "id": 0,
+  "slug": "word-ladder",
+  "title": "Word Ladder",
+  "difficulty": "Hard",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Hash Table",
+    "String",
+    "Breadth-First Search"
+  ],
+  "statementMd": "A **transformation sequence** from word `beginWord` to word `endWord` using a dictionary `wordList` is a sequence of words `beginWord -> s1 -> s2 -> ... -> sk` such that:\n\n- Every adjacent pair of words differs by a single letter.\n\n- Every `si` for `1 <= i <= k` is in `wordList`. Note that `beginWord` does not need to be in `wordList`.\n\n- `sk == endWord`\n\nGiven two words, `beginWord` and `endWord`, and a dictionary `wordList`, return *the **number of words** in the **shortest transformation sequence** from* `beginWord` *to* `endWord`*, or *`0`* if no such sequence exists.*\n\n \n\n**Example 1:**\n\n```\n\n**Input:** beginWord = \"hit\", endWord = \"cog\", wordList = [\"hot\",\"dot\",\"dog\",\"lot\",\"log\",\"cog\"]\n**Output:** 5\n**Explanation:** One shortest transformation sequence is \"hit\" -> \"hot\" -> \"dot\" -> \"dog\" -> cog\", which is 5 words long.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** beginWord = \"hit\", endWord = \"cog\", wordList = [\"hot\",\"dot\",\"dog\",\"lot\",\"log\"]\n**Output:** 0\n**Explanation:** The endWord \"cog\" is not in wordList, therefore there is no valid transformation sequence.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= beginWord.length <= 10`\n\n- `endWord.length == beginWord.length`\n\n- `1 <= wordList.length <= 5000`\n\n- `wordList[i].length == beginWord.length`\n\n- `beginWord`, `endWord`, and `wordList[i]` consist of lowercase English letters.\n\n- `beginWord != endWord`\n\n- All the words in `wordList` are **unique**.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def ladderLength(self, beginWord: str, endWord: str, wordList: List[str]) -> int:\n    wordSet = set(wordList)\n    if endWord not in wordSet:\n      return 0\n\n    ans = 0\n    q = deque([beginWord])\n\n    while q:\n      ans += 1\n      for _ in range(len(q)):\n        wordList = list(q.popleft())\n        for i, cache in enumerate(wordList):\n          for c in string.ascii_lowercase:\n            wordList[i] = c\n            word = ''.join(wordList)\n            if word == endWord:\n              return ans + 1\n            if word in wordSet:\n              q.append(word)\n              wordSet.remove(word)\n          wordList[i] = cache\n\n    return 0",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int ladderLength(String beginWord, String endWord, List<String> wordList) {\n    Set<String> wordSet = new HashSet<>(wordList);\n    if (!wordSet.contains(endWord))\n      return 0;\n\n    int ans = 0;\n    Queue<String> q = new ArrayDeque<>(Arrays.asList(beginWord));\n\n    while (!q.isEmpty()) {\n      ++ans;\n      for (int sz = q.size(); sz > 0; --sz) {\n        StringBuilder sb = new StringBuilder(q.poll());\n        for (int i = 0; i < sb.length(); ++i) {\n          final char cache = sb.charAt(i);\n          for (char c = 'a'; c <= 'z'; ++c) {\n            sb.setCharAt(i, c);\n            final String word = sb.toString();\n            if (word.equals(endWord))\n              return ans + 1;\n            if (wordSet.contains(word)) {\n              q.offer(word);\n              wordSet.remove(word);\n            }\n          }\n          sb.setCharAt(i, cache);\n        }\n      }\n    }\n\n    return 0;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int ladderLength(string beginWord, string endWord, vector<string>& wordList) {\n    unordered_set<string> wordSet(begin(wordList), end(wordList));\n    if (!wordSet.count(endWord))\n      return 0;\n\n    int ans = 0;\n    queue<string> q{{beginWord}};\n\n    while (!q.empty()) {\n      ++ans;\n      for (int sz = q.size(); sz > 0; --sz) {\n        string word = q.front();\n        q.pop();\n        for (int i = 0; i < word.length(); ++i) {\n          const char cache = word[i];\n          for (char c = 'a'; c <= 'z'; ++c) {\n            word[i] = c;\n            if (word == endWord)\n              return ans + 1;\n            if (wordSet.count(word)) {\n              q.push(word);\n              wordSet.erase(word);\n            }\n          }\n          word[i] = cache;\n        }\n      }\n    }\n\n    return 0;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "word-ladder-ii",
+    "minimum-genetic-mutation",
+    "words-within-two-edits-of-dictionary"
+  ],
+  "hasPythonJudge": false
+}

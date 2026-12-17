@@ -1,0 +1,42 @@
+{
+  "id": 0,
+  "slug": "binary-searchable-numbers-in-an-unsorted-array",
+  "title": "Binary Searchable Numbers in an Unsorted Array",
+  "difficulty": "Medium",
+  "pattern": "binary-search",
+  "topics": [
+    "Array",
+    "Binary Search"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "The target will not be found if it is removed from the sequence. When does this occur?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "If a pivot is to the left of and is greater than the target, then the target will be removed. The same occurs when the pivot is to the right of and is less than the target."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Since any element can be chosen as the pivot, for any target NOT to be removed, the condition described in the previous hint must never occur."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

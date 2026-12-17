@@ -1,0 +1,41 @@
+{
+  "id": 0,
+  "slug": "alice-and-bob-playing-flower-game",
+  "title": "Alice and Bob Playing Flower Game",
+  "difficulty": "Medium",
+  "pattern": "math-geometry",
+  "topics": [
+    "Math"
+  ],
+  "statementMd": "Alice and Bob are playing a turn-based game on a circular field surrounded by flowers. The circle represents the field, and there are `x` flowers in the clockwise direction between Alice and Bob, and `y` flowers in the anti-clockwise direction between them.\n\nThe game proceeds as follows:\n\n- Alice takes the first turn.\n\n- In each turn, a player must choose either the clockwise or anti-clockwise direction and pick one flower from that side.\n\n- At the end of the turn, if there are no flowers left at all, the **current** player captures their opponent and wins the game.\n\nGiven two integers, `n` and `m`, the task is to compute the number of possible pairs `(x, y)` that satisfy the conditions:\n\n- Alice must win the game according to the described rules.\n\n- The number of flowers `x` in the clockwise direction must be in the range `[1,n]`.\n\n- The number of flowers `y` in the anti-clockwise direction must be in the range `[1,m]`.\n\nReturn *the number of possible pairs* `(x, y)` *that satisfy the conditions mentioned in the statement*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** n = 3, m = 2\n**Output:** 3\n**Explanation:** The following pairs satisfy conditions described in the statement: (1,2), (3,2), (2,1).\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** n = 1, m = 1\n**Output:** 0\n**Explanation:** No pairs satisfy the conditions described in the statement.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= n, m <= 105`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "(x, y) is valid if and only if they have different parities."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a math geometry to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

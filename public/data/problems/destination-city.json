@@ -1,0 +1,43 @@
+{
+  "id": 0,
+  "slug": "destination-city",
+  "title": "Destination City",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "String"
+  ],
+  "statementMd": "You are given the array `paths`, where `paths[i] = [cityAi, cityBi]` means there exists a direct path going from `cityAi` to `cityBi`. *Return the destination city, that is, the city without any path outgoing to another city.*\n\nIt is guaranteed that the graph of paths forms a line without any loop, therefore, there will be exactly one destination city.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** paths = [[\"London\",\"New York\"],[\"New York\",\"Lima\"],[\"Lima\",\"Sao Paulo\"]]\n**Output:** \"Sao Paulo\"\n**Explanation:** Starting at \"London\" city you will reach \"Sao Paulo\" city which is the destination city. Your trip consist of: \"London\" -> \"New York\" -> \"Lima\" -> \"Sao Paulo\".\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** paths = [[\"B\",\"C\"],[\"D\",\"B\"],[\"C\",\"A\"]]\n**Output:** \"A\"\n**Explanation:** All possible trips are: \n\"D\" -> \"B\" -> \"C\" -> \"A\". \n\"B\" -> \"C\" -> \"A\". \n\"C\" -> \"A\". \n\"A\". \nClearly the destination city is \"A\".\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** paths = [[\"A\",\"Z\"]]\n**Output:** \"Z\"\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= paths.length <= 100`\n\n- `paths[i].length == 2`\n\n- `1 <= cityAi.length, cityBi.length <= 10`\n\n- `cityAi != cityBi`\n\n- All strings consist of lowercase and uppercase English letters and the space character.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Start in any city and use the path to move to the next city."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Eventually, you will reach a city with no path outgoing, this is the destination city."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,45 @@
+{
+  "id": 0,
+  "slug": "find-first-palindromic-string-in-the-array",
+  "title": "Find First Palindromic String in the Array",
+  "difficulty": "Easy",
+  "pattern": "two-pointers",
+  "topics": [
+    "Array",
+    "Two Pointers",
+    "String"
+  ],
+  "statementMd": "Given an array of strings `words`, return *the first **palindromic** string in the array*. If there is no such string, return *an **empty string** *`\"\"`.\n\nA string is **palindromic** if it reads the same forward and backward.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** words = [\"abc\",\"car\",\"ada\",\"racecar\",\"cool\"]\n**Output:** \"ada\"\n**Explanation:** The first string that is palindromic is \"ada\".\nNote that \"racecar\" is also palindromic, but it is not the first.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** words = [\"notapalindrome\",\"racecar\"]\n**Output:** \"racecar\"\n**Explanation:** The first and only string that is palindromic is \"racecar\".\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** words = [\"def\",\"ghi\"]\n**Output:** \"\"\n**Explanation:** There are no palindromic strings, so the empty string is returned.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= words.length <= 100`\n\n- `1 <= words[i].length <= 100`\n\n- `words[i]` consists only of lowercase English letters.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Iterate through the elements in order. As soon as the current element is a palindrome, return it."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "To check if an element is a palindrome, can you reverse the string?"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "valid-palindrome"
+  ],
+  "hasPythonJudge": false
+}

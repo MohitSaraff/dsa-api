@@ -1,0 +1,46 @@
+{
+  "id": 0,
+  "slug": "minimum-rectangles-to-cover-points",
+  "title": "Minimum Rectangles to Cover Points",
+  "difficulty": "Medium",
+  "pattern": "greedy",
+  "topics": [
+    "Array",
+    "Greedy",
+    "Sorting"
+  ],
+  "statementMd": "You are given a 2D integer array `points`, where `points[i] = [xi, yi]`. You are also given an integer `w`. Your task is to **cover** **all** the given points with rectangles.\n\nEach rectangle has its lower end at some point `(x1, 0)` and its upper end at some point `(x2, y2)`, where `x1 <= x2`, `y2 >= 0`, and the condition `x2 - x1 <= w` **must** be satisfied for each rectangle.\n\nA point is considered covered by a rectangle if it lies within or on the boundary of the rectangle.\n\nReturn an integer denoting the **minimum** number of rectangles needed so that each point is covered by **at least one** rectangle*.*\n\n**Note:** A point may be covered by more than one rectangle.\n\n \n\n**Example 1:**\n\n**Input:** points = [[2,1],[1,0],[1,4],[1,8],[3,5],[4,6]], w = 1\n\n**Output:** 2\n\n**Explanation: **\n\nThe image above shows one possible placement of rectangles to cover the points:\n\n- A rectangle with a lower end at `(1, 0)` and its upper end at `(2, 8)`\n\n- A rectangle with a lower end at `(3, 0)` and its upper end at `(4, 8)`\n\n**Example 2:**\n\n**Input:** points = [[0,0],[1,1],[2,2],[3,3],[4,4],[5,5],[6,6]], w = 2\n\n**Output:** 3\n\n**Explanation: **\n\nThe image above shows one possible placement of rectangles to cover the points:\n\n- A rectangle with a lower end at `(0, 0)` and its upper end at `(2, 2)`\n\n- A rectangle with a lower end at `(3, 0)` and its upper end at `(5, 5)`\n\n- A rectangle with a lower end at `(6, 0)` and its upper end at `(6, 6)`\n\n**Example 3:**\n\n**Input:** points = [[2,3],[1,2]], w = 0\n\n**Output:** 2\n\n**Explanation: **\n\nThe image above shows one possible placement of rectangles to cover the points:\n\n- A rectangle with a lower end at `(1, 0)` and its upper end at `(1, 2)`\n\n- A rectangle with a lower end at `(2, 0)` and its upper end at `(2, 3)`\n\n \n\n**Constraints:**\n\n- `1 <= points.length <= 105`\n\n- `points[i].length == 2`\n\n- `0 <= xi == points[i][0] <= 109`\n\n- `0 <= yi == points[i][1] <= 109`\n\n- `0 <= w <= 109`\n\n- All pairs `(xi, yi)` are distinct.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "The `y` values don't matter; only the `x` values matter."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Sort all the points by `xi`."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Each time, select the smallest `x` value, `x0`, from the unselected points, and then select all the points with `x` values not larger than `x0 + w`."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "minimum-area-rectangle",
+    "k-closest-points-to-origin"
+  ],
+  "hasPythonJudge": false
+}

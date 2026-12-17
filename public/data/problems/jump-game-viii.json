@@ -1,0 +1,55 @@
+{
+  "id": 986,
+  "slug": "jump-game-viii",
+  "title": "Jump Game VIII",
+  "difficulty": "Medium",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Dynamic Programming",
+    "Stack",
+    "Graph",
+    "Monotonic Stack",
+    "Shortest Path"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "For each index, find the indexes that you can jump to."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "We can do this by using a monotonic stack and iterating through the array backwards."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Create another integer array of length n called dp where dp[i] is the minimum cost of getting to index i."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "jump-game-ii",
+    "jump-game",
+    "jump-game-iii",
+    "jump-game-iv",
+    "jump-game-v",
+    "jump-game-vi",
+    "jump-game-vii",
+    "jump-game-viii"
+  ],
+  "hasPythonJudge": false
+}

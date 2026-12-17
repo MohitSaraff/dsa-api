@@ -1,0 +1,76 @@
+{
+  "id": 0,
+  "slug": "serialize-and-deserialize-binary-tree",
+  "title": "Serialize and Deserialize Binary Tree",
+  "difficulty": "Hard",
+  "pattern": "trees",
+  "topics": [
+    "String",
+    "Tree",
+    "Depth-First Search",
+    "Breadth-First Search",
+    "Design",
+    "Binary Tree"
+  ],
+  "statementMd": "Serialization is the process of converting a data structure or object into a sequence of bits so that it can be stored in a file or memory buffer, or transmitted across a network connection link to be reconstructed later in the same or another computer environment.\n\nDesign an algorithm to serialize and deserialize a binary tree. There is no restriction on how your serialization/deserialization algorithm should work. You just need to ensure that a binary tree can be serialized to a string and this string can be deserialized to the original tree structure.\n\n**Clarification:** The input/output format is the same as how LeetCode serializes a binary tree. You do not necessarily need to follow this format, so please be creative and come up with different approaches yourself.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** root = [1,2,3,null,null,4,5]\n**Output:** [1,2,3,null,null,4,5]\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** root = []\n**Output:** []\n\n```\n\n \n\n**Constraints:**\n\n- The number of nodes in the tree is in the range `[0, 104]`.\n\n- `-1000 <= Node.val <= 1000`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a trees to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Codec:\n  def serialize(self, root: 'TreeNode') -> str:\n    \"\"\"Encodes a tree to a single string.\"\"\"\n    if not root:\n      return ''\n\n    s = ''\n    q = deque([root])\n\n    while q:\n      node = q.popleft()\n      if node:\n        s += str(node.val) + ' '\n        q.append(node.left)\n        q.append(node.right)\n      else:\n        s += 'n '\n\n    return s\n\n  def deserialize(self, data: str) -> 'TreeNode':\n    \"\"\"Decodes your encoded data to tree.\"\"\"\n    if not data:\n      return None\n\n    vals = data.split()\n    root = TreeNode(vals[0])\n    q = deque([root])\n\n    for i in range(1, len(vals), 2):\n      node = q.popleft()\n      if vals[i] != 'n':\n        node.left = TreeNode(vals[i])\n        q.append(node.left)\n      if vals[i + 1] != 'n':\n        node.right = TreeNode(vals[i + 1])\n        q.append(node.right)\n\n    return root",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "public class Codec {\n  // Encodes a tree to a single string.\n  public String serialize(TreeNode root) {\n    if (root == null)\n      return \"\";\n\n    StringBuilder sb = new StringBuilder();\n    Queue<TreeNode> q = new LinkedList<>(Arrays.asList(root));\n\n    while (!q.isEmpty()) {\n      TreeNode node = q.poll();\n      if (node == null) {\n        sb.append(\"n \");\n      } else {\n        sb.append(node.val).append(\" \");\n        q.offer(node.left);\n        q.offer(node.right);\n      }\n    }\n\n    return sb.toString();\n  }\n\n  // Decodes your encoded data to tree.\n  public TreeNode deserialize(String data) {\n    if (data.equals(\"\"))\n      return null;\n\n    final String[] vals = data.split(\" \");\n    TreeNode root = new TreeNode(Integer.parseInt(vals[0]));\n    Queue<TreeNode> q = new LinkedList<>(Arrays.asList(root));\n\n    for (int i = 1; i < vals.length; i += 2) {\n      TreeNode node = q.poll();\n      if (!vals[i].equals(\"n\")) {\n        node.left = new TreeNode(Integer.parseInt(vals[i]));\n        q.offer(node.left);\n      }\n      if (!vals[i + 1].equals(\"n\")) {\n        node.right = new TreeNode(Integer.parseInt(vals[i + 1]));\n        q.offer(node.right);\n      }\n    }\n\n    return root;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Codec {\n public:\n  // Encodes a tree to a single string.\n  string serialize(TreeNode* root) {\n    if (root == nullptr)\n      return \"\";\n\n    string s;\n    queue<TreeNode*> q{{root}};\n\n    while (!q.empty()) {\n      TreeNode* node = q.front();\n      q.pop();\n      if (node != nullptr) {\n        s += to_string(node->val) + \" \";\n        q.push(node->left);\n        q.push(node->right);\n      } else {\n        s += \"n \";\n      }\n    }\n\n    return s;\n  }\n\n  // Decodes your encoded data to tree.\n  TreeNode* deserialize(string data) {\n    if (data.empty())\n      return nullptr;\n\n    istringstream iss(data);\n    string word;\n    iss >> word;\n    TreeNode* root = new TreeNode(stoi(word));\n    queue<TreeNode*> q{{root}};\n\n    while (iss >> word) {\n      TreeNode* node = q.front();\n      q.pop();\n      if (word != \"n\") {\n        node->left = new TreeNode(stoi(word));\n        q.push(node->left);\n      }\n      iss >> word;\n      if (word != \"n\") {\n        node->right = new TreeNode(stoi(word));\n        q.push(node->right);\n      }\n    }\n\n    return root;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "encode-and-decode-strings",
+    "serialize-and-deserialize-bst",
+    "find-duplicate-subtrees",
+    "serialize-and-deserialize-n-ary-tree"
+  ],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,71 @@
+{
+  "id": 0,
+  "slug": "magic-squares-in-grid",
+  "title": "Magic Squares In Grid",
+  "difficulty": "Medium",
+  "pattern": "math-geometry",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "Math",
+    "Matrix"
+  ],
+  "statementMd": "A `3 x 3` **magic square** is a `3 x 3` grid filled with distinct numbers **from **1** to **9 such that each row, column, and both diagonals all have the same sum.\n\nGiven a `row x col` `grid` of integers, how many `3 x 3` magic square subgrids are there?\n\nNote: while a magic square can only contain numbers from 1 to 9, `grid` may contain numbers up to 15.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** grid = [[4,3,8,4],[9,5,1,9],[2,7,6,2]]\n**Output:** 1\n**Explanation: **\nThe following subgrid is a 3 x 3 magic square:\n\nwhile this one is not:\n\nIn total, there is only one magic square inside the given grid.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** grid = [[8]]\n**Output:** 0\n\n```\n\n \n\n**Constraints:**\n\n- `row == grid.length`\n\n- `col == grid[i].length`\n\n- `1 <= row, col <= 10`\n\n- `0 <= grid[i][j] <= 15`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a math geometry to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def numMagicSquaresInside(self, grid: List[List[int]]) -> int:\n    def isMagic(i: int, j: int) -> int:\n      s = \"\".join(str(grid[i + num // 3][j + num % 3])\n                  for num in [0, 1, 2, 5, 8, 7, 6, 3])\n      return s in \"43816729\" * 2 or s in \"43816729\"[::-1] * 2\n\n    ans = 0\n\n    for i in range(len(grid) - 2):\n      for j in range(len(grid[0]) - 2):\n        if grid[i][j] % 2 == 0 and grid[i + 1][j + 1] == 5:\n          ans += isMagic(i, j)\n\n    return ans",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int numMagicSquaresInside(int[][] grid) {\n    int ans = 0;\n\n    for (int i = 0; i + 2 < grid.length; ++i)\n      for (int j = 0; j + 2 < grid[0].length; ++j)\n        if (grid[i][j] % 2 == 0 && grid[i + 1][j + 1] == 5)\n          if (isMagic(grid, i, j))\n            ++ans;\n\n    return ans;\n  }\n\n  private boolean isMagic(int[][] grid, int i, int j) {\n    String s = new String(\"\");\n\n    for (final int num : new int[] {0, 1, 2, 5, 8, 7, 6, 3})\n      s += Integer.toString(grid[i + num / 3][j + num % 3]);\n\n    return new String(\"4381672943816729\").contains(s) ||\n           new String(\"9276183492761834\").contains(s);\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int numMagicSquaresInside(vector<vector<int>>& grid) {\n    int ans = 0;\n\n    for (int i = 0; i + 2 < grid.size(); ++i)\n      for (int j = 0; j + 2 < grid[0].size(); ++j)\n        if (grid[i][j] % 2 == 0 && grid[i + 1][j + 1] == 5)\n          ans += isMagic(grid, i, j);\n\n    return ans;\n  }\n\n private:\n  int isMagic(const vector<vector<int>>& grid, int i, int j) {\n    string s;\n\n    for (const int num : {0, 1, 2, 5, 8, 7, 6, 3})\n      s += to_string(grid[i + num / 3][j + num % 3]);\n\n    return string(\"4381672943816729\").find(s) != string::npos ||\n           string(\"9276183492761834\").find(s) != string::npos;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "largest-magic-square"
+  ],
+  "hasPythonJudge": false
+}

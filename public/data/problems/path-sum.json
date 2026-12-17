@@ -1,0 +1,75 @@
+{
+  "id": 0,
+  "slug": "path-sum",
+  "title": "Path Sum",
+  "difficulty": "Easy",
+  "pattern": "trees",
+  "topics": [
+    "Tree",
+    "Depth-First Search",
+    "Breadth-First Search",
+    "Binary Tree"
+  ],
+  "statementMd": "Given the `root` of a binary tree and an integer `targetSum`, return `true` if the tree has a **root-to-leaf** path such that adding up all the values along the path equals `targetSum`.\n\nA **leaf** is a node with no children.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** root = [5,4,8,11,null,13,4,7,2,null,null,null,1], targetSum = 22\n**Output:** true\n**Explanation:** The root-to-leaf path with the target sum is shown.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** root = [1,2,3], targetSum = 5\n**Output:** false\n**Explanation:** There are two root-to-leaf paths in the tree:\n(1 --> 2): The sum is 3.\n(1 --> 3): The sum is 4.\nThere is no root-to-leaf path with sum = 5.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** root = [], targetSum = 0\n**Output:** false\n**Explanation:** Since the tree is empty, there are no root-to-leaf paths.\n\n```\n\n \n\n**Constraints:**\n\n- The number of nodes in the tree is in the range `[0, 5000]`.\n\n- `-1000 <= Node.val <= 1000`\n\n- `-1000 <= targetSum <= 1000`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a trees to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def hasPathSum(self, root: TreeNode, summ: int) -> bool:\n    if not root:\n      return False\n    if root.val == summ and not root.left and not root.right:\n      return True\n    return self.hasPathSum(root.left, summ - root.val) or \\\n        self.hasPathSum(root.right, summ - root.val)",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public boolean hasPathSum(TreeNode root, int sum) {\n    if (root == null)\n      return false;\n    if (root.val == sum && root.left == null && root.right == null)\n      return true;\n    return hasPathSum(root.left, sum - root.val) ||\n           hasPathSum(root.right, sum - root.val);\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  bool hasPathSum(TreeNode* root, int sum) {\n    if (root == nullptr)\n      return false;\n    if (root->val == sum && root->left == nullptr && root->right == nullptr)\n      return true;\n    return hasPathSum(root->left, sum - root->val) ||\n           hasPathSum(root->right, sum - root->val);\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "path-sum-ii",
+    "binary-tree-maximum-path-sum",
+    "sum-root-to-leaf-numbers",
+    "path-sum-iii",
+    "path-sum-iv"
+  ],
+  "hasPythonJudge": false
+}

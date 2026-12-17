@@ -1,0 +1,46 @@
+{
+  "id": 0,
+  "slug": "minimum-operations-to-make-the-integer-zero",
+  "title": "Minimum Operations to Make the Integer Zero",
+  "difficulty": "Medium",
+  "pattern": "bit-manipulation",
+  "topics": [
+    "Bit Manipulation",
+    "Brainteaser",
+    "Enumeration"
+  ],
+  "statementMd": "You are given two integers `num1` and `num2`.\n\nIn one operation, you can choose integer `i` in the range `[0, 60]` and subtract `2i + num2` from `num1`.\n\nReturn *the integer denoting the **minimum** number of operations needed to make* `num1` *equal to* `0`.\n\nIf it is impossible to make `num1` equal to `0`, return `-1`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** num1 = 3, num2 = -2\n**Output:** 3\n**Explanation:** We can make 3 equal to 0 with the following operations:\n- We choose i = 2 and subtract 22 + (-2) from 3, 3 - (4 + (-2)) = 1.\n- We choose i = 2 and subtract 22 + (-2) from 1, 1 - (4 + (-2)) = -1.\n- We choose i = 0 and subtract 20 + (-2) from -1, (-1) - (1 + (-2)) = 0.\nIt can be proven, that 3 is the minimum number of operations that we need to perform.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** num1 = 5, num2 = 7\n**Output:** -1\n**Explanation:** It can be proven, that it is impossible to make 5 equal to 0 with the given operation.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= num1 <= 109`\n\n- `-109 <= num2 <= 109`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "If we want to make integer n equal to 0 by only subtracting powers of 2 from n, in how many operations can we achieve it?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "We need at least - the number of bits in the binary representation of n, and at most - n."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Notice that, if it is possible to make num1 equal to 0, then we need at most 60 operations."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "broken-calculator",
+    "minimum-operations-to-reduce-x-to-zero"
+  ],
+  "hasPythonJudge": false
+}

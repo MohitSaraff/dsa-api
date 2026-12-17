@@ -1,0 +1,42 @@
+{
+  "id": 0,
+  "slug": "sleep",
+  "title": "Sleep",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [],
+  "statementMd": "Given a positive integer `millis`, write an asynchronous function that sleeps for `millis` milliseconds. It can resolve any value.\n\n**Note** that *minor* deviation from `millis` in the actual sleep duration is acceptable.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** millis = 100\n**Output:** 100\n**Explanation:** It should return a promise that resolves after 100ms.\nlet t = Date.now();\nsleep(100).then(() => {\n  console.log(Date.now() - t); // 100\n});\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** millis = 200\n**Output:** 200\n**Explanation:** It should return a promise that resolves after 200ms.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= millis <= 1000`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "In Javascript, you can execute code after some delay with the setTimeout(fn, sleepTime) function."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "An async function is defined as function which returns a Promise."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "To create a Promise, you can code new Promise((resolve, reject) => {}). When you want the function to return a value, code resolve(value) inside the callback."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "promise-time-limit",
+    "promise-pool"
+  ],
+  "hasPythonJudge": false
+}

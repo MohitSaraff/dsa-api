@@ -1,0 +1,45 @@
+{
+  "id": 0,
+  "slug": "can-convert-string-in-k-moves",
+  "title": "Can Convert String in K Moves",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Hash Table",
+    "String"
+  ],
+  "statementMd": "Given two strings `s` and `t`, your goal is to convert `s` into `t` in `k`** **moves or less.\n\nDuring the `ith` (`1 <= i <= k`) move you can:\n\n- Choose any index `j` (1-indexed) from `s`, such that `1 <= j <= s.length` and `j` has not been chosen in any previous move, and shift the character at that index `i` times.\n\n- Do nothing.\n\nShifting a character means replacing it by the next letter in the alphabet (wrapping around so that `'z'` becomes `'a'`). Shifting a character by `i` means applying the shift operations `i` times.\n\nRemember that any index `j` can be picked at most once.\n\nReturn `true` if it's possible to convert `s` into `t` in no more than `k` moves, otherwise return `false`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** s = \"input\", t = \"ouput\", k = 9\n**Output:** true\n**Explanation: **In the 6th move, we shift 'i' 6 times to get 'o'. And in the 7th move we shift 'n' to get 'u'.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** s = \"abc\", t = \"bcd\", k = 10\n**Output:** false\n**Explanation: **We need to shift each character in s one time to convert it into t. We can shift 'a' to 'b' during the 1st move. However, there is no way to shift the other characters in the remaining moves to obtain t from s.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** s = \"aab\", t = \"bbb\", k = 27\n**Output:** true\n**Explanation: **In the 1st move, we shift the first 'a' 1 time to get 'b'. In the 27th move, we shift the second 'a' 27 times to get 'b'.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= s.length, t.length <= 10^5`\n\n- `0 <= k <= 10^9`\n\n- `s`, `t` contain only lowercase English letters.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Observe that shifting a letter x times has the same effect of shifting the letter x + 26 times."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "You need to check whether k is large enough to cover all shifts with the same remainder after modulo 26."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "minimum-cost-to-convert-string-i",
+    "minimum-cost-to-convert-string-ii"
+  ],
+  "hasPythonJudge": false
+}

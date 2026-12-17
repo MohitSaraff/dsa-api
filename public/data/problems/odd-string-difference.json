@@ -1,0 +1,45 @@
+{
+  "id": 0,
+  "slug": "odd-string-difference",
+  "title": "Odd String Difference",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "String"
+  ],
+  "statementMd": "You are given an array of equal-length strings `words`. Assume that the length of each string is `n`.\n\nEach string `words[i]` can be converted into a **difference integer array** `difference[i]` of length `n - 1` where `difference[i][j] = words[i][j+1] - words[i][j]` where `0 <= j <= n - 2`. Note that the difference between two letters is the difference between their **positions** in the alphabet i.e. the position of `'a'` is `0`, `'b'` is `1`, and `'z'` is `25`.\n\n- For example, for the string `\"acb\"`, the difference integer array is `[2 - 0, 1 - 2] = [2, -1]`.\n\nAll the strings in words have the same difference integer array, **except one**. You should find that string.\n\nReturn* the string in *`words`* that has different **difference integer array**.*\n\n \n\n**Example 1:**\n\n```\n\n**Input:** words = [\"adc\",\"wzy\",\"abc\"]\n**Output:** \"abc\"\n**Explanation:**\n- The difference integer array of \"adc\" is [3 - 0, 2 - 3] = [3, -1].\n- The difference integer array of \"wzy\" is [25 - 22, 24 - 25]= [3, -1].\n- The difference integer array of \"abc\" is [1 - 0, 2 - 1] = [1, 1].\nThe odd array out is [1, 1], so we return the corresponding string, \"abc\".\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** words = [\"aaa\",\"bob\",\"ccc\",\"ddd\"]\n**Output:** \"bob\"\n**Explanation:** All the integer arrays are [0, 0] except for \"bob\", which corresponds to [13, -13].\n\n```\n\n \n\n**Constraints:**\n\n- `3 <= words.length <= 100`\n\n- `n == words[i].length`\n\n- `2 <= n <= 20`\n\n- `words[i]` consists of lowercase English letters.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Find the difference integer array for each string."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Compare them to find the odd one out."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "minimum-rounds-to-complete-all-tasks"
+  ],
+  "hasPythonJudge": false
+}

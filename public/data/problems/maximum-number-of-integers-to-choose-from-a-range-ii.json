@@ -1,0 +1,51 @@
+{
+  "id": 0,
+  "slug": "maximum-number-of-integers-to-choose-from-a-range-ii",
+  "title": "Maximum Number of Integers to Choose From a Range II",
+  "difficulty": "Medium",
+  "pattern": "binary-search",
+  "topics": [
+    "Array",
+    "Binary Search",
+    "Greedy",
+    "Sorting"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "It is optimal always to take the smallest possible integer you can choose."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Between every consecutive banned integers, can you find how many integers you can choose?"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Think of using binary search to find that."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "first-missing-positive",
+    "find-all-numbers-disappeared-in-an-array",
+    "append-k-integers-with-minimal-sum",
+    "replace-elements-in-an-array",
+    "maximum-number-of-integers-to-choose-from-a-range-i",
+    "maximize-the-distance-between-points-on-a-square"
+  ],
+  "hasPythonJudge": false
+}

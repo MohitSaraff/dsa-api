@@ -1,0 +1,43 @@
+{
+  "id": 0,
+  "slug": "buy-two-chocolates",
+  "title": "Buy Two Chocolates",
+  "difficulty": "Easy",
+  "pattern": "greedy",
+  "topics": [
+    "Array",
+    "Greedy",
+    "Sorting"
+  ],
+  "statementMd": "You are given an integer array `prices` representing the prices of various chocolates in a store. You are also given a single integer `money`, which represents your initial amount of money.\n\nYou must buy **exactly** two chocolates in such a way that you still have some **non-negative** leftover money. You would like to minimize the sum of the prices of the two chocolates you buy.\n\nReturn *the amount of money you will have leftover after buying the two chocolates*. If there is no way for you to buy two chocolates without ending up in debt, return `money`. Note that the leftover must be non-negative.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** prices = [1,2,2], money = 3\n**Output:** 0\n**Explanation:** Purchase the chocolates priced at 1 and 2 units respectively. You will have 3 - 3 = 0 units of money afterwards. Thus, we return 0.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** prices = [3,2,3], money = 3\n**Output:** 3\n**Explanation:** You cannot buy 2 chocolates without going in debt, so we return 3.\n\n```\n\n \n\n**Constraints:**\n\n- `2 <= prices.length <= 50`\n\n- `1 <= prices[i] <= 100`\n\n- `1 <= money <= 100`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Sort the array and check if the money is more than or equal to the sum of the two cheapest elements."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a greedy to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

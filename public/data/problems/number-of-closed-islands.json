@@ -1,0 +1,45 @@
+{
+  "id": 0,
+  "slug": "number-of-closed-islands",
+  "title": "Number of Closed Islands",
+  "difficulty": "Medium",
+  "pattern": "graphs",
+  "topics": [
+    "Array",
+    "Depth-First Search",
+    "Breadth-First Search",
+    "Union Find",
+    "Matrix"
+  ],
+  "statementMd": "Given a 2D `grid` consists of `0s` (land) and `1s` (water).  An *island* is a maximal 4-directionally connected group of `0s` and a *closed island* is an island **totally** (all left, top, right, bottom) surrounded by `1s.`\n\nReturn the number of *closed islands*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** grid = [[1,1,1,1,1,1,1,0],[1,0,0,0,0,1,1,0],[1,0,1,0,1,1,1,0],[1,0,0,0,0,1,0,1],[1,1,1,1,1,1,1,0]]\n**Output:** 2\n**Explanation:**\nIslands in gray are closed because they are completely surrounded by water (group of 1s).\n```\n\n**Example 2:**\n\n```\n\n**Input:** grid = [[0,0,1,0,0],[0,1,0,1,0],[0,1,1,1,0]]\n**Output:** 1\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** grid = [[1,1,1,1,1,1,1],\n               [1,0,0,0,0,0,1],\n               [1,0,1,1,1,0,1],\n               [1,0,1,0,1,0,1],\n               [1,0,1,1,1,0,1],\n               [1,0,0,0,0,0,1],\n               [1,1,1,1,1,1,1]]\n**Output:** 2\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= grid.length, grid[0].length <= 100`\n\n- `0 <= grid[i][j] <=1`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Exclude connected group of 0s on the corners because they are not closed island."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Return number of connected component of 0s on the grid."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

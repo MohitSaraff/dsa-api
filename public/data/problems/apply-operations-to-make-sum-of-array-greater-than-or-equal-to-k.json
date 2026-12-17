@@ -1,0 +1,43 @@
+{
+  "id": 0,
+  "slug": "apply-operations-to-make-sum-of-array-greater-than-or-equal-to-k",
+  "title": "Apply Operations to Make Sum of Array Greater Than or Equal to k",
+  "difficulty": "Medium",
+  "pattern": "greedy",
+  "topics": [
+    "Math",
+    "Greedy",
+    "Enumeration"
+  ],
+  "statementMd": "You are given a **positive** integer `k`. Initially, you have an array `nums = [1]`.\n\nYou can perform **any** of the following operations on the array **any** number of times (**possibly zero**):\n\n- Choose any element in the array and **increase** its value by `1`.\n\n- Duplicate any element in the array and add it to the end of the array.\n\nReturn *the **minimum** number of operations required to make the **sum** of elements of the final array greater than or equal to *`k`.\n\n \n\n**Example 1:**\n\n**Input:** k = 11\n\n**Output:** 5\n\n**Explanation:**\n\nWe can do the following operations on the array `nums = [1]`:\n\n- Increase the element by `1` three times. The resulting array is `nums = [4]`.\n\n- Duplicate the element two times. The resulting array is `nums = [4,4,4]`.\n\nThe sum of the final array is `4 + 4 + 4 = 12` which is greater than or equal to `k = 11`.\n\nThe total number of operations performed is `3 + 2 = 5`.\n\n**Example 2:**\n\n**Input:** k = 1\n\n**Output:** 0\n\n**Explanation:**\n\nThe sum of the original array is already greater than or equal to `1`, so no operations are needed.\n\n \n\n**Constraints:**\n\n- `1 <= k <= 105`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "It is optimal to make all the increase operations first and all the duplicate operations last."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Iterate over all possible number of increase operations that can be done and find the corresponding number of duplicate operations."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

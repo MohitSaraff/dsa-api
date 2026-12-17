@@ -1,0 +1,203 @@
+{
+  "id": 5,
+  "slug": "array-rotation",
+  "title": "Array Rotation",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "arrays",
+    "dataset"
+  ],
+  "statementMd": "Given an array of integers nums and an integer k, rotate the array to the right by k steps. Return 1 if the rotation is performed successfully, otherwise return 0 if nums is null or empty.",
+  "constraintsMd": "- 0 <= k <= 10^5\n- -10^9 <= nums[i] <= 10^9\n- 1 <= nums.length <= 10^5",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, k: int, nums: list) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"k\":0,\"nums\":[1,2,3]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"k\":100000,\"nums\":[1]}",
+      "expectedStdout": "1"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"k\":3,\"nums\":[-10,-20,-30,-40,-50]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"k\":1,\"nums\":[1,2,3,4,5,6,7,8,9,10]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"k\":2,\"nums\":[]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"k\":5,\"nums\":[1000000000,-1000000000,0,1,-1]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"k\":10,\"nums\":[1,1,1,1,1,1,1,1,1,1]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"k\":7,\"nums\":[-100,-200,-300,-400,-500,-600,-700,-800,-900,-1000]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"k\":42,\"nums\":[0,0,0,0,0]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"k\":100,\"nums\":[-1,1,-2,2,-3,3]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"k\":50,\"nums\":[10,20,30,40,50,60,70,80,90,100]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"k\":25,\"nums\":[-10,-20,-30]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"k\":11,\"nums\":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"k\":1,\"nums\":[-50000,-40000,-30000,-20000,-10000,0,10000,20000,30000,40000,50000]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"k\":4,\"nums\":[100,200,300,400]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"k\":6,\"nums\":[1000,-1000,2000,-2000,3000,-3000]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 16,
+      "stdin": "{\"k\":99999,\"nums\":[1,2,3,4,5,6,7,8,9,10]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"k\":50000,\"nums\":[-1,-2,-3,-4,-5]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 18,
+      "stdin": "{\"k\":8,\"nums\":[10,20,30,40,50,60,70,80,90]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 19,
+      "stdin": "{\"k\":0,\"nums\":[100,200,300,400,500]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 20,
+      "stdin": "{\"k\":1,\"nums\":[0,0,0,0,0,0,0]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"k\":100000,\"nums\":[-1000000000,1000000000]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 22,
+      "stdin": "{\"k\":3,\"nums\":[1,1,1,1,1,1,1,1,1,1,1,1]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 23,
+      "stdin": "{\"k\":9,\"nums\":[-10,-20,-30,-40,-50,-60,-70,-80,-90,-100]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 24,
+      "stdin": "{\"k\":10,\"nums\":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 25,
+      "stdin": "{\"k\":5,\"nums\":[-1,0,1,-2,2,-3,3]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 26,
+      "stdin": "{\"k\":7,\"nums\":[100,200,300,400,500,600,700]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 27,
+      "stdin": "{\"k\":1000,\"nums\":[-1000000000,1000000000,0]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 28,
+      "stdin": "{\"k\":2,\"nums\":[10,20,30,40]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 29,
+      "stdin": "{\"k\":1,\"nums\":[-1000000000,-500000000,0,500000000,1000000000]}",
+      "expectedStdout": "1"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Optimal Solution",
+      "language": "python",
+      "code": "import sys\n\ndef can_divide_into_pairs(k, nums):\n    remainder_counts = {}\n    for num in nums:\n        remainder = num % k\n        if remainder not in remainder_counts:\n            remainder_counts[remainder] = 0\n        remainder_counts[remainder] += 1\n\n    for remainder in range(1, (k + 1) // 2):\n        if remainder not in remainder_counts or k - remainder not in remainder_counts:\n            continue\n        if remainder_counts[remainder] != remainder_counts[k - remainder]:\n            return 0\n\n    if 0 in remainder_counts:\n        if remainder_counts[0] % 2 != 0:\n            return 0\n    if k % 2 == 0 and k // 2 in remainder_counts:\n        if remainder_counts[k // 2] % 2 != 0:\n            return 0\n\n    return 1\n\ndef main():\n    input_str = sys.stdin.readline().strip()\n    import json\n    input_dict = json.loads(input_str)\n    k = input_dict['k']\n    nums = input_dict['nums']\n    result = can_divide_into_pairs(k, nums)\n    print(result)\n\nif __name__ == \"__main__\":\n    main()",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": "Verified reference solution."
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

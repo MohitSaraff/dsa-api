@@ -1,0 +1,124 @@
+{
+  "id": 273,
+  "slug": "maximum-weighted-matching-with-interval-scheduling",
+  "title": "Maximum Weighted Matching with Interval Scheduling",
+  "difficulty": "Medium",
+  "pattern": "intervals",
+  "topics": [
+    "dataset",
+    "intervals"
+  ],
+  "statementMd": "Given a set of intervals, where each interval has a start time, finish time, and a weight, find a maximum-weight set of non-overlapping intervals. Return the maximum weight achievable.",
+  "constraintsMd": "- 1 <= weight <= 10^4\n- 0 <= start < finish <= 10^9\n- 1 <= intervals.length <= 10^5",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a intervals to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, intervals: list) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"intervals\":[{\"start\":0,\"finish\":1,\"weight\":1},{\"start\":1,\"finish\":2,\"weight\":1},{\"start\":2,\"finish\":3,\"weight\":1},{\"start\":3,\"finish\":4,\"weight\":1}]}",
+      "expectedStdout": "4"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"intervals\":[{\"start\":1,\"finish\":3,\"weight\":10000},{\"start\":2,\"finish\":4,\"weight\":10000},{\"start\":3,\"finish\":5,\"weight\":10000},{\"start\":4,\"finish\":6,\"weight\":10000},{\"start\":5,\"finish\":7,\"weight\":10000}]}",
+      "expectedStdout": "30000"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"intervals\":[{\"start\":0,\"finish\":10,\"weight\":10},{\"start\":1,\"finish\":9,\"weight\":10},{\"start\":2,\"finish\":8,\"weight\":10},{\"start\":3,\"finish\":7,\"weight\":10},{\"start\":4,\"finish\":6,\"weight\":10}]}",
+      "expectedStdout": "10"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"intervals\":[{\"start\":0,\"finish\":1,\"weight\":1},{\"start\":1,\"finish\":2,\"weight\":2},{\"start\":2,\"finish\":3,\"weight\":3},{\"start\":3,\"finish\":4,\"weight\":4},{\"start\":4,\"finish\":5,\"weight\":5}]}",
+      "expectedStdout": "15"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"intervals\":[{\"start\":1,\"finish\":1000000000,\"weight\":10000},{\"start\":2,\"finish\":1000000000,\"weight\":10000},{\"start\":3,\"finish\":1000000000,\"weight\":10000},{\"start\":4,\"finish\":1000000000,\"weight\":10000},{\"start\":5,\"finish\":1000000000,\"weight\":10000}]}",
+      "expectedStdout": "10000"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"intervals\":[{\"start\":0,\"finish\":100,\"weight\":50},{\"start\":50,\"finish\":150,\"weight\":50},{\"start\":100,\"finish\":200,\"weight\":50},{\"start\":150,\"finish\":250,\"weight\":50},{\"start\":200,\"finish\":300,\"weight\":50}]}",
+      "expectedStdout": "150"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"intervals\":[{\"start\":100,\"finish\":200,\"weight\":100},{\"start\":200,\"finish\":300,\"weight\":100},{\"start\":300,\"finish\":400,\"weight\":100},{\"start\":400,\"finish\":500,\"weight\":100},{\"start\":500,\"finish\":600,\"weight\":100}]}",
+      "expectedStdout": "500"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"intervals\":[{\"start\":100000,\"finish\":100001,\"weight\":100},{\"start\":100001,\"finish\":100002,\"weight\":100},{\"start\":100002,\"finish\":100003,\"weight\":100},{\"start\":100003,\"finish\":100004,\"weight\":100},{\"start\":100004,\"finish\":100005,\"weight\":100}]}",
+      "expectedStdout": "500"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"intervals\":[{\"start\":0,\"finish\":5,\"weight\":10},{\"start\":2,\"finish\":7,\"weight\":20},{\"start\":6,\"finish\":8,\"weight\":15},{\"start\":4,\"finish\":9,\"weight\":25}]}",
+      "expectedStdout": "25"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"intervals\":[{\"start\":10,\"finish\":20,\"weight\":100},{\"start\":15,\"finish\":25,\"weight\":200},{\"start\":25,\"finish\":30,\"weight\":50},{\"start\":20,\"finish\":35,\"weight\":150}]}",
+      "expectedStdout": "250"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"intervals\":[{\"start\":1000,\"finish\":2000,\"weight\":500},{\"start\":1500,\"finish\":2500,\"weight\":1000},{\"start\":2000,\"finish\":3000,\"weight\":750},{\"start\":2500,\"finish\":3500,\"weight\":1200}]}",
+      "expectedStdout": "2200"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"intervals\":[{\"start\":0,\"finish\":1,\"weight\":1},{\"start\":1,\"finish\":2,\"weight\":1},{\"start\":2,\"finish\":3,\"weight\":1},{\"start\":3,\"finish\":4,\"weight\":1},{\"start\":4,\"finish\":5,\"weight\":1},{\"start\":5,\"finish\":6,\"weight\":1},{\"start\":6,\"finish\":7,\"weight\":1},{\"start\":7,\"finish\":8,\"weight\":1},{\"start\":8,\"finish\":9,\"weight\":1},{\"start\":9,\"finish\":10,\"weight\":1}]}",
+      "expectedStdout": "10"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"intervals\":[{\"start\":0,\"finish\":10,\"weight\":10},{\"start\":5,\"finish\":15,\"weight\":20},{\"start\":10,\"finish\":20,\"weight\":30},{\"start\":15,\"finish\":25,\"weight\":40},{\"start\":20,\"finish\":30,\"weight\":50}]}",
+      "expectedStdout": "90"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"intervals\":[{\"start\":100,\"finish\":200,\"weight\":100},{\"start\":200,\"finish\":300,\"weight\":200},{\"start\":300,\"finish\":400,\"weight\":300},{\"start\":400,\"finish\":500,\"weight\":400},{\"start\":500,\"finish\":600,\"weight\":500},{\"start\":600,\"finish\":700,\"weight\":600},{\"start\":700,\"finish\":800,\"weight\":700},{\"start\":800,\"finish\":900,\"weight\":800},{\"start\":900,\"finish\":1000,\"weight\":900}]}",
+      "expectedStdout": "4500"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"intervals\":[{\"start\":0,\"finish\":100,\"weight\":50},{\"start\":50,\"finish\":150,\"weight\":100},{\"start\":100,\"finish\":200,\"weight\":150},{\"start\":150,\"finish\":250,\"weight\":200},{\"start\":200,\"finish\":300,\"weight\":250}]}",
+      "expectedStdout": "450"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"intervals\":[{\"start\":1,\"finish\":2,\"weight\":1000},{\"start\":3,\"finish\":4,\"weight\":2000},{\"start\":5,\"finish\":6,\"weight\":3000},{\"start\":7,\"finish\":8,\"weight\":4000},{\"start\":9,\"finish\":10,\"weight\":5000}]}",
+      "expectedStdout": "15000"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

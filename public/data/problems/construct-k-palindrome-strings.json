@@ -1,0 +1,44 @@
+{
+  "id": 0,
+  "slug": "construct-k-palindrome-strings",
+  "title": "Construct K Palindrome Strings",
+  "difficulty": "Medium",
+  "pattern": "greedy",
+  "topics": [
+    "Hash Table",
+    "String",
+    "Greedy",
+    "Counting"
+  ],
+  "statementMd": "Given a string `s` and an integer `k`, return `true` if you can use all the characters in `s` to construct **non-empty** `k` palindrome strings or `false` otherwise.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** s = \"annabelle\", k = 2\n**Output:** true\n**Explanation:** You can construct two palindromes using all characters in s.\nSome possible constructions \"anna\" + \"elble\", \"anbna\" + \"elle\", \"anellena\" + \"b\"\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** s = \"leetcode\", k = 3\n**Output:** false\n**Explanation:** It is impossible to construct 3 palindromes using all the characters of s.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** s = \"true\", k = 4\n**Output:** true\n**Explanation:** The only possible solution is to put each character in a separate string.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= s.length <= 105`\n\n- `s` consists of lowercase English letters.\n\n- `1 <= k <= 105`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "If the s.length < k we cannot construct k strings from s and answer is false."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "If the number of characters that have odd counts is > k then the minimum number of palindrome strings we can construct is > k and answer is false."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Otherwise you can construct exactly k palindrome strings and answer is true (why ?)."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

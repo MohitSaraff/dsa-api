@@ -1,0 +1,66 @@
+{
+  "id": 0,
+  "slug": "masking-personal-information",
+  "title": "Masking Personal Information",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "String"
+  ],
+  "statementMd": "You are given a personal information string `s`, representing either an **email address** or a **phone number**. Return *the **masked** personal information using the below rules*.\n\n**Email address:**\n\nAn email address is:\n\n- A **name** consisting of uppercase and lowercase English letters, followed by\n\n- The `'@'` symbol, followed by\n\n- The **domain** consisting of uppercase and lowercase English letters with a dot `'.'` somewhere in the middle (not the first or last character).\n\nTo mask an email:\n\n- The uppercase letters in the **name** and **domain** must be converted to lowercase letters.\n\n- The middle letters of the **name** (i.e., all but the first and last letters) must be replaced by 5 asterisks `\"*****\"`.\n\n**Phone number:**\n\nA phone number is formatted as follows:\n\n- The phone number contains 10-13 digits.\n\n- The last 10 digits make up the **local number**.\n\n- The remaining 0-3 digits, in the beginning, make up the **country code**.\n\n- **Separation characters** from the set `{'+', '-', '(', ')', ' '}` separate the above digits in some way.\n\nTo mask a phone number:\n\n- Remove all **separation characters**.\n\n- The masked phone number should have the form:\n\n- `\"***-***-XXXX\"` if the country code has 0 digits.\n\n- `\"+*-***-***-XXXX\"` if the country code has 1 digit.\n\n- `\"+**-***-***-XXXX\"` if the country code has 2 digits.\n\n- `\"+***-***-***-XXXX\"` if the country code has 3 digits.\n\n- `\"XXXX\"` is the last 4 digits of the **local number**.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** s = \"LeetCode@LeetCode.com\"\n**Output:** \"l*****e@leetcode.com\"\n**Explanation:** s is an email address.\nThe name and domain are converted to lowercase, and the middle of the name is replaced by 5 asterisks.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** s = \"AB@qq.com\"\n**Output:** \"a*****b@qq.com\"\n**Explanation:** s is an email address.\nThe name and domain are converted to lowercase, and the middle of the name is replaced by 5 asterisks.\nNote that even though \"ab\" is 2 characters, it still must have 5 asterisks in the middle.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** s = \"1(234)567-890\"\n**Output:** \"***-***-7890\"\n**Explanation:** s is a phone number.\nThere are 10 digits, so the local number is 10 digits and the country code is 0 digits.\nThus, the resulting masked number is \"***-***-7890\".\n\n```\n\n \n\n**Constraints:**\n\n- `s` is either a **valid** email or a phone number.\n\n- If `s` is an email:\n\n- `8 <= s.length <= 40`\n\n- `s` consists of uppercase and lowercase English letters and exactly one `'@'` symbol and `'.'` symbol.\n\n- If `s` is a phone number:\n\n- `10 <= s.length <= 20`\n\n- `s` consists of digits, spaces, and the symbols `'('`, `')'`, `'-'`, and `'+'`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def maskPII(self, S: str) -> str:\n    atIndex = S.find('@')\n    if atIndex != -1:\n      S = S.lower()\n      return S[0] + '*' * 5 + S[atIndex - 1:]\n\n    ans = ''.join(c for c in S if c.isdigit())\n\n    if len(ans) == 10:\n      return '***-***-' + ans[-4:]\n    return '+' + '*' * (len(ans) - 10) + '-***-***-' + ans[-4:]",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public String maskPII(String S) {\n    final int atIndex = S.indexOf('@');\n    if (atIndex > 0) {\n      S = S.toLowerCase();\n      return S.charAt(0) + \"*****\" + S.substring(atIndex - 1);\n    }\n\n    StringBuilder sb = new StringBuilder();\n    for (final char c : S.toCharArray())\n      if (Character.isDigit(c))\n        sb.append(c);\n\n    if (sb.length() == 10)\n      return \"***-***-\" + sb.substring(sb.length() - 4).toString();\n\n    return '+' + \"*\".repeat(sb.length() - 10) + \"-***-***-\" +\n        sb.substring(sb.length() - 4).toString();\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  string maskPII(string S) {\n    const int atIndex = S.find('@');\n    if (atIndex != string::npos) {\n      transform(begin(S), end(S), begin(S), ::tolower);\n      return S.substr(0, 1) + \"*****\" + S.substr(atIndex - 1);\n    }\n\n    string s;\n    for (const char c : S)\n      if (isdigit(c))\n        s += c;\n\n    if (s.length() == 10)\n      return \"***-***-\" + s.substr(s.length() - 4);\n    return '+' + string(s.length() - 10, '*') + \"-***-***-\" +\n           s.substr(s.length() - 4);\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

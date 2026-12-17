@@ -1,0 +1,79 @@
+{
+  "id": 117,
+  "slug": "target-sum-with-plus-or-minus",
+  "title": "Target Sum with Plus or Minus",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "arrays",
+    "dataset"
+  ],
+  "statementMd": "Given an array of integers `nums` and a target integer `target`, determine if it is possible to reach the target sum by performing either addition or subtraction on each number in `nums`. You must use each number exactly once. Return 1 if it is possible to reach the target sum, otherwise return 0.",
+  "constraintsMd": "- -1000 ≤ target ≤ 1000\n- -100 ≤ nums[i] ≤ 100\n- 1 ≤ nums.length ≤ 20",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, nums: list, target: int) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"nums\":[1,1,1,1,1],\"target\":3}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"nums\":[1,2],\"target\":3}",
+      "expectedStdout": "1"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"nums\":[1,2],\"target\":4}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"nums\":[10,20,30],\"target\":0}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"nums\":[1,1],\"target\":3}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"nums\":[2,2,2],\"target\":6}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"nums\":[2,2,2],\"target\":0}",
+      "expectedStdout": "1"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

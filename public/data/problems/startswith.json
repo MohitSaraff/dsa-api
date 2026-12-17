@@ -1,0 +1,194 @@
+{
+  "id": 382,
+  "slug": "startswith",
+  "title": "StartsWith",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "dataset",
+    "strings"
+  ],
+  "statementMd": "Given two strings, text and prefix, return 1 if the string text starts with the string prefix, otherwise return 0.",
+  "constraintsMd": "- text and prefix consist of lowercase English letters\n- 1 ≤ prefix.length ≤ 100\n- 1 ≤ text.length ≤ 100",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, text: str, prefix: str) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"text\":\"abcde\",\"prefix\":\"a\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"text\":\"abcdef\",\"prefix\":\"abcdef\"}",
+      "expectedStdout": "1"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"text\":\"xyz\",\"prefix\":\"abc\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"text\":\"hello\",\"prefix\":\"hello\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"text\":\"aaaa\",\"prefix\":\"aa\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"text\":\"bcdef\",\"prefix\":\"abc\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"text\":\"abcdef\",\"prefix\":\"abcd\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"text\":\"aaaaaa\",\"prefix\":\"aaaa\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"text\":\"xyz\",\"prefix\":\"xyz\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"text\":\"ababab\",\"prefix\":\"ababab\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"text\":\"abcdef\",\"prefix\":\"ab\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"text\":\"aaaaaa\",\"prefix\":\"a\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"text\":\"bcde\",\"prefix\":\"de\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"text\":\"hello\",\"prefix\":\"he\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"text\":\"xyzxyz\",\"prefix\":\"xyzx\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"text\":\"abcdefg\",\"prefix\":\"abcde\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 16,
+      "stdin": "{\"text\":\"abcdefgh\",\"prefix\":\"abcd\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"text\":\"defghi\",\"prefix\":\"def\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 18,
+      "stdin": "{\"text\":\"abcdefghij\",\"prefix\":\"abcdefg\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 19,
+      "stdin": "{\"text\":\"hijklmn\",\"prefix\":\"h\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 20,
+      "stdin": "{\"text\":\"mnopqr\",\"prefix\":\"mnopq\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"text\":\"stuvwx\",\"prefix\":\"s\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 22,
+      "stdin": "{\"text\":\"yzabc\",\"prefix\":\"y\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 23,
+      "stdin": "{\"text\":\"abcdefghi\",\"prefix\":\"abcdefghi\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 24,
+      "stdin": "{\"text\":\"abcdef\",\"prefix\":\"abcde\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 25,
+      "stdin": "{\"text\":\"efghij\",\"prefix\":\"efg\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 26,
+      "stdin": "{\"text\":\"abc\",\"prefix\":\"abc\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 27,
+      "stdin": "{\"text\":\"xyz\",\"prefix\":\"y\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 28,
+      "stdin": "{\"text\":\"aaaaa\",\"prefix\":\"aaaaa\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 29,
+      "stdin": "{\"text\":\"hello world\",\"prefix\":\"h\"}",
+      "expectedStdout": "1"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,48 @@
+{
+  "id": 0,
+  "slug": "clone-n-ary-tree",
+  "title": "Clone N-ary Tree",
+  "difficulty": "Medium",
+  "pattern": "trees",
+  "topics": [
+    "Hash Table",
+    "Tree",
+    "Depth-First Search",
+    "Breadth-First Search"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Traverse the tree, keep a hashtable with you and create a clone node for each node in the tree."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Start traversing the original tree again and connect each child pointer in the cloned tree the same way as the original tree with the help of the hashtable."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "clone-graph",
+    "copy-list-with-random-pointer",
+    "clone-binary-tree-with-random-pointer"
+  ],
+  "hasPythonJudge": false
+}

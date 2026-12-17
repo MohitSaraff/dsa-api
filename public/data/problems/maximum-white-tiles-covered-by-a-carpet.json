@@ -1,0 +1,48 @@
+{
+  "id": 0,
+  "slug": "maximum-white-tiles-covered-by-a-carpet",
+  "title": "Maximum White Tiles Covered by a Carpet",
+  "difficulty": "Medium",
+  "pattern": "sliding-window",
+  "topics": [
+    "Array",
+    "Binary Search",
+    "Greedy",
+    "Sliding Window",
+    "Sorting",
+    "Prefix Sum"
+  ],
+  "statementMd": "You are given a 2D integer array `tiles` where `tiles[i] = [li, ri]` represents that every tile `j` in the range `li <= j <= ri` is colored white.\n\nYou are also given an integer `carpetLen`, the length of a single carpet that can be placed **anywhere**.\n\nReturn *the **maximum** number of white tiles that can be covered by the carpet*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** tiles = [[1,5],[10,11],[12,18],[20,25],[30,32]], carpetLen = 10\n**Output:** 9\n**Explanation:** Place the carpet starting on tile 10.\nIt covers 9 white tiles, so we return 9.\nNote that there may be other places where the carpet covers 9 white tiles.\nIt can be shown that the carpet cannot cover more than 9 white tiles.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** tiles = [[10,11],[1,1]], carpetLen = 2\n**Output:** 2\n**Explanation:** Place the carpet starting on tile 10.\nIt covers 2 white tiles, so we return 2.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= tiles.length <= 5 * 104`\n\n- `tiles[i].length == 2`\n\n- `1 <= li <= ri <= 109`\n\n- `1 <= carpetLen <= 109`\n\n- The `tiles` are **non-overlapping**.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Think about the potential placements of the carpet in an optimal solution."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Can we use Prefix Sum and Binary Search to determine how many tiles are covered for a given placement?"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "maximum-number-of-vowels-in-a-substring-of-given-length"
+  ],
+  "hasPythonJudge": false
+}

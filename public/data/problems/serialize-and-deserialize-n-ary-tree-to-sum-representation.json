@@ -1,0 +1,194 @@
+{
+  "id": 477,
+  "slug": "serialize-and-deserialize-n-ary-tree-to-sum-representation",
+  "title": "Serialize and Deserialize N-ary Tree to Sum Representation",
+  "difficulty": "Medium",
+  "pattern": "trees",
+  "topics": [
+    "dataset",
+    "trees"
+  ],
+  "statementMd": "Given the root of an N-ary tree, serialize it into a sum representation and deserialize the sum representation back into the original N-ary tree. The serialization process involves traversing the tree in a specific order and generating a string representation based on the sum of node values at each level. The deserialization process involves reconstructing the tree from the sum representation. Return 1 if the deserialized tree is structurally identical and has the same values as the original tree, otherwise return 0. An empty tree should return 1.",
+  "constraintsMd": "- 0 <= Node.val <= 10^4\n- The number of nodes in the tree is in the range [0, 10^4].",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a trees to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, tree: dict) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"val\":1,\"children\":[{\"val\":2,\"children\":[]},{\"val\":3,\"children\":[{\"val\":4,\"children\":[]}]},{\"val\":5,\"children\":[]}]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"val\":1,\"children\":[{\"val\":2,\"children\":[]},{\"val\":3,\"children\":[]}]}",
+      "expectedStdout": "0"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"val\":1,\"children\":[]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"val\":10000,\"children\":[{\"val\":10000,\"children\":[]},{\"val\":10000,\"children\":[]}]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"val\":0,\"children\":[]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"val\":5,\"children\":[{\"val\":5,\"children\":[{\"val\":5,\"children\":[]}]}]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"val\":10,\"children\":[{\"val\":20,\"children\":[{\"val\":30,\"children\":[]}]}]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"val\":100,\"children\":[{\"val\":200,\"children\":[]},{\"val\":300,\"children\":[{\"val\":400,\"children\":[]}]}]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"val\":9,\"children\":[{\"val\":10,\"children\":[{\"val\":11,\"children\":[]},{\"val\":12,\"children\":[]}]},{\"val\":13,\"children\":[{\"val\":14,\"children\":[]}]},{\"val\":15,\"children\":[]}]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"val\":1000,\"children\":[{\"val\":2000,\"children\":[]},{\"val\":3000,\"children\":[{\"val\":4000,\"children\":[]},{\"val\":5000,\"children\":[{\"val\":6000,\"children\":[]}]}]},{\"val\":7000,\"children\":[{\"val\":8000,\"children\":[]}]}]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"val\":9999,\"children\":[{\"val\":9999,\"children\":[]},{\"val\":9999,\"children\":[]},{\"val\":9999,\"children\":[{\"val\":9999,\"children\":[]}]}]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"val\":1,\"children\":[{\"val\":2,\"children\":[{\"val\":3,\"children\":[]},{\"val\":4,\"children\":[]}]},{\"val\":5,\"children\":[{\"val\":6,\"children\":[]}]},{\"val\":7,\"children\":[]}]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"val\":0,\"children\":[{\"val\":0,\"children\":[]},{\"val\":0,\"children\":[]},{\"val\":0,\"children\":[{\"val\":0,\"children\":[]}]}]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"val\":1234,\"children\":[{\"val\":5678,\"children\":[]},{\"val\":9012,\"children\":[{\"val\":3456,\"children\":[]}]},{\"val\":7890,\"children\":[]}]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"val\":5432,\"children\":[{\"val\":8765,\"children\":[{\"val\":1234,\"children\":[]},{\"val\":5678,\"children\":[]}]},{\"val\":9012,\"children\":[]},{\"val\":3456,\"children\":[]}]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"val\":1111,\"children\":[]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 16,
+      "stdin": "{\"val\":100,\"children\":[]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"val\":50,\"children\":[{\"val\":25,\"children\":[]},{\"val\":25,\"children\":[]}]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 18,
+      "stdin": "{\"val\":8,\"children\":[{\"val\":2,\"children\":[]},{\"val\":2,\"children\":[]},{\"val\":2,\"children\":[]},{\"val\":2,\"children\":[]}]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 19,
+      "stdin": "{\"val\":10,\"children\":[{\"val\":5,\"children\":[{\"val\":2,\"children\":[]},{\"val\":3,\"children\":[]}]},{\"val\":5,\"children\":[]}]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 20,
+      "stdin": "{\"val\":0,\"children\":[{\"val\":0,\"children\":[{\"val\":0,\"children\":[]}]}]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"val\":20,\"children\":[{\"val\":10,\"children\":[{\"val\":5,\"children\":[]}]}]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 22,
+      "stdin": "{\"val\":15,\"children\":[{\"val\":5,\"children\":[]},{\"val\":5,\"children\":[]},{\"val\":5,\"children\":[]}]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 23,
+      "stdin": "{\"val\":7,\"children\":[{\"val\":3,\"children\":[{\"val\":1,\"children\":[]},{\"val\":2,\"children\":[]}]},{\"val\":4,\"children\":[]}]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 24,
+      "stdin": "{\"val\":6,\"children\":[{\"val\":7,\"children\":[]},{\"val\":8,\"children\":[]}]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 25,
+      "stdin": "{\"val\":10000,\"children\":[{\"val\":1,\"children\":[]},{\"val\":9999,\"children\":[]}]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 26,
+      "stdin": "{\"val\":9999,\"children\":[{\"val\":0,\"children\":[]},{\"val\":0,\"children\":[]},{\"val\":0,\"children\":[]}]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 27,
+      "stdin": "{\"val\":123,\"children\":[{\"val\":456,\"children\":[]},{\"val\":789,\"children\":[]},{\"val\":0,\"children\":[]}]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 28,
+      "stdin": "{\"val\":0,\"children\":[{\"val\":10,\"children\":[]},{\"val\":0,\"children\":[]},{\"val\":20,\"children\":[]}]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 29,
+      "stdin": "{\"val\":99,\"children\":[{\"val\":1,\"children\":[]},{\"val\":2,\"children\":[]},{\"val\":3,\"children\":[]},{\"val\":4,\"children\":[]}]}",
+      "expectedStdout": "0"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

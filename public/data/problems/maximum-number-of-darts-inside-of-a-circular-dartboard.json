@@ -1,0 +1,43 @@
+{
+  "id": 0,
+  "slug": "maximum-number-of-darts-inside-of-a-circular-dartboard",
+  "title": "Maximum Number of Darts Inside of a Circular Dartboard",
+  "difficulty": "Hard",
+  "pattern": "math-geometry",
+  "topics": [
+    "Array",
+    "Math",
+    "Geometry"
+  ],
+  "statementMd": "Alice is throwing `n` darts on a very large wall. You are given an array `darts` where `darts[i] = [xi, yi]` is the position of the `ith` dart that Alice threw on the wall.\n\nBob knows the positions of the `n` darts on the wall. He wants to place a dartboard of radius `r` on the wall so that the maximum number of darts that Alice throws lie on the dartboard.\n\nGiven the integer `r`, return *the maximum number of darts that can lie on the dartboard*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** darts = [[-2,0],[2,0],[0,2],[0,-2]], r = 2\n**Output:** 4\n**Explanation:** Circle dartboard with center in (0,0) and radius = 2 contain all points.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** darts = [[-3,0],[3,0],[2,6],[5,4],[0,9],[7,8]], r = 5\n**Output:** 5\n**Explanation:** Circle dartboard with center in (0,4) and radius = 5 contain all points except the point (7,8).\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= darts.length <= 100`\n\n- `darts[i].length == 2`\n\n- `-104 <= xi, yi <= 104`\n\n- All the `darts` are unique\n\n- `1 <= r <= 5000`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "If there is an optimal solution, you can always move the circle so that two points lie on the boundary of the circle."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "When the radius is fixed, you can find either 0 or 1 or 2 circles that pass two given points at the same time."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Loop for each pair of points and find the center of the circle, after that count the number of points inside the circle."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

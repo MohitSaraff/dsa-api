@@ -1,0 +1,79 @@
+{
+  "id": 396,
+  "slug": "validate-filename",
+  "title": "Validate Filename",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "dataset",
+    "strings"
+  ],
+  "statementMd": "Given a filename string, determine if it is a valid filename according to the following rules:\n\n1.  The filename must start with an alphabet character (a-z or A-Z).\n2.  The filename can contain alphabet characters (a-z, A-Z), digits (0-9), underscores (_), or hyphens (-).\n3.  The filename must end with a file extension consisting of a dot (.) followed by 1 to 3 alphabet characters (a-z or A-Z).\n\nReturn 1 if the filename is valid, and 0 otherwise.",
+  "constraintsMd": "- 1 ≤ filename.length ≤ 100",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, filename: str) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"filename\":\"valid_file.doc\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"filename\":\"another-valid_file.PDF\"}",
+      "expectedStdout": "1"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"filename\":\"invalid file.txt\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"filename\":\"123invalid.jpg\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"filename\":\"very_long_filename_with_many_characters.dat\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"filename\":\"no_extension\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"filename\":\"file.\"}",
+      "expectedStdout": "0"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,70 @@
+{
+  "id": 0,
+  "slug": "range-addition-ii",
+  "title": "Range Addition II",
+  "difficulty": "Easy",
+  "pattern": "math-geometry",
+  "topics": [
+    "Array",
+    "Math"
+  ],
+  "statementMd": "You are given an `m x n` matrix `M` initialized with all `0`'s and an array of operations `ops`, where `ops[i] = [ai, bi]` means `M[x][y]` should be incremented by one for all `0 <= x < ai` and `0 <= y < bi`.\n\nCount and return *the number of maximum integers in the matrix after performing all the operations*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** m = 3, n = 3, ops = [[2,2],[3,3]]\n**Output:** 4\n**Explanation:** The maximum integer in M is 2, and there are four of it in M. So return 4.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** m = 3, n = 3, ops = [[2,2],[3,3],[3,3],[3,3],[2,2],[3,3],[3,3],[3,3],[2,2],[3,3],[3,3],[3,3]]\n**Output:** 4\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** m = 3, n = 3, ops = []\n**Output:** 9\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= m, n <= 4 * 104`\n\n- `0 <= ops.length <= 104`\n\n- `ops[i].length == 2`\n\n- `1 <= ai <= m`\n\n- `1 <= bi <= n`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a math geometry to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def maxCount(self, m: int, n: int, ops: List[List[int]]) -> int:\n    minY = m\n    minX = n\n\n    for y, x in ops:\n      minY = min(minY, y)\n      minX = min(minX, x)\n\n    return minX * minY",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int maxCount(int m, int n, int[][] ops) {\n    int minY = m;\n    int minX = n;\n\n    for (int[] op : ops) {\n      minY = Math.min(minY, op[0]);\n      minX = Math.min(minX, op[1]);\n    }\n\n    return minX * minY;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int maxCount(int m, int n, vector<vector<int>>& ops) {\n    int minY = m;\n    int minX = n;\n\n    for (const vector<int>& op : ops) {\n      minY = min(minY, op[0]);\n      minX = min(minX, op[1]);\n    }\n\n    return minX * minY;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "range-addition",
+    "sum-of-matrix-after-queries"
+  ],
+  "hasPythonJudge": false
+}

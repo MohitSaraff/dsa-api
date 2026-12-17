@@ -1,0 +1,43 @@
+{
+  "id": 0,
+  "slug": "check-if-word-can-be-placed-in-crossword",
+  "title": "Check if Word Can Be Placed In Crossword",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Matrix",
+    "Enumeration"
+  ],
+  "statementMd": "You are given an `m x n` matrix `board`, representing the** current **state of a crossword puzzle. The crossword contains lowercase English letters (from solved words), `' '` to represent any **empty **cells, and `'#'` to represent any **blocked** cells.\n\nA word can be placed** horizontally** (left to right **or** right to left) or **vertically** (top to bottom **or** bottom to top) in the board if:\n\n- It does not occupy a cell containing the character `'#'`.\n\n- The cell each letter is placed in must either be `' '` (empty) or **match** the letter already on the `board`.\n\n- There must not be any empty cells `' '` or other lowercase letters **directly left or right**** **of the word if the word was placed **horizontally**.\n\n- There must not be any empty cells `' '` or other lowercase letters **directly above or below** the word if the word was placed **vertically**.\n\nGiven a string `word`, return `true`* if *`word`* can be placed in *`board`*, or *`false`* **otherwise***.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** board = [[\"#\", \" \", \"#\"], [\" \", \" \", \"#\"], [\"#\", \"c\", \" \"]], word = \"abc\"\n**Output:** true\n**Explanation:** The word \"abc\" can be placed as shown above (top to bottom).\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** board = [[\" \", \"#\", \"a\"], [\" \", \"#\", \"c\"], [\" \", \"#\", \"a\"]], word = \"ac\"\n**Output:** false\n**Explanation:** It is impossible to place the word because there will always be a space/letter above or below it.\n```\n\n**Example 3:**\n\n```\n\n**Input:** board = [[\"#\", \" \", \"#\"], [\" \", \" \", \"#\"], [\"#\", \" \", \"c\"]], word = \"ca\"\n**Output:** true\n**Explanation:** The word \"ca\" can be placed as shown above (right to left).\n\n```\n\n \n\n**Constraints:**\n\n- `m == board.length`\n\n- `n == board[i].length`\n\n- `1 <= m * n <= 2 * 105`\n\n- `board[i][j]` will be `' '`, `'#'`, or a lowercase English letter.\n\n- `1 <= word.length <= max(m, n)`\n\n- `word` will contain only lowercase English letters.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Check all possible placements for the word."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "There is a limited number of places where a word can start."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

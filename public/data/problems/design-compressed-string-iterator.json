@@ -1,0 +1,72 @@
+{
+  "id": 0,
+  "slug": "design-compressed-string-iterator",
+  "title": "Design Compressed String Iterator",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "String",
+    "Design",
+    "Iterator"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass StringIterator:\n  def __init__(self, compressedString: str):\n    self.s = compressedString\n    self.i = 0    # s's index\n    self.num = 0  # currentChar's count\n    self.currentChar = ' '\n\n  def next(self) -> str:\n    if not self.hasNext():\n      return ' '\n\n    if self.num == 0:\n      self.currentChar = self.s[self.i]\n      self.i += 1\n      while self.i < len(self.s) and self.s[self.i].isdigit():\n        self.num = self.num * 10 + (ord(self.s[self.i]) - ord('0'))\n        self.i += 1\n\n    self.num -= 1\n    return self.currentChar\n\n  def hasNext(self) -> bool:\n    return self.i < len(self.s) or self.num > 0",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class StringIterator {\n  public StringIterator(String compressedString) {\n    s = compressedString;\n  }\n\n  public char next() {\n    if (!hasNext())\n      return ' ';\n\n    if (num == 0) {\n      currentChar = s.charAt(i++);\n      while (i < s.length() && Character.isDigit(s.charAt(i)))\n        num = num * 10 + (s.charAt(i++) - '0');\n    }\n\n    --num;\n    return currentChar;\n  }\n\n  public boolean hasNext() {\n    return i < s.length() || num > 0;\n  }\n\n  private final String s;\n  private int i = 0;   // s's index\n  private int num = 0; // currentChar's count\n  private char currentChar = ' ';\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class StringIterator {\n public:\n  StringIterator(string compressedString) : s(compressedString) {}\n\n  char next() {\n    if (!hasNext())\n      return ' ';\n\n    if (num == 0) {\n      currentChar = s[i++];\n      while (i < s.length() && isdigit(s[i]))\n        num = num * 10 + (s[i++] - '0');\n    }\n\n    --num;\n    return currentChar;\n  }\n\n  bool hasNext() {\n    return i < s.length() || num > 0;\n  }\n\n private:\n  const string s;\n  int i = 0;    // s's index\n  int num = 0;  // currentChar's count\n  char currentChar = ' ';\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "lru-cache",
+    "string-compression"
+  ],
+  "hasPythonJudge": false
+}

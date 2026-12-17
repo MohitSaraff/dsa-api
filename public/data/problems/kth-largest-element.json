@@ -1,0 +1,194 @@
+{
+  "id": 259,
+  "slug": "kth-largest-element",
+  "title": "Kth Largest Element",
+  "difficulty": "Easy",
+  "pattern": "heap-priority-queue",
+  "topics": [
+    "dataset",
+    "heap"
+  ],
+  "statementMd": "Given an array of integers `nums` and an integer `k`, return 1 if the kth largest element is greater than 0, otherwise return 0. Assume k is always valid: 1 <= k <= array's length.",
+  "constraintsMd": "- -10^4 <= nums[i] <= 10^4\n- 1 <= k <= nums.length <= 10^5",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a heap priority queue to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, k: int, nums: list) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"k\":1,\"nums\":[5,4,3,2,1]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"k\":5,\"nums\":[-1,-2,-3,-4,-5]}",
+      "expectedStdout": "0"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"k\":3,\"nums\":[1,2,3,4,5,6,7,8,9,10]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"k\":10,\"nums\":[10,9,8,7,6,5,4,3,2,1]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"k\":1,\"nums\":[0,0,0,0,0]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"k\":2,\"nums\":[-10,10]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"k\":5,\"nums\":[1,2,3,4,5,6,7,8,9,10,10,10,10,10,10]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"k\":8,\"nums\":[-1,-2,-3,-4,-5,0,1,2]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"k\":1,\"nums\":[0,0,0,0,-1]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"k\":5,\"nums\":[10000,10000,10000,10000,10000]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"k\":10,\"nums\":[-10000,-9999,-9998,-9997,-9996,-9995,-9994,-9993,-9992,-9991]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"k\":3,\"nums\":[-1,0,1,2,3,4,5,6,7,8,9,10]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"k\":2,\"nums\":[-100,-50,0,50,100]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"k\":1,\"nums\":[-10,-20,-30,-40,-50,-60,-70,-80,-90,-100]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"k\":4,\"nums\":[100,100,100,100,100,100,100,100,100,100]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"k\":8,\"nums\":[10,20,30,40,50,60,70,80,90,100,1000]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 16,
+      "stdin": "{\"k\":7,\"nums\":[-10000,-9999,-9998,-9997,-9996,-9995,-9994,-9993]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"k\":1,\"nums\":[10000,0,0,0,0,0,0,0,0,0]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 18,
+      "stdin": "{\"k\":5,\"nums\":[10,20,30,40,50,-10,-20,-30,-40,-50]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 19,
+      "stdin": "{\"k\":3,\"nums\":[0,0,0,0,0,0,0,0,0,10000]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 20,
+      "stdin": "{\"k\":2,\"nums\":[-10000,-9999,10000,10000,10000,10000,10000,10000,10000]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"k\":9,\"nums\":[10000,10000,10000,10000,10000,10000,10000,10000,10000,0]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 22,
+      "stdin": "{\"k\":6,\"nums\":[100,100,100,100,100,-100,-100,-100,-100,-100]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 23,
+      "stdin": "{\"k\":4,\"nums\":[-1,-2,-3,10000,10000,10000,10000,10000,10000,10000]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 24,
+      "stdin": "{\"k\":1,\"nums\":[10000,-10000,0,0,0]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 25,
+      "stdin": "{\"k\":5,\"nums\":[1,2,3,4,5,6,7,8,9]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 26,
+      "stdin": "{\"k\":3,\"nums\":[-10000,-9999,-9998,0,10000]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 27,
+      "stdin": "{\"k\":2,\"nums\":[0,10000,-10000,-9999,0]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 28,
+      "stdin": "{\"k\":1,\"nums\":[-1,-2,-3,-4,-5,10000]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 29,
+      "stdin": "{\"k\":10,\"nums\":[10000,10000,10000,10000,10000,10000,10000,10000,10000,0]}",
+      "expectedStdout": "0"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

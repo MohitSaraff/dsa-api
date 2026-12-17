@@ -1,0 +1,194 @@
+{
+  "id": 229,
+  "slug": "path-existence-in-network",
+  "title": "Path Existence in Network",
+  "difficulty": "Medium",
+  "pattern": "graphs",
+  "topics": [
+    "dataset",
+    "graphs"
+  ],
+  "statementMd": "Given a directed graph represented by a list of edges, a source node, and a sink node, determine if there exists at least one path from the source to the sink. Return 1 if a path exists, otherwise return 0.",
+  "constraintsMd": "- The number of nodes is at most 100.\n- Nodes are represented by non-negative integers.\n- The graph is represented by a list of directed edges, where each edge is a pair of node indices.",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a graphs to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, sink: int, edges: list, source: int) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"sink\":0,\"edges\":[],\"source\":0}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"sink\":1,\"edges\":[[0,1],[1,0]],\"source\":0}",
+      "expectedStdout": "1"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"sink\":2,\"edges\":[[0,1],[1,2]],\"source\":0}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"sink\":3,\"edges\":[[0,1],[0,2],[1,3],[2,3]],\"source\":0}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"sink\":4,\"edges\":[[0,1],[1,2],[2,3],[3,4]],\"source\":0}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"sink\":0,\"edges\":[[1,0],[2,0]],\"source\":1}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"sink\":0,\"edges\":[],\"source\":1}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"sink\":5,\"edges\":[[0,1],[1,2],[2,3],[3,4],[4,5],[0,5]],\"source\":0}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"sink\":0,\"edges\":[[1,0],[2,0],[3,0]],\"source\":3}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"sink\":1,\"edges\":[[0,1],[1,0],[2,1]],\"source\":2}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"sink\":2,\"edges\":[[0,1],[1,2],[0,2]],\"source\":0}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"sink\":3,\"edges\":[[0,1],[1,2],[2,3],[3,0]],\"source\":0}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"sink\":0,\"edges\":[[1,0],[2,0],[0,1],[0,2]],\"source\":1}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"sink\":1,\"edges\":[[0,1],[1,0],[2,1],[1,2]],\"source\":0}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"sink\":4,\"edges\":[[0,1],[1,2],[2,3],[3,4],[0,4]],\"source\":0}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"sink\":2,\"edges\":[[0,1]],\"source\":2}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 16,
+      "stdin": "{\"sink\":1,\"edges\":[[0,1],[1,0]],\"source\":1}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"sink\":3,\"edges\":[[0,1],[1,2],[0,3]],\"source\":0}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 18,
+      "stdin": "{\"sink\":0,\"edges\":[[1,0],[2,0],[3,0]],\"source\":2}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 19,
+      "stdin": "{\"sink\":4,\"edges\":[[0,1],[2,3],[3,4]],\"source\":0}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 20,
+      "stdin": "{\"sink\":5,\"edges\":[[0,1],[1,2],[2,3],[3,4],[4,5]],\"source\":5}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"sink\":1,\"edges\":[[0,1]],\"source\":1}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 22,
+      "stdin": "{\"sink\":2,\"edges\":[[0,1],[1,2],[2,0]],\"source\":2}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 23,
+      "stdin": "{\"sink\":0,\"edges\":[[1,0],[2,0]],\"source\":0}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 24,
+      "stdin": "{\"sink\":6,\"edges\":[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6]],\"source\":0}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 25,
+      "stdin": "{\"sink\":0,\"edges\":[[1,0],[2,0],[3,0],[4,0]],\"source\":4}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 26,
+      "stdin": "{\"sink\":1,\"edges\":[[0,1],[2,1],[3,1]],\"source\":3}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 27,
+      "stdin": "{\"sink\":5,\"edges\":[[0,1],[1,2],[2,3],[3,4],[4,5],[0,5],[1,5]],\"source\":0}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 28,
+      "stdin": "{\"sink\":3,\"edges\":[[0,1],[1,2],[2,3],[0,3]],\"source\":0}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 29,
+      "stdin": "{\"sink\":0,\"edges\":[[1,0],[2,0],[3,0],[4,0],[5,0]],\"source\":5}",
+      "expectedStdout": "1"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

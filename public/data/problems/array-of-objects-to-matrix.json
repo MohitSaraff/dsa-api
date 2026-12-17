@@ -1,0 +1,42 @@
+{
+  "id": 0,
+  "slug": "array-of-objects-to-matrix",
+  "title": "Array of Objects to Matrix",
+  "difficulty": "Hard",
+  "pattern": "arrays-hashing",
+  "topics": [],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "How could you split the problem up into sub-problems?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "1.) Write a function that converts a single object into a dictionary that maps the path name to values. You can solve this recursively by keeping track of current path list."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "2.) Write a function that converts a list of dictionaries into a matrix. Start by creating a list of all possible paths in any of the dictionaries. This will represent the columns."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "json-deep-equal",
+    "convert-object-to-json-string"
+  ],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,75 @@
+{
+  "id": 862,
+  "slug": "kth-ancestor-of-a-tree-node",
+  "title": "Kth Ancestor of a Tree Node",
+  "difficulty": "Hard",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Binary Search",
+    "Dynamic Programming",
+    "Tree",
+    "Depth-First Search",
+    "Breadth-First Search",
+    "Design"
+  ],
+  "statementMd": "You are given a tree with `n` nodes numbered from `0` to `n - 1` in the form of a parent array `parent` where `parent[i]` is the parent of `ith` node. The root of the tree is node `0`. Find the `kth` ancestor of a given node.\n\nThe `kth` ancestor of a tree node is the `kth` node in the path from that node to the root node.\n\nImplement the `TreeAncestor` class:\n\n- `TreeAncestor(int n, int[] parent)` Initializes the object with the number of nodes in the tree and the parent array.\n\n- `int getKthAncestor(int node, int k)` return the `kth` ancestor of the given node `node`. If there is no such ancestor, return `-1`.\n\n \n\n**Example 1:**\n\n```\n\n**Input**\n[\"TreeAncestor\", \"getKthAncestor\", \"getKthAncestor\", \"getKthAncestor\"]\n[[7, [-1, 0, 0, 1, 1, 2, 2]], [3, 1], [5, 2], [6, 3]]\n**Output**\n[null, 1, 0, -1]\n\n**Explanation**\nTreeAncestor treeAncestor = new TreeAncestor(7, [-1, 0, 0, 1, 1, 2, 2]);\ntreeAncestor.getKthAncestor(3, 1); // returns 1 which is the parent of 3\ntreeAncestor.getKthAncestor(5, 2); // returns 0 which is the grandparent of 5\ntreeAncestor.getKthAncestor(6, 3); // returns -1 because there is no such ancestor\n```\n\n \n\n**Constraints:**\n\n- `1 <= k <= n <= 5 * 104`\n\n- `parent.length == n`\n\n- `parent[0] == -1`\n\n- `0 <= parent[i] < n` for all `0 < i < n`\n\n- `0 <= node < n`\n\n- There will be at most `5 * 104` queries.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "The queries must be answered efficiently to avoid time limit exceeded verdict."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Use sparse table (dynamic programming application) to travel the tree upwards in a fast way."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"nums\":[1,2,3,4,5],\"target\":5}",
+      "expectedStdout": "[1,2,3]"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"nums\":[1,1,1,1,1],\"target\":3}",
+      "expectedStdout": "[1,1,1]"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"nums\":[-1,-2,-3,-4,-5],\"target\":-10}",
+      "expectedStdout": "[]"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"nums\":[1,2,3,4,5],\"target\":100}",
+      "expectedStdout": "[]"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"nums\":[],\"target\":5}",
+      "expectedStdout": "[]"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [
+    "minimum-edge-weight-equilibrium-queries-in-a-tree"
+  ],
+  "hasPythonJudge": false
+}

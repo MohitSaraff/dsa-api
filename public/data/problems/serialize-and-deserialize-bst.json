@@ -1,0 +1,68 @@
+{
+  "id": 0,
+  "slug": "serialize-and-deserialize-bst",
+  "title": "Serialize and Deserialize BST",
+  "difficulty": "Medium",
+  "pattern": "binary-search",
+  "topics": [
+    "String",
+    "Tree",
+    "Depth-First Search",
+    "Breadth-First Search",
+    "Design",
+    "Binary Search Tree",
+    "Binary Tree"
+  ],
+  "statementMd": "Serialization is converting a data structure or object into a sequence of bits so that it can be stored in a file or memory buffer, or transmitted across a network connection link to be reconstructed later in the same or another computer environment.\n\nDesign an algorithm to serialize and deserialize a **binary search tree**. There is no restriction on how your serialization/deserialization algorithm should work. You need to ensure that a binary search tree can be serialized to a string, and this string can be deserialized to the original tree structure.\n\n**The encoded string should be as compact as possible.**\n\n \n\n**Example 1:**\n\n```\n**Input:** root = [2,1,3]\n**Output:** [2,1,3]\n\n```\n**Example 2:**\n\n```\n**Input:** root = []\n**Output:** []\n\n```\n\n \n\n**Constraints:**\n\n- The number of nodes in the tree is in the range `[0, 104]`.\n\n- `0 <= Node.val <= 104`\n\n- The input tree is **guaranteed** to be a binary search tree.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a binary search to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "public class Codec {\n  // Encodes a tree to a single string.\n  public String serialize(TreeNode root) {\n    if (root == null)\n      return \"\";\n\n    StringBuilder sb = new StringBuilder();\n\n    serialize(root, sb);\n    return sb.toString();\n  }\n\n  // Decodes your encoded data to tree.\n  public TreeNode deserialize(String data) {\n    if (data.isEmpty())\n      return null;\n\n    final String[] vals = data.split(\" \");\n    Queue<Integer> q = new ArrayDeque<>();\n\n    for (final String val : vals)\n      q.offer(Integer.parseInt(val));\n\n    return deserialize(Integer.MIN_VALUE, Integer.MAX_VALUE, q);\n  }\n\n  private void serialize(TreeNode root, StringBuilder sb) {\n    if (root == null)\n      return;\n\n    sb.append(root.val).append(\" \");\n    serialize(root.left, sb);\n    serialize(root.right, sb);\n  }\n\n  private TreeNode deserialize(int min, int max, Queue<Integer> q) {\n    if (q.isEmpty())\n      return null;\n\n    final int val = q.peek();\n    if (val < min || val > max)\n      return null;\n\n    q.poll();\n    TreeNode root = new TreeNode(val);\n    root.left = deserialize(min, val, q);\n    root.right = deserialize(val, max, q);\n    return root;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Codec {\n public:\n  string serialize(TreeNode* root) {\n    if (root == nullptr)\n      return \"\";\n\n    string s;\n\n    serialize(root, s);\n    return s;\n  }\n\n  TreeNode* deserialize(string data) {\n    if (data.empty())\n      return nullptr;\n\n    istringstream iss(data);\n    queue<int> q;\n\n    for (string s; iss >> s;)\n      q.push(stoi(s));\n\n    return deserialize(INT_MIN, INT_MAX, q);\n  }\n\n private:\n  void serialize(TreeNode* root, string& s) {\n    if (root == nullptr)\n      return;\n\n    s += to_string(root->val) + \" \";\n    serialize(root->left, s);\n    serialize(root->right, s);\n  }\n\n  TreeNode* deserialize(int min, int max, queue<int>& q) {\n    if (q.empty())\n      return nullptr;\n\n    const int val = q.front();\n    if (val < min || val > max)\n      return nullptr;\n\n    q.pop();\n    TreeNode* root = new TreeNode(val);\n    root->left = deserialize(min, val, q);\n    root->right = deserialize(val, max, q);\n    return root;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "serialize-and-deserialize-binary-tree",
+    "find-duplicate-subtrees",
+    "serialize-and-deserialize-n-ary-tree"
+  ],
+  "hasPythonJudge": false
+}

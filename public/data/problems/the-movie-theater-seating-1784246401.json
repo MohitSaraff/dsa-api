@@ -1,0 +1,220 @@
+{
+  "id": 509,
+  "slug": "the-movie-theater-seating-1784246401",
+  "title": "The Movie Theater Seating",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [],
+  "statementMd": "In a movie theater, there are `n` seats arranged in a row. Each seat can be either empty or occupied by a person. The theater has a rule that no two people can sit next to each other. Given an array `seats` of length `n` where `seats[i]` is `1` if the seat is occupied and `0` otherwise, find the maximum number of people that can be seated in the theater while following the rule. The input array `seats` will contain only `0`s and `1`s. The length of the array `n` will be between `1` and `1000`.\n\n   **Example 1:**\n   Input: `seats = [1,0,0,0,1,0,0,1]`\n   Output: `4`\n   Explanation: We can seat people at seats `1`, `3`, `5`, and `7`.\n\n   **Example 2:**\n   Input: `seats = [0,0,0,0,0,0,0,0]`\n   Output: `4`\n   Explanation: We can seat people at seats `0`, `2`, `4`, and `6`.\n\n   **Example 3:**\n   Input: `seats = [1,1,1,1,1,1,1,1]`\n   Output: `0`\n   Explanation: We cannot seat any people because all seats are already occupied.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, seats: List[int]) -> int:\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 1,
+      "stdin": "{\"seats\":[1,0,0,0,1,0,0,1]}",
+      "expectedStdout": "3"
+    },
+    {
+      "order": 2,
+      "stdin": "{\"seats\":[0,0,0,0,0,0,0,0]}",
+      "expectedStdout": "4"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"seats\":[1,1,1,1,1,1,1,1]}",
+      "expectedStdout": "0"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 4,
+      "stdin": "{\"seats\":[0,1,0,1,0,1,0,1]}",
+      "expectedStdout": "4"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"seats\":[1,0,1,0,1,0,1,0]}",
+      "expectedStdout": "4"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"seats\":[0,0,0,0,0,0,0,0,0,0]}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"seats\":[1,1,1,1,1,1,1,1,1,1]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"seats\":[0,0,0,0,0,0,0,0,0,1]}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"seats\":[1,0,0,0,0,0,0,0,0,0]}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"seats\":[0,1,0,1,0,1,0,1,0,1]}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"seats\":[1,0,1,0,1,0,1,0,1,0]}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"seats\":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}",
+      "expectedStdout": "10"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"seats\":[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"seats\":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1]}",
+      "expectedStdout": "10"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"seats\":[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}",
+      "expectedStdout": "10"
+    },
+    {
+      "order": 16,
+      "stdin": "{\"seats\":[0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]}",
+      "expectedStdout": "10"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"seats\":[1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0]}",
+      "expectedStdout": "10"
+    },
+    {
+      "order": 18,
+      "stdin": "{\"seats\":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}",
+      "expectedStdout": "15"
+    },
+    {
+      "order": 19,
+      "stdin": "{\"seats\":[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 20,
+      "stdin": "{\"seats\":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1]}",
+      "expectedStdout": "15"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"seats\":[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}",
+      "expectedStdout": "15"
+    },
+    {
+      "order": 22,
+      "stdin": "{\"seats\":[0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]}",
+      "expectedStdout": "15"
+    },
+    {
+      "order": 23,
+      "stdin": "{\"seats\":[1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0]}",
+      "expectedStdout": "15"
+    },
+    {
+      "order": 24,
+      "stdin": "{\"seats\":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}",
+      "expectedStdout": "15"
+    },
+    {
+      "order": 25,
+      "stdin": "{\"seats\":[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 26,
+      "stdin": "{\"seats\":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}",
+      "expectedStdout": "14"
+    },
+    {
+      "order": 27,
+      "stdin": "{\"seats\":[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}",
+      "expectedStdout": "13"
+    },
+    {
+      "order": 28,
+      "stdin": "{\"seats\":[0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]}",
+      "expectedStdout": "13"
+    },
+    {
+      "order": 29,
+      "stdin": "{\"seats\":[1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0]}",
+      "expectedStdout": "13"
+    },
+    {
+      "order": 30,
+      "stdin": "{\"seats\":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}",
+      "expectedStdout": "13"
+    },
+    {
+      "order": 31,
+      "stdin": "{\"seats\":[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 32,
+      "stdin": "{\"seats\":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}",
+      "expectedStdout": "12"
+    },
+    {
+      "order": 33,
+      "stdin": "{\"seats\":[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}",
+      "expectedStdout": "11"
+    },
+    {
+      "order": 34,
+      "stdin": "{\"seats\":[0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]}",
+      "expectedStdout": "11"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Optimal Solution",
+      "language": "python",
+      "code": "class Solution:\n    def solve(self, seats: List[int]) -> int:\n        n = len(seats)\n        max_seats = 0\n        left = 0\n        while left < n:\n            if seats[left] == 1:\n                left += 1\n            else:\n                max_seats += 1\n                left += 2\n        return max_seats",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": true
+}

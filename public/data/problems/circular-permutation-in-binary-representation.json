@@ -1,0 +1,43 @@
+{
+  "id": 0,
+  "slug": "circular-permutation-in-binary-representation",
+  "title": "Circular Permutation in Binary Representation",
+  "difficulty": "Medium",
+  "pattern": "backtracking",
+  "topics": [
+    "Math",
+    "Backtracking",
+    "Bit Manipulation"
+  ],
+  "statementMd": "Given 2 integers `n` and `start`. Your task is return **any** permutation `p` of `(0,1,2.....,2^n -1) `such that :\n\n\r\n\r\n\r\n\n- `p[0] = start`\r\n\n- `p[i]` and `p[i+1]` differ by only one bit in their binary representation.\r\n\n- `p[0]` and `p[2^n -1]` must also differ by only one bit in their binary representation.\r\n\r\n\r\n \n\n\r\n**Example 1:**\n\n\r\n\r\n\n```\n\r\n**Input:** n = 2, start = 3\r\n**Output:** [3,2,0,1]\r\n**Explanation:** The binary representation of the permutation is (11,10,00,01). \r\nAll the adjacent element differ by one bit. Another valid permutation is [3,1,0,2]\r\n\n```\n\r\n\r\n**Example 2:**\n\n\r\n\r\n\n```\n\r\n**Input:** n = 3, start = 2\r\n**Output:** [2,6,7,5,4,0,1,3]\r\n**Explanation:** The binary representation of the permutation is (010,110,111,101,100,000,001,011).\r\n\n```\n\r\n\r\n \n\n\r\n**Constraints:**\n\n\r\n\r\n\r\n\n- `1 <= n <= 16`\r\n\n- `0 <= start < 2 ^ n`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Use gray code to generate a n-bit sequence."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Rotate the sequence such that its first element is start."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

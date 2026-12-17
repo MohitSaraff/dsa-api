@@ -1,0 +1,49 @@
+{
+  "id": 0,
+  "slug": "optimal-partition-of-string",
+  "title": "Optimal Partition of String",
+  "difficulty": "Medium",
+  "pattern": "greedy",
+  "topics": [
+    "Hash Table",
+    "String",
+    "Greedy"
+  ],
+  "statementMd": "Given a string `s`, partition the string into one or more **substrings** such that the characters in each substring are **unique**. That is, no letter appears in a single substring more than **once**.\n\nReturn *the **minimum** number of substrings in such a partition.*\n\nNote that each character should belong to exactly one substring in a partition.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** s = \"abacaba\"\n**Output:** 4\n**Explanation:**\nTwo possible partitions are (\"a\",\"ba\",\"cab\",\"a\") and (\"ab\",\"a\",\"ca\",\"ba\").\nIt can be shown that 4 is the minimum number of substrings needed.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** s = \"ssssss\"\n**Output:** 6\n**Explanation:\n**The only valid partition is (\"s\",\"s\",\"s\",\"s\",\"s\",\"s\").\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= s.length <= 105`\n\n- `s` consists of only English lowercase letters.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Try to come up with a greedy approach."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "From left to right, extend every substring in the partition as much as possible."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "longest-substring-without-repeating-characters",
+    "longest-substring-with-at-least-k-repeating-characters",
+    "partition-labels",
+    "partition-array-into-disjoint-intervals",
+    "maximum-sum-of-distinct-subarrays-with-length-k"
+  ],
+  "hasPythonJudge": false
+}

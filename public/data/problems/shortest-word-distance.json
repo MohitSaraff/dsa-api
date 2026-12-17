@@ -1,0 +1,71 @@
+{
+  "id": 0,
+  "slug": "shortest-word-distance",
+  "title": "Shortest Word Distance",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "String"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def shortestDistance(self, wordsDict: List[str], word1: str, word2: str) -> int:\n    ans = len(wordsDict)\n    index1 = -1  # wordsDict[index1] == word1\n    index2 = -1  # wordsDict[index2] == word2\n\n    for i, word in enumerate(wordsDict):\n      if word == word1:\n        index1 = i\n        if index2 != -1:\n          ans = min(ans, index1 - index2)\n      if word == word2:\n        index2 = i\n        if index1 != -1:\n          ans = min(ans, index2 - index1)\n\n    return ans",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int shortestDistance(String[] wordsDict, String word1, String word2) {\n    int ans = wordsDict.length;\n    int index1 = -1; // wordsDict[index1] == word1\n    int index2 = -1; // wordsDict[index2] == word2\n\n    for (int i = 0; i < wordsDict.length; ++i) {\n      if (wordsDict[i].equals(word1)) {\n        index1 = i;\n        if (index2 != -1)\n          ans = Math.min(ans, index1 - index2);\n      }\n      if (wordsDict[i].equals(word2)) {\n        index2 = i;\n        if (index1 != -1)\n          ans = Math.min(ans, index2 - index1);\n      }\n    }\n\n    return ans;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int shortestDistance(vector<string>& wordsDict, string word1, string word2) {\n    int ans = wordsDict.size();\n    int index1 = -1;  // wordsDict[index1] == word1\n    int index2 = -1;  // wordsDict[index2] == word2\n\n    for (int i = 0; i < wordsDict.size(); ++i) {\n      if (wordsDict[i] == word1) {\n        index1 = i;\n        if (index2 != -1)\n          ans = min(ans, index1 - index2);\n      }\n      if (wordsDict[i] == word2) {\n        index2 = i;\n        if (index1 != -1)\n          ans = min(ans, index2 - index1);\n      }\n    }\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "shortest-word-distance-ii",
+    "shortest-word-distance-iii",
+    "find-all-k-distant-indices-in-an-array"
+  ],
+  "hasPythonJudge": false
+}

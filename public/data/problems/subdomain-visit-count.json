@@ -1,0 +1,69 @@
+{
+  "id": 0,
+  "slug": "subdomain-visit-count",
+  "title": "Subdomain Visit Count",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "String",
+    "Counting"
+  ],
+  "statementMd": "A website domain `\"discuss.leetcode.com\"` consists of various subdomains. At the top level, we have `\"com\"`, at the next level, we have `\"leetcode.com\"` and at the lowest level, `\"discuss.leetcode.com\"`. When we visit a domain like `\"discuss.leetcode.com\"`, we will also visit the parent domains `\"leetcode.com\"` and `\"com\"` implicitly.\n\nA **count-paired domain** is a domain that has one of the two formats `\"rep d1.d2.d3\"` or `\"rep d1.d2\"` where `rep` is the number of visits to the domain and `d1.d2.d3` is the domain itself.\n\n- For example, `\"9001 discuss.leetcode.com\"` is a **count-paired domain** that indicates that `discuss.leetcode.com` was visited `9001` times.\n\nGiven an array of **count-paired domains** `cpdomains`, return *an array of the **count-paired domains** of each subdomain in the input*. You may return the answer in **any order**.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** cpdomains = [\"9001 discuss.leetcode.com\"]\n**Output:** [\"9001 leetcode.com\",\"9001 discuss.leetcode.com\",\"9001 com\"]\n**Explanation:** We only have one website domain: \"discuss.leetcode.com\".\nAs discussed above, the subdomain \"leetcode.com\" and \"com\" will also be visited. So they will all be visited 9001 times.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** cpdomains = [\"900 google.mail.com\", \"50 yahoo.com\", \"1 intel.mail.com\", \"5 wiki.org\"]\n**Output:** [\"901 mail.com\",\"50 yahoo.com\",\"900 google.mail.com\",\"5 wiki.org\",\"5 org\",\"1 intel.mail.com\",\"951 com\"]\n**Explanation:** We will visit \"google.mail.com\" 900 times, \"yahoo.com\" 50 times, \"intel.mail.com\" once and \"wiki.org\" 5 times.\nFor the subdomains, we will visit \"mail.com\" 900 + 1 = 901 times, \"com\" 900 + 50 + 1 = 951 times, and \"org\" 5 times.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= cpdomain.length <= 100`\n\n- `1 <= cpdomain[i].length <= 100`\n\n- `cpdomain[i]` follows either the `\"repi d1i.d2i.d3i\"` format or the `\"repi d1i.d2i\"` format.\n\n- `repi` is an integer in the range `[1, 104]`.\n\n- `d1i`, `d2i`, and `d3i` consist of lowercase English letters.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def subdomainVisits(self, cpdomains: List[str]) -> List[str]:\n    ans = []\n    count = Counter()\n\n    for cpdomain in cpdomains:\n      num, domains = cpdomain.split()\n      num, domains = int(num), domains.split('.')\n      for i in reversed(range(len(domains))):\n        count['.'.join(domains[i:])] += num\n\n    return [str(freq) + ' ' + domain for domain, freq in count.items()]",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public List<String> subdomainVisits(String[] cpdomains) {\n    List<String> ans = new ArrayList<>();\n    Map<String, Integer> count = new HashMap<>();\n\n    for (final String cpdomain : cpdomains) {\n      final int space = cpdomain.indexOf(' ');\n      final int num = Integer.valueOf(cpdomain.substring(0, space));\n      final String domain = cpdomain.substring(space + 1);\n      count.put(domain, count.getOrDefault(domain, 0) + num);\n      for (int i = 0; i < domain.length(); ++i)\n        if (domain.charAt(i) == '.') {\n          String subdomain = domain.substring(i + 1);\n          count.put(subdomain, count.getOrDefault(subdomain, 0) + num);\n        }\n    }\n\n    for (final String subdomain : count.keySet())\n      ans.add(String.valueOf(count.get(subdomain)) + ' ' + subdomain);\n\n    return ans;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  vector<string> subdomainVisits(vector<string>& cpdomains) {\n    vector<string> ans;\n    unordered_map<string, int> count;\n\n    for (const string& cpdomain : cpdomains) {\n      const int space = cpdomain.find(' ');\n      const int num = stoi(cpdomain.substr(0, space));\n      const string& domain = cpdomain.substr(space + 1);\n      count[domain] += num;\n      for (int i = 0; i < domain.length(); ++i)\n        if (domain[i] == '.')\n          count[domain.substr(i + 1)] += num;\n    }\n\n    for (const auto& [subdomain, freq] : count)\n      ans.push_back(to_string(freq) + ' ' + subdomain);\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

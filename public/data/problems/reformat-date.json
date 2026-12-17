@@ -1,0 +1,41 @@
+{
+  "id": 0,
+  "slug": "reformat-date",
+  "title": "Reformat Date",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "String"
+  ],
+  "statementMd": "Given a `date` string in the form `Day Month Year`, where:\n\n- `Day` is in the set `{\"1st\", \"2nd\", \"3rd\", \"4th\", ..., \"30th\", \"31st\"}`.\n\n- `Month` is in the set `{\"Jan\", \"Feb\", \"Mar\", \"Apr\", \"May\", \"Jun\", \"Jul\", \"Aug\", \"Sep\", \"Oct\", \"Nov\", \"Dec\"}`.\n\n- `Year` is in the range `[1900, 2100]`.\n\nConvert the date string to the format `YYYY-MM-DD`, where:\n\n- `YYYY` denotes the 4 digit year.\n\n- `MM` denotes the 2 digit month.\n\n- `DD` denotes the 2 digit day.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** date = \"20th Oct 2052\"\n**Output:** \"2052-10-20\"\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** date = \"6th Jun 1933\"\n**Output:** \"1933-06-06\"\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** date = \"26th May 1960\"\n**Output:** \"1960-05-26\"\n\n```\n\n \n\n**Constraints:**\n\n- The given dates are guaranteed to be valid, so no error handling is necessary.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Handle the conversions of day, month and year separately."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Notice that days always have a two-word ending, so if you erase the last two characters of this days you'll get the number."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

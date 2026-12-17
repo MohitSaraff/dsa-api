@@ -1,0 +1,100 @@
+{
+  "id": 614,
+  "slug": "unique-paths-ii",
+  "title": "Unique Paths II",
+  "difficulty": "Medium",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Dynamic Programming",
+    "Matrix"
+  ],
+  "statementMd": "You are given an `m x n` integer array `grid`. There is a robot initially located at the **top-left corner** (i.e., `grid[0][0]`). The robot tries to move to the **bottom-right corner** (i.e., `grid[m - 1][n - 1]`). The robot can only move either down or right at any point in time.\n\nAn obstacle and space are marked as `1` or `0` respectively in `grid`. A path that the robot takes cannot include **any** square that is an obstacle.\n\nReturn *the number of possible unique paths that the robot can take to reach the bottom-right corner*.\n\nThe testcases are generated so that the answer will be less than or equal to `2 * 109`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** obstacleGrid = [[0,0,0],[0,1,0],[0,0,0]]\n**Output:** 2\n**Explanation:** There is one obstacle in the middle of the 3x3 grid above.\nThere are two ways to reach the bottom-right corner:\n1. Right -> Right -> Down -> Down\n2. Down -> Down -> Right -> Right\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** obstacleGrid = [[0,1],[0,0]]\n**Output:** 1\n\n```\n\n \n\n**Constraints:**\n\n- `m == obstacleGrid.length`\n\n- `n == obstacleGrid[i].length`\n\n- `1 <= m, n <= 100`\n\n- `obstacleGrid[i][j]` is `0` or `1`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Use dynamic programming since, from each cell, you can move to the right or down."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "assume dp[i][j] is the number of unique paths to reach (i, j). dp[i][j] = dp[i][j -1] + dp[i - 1][j]. Be careful when you encounter an obstacle. set its value in dp to 0."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n  def uniquePathsWithObstacles(self, obstacleGrid: List[List[int]]) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"words\":[\"apple\",\"banana\"],\"targetWord\":\"apple\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"words\":[\"apple\",\"banana\"],\"targetWord\":\"orange\"}",
+      "expectedStdout": "0"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"words\":[\"car\",\"card\"],\"targetWord\":\"card\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"words\":[\"car\",\"card\"],\"targetWord\":\"carpet\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"words\":[],\"targetWord\":\"apple\"}",
+      "expectedStdout": "0"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def uniquePathsWithObstacles(self, obstacleGrid: List[List[int]]) -> int:\n    m = len(obstacleGrid)\n    n = len(obstacleGrid[0])\n    # dp[i][j] := unique paths from (0, 0) to (i - 1, j - 1)\n    dp = [[0] * (n + 1) for _ in range(m + 1)]\n    dp[0][1] = 1  # Can also set dp[1][0] = 1\n\n    for i in range(1, m + 1):\n      for j in range(1, n + 1):\n        if obstacleGrid[i - 1][j - 1] == 0:\n          dp[i][j] = dp[i - 1][j] + dp[i][j - 1]\n\n    return dp[m][n]",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int uniquePathsWithObstacles(int[][] obstacleGrid) {\n    final int m = obstacleGrid.length;\n    final int n = obstacleGrid[0].length;\n    // dp[i][j] := unique paths from (0, 0) to (i - 1, j - 1)\n    long[][] dp = new long[m + 1][n + 1];\n    dp[0][1] = 1; // Can also set dp[1][0] = 1\n\n    for (int i = 1; i <= m; ++i)\n      for (int j = 1; j <= n; ++j)\n        if (obstacleGrid[i - 1][j - 1] == 0)\n          dp[i][j] = dp[i - 1][j] + dp[i][j - 1];\n\n    return (int) dp[m][n];\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int uniquePathsWithObstacles(vector<vector<int>>& obstacleGrid) {\n    const int m = obstacleGrid.size();\n    const int n = obstacleGrid[0].size();\n    // dp[i][j] := unique paths from (0, 0) to (i - 1, j - 1)\n    vector<vector<long>> dp(m + 1, vector<long>(n + 1, 0));\n    dp[0][1] = 1;  // Can also set dp[1][0] = 1\n\n    for (int i = 1; i <= m; ++i)\n      for (int j = 1; j <= n; ++j)\n        if (!obstacleGrid[i - 1][j - 1])\n          dp[i][j] = dp[i - 1][j] + dp[i][j - 1];\n\n    return dp[m][n];\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "unique-paths",
+    "unique-paths-iii",
+    "minimum-path-cost-in-a-grid",
+    "paths-in-matrix-whose-sum-is-divisible-by-k"
+  ],
+  "hasPythonJudge": false
+}

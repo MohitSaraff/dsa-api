@@ -1,0 +1,65 @@
+{
+  "id": 0,
+  "slug": "random-pick-index",
+  "title": "Random Pick Index",
+  "difficulty": "Medium",
+  "pattern": "math-geometry",
+  "topics": [
+    "Hash Table",
+    "Math",
+    "Reservoir Sampling",
+    "Randomized"
+  ],
+  "statementMd": "Given an integer array `nums` with possible **duplicates**, randomly output the index of a given `target` number. You can assume that the given target number must exist in the array.\n\nImplement the `Solution` class:\n\n- `Solution(int[] nums)` Initializes the object with the array `nums`.\n\n- `int pick(int target)` Picks a random index `i` from `nums` where `nums[i] == target`. If there are multiple valid i's, then each index should have an equal probability of returning.\n\n \n\n**Example 1:**\n\n```\n\n**Input**\n[\"Solution\", \"pick\", \"pick\", \"pick\"]\n[[[1, 2, 3, 3, 3]], [3], [1], [3]]\n**Output**\n[null, 4, 0, 2]\n\n**Explanation**\nSolution solution = new Solution([1, 2, 3, 3, 3]);\nsolution.pick(3); // It should return either index 2, 3, or 4 randomly. Each index should have equal probability of returning.\nsolution.pick(1); // It should return 0. Since in the array only nums[0] is equal to 1.\nsolution.pick(3); // It should return either index 2, 3, or 4 randomly. Each index should have equal probability of returning.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= nums.length <= 2 * 104`\n\n- `-231 <= nums[i] <= 231 - 1`\n\n- `target` is an integer from `nums`.\n\n- At most `104` calls will be made to `pick`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a math geometry to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public Solution(int[] nums) {\n    this.nums = nums;\n  }\n\n  public int pick(int target) {\n    int ans = -1;\n    int range = 0;\n\n    for (int i = 0; i < nums.length; ++i)\n      if (nums[i] == target && rand.nextInt(++range) == 0)\n        ans = i;\n\n    return ans;\n  }\n\n  private int[] nums;\n  private Random rand = new Random();\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  Solution(vector<int>& nums) : nums(move(nums)) {}\n\n  int pick(int target) {\n    int ans = -1;\n    int range = 0;\n\n    for (int i = 0; i < nums.size(); ++i)\n      if (nums[i] == target && rand() % ++range == 0)\n        ans = i;\n\n    return ans;\n  }\n\n private:\n  vector<int> nums;\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "linked-list-random-node",
+    "random-pick-with-blacklist",
+    "random-pick-with-weight"
+  ],
+  "hasPythonJudge": false
+}

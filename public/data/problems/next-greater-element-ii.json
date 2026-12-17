@@ -1,0 +1,47 @@
+{
+  "id": 0,
+  "slug": "next-greater-element-ii",
+  "title": "Next Greater Element II",
+  "difficulty": "Medium",
+  "pattern": "stack",
+  "topics": [
+    "Array",
+    "Stack",
+    "Monotonic Stack"
+  ],
+  "statementMd": "Given a circular integer array `nums` (i.e., the next element of `nums[nums.length - 1]` is `nums[0]`), return *the **next greater number** for every element in* `nums`.\n\nThe **next greater number** of a number `x` is the first greater number to its traversing-order next in the array, which means you could search circularly to find its next greater number. If it doesn't exist, return `-1` for this number.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** nums = [1,2,1]\n**Output:** [2,-1,2]\nExplanation: The first 1's next greater number is 2;\nThe number 2 can't find next greater number.\nThe second 1's next greater number needs to search circularly, which is also 2.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** nums = [1,2,3,4,3]\n**Output:** [2,3,4,-1,4]\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= nums.length <= 104`\n\n- `-109 <= nums[i] <= 109`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a stack to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "next-greater-element-i",
+    "next-greater-element-iii",
+    "maximum-and-minimum-sums-of-at-most-size-k-subarrays"
+  ],
+  "hasPythonJudge": false
+}

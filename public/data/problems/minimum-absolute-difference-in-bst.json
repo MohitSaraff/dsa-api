@@ -1,0 +1,64 @@
+{
+  "id": 0,
+  "slug": "minimum-absolute-difference-in-bst",
+  "title": "Minimum Absolute Difference in BST",
+  "difficulty": "Easy",
+  "pattern": "binary-search",
+  "topics": [
+    "Tree",
+    "Depth-First Search",
+    "Breadth-First Search",
+    "Binary Search Tree",
+    "Binary Tree"
+  ],
+  "statementMd": "Given the `root` of a Binary Search Tree (BST), return *the minimum absolute difference between the values of any two different nodes in the tree*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** root = [4,2,6,1,3]\n**Output:** 1\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** root = [1,0,48,null,null,12,49]\n**Output:** 1\n\n```\n\n \n\n**Constraints:**\n\n- The number of nodes in the tree is in the range `[2, 104]`.\n\n- `0 <= Node.val <= 105`\n\n \n\n**Note:** This question is the same as 783: https://leetcode.com/problems/minimum-distance-between-bst-nodes/",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a binary search to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  // Very simliar to 94. Binary Tree Inorder Traversal\n  public int getMinimumDifference(TreeNode root) {\n    int ans = Integer.MAX_VALUE;\n    int prev = -1;\n    Deque<TreeNode> stack = new ArrayDeque<>();\n\n    while (root != null || !stack.isEmpty()) {\n      while (root != null) {\n        stack.push(root);\n        root = root.left;\n      }\n      root = stack.pop();\n      if (prev >= 0)\n        ans = Math.min(ans, root.val - prev);\n      prev = root.val;\n      root = root.right;\n    }\n\n    return ans;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  // Very simliar to 94. Binary Tree Inorder Traversal\n  int getMinimumDifference(TreeNode* root) {\n    int ans = INT_MAX;\n    int prev = -1;\n    stack<TreeNode*> stack;\n\n    while (root || !stack.empty()) {\n      while (root) {\n        stack.push(root);\n        root = root->left;\n      }\n      root = stack.top(), stack.pop();\n      if (prev >= 0)\n        ans = min(ans, root->val - prev);\n      prev = root->val;\n      root = root->right;\n    }\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "k-diff-pairs-in-an-array"
+  ],
+  "hasPythonJudge": false
+}

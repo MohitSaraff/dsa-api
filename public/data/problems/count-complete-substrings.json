@@ -1,0 +1,46 @@
+{
+  "id": 0,
+  "slug": "count-complete-substrings",
+  "title": "Count Complete Substrings",
+  "difficulty": "Hard",
+  "pattern": "sliding-window",
+  "topics": [
+    "Hash Table",
+    "String",
+    "Sliding Window"
+  ],
+  "statementMd": "You are given a string `word` and an integer `k`.\n\nA substring `s` of `word` is **complete** if:\n\n- Each character in `s` occurs **exactly** `k` times.\n\n- The difference between two adjacent characters is **at most** `2`. That is, for any two adjacent characters `c1` and `c2` in `s`, the absolute difference in their positions in the alphabet is **at most** `2`.\n\nReturn *the number of **complete **substrings of* `word`.\n\nA **substring** is a **non-empty** contiguous sequence of characters in a string.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** word = \"igigee\", k = 2\n**Output:** 3\n**Explanation:** The complete substrings where each character appears exactly twice and the difference between adjacent characters is at most 2 are: **igig**ee, igig**ee**, **igigee**.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** word = \"aaabbbccc\", k = 3\n**Output:** 6\n**Explanation:** The complete substrings where each character appears exactly three times and the difference between adjacent characters is at most 2 are: **aaa**bbbccc, aaa**bbb**ccc, aaabbb**ccc**, **aaabbb**ccc, aaa**bbbccc**, **aaabbbccc**.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= word.length <= 105`\n\n- `word` consists only of lowercase English letters.\n\n- `1 <= k <= word.length`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "There are at most 26 different lengths of the complete substrings: `k *1, k * 2, … k * 26`.****"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "For each length, we can use sliding window to count the frequency of each letter in the window."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "We still need to check for all characters in the window that `abs(word[i] - word[i - 1]) <= 2`. We do this by maintaining the values of `abs(word[i] - word[i - 1])` in the sliding window dynamically in an ordered multiset or priority queue, so that we know the maximum value at each iteration."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "number-of-substrings-containing-all-three-characters",
+    "count-substrings-without-repeating-character"
+  ],
+  "hasPythonJudge": false
+}

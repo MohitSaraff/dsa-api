@@ -1,0 +1,44 @@
+{
+  "id": 0,
+  "slug": "height-of-special-binary-tree",
+  "title": "Height of Special Binary Tree",
+  "difficulty": "Medium",
+  "pattern": "trees",
+  "topics": [
+    "Tree",
+    "Depth-First Search",
+    "Breadth-First Search",
+    "Binary Tree"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "To solve the problem, we must first distinguish leaves from internal nodes."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "For some node v, if v.left == null or v.right == null, then v is not a leaf."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "If the previous condition does not hold, and v.left.right == v, then v is a leaf node."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

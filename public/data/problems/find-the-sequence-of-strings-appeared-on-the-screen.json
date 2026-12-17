@@ -1,0 +1,44 @@
+{
+  "id": 0,
+  "slug": "find-the-sequence-of-strings-appeared-on-the-screen",
+  "title": "Find the Sequence of Strings Appeared on the Screen",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "String",
+    "Simulation"
+  ],
+  "statementMd": "You are given a string `target`.\n\nAlice is going to type `target` on her computer using a special keyboard that has **only two** keys:\n\n- Key 1 appends the character `\"a\"` to the string on the screen.\n\n- Key 2 changes the **last** character of the string on the screen to its **next** character in the English alphabet. For example, `\"c\"` changes to `\"d\"` and `\"z\"` changes to `\"a\"`.\n\n**Note** that initially there is an *empty* string `\"\"` on the screen, so she can **only** press key 1.\n\nReturn a list of *all* strings that appear on the screen as Alice types `target`, in the order they appear, using the **minimum** key presses.\n\n \n\n**Example 1:**\n\n**Input:** target = \"abc\"\n\n**Output:** [\"a\",\"aa\",\"ab\",\"aba\",\"abb\",\"abc\"]\n\n**Explanation:**\n\nThe sequence of key presses done by Alice are:\n\n- Press key 1, and the string on the screen becomes `\"a\"`.\n\n- Press key 1, and the string on the screen becomes `\"aa\"`.\n\n- Press key 2, and the string on the screen becomes `\"ab\"`.\n\n- Press key 1, and the string on the screen becomes `\"aba\"`.\n\n- Press key 2, and the string on the screen becomes `\"abb\"`.\n\n- Press key 2, and the string on the screen becomes `\"abc\"`.\n\n**Example 2:**\n\n**Input:** target = \"he\"\n\n**Output:** [\"a\",\"b\",\"c\",\"d\",\"e\",\"f\",\"g\",\"h\",\"ha\",\"hb\",\"hc\",\"hd\",\"he\"]\n\n \n\n**Constraints:**\n\n- `1 <= target.length <= 400`\n\n- `target` consists only of lowercase English letters.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Append the character `'a'` using key 1."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Convert it to the required character using key 2."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "keyboard-row"
+  ],
+  "hasPythonJudge": false
+}

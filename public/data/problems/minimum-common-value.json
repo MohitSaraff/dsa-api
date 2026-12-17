@@ -1,0 +1,47 @@
+{
+  "id": 0,
+  "slug": "minimum-common-value",
+  "title": "Minimum Common Value",
+  "difficulty": "Easy",
+  "pattern": "two-pointers",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "Two Pointers",
+    "Binary Search"
+  ],
+  "statementMd": "Given two integer arrays `nums1` and `nums2`, sorted in non-decreasing order, return *the **minimum integer common** to both arrays*. If there is no common integer amongst `nums1` and `nums2`, return `-1`.\n\nNote that an integer is said to be **common** to `nums1` and `nums2` if both arrays have **at least one** occurrence of that integer.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** nums1 = [1,2,3], nums2 = [2,4]\n**Output:** 2\n**Explanation:** The smallest element common to both arrays is 2, so we return 2.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** nums1 = [1,2,3,6], nums2 = [2,3,4,5]\n**Output:** 2\n**Explanation:** There are two common elements in the array 2 and 3 out of which 2 is the smallest, so 2 is returned.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= nums1.length, nums2.length <= 105`\n\n- `1 <= nums1[i], nums2[j] <= 109`\n\n- Both `nums1` and `nums2` are sorted in **non-decreasing** order.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Try to use a set."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Otherwise, try to use a two-pointer approach."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "intersection-of-two-arrays",
+    "intersection-of-two-arrays-ii"
+  ],
+  "hasPythonJudge": false
+}

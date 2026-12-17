@@ -1,0 +1,41 @@
+{
+  "id": 0,
+  "slug": "thousand-separator",
+  "title": "Thousand Separator",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "String"
+  ],
+  "statementMd": "Given an integer `n`, add a dot (\".\") as the thousands separator and return it in string format.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** n = 987\n**Output:** \"987\"\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** n = 1234\n**Output:** \"1.234\"\n\n```\n\n \n\n**Constraints:**\n\n- `0 <= n <= 231 - 1`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Scan from the back of the integer and use dots to connect blocks with length 3 except the last block."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

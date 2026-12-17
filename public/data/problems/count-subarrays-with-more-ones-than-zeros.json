@@ -1,0 +1,51 @@
+{
+  "id": 0,
+  "slug": "count-subarrays-with-more-ones-than-zeros",
+  "title": "Count Subarrays With More Ones Than Zeros",
+  "difficulty": "Medium",
+  "pattern": "binary-search",
+  "topics": [
+    "Array",
+    "Binary Search",
+    "Divide and Conquer",
+    "Binary Indexed Tree",
+    "Segment Tree",
+    "Merge Sort",
+    "Ordered Set"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Change the zeros in nums to -1 and create a prefix sum array prefixSum using the new nums."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "If prefixSum[i] for any index i in the range 0 <= i < prefixSum.length is positive, that means that there are more ones than zeros in the prefix ending at index i."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "If prefixSum[j] > prefixSum[i] for two indexes i and j such that 0 <= i < j < prefixSum.length, that means that there are more ones than zeros in nums in the range [i + 1 : j] (inclusive)"
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "ones-and-zeroes",
+    "longer-contiguous-segments-of-ones-than-zeros",
+    "all-divisions-with-the-highest-score-of-a-binary-array"
+  ],
+  "hasPythonJudge": false
+}

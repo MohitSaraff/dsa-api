@@ -1,0 +1,194 @@
+{
+  "id": 197,
+  "slug": "scrambled-string",
+  "title": "Scrambled String",
+  "difficulty": "Hard",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "dataset",
+    "dp general"
+  ],
+  "statementMd": "Given two strings s1 and s2 of the same length, determine if s2 is a scrambled string of s1. A scrambled string can be formed by recursively partitioning a string into two non-empty substrings and then swapping these substrings or not. Return 1 if s2 is a scrambled string of s1, and 0 otherwise.",
+  "constraintsMd": "- s1 and s2 consist of lowercase English letters.\n- s1.length == s2.length\n- 1 ≤ s1.length ≤ 50",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a dynamic programming to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, s1: str, s2: str) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"s1\":\"abc\",\"s2\":\"bac\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"s1\":\"abcd\",\"s2\":\"dcba\"}",
+      "expectedStdout": "1"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"s1\":\"a\",\"s2\":\"a\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"s1\":\"ab\",\"s2\":\"ab\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"s1\":\"abcde\",\"s2\":\"edcba\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"s1\":\"abcdefgh\",\"s2\":\"hgfedcba\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"s1\":\"abcdefghij\",\"s2\":\"jihgfedcba\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"s1\":\"abccba\",\"s2\":\"abccba\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"s1\":\"xyz\",\"s2\":\"zyx\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"s1\":\"abcd\",\"s2\":\"abcd\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"s1\":\"efgh\",\"s2\":\"hgef\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"s1\":\"ijkl\",\"s2\":\"jilk\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"s1\":\"mnop\",\"s2\":\"nopm\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"s1\":\"qrst\",\"s2\":\"tsqr\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"s1\":\"uvw\",\"s2\":\"uwv\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"s1\":\"abcabc\",\"s2\":\"abcabc\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 16,
+      "stdin": "{\"s1\":\"hello\",\"s2\":\"olleh\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"s1\":\"world\",\"s2\":\"dlrow\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 18,
+      "stdin": "{\"s1\":\"aaaaa\",\"s2\":\"aaaaa\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 19,
+      "stdin": "{\"s1\":\"abcde\",\"s2\":\"abcde\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 20,
+      "stdin": "{\"s1\":\"xyz\",\"s2\":\"xyz\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"s1\":\"abcdefgh\",\"s2\":\"gfedcbah\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 22,
+      "stdin": "{\"s1\":\"kkkkk\",\"s2\":\"kkkkk\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 23,
+      "stdin": "{\"s1\":\"mno\",\"s2\":\"nom\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 24,
+      "stdin": "{\"s1\":\"pqrstu\",\"s2\":\"tsrupq\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 25,
+      "stdin": "{\"s1\":\"vwx\",\"s2\":\"xwv\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 26,
+      "stdin": "{\"s1\":\"abcdabcd\",\"s2\":\"dcbaabcd\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 27,
+      "stdin": "{\"s1\":\"fghij\",\"s2\":\"jihgf\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 28,
+      "stdin": "{\"s1\":\"klmno\",\"s2\":\"onmlk\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 29,
+      "stdin": "{\"s1\":\"tuvwxy\",\"s2\":\"yxwvut\"}",
+      "expectedStdout": "1"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

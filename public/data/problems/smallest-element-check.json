@@ -1,0 +1,194 @@
+{
+  "id": 103,
+  "slug": "smallest-element-check",
+  "title": "Smallest Element Check",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "arrays",
+    "dataset"
+  ],
+  "statementMd": "Given an array of integers nums and an integer target, return 1 if the smallest element in the array is greater than or equal to the target, otherwise return 0.",
+  "constraintsMd": "- -10^9 ≤ target ≤ 10^9\n- -10^9 ≤ nums[i] ≤ 10^9\n- 1 ≤ nums.length ≤ 10^4",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, nums: list, target: int) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"nums\":[1],\"target\":0}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"nums\":[-5,-3,-1],\"target\":-10}",
+      "expectedStdout": "1"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"nums\":[-1000000000,0,1000000000],\"target\":-1000000001}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"nums\":[10,20,30,40,50],\"target\":0}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"nums\":[-10,-20,-30],\"target\":-31}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"nums\":[0,0,0],\"target\":0}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"nums\":[-1,0,1],\"target\":-2}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"nums\":[1000000000,1000000000,1000000000],\"target\":1000000001}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"nums\":[5,5,5,5],\"target\":5}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"nums\":[-1,-2,-3,-4,-5],\"target\":-5}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"nums\":[10,8,6,4,2],\"target\":0}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"nums\":[0,0,0,0,1],\"target\":0}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"nums\":[-100000000,100000000],\"target\":-100000001}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"nums\":[1000000000,-1000000000,1000000000],\"target\":-1000000000}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"nums\":[1,2,3,4,5,6,7,8,9,10],\"target\":0}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"nums\":[-10,-9,-8,-7,-6,-5,-4,-3,-2,-1],\"target\":-11}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 16,
+      "stdin": "{\"nums\":[10,20,30],\"target\":10}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"nums\":[-1,-2,-3,-4],\"target\":-4}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 18,
+      "stdin": "{\"nums\":[0,1,0,1],\"target\":0}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 19,
+      "stdin": "{\"nums\":[5,5,5,5,5],\"target\":4}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 20,
+      "stdin": "{\"nums\":[-1000000000,-1000000000],\"target\":-1000000001}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"nums\":[1000000000,1000000000,1000000000,1000000000],\"target\":1000000000}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 22,
+      "stdin": "{\"nums\":[-10,0,10],\"target\":-10}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 23,
+      "stdin": "{\"nums\":[1,1,1,1,1,1,1,1,1,1,0],\"target\":0}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 24,
+      "stdin": "{\"nums\":[0,0,0,0],\"target\":-1}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 25,
+      "stdin": "{\"nums\":[-1000000000,1000000000,0],\"target\":-1000000000}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 26,
+      "stdin": "{\"nums\":[10,10,10,10,10,10,10,10,10,10,10,10],\"target\":9}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 27,
+      "stdin": "{\"nums\":[5,4,3,2,1],\"target\":0}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 28,
+      "stdin": "{\"nums\":[-1,-2,-3,-4,-5,-6,-7,-8,-9,-10],\"target\":-10}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 29,
+      "stdin": "{\"nums\":[1000000000],\"target\":1000000000}",
+      "expectedStdout": "1"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,44 @@
+{
+  "id": 0,
+  "slug": "lexicographically-smallest-string-after-operations-with-constraint",
+  "title": "Lexicographically Smallest String After Operations With Constraint",
+  "difficulty": "Medium",
+  "pattern": "greedy",
+  "topics": [
+    "String",
+    "Greedy"
+  ],
+  "statementMd": "You are given a string `s` and an integer `k`.\n\nDefine a function `distance(s1, s2)` between two strings `s1` and `s2` of the same length `n` as:\n\n- The** sum** of the **minimum distance** between `s1[i]` and `s2[i]` when the characters from `'a'` to `'z'` are placed in a **cyclic** order, for all `i` in the range `[0, n - 1]`.\n\nFor example, `distance(\"ab\", \"cd\") == 4`, and `distance(\"a\", \"z\") == 1`.\n\nYou can **change** any letter of `s` to **any** other lowercase English letter, **any** number of times.\n\nReturn a string denoting the **lexicographically smallest** string `t` you can get after some changes, such that `distance(s, t) <= k`.\n\n \n\n**Example 1:**\n\n**Input:** s = \"zbbz\", k = 3\n\n**Output:** \"aaaz\"\n\n**Explanation:**\n\nChange `s` to `\"aaaz\"`. The distance between `\"zbbz\"` and `\"aaaz\"` is equal to `k = 3`.\n\n**Example 2:**\n\n**Input:** s = \"xaxcd\", k = 4\n\n**Output:** \"aawcd\"\n\n**Explanation:**\n\nThe distance between \"xaxcd\" and \"aawcd\" is equal to k = 4.\n\n**Example 3:**\n\n**Input:** s = \"lol\", k = 0\n\n**Output:** \"lol\"\n\n**Explanation:**\n\nIt's impossible to change any character as `k = 0`.\n\n \n\n**Constraints:**\n\n- `1 <= s.length <= 100`\n\n- `0 <= k <= 2000`\n\n- `s` consists only of lowercase English letters.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "The problem can be approached greedily."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "For each index in order from `0` to `n - 1`, we try all letters from `'a'` to `'z'`, selecting the first one as long as the current total distance accumulated is not larger than `k`."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "lexicographically-smallest-string-after-substring-operation"
+  ],
+  "hasPythonJudge": false
+}

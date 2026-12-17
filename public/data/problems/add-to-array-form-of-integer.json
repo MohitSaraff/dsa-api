@@ -1,0 +1,72 @@
+{
+  "id": 0,
+  "slug": "add-to-array-form-of-integer",
+  "title": "Add to Array-Form of Integer",
+  "difficulty": "Easy",
+  "pattern": "math-geometry",
+  "topics": [
+    "Array",
+    "Math"
+  ],
+  "statementMd": "The **array-form** of an integer `num` is an array representing its digits in left to right order.\n\n- For example, for `num = 1321`, the array form is `[1,3,2,1]`.\n\nGiven `num`, the **array-form** of an integer, and an integer `k`, return *the **array-form** of the integer* `num + k`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** num = [1,2,0,0], k = 34\n**Output:** [1,2,3,4]\n**Explanation:** 1200 + 34 = 1234\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** num = [2,7,4], k = 181\n**Output:** [4,5,5]\n**Explanation:** 274 + 181 = 455\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** num = [2,1,5], k = 806\n**Output:** [1,0,2,1]\n**Explanation:** 215 + 806 = 1021\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= num.length <= 104`\n\n- `0 <= num[i] <= 9`\n\n- `num` does not contain any leading zeros except for the zero itself.\n\n- `1 <= k <= 104`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a math geometry to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def addToArrayForm(self, num: List[int], k: int) -> List[int]:\n    for i in reversed(range(len(num))):\n      k, num[i] = divmod(num[i] + k, 10)\n\n    while k > 0:\n      num = [k % 10] + num\n      k //= 10\n\n    return num",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public List<Integer> addToArrayForm(int[] num, int k) {\n    List<Integer> ans = new LinkedList<>();\n\n    for (int i = num.length - 1; i >= 0; --i) {\n      ans.add(0, (num[i] + k) % 10);\n      k = (num[i] + k) / 10;\n    }\n\n    while (k > 0) {\n      ans.add(0, k % 10);\n      k /= 10;\n    }\n\n    return ans;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  vector<int> addToArrayForm(vector<int>& num, int k) {\n    for (int i = num.size() - 1; i >= 0; --i) {\n      num[i] += k;\n      k = num[i] / 10;\n      num[i] %= 10;\n    }\n\n    while (k > 0) {\n      num.insert(begin(num), k % 10);\n      k /= 10;\n    }\n\n    return num;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "add-two-numbers",
+    "plus-one",
+    "add-binary",
+    "add-strings"
+  ],
+  "hasPythonJudge": false
+}

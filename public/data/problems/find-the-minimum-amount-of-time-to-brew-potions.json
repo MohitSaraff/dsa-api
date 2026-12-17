@@ -1,0 +1,43 @@
+{
+  "id": 0,
+  "slug": "find-the-minimum-amount-of-time-to-brew-potions",
+  "title": "Find the Minimum Amount of Time to Brew Potions",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Simulation",
+    "Prefix Sum"
+  ],
+  "statementMd": "You are given two integer arrays, `skill` and `mana`, of length `n` and `m`, respectively.\n\nIn a laboratory, `n` wizards must brew `m` potions *in order*. Each potion has a mana capacity `mana[j]` and **must** pass through **all** the wizards sequentially to be brewed properly. The time taken by the `ith` wizard on the `jth` potion is `timeij = skill[i] * mana[j]`.\n\nSince the brewing process is delicate, a potion **must** be passed to the next wizard immediately after the current wizard completes their work. This means the timing must be *synchronized* so that each wizard begins working on a potion **exactly** when it arrives. ​\n\nReturn the **minimum** amount of time required for the potions to be brewed properly.\n\n \n\n**Example 1:**\n\n**Input:** skill = [1,5,2,4], mana = [5,1,4,2]\n\n**Output:** 110\n\n**Explanation:**\n\n\t\t\tPotion Number\n\t\t\tStart time\n\t\t\tWizard 0 done by\n\t\t\tWizard 1 done by\n\t\t\tWizard 2 done by\n\t\t\tWizard 3 done by\n\n\t\t\t0\n\t\t\t0\n\t\t\t5\n\t\t\t30\n\t\t\t40\n\t\t\t60\n\n\t\t\t1\n\t\t\t52\n\t\t\t53\n\t\t\t58\n\t\t\t60\n\t\t\t64\n\n\t\t\t2\n\t\t\t54\n\t\t\t58\n\t\t\t78\n\t\t\t86\n\t\t\t102\n\n\t\t\t3\n\t\t\t86\n\t\t\t88\n\t\t\t98\n\t\t\t102\n\t\t\t110\n\nAs an example for why wizard 0 cannot start working on the 1st potion before time `t = 52`, consider the case where the wizards started preparing the 1st potion at time `t = 50`. At time `t = 58`, wizard 2 is done with the 1st potion, but wizard 3 will still be working on the 0th potion till time `t = 60`.\n\n**Example 2:**\n\n**Input:** skill = [1,1,1], mana = [1,1,1]\n\n**Output:** 5\n\n**Explanation:**\n\n- Preparation of the 0th potion begins at time `t = 0`, and is completed by time `t = 3`.\n\n- Preparation of the 1st potion begins at time `t = 1`, and is completed by time `t = 4`.\n\n- Preparation of the 2nd potion begins at time `t = 2`, and is completed by time `t = 5`.\n\n**Example 3:**\n\n**Input:** skill = [1,2,3,4], mana = [1,2]\n\n**Output:** 21\n\n \n\n**Constraints:**\n\n- `n == skill.length`\n\n- `m == mana.length`\n\n- `1 <= n, m <= 5000`\n\n- `1 <= mana[i], skill[i] <= 5000`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Maintain each wizard's earliest free time (for the last potion) as `f[i]`."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Let `x` be the current mana value. Starting from `now = f[0]`, update `now = max(now + skill[i - 1] * x, f[i])` for `i in [1..n]`. Then, the final `f[n - 1] = now + skill[n - 1] * x` for this potion."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Update all other `f` values by `f[i] = f[i + 1] - skill[i + 1] * x` for `i in [0..n - 2]` (in reverse order)."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

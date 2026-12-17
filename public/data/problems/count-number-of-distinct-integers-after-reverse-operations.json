@@ -1,0 +1,46 @@
+{
+  "id": 0,
+  "slug": "count-number-of-distinct-integers-after-reverse-operations",
+  "title": "Count Number of Distinct Integers After Reverse Operations",
+  "difficulty": "Medium",
+  "pattern": "math-geometry",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "Math",
+    "Counting"
+  ],
+  "statementMd": "You are given an array `nums` consisting of **positive** integers.\n\nYou have to take each integer in the array, **reverse its digits**, and add it to the end of the array. You should apply this operation to the original integers in `nums`.\n\nReturn *the number of **distinct** integers in the final array*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** nums = [1,13,10,12,31]\n**Output:** 6\n**Explanation:** After including the reverse of each number, the resulting array is [1,13,10,12,31,1,31,1,21,13].\nThe reversed integers that were added to the end of the array are underlined. Note that for the integer 10, after reversing it, it becomes 01 which is just 1.\nThe number of distinct integers in this array is 6 (The numbers 1, 10, 12, 13, 21, and 31).\n```\n\n**Example 2:**\n\n```\n\n**Input:** nums = [2,2,2]\n**Output:** 1\n**Explanation:** After including the reverse of each number, the resulting array is [2,2,2,2,2,2].\nThe number of distinct integers in this array is 1 (The number 2).\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= nums.length <= 105`\n\n- `1 <= nums[i] <= 106`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "What data structure allows us to insert numbers and find the number of distinct numbers in it?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Try using a set, insert all the numbers and their reverse into it, and return its size."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "reverse-integer"
+  ],
+  "hasPythonJudge": false
+}

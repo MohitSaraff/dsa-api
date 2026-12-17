@@ -1,0 +1,99 @@
+{
+  "id": 618,
+  "slug": "scramble-string",
+  "title": "Scramble String",
+  "difficulty": "Hard",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "String",
+    "Dynamic Programming"
+  ],
+  "statementMd": "We can scramble a string s to get a string t using the following algorithm:\n\n- If the length of the string is 1, stop.\n\n- If the length of the string is > 1, do the following:\n\n- Split the string into two non-empty substrings at a random index, i.e., if the string is `s`, divide it to `x` and `y` where `s = x + y`.\n\n- **Randomly** decide to swap the two substrings or to keep them in the same order. i.e., after this step, `s` may become `s = x + y` or `s = y + x`.\n\n- Apply step 1 recursively on each of the two substrings `x` and `y`.\n\nGiven two strings `s1` and `s2` of **the same length**, return `true` if `s2` is a scrambled string of `s1`, otherwise, return `false`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** s1 = \"great\", s2 = \"rgeat\"\n**Output:** true\n**Explanation:** One possible scenario applied on s1 is:\n\"great\" --> \"gr/eat\" // divide at random index.\n\"gr/eat\" --> \"gr/eat\" // random decision is not to swap the two substrings and keep them in order.\n\"gr/eat\" --> \"g/r / e/at\" // apply the same algorithm recursively on both substrings. divide at random index each of them.\n\"g/r / e/at\" --> \"r/g / e/at\" // random decision was to swap the first substring and to keep the second substring in the same order.\n\"r/g / e/at\" --> \"r/g / e/ a/t\" // again apply the algorithm recursively, divide \"at\" to \"a/t\".\n\"r/g / e/ a/t\" --> \"r/g / e/ a/t\" // random decision is to keep both substrings in the same order.\nThe algorithm stops now, and the result string is \"rgeat\" which is s2.\nAs one possible scenario led s1 to be scrambled to s2, we return true.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** s1 = \"abcde\", s2 = \"caebd\"\n**Output:** false\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** s1 = \"a\", s2 = \"a\"\n**Output:** true\n\n```\n\n \n\n**Constraints:**\n\n- `s1.length == s2.length`\n\n- `1 <= s1.length <= 30`\n\n- `s1` and `s2` consist of lowercase English letters.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a dynamic programming to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n  def isScramble(self, s1: str, s2: str) -> bool:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"arr\":[2,3,1,1,4]}",
+      "expectedStdout": "2"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"arr\":[1,1,1,1,1]}",
+      "expectedStdout": "4"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"arr\":[5,0,0,0,0]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"arr\":[0,1,1,1,1]}",
+      "expectedStdout": "-1"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"arr\":[1,2,3,4,5]}",
+      "expectedStdout": "4"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"arr\":[10,9,8,7,6]}",
+      "expectedStdout": "1"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def isScramble(self, s1: str, s2: str) -> bool:\n    if s1 == s2:\n      return True\n    if len(s1) != len(s2):\n      return False\n    if Counter(s1) != Counter(s2):\n      return False\n\n    for i in range(1, len(s1)):\n      if self.isScramble(s1[:i], s2[:i]) and self.isScramble(s1[i:], s2[i:]):\n        return True\n      if self.isScramble(s1[:i], s2[len(s2) - i:]) and self.isScramble(s1[i:], s2[:len(s2) - i]):\n        return True\n\n    return False",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public boolean isScramble(String s1, String s2) {\n    if (s1.equals(s2))\n      return true;\n    if (s1.length() != s2.length())\n      return false;\n    final String hashedKey = s1 + \"+\" + s2;\n    if (memo.containsKey(hashedKey))\n      return memo.get(hashedKey);\n\n    int[] count = new int[128];\n\n    for (int i = 0; i < s1.length(); ++i) {\n      ++count[s1.charAt(i)];\n      --count[s2.charAt(i)];\n    }\n\n    for (final int c : count)\n      if (c != 0) {\n        memo.put(hashedKey, false);\n        return false;\n      }\n\n    for (int i = 1; i < s1.length(); ++i) {\n      if (isScramble(s1.substring(0, i), s2.substring(0, i)) &&\n          isScramble(s1.substring(i), s2.substring(i))) {\n        memo.put(hashedKey, true);\n        return true;\n      }\n      if (isScramble(s1.substring(0, i), s2.substring(s2.length() - i)) &&\n          isScramble(s1.substring(i), s2.substring(0, s2.length() - i))) {\n        memo.put(hashedKey, true);\n        return true;\n      }\n    }\n\n    memo.put(hashedKey, false);\n    return false;\n  }\n\n  private Map<String, Boolean> memo = new HashMap<>();\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  bool isScramble(string s1, string s2) {\n    if (s1 == s2)\n      return true;\n    if (s1.length() != s2.length())\n      return false;\n    const string hashedKey = s1 + '+' + s2;\n    if (memo.count(hashedKey))\n      return memo[hashedKey];\n\n    vector<int> count(128);\n\n    for (int i = 0; i < s1.length(); ++i) {\n      ++count[s1[i]];\n      --count[s2[i]];\n    }\n\n    if (any_of(begin(count), end(count), [](int c) { return c != 0; }))\n      return memo[hashedKey] = false;\n\n    for (int i = 1; i < s1.length(); ++i) {\n      if (isScramble(s1.substr(0, i), s2.substr(0, i)) &&\n          isScramble(s1.substr(i), s2.substr(i)))\n        return memo[hashedKey] = true;\n      if (isScramble(s1.substr(0, i), s2.substr(s2.length() - i)) &&\n          isScramble(s1.substr(i), s2.substr(0, s2.length() - i)))\n        return memo[hashedKey] = true;\n    }\n\n    return memo[hashedKey] = false;\n  }\n\n private:\n  unordered_map<string, bool> memo;\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

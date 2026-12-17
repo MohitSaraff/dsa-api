@@ -1,0 +1,48 @@
+{
+  "id": 0,
+  "slug": "longest-subsequence-with-limited-sum",
+  "title": "Longest Subsequence With Limited Sum",
+  "difficulty": "Easy",
+  "pattern": "binary-search",
+  "topics": [
+    "Array",
+    "Binary Search",
+    "Greedy",
+    "Sorting",
+    "Prefix Sum"
+  ],
+  "statementMd": "You are given an integer array `nums` of length `n`, and an integer array `queries` of length `m`.\n\nReturn *an array *`answer`* of length *`m`* where *`answer[i]`* is the **maximum** size of a **subsequence** that you can take from *`nums`* such that the **sum** of its elements is less than or equal to *`queries[i]`.\n\nA **subsequence** is an array that can be derived from another array by deleting some or no elements without changing the order of the remaining elements.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** nums = [4,5,2,1], queries = [3,10,21]\n**Output:** [2,3,4]\n**Explanation:** We answer the queries as follows:\n- The subsequence [2,1] has a sum less than or equal to 3. It can be proven that 2 is the maximum size of such a subsequence, so answer[0] = 2.\n- The subsequence [4,5,1] has a sum less than or equal to 10. It can be proven that 3 is the maximum size of such a subsequence, so answer[1] = 3.\n- The subsequence [4,5,2,1] has a sum less than or equal to 21. It can be proven that 4 is the maximum size of such a subsequence, so answer[2] = 4.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** nums = [2,3,4,5], queries = [1]\n**Output:** [0]\n**Explanation:** The empty subsequence is the only subsequence that has a sum less than or equal to 1, so answer[0] = 0.\n```\n\n \n\n**Constraints:**\n\n- `n == nums.length`\n\n- `m == queries.length`\n\n- `1 <= n, m <= 1000`\n\n- `1 <= nums[i], queries[i] <= 106`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Solve each query independently."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "When solving a query, which elements of nums should you choose to make the subsequence as long as possible?"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Choose the smallest elements in nums that add up to a sum less than the query."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "how-many-numbers-are-smaller-than-the-current-number",
+    "successful-pairs-of-spells-and-potions"
+  ],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,69 @@
+{
+  "id": 0,
+  "slug": "partition-list",
+  "title": "Partition List",
+  "difficulty": "Medium",
+  "pattern": "two-pointers",
+  "topics": [
+    "Linked List",
+    "Two Pointers"
+  ],
+  "statementMd": "Given the `head` of a linked list and a value `x`, partition it such that all nodes **less than** `x` come before nodes **greater than or equal** to `x`.\n\nYou should **preserve** the original relative order of the nodes in each of the two partitions.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** head = [1,4,3,2,5,2], x = 3\n**Output:** [1,2,2,4,3,5]\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** head = [2,1], x = 2\n**Output:** [1,2]\n\n```\n\n \n\n**Constraints:**\n\n- The number of nodes in the list is in the range `[0, 200]`.\n\n- `-100 <= Node.val <= 100`\n\n- `-200 <= x <= 200`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a two pointers to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def partition(self, head: ListNode, x: int) -> ListNode:\n    beforeHead = ListNode(0)\n    afterHead = ListNode(0)\n    before = beforeHead\n    after = afterHead\n\n    while head:\n      if head.val < x:\n        before.next = head\n        before = head\n      else:\n        after.next = head\n        after = head\n      head = head.next\n\n    after.next = None\n    before.next = afterHead.next\n\n    return beforeHead.next",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public ListNode partition(ListNode head, int x) {\n    ListNode beforeHead = new ListNode(0);\n    ListNode afterHead = new ListNode(0);\n    ListNode before = beforeHead;\n    ListNode after = afterHead;\n\n    for (; head != null; head = head.next)\n      if (head.val < x) {\n        before.next = head;\n        before = head;\n      } else {\n        after.next = head;\n        after = head;\n      }\n\n    after.next = null;\n    before.next = afterHead.next;\n\n    return beforeHead.next;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  ListNode* partition(ListNode* head, int x) {\n    ListNode beforeHead(0);\n    ListNode afterHead(0);\n    ListNode* before = &beforeHead;\n    ListNode* after = &afterHead;\n\n    for (; head; head = head->next)\n      if (head->val < x) {\n        before->next = head;\n        before = head;\n      } else {\n        after->next = head;\n        after = head;\n      }\n\n    after->next = nullptr;\n    before->next = afterHead.next;\n\n    return beforeHead.next;\n  };\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "partition-array-according-to-given-pivot"
+  ],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,50 @@
+{
+  "id": 0,
+  "slug": "find-minimum-diameter-after-merging-two-trees",
+  "title": "Find Minimum Diameter After Merging Two Trees",
+  "difficulty": "Hard",
+  "pattern": "trees",
+  "topics": [
+    "Tree",
+    "Depth-First Search",
+    "Breadth-First Search",
+    "Graph"
+  ],
+  "statementMd": "There exist two **undirected **trees with `n` and `m` nodes, numbered from `0` to `n - 1` and from `0` to `m - 1`, respectively. You are given two 2D integer arrays `edges1` and `edges2` of lengths `n - 1` and `m - 1`, respectively, where `edges1[i] = [ai, bi]` indicates that there is an edge between nodes `ai` and `bi` in the first tree and `edges2[i] = [ui, vi]` indicates that there is an edge between nodes `ui` and `vi` in the second tree.\n\nYou must connect one node from the first tree with another node from the second tree with an edge.\n\nReturn the **minimum **possible **diameter **of the resulting tree.\n\nThe **diameter** of a tree is the length of the *longest* path between any two nodes in the tree.\n\n \n\n**Example 1:**\n\n**Input:** edges1 = [[0,1],[0,2],[0,3]], edges2 = [[0,1]]\n\n**Output:** 3\n\n**Explanation:**\n\nWe can obtain a tree of diameter 3 by connecting node 0 from the first tree with any node from the second tree.\n\n**Example 2:**\n\n**Input:** edges1 = [[0,1],[0,2],[0,3],[2,4],[2,5],[3,6],[2,7]], edges2 = [[0,1],[0,2],[0,3],[2,4],[2,5],[3,6],[2,7]]\n\n**Output:** 5\n\n**Explanation:**\n\nWe can obtain a tree of diameter 5 by connecting node 0 from the first tree with node 0 from the second tree.\n\n \n\n**Constraints:**\n\n- `1 <= n, m <= 105`\n\n- `edges1.length == n - 1`\n\n- `edges2.length == m - 1`\n\n- `edges1[i].length == edges2[i].length == 2`\n\n- `edges1[i] = [ai, bi]`\n\n- `0 <= ai, bi < n`\n\n- `edges2[i] = [ui, vi]`\n\n- `0 <= ui, vi < m`\n\n- The input is generated such that `edges1` and `edges2` represent valid trees.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Suppose that we connected node `a` in tree1 with node `b` in tree2. The diameter length of the resulting tree will be the largest of the following 3 values: \r\n\r\n\n- The diameter of tree 1.\r\n\n- The diameter of tree 2.\r\n\n- The length of the longest path that starts at node `a` and that is completely within Tree 1 + The length of the longest path that starts at node `b` and that is completely within Tree 2 + 1.\r\n \r\nThe added one in the third value is due to the additional edge that we have added between trees 1 and 2."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Values 1 and 2 are constant regardless of our choice of `a` and `b`. Therefore, we need to pick `a` and `b` in such a way that minimizes value 3."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "If we pick `a` and `b` optimally, they will be in the diameters of Tree 1 and Tree 2, respectively. Exactly which nodes of the diameter should we pick?"
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "minimum-height-trees",
+    "tree-diameter",
+    "maximize-the-number-of-target-nodes-after-connecting-trees-i",
+    "maximize-the-number-of-target-nodes-after-connecting-trees-ii",
+    "maximize-sum-of-weights-after-edge-removals"
+  ],
+  "hasPythonJudge": false
+}

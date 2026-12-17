@@ -1,0 +1,97 @@
+{
+  "id": 687,
+  "slug": "encode-string-with-shortest-length",
+  "title": "Encode String with Shortest Length",
+  "difficulty": "Hard",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "String",
+    "Dynamic Programming"
+  ],
+  "statementMd": "Given a 2D binary matrix, find the row that contains the maximum number of 1s. If there are multiple rows with the same maximum number of 1s, return the row with the smallest index. The input matrix will have at least one row and one column.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a dynamic programming to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n public:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"matrix\":[[0,1,1,1],[0,0,1,0],[0,0,1,1],[0,0,0,1]]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"matrix\":[[0,0,0,0],[1,1,1,1],[0,0,0,0],[0,0,0,0]]}",
+      "expectedStdout": "1"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"matrix\":[[1,1,1],[1,1,1],[1,1,1]]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"matrix\":[[0],[0],[0]]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"matrix\":[[1],[1],[1]]}",
+      "expectedStdout": "0"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution {\n public:\n  string encode(string s) {\n    const int n = s.length();\n    // dp[i][j] := shortest encoded string of s[i..j]\n    vector<vector<string>> dp(n, vector<string>(n));\n\n    for (int d = 0; d < n; ++d) {\n      for (int i = 0; i + d < n; ++i) {\n        const int j = i + d;\n        const string& curr = s.substr(i, j - i + 1);\n        dp[i][j] = curr;\n\n        if (dp[i][j].length() < 5)\n          continue;\n\n        // Try all possible partitions\n        for (int k = i; k < j; ++k)\n          if (dp[i][k].length() + dp[k + 1][j].length() < dp[i][j].length())\n            dp[i][j] = dp[i][k] + dp[k + 1][j];\n\n        // Try to compress theString\n        // E.g. s = aabaabaab -> 3[aab]\n        for (int k = i; k <= j; ++k) {\n          const string& pattern = s.substr(i, k - i + 1);\n          if (curr.length() % pattern.length() == 0 &&\n              regex_replace(curr, regex(pattern), \"\").empty()) {\n            const string& candidate =\n                to_string(curr.length() / pattern.length()) + '[' + dp[i][k] +\n                ']';\n            if (candidate.length() < dp[i][j].length())\n              dp[i][j] = candidate;\n          }\n        }\n      }\n    }\n\n    return dp[0][n - 1];\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public String encode(String s) {\n    final int n = s.length();\n    // dp[i][j] := shortest encoded String of s[i..j]\n    dp = new String[n][n];\n    return encode(s, 0, n - 1);\n  }\n\n  private String[][] dp;\n\n  private String encode(final String s, int i, int j) {\n    if (dp[i][j] != null)\n      return dp[i][j];\n\n    final String curr = s.substring(i, j + 1);\n    dp[i][j] = curr;\n\n    if (dp[i][j].length() < 5)\n      return dp[i][j];\n\n    // Try all possible partitions\n    for (int k = i; k < j; ++k) {\n      final String l = encode(s, i, k);\n      final String r = encode(s, k + 1, j);\n      if (l.length() + r.length() < dp[i][j].length())\n        dp[i][j] = l + r;\n    }\n\n    // Try to compress theString\n    // E.g. s = aabaabaab -> 3[aab]\n    for (int k = i; k <= j; ++k) {\n      final String pattern = s.substring(i, k + 1);\n      if (curr.length() % pattern.length() == 0 && curr.replaceAll(pattern, \"\").isEmpty()) {\n        final String candidate =\n            String.valueOf(curr.length() / pattern.length()) + \"[\" + encode(s, i, k) + \"]\";\n        if (candidate.length() < dp[i][j].length())\n          dp[i][j] = candidate;\n      }\n    }\n\n    return dp[i][j];\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  string encode(string s) {\n    const int n = s.length();\n    // dp[i][j] := shortest encoded string of s[i..j]\n    dp.resize(n, vector<string>(n));\n    return encode(s, 0, n - 1);\n  }\n\n private:\n  vector<vector<string>> dp;\n\n  string encode(const string& s, int i, int j) {\n    if (!dp[i][j].empty())\n      return dp[i][j];\n\n    const string& curr = s.substr(i, j - i + 1);\n    dp[i][j] = curr;\n\n    if (dp[i][j].length() < 5)\n      return dp[i][j];\n\n    // Try all possible partitions\n    for (int k = i; k < j; ++k) {\n      const string& l = encode(s, i, k);\n      const string& r = encode(s, k + 1, j);\n      if (l.length() + r.length() < dp[i][j].length())\n        dp[i][j] = l + r;\n    }\n\n    // Try to compress the string\n    // E.g. s = aabaabaab -> 3[aab]\n    for (int k = i; k <= j; ++k) {\n      const string& pattern = s.substr(i, k - i + 1);\n      if (curr.length() % pattern.length() == 0 &&\n          regex_replace(curr, regex(pattern), \"\").empty()) {\n        const string& candidate = to_string(curr.length() / pattern.length()) +\n                                  '[' + encode(s, i, k) + ']';\n        if (candidate.length() < dp[i][j].length())\n          dp[i][j] = candidate;\n      }\n    }\n\n    return dp[i][j];\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "decode-string",
+    "number-of-atoms"
+  ],
+  "hasPythonJudge": false
+}

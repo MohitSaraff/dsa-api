@@ -1,0 +1,44 @@
+{
+  "id": 0,
+  "slug": "second-largest-digit-in-a-string",
+  "title": "Second Largest Digit in a String",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Hash Table",
+    "String"
+  ],
+  "statementMd": "Given an alphanumeric string `s`, return *the **second largest** numerical digit that appears in *`s`*, or *`-1`* if it does not exist*.\n\nAn **alphanumeric**** **string is a string consisting of lowercase English letters and digits.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** s = \"dfa12321afd\"\n**Output:** 2\n**Explanation:** The digits that appear in s are [1, 2, 3]. The second largest digit is 2.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** s = \"abc1111\"\n**Output:** -1\n**Explanation:** The digits that appear in s are [1]. There is no second largest digit.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= s.length <= 500`\n\n- `s` consists of only lowercase English letters and digits.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "First of all, get the distinct characters since we are only interested in those"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Let's note that there might not be any digits."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "remove-digit-from-number-to-maximize-result"
+  ],
+  "hasPythonJudge": false
+}

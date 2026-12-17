@@ -1,0 +1,76 @@
+{
+  "id": 0,
+  "slug": "minimum-number-of-k-consecutive-bit-flips",
+  "title": "Minimum Number of K Consecutive Bit Flips",
+  "difficulty": "Hard",
+  "pattern": "sliding-window",
+  "topics": [
+    "Array",
+    "Bit Manipulation",
+    "Queue",
+    "Sliding Window",
+    "Prefix Sum"
+  ],
+  "statementMd": "You are given a binary array `nums` and an integer `k`.\n\nA **k-bit flip** is choosing a **subarray** of length `k` from `nums` and simultaneously changing every `0` in the subarray to `1`, and every `1` in the subarray to `0`.\n\nReturn *the minimum number of **k-bit flips** required so that there is no *`0`* in the array*. If it is not possible, return `-1`.\n\nA **subarray** is a **contiguous** part of an array.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** nums = [0,1,0], k = 1\n**Output:** 2\n**Explanation:** Flip nums[0], then flip nums[2].\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** nums = [1,1,0], k = 2\n**Output:** -1\n**Explanation:** No matter how we flip subarrays of size 2, we cannot make the array become [1,1,1].\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** nums = [0,0,0,1,0,1,1,0], k = 3\n**Output:** 3\n**Explanation:**\nFlip nums[0],nums[1],nums[2]: nums becomes [1,1,1,1,0,1,1,0]\nFlip nums[4],nums[5],nums[6]: nums becomes [1,1,1,1,1,0,0,0]\nFlip nums[5],nums[6],nums[7]: nums becomes [1,1,1,1,1,1,1,1]\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= nums.length <= 105`\n\n- `1 <= k <= nums.length`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a sliding window to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def minKBitFlips(self, A: List[int], K: int) -> int:\n    ans = 0\n    flippedTime = 0\n\n    for r, a in enumerate(A):\n      if r >= K and A[r - K] == 2:\n        flippedTime -= 1\n      if flippedTime % 2 == a:\n        if r + K > len(A):\n          return -1\n        ans += 1\n        flippedTime += 1\n        A[r] = 2\n\n    return ans",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int minKBitFlips(int[] A, int K) {\n    int ans = 0;\n    int flippedTime = 0;\n\n    for (int r = 0; r < A.length; ++r) {\n      if (r >= K && A[r - K] == 2)\n        --flippedTime;\n      if (flippedTime % 2 == A[r]) {\n        if (r + K > A.length)\n          return -1;\n        ++ans;\n        ++flippedTime;\n        A[r] = 2;\n      }\n    }\n\n    return ans;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int minKBitFlips(vector<int>& A, int K) {\n    int ans = 0;\n    int flippedTime = 0;\n\n    for (int r = 0; r < A.size(); ++r) {\n      if (r >= K && A[r - K] == 2)\n        --flippedTime;\n      if (flippedTime % 2 == A[r]) {\n        if (r + K > A.size())\n          return -1;\n        ++ans;\n        ++flippedTime;\n        A[r] = 2;\n      }\n    }\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "bulb-switcher",
+    "minimum-time-to-remove-all-cars-containing-illegal-goods",
+    "number-of-distinct-binary-strings-after-applying-operations",
+    "minimum-operations-to-make-binary-array-elements-equal-to-one-i",
+    "smallest-number-with-all-set-bits"
+  ],
+  "hasPythonJudge": false
+}

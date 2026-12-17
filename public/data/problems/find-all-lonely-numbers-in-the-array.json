@@ -1,0 +1,45 @@
+{
+  "id": 0,
+  "slug": "find-all-lonely-numbers-in-the-array",
+  "title": "Find All Lonely Numbers in the Array",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "Counting"
+  ],
+  "statementMd": "You are given an integer array `nums`. A number `x` is **lonely** when it appears only **once**, and no **adjacent** numbers (i.e. `x + 1` and `x - 1)` appear in the array.\n\nReturn ***all** lonely numbers in *`nums`. You may return the answer in **any order**.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** nums = [10,6,5,8]\n**Output:** [10,8]\n**Explanation:**\n- 10 is a lonely number since it appears exactly once and 9 and 11 does not appear in nums.\n- 8 is a lonely number since it appears exactly once and 7 and 9 does not appear in nums.\n- 5 is not a lonely number since 6 appears in nums and vice versa.\nHence, the lonely numbers in nums are [10, 8].\nNote that [8, 10] may also be returned.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** nums = [1,3,5,3]\n**Output:** [1,5]\n**Explanation:**\n- 1 is a lonely number since it appears exactly once and 0 and 2 does not appear in nums.\n- 5 is a lonely number since it appears exactly once and 4 and 6 does not appear in nums.\n- 3 is not a lonely number since it appears twice.\nHence, the lonely numbers in nums are [1, 5].\nNote that [5, 1] may also be returned.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= nums.length <= 105`\n\n- `0 <= nums[i] <= 106`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "For a given element x, how can you quickly check if x - 1 and x + 1 are present in the array without reiterating through the entire array?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Use a set or a hash map."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "frequency-of-the-most-frequent-element"
+  ],
+  "hasPythonJudge": false
+}

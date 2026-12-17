@@ -1,0 +1,70 @@
+{
+  "id": 0,
+  "slug": "reordered-power-of-2",
+  "title": "Reordered Power of 2",
+  "difficulty": "Medium",
+  "pattern": "math-geometry",
+  "topics": [
+    "Hash Table",
+    "Math",
+    "Sorting",
+    "Counting",
+    "Enumeration"
+  ],
+  "statementMd": "You are given an integer `n`. We reorder the digits in any order (including the original order) such that the leading digit is not zero.\n\nReturn `true` *if and only if we can do this so that the resulting number is a power of two*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** n = 1\n**Output:** true\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** n = 10\n**Output:** false\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= n <= 109`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a math geometry to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def reorderedPowerOf2(self, N: int) -> bool:\n    count = Counter(str(N))\n    return any(Counter(str(1 << i)) == count for i in range(30))",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public boolean reorderedPowerOf2(int N) {\n    int count = counter(N);\n\n    for (int i = 0; i < 30; ++i)\n      if (counter(1 << i) == count)\n        return true;\n\n    return false;\n  }\n\n  private int counter(int n) {\n    int count = 0;\n\n    for (; n > 0; n /= 10)\n      count += Math.pow(10, n % 10);\n\n    return count;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  bool reorderedPowerOf2(int N) {\n    int count = counter(N);\n\n    for (int i = 0; i < 30; ++i)\n      if (counter(1 << i) == count)\n        return true;\n\n    return false;\n  }\n\n private:\n  int counter(int n) {\n    int count = 0;\n\n    for (; n > 0; n /= 10)\n      count += pow(10, n % 10);\n\n    return count;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

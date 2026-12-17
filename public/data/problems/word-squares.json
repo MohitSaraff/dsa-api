@@ -1,0 +1,63 @@
+{
+  "id": 0,
+  "slug": "word-squares",
+  "title": "Word Squares",
+  "difficulty": "Hard",
+  "pattern": "tries",
+  "topics": [
+    "Array",
+    "String",
+    "Backtracking",
+    "Trie"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a tries to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class TrieNode {\n  public TrieNode[] children = new TrieNode[26];\n  public List<String> startsWith = new ArrayList<>();\n}\n\nclass Trie {\n  public Trie(final String[] words) {\n    for (final String word : words)\n      insert(word);\n  }\n\n  public List<String> findBy(final String prefix) {\n    TrieNode node = root;\n    for (final char c : prefix.toCharArray()) {\n      final int i = c - 'a';\n      if (node.children[i] == null)\n        return new ArrayList<>();\n      node = node.children[i];\n    }\n    return node.startsWith;\n  }\n\n  private TrieNode root = new TrieNode();\n\n  private void insert(final String word) {\n    TrieNode node = root;\n    for (final char c : word.toCharArray()) {\n      final int i = c - 'a';\n      if (node.children[i] == null)\n        node.children[i] = new TrieNode();\n      node = node.children[i];\n      node.startsWith.add(word);\n    }\n  }\n}\n\nclass Solution {\n  public List<List<String>> wordSquares(String[] words) {\n    if (words.length == 0)\n      return new ArrayList<>();\n\n    final int n = words[0].length();\n    List<List<String>> ans = new ArrayList<>();\n    List<String> path = new ArrayList<>();\n    Trie trie = new Trie(words);\n\n    for (final String word : words) {\n      path.add(word);\n      dfs(trie, n, path, ans);\n      path.remove(path.size() - 1);\n    }\n\n    return ans;\n  }\n\n  private void dfs(Trie trie, final int n, List<String> path, List<List<String>> ans) {\n    if (path.size() == n) {\n      ans.add(new ArrayList<>(path));\n      return;\n    }\n\n    final String prefix = getPrefix(path);\n\n    for (final String s : trie.findBy(prefix)) {\n      path.add(s);\n      dfs(trie, n, path, ans);\n      path.remove(path.size() - 1);\n    }\n  }\n\n  // E.g. path = [\"wall\",\n  //              \"area\"]\n  //    prefix =  \"le..\"\n  private String getPrefix(List<String> path) {\n    StringBuilder sb = new StringBuilder();\n    final int index = path.size();\n    for (final String s : path)\n      sb.append(s.charAt(index));\n    return sb.toString();\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "struct TrieNode {\n  vector<shared_ptr<TrieNode>> children;\n  vector<const string*> startsWith;\n  TrieNode() : children(26) {}\n};\n\nclass Trie {\n public:\n  Trie(const vector<string>& words) {\n    for (const string& word : words)\n      insert(word);\n  }\n\n  vector<const string*> findBy(const string& prefix) {\n    shared_ptr<TrieNode> node = root;\n    for (const char c : prefix) {\n      const int i = c - 'a';\n      if (node->children[i] == nullptr)\n        return {};\n      node = node->children[i];\n    }\n    return node->startsWith;\n  }\n\n private:\n  shared_ptr<TrieNode> root = make_shared<TrieNode>();\n\n  void insert(const string& word) {\n    shared_ptr<TrieNode> node = root;\n    for (const char c : word) {\n      const int i = c - 'a';\n      if (node->children[i] == nullptr)\n        node->children[i] = make_shared<TrieNode>();\n      node = node->children[i];\n      node->startsWith.push_back(&word);\n    }\n  }\n};\n\nclass Solution {\n public:\n  vector<vector<string>> wordSquares(vector<string>& words) {\n    if (words.empty())\n      return {};\n\n    const int n = words[0].length();\n    vector<vector<string>> ans;\n    vector<string> path;\n    Trie trie(words);\n\n    for (const string& word : words) {\n      path.push_back(word);\n      dfs(trie, n, path, ans);\n      path.pop_back();\n    }\n\n    return ans;\n  }\n\n private:\n  void dfs(Trie& trie, const int n, vector<string>& path,\n           vector<vector<string>>& ans) {\n    if (path.size() == n) {\n      ans.push_back(path);\n      return;\n    }\n\n    const string prefix = getPrefix(path);\n\n    for (const string* s : trie.findBy(prefix)) {\n      path.push_back(*s);\n      dfs(trie, n, path, ans);\n      path.pop_back();\n    }\n  }\n\n  // E.g. path = [\"wall\",\n  //              \"area\"]\n  //    prefix =  \"le..\"\n  string getPrefix(const vector<string>& path) {\n    string prefix;\n    const int index = path.size();\n    for (const string& s : path)\n      prefix += s[index];\n    return prefix;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "valid-word-square"
+  ],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,48 @@
+{
+  "id": 0,
+  "slug": "smallest-even-multiple",
+  "title": "Smallest Even Multiple",
+  "difficulty": "Easy",
+  "pattern": "math-geometry",
+  "topics": [
+    "Math",
+    "Number Theory"
+  ],
+  "statementMd": "Given a **positive** integer `n`, return *the smallest positive integer that is a multiple of **both** *`2`* and *`n`.\n \n\n**Example 1:**\n\n```\n\n**Input:** n = 5\n**Output:** 10\n**Explanation:** The smallest multiple of both 5 and 2 is 10.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** n = 6\n**Output:** 6\n**Explanation:** The smallest multiple of both 6 and 2 is 6. Note that a number is a multiple of itself.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= n <= 150`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "A guaranteed way to find a multiple of 2 and n is to multiply them together. When is this the answer, and when is there a smaller answer?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "There is a smaller answer when n is even."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "greatest-common-divisor-of-strings",
+    "three-divisors",
+    "find-greatest-common-divisor-of-array",
+    "convert-the-temperature",
+    "minimum-cuts-to-divide-a-circle"
+  ],
+  "hasPythonJudge": false
+}

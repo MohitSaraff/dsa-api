@@ -1,0 +1,46 @@
+{
+  "id": 930,
+  "slug": "minimum-number-of-flips-to-make-the-binary-string-alternating",
+  "title": "Minimum Number of Flips to Make the Binary String Alternating",
+  "difficulty": "Medium",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "String",
+    "Dynamic Programming",
+    "Greedy",
+    "Sliding Window"
+  ],
+  "statementMd": "You are given a binary string `s`. You are allowed to perform two types of operations on the string in any sequence:\n\n- **Type-1: Remove** the character at the start of the string `s` and **append** it to the end of the string.\n\n- **Type-2: Pick** any character in `s` and **flip** its value, i.e., if its value is `'0'` it becomes `'1'` and vice-versa.\n\nReturn *the **minimum** number of **type-2** operations you need to perform* *such that *`s` *becomes **alternating**.*\n\nThe string is called **alternating** if no two adjacent characters are equal.\n\n- For example, the strings `\"010\"` and `\"1010\"` are alternating, while the string `\"0100\"` is not.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** s = \"111000\"\n**Output:** 2\n**Explanation**: Use the first operation two times to make s = \"100011\".\nThen, use the second operation on the third and sixth elements to make s = \"101010\".\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** s = \"010\"\n**Output:** 0\n**Explanation**: The string is already alternating.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** s = \"1110\"\n**Output:** 1\n**Explanation**: Use the second operation on the second element to make s = \"1010\".\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= s.length <= 105`\n\n- `s[i]` is either `'0'` or `'1'`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Note what actually matters is how many 0s and 1s are in odd and even positions"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "For every cyclic shift we need to count how many 0s and 1s are at each parity and convert the minimum between them for each parity"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "minimum-operations-to-make-the-array-alternating"
+  ],
+  "hasPythonJudge": false
+}

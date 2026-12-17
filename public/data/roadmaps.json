@@ -1,0 +1,252 @@
+[
+  {
+    "id": "student-foundations",
+    "title": "DSA Foundations",
+    "audience": "student",
+    "description": "Step-by-step pattern mastery for students and beginners.",
+    "modules": [
+      {
+        "id": "mod-arrays-hashing",
+        "title": "Arrays & Hashing",
+        "pattern": "arrays-hashing",
+        "order": 1,
+        "conceptCardMd": "## When to Use\nUse when values must be looked up, counted, or grouped quickly.\n\n## Core Intuition\nTrack each value once; a set answers membership and a map stores associated state.\n\n## Edge Cases\nHandle duplicates, empty input, and whether order matters.",
+        "keyTemplatesMd": "```python\nseen = set()\ncounts = {}\nfor value in values:\n    counts[value] = counts.get(value, 0) + 1\n```",
+        "problemSlugs": [
+          "array-contains-duplicate",
+          "the-mysterious-temple-inscriptions-1783123202",
+          "the-mysterious-temple-locks-1783296003",
+          "the-cosmic-bitmask-1783468801",
+          "the-galactic-navigator-1784073601",
+          "the-movie-theater-seating-1784246401",
+          "the-galactic-skyline-1784332801",
+          "fruit-basket-arrangement-1784505601",
+          "the-fruit-market-1785888001",
+          "the-mysterious-temple-of-mirrors-1786060802",
+          "the-fruit-salad-frenzy-1786233601",
+          "the-concert-ticket-swap-1786406401",
+          "the-bookshelf-organizer-1786579201",
+          "the-mysterious-array-painter-1786665601",
+          "the-mysterious-string-weaver-1786752001",
+          "the-fruit-salad-1786924801"
+        ]
+      },
+      {
+        "id": "mod-two-pointers",
+        "title": "Two Pointers",
+        "pattern": "two-pointers",
+        "order": 2,
+        "conceptCardMd": "## When to Use\nUse when a sorted sequence or two ends can narrow a search.\n\n## Core Intuition\nMove pointers according to a monotonic condition instead of checking every pair.\n\n## Edge Cases\nWatch duplicate values, pointer crossing, and sorted-input assumptions.",
+        "keyTemplatesMd": "```python\nleft, right = 0, len(values) - 1\nwhile left < right:\n    if condition:\n        left += 1\n    else:\n        right -= 1\n```",
+        "problemSlugs": [
+          "container-with-most-water"
+        ]
+      },
+      {
+        "id": "mod-stack",
+        "title": "Stacks",
+        "pattern": "stack",
+        "order": 3,
+        "conceptCardMd": "## When to Use\nUse when the most recent unresolved item must be handled first.\n\n## Core Intuition\nPush pending state; pop it when a matching event resolves it.\n\n## Edge Cases\nConsider empty stacks, nesting, and leftover entries.",
+        "keyTemplatesMd": "```python\nstack = []\nfor value in values:\n    while stack and should_pop(stack[-1], value):\n        stack.pop()\n    stack.append(value)\n```",
+        "problemSlugs": [
+          "valid-parentheses"
+        ]
+      },
+      {
+        "id": "mod-backtracking",
+        "title": "Backtracking",
+        "pattern": "backtracking",
+        "order": 4,
+        "conceptCardMd": "## When to Use\nUse to enumerate valid combinations, paths, or arrangements.\n\n## Core Intuition\nChoose, recurse, and undo the choice so sibling branches start cleanly.\n\n## Edge Cases\nPrune impossible branches early and restore shared state on every path.",
+        "keyTemplatesMd": "```python\ndef search(state):\n    if complete(state):\n        answer.append(state.copy())\n        return\n    for choice in choices(state):\n        apply(choice)\n        search(state)\n        undo(choice)\n```",
+        "problemSlugs": [
+          "array-nesting",
+          "word-search"
+        ]
+      },
+      {
+        "id": "mod-graphs",
+        "title": "Graphs",
+        "pattern": "graphs",
+        "order": 5,
+        "conceptCardMd": "## When to Use\nUse for relationships, reachability, components, and dependency ordering.\n\n## Core Intuition\nRepresent neighbors explicitly and mark nodes when enqueued.\n\n## Edge Cases\nHandle disconnected components, cycles, and repeated edges.",
+        "keyTemplatesMd": "```python\nfrom collections import deque\nqueue = deque([start])\nseen = {start}\nwhile queue:\n    node = queue.popleft()\n    for neighbor in graph[node]:\n        if neighbor not in seen:\n            seen.add(neighbor)\n            queue.append(neighbor)\n```",
+        "problemSlugs": [
+          "longest-consecutive-sequence"
+        ]
+      },
+      {
+        "id": "mod-dynamic-programming",
+        "title": "Dynamic Programming",
+        "pattern": "dynamic-programming",
+        "order": 6,
+        "conceptCardMd": "## When to Use\nUse when choices create overlapping subproblems with reusable results.\n\n## Core Intuition\nDefine a state that captures exactly what future decisions need.\n\n## Edge Cases\nSet base cases first and verify transition order and unreachable states.",
+        "keyTemplatesMd": "```python\ndp = [base_value] * (n + 1)\nfor i in range(1, n + 1):\n    dp[i] = transition(dp, i)\n```",
+        "problemSlugs": [
+          "array-partition"
+        ]
+      },
+      {
+        "id": "mod-intervals",
+        "title": "Intervals",
+        "pattern": "intervals",
+        "order": 7,
+        "conceptCardMd": "## When to Use\nUse when ranges overlap, merge, or compete for resources.\n\n## Core Intuition\nSort by a useful endpoint and process each range once.\n\n## Edge Cases\nClarify inclusive endpoints and touching intervals.",
+        "keyTemplatesMd": "```python\nintervals.sort()\nmerged = []\nfor start, end in intervals:\n    if not merged or start > merged[-1][1]:\n        merged.append([start, end])\n    else:\n        merged[-1][1] = max(merged[-1][1], end)\n```",
+        "problemSlugs": [
+          "jump-game"
+        ]
+      },
+      {
+        "id": "mod-math-geometry",
+        "title": "Math & Geometry",
+        "pattern": "math-geometry",
+        "order": 8,
+        "conceptCardMd": "## When to Use\nUse when the core problem reduces to a numeric identity or geometric relation.\n\n## Core Intuition\nChoose a representation that avoids unnecessary enumeration.\n\n## Edge Cases\nCheck overflow, signs, boundaries, and precision.",
+        "keyTemplatesMd": "```python\nfrom math import gcd\ncommon = gcd(abs(a), abs(b))\n```",
+        "problemSlugs": [
+          "palindrome-number"
+        ]
+      },
+      {
+        "id": "mod-bit-manipulation",
+        "title": "Bit Manipulation",
+        "pattern": "bit-manipulation",
+        "order": 9,
+        "conceptCardMd": "## When to Use\nUse when binary representation encodes flags, parity, or compact state.\n\n## Core Intuition\nUse masks to inspect, set, clear, or combine individual bits.\n\n## Edge Cases\nMind signed values and the intended bit width.",
+        "keyTemplatesMd": "```python\nis_set = (value & (1 << bit)) != 0\nvalue |= 1 << bit\n```",
+        "problemSlugs": [
+          "power-of-four",
+          "power-of-two",
+          "single-number-ii"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pro-interview-sprint",
+    "title": "Pro Interview Sprint",
+    "audience": "professional",
+    "description": "A focused review path through high-yield interview patterns.",
+    "modules": [
+      {
+        "id": "mod-arrays-hashing",
+        "title": "Arrays & Hashing",
+        "pattern": "arrays-hashing",
+        "order": 1,
+        "conceptCardMd": "## When to Use\nUse when values must be looked up, counted, or grouped quickly.\n\n## Core Intuition\nTrack each value once; a set answers membership and a map stores associated state.\n\n## Edge Cases\nHandle duplicates, empty input, and whether order matters.",
+        "keyTemplatesMd": "```python\nseen = set()\ncounts = {}\nfor value in values:\n    counts[value] = counts.get(value, 0) + 1\n```",
+        "problemSlugs": [
+          "array-contains-duplicate",
+          "the-mysterious-temple-inscriptions-1783123202",
+          "the-mysterious-temple-locks-1783296003",
+          "the-cosmic-bitmask-1783468801",
+          "the-galactic-navigator-1784073601",
+          "the-movie-theater-seating-1784246401",
+          "the-galactic-skyline-1784332801",
+          "fruit-basket-arrangement-1784505601",
+          "the-fruit-market-1785888001",
+          "the-mysterious-temple-of-mirrors-1786060802",
+          "the-fruit-salad-frenzy-1786233601",
+          "the-concert-ticket-swap-1786406401",
+          "the-bookshelf-organizer-1786579201",
+          "the-mysterious-array-painter-1786665601",
+          "the-mysterious-string-weaver-1786752001",
+          "the-fruit-salad-1786924801"
+        ]
+      },
+      {
+        "id": "mod-two-pointers",
+        "title": "Two Pointers",
+        "pattern": "two-pointers",
+        "order": 2,
+        "conceptCardMd": "## When to Use\nUse when a sorted sequence or two ends can narrow a search.\n\n## Core Intuition\nMove pointers according to a monotonic condition instead of checking every pair.\n\n## Edge Cases\nWatch duplicate values, pointer crossing, and sorted-input assumptions.",
+        "keyTemplatesMd": "```python\nleft, right = 0, len(values) - 1\nwhile left < right:\n    if condition:\n        left += 1\n    else:\n        right -= 1\n```",
+        "problemSlugs": [
+          "container-with-most-water"
+        ]
+      },
+      {
+        "id": "mod-graphs",
+        "title": "Graphs",
+        "pattern": "graphs",
+        "order": 3,
+        "conceptCardMd": "## When to Use\nUse for relationships, reachability, components, and dependency ordering.\n\n## Core Intuition\nRepresent neighbors explicitly and mark nodes when enqueued.\n\n## Edge Cases\nHandle disconnected components, cycles, and repeated edges.",
+        "keyTemplatesMd": "```python\nfrom collections import deque\nqueue = deque([start])\nseen = {start}\nwhile queue:\n    node = queue.popleft()\n    for neighbor in graph[node]:\n        if neighbor not in seen:\n            seen.add(neighbor)\n            queue.append(neighbor)\n```",
+        "problemSlugs": [
+          "longest-consecutive-sequence"
+        ]
+      },
+      {
+        "id": "mod-dynamic-programming",
+        "title": "Dynamic Programming",
+        "pattern": "dynamic-programming",
+        "order": 4,
+        "conceptCardMd": "## When to Use\nUse when choices create overlapping subproblems with reusable results.\n\n## Core Intuition\nDefine a state that captures exactly what future decisions need.\n\n## Edge Cases\nSet base cases first and verify transition order and unreachable states.",
+        "keyTemplatesMd": "```python\ndp = [base_value] * (n + 1)\nfor i in range(1, n + 1):\n    dp[i] = transition(dp, i)\n```",
+        "problemSlugs": [
+          "array-partition"
+        ]
+      },
+      {
+        "id": "mod-stack",
+        "title": "Stacks",
+        "pattern": "stack",
+        "order": 5,
+        "conceptCardMd": "## When to Use\nUse when the most recent unresolved item must be handled first.\n\n## Core Intuition\nPush pending state; pop it when a matching event resolves it.\n\n## Edge Cases\nConsider empty stacks, nesting, and leftover entries.",
+        "keyTemplatesMd": "```python\nstack = []\nfor value in values:\n    while stack and should_pop(stack[-1], value):\n        stack.pop()\n    stack.append(value)\n```",
+        "problemSlugs": [
+          "valid-parentheses"
+        ]
+      },
+      {
+        "id": "mod-backtracking",
+        "title": "Backtracking",
+        "pattern": "backtracking",
+        "order": 6,
+        "conceptCardMd": "## When to Use\nUse to enumerate valid combinations, paths, or arrangements.\n\n## Core Intuition\nChoose, recurse, and undo the choice so sibling branches start cleanly.\n\n## Edge Cases\nPrune impossible branches early and restore shared state on every path.",
+        "keyTemplatesMd": "```python\ndef search(state):\n    if complete(state):\n        answer.append(state.copy())\n        return\n    for choice in choices(state):\n        apply(choice)\n        search(state)\n        undo(choice)\n```",
+        "problemSlugs": [
+          "array-nesting",
+          "word-search"
+        ]
+      },
+      {
+        "id": "mod-intervals",
+        "title": "Intervals",
+        "pattern": "intervals",
+        "order": 7,
+        "conceptCardMd": "## When to Use\nUse when ranges overlap, merge, or compete for resources.\n\n## Core Intuition\nSort by a useful endpoint and process each range once.\n\n## Edge Cases\nClarify inclusive endpoints and touching intervals.",
+        "keyTemplatesMd": "```python\nintervals.sort()\nmerged = []\nfor start, end in intervals:\n    if not merged or start > merged[-1][1]:\n        merged.append([start, end])\n    else:\n        merged[-1][1] = max(merged[-1][1], end)\n```",
+        "problemSlugs": [
+          "jump-game"
+        ]
+      },
+      {
+        "id": "mod-math-geometry",
+        "title": "Math & Geometry",
+        "pattern": "math-geometry",
+        "order": 8,
+        "conceptCardMd": "## When to Use\nUse when the core problem reduces to a numeric identity or geometric relation.\n\n## Core Intuition\nChoose a representation that avoids unnecessary enumeration.\n\n## Edge Cases\nCheck overflow, signs, boundaries, and precision.",
+        "keyTemplatesMd": "```python\nfrom math import gcd\ncommon = gcd(abs(a), abs(b))\n```",
+        "problemSlugs": [
+          "palindrome-number"
+        ]
+      },
+      {
+        "id": "mod-bit-manipulation",
+        "title": "Bit Manipulation",
+        "pattern": "bit-manipulation",
+        "order": 9,
+        "conceptCardMd": "## When to Use\nUse when binary representation encodes flags, parity, or compact state.\n\n## Core Intuition\nUse masks to inspect, set, clear, or combine individual bits.\n\n## Edge Cases\nMind signed values and the intended bit width.",
+        "keyTemplatesMd": "```python\nis_set = (value & (1 << bit)) != 0\nvalue |= 1 << bit\n```",
+        "problemSlugs": [
+          "power-of-four",
+          "power-of-two",
+          "single-number-ii"
+        ]
+      }
+    ]
+  }
+]

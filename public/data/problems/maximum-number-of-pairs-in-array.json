@@ -1,0 +1,47 @@
+{
+  "id": 0,
+  "slug": "maximum-number-of-pairs-in-array",
+  "title": "Maximum Number of Pairs in Array",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "Counting"
+  ],
+  "statementMd": "You are given a **0-indexed** integer array `nums`. In one operation, you may do the following:\n\n- Choose **two** integers in `nums` that are **equal**.\n\n- Remove both integers from `nums`, forming a **pair**.\n\nThe operation is done on `nums` as many times as possible.\n\nReturn *a **0-indexed** integer array *`answer`* of size *`2`* where *`answer[0]`* is the number of pairs that are formed and *`answer[1]`* is the number of leftover integers in *`nums`* after doing the operation as many times as possible*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** nums = [1,3,2,1,3,2,2]\n**Output:** [3,1]\n**Explanation:**\nForm a pair with nums[0] and nums[3] and remove them from nums. Now, nums = [3,2,3,2,2].\nForm a pair with nums[0] and nums[2] and remove them from nums. Now, nums = [2,2,2].\nForm a pair with nums[0] and nums[1] and remove them from nums. Now, nums = [2].\nNo more pairs can be formed. A total of 3 pairs have been formed, and there is 1 number leftover in nums.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** nums = [1,1]\n**Output:** [1,0]\n**Explanation:** Form a pair with nums[0] and nums[1] and remove them from nums. Now, nums = [].\nNo more pairs can be formed. A total of 1 pair has been formed, and there are 0 numbers leftover in nums.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** nums = [0]\n**Output:** [0,1]\n**Explanation:** No pairs can be formed, and there is 1 number leftover in nums.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= nums.length <= 100`\n\n- `0 <= nums[i] <= 100`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "What do we need to know to find how many pairs we can make? We need to know the frequency of each integer."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "When will there be a leftover number? When the frequency of an integer is an odd number."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "sort-characters-by-frequency",
+    "top-k-frequent-words",
+    "sort-array-by-increasing-frequency"
+  ],
+  "hasPythonJudge": false
+}

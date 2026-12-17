@@ -1,0 +1,64 @@
+{
+  "id": 0,
+  "slug": "design-circular-queue",
+  "title": "Design Circular Queue",
+  "difficulty": "Medium",
+  "pattern": "linked-list",
+  "topics": [
+    "Array",
+    "Linked List",
+    "Design",
+    "Queue"
+  ],
+  "statementMd": "Design your implementation of the circular queue. The circular queue is a linear data structure in which the operations are performed based on FIFO (First In First Out) principle, and the last position is connected back to the first position to make a circle. It is also called \"Ring Buffer\".\n\nOne of the benefits of the circular queue is that we can make use of the spaces in front of the queue. In a normal queue, once the queue becomes full, we cannot insert the next element even if there is a space in front of the queue. But using the circular queue, we can use the space to store new values.\n\nImplement the `MyCircularQueue` class:\n\n- `MyCircularQueue(k)` Initializes the object with the size of the queue to be `k`.\n\n- `int Front()` Gets the front item from the queue. If the queue is empty, return `-1`.\n\n- `int Rear()` Gets the last item from the queue. If the queue is empty, return `-1`.\n\n- `boolean enQueue(int value)` Inserts an element into the circular queue. Return `true` if the operation is successful.\n\n- `boolean deQueue()` Deletes an element from the circular queue. Return `true` if the operation is successful.\n\n- `boolean isEmpty()` Checks whether the circular queue is empty or not.\n\n- `boolean isFull()` Checks whether the circular queue is full or not.\n\nYou must solve the problem without using the built-in queue data structure in your programming language. \n\n \n\n**Example 1:**\n\n```\n\n**Input**\n[\"MyCircularQueue\", \"enQueue\", \"enQueue\", \"enQueue\", \"enQueue\", \"Rear\", \"isFull\", \"deQueue\", \"enQueue\", \"Rear\"]\n[[3], [1], [2], [3], [4], [], [], [], [4], []]\n**Output**\n[null, true, true, true, false, 3, true, true, true, 4]\n\n**Explanation**\nMyCircularQueue myCircularQueue = new MyCircularQueue(3);\nmyCircularQueue.enQueue(1); // return True\nmyCircularQueue.enQueue(2); // return True\nmyCircularQueue.enQueue(3); // return True\nmyCircularQueue.enQueue(4); // return False\nmyCircularQueue.Rear();     // return 3\nmyCircularQueue.isFull();   // return True\nmyCircularQueue.deQueue();  // return True\nmyCircularQueue.enQueue(4); // return True\nmyCircularQueue.Rear();     // return 4\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= k <= 1000`\n\n- `0 <= value <= 1000`\n\n- At most `3000` calls will be made to `enQueue`, `deQueue`, `Front`, `Rear`, `isEmpty`, and `isFull`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a linked list to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class MyCircularQueue {\n  /** Initialize your data structure here. Set the size of the queue to be k. */\n  public MyCircularQueue(int k) {\n    this.k = k;\n    this.q = new int[k];\n    this.rear = k - 1;\n  }\n\n  /** Insert an element into the circular queue. Return true if the operation is successful. */\n  public boolean enQueue(int value) {\n    if (isFull())\n      return false;\n\n    rear = ++rear % k;\n    q[rear] = value;\n    ++size;\n    return true;\n  }\n\n  /** Delete an element from the circular queue. Return true if the operation is successful. */\n  public boolean deQueue() {\n    if (isEmpty())\n      return false;\n\n    front = ++front % k;\n    --size;\n    return true;\n  }\n\n  /** Get the front item from the queue. */\n  public int Front() {\n    return isEmpty() ? -1 : q[front];\n  }\n\n  /** Get the last item from the queue. */\n  public int Rear() {\n    return isEmpty() ? -1 : q[rear];\n  }\n\n  /** Checks whether the circular queue is empty or not. */\n  public boolean isEmpty() {\n    return size == 0;\n  }\n\n  /** Checks whether the circular queue is full or not. */\n  public boolean isFull() {\n    return size == k;\n  }\n\n  private final int k;\n  private int[] q;\n  private int size = 0;\n  private int front = 0;\n  private int rear;\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class MyCircularQueue {\n public:\n  /** Initialize your data structure here. Set the size of the queue to be k. */\n  MyCircularQueue(int k) : k(k), q(k), rear(k - 1) {}\n\n  /** Insert an element into the circular queue. Return true if the operation is\n   * successful. */\n  bool enQueue(int value) {\n    if (isFull())\n      return false;\n\n    rear = ++rear % k;\n    q[rear] = value;\n    ++size;\n    return true;\n  }\n\n  /** Delete an element from the circular queue. Return true if the operation is\n   * successful. */\n  bool deQueue() {\n    if (isEmpty())\n      return false;\n\n    front = ++front % k;\n    --size;\n    return true;\n  }\n\n  /** Get the front item from the queue. */\n  int Front() {\n    return isEmpty() ? -1 : q[front];\n  }\n\n  /** Get the last item from the queue. */\n  int Rear() {\n    return isEmpty() ? -1 : q[rear];\n  }\n\n  /** Checks whether the circular queue is empty or not. */\n  bool isEmpty() {\n    return size == 0;\n  }\n\n  /** Checks whether the circular queue is full or not. */\n  bool isFull() {\n    return size == k;\n  }\n\n private:\n  const int k;\n  vector<int> q;\n  int size = 0;\n  int front = 0;\n  int rear;\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "design-circular-deque",
+    "design-front-middle-back-queue"
+  ],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,194 @@
+{
+  "id": 379,
+  "slug": "regex-engine-simulation",
+  "title": "Regex Engine Simulation",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "dataset",
+    "strings"
+  ],
+  "statementMd": "Implement a simplified regular expression engine that supports only '.' (matches any single character) and '*' (matches zero or more occurrences of the preceding character). Given an input string 's' and a pattern 'p', determine if 'p' matches the entire string 's'. Return 1 if it matches, otherwise return 0.",
+  "constraintsMd": "- It is guaranteed for each appearance of the character '*', there will be a previous valid character to match.\n- p contains only lowercase English letters, '.' ,and '*'.\n- s contains only lowercase English letters.\n- 1 <= p.length <= 30\n- 1 <= s.length <= 20",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, p: str, s: str) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"p\":\"a\",\"s\":\"a\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"p\":\"b*\",\"s\":\"bbb\"}",
+      "expectedStdout": "1"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"p\":\".*\",\"s\":\"abcdef\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"p\":\"a*\",\"s\":\"\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"p\":\"a*b\",\"s\":\"ab\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"p\":\"a*b*\",\"s\":\"abbb\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"p\":\".\",\"s\":\"z\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"p\":\"a*b*c*\",\"s\":\"abc\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"p\":\"a\",\"s\":\"b\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"p\":\"a*\",\"s\":\"aaaaaa\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"p\":\".*\",\"s\":\"abcdefghij\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"p\":\"ab\",\"s\":\"ab\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"p\":\"b*\",\"s\":\"b\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"p\":\".b\",\"s\":\"ab\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"p\":\"a*b*\",\"s\":\"aaabbb\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"p\":\"c*\",\"s\":\"ccc\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 16,
+      "stdin": "{\"p\":\"a*b*c\",\"s\":\"abccc\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"p\":\".*a\",\"s\":\"baa\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 18,
+      "stdin": "{\"p\":\"b*a\",\"s\":\"ba\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 19,
+      "stdin": "{\"p\":\"a*b*\",\"s\":\"a\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 20,
+      "stdin": "{\"p\":\".*b\",\"s\":\"ab\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"p\":\"a*a\",\"s\":\"aaa\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 22,
+      "stdin": "{\"p\":\".*c\",\"s\":\"ac\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 23,
+      "stdin": "{\"p\":\"c*d\",\"s\":\"cd\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 24,
+      "stdin": "{\"p\":\"a*b*c*\",\"s\":\"abcc\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 25,
+      "stdin": "{\"p\":\".*d\",\"s\":\"abcd\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 26,
+      "stdin": "{\"p\":\"b*c\",\"s\":\"bcc\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 27,
+      "stdin": "{\"p\":\"a.\",\"s\":\"ab\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 28,
+      "stdin": "{\"p\":\".a\",\"s\":\"ba\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 29,
+      "stdin": "{\"p\":\"b*a*\",\"s\":\"baaa\"}",
+      "expectedStdout": "1"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,65 @@
+{
+  "id": 0,
+  "slug": "smallest-string-starting-from-leaf",
+  "title": "Smallest String Starting From Leaf",
+  "difficulty": "Medium",
+  "pattern": "trees",
+  "topics": [
+    "String",
+    "Backtracking",
+    "Tree",
+    "Depth-First Search",
+    "Binary Tree"
+  ],
+  "statementMd": "You are given the `root` of a binary tree where each node has a value in the range `[0, 25]` representing the letters `'a'` to `'z'`.\n\nReturn *the **lexicographically smallest** string that starts at a leaf of this tree and ends at the root*.\n\nAs a reminder, any shorter prefix of a string is **lexicographically smaller**.\n\n- For example, `\"ab\"` is lexicographically smaller than `\"aba\"`.\n\nA leaf of a node is a node that has no children.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** root = [0,1,2,3,4,3,4]\n**Output:** \"dba\"\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** root = [25,1,3,1,3,0,2]\n**Output:** \"adz\"\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** root = [2,2,1,null,1,0,null,0]\n**Output:** \"abc\"\n\n```\n\n \n\n**Constraints:**\n\n- The number of nodes in the tree is in the range `[1, 8500]`.\n\n- `0 <= Node.val <= 25`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a trees to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public String smallestFromLeaf(TreeNode root) {\n    dfs(root, new StringBuilder());\n    return ans;\n  }\n\n  private String ans = null;\n\n  private void dfs(TreeNode root, StringBuilder sb) {\n    if (root == null)\n      return;\n\n    sb.append((char) (root.val + 'a'));\n\n    if (root.left == null && root.right == null) {\n      final String path = sb.reverse().toString();\n      sb.reverse(); // Roll back\n      if (ans == null || ans.compareTo(path) > 0)\n        ans = path;\n    }\n\n    dfs(root.left, sb);\n    dfs(root.right, sb);\n    sb.deleteCharAt(sb.length() - 1);\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  string smallestFromLeaf(TreeNode* root) {\n    string ans;\n    dfs(root, \"\", ans);\n    return ans;\n  }\n\n private:\n  void dfs(TreeNode* root, string&& path, string& ans) {\n    if (root == nullptr)\n      return;\n\n    path.push_back(root->val + 'a');\n\n    if (root->left == nullptr && root->right == nullptr) {\n      reverse(begin(path), end(path));\n      if (ans == \"\" || ans > path)\n        ans = path;\n      reverse(begin(path), end(path));  // Roll back\n    }\n\n    dfs(root->left, move(path), ans);\n    dfs(root->right, move(path), ans);\n    path.pop_back();\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "sum-root-to-leaf-numbers",
+    "binary-tree-paths"
+  ],
+  "hasPythonJudge": false
+}

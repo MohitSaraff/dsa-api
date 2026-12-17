@@ -1,0 +1,49 @@
+{
+  "id": 1204,
+  "slug": "find-sum-of-array-product-of-magical-sequences",
+  "title": "Find Sum of Array Product of Magical Sequences",
+  "difficulty": "Hard",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Math",
+    "Dynamic Programming",
+    "Bit Manipulation",
+    "Combinatorics",
+    "Bitmask"
+  ],
+  "statementMd": "You are given two integers, `m` and `k`, and an integer array `nums`.\n\nA sequence of integers `seq` is called **magical** if:\n\n- `seq` has a size of `m`.\n\n- `0 <= seq[i] < nums.length`\n\n- The **binary representation** of `2seq[0] + 2seq[1] + ... + 2seq[m - 1]` has `k` **set bits**.\n\nThe **array product** of this sequence is defined as `prod(seq) = (nums[seq[0]] * nums[seq[1]] * ... * nums[seq[m - 1]])`.\n\nReturn the **sum** of the **array products** for all valid **magical** sequences.\n\nSince the answer may be large, return it **modulo** `109 + 7`.\n\nA **set bit** refers to a bit in the binary representation of a number that has a value of 1.\n\n \n\n**Example 1:**\n\n**Input:** m = 5, k = 5, nums = [1,10,100,10000,1000000]\n\n**Output:** 991600007\n\n**Explanation:**\n\nAll permutations of `[0, 1, 2, 3, 4]` are magical sequences, each with an array product of 1013.\n\n**Example 2:**\n\n**Input:** m = 2, k = 2, nums = [5,4,3,2,1]\n\n**Output:** 170\n\n**Explanation:**\n\nThe magical sequences are `[0, 1]`, `[0, 2]`, `[0, 3]`, `[0, 4]`, `[1, 0]`, `[1, 2]`, `[1, 3]`, `[1, 4]`, `[2, 0]`, `[2, 1]`, `[2, 3]`, `[2, 4]`, `[3, 0]`, `[3, 1]`, `[3, 2]`, `[3, 4]`, `[4, 0]`, `[4, 1]`, `[4, 2]`, and `[4, 3]`.\n\n**Example 3:**\n\n**Input:** m = 1, k = 1, nums = [28]\n\n**Output:** 28\n\n**Explanation:**\n\nThe only magical sequence is `[0]`.\n\n \n\n**Constraints:**\n\n- `1 <= k <= m <= 30`\n\n- `1 <= nums.length <= 50`\n\n- `1 <= nums[i] <= 108`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Use Dynamic Programming"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Let `dp[i][j][mask]` be the state after choosing `i` numbers (indices)"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "The partial sum `S = 2^(seq[0]) + 2^(seq[1]) + ... + 2^(seq[i - 1])` has produced exactly `j` set bits once you’ve fully propagated any carries"
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "product-of-array-except-self",
+    "smallest-number-with-all-set-bits"
+  ],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,71 @@
+{
+  "id": 0,
+  "slug": "remove-invalid-parentheses",
+  "title": "Remove Invalid Parentheses",
+  "difficulty": "Hard",
+  "pattern": "backtracking",
+  "topics": [
+    "String",
+    "Backtracking",
+    "Breadth-First Search"
+  ],
+  "statementMd": "Given a string `s` that contains parentheses and letters, remove the minimum number of invalid parentheses to make the input string valid.\n\nReturn *a list of **unique strings** that are valid with the minimum number of removals*. You may return the answer in **any order**.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** s = \"()())()\"\n**Output:** [\"(())()\",\"()()()\"]\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** s = \"(a)())()\"\n**Output:** [\"(a())()\",\"(a)()()\"]\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** s = \")(\"\n**Output:** [\"\"]\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= s.length <= 25`\n\n- `s` consists of lowercase English letters and parentheses `'('` and `')'`.\n\n- There will be at most `20` parentheses in `s`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Since we do not know which brackets can be removed, we try all the options! We can use recursion."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "In the recursion, for each bracket, we can either use it or remove it."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Recursion will generate all the valid parentheses strings but we want the ones with the least number of parentheses deleted."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def removeInvalidParentheses(self, s: str) -> List[str]:\n    def getLeftAndRightCounts(s: str) -> tuple:\n      l = 0\n      r = 0\n\n      for c in s:\n        if c == '(':\n          l += 1\n        elif c == ')':\n          if l == 0:\n            r += 1\n          else:\n            l -= 1\n\n      return l, r\n\n    def isValid(s: str):\n      count = 0  # Number of '(' - # Of ')'\n      for c in s:\n        if c == '(':\n          count += 1\n        elif c == ')':\n          count -= 1\n        if count < 0:\n          return False\n      return True  # Count == 0\n\n    ans = []\n\n    def dfs(s: str, start: int, l: int, r: int) -> None:\n      if l == 0 and r == 0 and isValid(s):\n        ans.append(s)\n        return\n\n      for i in range(start, len(s)):\n        if i > start and s[i] == s[i - 1]:\n          continue\n        if r > 0 and s[i] == ')':  # Delete s[i]\n          dfs(s[:i] + s[i + 1:], i, l, r - 1)\n        elif l > 0 and s[i] == '(':  # Delete s[i]\n          dfs(s[:i] + s[i + 1:], i, l - 1, r)\n\n    l, r = getLeftAndRightCounts(s)\n    dfs(s, 0, l, r)\n    return ans",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public List<String> removeInvalidParentheses(String s) {\n    List<String> ans = new ArrayList<>();\n    final int[] counts = getLeftAndRightCounts(s);\n    dfs(s, 0, counts[0], counts[1], ans);\n    return ans;\n  }\n\n  // Very simliar to 921. Minimum Add to Make Parentheses Valid\n  // Returns how many '(' and ')' need to be deleted\n  private int[] getLeftAndRightCounts(final String s) {\n    int l = 0;\n    int r = 0;\n\n    for (final char c : s.toCharArray())\n      if (c == '(')\n        ++l;\n      else if (c == ')') {\n        if (l == 0)\n          ++r;\n        else\n          --l;\n      }\n\n    return new int[] {l, r};\n  }\n\n  private void dfs(final String s, int start, int l, int r, List<String> ans) {\n    if (l == 0 && r == 0 && isValid(s)) {\n      ans.add(s);\n      return;\n    }\n\n    for (int i = start; i < s.length(); ++i) {\n      if (i > start && s.charAt(i) == s.charAt(i - 1))\n        continue;\n      if (l > 0 && s.charAt(i) == '(') // Delete s[i]\n        dfs(s.substring(0, i) + s.substring(i + 1), i, l - 1, r, ans);\n      else if (r > 0 && s.charAt(i) == ')') // Delete s[i]\n        dfs(s.substring(0, i) + s.substring(i + 1), i, l, r - 1, ans);\n    }\n  }\n\n  private boolean isValid(final String s) {\n    int count = 0; // # of '(' - # of ')'\n\n    for (final char c : s.toCharArray()) {\n      if (c == '(')\n        ++count;\n      else if (c == ')')\n        --count;\n      if (count < 0)\n        return false;\n    }\n\n    return true; // Count == 0\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  vector<string> removeInvalidParentheses(string s) {\n    vector<string> ans;\n    const auto [l, r] = getLeftAndRightCounts(s);\n    dfs(s, 0, l, r, ans);\n    return ans;\n  }\n\n private:\n  // Very simliar to 921. Minimum Add to Make Parentheses Valid\n  // Returns how many '(' and ')' need to be deleted\n  pair<int, int> getLeftAndRightCounts(const string& s) {\n    int l = 0;\n    int r = 0;\n\n    for (const char c : s)\n      if (c == '(')\n        ++l;\n      else if (c == ')') {\n        if (l == 0)\n          ++r;\n        else\n          --l;\n      }\n\n    return {l, r};\n  }\n\n  void dfs(const string& s, int start, int l, int r, vector<string>& ans) {\n    if (l == 0 && r == 0 && isValid(s)) {\n      ans.push_back(s);\n      return;\n    }\n\n    for (int i = start; i < s.length(); ++i) {\n      if (i > start && s[i] == s[i - 1])\n        continue;\n      if (l > 0 && s[i] == '(')  // Delete s[i]\n        dfs(s.substr(0, i) + s.substr(i + 1), i, l - 1, r, ans);\n      if (r > 0 && s[i] == ')')  // Delete s[i]\n        dfs(s.substr(0, i) + s.substr(i + 1), i, l, r - 1, ans);\n    }\n  }\n\n  bool isValid(const string& s) {\n    int count = 0;  // # of '(' - # of ')'\n\n    for (const char c : s) {\n      if (c == '(')\n        ++count;\n      else if (c == ')')\n        --count;\n      if (count < 0)\n        return false;\n    }\n\n    return true;  // Count == 0\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "valid-parentheses",
+    "minimum-number-of-swaps-to-make-the-string-balanced"
+  ],
+  "hasPythonJudge": false
+}

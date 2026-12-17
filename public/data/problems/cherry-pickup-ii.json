@@ -1,0 +1,70 @@
+{
+  "id": 857,
+  "slug": "cherry-pickup-ii",
+  "title": "Cherry Pickup II",
+  "difficulty": "Hard",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Dynamic Programming",
+    "Matrix"
+  ],
+  "statementMd": "You are given a `rows x cols` matrix `grid` representing a field of cherries where `grid[i][j]` represents the number of cherries that you can collect from the `(i, j)` cell.\n\nYou have two robots that can collect cherries for you:\n\n- **Robot #1** is located at the **top-left corner** `(0, 0)`, and\n\n- **Robot #2** is located at the **top-right corner** `(0, cols - 1)`.\n\nReturn *the maximum number of cherries collection using both robots by following the rules below*:\n\n- From a cell `(i, j)`, robots can move to cell `(i + 1, j - 1)`, `(i + 1, j)`, or `(i + 1, j + 1)`.\n\n- When any robot passes through a cell, It picks up all cherries, and the cell becomes an empty cell.\n\n- When both robots stay in the same cell, only one takes the cherries.\n\n- Both robots cannot move outside of the grid at any moment.\n\n- Both robots should reach the bottom row in `grid`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** grid = [[3,1,1],[2,5,1],[1,5,5],[2,1,1]]\n**Output:** 24\n**Explanation:** Path of robot #1 and #2 are described in color green and blue respectively.\nCherries taken by Robot #1, (3 + 2 + 5 + 2) = 12.\nCherries taken by Robot #2, (1 + 5 + 5 + 1) = 12.\nTotal of cherries: 12 + 12 = 24.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** grid = [[1,0,0,0,0,0,1],[2,0,0,0,0,3,0],[2,0,9,0,0,0,0],[0,3,0,5,4,0,0],[1,0,2,3,0,0,6]]\n**Output:** 28\n**Explanation:** Path of robot #1 and #2 are described in color green and blue respectively.\nCherries taken by Robot #1, (1 + 9 + 5 + 2) = 17.\nCherries taken by Robot #2, (1 + 3 + 4 + 3) = 11.\nTotal of cherries: 17 + 11 = 28.\n\n```\n\n \n\n**Constraints:**\n\n- `rows == grid.length`\n\n- `cols == grid[i].length`\n\n- `2 <= rows, cols <= 70`\n\n- `0 <= grid[i][j] <= 100`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Use dynamic programming, define DP[i][j][k]: The maximum cherries that both robots can take  starting on the ith row, and column j and k of Robot 1 and 2 respectively."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a dynamic programming to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"s1\":\"abcde\",\"s2\":\"cdeab\"}",
+      "expectedStdout": "true"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"s1\":\"hello\",\"s2\":\"hello\"}",
+      "expectedStdout": "true"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"s1\":\"abc\",\"s2\":\"abcd\"}",
+      "expectedStdout": "false"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"s1\":\"\",\"s2\":\"\"}",
+      "expectedStdout": "true"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"s1\":\"a\",\"s2\":\"b\"}",
+      "expectedStdout": "false"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

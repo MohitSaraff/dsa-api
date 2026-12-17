@@ -1,0 +1,74 @@
+{
+  "id": 0,
+  "slug": "find-duplicate-subtrees",
+  "title": "Find Duplicate Subtrees",
+  "difficulty": "Medium",
+  "pattern": "trees",
+  "topics": [
+    "Hash Table",
+    "Tree",
+    "Depth-First Search",
+    "Binary Tree"
+  ],
+  "statementMd": "Given the `root` of a binary tree, return all **duplicate subtrees**.\n\nFor each kind of duplicate subtrees, you only need to return the root node of any **one** of them.\n\nTwo trees are **duplicate** if they have the **same structure** with the **same node values**.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** root = [1,2,3,4,null,2,4,null,null,4]\n**Output:** [[2,4],[4]]\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** root = [2,1,1]\n**Output:** [[1]]\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** root = [2,2,2,3,null,3,null]\n**Output:** [[2,3],[3]]\n\n```\n\n \n\n**Constraints:**\n\n- The number of the nodes in the tree will be in the range `[1, 5000]`\n\n- `-200 <= Node.val <= 200`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a trees to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def findDuplicateSubtrees(self, root: Optional[TreeNode]) -> List[Optional[TreeNode]]:\n    ans = []\n    count = Counter()\n\n    def encode(root: Optional[TreeNode]) -> str:\n      if not root:\n        return ''\n\n      encoded = str(root.val) + '#' + \\\n          encode(root.left) + '#' + \\\n          encode(root.right)\n      count[encoded] += 1\n      if count[encoded] == 2:\n        ans.append(root)\n      return encoded\n\n    encode(root)\n    return ans",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public List<TreeNode> findDuplicateSubtrees(TreeNode root) {\n    List<TreeNode> ans = new ArrayList<>();\n    Map<String, Integer> count = new HashMap<>();\n    encode(root, count, ans);\n    return ans;\n  }\n\n  private String encode(TreeNode root, Map<String, Integer> count, List<TreeNode> ans) {\n    if (root == null)\n      return \"\";\n\n    final String encoded =\n        root.val + \"#\" + encode(root.left, count, ans) + \"#\" + encode(root.right, count, ans);\n    count.merge(encoded, 1, Integer::sum);\n    if (count.get(encoded) == 2)\n      ans.add(root);\n    return encoded;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  vector<TreeNode*> findDuplicateSubtrees(TreeNode* root) {\n    vector<TreeNode*> ans;\n    unordered_map<string, int> count;\n    encode(root, count, ans);\n    return ans;\n  }\n\n private:\n  string encode(TreeNode* root, unordered_map<string, int>& count,\n                vector<TreeNode*>& ans) {\n    if (root == nullptr)\n      return \"\";\n\n    const string encoded = to_string(root->val) + \"#\" +\n                           encode(root->left, count, ans) + \"#\" +\n                           encode(root->right, count, ans);\n    if (++count[encoded] == 2)\n      ans.push_back(root);\n    return encoded;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "serialize-and-deserialize-binary-tree",
+    "serialize-and-deserialize-bst",
+    "construct-string-from-binary-tree",
+    "delete-duplicate-folders-in-system"
+  ],
+  "hasPythonJudge": false
+}

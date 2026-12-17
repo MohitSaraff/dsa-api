@@ -1,0 +1,46 @@
+{
+  "id": 0,
+  "slug": "buildings-with-an-ocean-view",
+  "title": "Buildings With an Ocean View",
+  "difficulty": "Medium",
+  "pattern": "stack",
+  "topics": [
+    "Array",
+    "Stack",
+    "Monotonic Stack"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "You can traverse the buildings from the nearest to the ocean to the furthest."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Keep with you the maximum to the right while traversing to determine if you can see the ocean or not."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "number-of-visible-people-in-a-queue",
+    "finding-the-number-of-visible-mountains"
+  ],
+  "hasPythonJudge": false
+}

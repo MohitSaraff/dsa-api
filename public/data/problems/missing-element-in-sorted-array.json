@@ -1,0 +1,59 @@
+{
+  "id": 0,
+  "slug": "missing-element-in-sorted-array",
+  "title": "Missing Element in Sorted Array",
+  "difficulty": "Medium",
+  "pattern": "binary-search",
+  "topics": [
+    "Array",
+    "Binary Search"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "First define a function f(x) that counts the number of missing elements until x."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Then use binary search with the given function f(x) to find the kth missing element."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int missingElement(int[] nums, int k) {\n    int l = 0;\n    int r = nums.length;\n\n    // Find the first index l s.t. nMissing(l) >= k\n    while (l < r) {\n      final int m = (l + r) / 2;\n      if (nMissing(nums, m) >= k)\n        r = m;\n      else\n        l = m + 1;\n    }\n\n    return nums[l - 1] + (k - nMissing(nums, l - 1));\n  }\n\n  // # of missing numbers in [nums[0], nums[i]]\n  private int nMissing(int[] nums, int i) {\n    return nums[i] - nums[0] - i;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int missingElement(vector<int>& nums, int k) {\n    int l = 0;\n    int r = nums.size();\n\n    // # of missing numbers in [nums[0], nums[i]]\n    auto nMissing = [&](int i) { return nums[i] - nums[0] - i; };\n\n    // Find the first index l s.t. nMissing(l) >= k\n    while (l < r) {\n      const int m = (l + r) / 2;\n      if (nMissing(m) >= k)\n        r = m;\n      else\n        l = m + 1;\n    }\n\n    return nums[l - 1] + (k - nMissing(l - 1));\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,88 @@
+{
+  "id": 734,
+  "slug": "number-of-corner-rectangles",
+  "title": "Number Of Corner Rectangles",
+  "difficulty": "Medium",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Math",
+    "Dynamic Programming",
+    "Matrix"
+  ],
+  "statementMd": "Count ways to reach the n'th stair using 1 or 2 steps. You are given a total of `n` stairs and you can either climb 1 or 2 stairs at a time. Write a function to calculate the total number of distinct ways you can reach the `n`th stair. For example, if `n` is 4, you can reach the 4th stair in the following ways: 1+1+1+1, 1+1+2, 1+2+1, 2+1+1, 2+2. So, the total number of ways to reach the 4th stair is 5.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "For each pair of 1s in the new row (say at `new_row[i]` and `new_row[j]`), we could create more rectangles where that pair forms the base.  The number of new rectangles is the number of times some previous row had `row[i] = row[j] = 1`."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a dynamic programming to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"n\":4}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"n\":3}",
+      "expectedStdout": "3"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"n\":10}",
+      "expectedStdout": "89"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"n\":1}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"n\":0}",
+      "expectedStdout": "1"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int countCornerRectangles(int[][] grid) {\n    int ans = 0;\n\n    for (int row1 = 0; row1 < grid.length - 1; ++row1)\n      for (int row2 = row1 + 1; row2 < grid.length; ++row2) {\n        int count = 0;\n        for (int j = 0; j < grid[0].length; ++j)\n          if (grid[row1][j] == 1 && grid[row2][j] == 1)\n            ++count;\n        ans += count * (count - 1) / 2;\n      }\n\n    return ans;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int countCornerRectangles(vector<vector<int>>& grid) {\n    int ans = 0;\n\n    for (int row1 = 0; row1 < grid.size() - 1; ++row1)\n      for (int row2 = row1 + 1; row2 < grid.size(); ++row2) {\n        int count = 0;\n        for (int j = 0; j < grid[0].size(); ++j)\n          if (grid[row1][j] && grid[row2][j])\n            ++count;\n        ans += count * (count - 1) / 2;\n      }\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,74 @@
+{
+  "id": 134,
+  "slug": "k-th-smallest-in-rotated-sorted-array",
+  "title": "K-th Smallest in Rotated Sorted Array",
+  "difficulty": "Medium",
+  "pattern": "binary-search",
+  "topics": [
+    "binary search",
+    "dataset"
+  ],
+  "statementMd": "Given a rotated sorted array `nums` and an integer `k`, return the k-th smallest element in the array. The array is rotated at some unknown pivot. You must solve it in O(log n) time complexity.",
+  "constraintsMd": "- 1 ≤ k ≤ nums.length\n- -10^9 ≤ nums[i] ≤ 10^9\n- 1 ≤ nums.length ≤ 10^4",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a binary search to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, k: int, nums: list) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"k\":3,\"nums\":[4,5,6,7,0,1,2]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"k\":1,\"nums\":[4,5,6,7,0,1,2]}",
+      "expectedStdout": "0"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"k\":1,\"nums\":[1]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"k\":1,\"nums\":[2,1]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"k\":4,\"nums\":[3,4,5,1,2]}",
+      "expectedStdout": "3"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"k\":5,\"nums\":[1,2,3,4,5]}",
+      "expectedStdout": "5"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,42 @@
+{
+  "id": 0,
+  "slug": "maximum-number-of-words-you-can-type",
+  "title": "Maximum Number of Words You Can Type",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Hash Table",
+    "String"
+  ],
+  "statementMd": "There is a malfunctioning keyboard where some letter keys do not work. All other keys on the keyboard work properly.\n\nGiven a string `text` of words separated by a single space (no leading or trailing spaces) and a string `brokenLetters` of all **distinct** letter keys that are broken, return *the **number of words** in* `text` *you can fully type using this keyboard*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** text = \"hello world\", brokenLetters = \"ad\"\n**Output:** 1\n**Explanation:** We cannot type \"world\" because the 'd' key is broken.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** text = \"leet code\", brokenLetters = \"lt\"\n**Output:** 1\n**Explanation:** We cannot type \"leet\" because the 'l' and 't' keys are broken.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** text = \"leet code\", brokenLetters = \"e\"\n**Output:** 0\n**Explanation:** We cannot type either word because the 'e' key is broken.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= text.length <= 104`\n\n- `0 <= brokenLetters.length <= 26`\n\n- `text` consists of words separated by a single space without any leading or trailing spaces.\n\n- Each word only consists of lowercase English letters.\n\n- `brokenLetters` consists of **distinct** lowercase English letters.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Check each word separately if it can be typed."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "A word can be typed if all its letters are not broken."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

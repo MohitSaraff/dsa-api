@@ -1,0 +1,45 @@
+{
+  "id": 0,
+  "slug": "minimize-product-sum-of-two-arrays",
+  "title": "Minimize Product Sum of Two Arrays",
+  "difficulty": "Medium",
+  "pattern": "greedy",
+  "topics": [
+    "Array",
+    "Greedy",
+    "Sorting"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Is there a particular way we should order the arrays such that the product sum is minimized?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Would you want to multiply two numbers that are closer to one another or further?"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "choose-numbers-from-two-arrays-in-range"
+  ],
+  "hasPythonJudge": false
+}

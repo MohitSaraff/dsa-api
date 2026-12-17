@@ -1,0 +1,44 @@
+{
+  "id": 826,
+  "slug": "print-immutable-linked-list-in-reverse",
+  "title": "Print Immutable Linked List in Reverse",
+  "difficulty": "Medium",
+  "pattern": "backtracking",
+  "topics": [
+    "Linked List",
+    "Two Pointers",
+    "Stack",
+    "Recursion"
+  ],
+  "statementMd": "# Problem Statement\n\n## Description\n\nYou are given a sequence of integers representing a series of operations on a stack. The goal is to determine the maximum size of the stack at any point during the sequence of operations.\n\n## Task\n\nGiven a sequence of stack operations (push, pop, or peek), write a program to find the maximum size of the stack.\n\n## Input Format\n\nThe input consists of a single line containing a sequence of space-separated integers. Each integer represents a stack operation:\n- A positive integer `x` represents a push operation with the value `x`.\n- `-1` represents a pop operation. If the stack is empty, this operation should be ignored.\n- `0` represents a peek operation (which does not change the stack).\n\n## Output Format\n\nThe program should output a single integer representing the maximum size of the stack at any point during the sequence of operations.",
+  "constraintsMd": "- The input sequence consists of at most 100 operations.\n- The stack is initially empty.\n- The input sequence may contain invalid operations (e.g., popping from an empty stack), and your program should handle these cases by ignoring the invalid operation.",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a backtracking to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

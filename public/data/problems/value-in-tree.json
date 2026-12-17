@@ -1,0 +1,164 @@
+{
+  "id": 485,
+  "slug": "value-in-tree",
+  "title": "Value in Tree",
+  "difficulty": "Easy",
+  "pattern": "trees",
+  "topics": [
+    "dataset",
+    "trees"
+  ],
+  "statementMd": "Given a binary tree and a target integer, return 1 if the target integer exists in the binary tree, otherwise return 0.",
+  "constraintsMd": "- -100 <= target <= 100\n- -100 <= Node.val <= 100\n- The number of nodes in the tree is in the range [0, 100].",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a trees to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, root: dict  # node dict; use TreeNode.from_dict() / ListNode.from_list(), target: int) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"root\":{\"val\":5,\"left\":{\"val\":3,\"left\":{\"val\":2,\"left\":null,\"right\":null},\"right\":{\"val\":4,\"left\":null,\"right\":null}},\"right\":{\"val\":7,\"left\":null,\"right\":null}},\"target\":2}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"root\":{\"val\":1,\"left\":null,\"right\":null},\"target\":1}",
+      "expectedStdout": "1"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"root\":null,\"target\":5}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"root\":{\"val\":0,\"left\":{\"val\":-1,\"left\":null,\"right\":null},\"right\":{\"val\":1,\"left\":null,\"right\":null}},\"target\":-1}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"root\":{\"val\":10,\"left\":{\"val\":5,\"left\":{\"val\":2,\"left\":null,\"right\":null},\"right\":{\"val\":7,\"left\":null,\"right\":null}},\"right\":{\"val\":15,\"left\":null,\"right\":null}},\"target\":15}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"root\":{\"val\":-5,\"left\":null,\"right\":{\"val\":0,\"left\":null,\"right\":null}},\"target\":-5}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"root\":{\"val\":100,\"left\":{\"val\":50,\"left\":{\"val\":25,\"left\":null,\"right\":null},\"right\":{\"val\":75,\"left\":null,\"right\":null}},\"right\":{\"val\":150,\"left\":null,\"right\":null}},\"target\":25}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"root\":{\"val\":0,\"left\":{\"val\":0,\"left\":{\"val\":0,\"left\":null,\"right\":null},\"right\":{\"val\":0,\"left\":null,\"right\":null}},\"right\":{\"val\":0,\"left\":null,\"right\":null}},\"target\":0}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"root\":{\"val\":1,\"left\":null,\"right\":null},\"target\":0}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"root\":{\"val\":-1,\"left\":null,\"right\":{\"val\":0,\"left\":null,\"right\":null}},\"target\":-1}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"root\":{\"val\":100,\"left\":null,\"right\":null},\"target\":100}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"root\":{\"val\":0,\"left\":{\"val\":-100,\"left\":null,\"right\":null},\"right\":null},\"target\":-100}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"root\":{\"val\":50,\"left\":{\"val\":25,\"left\":{\"val\":12,\"left\":null,\"right\":null},\"right\":null},\"right\":null},\"target\":12}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"root\":{\"val\":-50,\"left\":null,\"right\":{\"val\":-25,\"left\":{\"val\":-12,\"left\":null,\"right\":null},\"right\":null}},\"target\":-12}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"root\":{\"val\":0,\"left\":{\"val\":0,\"left\":{\"val\":-5,\"left\":null,\"right\":null},\"right\":null},\"right\":null},\"target\":-5}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"root\":{\"val\":20,\"left\":{\"val\":10,\"left\":null,\"right\":{\"val\":15,\"left\":null,\"right\":null}},\"right\":null},\"target\":15}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 16,
+      "stdin": "{\"root\":{\"val\":5,\"left\":{\"val\":3,\"left\":null,\"right\":null},\"right\":{\"val\":7,\"left\":null,\"right\":null}},\"target\":7}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"root\":{\"val\":10,\"left\":{\"val\":5,\"left\":{\"val\":2,\"left\":null,\"right\":null},\"right\":{\"val\":7,\"left\":null,\"right\":null}},\"right\":{\"val\":15,\"left\":{\"val\":14,\"left\":null,\"right\":null},\"right\":null}},\"target\":14}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 18,
+      "stdin": "{\"root\":{\"val\":-10,\"left\":{\"val\":-5,\"left\":{\"val\":-2,\"left\":null,\"right\":null},\"right\":{\"val\":-7,\"left\":null,\"right\":null}},\"right\":{\"val\":-15,\"left\":null,\"right\":null}},\"target\":-15}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 19,
+      "stdin": "{\"root\":{\"val\":100,\"left\":null,\"right\":{\"val\":50,\"left\":null,\"right\":null}},\"target\":100}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 20,
+      "stdin": "{\"root\":{\"val\":0,\"left\":{\"val\":-100,\"left\":{\"val\":-50,\"left\":null,\"right\":null},\"right\":null},\"right\":null},\"target\":-50}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"root\":{\"val\":20,\"left\":{\"val\":10,\"left\":{\"val\":5,\"left\":null,\"right\":null},\"right\":null},\"right\":{\"val\":30,\"left\":null,\"right\":null}},\"target\":30}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 22,
+      "stdin": "{\"root\":{\"val\":-20,\"left\":{\"val\":-10,\"left\":null,\"right\":null},\"right\":{\"val\":-30,\"left\":{\"val\":-25,\"left\":null,\"right\":null},\"right\":null}},\"target\":-25}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 23,
+      "stdin": "{\"root\":{\"val\":50,\"left\":{\"val\":25,\"left\":{\"val\":12,\"left\":{\"val\":6,\"left\":null,\"right\":null},\"right\":null},\"right\":null},\"right\":null},\"target\":6}",
+      "expectedStdout": "1"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

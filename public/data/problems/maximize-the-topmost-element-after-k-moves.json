@@ -1,0 +1,44 @@
+{
+  "id": 0,
+  "slug": "maximize-the-topmost-element-after-k-moves",
+  "title": "Maximize the Topmost Element After K Moves",
+  "difficulty": "Medium",
+  "pattern": "greedy",
+  "topics": [
+    "Array",
+    "Greedy"
+  ],
+  "statementMd": "You are given a **0-indexed** integer array `nums` representing the contents of a **pile**, where `nums[0]` is the topmost element of the pile.\n\nIn one move, you can perform **either** of the following:\n\n- If the pile is not empty, **remove** the topmost element of the pile.\n\n- If there are one or more removed elements, **add** any one of them back onto the pile. This element becomes the new topmost element.\n\nYou are also given an integer `k`, which denotes the total number of moves to be made.\n\nReturn *the **maximum value** of the topmost element of the pile possible after **exactly*** `k` *moves*. In case it is not possible to obtain a non-empty pile after `k` moves, return `-1`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** nums = [5,2,2,4,0,6], k = 4\n**Output:** 5\n**Explanation:**\nOne of the ways we can end with 5 at the top of the pile after 4 moves is as follows:\n- Step 1: Remove the topmost element = 5. The pile becomes [2,2,4,0,6].\n- Step 2: Remove the topmost element = 2. The pile becomes [2,4,0,6].\n- Step 3: Remove the topmost element = 2. The pile becomes [4,0,6].\n- Step 4: Add 5 back onto the pile. The pile becomes [5,4,0,6].\nNote that this is not the only way to end with 5 at the top of the pile. It can be shown that 5 is the largest answer possible after 4 moves.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** nums = [2], k = 1\n**Output:** -1\n**Explanation:**\nIn the first move, our only option is to pop the topmost element of the pile.\nSince it is not possible to obtain a non-empty pile after one move, we return -1.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= nums.length <= 105`\n\n- `0 <= nums[i], k <= 109`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "For each index i, how can we check if nums[i] can be present at the top of the pile or not after k moves?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "For which conditions will we end up with an empty pile?"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "gas-station"
+  ],
+  "hasPythonJudge": false
+}

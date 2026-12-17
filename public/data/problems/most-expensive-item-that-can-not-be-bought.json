@@ -1,0 +1,47 @@
+{
+  "id": 1096,
+  "slug": "most-expensive-item-that-can-not-be-bought",
+  "title": "Most Expensive Item That Can Not Be Bought",
+  "difficulty": "Medium",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Math",
+    "Dynamic Programming",
+    "Number Theory"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Write out a few cases. It can be seen that all items greater than `primeOne * primeTwo` can always be bought."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "If we can buy items with cost `i`, we can also buy items with price `i + primeOne` and `i + primeTwo`."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Use dynamic programming."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "coin-change",
+    "minimum-cost-for-tickets",
+    "minimum-number-of-coins-to-be-added"
+  ],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,46 @@
+{
+  "id": 0,
+  "slug": "check-for-contradictions-in-equations",
+  "title": "Check for Contradictions in Equations",
+  "difficulty": "Hard",
+  "pattern": "graphs",
+  "topics": [
+    "Array",
+    "Depth-First Search",
+    "Union Find",
+    "Graph"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Try treating this as a graph problem."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Each variable is a node, and each equation is an edge."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Try performing DFS multiple times to find contradictions."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "evaluate-division"
+  ],
+  "hasPythonJudge": false
+}

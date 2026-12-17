@@ -1,0 +1,66 @@
+{
+  "id": 0,
+  "slug": "occurrences-after-bigram",
+  "title": "Occurrences After Bigram",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "String"
+  ],
+  "statementMd": "Given two strings `first` and `second`, consider occurrences in some text of the form `\"first second third\"`, where `second` comes immediately after `first`, and `third` comes immediately after `second`.\n\nReturn *an array of all the words* `third` *for each occurrence of* `\"first second third\"`.\n\n \n\n**Example 1:**\n\n```\n**Input:** text = \"alice is a good girl she is a good student\", first = \"a\", second = \"good\"\n**Output:** [\"girl\",\"student\"]\n\n```\n**Example 2:**\n\n```\n**Input:** text = \"we will we will rock you\", first = \"we\", second = \"will\"\n**Output:** [\"we\",\"rock\"]\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= text.length <= 1000`\n\n- `text` consists of lowercase English letters and spaces.\n\n- All the words in `text` are separated by **a single space**.\n\n- `1 <= first.length, second.length <= 10`\n\n- `first` and `second` consist of lowercase English letters.\n\n- `text` will not have any leading or trailing spaces.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Split the string into words, then look at adjacent triples of words."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def findOcurrences(self, text: str, first: str, second: str) -> List[str]:\n    words = text.split()\n    return [c for a, b, c in zip(words, words[1:], words[2:]) if a == first and b == second]",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public String[] findOcurrences(String text, String first, String second) {\n    List<String> ans = new ArrayList<>();\n    String[] words = text.split(\" \");\n\n    for (int i = 0; i + 2 < words.length; ++i)\n      if (first.equals(words[i]) && second.equals(words[i + 1]))\n        ans.add(words[i + 2]);\n\n    return ans.toArray(new String[0]);\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  vector<string> findOcurrences(string text, string first, string second) {\n    vector<string> ans;\n    stringstream ss(text);\n\n    for (string prev2, prev, word; ss >> word;) {\n      if (prev2 == first && prev == second)\n        ans.push_back(word);\n      prev2 = prev;\n      prev = word;\n    }\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

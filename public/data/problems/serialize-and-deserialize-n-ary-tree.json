@@ -1,0 +1,65 @@
+{
+  "id": 0,
+  "slug": "serialize-and-deserialize-n-ary-tree",
+  "title": "Serialize and Deserialize N-ary Tree",
+  "difficulty": "Hard",
+  "pattern": "trees",
+  "topics": [
+    "String",
+    "Tree",
+    "Depth-First Search",
+    "Breadth-First Search"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a trees to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Codec {\n  // Encodes a tree to a single string.\n  public String serialize(Node root) {\n    if (root == null)\n      return \"\";\n\n    StringBuilder sb = new StringBuilder().append(root.val).append(\",\");\n    Queue<Node> q = new ArrayDeque<>(Arrays.asList(root));\n\n    while (!q.isEmpty())\n      for (int sz = q.size(); sz > 0; --sz) {\n        Node node = q.poll();\n        if (node.children.isEmpty()) {\n          sb.append(\"n\");\n        } else {\n          for (Node child : node.children) {\n            q.offer(child);\n            sb.append(child.val).append(\"#\");\n          }\n        }\n        sb.append(\",\");\n      }\n\n    return sb.toString();\n  }\n\n  // Decodes your encoded data to tree.\n  public Node deserialize(String data) {\n    if (data.equals(\"\"))\n      return null;\n\n    final String[] vals = data.split(\",\");\n    Node root = new Node(Integer.parseInt(vals[0]));\n    Queue<Node> q = new ArrayDeque<>(Arrays.asList(root));\n\n    for (int i = 1; i < vals.length; ++i) {\n      Node parent = q.poll();\n      final String[] kids = vals[i].split(\"#\");\n      List<Node> children = new ArrayList<>();\n      for (final String kid : kids) {\n        if (kid.equals(\"n\"))\n          continue;\n        Node child = new Node(Integer.parseInt(kid));\n        children.add(child);\n        q.offer(child);\n      }\n      parent.children = children;\n    }\n\n    return root;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Codec {\n public:\n  // Encodes a tree to a single string.\n  string serialize(Node* root) {\n    if (root == nullptr)\n      return \"\";\n\n    string s;\n    queue<Node*> q{{root}};\n    s += to_string(root->val) + \" \";\n\n    while (!q.empty())\n      for (int sz = q.size(); sz > 0; --sz) {\n        Node* node = q.front();\n        q.pop();\n        if (node->children.empty()) {\n          s += \"n\";\n        } else {\n          for (Node* child : node->children) {\n            q.push(child);\n            s += to_string(child->val) + \"#\";\n          }\n        }\n        s += \" \";\n      }\n\n    return s;\n  }\n\n  // Decodes your encoded data to tree.\n  Node* deserialize(string data) {\n    if (data.empty())\n      return nullptr;\n\n    istringstream iss(data);\n    string word;\n    iss >> word;\n    Node* root = new Node(stoi(word));\n    queue<Node*> q{{root}};\n\n    while (iss >> word) {\n      Node* parent = q.front();\n      q.pop();\n      vector<string> kids = getKids(word);\n      vector<Node*> children;\n      for (const string& kid : kids) {\n        if (kid == \"n\")\n          continue;\n        Node* child = new Node(stoi(kid));\n        children.push_back(child);\n        q.push(child);\n      }\n      parent->children = children;\n    }\n\n    return root;\n  }\n\n private:\n  vector<string> getKids(const string& word) {\n    vector<string> kids;\n    for (int i = 0, j = 0; j < word.length(); ++j)\n      if (word[j] == '#') {\n        kids.push_back(word.substr(i, j - i));\n        i = j + 1;\n      }\n    return kids;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "serialize-and-deserialize-binary-tree",
+    "serialize-and-deserialize-bst",
+    "encode-n-ary-tree-to-binary-tree"
+  ],
+  "hasPythonJudge": false
+}

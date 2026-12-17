@@ -1,0 +1,44 @@
+{
+  "id": 0,
+  "slug": "count-nodes-that-are-great-enough",
+  "title": "Count Nodes That Are Great Enough",
+  "difficulty": "Hard",
+  "pattern": "trees",
+  "topics": [
+    "Divide and Conquer",
+    "Tree",
+    "Depth-First Search",
+    "Binary Tree"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "For each node, calculate a list of `k` values representing `k` smallest values in the subtree of that node."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "To check if a node is great enough, get the described list in the first hint for its children and merge them. Since the resulting list may contain more than `k` elements, pick `k` smallest values and discard the extra ones."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Now check if the merged list has exactly `k` elements, and the current node's value is greater than the greatest element in the list, then that node is great enough."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

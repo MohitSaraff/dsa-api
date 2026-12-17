@@ -1,0 +1,41 @@
+{
+  "id": 0,
+  "slug": "sum-multiples",
+  "title": "Sum Multiples",
+  "difficulty": "Easy",
+  "pattern": "math-geometry",
+  "topics": [
+    "Math"
+  ],
+  "statementMd": "Given a positive integer `n`, find the sum of all integers in the range `[1, n]` **inclusive** that are divisible by `3`, `5`, or `7`.\n\nReturn *an integer denoting the sum of all numbers in the given range satisfying the constraint.*\n\n \n\n**Example 1:**\n\n```\n\n**Input:** n = 7\n**Output:** 21\n**Explanation:** Numbers in the range `[1, 7]` that are divisible by `3`, `5,` or `7 `are `3, 5, 6, 7`. The sum of these numbers is `21`.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** n = 10\n**Output:** 40\n**Explanation:** Numbers in the range `[1, 10] that are` divisible by `3`, `5,` or `7` are `3, 5, 6, 7, 9, 10`. The sum of these numbers is 40.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** n = 9\n**Output:** 30\n**Explanation:** Numbers in the range `[1, 9]` that are divisible by `3`, `5`, or `7` are `3, 5, 6, 7, 9`. The sum of these numbers is `30`.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= n <= 103`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Iterate through the range 1 to n and count numbers divisible by either 3, 5, or 7."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a math geometry to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

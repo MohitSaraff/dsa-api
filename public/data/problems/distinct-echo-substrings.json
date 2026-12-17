@@ -1,0 +1,46 @@
+{
+  "id": 0,
+  "slug": "distinct-echo-substrings",
+  "title": "Distinct Echo Substrings",
+  "difficulty": "Hard",
+  "pattern": "tries",
+  "topics": [
+    "String",
+    "Trie",
+    "Rolling Hash",
+    "Hash Function"
+  ],
+  "statementMd": "Return the number of **distinct** non-empty substrings of `text` that can be written as the concatenation of some string with itself (i.e. it can be written as `a + a` where `a` is some string).\n\n \n\n**Example 1:**\n\n```\n\n**Input:** text = \"abcabcabc\"\n**Output:** 3\n**Explanation: **The 3 substrings are \"abcabc\", \"bcabca\" and \"cabcab\".\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** text = \"leetcodeleetcode\"\n**Output:** 2\n**Explanation: **The 2 substrings are \"ee\" and \"leetcodeleetcode\".\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= text.length <= 2000`\n\n- `text` has only lowercase English letters.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Given a substring of the text, how to check if it can be written as the concatenation of a string with itself ?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "We can do that in linear time, a faster way is to use hashing."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Try all substrings and use hashing to check them."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "find-substring-with-given-hash-value"
+  ],
+  "hasPythonJudge": false
+}

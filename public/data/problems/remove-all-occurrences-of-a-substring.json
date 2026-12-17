@@ -1,0 +1,45 @@
+{
+  "id": 0,
+  "slug": "remove-all-occurrences-of-a-substring",
+  "title": "Remove All Occurrences of a Substring",
+  "difficulty": "Medium",
+  "pattern": "stack",
+  "topics": [
+    "String",
+    "Stack",
+    "Simulation"
+  ],
+  "statementMd": "Given two strings `s` and `part`, perform the following operation on `s` until **all** occurrences of the substring `part` are removed:\n\n- Find the **leftmost** occurrence of the substring `part` and **remove** it from `s`.\n\nReturn `s`* after removing all occurrences of *`part`.\n\nA **substring** is a contiguous sequence of characters in a string.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** s = \"daabcbaabcbc\", part = \"abc\"\n**Output:** \"dab\"\n**Explanation**: The following operations are done:\n- s = \"da**abc**baabcbc\", remove \"abc\" starting at index 2, so s = \"dabaabcbc\".\n- s = \"daba**abc**bc\", remove \"abc\" starting at index 4, so s = \"dababc\".\n- s = \"dab**abc**\", remove \"abc\" starting at index 3, so s = \"dab\".\nNow s has no occurrences of \"abc\".\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** s = \"axxxxyyyyb\", part = \"xy\"\n**Output:** \"ab\"\n**Explanation**: The following operations are done:\n- s = \"axxx**xy**yyyb\", remove \"xy\" starting at index 4 so s = \"axxxyyyb\".\n- s = \"axx**xy**yyb\", remove \"xy\" starting at index 3 so s = \"axxyyb\".\n- s = \"ax**xy**yb\", remove \"xy\" starting at index 2 so s = \"axyb\".\n- s = \"a**xy**b\", remove \"xy\" starting at index 1 so s = \"ab\".\nNow s has no occurrences of \"xy\".\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= s.length <= 1000`\n\n- `1 <= part.length <= 1000`\n\n- `s`​​​​​​ and `part` consists of lowercase English letters.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Note that a new occurrence of pattern can appear if you remove an old one, For example, s = \"ababcc\" and pattern = \"abc\"."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "You can maintain a stack of characters and if the last character of the pattern size in the stack match the pattern remove them"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "maximum-deletions-on-a-string"
+  ],
+  "hasPythonJudge": false
+}

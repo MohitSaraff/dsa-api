@@ -1,0 +1,488 @@
+[
+  {
+    "id": "ps-1",
+    "problemSlug": "array-contains-duplicate",
+    "title": "Array Contains Duplicate",
+    "difficulty": "Easy",
+    "promptSummaryMd": "Recognize the core arrays hashing pattern and select an efficient approach.",
+    "constraintsMd": "- -10^9 <= nums[i] <= 10^9\n- 1 <= nums.length <= 10^5",
+    "options": [
+      "arrays-hashing",
+      "two-pointers",
+      "sliding-window",
+      "stack"
+    ],
+    "correctPattern": "arrays-hashing",
+    "correctTimeComplexity": "O(n)",
+    "correctSpaceComplexity": "O(n)",
+    "explanation": "A set or map provides average constant-time lookup while scanning the input."
+  },
+  {
+    "id": "ps-2",
+    "problemSlug": "container-with-most-water",
+    "title": "Container With Most Water",
+    "difficulty": "Medium",
+    "promptSummaryMd": "Recognize the core two pointers pattern and select an efficient approach.",
+    "constraintsMd": "",
+    "options": [
+      "two-pointers",
+      "sliding-window",
+      "stack",
+      "binary-search"
+    ],
+    "correctPattern": "two-pointers",
+    "correctTimeComplexity": "O(n)",
+    "correctSpaceComplexity": "O(1)",
+    "explanation": "The two pointers pattern maintains only the state needed for an efficient O(n) solution."
+  },
+  {
+    "id": "ps-3",
+    "problemSlug": "power-of-four",
+    "title": "Power of Four",
+    "difficulty": "Easy",
+    "promptSummaryMd": "Recognize the core bit manipulation pattern and select an efficient approach.",
+    "constraintsMd": "- -2^31 <= n <= 2^31 - 1",
+    "options": [
+      "bit-manipulation",
+      "arrays-hashing",
+      "two-pointers",
+      "sliding-window"
+    ],
+    "correctPattern": "bit-manipulation",
+    "correctTimeComplexity": "O(n)",
+    "correctSpaceComplexity": "O(1)",
+    "explanation": "The bit manipulation pattern maintains only the state needed for an efficient O(n) solution."
+  },
+  {
+    "id": "ps-4",
+    "problemSlug": "array-nesting",
+    "title": "Array Nesting",
+    "difficulty": "Medium",
+    "promptSummaryMd": "Recognize the core backtracking pattern and select an efficient approach.",
+    "constraintsMd": "- All the values of nums are unique.\n- 0 <= nums[i] < nums.length\n- 1 <= nums.length <= 10^5",
+    "options": [
+      "backtracking",
+      "graphs",
+      "dynamic-programming",
+      "greedy"
+    ],
+    "correctPattern": "backtracking",
+    "correctTimeComplexity": "O(2^n)",
+    "correctSpaceComplexity": "O(n)",
+    "explanation": "The backtracking pattern maintains only the state needed for an efficient O(2^n) solution."
+  },
+  {
+    "id": "ps-5",
+    "problemSlug": "power-of-two",
+    "title": "Power of Two",
+    "difficulty": "Easy",
+    "promptSummaryMd": "Recognize the core bit manipulation pattern and select an efficient approach.",
+    "constraintsMd": "- 1 ≤ n ≤ 10^9",
+    "options": [
+      "bit-manipulation",
+      "arrays-hashing",
+      "two-pointers",
+      "sliding-window"
+    ],
+    "correctPattern": "bit-manipulation",
+    "correctTimeComplexity": "O(n)",
+    "correctSpaceComplexity": "O(1)",
+    "explanation": "The bit manipulation pattern maintains only the state needed for an efficient O(n) solution."
+  },
+  {
+    "id": "ps-6",
+    "problemSlug": "single-number-ii",
+    "title": "Single Number II",
+    "difficulty": "Medium",
+    "promptSummaryMd": "Recognize the core bit manipulation pattern and select an efficient approach.",
+    "constraintsMd": "- Each element in nums appears three times except for one element which appears once.\n- -10^4 <= nums[i] <= 10^4\n- 1 <= nums.length <= 3 * 10^4",
+    "options": [
+      "bit-manipulation",
+      "arrays-hashing",
+      "two-pointers",
+      "sliding-window"
+    ],
+    "correctPattern": "bit-manipulation",
+    "correctTimeComplexity": "O(n)",
+    "correctSpaceComplexity": "O(1)",
+    "explanation": "The bit manipulation pattern maintains only the state needed for an efficient O(n) solution."
+  },
+  {
+    "id": "ps-7",
+    "problemSlug": "array-partition",
+    "title": "Array Partition",
+    "difficulty": "Easy",
+    "promptSummaryMd": "Recognize the core dynamic programming pattern and select an efficient approach.",
+    "constraintsMd": "- -10^4 <= nums[i] <= 10^4\n- nums.length == 2 * n\n- 1 <= n <= 10^4",
+    "options": [
+      "dynamic-programming",
+      "greedy",
+      "intervals",
+      "math-geometry"
+    ],
+    "correctPattern": "dynamic-programming",
+    "correctTimeComplexity": "O(n)",
+    "correctSpaceComplexity": "O(n)",
+    "explanation": "The dynamic programming pattern maintains only the state needed for an efficient O(n) solution."
+  },
+  {
+    "id": "ps-8",
+    "problemSlug": "jump-game",
+    "title": "Jump Game",
+    "difficulty": "Medium",
+    "promptSummaryMd": "Recognize the core intervals pattern and select an efficient approach.",
+    "constraintsMd": "- 0 <= nums[i] <= 10^5\n- 1 <= nums.length <= 10^4",
+    "options": [
+      "intervals",
+      "math-geometry",
+      "bit-manipulation",
+      "arrays-hashing"
+    ],
+    "correctPattern": "intervals",
+    "correctTimeComplexity": "O(n log n)",
+    "correctSpaceComplexity": "O(n)",
+    "explanation": "The intervals pattern maintains only the state needed for an efficient O(n log n) solution."
+  },
+  {
+    "id": "ps-9",
+    "problemSlug": "longest-consecutive-sequence",
+    "title": "Longest Consecutive Sequence",
+    "difficulty": "Medium",
+    "promptSummaryMd": "Recognize the core graphs pattern and select an efficient approach.",
+    "constraintsMd": "- -10^9 <= nums[i] <= 10^9\n- 0 <= nums.length <= 10^5",
+    "options": [
+      "graphs",
+      "dynamic-programming",
+      "greedy",
+      "intervals"
+    ],
+    "correctPattern": "graphs",
+    "correctTimeComplexity": "O(V + E)",
+    "correctSpaceComplexity": "O(V + E)",
+    "explanation": "The graphs pattern maintains only the state needed for an efficient O(V + E) solution."
+  },
+  {
+    "id": "ps-10",
+    "problemSlug": "valid-parentheses",
+    "title": "Valid Parentheses",
+    "difficulty": "Easy",
+    "promptSummaryMd": "Recognize the core stack pattern and select an efficient approach.",
+    "constraintsMd": "- s consists of parentheses only '()[]{}'.\n- 1 <= s.length <= 10^4",
+    "options": [
+      "stack",
+      "binary-search",
+      "linked-list",
+      "trees"
+    ],
+    "correctPattern": "stack",
+    "correctTimeComplexity": "O(n)",
+    "correctSpaceComplexity": "O(n)",
+    "explanation": "The stack pattern maintains only the state needed for an efficient O(n) solution."
+  },
+  {
+    "id": "ps-11",
+    "problemSlug": "palindrome-number",
+    "title": "Palindrome Number",
+    "difficulty": "Easy",
+    "promptSummaryMd": "Recognize the core math geometry pattern and select an efficient approach.",
+    "constraintsMd": "- -2^31 <= x <= 2^31 - 1",
+    "options": [
+      "math-geometry",
+      "bit-manipulation",
+      "arrays-hashing",
+      "two-pointers"
+    ],
+    "correctPattern": "math-geometry",
+    "correctTimeComplexity": "O(log n)",
+    "correctSpaceComplexity": "O(1)",
+    "explanation": "The math geometry pattern maintains only the state needed for an efficient O(log n) solution."
+  },
+  {
+    "id": "ps-12",
+    "problemSlug": "word-search",
+    "title": "Word Search",
+    "difficulty": "Medium",
+    "promptSummaryMd": "Recognize the core backtracking pattern and select an efficient approach.",
+    "constraintsMd": "- board[i][j] and word consist of only uppercase and lowercase English letters.\n- 1 <= word.length <= 15\n- 1 <= m, n <= 6\n- n == board[i].length\n- m == board.length",
+    "options": [
+      "backtracking",
+      "graphs",
+      "dynamic-programming",
+      "greedy"
+    ],
+    "correctPattern": "backtracking",
+    "correctTimeComplexity": "O(2^n)",
+    "correctSpaceComplexity": "O(n)",
+    "explanation": "The backtracking pattern maintains only the state needed for an efficient O(2^n) solution."
+  },
+  {
+    "id": "ps-13",
+    "problemSlug": "the-mysterious-temple-inscriptions-1783123202",
+    "title": "The Mysterious Temple Inscriptions",
+    "difficulty": "Easy",
+    "promptSummaryMd": "Recognize the core arrays hashing pattern and select an efficient approach.",
+    "constraintsMd": "",
+    "options": [
+      "arrays-hashing",
+      "two-pointers",
+      "sliding-window",
+      "stack"
+    ],
+    "correctPattern": "arrays-hashing",
+    "correctTimeComplexity": "O(n)",
+    "correctSpaceComplexity": "O(n)",
+    "explanation": "A set or map provides average constant-time lookup while scanning the input."
+  },
+  {
+    "id": "ps-14",
+    "problemSlug": "the-mysterious-temple-locks-1783296003",
+    "title": "The Mysterious Temple Locks",
+    "difficulty": "Medium",
+    "promptSummaryMd": "Recognize the core arrays hashing pattern and select an efficient approach.",
+    "constraintsMd": "",
+    "options": [
+      "arrays-hashing",
+      "two-pointers",
+      "sliding-window",
+      "stack"
+    ],
+    "correctPattern": "arrays-hashing",
+    "correctTimeComplexity": "O(n)",
+    "correctSpaceComplexity": "O(n)",
+    "explanation": "A set or map provides average constant-time lookup while scanning the input."
+  },
+  {
+    "id": "ps-15",
+    "problemSlug": "the-cosmic-bitmask-1783468801",
+    "title": "The Cosmic Bitmask",
+    "difficulty": "Easy",
+    "promptSummaryMd": "Recognize the core arrays hashing pattern and select an efficient approach.",
+    "constraintsMd": "",
+    "options": [
+      "arrays-hashing",
+      "two-pointers",
+      "sliding-window",
+      "stack"
+    ],
+    "correctPattern": "arrays-hashing",
+    "correctTimeComplexity": "O(n)",
+    "correctSpaceComplexity": "O(n)",
+    "explanation": "A set or map provides average constant-time lookup while scanning the input."
+  },
+  {
+    "id": "ps-16",
+    "problemSlug": "the-galactic-navigator-1784073601",
+    "title": "The Galactic Navigator",
+    "difficulty": "Medium",
+    "promptSummaryMd": "Recognize the core arrays hashing pattern and select an efficient approach.",
+    "constraintsMd": "",
+    "options": [
+      "arrays-hashing",
+      "two-pointers",
+      "sliding-window",
+      "stack"
+    ],
+    "correctPattern": "arrays-hashing",
+    "correctTimeComplexity": "O(n)",
+    "correctSpaceComplexity": "O(n)",
+    "explanation": "A set or map provides average constant-time lookup while scanning the input."
+  },
+  {
+    "id": "ps-17",
+    "problemSlug": "the-movie-theater-seating-1784246401",
+    "title": "The Movie Theater Seating",
+    "difficulty": "Easy",
+    "promptSummaryMd": "Recognize the core arrays hashing pattern and select an efficient approach.",
+    "constraintsMd": "",
+    "options": [
+      "arrays-hashing",
+      "two-pointers",
+      "sliding-window",
+      "stack"
+    ],
+    "correctPattern": "arrays-hashing",
+    "correctTimeComplexity": "O(n)",
+    "correctSpaceComplexity": "O(n)",
+    "explanation": "A set or map provides average constant-time lookup while scanning the input."
+  },
+  {
+    "id": "ps-18",
+    "problemSlug": "the-galactic-skyline-1784332801",
+    "title": "The Galactic Skyline",
+    "difficulty": "Medium",
+    "promptSummaryMd": "Recognize the core arrays hashing pattern and select an efficient approach.",
+    "constraintsMd": "",
+    "options": [
+      "arrays-hashing",
+      "two-pointers",
+      "sliding-window",
+      "stack"
+    ],
+    "correctPattern": "arrays-hashing",
+    "correctTimeComplexity": "O(n)",
+    "correctSpaceComplexity": "O(n)",
+    "explanation": "A set or map provides average constant-time lookup while scanning the input."
+  },
+  {
+    "id": "ps-19",
+    "problemSlug": "fruit-basket-arrangement-1784505601",
+    "title": "Fruit Basket Arrangement",
+    "difficulty": "Easy",
+    "promptSummaryMd": "Recognize the core arrays hashing pattern and select an efficient approach.",
+    "constraintsMd": "",
+    "options": [
+      "arrays-hashing",
+      "two-pointers",
+      "sliding-window",
+      "stack"
+    ],
+    "correctPattern": "arrays-hashing",
+    "correctTimeComplexity": "O(n)",
+    "correctSpaceComplexity": "O(n)",
+    "explanation": "A set or map provides average constant-time lookup while scanning the input."
+  },
+  {
+    "id": "ps-20",
+    "problemSlug": "the-fruit-market-1785888001",
+    "title": "The Fruit Market",
+    "difficulty": "Medium",
+    "promptSummaryMd": "Recognize the core arrays hashing pattern and select an efficient approach.",
+    "constraintsMd": "",
+    "options": [
+      "arrays-hashing",
+      "two-pointers",
+      "sliding-window",
+      "stack"
+    ],
+    "correctPattern": "arrays-hashing",
+    "correctTimeComplexity": "O(n)",
+    "correctSpaceComplexity": "O(n)",
+    "explanation": "A set or map provides average constant-time lookup while scanning the input."
+  },
+  {
+    "id": "ps-21",
+    "problemSlug": "the-mysterious-temple-of-mirrors-1786060802",
+    "title": "The Mysterious Temple of Mirrors",
+    "difficulty": "Medium",
+    "promptSummaryMd": "Recognize the core arrays hashing pattern and select an efficient approach.",
+    "constraintsMd": "",
+    "options": [
+      "arrays-hashing",
+      "two-pointers",
+      "sliding-window",
+      "stack"
+    ],
+    "correctPattern": "arrays-hashing",
+    "correctTimeComplexity": "O(n)",
+    "correctSpaceComplexity": "O(n)",
+    "explanation": "A set or map provides average constant-time lookup while scanning the input."
+  },
+  {
+    "id": "ps-22",
+    "problemSlug": "the-fruit-salad-frenzy-1786233601",
+    "title": "The Fruit Salad Frenzy",
+    "difficulty": "Medium",
+    "promptSummaryMd": "Recognize the core arrays hashing pattern and select an efficient approach.",
+    "constraintsMd": "",
+    "options": [
+      "arrays-hashing",
+      "two-pointers",
+      "sliding-window",
+      "stack"
+    ],
+    "correctPattern": "arrays-hashing",
+    "correctTimeComplexity": "O(n)",
+    "correctSpaceComplexity": "O(n)",
+    "explanation": "A set or map provides average constant-time lookup while scanning the input."
+  },
+  {
+    "id": "ps-23",
+    "problemSlug": "the-concert-ticket-swap-1786406401",
+    "title": "The Concert Ticket Swap",
+    "difficulty": "Medium",
+    "promptSummaryMd": "Recognize the core arrays hashing pattern and select an efficient approach.",
+    "constraintsMd": "",
+    "options": [
+      "arrays-hashing",
+      "two-pointers",
+      "sliding-window",
+      "stack"
+    ],
+    "correctPattern": "arrays-hashing",
+    "correctTimeComplexity": "O(n)",
+    "correctSpaceComplexity": "O(n)",
+    "explanation": "A set or map provides average constant-time lookup while scanning the input."
+  },
+  {
+    "id": "ps-24",
+    "problemSlug": "the-bookshelf-organizer-1786579201",
+    "title": "The Bookshelf Organizer",
+    "difficulty": "Medium",
+    "promptSummaryMd": "Recognize the core arrays hashing pattern and select an efficient approach.",
+    "constraintsMd": "",
+    "options": [
+      "arrays-hashing",
+      "two-pointers",
+      "sliding-window",
+      "stack"
+    ],
+    "correctPattern": "arrays-hashing",
+    "correctTimeComplexity": "O(n)",
+    "correctSpaceComplexity": "O(n)",
+    "explanation": "A set or map provides average constant-time lookup while scanning the input."
+  },
+  {
+    "id": "ps-25",
+    "problemSlug": "the-mysterious-array-painter-1786665601",
+    "title": "The Mysterious Array Painter",
+    "difficulty": "Hard",
+    "promptSummaryMd": "Recognize the core arrays hashing pattern and select an efficient approach.",
+    "constraintsMd": "",
+    "options": [
+      "arrays-hashing",
+      "two-pointers",
+      "sliding-window",
+      "stack"
+    ],
+    "correctPattern": "arrays-hashing",
+    "correctTimeComplexity": "O(n)",
+    "correctSpaceComplexity": "O(n)",
+    "explanation": "A set or map provides average constant-time lookup while scanning the input."
+  },
+  {
+    "id": "ps-26",
+    "problemSlug": "the-mysterious-string-weaver-1786752001",
+    "title": "The Mysterious String Weaver",
+    "difficulty": "Medium",
+    "promptSummaryMd": "Recognize the core arrays hashing pattern and select an efficient approach.",
+    "constraintsMd": "",
+    "options": [
+      "arrays-hashing",
+      "two-pointers",
+      "sliding-window",
+      "stack"
+    ],
+    "correctPattern": "arrays-hashing",
+    "correctTimeComplexity": "O(n)",
+    "correctSpaceComplexity": "O(n)",
+    "explanation": "A set or map provides average constant-time lookup while scanning the input."
+  },
+  {
+    "id": "ps-27",
+    "problemSlug": "the-fruit-salad-1786924801",
+    "title": "The Fruit Salad",
+    "difficulty": "Medium",
+    "promptSummaryMd": "Recognize the core arrays hashing pattern and select an efficient approach.",
+    "constraintsMd": "",
+    "options": [
+      "arrays-hashing",
+      "two-pointers",
+      "sliding-window",
+      "stack"
+    ],
+    "correctPattern": "arrays-hashing",
+    "correctTimeComplexity": "O(n)",
+    "correctSpaceComplexity": "O(n)",
+    "explanation": "A set or map provides average constant-time lookup while scanning the input."
+  }
+]

@@ -1,0 +1,69 @@
+{
+  "id": 0,
+  "slug": "hand-of-straights",
+  "title": "Hand of Straights",
+  "difficulty": "Medium",
+  "pattern": "greedy",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "Greedy",
+    "Sorting"
+  ],
+  "statementMd": "Alice has some number of cards and she wants to rearrange the cards into groups so that each group is of size `groupSize`, and consists of `groupSize` consecutive cards.\n\nGiven an integer array `hand` where `hand[i]` is the value written on the `ith` card and an integer `groupSize`, return `true` if she can rearrange the cards, or `false` otherwise.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** hand = [1,2,3,6,2,3,4,7,8], groupSize = 3\n**Output:** true\n**Explanation:** Alice's hand can be rearranged as [1,2,3],[2,3,4],[6,7,8]\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** hand = [1,2,3,4,5], groupSize = 4\n**Output:** false\n**Explanation:** Alice's hand can not be rearranged into groups of 4.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= hand.length <= 104`\n\n- `0 <= hand[i] <= 109`\n\n- `1 <= groupSize <= hand.length`\n\n \n\n**Note:** This question is the same as 1296: https://leetcode.com/problems/divide-array-in-sets-of-k-consecutive-numbers/",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a greedy to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def isNStraightHand(self, hand: List[int], W: int) -> bool:\n    count = Counter(hand)\n\n    for start in sorted(count):\n      value = count[start]\n      if value > 0:\n        for i in range(start, start + W):\n          count[i] -= value\n          if count[i] < 0:\n            return False\n\n    return True",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public boolean isNStraightHand(int[] hand, int W) {\n    TreeMap<Integer, Integer> count = new TreeMap<>();\n\n    for (final int card : hand)\n      count.put(card, count.getOrDefault(card, 0) + 1);\n\n    for (final int start : count.keySet()) {\n      final int value = count.getOrDefault(start, 0);\n      if (value > 0)\n        for (int i = start; i < start + W; ++i) {\n          count.put(i, count.getOrDefault(i, 0) - value);\n          if (count.get(i) < 0)\n            return false;\n        }\n    }\n\n    return true;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  bool isNStraightHand(vector<int>& hand, int W) {\n    map<int, int> count;\n\n    for (const int card : hand)\n      ++count[card];\n\n    for (const auto& [start, _] : count) {\n      const int value = count[start];\n      if (value > 0)\n        for (int i = start; i < start + W; ++i) {\n          count[i] -= value;\n          if (count[i] < 0)\n            return false;\n        }\n    }\n\n    return true;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

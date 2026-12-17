@@ -1,0 +1,45 @@
+{
+  "id": 0,
+  "slug": "abbreviating-the-product-of-a-range",
+  "title": "Abbreviating the Product of a Range",
+  "difficulty": "Hard",
+  "pattern": "math-geometry",
+  "topics": [
+    "Math"
+  ],
+  "statementMd": "You are given two positive integers `left` and `right` with `left <= right`. Calculate the **product** of all integers in the **inclusive** range `[left, right]`.\n\nSince the product may be very large, you will **abbreviate** it following these steps:\n\n- Count all **trailing** zeros in the product and **remove** them. Let us denote this count as `C`.\n\n- For example, there are `3` trailing zeros in `1000`, and there are `0` trailing zeros in `546`.\n\n- Denote the remaining number of digits in the product as `d`. If `d > 10`, then express the product as `<pre>...<suf>` where `<pre>` denotes the **first** `5` digits of the product, and `<suf>` denotes the **last** `5` digits of the product **after** removing all trailing zeros. If `d <= 10`, we keep it unchanged.\n\n- For example, we express `1234567654321` as `12345...54321`, but `1234567` is represented as `1234567`.\n\n- Finally, represent the product as a **string** `\"<pre>...<suf>eC\"`.\n\n- For example, `12345678987600000` will be represented as `\"12345...89876e5\"`.\n\nReturn *a string denoting the **abbreviated product** of all integers in the **inclusive** range* `[left, right]`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** left = 1, right = 4\n**Output:** \"24e0\"\n**Explanation:** The product is 1 &times; 2 &times; 3 &times; 4 = 24.\nThere are no trailing zeros, so 24 remains the same. The abbreviation will end with \"e0\".\nSince the number of digits is 2, which is less than 10, we do not have to abbreviate it further.\nThus, the final representation is \"24e0\".\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** left = 2, right = 11\n**Output:** \"399168e2\"\n**Explanation:** The product is 39916800.\nThere are 2 trailing zeros, which we remove to get 399168. The abbreviation will end with \"e2\".\nThe number of digits after removing the trailing zeros is 6, so we do not abbreviate it further.\nHence, the abbreviated product is \"399168e2\".\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** left = 371, right = 375\n**Output:** \"7219856259e3\"\n**Explanation:** The product is 7219856259000.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= left <= right <= 104`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Calculating the number of trailing zeros, the last five digits, and the first five digits can all be done separately."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Use a prime factorization property to find the number of trailing zeros. Use modulo to find the last 5 digits. Use a logarithm property to find the first 5 digits."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "The number of trailing zeros C is nothing but the number of times the product is completely divisible by 10. Since 2 and 5 are the only prime factors of 10,  C will be equal to the minimum number of times 2 or 5 appear in the prime factorization of the product."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "factorial-trailing-zeroes",
+    "maximum-trailing-zeros-in-a-cornered-path",
+    "find-all-good-indices"
+  ],
+  "hasPythonJudge": false
+}

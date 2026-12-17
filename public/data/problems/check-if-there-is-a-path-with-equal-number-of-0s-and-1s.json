@@ -1,0 +1,48 @@
+{
+  "id": 1025,
+  "slug": "check-if-there-is-a-path-with-equal-number-of-0s-and-1s",
+  "title": "Check if There is a Path With Equal Number of 0's And 1's",
+  "difficulty": "Medium",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Dynamic Programming",
+    "Matrix"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Can you use dynamic programming to solve the problem?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Let dp[i][j][diff] be true if there is a path from the cell (i, j) to (m - 1, n - 1) such that the difference between the number of 0’s and the number of 1’s that we visited so far is diff, or false otherwise. The answer to the problem will be dp[0][0][0]. How do you compute this dp?"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "minimum-path-sum",
+    "dungeon-game",
+    "minimum-cost-homecoming-of-a-robot-in-a-grid",
+    "paths-in-matrix-whose-sum-is-divisible-by-k"
+  ],
+  "hasPythonJudge": false
+}

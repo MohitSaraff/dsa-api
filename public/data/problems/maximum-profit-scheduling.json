@@ -1,0 +1,194 @@
+{
+  "id": 60,
+  "slug": "maximum-profit-scheduling",
+  "title": "Maximum Profit Scheduling",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "arrays",
+    "dataset"
+  ],
+  "statementMd": "You are given a list of jobs, where each job has a deadline and a profit. Each job takes 1 unit of time to complete. You can only schedule one job at a time. Your goal is to maximize the total profit you can earn by scheduling a subset of jobs such that each scheduled job is completed before or at its deadline. Return the maximum profit you can achieve.",
+  "constraintsMd": "- 1 ≤ job.profit ≤ 10^4\n- 1 ≤ job.deadline ≤ jobs.length\n- 1 ≤ jobs.length ≤ 10^5",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, jobs: list) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"jobs\":[{\"profit\":100,\"deadline\":1},{\"profit\":50,\"deadline\":2},{\"profit\":20,\"deadline\":2}]}",
+      "expectedStdout": "150"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"jobs\":[{\"profit\":10,\"deadline\":1},{\"profit\":30,\"deadline\":3},{\"profit\":20,\"deadline\":2},{\"profit\":40,\"deadline\":3}]}",
+      "expectedStdout": "90"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"jobs\":[{\"profit\":5,\"deadline\":1},{\"profit\":10,\"deadline\":1},{\"profit\":15,\"deadline\":1},{\"profit\":20,\"deadline\":1}]}",
+      "expectedStdout": "20"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"jobs\":[{\"profit\":1000,\"deadline\":10},{\"profit\":500,\"deadline\":5},{\"profit\":2000,\"deadline\":10},{\"profit\":1500,\"deadline\":8},{\"profit\":2500,\"deadline\":10}]}",
+      "expectedStdout": "7500"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"jobs\":[{\"profit\":1,\"deadline\":1},{\"profit\":1,\"deadline\":1},{\"profit\":1,\"deadline\":1}]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"jobs\":[{\"profit\":100,\"deadline\":5},{\"profit\":50,\"deadline\":3},{\"profit\":200,\"deadline\":5},{\"profit\":150,\"deadline\":4},{\"profit\":250,\"deadline\":5}]}",
+      "expectedStdout": "750"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"jobs\":[{\"profit\":10,\"deadline\":10},{\"profit\":20,\"deadline\":9},{\"profit\":30,\"deadline\":8},{\"profit\":40,\"deadline\":7},{\"profit\":50,\"deadline\":6},{\"profit\":60,\"deadline\":5},{\"profit\":70,\"deadline\":4},{\"profit\":80,\"deadline\":3},{\"profit\":90,\"deadline\":2},{\"profit\":100,\"deadline\":1}]}",
+      "expectedStdout": "550"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"jobs\":[{\"profit\":500,\"deadline\":1},{\"profit\":400,\"deadline\":1},{\"profit\":300,\"deadline\":1},{\"profit\":200,\"deadline\":1},{\"profit\":100,\"deadline\":1}]}",
+      "expectedStdout": "500"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"jobs\":[{\"profit\":45,\"deadline\":3},{\"profit\":23,\"deadline\":1},{\"profit\":67,\"deadline\":2}]}",
+      "expectedStdout": "135"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"jobs\":[{\"profit\":1000,\"deadline\":1},{\"profit\":500,\"deadline\":1},{\"profit\":2000,\"deadline\":1},{\"profit\":1500,\"deadline\":1},{\"profit\":2500,\"deadline\":1}]}",
+      "expectedStdout": "2500"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"jobs\":[{\"profit\":5,\"deadline\":5},{\"profit\":10,\"deadline\":4},{\"profit\":15,\"deadline\":3},{\"profit\":20,\"deadline\":2},{\"profit\":25,\"deadline\":1}]}",
+      "expectedStdout": "75"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"jobs\":[{\"profit\":1,\"deadline\":10},{\"profit\":2,\"deadline\":9},{\"profit\":3,\"deadline\":8},{\"profit\":4,\"deadline\":7},{\"profit\":5,\"deadline\":6},{\"profit\":6,\"deadline\":5},{\"profit\":7,\"deadline\":4},{\"profit\":8,\"deadline\":3},{\"profit\":9,\"deadline\":2},{\"profit\":10,\"deadline\":1}]}",
+      "expectedStdout": "55"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"jobs\":[{\"profit\":100,\"deadline\":5},{\"profit\":50,\"deadline\":5},{\"profit\":20,\"deadline\":5},{\"profit\":30,\"deadline\":5},{\"profit\":40,\"deadline\":5}]}",
+      "expectedStdout": "240"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"jobs\":[{\"profit\":10,\"deadline\":1},{\"profit\":20,\"deadline\":2},{\"profit\":30,\"deadline\":3},{\"profit\":40,\"deadline\":4},{\"profit\":50,\"deadline\":5},{\"profit\":60,\"deadline\":6},{\"profit\":70,\"deadline\":7},{\"profit\":80,\"deadline\":8},{\"profit\":90,\"deadline\":9},{\"profit\":100,\"deadline\":10}]}",
+      "expectedStdout": "550"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"jobs\":[{\"profit\":5000,\"deadline\":10},{\"profit\":4000,\"deadline\":9},{\"profit\":3000,\"deadline\":8},{\"profit\":2000,\"deadline\":7},{\"profit\":1000,\"deadline\":6}]}",
+      "expectedStdout": "15000"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"jobs\":[{\"profit\":10,\"deadline\":1},{\"profit\":10,\"deadline\":1},{\"profit\":10,\"deadline\":1},{\"profit\":10,\"deadline\":1},{\"profit\":10,\"deadline\":1},{\"profit\":10,\"deadline\":1},{\"profit\":10,\"deadline\":1},{\"profit\":10,\"deadline\":1},{\"profit\":10,\"deadline\":1},{\"profit\":10,\"deadline\":1}]}",
+      "expectedStdout": "10"
+    },
+    {
+      "order": 16,
+      "stdin": "{\"jobs\":[{\"profit\":100,\"deadline\":1},{\"profit\":50,\"deadline\":2},{\"profit\":20,\"deadline\":3},{\"profit\":30,\"deadline\":4},{\"profit\":40,\"deadline\":5},{\"profit\":10,\"deadline\":6},{\"profit\":60,\"deadline\":7},{\"profit\":70,\"deadline\":8},{\"profit\":80,\"deadline\":9},{\"profit\":90,\"deadline\":10}]}",
+      "expectedStdout": "550"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"jobs\":[{\"profit\":5,\"deadline\":1},{\"profit\":10,\"deadline\":1},{\"profit\":15,\"deadline\":1},{\"profit\":20,\"deadline\":1},{\"profit\":25,\"deadline\":1},{\"profit\":30,\"deadline\":1},{\"profit\":35,\"deadline\":1},{\"profit\":40,\"deadline\":1},{\"profit\":45,\"deadline\":1},{\"profit\":50,\"deadline\":1}]}",
+      "expectedStdout": "50"
+    },
+    {
+      "order": 18,
+      "stdin": "{\"jobs\":[{\"profit\":1000,\"deadline\":5},{\"profit\":500,\"deadline\":4},{\"profit\":2000,\"deadline\":3},{\"profit\":1500,\"deadline\":2},{\"profit\":2500,\"deadline\":1}]}",
+      "expectedStdout": "7500"
+    },
+    {
+      "order": 19,
+      "stdin": "{\"jobs\":[{\"profit\":10,\"deadline\":10},{\"profit\":20,\"deadline\":9},{\"profit\":30,\"deadline\":8},{\"profit\":40,\"deadline\":7},{\"profit\":50,\"deadline\":6},{\"profit\":60,\"deadline\":5},{\"profit\":70,\"deadline\":4},{\"profit\":80,\"deadline\":3},{\"profit\":90,\"deadline\":2},{\"profit\":100,\"deadline\":1},{\"profit\":110,\"deadline\":10},{\"profit\":120,\"deadline\":9},{\"profit\":130,\"deadline\":8},{\"profit\":140,\"deadline\":7},{\"profit\":150,\"deadline\":6},{\"profit\":160,\"deadline\":5},{\"profit\":170,\"deadline\":4},{\"profit\":180,\"deadline\":3},{\"profit\":190,\"deadline\":2},{\"profit\":200,\"deadline\":1}]}",
+      "expectedStdout": "1550"
+    },
+    {
+      "order": 20,
+      "stdin": "{\"jobs\":[{\"profit\":500,\"deadline\":1},{\"profit\":400,\"deadline\":2},{\"profit\":300,\"deadline\":3},{\"profit\":200,\"deadline\":4},{\"profit\":100,\"deadline\":5}]}",
+      "expectedStdout": "1500"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"jobs\":[{\"profit\":45,\"deadline\":3},{\"profit\":23,\"deadline\":1},{\"profit\":67,\"deadline\":2},{\"profit\":89,\"deadline\":3},{\"profit\":12,\"deadline\":1}]}",
+      "expectedStdout": "201"
+    },
+    {
+      "order": 22,
+      "stdin": "{\"jobs\":[{\"profit\":1000,\"deadline\":10},{\"profit\":500,\"deadline\":9},{\"profit\":2000,\"deadline\":8},{\"profit\":1500,\"deadline\":7},{\"profit\":2500,\"deadline\":6}]}",
+      "expectedStdout": "7500"
+    },
+    {
+      "order": 23,
+      "stdin": "{\"jobs\":[{\"profit\":5,\"deadline\":5},{\"profit\":10,\"deadline\":4},{\"profit\":15,\"deadline\":3},{\"profit\":20,\"deadline\":2},{\"profit\":25,\"deadline\":1},{\"profit\":30,\"deadline\":5},{\"profit\":35,\"deadline\":4},{\"profit\":40,\"deadline\":3},{\"profit\":45,\"deadline\":2},{\"profit\":50,\"deadline\":1}]}",
+      "expectedStdout": "200"
+    },
+    {
+      "order": 24,
+      "stdin": "{\"jobs\":[{\"profit\":9000,\"deadline\":4},{\"profit\":8000,\"deadline\":3},{\"profit\":7000,\"deadline\":2},{\"profit\":6000,\"deadline\":1}]}",
+      "expectedStdout": "30000"
+    },
+    {
+      "order": 25,
+      "stdin": "{\"jobs\":[{\"profit\":15,\"deadline\":1},{\"profit\":30,\"deadline\":1},{\"profit\":45,\"deadline\":1},{\"profit\":60,\"deadline\":1},{\"profit\":75,\"deadline\":1}]}",
+      "expectedStdout": "75"
+    },
+    {
+      "order": 26,
+      "stdin": "{\"jobs\":[{\"profit\":100,\"deadline\":10},{\"profit\":200,\"deadline\":9},{\"profit\":300,\"deadline\":8},{\"profit\":400,\"deadline\":7},{\"profit\":500,\"deadline\":6},{\"profit\":600,\"deadline\":5},{\"profit\":700,\"deadline\":4},{\"profit\":800,\"deadline\":3},{\"profit\":900,\"deadline\":2},{\"profit\":1000,\"deadline\":1}]}",
+      "expectedStdout": "5500"
+    },
+    {
+      "order": 27,
+      "stdin": "{\"jobs\":[{\"profit\":1,\"deadline\":2},{\"profit\":2,\"deadline\":1},{\"profit\":3,\"deadline\":3},{\"profit\":4,\"deadline\":1},{\"profit\":5,\"deadline\":3}]}",
+      "expectedStdout": "12"
+    },
+    {
+      "order": 28,
+      "stdin": "{\"jobs\":[{\"profit\":10,\"deadline\":1},{\"profit\":20,\"deadline\":2},{\"profit\":30,\"deadline\":3},{\"profit\":40,\"deadline\":4},{\"profit\":50,\"deadline\":5},{\"profit\":60,\"deadline\":6},{\"profit\":70,\"deadline\":7},{\"profit\":80,\"deadline\":8},{\"profit\":90,\"deadline\":9},{\"profit\":100,\"deadline\":10},{\"profit\":110,\"deadline\":1},{\"profit\":120,\"deadline\":2},{\"profit\":130,\"deadline\":3},{\"profit\":140,\"deadline\":4},{\"profit\":150,\"deadline\":5},{\"profit\":160,\"deadline\":6},{\"profit\":170,\"deadline\":7},{\"profit\":180,\"deadline\":8},{\"profit\":190,\"deadline\":9},{\"profit\":200,\"deadline\":10}]}",
+      "expectedStdout": "1550"
+    },
+    {
+      "order": 29,
+      "stdin": "{\"jobs\":[{\"profit\":5000,\"deadline\":5},{\"profit\":4000,\"deadline\":4},{\"profit\":3000,\"deadline\":3},{\"profit\":2000,\"deadline\":2},{\"profit\":1000,\"deadline\":1},{\"profit\":6000,\"deadline\":5},{\"profit\":7000,\"deadline\":4},{\"profit\":8000,\"deadline\":3},{\"profit\":9000,\"deadline\":2},{\"profit\":10000,\"deadline\":1}]}",
+      "expectedStdout": "40000"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

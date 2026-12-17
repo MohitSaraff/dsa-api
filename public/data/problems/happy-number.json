@@ -1,0 +1,76 @@
+{
+  "id": 0,
+  "slug": "happy-number",
+  "title": "Happy Number",
+  "difficulty": "Easy",
+  "pattern": "two-pointers",
+  "topics": [
+    "Hash Table",
+    "Math",
+    "Two Pointers"
+  ],
+  "statementMd": "Write an algorithm to determine if a number `n` is happy.\n\nA **happy number** is a number defined by the following process:\n\n- Starting with any positive integer, replace the number by the sum of the squares of its digits.\n\n- Repeat the process until the number equals 1 (where it will stay), or it **loops endlessly in a cycle** which does not include 1.\n\n- Those numbers for which this process **ends in 1** are happy.\n\nReturn `true` *if* `n` *is a happy number, and* `false` *if not*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** n = 19\n**Output:** true\n**Explanation:**\n12 + 92 = 82\n82 + 22 = 68\n62 + 82 = 100\n12 + 02 + 02 = 1\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** n = 2\n**Output:** false\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= n <= 231 - 1`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a two pointers to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def isHappy(self, n: int) -> bool:\n    def squaredSum(n: int) -> bool:\n      summ = 0\n      while n:\n        summ += pow(n % 10, 2)\n        n //= 10\n      return summ\n\n    slow = squaredSum(n)\n    fast = squaredSum(squaredSum(n))\n\n    while slow != fast:\n      slow = squaredSum(slow)\n      fast = squaredSum(squaredSum(fast))\n\n    return slow == 1",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public boolean isHappy(int n) {\n    int slow = squaredSum(n);\n    int fast = squaredSum(squaredSum(n));\n\n    while (slow != fast) {\n      slow = squaredSum(slow);\n      fast = squaredSum(squaredSum(fast));\n    }\n\n    return slow == 1;\n  }\n\n  private int squaredSum(int n) {\n    int sum = 0;\n    while (n > 0) {\n      sum += Math.pow(n % 10, 2);\n      n /= 10;\n    }\n    return sum;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  bool isHappy(int n) {\n    int slow = squaredSum(n);\n    int fast = squaredSum(squaredSum(n));\n\n    while (slow != fast) {\n      slow = squaredSum(slow);\n      fast = squaredSum(squaredSum(fast));\n    }\n\n    return slow == 1;\n  }\n\n private:\n  int squaredSum(int n) {\n    int sum = 0;\n    while (n) {\n      sum += pow(n % 10, 2);\n      n /= 10;\n    }\n    return sum;\n  };\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "linked-list-cycle",
+    "add-digits",
+    "ugly-number",
+    "sum-of-digits-of-string-after-convert",
+    "minimum-addition-to-make-integer-beautiful",
+    "smallest-value-after-replacing-with-sum-of-prime-factors",
+    "count-the-digits-that-divide-a-number"
+  ],
+  "hasPythonJudge": false
+}

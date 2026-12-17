@@ -1,0 +1,69 @@
+{
+  "id": 411,
+  "slug": "b-tree-key-search",
+  "title": "B-Tree Key Search",
+  "difficulty": "Medium",
+  "pattern": "trees",
+  "topics": [
+    "dataset",
+    "trees"
+  ],
+  "statementMd": "Given a B-Tree represented as a JSON object and an integer key, determine if the key exists within the B-Tree. Return 1 if the key is found, and 0 otherwise.\n\nThe B-Tree is represented recursively. Each node is a JSON object with two keys: 'keys' and 'children'. 'keys' is a sorted array of integers representing the keys in the node. 'children' is an array of child nodes (which are also JSON objects of the same structure). If a node is a leaf, 'children' will be an empty array.",
+  "constraintsMd": "- The depth of the B-Tree will not exceed 5.\n- Keys in the B-Tree and the target key are integers.\n- The B-Tree structure will be valid.",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a trees to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, key: int, btree: dict) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"key\":25,\"btree\":{\"keys\":[50],\"children\":[{\"keys\":[20,30],\"children\":[{\"keys\":[10],\"children\":[]},{\"keys\":[25],\"children\":[]},{\"keys\":[35],\"children\":[]}]},{\"keys\":[70,80],\"children\":[{\"keys\":[60],\"children\":[]},{\"keys\":[75],\"children\":[]},{\"keys\":[90],\"children\":[]}]}]}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"key\":65,\"btree\":{\"keys\":[50],\"children\":[{\"keys\":[20,30],\"children\":[{\"keys\":[10],\"children\":[]},{\"keys\":[25],\"children\":[]},{\"keys\":[35],\"children\":[]}]},{\"keys\":[70,80],\"children\":[{\"keys\":[60],\"children\":[]},{\"keys\":[75],\"children\":[]},{\"keys\":[90],\"children\":[]}]}]}}",
+      "expectedStdout": "0"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"key\":20,\"btree\":{\"keys\":[10,20,30],\"children\":[]}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"key\":5,\"btree\":{\"keys\":[10,20,30],\"children\":[]}}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"key\":10,\"btree\":{\"keys\":[],\"children\":[]}}",
+      "expectedStdout": "0"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

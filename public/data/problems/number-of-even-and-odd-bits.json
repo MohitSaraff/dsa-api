@@ -1,0 +1,43 @@
+{
+  "id": 0,
+  "slug": "number-of-even-and-odd-bits",
+  "title": "Number of Even and Odd Bits",
+  "difficulty": "Easy",
+  "pattern": "bit-manipulation",
+  "topics": [
+    "Bit Manipulation"
+  ],
+  "statementMd": "You are given a **positive** integer `n`.\n\nLet `even` denote the number of even indices in the binary representation of `n` with value 1.\n\nLet `odd` denote the number of odd indices in the binary representation of `n` with value 1.\n\nNote that bits are indexed from **right to left** in the binary representation of a number.\n\nReturn the array `[even, odd]`.\n\n \n\n**Example 1:**\n\n**Input:** n = 50\n\n**Output:** [1,2]\n\n**Explanation:**\n\nThe binary representation of 50 is `110010`.\n\nIt contains 1 on indices 1, 4, and 5.\n\n**Example 2:**\n\n**Input:** n = 2\n\n**Output:** [0,1]\n\n**Explanation:**\n\nThe binary representation of 2 is `10`.\n\nIt contains 1 only on index 1.\n\n \n\n**Constraints:**\n\n- `1 <= n <= 1000`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Maintain two integer variables, even and odd, to count the number of even and odd indices in the binary representation of integer n."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Divide n by 2 while n is positive, and if n modulo 2 is 1, add 1 to its corresponding variable."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "find-numbers-with-even-number-of-digits"
+  ],
+  "hasPythonJudge": false
+}

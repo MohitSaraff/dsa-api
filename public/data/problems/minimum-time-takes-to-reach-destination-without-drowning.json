@@ -1,0 +1,43 @@
+{
+  "id": 0,
+  "slug": "minimum-time-takes-to-reach-destination-without-drowning",
+  "title": "Minimum Time Takes to Reach Destination Without Drowning",
+  "difficulty": "Hard",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Breadth-First Search",
+    "Matrix"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Think of using breadth-first search."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Use a BFS to find for each cell the time at which it will become flooded."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Another BFS then simulates your movement, taking into account information gathered by the first BFS."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

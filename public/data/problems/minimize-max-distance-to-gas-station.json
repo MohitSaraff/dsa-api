@@ -1,0 +1,69 @@
+{
+  "id": 0,
+  "slug": "minimize-max-distance-to-gas-station",
+  "title": "Minimize Max Distance to Gas Station",
+  "difficulty": "Hard",
+  "pattern": "binary-search",
+  "topics": [
+    "Array",
+    "Binary Search"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Use a binary search.  We'll binary search the monotone function \"possible(D) = can we use K or less gas stations to ensure each adjacent distance between gas stations is at most D?\""
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a binary search to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def minmaxGasDist(self, stations: List[int], k: int) -> float:\n    kErr = 1e-6\n    l = 0\n    r = stations[-1] - stations[0]\n\n    # True if can use k or less gas stations to ensure\n    # Each adjacent distance between gas stations is at most m\n    def possible(k: int, m: float) -> bool:\n      for a, b in zip(stations, stations[1:]):\n        diff = b - a\n        if diff > m:\n          k -= ceil(diff / m) - 1\n          if k < 0:\n            return False\n      return True\n\n    while r - l > kErr:\n      m = (l + r) / 2\n      if possible(k, m):\n        r = m\n      else:\n        l = m\n\n    return l",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public double minmaxGasDist(int[] stations, int k) {\n    final double kErr = 1e-6;\n    double l = 0;\n    double r = stations[stations.length - 1] - stations[0];\n\n    while (r - l > kErr) {\n      final double m = (l + r) / 2;\n      if (check(stations, k, m))\n        r = m;\n      else\n        l = m;\n    }\n\n    return l;\n  }\n\n  // True if can use k or less gas stations to ensure\n  // Each adjacent distance between gas stations is at most m\n  private boolean check(int[] stations, int k, double m) {\n    for (int i = 1; i < stations.length; ++i) {\n      final int diff = stations[i] - stations[i - 1];\n      if (diff > m) {\n        k -= Math.ceil(diff / m) - 1;\n        if (k < 0)\n          return false;\n      }\n    }\n    return true;\n  };\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  double minmaxGasDist(vector<int>& stations, int k) {\n    constexpr double kErr = 1e-6;\n    double l = 0;\n    double r = stations.back() - stations[0];\n\n    while (r - l > kErr) {\n      const double m = (l + r) / 2;\n      if (check(stations, k, m))\n        r = m;\n      else\n        l = m;\n    }\n\n    return l;\n  }\n\n private:\n  // True if can use k or less gas stations to ensure\n  // Each adjacent distance between gas stations is at most m\n  bool check(const vector<int>& stations, int k, double m) {\n    for (int i = 1; i < stations.size(); ++i) {\n      const int diff = stations[i] - stations[i - 1];\n      if (diff > m) {\n        k -= ceil(diff / m) - 1;\n        if (k < 0)\n          return false;\n      }\n    }\n    return true;\n  };\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "koko-eating-bananas"
+  ],
+  "hasPythonJudge": false
+}

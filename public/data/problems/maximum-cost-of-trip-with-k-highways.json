@@ -1,0 +1,47 @@
+{
+  "id": 979,
+  "slug": "maximum-cost-of-trip-with-k-highways",
+  "title": "Maximum Cost of Trip With K Highways",
+  "difficulty": "Hard",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Dynamic Programming",
+    "Bit Manipulation",
+    "Graph",
+    "Bitmask"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Are there any computations being repeated?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "The same path can be visited multiple times. Could we reuse the previously calculated result?"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Store the nodes seen on the current path and the last node on the current path as a dynamic programming state."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "minimum-cost-to-reach-destination-in-time",
+    "minimum-cost-to-reach-city-with-discounts"
+  ],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,67 @@
+{
+  "id": 0,
+  "slug": "consecutive-numbers-sum",
+  "title": "Consecutive Numbers Sum",
+  "difficulty": "Hard",
+  "pattern": "math-geometry",
+  "topics": [
+    "Math",
+    "Enumeration"
+  ],
+  "statementMd": "Given an integer `n`, return *the number of ways you can write *`n`* as the sum of consecutive positive integers.*\n\n \n\n**Example 1:**\n\n```\n\n**Input:** n = 5\n**Output:** 2\n**Explanation:** 5 = 2 + 3\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** n = 9\n**Output:** 3\n**Explanation:** 9 = 4 + 5 = 2 + 3 + 4\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** n = 15\n**Output:** 4\n**Explanation:** 15 = 8 + 7 = 4 + 5 + 6 = 1 + 2 + 3 + 4 + 5\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= n <= 109`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a math geometry to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def consecutiveNumbersSum(self, N: int) -> int:\n    ans = 0\n    i = 1\n    triangleNum = 1\n\n    while triangleNum <= N:\n      if (N - triangleNum) % i == 0:\n        ans += 1\n      i += 1\n      triangleNum += i\n\n    return ans",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int consecutiveNumbersSum(int N) {\n    int ans = 0;\n\n    for (int i = 1, triangleNum = i; triangleNum <= N; ++i, triangleNum += i)\n      if ((N - triangleNum) % i == 0)\n        ++ans;\n\n    return ans;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int consecutiveNumbersSum(int N) {\n    int ans = 0;\n\n    for (int i = 1, triangleNum = i; triangleNum <= N; ++i, triangleNum += i)\n      if ((N - triangleNum) % i == 0)\n        ++ans;\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

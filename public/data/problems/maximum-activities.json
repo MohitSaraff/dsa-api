@@ -1,0 +1,194 @@
+{
+  "id": 255,
+  "slug": "maximum-activities",
+  "title": "Maximum Activities",
+  "difficulty": "Medium",
+  "pattern": "greedy",
+  "topics": [
+    "dataset",
+    "greedy"
+  ],
+  "statementMd": "You are given n activities with their start and finish times. Select the maximum number of activities that can be performed by a single person, assuming that a person can only work on one activity at a time. Return the maximum number of activities that can be performed.",
+  "constraintsMd": "- 0 ≤ start_time[i] < finish_time[i] ≤ 10^9\n- 1 ≤ n ≤ 10^5",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a greedy to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, start_times: list, finish_times: list) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"start_times\":[1,3,0,5,8,5],\"finish_times\":[2,4,6,7,9,9]}",
+      "expectedStdout": "4"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"start_times\":[1,3,2,5],\"finish_times\":[2,4,3,6]}",
+      "expectedStdout": "4"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"start_times\":[0,1,2,3],\"finish_times\":[1,2,3,4]}",
+      "expectedStdout": "4"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"start_times\":[5,5,5,5],\"finish_times\":[6,7,8,9]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"start_times\":[10,20,30,40],\"finish_times\":[11,21,31,41]}",
+      "expectedStdout": "4"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"start_times\":[1,1,1,1],\"finish_times\":[2,3,4,5]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"start_times\":[100000,200000,300000,400000],\"finish_times\":[100001,200001,300001,400001]}",
+      "expectedStdout": "4"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"start_times\":[0,0,0,0,0],\"finish_times\":[1,2,3,4,5]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"start_times\":[1,2,3,4,5],\"finish_times\":[6,7,8,9,10]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"start_times\":[10,15,20,25,30],\"finish_times\":[11,16,21,26,31]}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"start_times\":[5,10,15,20],\"finish_times\":[6,11,16,21]}",
+      "expectedStdout": "4"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"start_times\":[0,1,2,3,4,5,6,7,8,9],\"finish_times\":[10,11,12,13,14,15,16,17,18,19]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"start_times\":[100,200,300,400,500],\"finish_times\":[101,201,301,401,501]}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"start_times\":[1,3,5,7,9],\"finish_times\":[2,4,6,8,10]}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"start_times\":[0,2,4,6,8],\"finish_times\":[1,3,5,7,9]}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"start_times\":[10,10,10,10,10,10],\"finish_times\":[11,12,13,14,15,16]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 16,
+      "stdin": "{\"start_times\":[4,8,2,6,1],\"finish_times\":[5,9,3,7,2]}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"start_times\":[0,3,1,5,6,8],\"finish_times\":[2,4,3,7,9,10]}",
+      "expectedStdout": "4"
+    },
+    {
+      "order": 18,
+      "stdin": "{\"start_times\":[10,20,15,12,8],\"finish_times\":[11,21,16,13,9]}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 19,
+      "stdin": "{\"start_times\":[7,6,5,4,3,2,1],\"finish_times\":[8,7,6,5,4,3,2]}",
+      "expectedStdout": "7"
+    },
+    {
+      "order": 20,
+      "stdin": "{\"start_times\":[9,8,7,6,5],\"finish_times\":[10,9,8,7,6]}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"start_times\":[1,2,3,4,5,6,7,8,9,10],\"finish_times\":[2,3,4,5,6,7,8,9,10,11]}",
+      "expectedStdout": "10"
+    },
+    {
+      "order": 22,
+      "stdin": "{\"start_times\":[5,10,15,20,25,30,35,40],\"finish_times\":[6,11,16,21,26,31,36,41]}",
+      "expectedStdout": "8"
+    },
+    {
+      "order": 23,
+      "stdin": "{\"start_times\":[1000,2000,3000,4000,5000],\"finish_times\":[1001,2001,3001,4001,5001]}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 24,
+      "stdin": "{\"start_times\":[0,5,10,15],\"finish_times\":[1,6,11,16]}",
+      "expectedStdout": "4"
+    },
+    {
+      "order": 25,
+      "stdin": "{\"start_times\":[100,200,300,400,500,600],\"finish_times\":[101,201,301,401,501,601]}",
+      "expectedStdout": "6"
+    },
+    {
+      "order": 26,
+      "stdin": "{\"start_times\":[1,1,1,1,1],\"finish_times\":[2,3,4,5,6]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 27,
+      "stdin": "{\"start_times\":[10,15,20,25,30,35],\"finish_times\":[11,16,21,26,31,36]}",
+      "expectedStdout": "6"
+    },
+    {
+      "order": 28,
+      "stdin": "{\"start_times\":[0,1,2,3,4,5,6,7],\"finish_times\":[8,9,10,11,12,13,14,15]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 29,
+      "stdin": "{\"start_times\":[10000,20000,30000,40000,50000],\"finish_times\":[10001,20001,30001,40001,50001]}",
+      "expectedStdout": "5"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

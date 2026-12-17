@@ -1,0 +1,46 @@
+{
+  "id": 0,
+  "slug": "web-crawler",
+  "title": "Web Crawler",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "String",
+    "Depth-First Search",
+    "Breadth-First Search",
+    "Interactive"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Use DFS/BFS to search start from the startURL. Remember to get rid of duplicate URLs."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "web-crawler-multithreaded"
+  ],
+  "hasPythonJudge": false
+}

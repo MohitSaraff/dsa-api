@@ -1,0 +1,72 @@
+{
+  "id": 797,
+  "slug": "campus-bikes-ii",
+  "title": "Campus Bikes II",
+  "difficulty": "Medium",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Dynamic Programming",
+    "Backtracking",
+    "Bit Manipulation",
+    "Bitmask"
+  ],
+  "statementMd": "## Maximum Subarray Sum\n### Easy\n\n## Problem Statement\nGiven an array `A` consisting of `N` integers (which may be positive, zero, or negative), find the maximum possible sum of a non-empty contiguous subarray of `A`. A *subarray* is a sequence of consecutive elements of the original array.\n\n## Input\nThe first line contains a single integer `T` (1 ≤ `T` ≤ 10)  -  the number of test cases.\n\nEach test case is described in two lines:\n\n* The first line contains a single integer `N` (1 ≤ `N` ≤ 10⁵)  -  the length of the array.\n* The second line contains `N` space-separated integers `A₁, A₂, …, Aₙ` (-10⁹ ≤ `Aᵢ` ≤ 10⁹).\n\nIt is guaranteed that the total sum of `N` over all test cases does not exceed 10⁶.\n\n## Output\nFor each test case, output a single line containing the maximum subarray sum.",
+  "constraintsMd": "* 1 ≤ `T` ≤ 10\n* 1 ≤ `N` ≤ 10⁵ (per test case)\n* Σ `N` ≤ 10⁶ (over all test cases)\n* -10⁹ ≤ `Aᵢ` ≤ 10⁹\n\nThe answer always fits into a 64-bit signed integer.",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Model the problem with a dp(pos, mask) where pos represents the current bike to be assigned and mask the set of available workers."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a dynamic programming to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n  def assignBikes(self, workers: List[List[int]], bikes: List[List[int]]) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def assignBikes(self, workers: List[List[int]], bikes: List[List[int]]) -> int:\n    def dist(p1: List[int], p2: List[int]) -> int:\n      return abs(p1[0] - p2[0]) + abs(p1[1] - p2[1])\n\n    # Dp(s, j) := min dist to assign bikes j (bitmask) to workers[s:]\n    @functools.lru_cache(None)\n    def dp(s: int, bikeUsed: int) -> int:\n      if s == len(workers):\n        return 0\n      ans = math.inf\n      for i, bike in enumerate(bikes):\n        if bikeUsed >> i & 1:\n          continue\n        ans = min(ans, dist(workers[s], bike) + dp(s + 1, bikeUsed | 1 << i))\n      return ans\n\n    return dp(0, 0)",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int assignBikes(int[][] workers, int[][] bikes) {\n    // dp[i] := min dist to assign bikes j (bitmask)\n    dp = new int[1 << bikes.length];\n    return assignBikes(workers, bikes, 0, 0);\n  }\n\n  private int[] dp;\n\n  private int assignBikes(int[][] workers, int[][] bikes, int s, int bikeUsed) {\n    if (s == workers.length)\n      return 0;\n    if (dp[bikeUsed] > 0)\n      return dp[bikeUsed];\n\n    int ans = Integer.MAX_VALUE;\n\n    for (int i = 0; i < bikes.length; ++i) {\n      if ((bikeUsed >> i & 1) == 1)\n        continue;\n      ans = Math.min(ans, dist(workers[s], bikes[i]) +\n                              assignBikes(workers, bikes, s + 1, bikeUsed | 1 << i));\n    }\n\n    return dp[bikeUsed] = ans;\n  }\n\n  private int dist(int[] p1, int[] p2) {\n    return Math.abs(p1[0] - p2[0]) + Math.abs(p1[1] - p2[1]);\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int assignBikes(vector<vector<int>>& workers, vector<vector<int>>& bikes) {\n    // dp[i] := min dist to assign bikes j (bitmask)\n    dp.resize(1 << bikes.size());\n    return assignBikes(workers, bikes, 0, 0);\n  }\n\n private:\n  vector<int> dp;\n\n  int assignBikes(const vector<vector<int>>& workers,\n                  const vector<vector<int>>& bikes, int s, int bikeUsed) {\n    if (s == workers.size())\n      return 0;\n    if (dp[bikeUsed])\n      return dp[bikeUsed];\n\n    int ans = INT_MAX;\n\n    for (int i = 0; i < bikes.size(); ++i) {\n      if (bikeUsed >> i & 1)\n        continue;\n      ans = min(ans, dist(workers[s], bikes[i]) +\n                         assignBikes(workers, bikes, s + 1, bikeUsed | 1 << i));\n    }\n\n    return dp[bikeUsed] = ans;\n  }\n\n  int dist(const vector<int>& p1, const vector<int>& p2) {\n    return abs(p1[0] - p2[0]) + abs(p1[1] - p2[1]);\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "campus-bikes"
+  ],
+  "hasPythonJudge": false
+}

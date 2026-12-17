@@ -1,0 +1,50 @@
+{
+  "id": 0,
+  "slug": "maximum-number-of-points-from-grid-queries",
+  "title": "Maximum Number of Points From Grid Queries",
+  "difficulty": "Hard",
+  "pattern": "two-pointers",
+  "topics": [
+    "Array",
+    "Two Pointers",
+    "Breadth-First Search",
+    "Union Find",
+    "Sorting",
+    "Heap (Priority Queue)",
+    "Matrix"
+  ],
+  "statementMd": "You are given an `m x n` integer matrix `grid` and an array `queries` of size `k`.\n\nFind an array `answer` of size `k` such that for each integer `queries[i]` you start in the **top left** cell of the matrix and repeat the following process:\n\n- If `queries[i]` is **strictly** greater than the value of the current cell that you are in, then you get one point if it is your first time visiting this cell, and you can move to any **adjacent** cell in all `4` directions: up, down, left, and right.\n\n- Otherwise, you do not get any points, and you end this process.\n\nAfter the process, `answer[i]` is the **maximum** number of points you can get. **Note** that for each query you are allowed to visit the same cell **multiple** times.\n\nReturn *the resulting array* `answer`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** grid = [[1,2,3],[2,5,7],[3,5,1]], queries = [5,6,2]\n**Output:** [5,8,1]\n**Explanation:** The diagrams above show which cells we visit to get points for each query.\n```\n\n**Example 2:**\n\n```\n\n**Input:** grid = [[5,2,1],[1,1,2]], queries = [3]\n**Output:** [0]\n**Explanation:** We can not get any points because the value of the top left cell is already greater than or equal to 3.\n\n```\n\n \n\n**Constraints:**\n\n- `m == grid.length`\n\n- `n == grid[i].length`\n\n- `2 <= m, n <= 1000`\n\n- `4 <= m * n <= 105`\n\n- `k == queries.length`\n\n- `1 <= k <= 104`\n\n- `1 <= grid[i][j], queries[i] <= 106`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "The queries are all given to you beforehand so you can answer them in any order you want."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Sort the queries knowing their original order to be able to build the answer array."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Run a BFS on the graph and answer the queries in increasing order."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "trapping-rain-water-ii",
+    "escape-the-spreading-fire"
+  ],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,45 @@
+{
+  "id": 0,
+  "slug": "longest-common-subsequence-between-sorted-arrays",
+  "title": "Longest Common Subsequence Between Sorted Arrays",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "Counting"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Fix one array."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose the next array and get the common elements."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Use the common elements as the new fixed array and keep merging with the rest of the arrays."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "merge-two-sorted-lists"
+  ],
+  "hasPythonJudge": false
+}

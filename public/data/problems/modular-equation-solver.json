@@ -1,0 +1,69 @@
+{
+  "id": 291,
+  "slug": "modular-equation-solver",
+  "title": "Modular Equation Solver",
+  "difficulty": "Medium",
+  "pattern": "math-geometry",
+  "topics": [
+    "dataset",
+    "math"
+  ],
+  "statementMd": "Given three integers a, b, and m, find the smallest non-negative integer x such that (a * x) % m == b % m. If no such x exists, return -1. Note: % is the modulo operator.",
+  "constraintsMd": "- 1 <= m <= 10^9\n- 0 <= b <= 10^9\n- 1 <= a <= 10^9",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a math geometry to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, a: int, b: int, m: int) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"a\":2,\"b\":3,\"m\":7}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"a\":3,\"b\":6,\"m\":9}",
+      "expectedStdout": "2"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"a\":5,\"b\":2,\"m\":8}",
+      "expectedStdout": "-1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"a\":7,\"b\":7,\"m\":10}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"a\":1,\"b\":0,\"m\":5}",
+      "expectedStdout": "0"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

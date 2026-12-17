@@ -1,0 +1,99 @@
+{
+  "id": 690,
+  "slug": "ones-and-zeroes",
+  "title": "Ones and Zeroes",
+  "difficulty": "Medium",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "String",
+    "Dynamic Programming"
+  ],
+  "statementMd": "You are given an array of binary strings `strs` and two integers `m` and `n`.\n\nReturn *the size of the largest subset of `strs` such that there are **at most** *`m`* *`0`*'s and *`n`* *`1`*'s in the subset*.\n\nA set `x` is a **subset** of a set `y` if all elements of `x` are also elements of `y`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** strs = [\"10\",\"0001\",\"111001\",\"1\",\"0\"], m = 5, n = 3\n**Output:** 4\n**Explanation:** The largest subset with at most 5 0's and 3 1's is {\"10\", \"0001\", \"1\", \"0\"}, so the answer is 4.\nOther valid but smaller subsets include {\"0001\", \"1\"} and {\"10\", \"1\", \"0\"}.\n{\"111001\"} is an invalid subset because it contains 4 1's, greater than the maximum of 3.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** strs = [\"10\",\"0\",\"1\"], m = 1, n = 1\n**Output:** 2\n**Explanation:** The largest subset is {\"0\", \"1\"}, so the answer is 2.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= strs.length <= 600`\n\n- `1 <= strs[i].length <= 100`\n\n- `strs[i]` consists only of digits `'0'` and `'1'`.\n\n- `1 <= m, n <= 100`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a dynamic programming to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n  def findMaxForm(self, strs: List[str], m: int, n: int) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"arr\":[1,2,3,4,5]}",
+      "expectedStdout": "{\"min\":1,\"max\":5}"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"arr\":[-1,0,1]}",
+      "expectedStdout": "{\"min\":-1,\"max\":1}"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"arr\":[]}",
+      "expectedStdout": "{\"min\":null,\"max\":null}"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"arr\":[10]}",
+      "expectedStdout": "{\"min\":10,\"max\":10}"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"arr\":[5,5,5,5]}",
+      "expectedStdout": "{\"min\":5,\"max\":5}"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def findMaxForm(self, strs: List[str], m: int, n: int) -> int:\n    # dp[i][j] := max size of the subset given i 0's and j 1's are available\n    dp = [[0] * (n + 1) for _ in range(m + 1)]\n\n    for s in strs:\n      count0 = s.count('0')\n      count1 = len(s) - count0\n      for i in range(m, count0 - 1, -1):\n        for j in range(n, count1 - 1, -1):\n          dp[i][j] = max(dp[i][j], dp[i - count0][j - count1] + 1)\n\n    return dp[m][n]",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int findMaxForm(String[] strs, int m, int n) {\n    // dp[i][j] := max size of the subset given i 0's and j 1's are available\n    int[][] dp = new int[m + 1][n + 1];\n\n    for (final String s : strs) {\n      final int count0 = (int) s.chars().filter(c -> c == '0').count();\n      final int count1 = (int) s.length() - count0;\n      for (int i = m; i >= count0; --i)\n        for (int j = n; j >= count1; --j)\n          dp[i][j] = Math.max(dp[i][j], dp[i - count0][j - count1] + 1);\n    }\n\n    return dp[m][n];\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int findMaxForm(vector<string>& strs, int m, int n) {\n    // dp[i][j] := max size of the subset given i 0's and j 1's are available\n    vector<vector<int>> dp(m + 1, vector<int>(n + 1));\n\n    for (const string& s : strs) {\n      const int count0 = count(begin(s), end(s), '0');\n      const int count1 = s.length() - count0;\n      for (int i = m; i >= count0; --i)\n        for (int j = n; j >= count1; --j)\n          dp[i][j] = max(dp[i][j], dp[i - count0][j - count1] + 1);\n    }\n\n    return dp[m][n];\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "count-subarrays-with-more-ones-than-zeros",
+    "non-negative-integers-without-consecutive-ones",
+    "all-divisions-with-the-highest-score-of-a-binary-array"
+  ],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,42 @@
+{
+  "id": 0,
+  "slug": "count-substrings-that-satisfy-k-constraint-i",
+  "title": "Count Substrings That Satisfy K-Constraint I",
+  "difficulty": "Easy",
+  "pattern": "sliding-window",
+  "topics": [
+    "String",
+    "Sliding Window"
+  ],
+  "statementMd": "You are given a **binary** string `s` and an integer `k`.\n\nA **binary string** satisfies the **k-constraint** if **either** of the following conditions holds:\n\n- The number of `0`'s in the string is at most `k`.\n\n- The number of `1`'s in the string is at most `k`.\n\nReturn an integer denoting the number of substrings of `s` that satisfy the **k-constraint**.\n\n \n\n**Example 1:**\n\n**Input:** s = \"10101\", k = 1\n\n**Output:** 12\n\n**Explanation:**\n\nEvery substring of `s` except the substrings `\"1010\"`, `\"10101\"`, and `\"0101\"` satisfies the k-constraint.\n\n**Example 2:**\n\n**Input:** s = \"1010101\", k = 2\n\n**Output:** 25\n\n**Explanation:**\n\nEvery substring of `s` except the substrings with a length greater than 5 satisfies the k-constraint.\n\n**Example 3:**\n\n**Input:** s = \"11111\", k = 1\n\n**Output:** 15\n\n**Explanation:**\n\nAll substrings of `s` satisfy the k-constraint.\n\n \n\n**Constraints:**\n\n- `1 <= s.length <= 50 `\n\n- `1 <= k <= s.length`\n\n- `s[i]` is either `'0'` or `'1'`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Using a brute force approach, check each index until a substring satisfying the k-constraint is found, then increment."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a sliding window to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

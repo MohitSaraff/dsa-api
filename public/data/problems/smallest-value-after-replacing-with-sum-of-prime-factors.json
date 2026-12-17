@@ -1,0 +1,49 @@
+{
+  "id": 0,
+  "slug": "smallest-value-after-replacing-with-sum-of-prime-factors",
+  "title": "Smallest Value After Replacing With Sum of Prime Factors",
+  "difficulty": "Medium",
+  "pattern": "math-geometry",
+  "topics": [
+    "Math",
+    "Simulation",
+    "Number Theory"
+  ],
+  "statementMd": "You are given a positive integer `n`.\n\nContinuously replace `n` with the sum of its **prime factors**.\n\n- Note that if a prime factor divides `n` multiple times, it should be included in the sum as many times as it divides `n`.\n\nReturn *the smallest value *`n`* will take on.*\n\n \n\n**Example 1:**\n\n```\n\n**Input:** n = 15\n**Output:** 5\n**Explanation:** Initially, n = 15.\n15 = 3 * 5, so replace n with 3 + 5 = 8.\n8 = 2 * 2 * 2, so replace n with 2 + 2 + 2 = 6.\n6 = 2 * 3, so replace n with 2 + 3 = 5.\n5 is the smallest value n will take on.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** n = 3\n**Output:** 3\n**Explanation:** Initially, n = 3.\n3 is the smallest value n will take on.\n\n```\n\n \n\n**Constraints:**\n\n- `2 <= n <= 105`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Every time you replace n, it will become smaller until it is a prime number, where it will keep the same value each time you replace it."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "n decreases logarithmically, allowing you to simulate the process."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "To find the prime factors, iterate through all numbers less than n from least to greatest and find the maximum number of times each number divides n."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "happy-number",
+    "2-keys-keyboard",
+    "count-ways-to-make-array-with-product",
+    "distinct-prime-factors-of-product-of-array",
+    "minimum-division-operations-to-make-array-non-decreasing"
+  ],
+  "hasPythonJudge": false
+}

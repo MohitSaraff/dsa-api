@@ -1,0 +1,42 @@
+{
+  "id": 0,
+  "slug": "product-of-two-run-length-encoded-arrays",
+  "title": "Product of Two Run-Length Encoded Arrays",
+  "difficulty": "Medium",
+  "pattern": "two-pointers",
+  "topics": [
+    "Array",
+    "Two Pointers"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Keep track of the indices on both RLE arrays and join the parts together."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "What is the maximum number of segments if we took the minimum number of elements left on both the current segments every time?"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,47 @@
+{
+  "id": 0,
+  "slug": "sort-the-students-by-their-kth-score",
+  "title": "Sort the Students by Their Kth Score",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Sorting",
+    "Matrix"
+  ],
+  "statementMd": "There is a class with `m` students and `n` exams. You are given a **0-indexed** `m x n` integer matrix `score`, where each row represents one student and `score[i][j]` denotes the score the `ith` student got in the `jth` exam. The matrix `score` contains **distinct** integers only.\n\nYou are also given an integer `k`. Sort the students (i.e., the rows of the matrix) by their scores in the `kth` (**0-indexed**) exam from the highest to the lowest.\n\nReturn *the matrix after sorting it.*\n\n \n\n**Example 1:**\n\n```\n\n**Input:** score = [[10,6,9,1],[7,5,11,2],[4,8,3,15]], k = 2\n**Output:** [[7,5,11,2],[10,6,9,1],[4,8,3,15]]\n**Explanation:** In the above diagram, S denotes the student, while E denotes the exam.\n- The student with index 1 scored 11 in exam 2, which is the highest score, so they got first place.\n- The student with index 0 scored 9 in exam 2, which is the second highest score, so they got second place.\n- The student with index 2 scored 3 in exam 2, which is the lowest score, so they got third place.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** score = [[3,4],[5,6]], k = 0\n**Output:** [[5,6],[3,4]]\n**Explanation:** In the above diagram, S denotes the student, while E denotes the exam.\n- The student with index 1 scored 5 in exam 0, which is the highest score, so they got first place.\n- The student with index 0 scored 3 in exam 0, which is the lowest score, so they got second place.\n\n```\n\n \n\n**Constraints:**\n\n- `m == score.length`\n\n- `n == score[i].length`\n\n- `1 <= m, n <= 250`\n\n- `1 <= score[i][j] <= 105`\n\n- `score` consists of **distinct** integers.\n\n- `0 <= k < n`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Find the row with the highest score in the kth exam and swap it with the first row."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "After fixing the first row, perform the same operation for the rest of the rows, and the matrix's rows will get sorted one by one."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "erect-the-fence",
+    "custom-sort-string",
+    "sort-the-people"
+  ],
+  "hasPythonJudge": false
+}

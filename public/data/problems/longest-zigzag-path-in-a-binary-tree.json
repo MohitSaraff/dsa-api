@@ -1,0 +1,73 @@
+{
+  "id": 841,
+  "slug": "longest-zigzag-path-in-a-binary-tree",
+  "title": "Longest ZigZag Path in a Binary Tree",
+  "difficulty": "Medium",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Dynamic Programming",
+    "Tree",
+    "Depth-First Search",
+    "Binary Tree"
+  ],
+  "statementMd": "Given a singly linked list, delete the middle element if the list has an odd number of nodes. If the list has an even number of nodes, do not modify the list. You should return the modified list.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Create this function maxZigZag(node, direction) maximum zigzag given a node and direction (right or left)."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a dynamic programming to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"head\":\"[1, 2, 3, 4, 5]\"}",
+      "expectedStdout": "[1, 2, 3, 4]"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"head\":\"[1, 2, 3, 4]\"}",
+      "expectedStdout": "[1, 2, 3, 4]"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"head\":\"[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]\"}",
+      "expectedStdout": "[1, 2, 3, 4, 5, 6, 7, 8, 10]"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"head\":\"[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]\"}",
+      "expectedStdout": "[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"head\":\"[]\"}",
+      "expectedStdout": "[]"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [
+    "zigzag-grid-traversal-with-skip"
+  ],
+  "hasPythonJudge": false
+}

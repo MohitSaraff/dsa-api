@@ -1,0 +1,58 @@
+{
+  "id": 0,
+  "slug": "license-key-formatting",
+  "title": "License Key Formatting",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "String"
+  ],
+  "statementMd": "You are given a license key represented as a string `s` that consists of only alphanumeric characters and dashes. The string is separated into `n + 1` groups by `n` dashes. You are also given an integer `k`.\n\nWe want to reformat the string `s` such that each group contains exactly `k` characters, except for the first group, which could be shorter than `k` but still must contain at least one character. Furthermore, there must be a dash inserted between two groups, and you should convert all lowercase letters to uppercase.\n\nReturn *the reformatted license key*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** s = \"5F3Z-2e-9-w\", k = 4\n**Output:** \"5F3Z-2E9W\"\n**Explanation:** The string s has been split into two parts, each part has 4 characters.\nNote that the two extra dashes are not needed and can be removed.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** s = \"2-5g-3-J\", k = 2\n**Output:** \"2-5G-3J\"\n**Explanation:** The string s has been split into three parts, each part has 2 characters except the first part as it could be shorter as mentioned above.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= s.length <= 105`\n\n- `s` consists of English letters, digits, and dashes `'-'`.\n\n- `1 <= k <= 104`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public String licenseKeyFormatting(String S, int K) {\n    StringBuilder sb = new StringBuilder();\n    int length = 0;\n\n    for (int i = S.length() - 1; i >= 0; --i) {\n      if (S.charAt(i) == '-')\n        continue;\n      if (length > 0 && length % K == 0)\n        sb.append('-');\n      sb.append(Character.toUpperCase(S.charAt(i)));\n      ++length;\n    }\n\n    return sb.reverse().toString();\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  string licenseKeyFormatting(string S, int K) {\n    string ans;\n    int length = 0;\n\n    for (int i = S.length() - 1; i >= 0; --i) {\n      if (S[i] == '-')\n        continue;\n      if (length > 0 && length % K == 0)\n        ans += \"-\";\n      ans += toupper(S[i]);\n      ++length;\n    }\n\n    reverse(begin(ans), end(ans));\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

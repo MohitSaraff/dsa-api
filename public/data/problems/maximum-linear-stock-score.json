@@ -1,0 +1,42 @@
+{
+  "id": 0,
+  "slug": "maximum-linear-stock-score",
+  "title": "Maximum Linear Stock Score",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Hash Table"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Let's look at the condition as: `prices[indexes[i]] - indexes[i] == prices[indexes[j]] - indexes[j]`."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "So now we define a new array named `group` and is constructed as `group[i] = prices[i] - i`."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "A subarray of `prices` is linear if they belong to the same group."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

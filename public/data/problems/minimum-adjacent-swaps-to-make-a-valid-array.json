@@ -1,0 +1,44 @@
+{
+  "id": 0,
+  "slug": "minimum-adjacent-swaps-to-make-a-valid-array",
+  "title": "Minimum Adjacent Swaps to Make a Valid Array",
+  "difficulty": "Medium",
+  "pattern": "greedy",
+  "topics": [
+    "Array",
+    "Greedy"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Notice that in order to obtain the minimum swaps, we should focus on the smallest element that is the leftmost and the largest element that is the rightmost."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "We can take those elements and greedily only do swaps that bring them closer to their respective end positions."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "minimum-adjacent-swaps-for-k-consecutive-ones"
+  ],
+  "hasPythonJudge": false
+}

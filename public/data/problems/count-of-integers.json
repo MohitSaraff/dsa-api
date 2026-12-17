@@ -1,0 +1,45 @@
+{
+  "id": 1052,
+  "slug": "count-of-integers",
+  "title": "Count of Integers",
+  "difficulty": "Hard",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Math",
+    "String",
+    "Dynamic Programming"
+  ],
+  "statementMd": "You are given two numeric strings `num1` and `num2` and two integers `max_sum` and `min_sum`. We denote an integer `x` to be *good* if:\n\n- `num1 <= x <= num2`\n\n- `min_sum <= digit_sum(x) <= max_sum`.\n\nReturn *the number of good integers*. Since the answer may be large, return it modulo `109 + 7`.\n\nNote that `digit_sum(x)` denotes the sum of the digits of `x`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** num1 = \"1\", num2 = \"12\", `min_sum` = 1, max_sum = 8\n**Output:** 11\n**Explanation:** There are 11 integers whose sum of digits lies between 1 and 8 are 1,2,3,4,5,6,7,8,10,11, and 12. Thus, we return 11.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** num1 = \"1\", num2 = \"5\", `min_sum` = 1, max_sum = 5\n**Output:** 5\n**Explanation:** The 5 integers whose sum of digits lies between 1 and 5 are 1,2,3,4, and 5. Thus, we return 5.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= num1 <= num2 <= 1022`\n\n- `1 <= min_sum <= max_sum <= 400`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Let f(n, l, r) denotes the number of integers from 1 to n with the sum of digits between l and r."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "The answer is f(num2, min_sum, max_sum) - f(num-1, min_sum, max_sum)."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "You can calculate f(n, l, r) using digit dp."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "count-numbers-with-non-decreasing-digits"
+  ],
+  "hasPythonJudge": false
+}

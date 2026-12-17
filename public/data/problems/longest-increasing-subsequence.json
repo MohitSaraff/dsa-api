@@ -1,0 +1,112 @@
+{
+  "id": 654,
+  "slug": "longest-increasing-subsequence",
+  "title": "Longest Increasing Subsequence",
+  "difficulty": "Medium",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Binary Search",
+    "Dynamic Programming"
+  ],
+  "statementMd": "Given an integer array `nums`, return *the length of the longest **strictly increasing ******subsequence***.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** nums = [10,9,2,5,3,7,101,18]\n**Output:** 4\n**Explanation:** The longest increasing subsequence is [2,3,7,101], therefore the length is 4.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** nums = [0,1,0,3,2,3]\n**Output:** 4\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** nums = [7,7,7,7,7,7,7]\n**Output:** 1\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= nums.length <= 2500`\n\n- `-104 <= nums[i] <= 104`\n\n \n\n**Follow up:** Can you come up with an algorithm that runs in `O(n log(n))` time complexity?",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a dynamic programming to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n  def lengthOfLIS(self, nums: List[int]) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"s\":\"madam\"}",
+      "expectedStdout": "true"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"s\":\"hello\"}",
+      "expectedStdout": "false"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"s\":\"A man, a plan, a canal: Panama\"}",
+      "expectedStdout": "true"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"s\":\"Not a palindrome\"}",
+      "expectedStdout": "false"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"s\":\"Was it a car or a cat I saw?\"}",
+      "expectedStdout": "true"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def lengthOfLIS(self, nums: List[int]) -> int:\n    if not nums:\n      return 0\n\n    # dp[i] := LIS ending at nums[i]\n    dp = [1] * len(nums)\n\n    for i in range(1, len(nums)):\n      for j in range(i):\n        if nums[j] < nums[i]:\n          dp[i] = max(dp[i], dp[j] + 1)\n\n    return max(dp)",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int lengthOfLIS(int[] nums) {\n    if (nums.length == 0)\n      return 0;\n\n    // dp[i] := Length of LIS ending at nums[i]\n    int[] dp = new int[nums.length];\n    Arrays.fill(dp, 1);\n\n    for (int i = 1; i < nums.length; ++i)\n      for (int j = 0; j < i; ++j)\n        if (nums[j] < nums[i])\n          dp[i] = Math.max(dp[i], dp[j] + 1);\n\n    return Arrays.stream(dp).max().getAsInt();\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int lengthOfLIS(vector<int>& nums) {\n    if (nums.empty())\n      return 0;\n\n    // dp[i] := Length of LIS ending at nums[i]\n    vector<int> dp(nums.size(), 1);\n\n    for (int i = 1; i < nums.size(); ++i)\n      for (int j = 0; j < i; ++j)\n        if (nums[j] < nums[i])\n          dp[i] = max(dp[i], dp[j] + 1);\n\n    return *max_element(begin(dp), end(dp));\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "increasing-triplet-subsequence",
+    "russian-doll-envelopes",
+    "maximum-length-of-pair-chain",
+    "number-of-longest-increasing-subsequence",
+    "minimum-ascii-delete-sum-for-two-strings",
+    "minimum-number-of-removals-to-make-mountain-array",
+    "find-the-longest-valid-obstacle-course-at-each-position",
+    "minimum-operations-to-make-the-array-k-increasing",
+    "longest-ideal-subsequence",
+    "maximum-number-of-books-you-can-take",
+    "longest-increasing-subsequence-ii",
+    "find-the-maximum-length-of-a-good-subsequence-ii",
+    "find-the-maximum-length-of-a-good-subsequence-i",
+    "find-the-maximum-length-of-valid-subsequence-i",
+    "find-the-maximum-length-of-valid-subsequence-ii",
+    "longest-subsequence-with-decreasing-adjacent-difference"
+  ],
+  "hasPythonJudge": false
+}

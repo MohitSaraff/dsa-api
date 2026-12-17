@@ -1,0 +1,84 @@
+{
+  "id": 493,
+  "slug": "prefix-search",
+  "title": "Prefix Search",
+  "difficulty": "Easy",
+  "pattern": "tries",
+  "topics": [
+    "dataset",
+    "trie"
+  ],
+  "statementMd": "Implement a trie with insert, and searchPrefix methods.\nGiven a list of words and a prefix, determine if there is any word in the trie that starts with the given prefix. Return 1 if there is a word with the prefix, otherwise return 0.",
+  "constraintsMd": "- words[i] and prefix consist of lowercase English letters.\n- 1 <= prefix.length <= 30\n- 1 <= words[i].length <= 30\n- 1 <= words.length <= 10^3",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a tries to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, words: list, prefix: str) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"words\":[\"test\",\"best\",\"guest\"],\"prefix\":\"be\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"words\":[\"a\",\"aa\",\"aaa\"],\"prefix\":\"a\"}",
+      "expectedStdout": "1"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"words\":[\"apple\",\"banana\",\"cherry\"],\"prefix\":\"ban\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"words\":[\"code\",\"coder\",\"coding\"],\"prefix\":\"cod\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"words\":[\"xyz\",\"x\",\"xy\"],\"prefix\":\"x\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"words\":[\"hello\",\"world\",\"hell\"],\"prefix\":\"hel\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"words\":[\"ab\",\"abc\",\"abcd\"],\"prefix\":\"abc\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"words\":[\"single\",\"singles\",\"singly\"],\"prefix\":\"sing\"}",
+      "expectedStdout": "1"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

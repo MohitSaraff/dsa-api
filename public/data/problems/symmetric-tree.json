@@ -1,0 +1,96 @@
+{
+  "id": 481,
+  "slug": "symmetric-tree",
+  "title": "Symmetric Tree",
+  "difficulty": "Easy",
+  "pattern": "trees",
+  "topics": [
+    "Tree",
+    "Depth-First Search",
+    "Breadth-First Search",
+    "Binary Tree"
+  ],
+  "statementMd": "Given the root of a binary tree, determine if it is symmetric (mirror image of itself around the center). Return 1 if the tree is symmetric, and 0 otherwise.",
+  "constraintsMd": "- -100 <= Node.val <= 100\n- The number of nodes in the tree is in the range [1, 1000].",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a trees to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, root: dict  # node dict; use TreeNode.from_dict() / ListNode.from_list()) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"root\":{\"val\":1,\"left\":{\"val\":2,\"left\":{\"val\":3,\"left\":null,\"right\":null},\"right\":{\"val\":4,\"left\":null,\"right\":null}},\"right\":{\"val\":2,\"left\":{\"val\":4,\"left\":null,\"right\":null},\"right\":{\"val\":3,\"left\":null,\"right\":null}}}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"root\":{\"val\":1,\"left\":{\"val\":2,\"left\":null,\"right\":{\"val\":3,\"left\":null,\"right\":null}},\"right\":{\"val\":2,\"left\":null,\"right\":{\"val\":3,\"left\":null,\"right\":null}}}}",
+      "expectedStdout": "0"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"root\":{\"val\":1,\"left\":{\"val\":2,\"left\":{\"val\":3,\"left\":null,\"right\":null},\"right\":{\"val\":4,\"left\":null,\"right\":null}},\"right\":{\"val\":2,\"left\":{\"val\":4,\"left\":null,\"right\":null},\"right\":null}}}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"root\":{\"val\":1,\"left\":{\"val\":2,\"left\":null,\"right\":null},\"right\":{\"val\":2,\"left\":null,\"right\":null}}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"root\":{\"val\":1,\"left\":{\"val\":2,\"left\":{\"val\":3,\"left\":null,\"right\":null},\"right\":null},\"right\":{\"val\":2,\"left\":{\"val\":3,\"left\":null,\"right\":null},\"right\":null}}}",
+      "expectedStdout": "1"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def isSymmetric(self, root: Optional[TreeNode]) -> bool:\n    def isSymmetric(p: Optional[TreeNode], q: Optional[TreeNode]) -> bool:\n      if not p or not q:\n        return p == q\n\n      return p.val == q.val and \\\n          isSymmetric(p.left, q.right) and \\\n          isSymmetric(p.right, q.left)\n\n    return isSymmetric(root, root)",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public boolean isSymmetric(TreeNode root) {\n    return isSymmetric(root, root);\n  }\n\n  private boolean isSymmetric(TreeNode p, TreeNode q) {\n    if (p == null || q == null)\n      return p == q;\n\n    return p.val == q.val && isSymmetric(p.left, q.right) && isSymmetric(p.right, q.left);\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  bool isSymmetric(TreeNode* root) {\n    return isSymmetric(root, root);\n  }\n\n private:\n  bool isSymmetric(TreeNode* p, TreeNode* q) {\n    if (!p || !q)\n      return p == q;\n\n    return p->val == q->val &&\n           isSymmetric(p->left, q->right) &&\n           isSymmetric(p->right, q->left);\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

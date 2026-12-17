@@ -1,0 +1,64 @@
+{
+  "id": 0,
+  "slug": "shortest-way-to-form-string",
+  "title": "Shortest Way to Form String",
+  "difficulty": "Medium",
+  "pattern": "two-pointers",
+  "topics": [
+    "Two Pointers",
+    "String",
+    "Binary Search",
+    "Greedy"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Which conditions have to been met in order to be impossible to form the target string?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "If there exists a character in the target string which doesn't exist in the source string then it will be impossible to form the target string."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Assuming we are in the case which is possible to form the target string, how can we assure the minimum number of used subsequences of source?"
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int shortestWay(String source, String target) {\n    int ans = 0;\n\n    for (int i = 0; i < target.length();) {\n      final int prevIndex = i;\n      for (int j = 0; j < source.length(); ++j)\n        if (i < target.length() && source.charAt(j) == target.charAt(i))\n          ++i;\n      // All chars in source didn't match target[i]\n      if (i == prevIndex)\n        return -1;\n      ++ans;\n    }\n\n    return ans;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int shortestWay(string source, string target) {\n    int ans = 0;\n\n    for (int i = 0; i < target.length();) {\n      const int prevIndex = i;\n      for (int j = 0; j < source.length(); ++j)\n        if (i < target.length() && source[j] == target[i])\n          ++i;\n      // All chars in source didn't match target[i]\n      if (i == prevIndex)\n        return -1;\n      ++ans;\n    }\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "is-subsequence",
+    "number-of-matching-subsequences"
+  ],
+  "hasPythonJudge": false
+}

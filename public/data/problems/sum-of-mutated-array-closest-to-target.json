@@ -1,0 +1,43 @@
+{
+  "id": 0,
+  "slug": "sum-of-mutated-array-closest-to-target",
+  "title": "Sum of Mutated Array Closest to Target",
+  "difficulty": "Medium",
+  "pattern": "binary-search",
+  "topics": [
+    "Array",
+    "Binary Search",
+    "Sorting"
+  ],
+  "statementMd": "Given an integer array `arr` and a target value `target`, return the integer `value` such that when we change all the integers larger than `value` in the given array to be equal to `value`, the sum of the array gets as close as possible (in absolute difference) to `target`.\n\nIn case of a tie, return the minimum such integer.\n\nNotice that the answer is not neccesarilly a number from `arr`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** arr = [4,9,3], target = 10\n**Output:** 3\n**Explanation:** When using 3 arr converts to [3, 3, 3] which sums 9 and that's the optimal answer.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** arr = [2,3,5], target = 10\n**Output:** 5\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** arr = [60864,25176,27249,21296,20204], target = 56803\n**Output:** 11361\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= arr.length <= 104`\n\n- `1 <= arr[i], target <= 105`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "If you draw a graph with the value on one axis and the absolute difference between the target and the array sum, what will you get?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "That graph is uni-modal."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Use ternary search on that graph to find the best value."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

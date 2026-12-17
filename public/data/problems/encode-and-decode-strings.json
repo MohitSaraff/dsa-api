@@ -1,0 +1,73 @@
+{
+  "id": 0,
+  "slug": "encode-and-decode-strings",
+  "title": "Encode and Decode Strings",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "String",
+    "Design"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Codec:\n  def encode(self, strs: List[str]) -> str:\n    \"\"\"Encodes a list of strings to a single string.\"\"\"\n    return ''.join(str(len(s)) + '/' + s for s in strs)\n\n  def decode(self, s: str) -> List[str]:\n    \"\"\"Decodes a single to a list of strings.\"\"\"\n    decoded = []\n\n    i = 0\n    while i < len(s):\n      slash = s.find('/', i)\n      length = int(s[i:slash])\n      i = slash + length + 1\n      decoded.append(s[slash + 1:i])\n\n    return decoded",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "public class Codec {\n  // Encodes a list of strings to a single string.\n  public String encode(List<String> strs) {\n    StringBuilder encoded = new StringBuilder();\n\n    for (final String s : strs)\n      encoded.append(s.length()).append('/').append(s);\n\n    return encoded.toString();\n  }\n\n  // Decodes a single string to a list of strings.\n  public List<String> decode(String s) {\n    List<String> decoded = new ArrayList<>();\n\n    for (int i = 0; i < s.length();) {\n      final int slash = s.indexOf('/', i);\n      final int length = Integer.parseInt(s.substring(i, slash));\n      i = slash + length + 1;\n      decoded.add(s.substring(slash + 1, i));\n    }\n\n    return decoded;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Codec {\n public:\n  // Encodes a list of strings to a single string.\n  string encode(vector<string>& strs) {\n    string encoded;\n\n    for (const string& s : strs)\n      encoded += to_string(s.length()) + '/' + s;\n\n    return encoded;\n  }\n\n  // Decodes a single string to a list of strings.\n  vector<string> decode(string s) {\n    vector<string> decoded;\n\n    for (int i = 0; i < s.length();) {\n      const int slash = s.find('/', i);\n      const int length = stoi(s.substr(i, slash - i));\n      i = slash + length + 1;\n      decoded.push_back(s.substr(slash + 1, i - slash - 1));\n    }\n\n    return decoded;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "count-and-say",
+    "serialize-and-deserialize-binary-tree",
+    "string-compression",
+    "count-binary-substrings"
+  ],
+  "hasPythonJudge": false
+}

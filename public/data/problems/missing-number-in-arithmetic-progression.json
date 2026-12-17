@@ -1,0 +1,42 @@
+{
+  "id": 0,
+  "slug": "missing-number-in-arithmetic-progression",
+  "title": "Missing Number In Arithmetic Progression",
+  "difficulty": "Easy",
+  "pattern": "math-geometry",
+  "topics": [
+    "Array",
+    "Math"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Assume the sequence is increasing, what if we find the largest consecutive difference?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Is the missing element in the middle of the segment with the largest consecutive difference?"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "For decreasing sequences, just reverse the array and do a similar process."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

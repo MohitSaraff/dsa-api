@@ -1,0 +1,42 @@
+{
+  "id": 0,
+  "slug": "determine-if-string-halves-are-alike",
+  "title": "Determine if String Halves Are Alike",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "String",
+    "Counting"
+  ],
+  "statementMd": "You are given a string `s` of even length. Split this string into two halves of equal lengths, and let `a` be the first half and `b` be the second half.\n\nTwo strings are **alike** if they have the same number of vowels (`'a'`, `'e'`, `'i'`, `'o'`, `'u'`, `'A'`, `'E'`, `'I'`, `'O'`, `'U'`). Notice that `s` contains uppercase and lowercase letters.\n\nReturn `true`* if *`a`* and *`b`* are **alike***. Otherwise, return `false`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** s = \"book\"\n**Output:** true\n**Explanation:** a = \"bo\" and b = \"ok\". a has 1 vowel and b has 1 vowel. Therefore, they are alike.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** s = \"textbook\"\n**Output:** false\n**Explanation:** a = \"text\" and b = \"book\". a has 1 vowel whereas b has 2. Therefore, they are not alike.\nNotice that the vowel o is counted twice.\n\n```\n\n \n\n**Constraints:**\n\n- `2 <= s.length <= 1000`\n\n- `s.length` is even.\n\n- `s` consists of **uppercase and lowercase** letters.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Create a function that checks if a character is a vowel, either uppercase or lowercase."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

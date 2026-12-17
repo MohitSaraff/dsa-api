@@ -1,0 +1,70 @@
+{
+  "id": 0,
+  "slug": "maximum-average-subarray-ii",
+  "title": "Maximum Average Subarray II",
+  "difficulty": "Hard",
+  "pattern": "binary-search",
+  "topics": [
+    "Array",
+    "Binary Search",
+    "Prefix Sum"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a binary search to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def findMaxAverage(self, nums: List[int], k: int) -> float:\n    kErr = 1e-5\n    l = min(nums)\n    r = max(nums)\n\n    # True if there's a subarray with length >= k and average sum >= m\n    def check(m: float) -> bool:\n      summ = 0\n      prevSum = 0\n      minPrevSum = 0\n\n      for i, num in enumerate(nums):\n        # Trick: -m for each num so that we can check if the sum of the\n        # Subarray >= 0\n        summ += num - m\n        if i >= k:\n          prevSum += nums[i - k] - m\n          minPrevSum = min(minPrevSum, prevSum)\n        # If sum - minPrevSum >= 0,\n        # We know there's a subarray with length >= k and average sum >= m\n        if i + 1 >= k and summ >= minPrevSum:\n          return True\n\n      return False\n\n    while r - l > kErr:\n      m = (l + r) / 2\n      if check(m):\n        l = m\n      else:\n        r = m\n\n    return l",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public double findMaxAverage(int[] nums, int k) {\n    final double kErr = 1e-5;\n    double l = (double) Arrays.stream(nums).min().getAsInt();\n    double r = (double) Arrays.stream(nums).max().getAsInt();\n\n    while (r - l > kErr) {\n      final double m = (l + r) / 2;\n      if (check(nums, k, m))\n        l = m;\n      else\n        r = m;\n    }\n\n    return l;\n  }\n\n  // True if there's a subarray with length >= k and average sum >= m\n  private boolean check(int[] nums, int k, double m) {\n    double sum = 0;\n    double prevSum = 0;\n    double minPrevSum = 0;\n\n    for (int i = 0; i < nums.length; ++i) {\n      // Trick: -m for each num so that we can check if the sum of the\n      // Subarray >= 0\n      sum += nums[i] - m;\n      if (i >= k) {\n        prevSum += nums[i - k] - m;\n        minPrevSum = Math.min(minPrevSum, prevSum);\n      }\n      // If sum - minPrevSum >= 0,\n      // We know there's a subarray with length >= k and average sum >= m\n      if (i + 1 >= k && sum >= minPrevSum)\n        return true;\n    }\n\n    return false;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  double findMaxAverage(vector<int>& nums, int k) {\n    constexpr double kErr = 1e-5;\n    double l = *min_element(begin(nums), end(nums));\n    double r = *max_element(begin(nums), end(nums));\n\n    while (r - l > kErr) {\n      const double m = (l + r) / 2;\n      if (check(nums, k, m))\n        l = m;\n      else\n        r = m;\n    }\n\n    return l;\n  }\n\n private:\n  // True if there's a subarray with length >= k and average sum >= m\n  bool check(const vector<int>& nums, int k, double m) {\n    double sum = 0;\n    double prevSum = 0;\n    double minPrevSum = 0;\n\n    for (int i = 0; i < nums.size(); ++i) {\n      // Trick: -m for each num so that we can check if the sum of the\n      // Subarray >= 0\n      sum += nums[i] - m;\n      if (i >= k) {\n        prevSum += nums[i - k] - m;\n        minPrevSum = min(minPrevSum, prevSum);\n      }\n      // If sum - minPrevSum >= 0,\n      // We know there's a subarray with length >= k and average sum >= m\n      if (i + 1 >= k && sum >= minPrevSum)\n        return true;\n    }\n\n    return false;\n  };\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "maximum-average-subarray-i"
+  ],
+  "hasPythonJudge": false
+}

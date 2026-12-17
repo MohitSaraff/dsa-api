@@ -1,0 +1,45 @@
+{
+  "id": 0,
+  "slug": "queens-that-can-attack-the-king",
+  "title": "Queens That Can Attack the King",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Matrix",
+    "Simulation"
+  ],
+  "statementMd": "On a **0-indexed** `8 x 8` chessboard, there can be multiple black queens and one white king.\n\nYou are given a 2D integer array `queens` where `queens[i] = [xQueeni, yQueeni]` represents the position of the `ith` black queen on the chessboard. You are also given an integer array `king` of length `2` where `king = [xKing, yKing]` represents the position of the white king.\n\nReturn *the coordinates of the black queens that can directly attack the king*. You may return the answer in **any order**.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** queens = [[0,1],[1,0],[4,0],[0,4],[3,3],[2,4]], king = [0,0]\n**Output:** [[0,1],[1,0],[3,3]]\n**Explanation:** The diagram above shows the three queens that can directly attack the king and the three queens that cannot attack the king (i.e., marked with red dashes).\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** queens = [[0,0],[1,1],[2,2],[3,4],[3,5],[4,4],[4,5]], king = [3,3]\n**Output:** [[2,2],[3,4],[4,4]]\n**Explanation:** The diagram above shows the three queens that can directly attack the king and the three queens that cannot attack the king (i.e., marked with red dashes).\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= queens.length < 64`\n\n- `queens[i].length == king.length == 2`\n\n- `0 <= xQueeni, yQueeni, xKing, yKing < 8`\n\n- All the given positions are **unique**.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Check 8 directions around the King."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Find the nearest queen in each direction."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "minimum-moves-to-capture-the-queen"
+  ],
+  "hasPythonJudge": false
+}

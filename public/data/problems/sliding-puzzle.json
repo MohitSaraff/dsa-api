@@ -1,0 +1,90 @@
+{
+  "id": 739,
+  "slug": "sliding-puzzle",
+  "title": "Sliding Puzzle",
+  "difficulty": "Hard",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Dynamic Programming",
+    "Backtracking",
+    "Breadth-First Search",
+    "Memoization",
+    "Matrix"
+  ],
+  "statementMd": "On an `2 x 3` board, there are five tiles labeled from `1` to `5`, and an empty square represented by `0`. A **move** consists of choosing `0` and a 4-directionally adjacent number and swapping it.\n\nThe state of the board is solved if and only if the board is `[[1,2,3],[4,5,0]]`.\n\nGiven the puzzle board `board`, return *the least number of moves required so that the state of the board is solved*. If it is impossible for the state of the board to be solved, return `-1`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** board = [[1,2,3],[4,0,5]]\n**Output:** 1\n**Explanation:** Swap the 0 and the 5 in one move.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** board = [[1,2,3],[5,4,0]]\n**Output:** -1\n**Explanation:** No number of moves will make the board solved.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** board = [[4,1,2],[5,0,3]]\n**Output:** 5\n**Explanation:** 5 is the smallest number of moves that solves the board.\nAn example path:\nAfter move 0: [[4,1,2],[5,0,3]]\nAfter move 1: [[4,1,2],[0,5,3]]\nAfter move 2: [[0,1,2],[4,5,3]]\nAfter move 3: [[1,0,2],[4,5,3]]\nAfter move 4: [[1,2,0],[4,5,3]]\nAfter move 5: [[1,2,3],[4,5,0]]\n\n```\n\n \n\n**Constraints:**\n\n- `board.length == 2`\n\n- `board[i].length == 3`\n\n- `0 <= board[i][j] <= 5`\n\n- Each value `board[i][j]` is **unique**.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Perform a breadth-first-search, where the nodes are the puzzle boards and edges are if two puzzle boards can be transformed into one another with one move."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a dynamic programming to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"arr\":[5,2,9,1,7]}",
+      "expectedStdout": "[1,2,5,7,9]"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"arr\":[10,7,8,9,1,5]}",
+      "expectedStdout": "[1,5,7,8,9,10]"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"arr\":[1,1,1,1,1]}",
+      "expectedStdout": "[1,1,1,1,1]"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"arr\":[]}",
+      "expectedStdout": "[]"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"arr\":[5]}",
+      "expectedStdout": "[5]"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int slidingPuzzle(int[][] board) {\n    final int m = 2;\n    final int n = 3;\n    final int[] dirs = {0, 1, 0, -1, 0};\n    final String goal = \"123450\";\n    int steps = 0;\n    StringBuilder startSb = new StringBuilder();\n\n    for (int i = 0; i < m; ++i)\n      for (int j = 0; j < n; ++j)\n        startSb.append((char) ('0' + board[i][j]));\n\n    final String start = startSb.toString();\n\n    if (start.equals(goal))\n      return 0;\n\n    Queue<String> q = new ArrayDeque<>(Arrays.asList(start));\n    Set<String> seen = new HashSet<>(Arrays.asList(start));\n\n    while (!q.isEmpty()) {\n      ++steps;\n      for (int sz = q.size(); sz > 0; --sz) {\n        final String s = q.poll();\n        final int zeroIndex = s.indexOf(\"0\");\n        final int i = zeroIndex / n;\n        final int j = zeroIndex % n;\n        for (int k = 0; k < 4; ++k) {\n          final int x = i + dirs[k];\n          final int y = j + dirs[k + 1];\n          if (x < 0 || x == m || y < 0 || y == n)\n            continue;\n          final int swappedIndex = x * n + y;\n          StringBuilder sb = new StringBuilder(s);\n          sb.setCharAt(zeroIndex, s.charAt(swappedIndex));\n          sb.setCharAt(swappedIndex, s.charAt(zeroIndex));\n          final String t = sb.toString();\n          if (t.equals(goal))\n            return steps;\n          if (!seen.contains(t)) {\n            q.offer(t);\n            seen.add(t);\n          }\n        }\n      }\n    }\n\n    return -1;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int slidingPuzzle(vector<vector<int>>& board) {\n    constexpr int m = 2;\n    constexpr int n = 3;\n    const vector<int> dirs{0, 1, 0, -1, 0};\n    const string goal = \"123450\";\n    int steps = 0;\n    string start;\n\n    // Hash 2D vector to string\n    for (int i = 0; i < m; ++i)\n      for (int j = 0; j < n; ++j)\n        start += '0' + board[i][j];\n\n    if (start == goal)\n      return 0;\n\n    queue<string> q{{start}};\n    unordered_set<string> seen{start};\n\n    while (!q.empty()) {\n      ++steps;\n      for (int sz = q.size(); sz > 0; --sz) {\n        string s = q.front();\n        q.pop();\n        const int zeroIndex = s.find('0');\n        const int i = zeroIndex / n;\n        const int j = zeroIndex % n;\n        for (int k = 0; k < 4; ++k) {\n          const int x = i + dirs[k];\n          const int y = j + dirs[k + 1];\n          if (x < 0 || x == m || y < 0 || y == n)\n            continue;\n          const int swappedIndex = x * n + y;\n          swap(s[zeroIndex], s[swappedIndex]);\n          if (s == goal)\n            return steps;\n          if (!seen.count(s)) {\n            q.push(s);\n            seen.insert(s);\n          }\n          swap(s[zeroIndex], s[swappedIndex]);\n        }\n      }\n    }\n\n    return -1;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

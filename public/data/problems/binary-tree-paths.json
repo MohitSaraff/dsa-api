@@ -1,0 +1,74 @@
+{
+  "id": 0,
+  "slug": "binary-tree-paths",
+  "title": "Binary Tree Paths",
+  "difficulty": "Easy",
+  "pattern": "trees",
+  "topics": [
+    "String",
+    "Backtracking",
+    "Tree",
+    "Depth-First Search",
+    "Binary Tree"
+  ],
+  "statementMd": "Given the `root` of a binary tree, return *all root-to-leaf paths in **any order***.\n\nA **leaf** is a node with no children.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** root = [1,2,3,null,5]\n**Output:** [\"1->2->5\",\"1->3\"]\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** root = [1]\n**Output:** [\"1\"]\n\n```\n\n \n\n**Constraints:**\n\n- The number of nodes in the tree is in the range `[1, 100]`.\n\n- `-100 <= Node.val <= 100`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a trees to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def binaryTreePaths(self, root: Optional[TreeNode]) -> List[str]:\n    ans = []\n\n    def dfs(root: Optional[TreeNode], path: List[str]) -> None:\n      if not root:\n        return\n      if not root.left and not root.right:\n        ans.append(''.join(path) + str(root.val))\n        return\n\n      path.append(str(root.val) + '->')\n      dfs(root.left, path)\n      dfs(root.right, path)\n      path.pop()\n\n    dfs(root, [])\n    return ans",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public List<String> binaryTreePaths(TreeNode root) {\n    List<String> ans = new ArrayList<>();\n    dfs(root, new StringBuilder(), ans);\n    return ans;\n  }\n\n  private void dfs(TreeNode root, StringBuilder sb, List<String> ans) {\n    if (root == null)\n      return;\n    if (root.left == null && root.right == null) {\n      ans.add(sb.append(root.val).toString());\n      return;\n    }\n\n    final int length = sb.length();\n    dfs(root.left, sb.append(root.val).append(\"->\"), ans);\n    sb.setLength(length);\n    dfs(root.right, sb.append(root.val).append(\"->\"), ans);\n    sb.setLength(length);\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  vector<string> binaryTreePaths(TreeNode* root) {\n    vector<string> ans;\n    dfs(root, {}, ans);\n    return ans;\n  }\n\n private:\n  void dfs(TreeNode* root, vector<string>&& path, vector<string>& ans) {\n    if (root == nullptr)\n      return;\n    if (root->left == nullptr && root->right == nullptr) {\n      ans.push_back(join(path) + to_string(root->val));\n      return;\n    }\n\n    path.push_back(to_string(root->val) + \"->\");\n    dfs(root->left, move(path), ans);\n    dfs(root->right, move(path), ans);\n    path.pop_back();\n  }\n\n  string join(const vector<string>& path) {\n    string joined;\n    for (const string& s : path)\n      joined += s;\n    return joined;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "path-sum-ii",
+    "smallest-string-starting-from-leaf",
+    "step-by-step-directions-from-a-binary-tree-node-to-another"
+  ],
+  "hasPythonJudge": false
+}

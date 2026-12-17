@@ -1,0 +1,69 @@
+{
+  "id": 0,
+  "slug": "shuffle-an-array",
+  "title": "Shuffle an Array",
+  "difficulty": "Medium",
+  "pattern": "math-geometry",
+  "topics": [
+    "Array",
+    "Math",
+    "Design",
+    "Randomized"
+  ],
+  "statementMd": "Given an integer array `nums`, design an algorithm to randomly shuffle the array. All permutations of the array should be **equally likely** as a result of the shuffling.\n\nImplement the `Solution` class:\n\n- `Solution(int[] nums)` Initializes the object with the integer array `nums`.\n\n- `int[] reset()` Resets the array to its original configuration and returns it.\n\n- `int[] shuffle()` Returns a random shuffling of the array.\n\n \n\n**Example 1:**\n\n```\n\n**Input**\n[\"Solution\", \"shuffle\", \"reset\", \"shuffle\"]\n[[[1, 2, 3]], [], [], []]\n**Output**\n[null, [3, 1, 2], [1, 2, 3], [1, 3, 2]]\n\n**Explanation**\nSolution solution = new Solution([1, 2, 3]);\nsolution.shuffle();    // Shuffle the array [1,2,3] and return its result.\n                       // Any permutation of [1,2,3] must be equally likely to be returned.\n                       // Example: return [3, 1, 2]\nsolution.reset();      // Resets the array back to its original configuration [1,2,3]. Return [1, 2, 3]\nsolution.shuffle();    // Returns the random shuffling of array [1,2,3]. Example: return [1, 3, 2]\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= nums.length <= 50`\n\n- `-106 <= nums[i] <= 106`\n\n- All the elements of `nums` are **unique**.\n\n- At most `104` calls **in total** will be made to `reset` and `shuffle`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "The solution expects that we always use the original array to shuffle() else some of the test cases fail. (Credits; @snehasingh31)"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a math geometry to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def __init__(self, nums: List[int]):\n    self.nums = nums\n\n  def reset(self) -> List[int]:\n    \"\"\"\n    Resets the array to its original configuration and return it.\n    \"\"\"\n    return self.nums\n\n  def shuffle(self) -> List[int]:\n    \"\"\"\n    Returns a random shuffling of the array.\n    \"\"\"\n    A = self.nums.copy()\n    for i in range(len(A) - 1, 0, -1):\n      j = randint(0, i)\n      A[i], A[j] = A[j], A[i]\n    return A",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public Solution(int[] nums) {\n    this.nums = nums;\n  }\n\n  /** Resets the array to its original configuration and return it. */\n  public int[] reset() {\n    return nums;\n  }\n\n  /** Returns a random shuffling of the array. */\n  public int[] shuffle() {\n    int[] A = nums.clone();\n    for (int i = A.length - 1; i > 0; --i) {\n      final int j = rand.nextInt(i + 1);\n      swap(A, i, j);\n    }\n    return A;\n  }\n\n  private int[] nums;\n  private Random rand = new Random();\n\n  private void swap(int[] A, int i, int j) {\n    final int temp = A[i];\n    A[i] = A[j];\n    A[j] = temp;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  Solution(vector<int>& nums) : nums(move(nums)) {}\n\n  /** Resets the array to its original configuration and return it. */\n  vector<int> reset() {\n    return nums;\n  }\n\n  /** Returns a random shuffling of the array. */\n  vector<int> shuffle() {\n    vector<int> A(nums);\n    for (int i = A.size() - 1; i > 0; --i) {\n      const int j = rand() % (i + 1);\n      swap(A[i], A[j]);\n    }\n    return A;\n  }\n\n private:\n  vector<int> nums;\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,42 @@
+{
+  "id": 0,
+  "slug": "the-k-th-lexicographical-string-of-all-happy-strings-of-length-n",
+  "title": "The k-th Lexicographical String of All Happy Strings of Length n",
+  "difficulty": "Medium",
+  "pattern": "backtracking",
+  "topics": [
+    "String",
+    "Backtracking"
+  ],
+  "statementMd": "A **happy string** is a string that:\n\n- consists only of letters of the set `['a', 'b', 'c']`.\n\n- `s[i] != s[i + 1]` for all values of `i` from `1` to `s.length - 1` (string is 1-indexed).\n\nFor example, strings **\"abc\", \"ac\", \"b\"** and **\"abcbabcbcb\"** are all happy strings and strings **\"aa\", \"baa\"** and **\"ababbc\"** are not happy strings.\n\nGiven two integers `n` and `k`, consider a list of all happy strings of length `n` sorted in lexicographical order.\n\nReturn *the kth string* of this list or return an **empty string** if there are less than `k` happy strings of length `n`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** n = 1, k = 3\n**Output:** \"c\"\n**Explanation:** The list [\"a\", \"b\", \"c\"] contains all happy strings of length 1. The third string is \"c\".\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** n = 1, k = 4\n**Output:** \"\"\n**Explanation:** There are only 3 happy strings of length 1.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** n = 3, k = 9\n**Output:** \"cab\"\n**Explanation:** There are 12 different happy string of length 3 [\"aba\", \"abc\", \"aca\", \"acb\", \"bab\", \"bac\", \"bca\", \"bcb\", \"cab\", \"cac\", \"cba\", \"cbc\"]. You will find the 9th string = \"cab\"\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= n <= 10`\n\n- `1 <= k <= 100`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Generate recursively all the happy strings of length n."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Sort them in lexicographical order and return the kth string if it exists."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

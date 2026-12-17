@@ -1,0 +1,43 @@
+{
+  "id": 0,
+  "slug": "check-balanced-string",
+  "title": "Check Balanced String",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "String"
+  ],
+  "statementMd": "You are given a string `num` consisting of only digits. A string of digits is called **balanced **if the sum of the digits at even indices is equal to the sum of digits at odd indices.\n\nReturn `true` if `num` is **balanced**, otherwise return `false`.\n\n \n\n**Example 1:**\n\n**Input:** num = \"1234\"\n\n**Output:** false\n\n**Explanation:**\n\n- The sum of digits at even indices is `1 + 3 == 4`, and the sum of digits at odd indices is `2 + 4 == 6`.\n\n- Since 4 is not equal to 6, `num` is not balanced.\n\n**Example 2:**\n\n**Input:** num = \"24123\"\n\n**Output:** true\n\n**Explanation:**\n\n- The sum of digits at even indices is `2 + 1 + 3 == 6`, and the sum of digits at odd indices is `4 + 2 == 6`.\n\n- Since both are equal the `num` is balanced.\n\n \n\n**Constraints:**\n\n- `2 <= num.length <= 100`\n\n- `num` consists of digits only",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "balanced-binary-tree"
+  ],
+  "hasPythonJudge": false
+}

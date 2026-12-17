@@ -1,0 +1,43 @@
+{
+  "id": 0,
+  "slug": "design-a-leaderboard",
+  "title": "Design A Leaderboard",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Hash Table",
+    "Design",
+    "Sorting"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "What data structure can we use to keep the players' data?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Keep a map (dictionary) of player scores."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "For each top(K) function call, find the maximum K scores and add them."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

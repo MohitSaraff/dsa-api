@@ -1,0 +1,45 @@
+{
+  "id": 1145,
+  "slug": "select-cells-in-grid-with-maximum-score",
+  "title": "Select Cells in Grid With Maximum Score",
+  "difficulty": "Hard",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Dynamic Programming",
+    "Bit Manipulation",
+    "Matrix",
+    "Bitmask"
+  ],
+  "statementMd": "You are given a 2D matrix `grid` consisting of positive integers.\n\nYou have to select *one or more* cells from the matrix such that the following conditions are satisfied:\n\n- No two selected cells are in the **same** row of the matrix.\n\n- The values in the set of selected cells are **unique**.\n\nYour score will be the **sum** of the values of the selected cells.\n\nReturn the **maximum** score you can achieve.\n\n \n\n**Example 1:**\n\n**Input:** grid = [[1,2,3],[4,3,2],[1,1,1]]\n\n**Output:** 8\n\n**Explanation:**\n\nWe can select the cells with values 1, 3, and 4 that are colored above.\n\n**Example 2:**\n\n**Input:** grid = [[8,7,6],[8,3,2]]\n\n**Output:** 15\n\n**Explanation:**\n\nWe can select the cells with values 7 and 8 that are colored above.\n\n \n\n**Constraints:**\n\n- `1 <= grid.length, grid[i].length <= 10`\n\n- `1 <= grid[i][j] <= 100`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Sort all the cells in the grid by their values and keep track of their original positions."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Try dynamic programming with the following states: the current cell that we might select and a bitmask representing all the rows from which we have already selected a cell so far."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

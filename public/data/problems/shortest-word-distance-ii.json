@@ -1,0 +1,74 @@
+{
+  "id": 0,
+  "slug": "shortest-word-distance-ii",
+  "title": "Shortest Word Distance II",
+  "difficulty": "Medium",
+  "pattern": "two-pointers",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "Two Pointers",
+    "String",
+    "Design"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a two pointers to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass WordDistance:\n  def __init__(self, wordsDict: List[str]):\n    self.wordToIndices = defaultdict(list)\n    for i, word in enumerate(wordsDict):\n      self.wordToIndices[word].append(i)\n\n  def shortest(self, word1: str, word2: str) -> int:\n    indices1 = self.wordToIndices[word1]\n    indices2 = self.wordToIndices[word2]\n    ans = math.inf\n\n    i = 0\n    j = 0\n    while i < len(indices1) and j < len(indices2):\n      ans = min(ans, abs(indices1[i] - indices2[j]))\n      if indices1[i] < indices2[j]:\n        i += 1\n      else:\n        j += 1\n\n    return ans",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class WordDistance {\n  public WordDistance(String[] words) {\n    for (int i = 0; i < words.length; ++i) {\n      wordToIndices.putIfAbsent(words[i], new ArrayList<>());\n      wordToIndices.get(words[i]).add(i);\n    }\n  }\n\n  public int shortest(String word1, String word2) {\n    List<Integer> indices1 = wordToIndices.get(word1);\n    List<Integer> indices2 = wordToIndices.get(word2);\n    int ans = Integer.MAX_VALUE;\n\n    for (int i = 0, j = 0; i < indices1.size() && j < indices2.size();) {\n      ans = Math.min(ans, Math.abs(indices1.get(i) - indices2.get(j)));\n      if (indices1.get(i) < indices2.get(j))\n        ++i;\n      else\n        ++j;\n    }\n\n    return ans;\n  }\n\n  private Map<String, List<Integer>> wordToIndices = new HashMap<>();\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class WordDistance {\n public:\n  WordDistance(vector<string>& words) {\n    for (int i = 0; i < words.size(); ++i)\n      wordToIndices[words[i]].push_back(i);\n  }\n\n  int shortest(string word1, string word2) {\n    const vector<int> indices1 = wordToIndices[word1];\n    const vector<int> indices2 = wordToIndices[word2];\n    int ans = INT_MAX;\n\n    for (int i = 0, j = 0; i < indices1.size() && j < indices2.size();) {\n      ans = min(ans, abs(indices1[i] - indices2[j]));\n      if (indices1[i] < indices2[j])\n        ++i;\n      else\n        ++j;\n    }\n\n    return ans;\n  }\n\n private:\n  unordered_map<string, vector<int>> wordToIndices;\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "merge-two-sorted-lists",
+    "shortest-word-distance",
+    "shortest-word-distance-iii"
+  ],
+  "hasPythonJudge": false
+}

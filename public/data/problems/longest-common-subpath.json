@@ -1,0 +1,48 @@
+{
+  "id": 0,
+  "slug": "longest-common-subpath",
+  "title": "Longest Common Subpath",
+  "difficulty": "Hard",
+  "pattern": "binary-search",
+  "topics": [
+    "Array",
+    "Binary Search",
+    "Rolling Hash",
+    "Suffix Array",
+    "Hash Function"
+  ],
+  "statementMd": "There is a country of `n` cities numbered from `0` to `n - 1`. In this country, there is a road connecting **every pair** of cities.\n\nThere are `m` friends numbered from `0` to `m - 1` who are traveling through the country. Each one of them will take a path consisting of some cities. Each path is represented by an integer array that contains the visited cities in order. The path may contain a city **more than once**, but the same city will not be listed consecutively.\n\nGiven an integer `n` and a 2D integer array `paths` where `paths[i]` is an integer array representing the path of the `ith` friend, return *the length of the **longest common subpath** that is shared by **every** friend's path, or *`0`* if there is no common subpath at all*.\n\nA **subpath** of a path is a contiguous sequence of cities within that path.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** n = 5, paths = [[0,1,2,3,4],\n                       [2,3,4],\n                       [4,0,1,2,3]]\n**Output:** 2\n**Explanation:** The longest common subpath is [2,3].\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** n = 3, paths = [[0],[1],[2]]\n**Output:** 0\n**Explanation:** There is no common subpath shared by the three paths.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** n = 5, paths = [[0,1,2,3,4],\n                       [4,3,2,1,0]]\n**Output:** 1\n**Explanation:** The possible longest common subpaths are [0], [1], [2], [3], and [4]. All have a length of 1.\n```\n\n \n\n**Constraints:**\n\n- `1 <= n <= 105`\n\n- `m == paths.length`\n\n- `2 <= m <= 105`\n\n- `sum(paths[i].length) <= 105`\n\n- `0 <= paths[i][j] < n`\n\n- The same city is not listed multiple times consecutively in `paths[i]`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "If there is a common path with length x, there is for sure a common path of length y where y < x."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "We can use binary search over the answer with the range [0, min(path[i].length)]."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Using binary search, we want to verify if we have a common path of length m. We can achieve this using hashing."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "reconstruct-itinerary",
+    "maximum-length-of-repeated-subarray"
+  ],
+  "hasPythonJudge": false
+}

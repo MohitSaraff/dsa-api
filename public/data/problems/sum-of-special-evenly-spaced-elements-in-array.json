@@ -1,0 +1,42 @@
+{
+  "id": 904,
+  "slug": "sum-of-special-evenly-spaced-elements-in-array",
+  "title": "Sum Of Special Evenly-Spaced Elements In Array",
+  "difficulty": "Hard",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Dynamic Programming"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Think if y cannot be small. You can solve a query in O(n/y), so if y is large enough, it won't be a problem."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "If y is small, like less than B, you can preprocess the answers for all such ys in O(n * B), then answer each such query in O(1)."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "As you might have already guessed, the optimal value for B is ~sqrt(n)."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,45 @@
+{
+  "id": 0,
+  "slug": "split-a-string-in-balanced-strings",
+  "title": "Split a String in Balanced Strings",
+  "difficulty": "Easy",
+  "pattern": "greedy",
+  "topics": [
+    "String",
+    "Greedy",
+    "Counting"
+  ],
+  "statementMd": "**Balanced** strings are those that have an equal quantity of `'L'` and `'R'` characters.\n\nGiven a **balanced** string `s`, split it into some number of substrings such that:\n\n- Each substring is balanced.\n\nReturn *the **maximum** number of balanced strings you can obtain.*\n\n \n\n**Example 1:**\n\n```\n\n**Input:** s = \"RLRRLLRLRL\"\n**Output:** 4\n**Explanation:** s can be split into \"RL\", \"RRLL\", \"RL\", \"RL\", each substring contains same number of 'L' and 'R'.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** s = \"RLRRRLLRLL\"\n**Output:** 2\n**Explanation:** s can be split into \"RL\", \"RRRLLRLL\", each substring contains same number of 'L' and 'R'.\nNote that s cannot be split into \"RL\", \"RR\", \"RL\", \"LR\", \"LL\", because the 2nd and 5th substrings are not balanced.\n```\n\n**Example 3:**\n\n```\n\n**Input:** s = \"LLLLRRRR\"\n**Output:** 1\n**Explanation:** s can be split into \"LLLLRRRR\".\n\n```\n\n \n\n**Constraints:**\n\n- `2 <= s.length <= 1000`\n\n- `s[i]` is either `'L'` or `'R'`.\n\n- `s` is a **balanced** string.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Loop from left to right maintaining a balance variable when it gets an L increase it by one otherwise decrease it by one."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Whenever the balance variable reaches zero then we increase the answer by one."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "split-strings-by-separator"
+  ],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,46 @@
+{
+  "id": 1021,
+  "slug": "count-palindromic-subsequences",
+  "title": "Count Palindromic Subsequences",
+  "difficulty": "Hard",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "String",
+    "Dynamic Programming"
+  ],
+  "statementMd": "Given a string of digits `s`, return *the number of **palindromic subsequences** of* `s`* having length *`5`. Since the answer may be very large, return it **modulo** `109 + 7`.\n\n**Note:**\n\n- A string is **palindromic** if it reads the same forward and backward.\n\n- A **subsequence** is a string that can be derived from another string by deleting some or no characters without changing the order of the remaining characters.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** s = \"103301\"\n**Output:** 2\n**Explanation:**\nThere are 6 possible subsequences of length 5: \"10330\",\"10331\",\"10301\",\"10301\",\"13301\",\"03301\".\nTwo of them (both equal to \"10301\") are palindromic.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** s = \"0000000\"\n**Output:** 21\n**Explanation:** All 21 subsequences are \"00000\", which is palindromic.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** s = \"9999900000\"\n**Output:** 2\n**Explanation:** The only two palindromic subsequences are \"99999\" and \"00000\".\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= s.length <= 104`\n\n- `s` consists of digits.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "There are 100 possibilities for the first two characters of the palindrome."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Iterate over all characters, letting the current character be the center of the palindrome."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "arithmetic-slices-ii-subsequence",
+    "count-different-palindromic-subsequences",
+    "unique-length-3-palindromic-subsequences"
+  ],
+  "hasPythonJudge": false
+}

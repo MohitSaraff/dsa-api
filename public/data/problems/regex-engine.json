@@ -1,0 +1,194 @@
+{
+  "id": 378,
+  "slug": "regex-engine",
+  "title": "Regex Engine",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "dataset",
+    "strings"
+  ],
+  "statementMd": "Implement a simplified regular expression matching engine with support for '.' (matches any single character) and '*' (matches zero or more occurrences of the preceding character). The function should return 1 if the text matches the pattern, and 0 otherwise. The matching should cover the entire text (not partial matches).",
+  "constraintsMd": "- It is guaranteed for each appearance of the character '*', there will be a previous valid character to match.\n- pattern contains only lowercase English letters, '.' or '*'.\n- text contains only lowercase English letters.\n- 1 <= pattern.length <= 30\n- 1 <= text.length <= 20",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, text: str, pattern: str) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"text\":\"a\",\"pattern\":\"a\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"text\":\"ab\",\"pattern\":\".\"}",
+      "expectedStdout": "0"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"text\":\"aaa\",\"pattern\":\"a*\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"text\":\"ab\",\"pattern\":\"a*\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"text\":\"aa\",\"pattern\":\"a\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"text\":\"ba\",\"pattern\":\".*\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"text\":\"aab\",\"pattern\":\"c*a*b\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"text\":\"mississippi\",\"pattern\":\"mis*is*p*.\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"text\":\"abc\",\"pattern\":\"a.c\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"text\":\"abcd\",\"pattern\":\"a*b*c*d*\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"text\":\"a\",\"pattern\":\"a*\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"text\":\"aaa\",\"pattern\":\"a.*\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"text\":\"bb\",\"pattern\":\"b*\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"text\":\"hello\",\"pattern\":\"h.*o\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"text\":\"xyz\",\"pattern\":\".\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"text\":\"abcdef\",\"pattern\":\".*f\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 16,
+      "stdin": "{\"text\":\"abcdef\",\"pattern\":\"a*b*c*d*e*f*\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"text\":\"a\",\"pattern\":\".\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 18,
+      "stdin": "{\"text\":\"abab\",\"pattern\":\"ab*\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 19,
+      "stdin": "{\"text\":\"abcdabcd\",\"pattern\":\"(a*b*c*d)*\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 20,
+      "stdin": "{\"text\":\"xyz\",\"pattern\":\"x*y*z*\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"text\":\"hello\",\"pattern\":\"h*l*o\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 22,
+      "stdin": "{\"text\":\"aaaab\",\"pattern\":\"a*b\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 23,
+      "stdin": "{\"text\":\"ababab\",\"pattern\":\"(ab)*\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 24,
+      "stdin": "{\"text\":\"a\",\"pattern\":\"b*\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 25,
+      "stdin": "{\"text\":\"aaa\",\"pattern\":\"a*a\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 26,
+      "stdin": "{\"text\":\"xyz\",\"pattern\":\".*z\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 27,
+      "stdin": "{\"text\":\"abcdefg\",\"pattern\":\"a*b*c*d*e*f*g*\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 28,
+      "stdin": "{\"text\":\"abababab\",\"pattern\":\"ab*ab*ab*ab*\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 29,
+      "stdin": "{\"text\":\"abcd\",\"pattern\":\"a.*d\"}",
+      "expectedStdout": "1"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

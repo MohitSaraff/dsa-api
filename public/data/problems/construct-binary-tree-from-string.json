@@ -1,0 +1,72 @@
+{
+  "id": 0,
+  "slug": "construct-binary-tree-from-string",
+  "title": "Construct Binary Tree from String",
+  "difficulty": "Medium",
+  "pattern": "stack",
+  "topics": [
+    "String",
+    "Stack",
+    "Tree",
+    "Depth-First Search",
+    "Binary Tree"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a stack to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution {\n public:\n  TreeNode* str2tree(string s) {\n    if (s.empty())\n      return nullptr;\n\n    stack<TreeNode*> stack;\n\n    for (int l = 0, r = 0; r < s.length(); l = ++r)\n      if (s[r] == ')') {\n        stack.pop();\n      } else if (isdigit(s[r]) || s[r] == '-') {\n        while (r + 1 < s.length() && isdigit(s[r + 1]))\n          ++r;\n        const int val = stoi(s.substr(l, r - l + 1));\n        TreeNode* node = new TreeNode(val);\n        if (!stack.empty()) {\n          TreeNode* parent = stack.top();\n          if (parent->left)\n            parent->right = node;\n          else\n            parent->left = node;\n        }\n        stack.push(node);\n      }\n\n    return stack.top();\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public TreeNode str2tree(String s) {\n    if (s.isEmpty())\n      return null;\n    return helper(s);\n  }\n\n  private int i = 0;\n\n  private TreeNode helper(final String s) {\n    final int start = i; // Start index of val\n    if (s.charAt(i) == '-')\n      ++i;\n    while (i < s.length() && Character.isDigit(s.charAt(i)))\n      ++i;\n\n    final int val = Integer.parseInt(s.substring(start, i));\n    TreeNode root = new TreeNode(val);\n\n    // Left child\n    if (i < s.length() && s.charAt(i) == '(') {\n      ++i; // '('\n      root.left = helper(s);\n      ++i; // ')'\n    }\n\n    // Right child\n    if (i < s.length() && s.charAt(i) == '(') {\n      ++i; // '('\n      root.right = helper(s);\n      ++i; // ')'\n    }\n\n    return root;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  TreeNode* str2tree(string s) {\n    if (s.empty())\n      return nullptr;\n    int i = 0;\n    return str2tree(s, i);\n  }\n\n private:\n  TreeNode* str2tree(const string& s, int& i) {\n    const int start = i;  // Start index of val\n    if (s[i] == '-')\n      ++i;\n    while (i < s.length() && isdigit(s[i]))\n      ++i;\n\n    const int val = stoi(s.substr(start, i - start));\n    TreeNode* root = new TreeNode(val);\n\n    // Left child\n    if (i < s.length() && s[i] == '(') {\n      ++i;  // '('\n      root->left = str2tree(s, i);\n      ++i;  // ')'\n    }\n\n    // Right child\n    if (i < s.length() && s[i] == '(') {\n      ++i;  // '('\n      root->right = str2tree(s, i);\n      ++i;  // ')'\n    }\n\n    return root;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "construct-string-from-binary-tree"
+  ],
+  "hasPythonJudge": false
+}

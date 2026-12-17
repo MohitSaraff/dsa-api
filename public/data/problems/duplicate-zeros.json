@@ -1,0 +1,67 @@
+{
+  "id": 0,
+  "slug": "duplicate-zeros",
+  "title": "Duplicate Zeros",
+  "difficulty": "Easy",
+  "pattern": "two-pointers",
+  "topics": [
+    "Array",
+    "Two Pointers"
+  ],
+  "statementMd": "Given a fixed-length integer array `arr`, duplicate each occurrence of zero, shifting the remaining elements to the right.\n\n**Note** that elements beyond the length of the original array are not written. Do the above modifications to the input array in place and do not return anything.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** arr = [1,0,2,3,0,4,5,0]\n**Output:** [1,0,0,2,3,0,0,4]\n**Explanation:** After calling your function, the input array is modified to: [1,0,0,2,3,0,0,4]\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** arr = [1,2,3]\n**Output:** [1,2,3]\n**Explanation:** After calling your function, the input array is modified to: [1,2,3]\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= arr.length <= 104`\n\n- `0 <= arr[i] <= 9`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "This is a great introductory problem for understanding and working with the concept of in-place operations. The problem statement clearly states that we are to modify the array in-place. That does not mean we cannot use another array. We just don't have to return anything."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "A better way to solve this would be without using additional space. The only reason the problem statement allows you to make modifications in place is that it hints at avoiding any additional memory."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "The main problem with not using additional memory is that we might override elements due to the zero duplication requirement of the problem statement. How do we get around that?"
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def duplicateZeros(self, arr: List[int]) -> None:\n    zeros = arr.count(0)\n    i = len(arr) - 1\n    j = len(arr) + zeros - 1\n\n    while i < j:\n      if j < len(arr):\n        arr[j] = arr[i]\n      if arr[i] == 0:\n        j -= 1\n        if j < len(arr):\n          arr[j] = arr[i]\n      i -= 1\n      j -= 1",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public void duplicateZeros(int[] arr) {\n    int zeros = 0;\n\n    for (int a : arr)\n      if (a == 0)\n        ++zeros;\n\n    for (int i = arr.length - 1, j = arr.length + zeros - 1; i < j; --i, --j) {\n      if (j < arr.length)\n        arr[j] = arr[i];\n      if (arr[i] == 0)\n        if (--j < arr.length)\n          arr[j] = arr[i];\n    }\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  void duplicateZeros(vector<int>& arr) {\n    int zeros = count_if(begin(arr), end(arr), [](int a) { return a == 0; });\n\n    for (int i = arr.size() - 1, j = arr.size() + zeros - 1; i < j; --i, --j) {\n      if (j < arr.size())\n        arr[j] = arr[i];\n      if (arr[i] == 0)\n        if (--j < arr.size())\n          arr[j] = arr[i];\n    }\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

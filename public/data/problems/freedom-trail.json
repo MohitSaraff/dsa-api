@@ -1,0 +1,101 @@
+{
+  "id": 695,
+  "slug": "freedom-trail",
+  "title": "Freedom Trail",
+  "difficulty": "Hard",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "String",
+    "Dynamic Programming",
+    "Depth-First Search",
+    "Breadth-First Search"
+  ],
+  "statementMd": "In the video game Fallout 4, the quest **\"Road to Freedom\"** requires players to reach a metal dial called the **\"Freedom Trail Ring\"** and use the dial to spell a specific keyword to open the door.\n\nGiven a string `ring` that represents the code engraved on the outer ring and another string `key` that represents the keyword that needs to be spelled, return *the minimum number of steps to spell all the characters in the keyword*.\n\nInitially, the first character of the ring is aligned at the `\"12:00\"` direction. You should spell all the characters in `key` one by one by rotating `ring` clockwise or anticlockwise to make each character of the string key aligned at the `\"12:00\"` direction and then by pressing the center button.\n\nAt the stage of rotating the ring to spell the key character `key[i]`:\n\n- You can rotate the ring clockwise or anticlockwise by one place, which counts as **one step**. The final purpose of the rotation is to align one of `ring`'s characters at the `\"12:00\"` direction, where this character must equal `key[i]`.\n\n- If the character `key[i]` has been aligned at the `\"12:00\"` direction, press the center button to spell, which also counts as **one step**. After the pressing, you could begin to spell the next character in the key (next stage). Otherwise, you have finished all the spelling.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** ring = \"godding\", key = \"gd\"\n**Output:** 4\n**Explanation:**\nFor the first key character 'g', since it is already in place, we just need 1 step to spell this character.\nFor the second key character 'd', we need to rotate the ring \"godding\" anticlockwise by two steps to make it become \"ddinggo\".\nAlso, we need 1 more step for spelling.\nSo the final output is 4.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** ring = \"godding\", key = \"godding\"\n**Output:** 13\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= ring.length, key.length <= 100`\n\n- `ring` and `key` consist of only lower case English letters.\n\n- It is guaranteed that `key` could always be spelled by rotating `ring`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a dynamic programming to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n  def findRotateSteps(self, ring: str, key: str) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"graph\":{\"1\":[2,3],\"2\":[1,4],\"3\":[1,4],\"4\":[2,3]},\"start_node\":1}",
+      "expectedStdout": "[1,2,4,3]"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"graph\":{\"A\":[\"B\",\"C\"],\"B\":[\"A\",\"D\"],\"C\":[\"A\",\"D\"],\"D\":[\"B\",\"C\"]},\"start_node\":\"A\"}",
+      "expectedStdout": "[\"A\",\"B\",\"D\",\"C\"]"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"graph\":{\"0\":[]},\"start_node\":0}",
+      "expectedStdout": "[0]"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"graph\":{\"1\":[2],\"2\":[1,3],\"3\":[2]},\"start_node\":1}",
+      "expectedStdout": "[1,2,3]"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"graph\":{\"A\":[\"B\",\"C\"],\"B\":[\"A\"],\"C\":[\"A\"]},\"start_node\":\"A\"}",
+      "expectedStdout": "[\"A\",\"B\",\"C\"]"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"graph\":{},\"start_node\":null}",
+      "expectedStdout": "null"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def findRotateSteps(self, ring: str, key: str) -> int:\n    # Number of rotates of ring to match key[index:]\n    @functools.lru_cache(None)\n    def dfs(ring: str, index: int) -> int:\n      if index == len(key):\n        return 0\n\n      ans = math.inf\n\n      # For each ring[i] == key[index]\n      # We rotate the ring to match ring[i] w/ key[index]\n      # Then recursively match newRing w/ key[index + 1:]\n      for i, r in enumerate(ring):\n        if r == key[index]:\n          minRotates = min(i, len(ring) - i)\n          newRing = ring[i:] + ring[:i]\n          remainingRotates = dfs(newRing, index + 1)\n          ans = min(ans, minRotates + remainingRotates)\n\n      return ans\n\n    return dfs(ring, 0) + len(key)",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int findRotateSteps(String ring, String key) {\n    Map<String, Integer> memo = new HashMap<>();\n    return dfs(ring, key, 0, memo) + key.length();\n  }\n\n  // # of rotates of ring to match key[index:]\n  private int dfs(final String ring, final String key, int index, Map<String, Integer> memo) {\n    if (index == key.length())\n      return 0;\n    // Add the index to prevent duplicate\n    final String hashKey = ring + index;\n    if (memo.containsKey(hashKey))\n      return memo.get(hashKey);\n\n    int ans = Integer.MAX_VALUE;\n\n    // For each ring[i] == key[index]\n    // We rotate the ring to match ring[i] w/ key[index]\n    // Then recursively match newRing w/ key[index + 1:]\n    for (int i = 0; i < ring.length(); ++i)\n      if (ring.charAt(i) == key.charAt(index)) {\n        final int minRotates = Math.min(i, ring.length() - i);\n        final String newRing = ring.substring(i) + ring.substring(0, i);\n        final int remainingRotates = dfs(newRing, key, index + 1, memo);\n        ans = Math.min(ans, minRotates + remainingRotates);\n      }\n\n    memo.put(hashKey, ans);\n    return ans;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int findRotateSteps(string ring, string key) {\n    return dfs(ring, key, 0, {}) + key.length();\n  }\n\n private:\n  // # of rotates of ring to match key[index:]\n  int dfs(const string& ring, const string& key, int index,\n          unordered_map<string, int>&& memo) {\n    if (index == key.length())\n      return 0;\n    // Add the index to prevent duplicate\n    const string hashKey = ring + to_string(index);\n    if (memo.count(hashKey))\n      return memo[hashKey];\n\n    int ans = INT_MAX;\n\n    // For each ring[i] == key[index]\n    // We rotate the ring to match ring[i] w/ key[index]\n    // Then recursively match newRing w/ key[index + 1:]\n    for (size_t i = 0; i < ring.length(); ++i)\n      if (ring[i] == key[index]) {\n        const int minRotates = min(i, ring.length() - i);\n        const string& newRing = ring.substr(i) + ring.substr(0, i);\n        const int remainingRotates = dfs(newRing, key, index + 1, move(memo));\n        ans = min(ans, minRotates + remainingRotates);\n      }\n\n    return memo[hashKey] = ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

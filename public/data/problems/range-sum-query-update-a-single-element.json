@@ -1,0 +1,194 @@
+{
+  "id": 95,
+  "slug": "range-sum-query-update-a-single-element",
+  "title": "Range Sum Query - Update a Single Element",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "arrays",
+    "dataset"
+  ],
+  "statementMd": "Given an array of integers nums, implement a data structure that supports the following operations:\n\n1.  `update(index, val)`: Updates the element at index `index` to `val`.\n2.  `sumRange(left, right)`: Returns the sum of the elements in the range `[left, right]` inclusive.\n\nYou are required to use a Binary Indexed Tree (Fenwick Tree) to efficiently implement these operations. For this problem, you only need to implement the update operation and a helper function to calculate the prefix sum. Return 1 if the update was successful, otherwise return 0 (if index is out of bounds).",
+  "constraintsMd": "- -10^5 <= val <= 10^5\n- 0 <= index < nums.length\n- -10^5 <= nums[i] <= 10^5\n- 1 <= nums.length <= 10^4",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, val: int, nums: list, index: int) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"val\":100000,\"nums\":[1,2,3,4,5],\"index\":4}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"val\":-100000,\"nums\":[-1,-2,-3,-4,-5],\"index\":0}",
+      "expectedStdout": "1"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"val\":0,\"nums\":[0,0,0,0,0],\"index\":2}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"val\":10,\"nums\":[10,20,30,40,50],\"index\":1}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"val\":5,\"nums\":[1],\"index\":0}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"val\":-5,\"nums\":[5,4,3,2,1],\"index\":4}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"val\":10000,\"nums\":[10000,20000,30000,40000,50000],\"index\":3}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"val\":-10,\"nums\":[-10,-20,-30,-40,-50],\"index\":2}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"val\":50000,\"nums\":[-100000,-50000,0,50000,100000],\"index\":2}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"val\":-50000,\"nums\":[100000,50000,0,-50000,-100000],\"index\":1}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"val\":0,\"nums\":[1,2,3,4,5,6,7,8,9,10],\"index\":9}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"val\":100000,\"nums\":[-1,-2,-3,-4,-5,-6,-7,-8,-9,-10],\"index\":0}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"val\":-100000,\"nums\":[0,0,0,0,0,0,0,0,0,0],\"index\":5}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"val\":100,\"nums\":[10,20,30,40,50,60,70,80,90,100],\"index\":8}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"val\":-100,\"nums\":[100,90,80,70,60,50,40,30,20,10],\"index\":3}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"val\":50,\"nums\":[5,4,3,2,1,0,-1,-2,-3,-4],\"index\":6}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 16,
+      "stdin": "{\"val\":100,\"nums\":[1,2,3,4,5,6,7,8,9,10],\"index\":5}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"val\":-50,\"nums\":[-10,-20,-30,-40,-50],\"index\":2}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 18,
+      "stdin": "{\"val\":0,\"nums\":[0,0,0],\"index\":1}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 19,
+      "stdin": "{\"val\":20000,\"nums\":[10000,20000,30000],\"index\":1}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 20,
+      "stdin": "{\"val\":-10000,\"nums\":[50000,40000,30000,20000,10000],\"index\":3}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"val\":15000,\"nums\":[-50000,-40000,-30000,-20000,-10000],\"index\":4}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 22,
+      "stdin": "{\"val\":25000,\"nums\":[10000,20000,30000,40000,50000,60000,70000,80000,90000,100000],\"index\":9}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 23,
+      "stdin": "{\"val\":-25000,\"nums\":[10000,20000,30000,40000,50000],\"index\":0}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 24,
+      "stdin": "{\"val\":-1000,\"nums\":[-100,-200,-300,-400,-500],\"index\":3}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 25,
+      "stdin": "{\"val\":5000,\"nums\":[1,2,3,4,5,6,7,8,9,10],\"index\":7}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 26,
+      "stdin": "{\"val\":0,\"nums\":[-10,0,10,-20,20],\"index\":2}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 27,
+      "stdin": "{\"val\":10000,\"nums\":[1000,2000,3000,4000,5000,6000,7000,8000,9000],\"index\":8}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 28,
+      "stdin": "{\"val\":-5000,\"nums\":[5000,4000,3000,2000,1000,0,-1000,-2000,-3000,-4000],\"index\":5}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 29,
+      "stdin": "{\"val\":250,\"nums\":[10,20,30,40,50,60,70,80,90],\"index\":4}",
+      "expectedStdout": "1"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

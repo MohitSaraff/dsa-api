@@ -1,0 +1,70 @@
+{
+  "id": 0,
+  "slug": "uncommon-words-from-two-sentences",
+  "title": "Uncommon Words from Two Sentences",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Hash Table",
+    "String",
+    "Counting"
+  ],
+  "statementMd": "A **sentence** is a string of single-space separated words where each word consists only of lowercase letters.\n\nA word is **uncommon** if it appears exactly once in one of the sentences, and **does not appear** in the other sentence.\n\nGiven two **sentences** `s1` and `s2`, return *a list of all the **uncommon words***. You may return the answer in **any order**.\n\n \n\n**Example 1:**\n\n**Input:** s1 = \"this apple is sweet\", s2 = \"this apple is sour\"\n\n**Output:** [\"sweet\",\"sour\"]\n\n**Explanation:**\n\nThe word `\"sweet\"` appears only in `s1`, while the word `\"sour\"` appears only in `s2`.\n\n**Example 2:**\n\n**Input:** s1 = \"apple apple\", s2 = \"banana\"\n\n**Output:** [\"banana\"]\n\n \n\n**Constraints:**\n\n- `1 <= s1.length, s2.length <= 200`\n\n- `s1` and `s2` consist of lowercase English letters and spaces.\n\n- `s1` and `s2` do not have leading or trailing spaces.\n\n- All the words in `s1` and `s2` are separated by a single space.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def uncommonFromSentences(self, A: str, B: str) -> List[str]:\n    count = Counter((A + ' ' + B).split())\n    return [word for word, freq in count.items() if freq == 1]",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public String[] uncommonFromSentences(String A, String B) {\n    List<String> ans = new ArrayList<>();\n    Map<String, Integer> count = new HashMap<>();\n\n    for (final String word : (A + ' ' + B).split(\" \"))\n      count.put(word, count.getOrDefault(word, 0) + 1);\n\n    for (final String word : count.keySet())\n      if (count.get(word) == 1)\n        ans.add(word);\n\n    return ans.toArray(new String[0]);\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  vector<string> uncommonFromSentences(string A, string B) {\n    vector<string> ans;\n    unordered_map<string, int> count;\n    istringstream iss(A + ' ' + B);\n\n    while (iss >> A)\n      ++count[A];\n\n    for (const auto& [word, freq] : count)\n      if (freq == 1)\n        ans.push_back(word);\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "count-common-words-with-one-occurrence"
+  ],
+  "hasPythonJudge": false
+}

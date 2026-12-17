@@ -1,0 +1,43 @@
+{
+  "id": 0,
+  "slug": "kth-smallest-subarray-sum",
+  "title": "Kth Smallest Subarray Sum",
+  "difficulty": "Medium",
+  "pattern": "sliding-window",
+  "topics": [
+    "Array",
+    "Binary Search",
+    "Sliding Window"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "How can you compute the number of subarrays with a sum less than a given value?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Can we use binary search to help find the answer?"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

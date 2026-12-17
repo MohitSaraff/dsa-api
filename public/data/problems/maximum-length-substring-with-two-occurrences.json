@@ -1,0 +1,43 @@
+{
+  "id": 0,
+  "slug": "maximum-length-substring-with-two-occurrences",
+  "title": "Maximum Length Substring With Two Occurrences",
+  "difficulty": "Easy",
+  "pattern": "sliding-window",
+  "topics": [
+    "Hash Table",
+    "String",
+    "Sliding Window"
+  ],
+  "statementMd": "Given a string `s`, return the **maximum** length of a substring such that it contains *at most two occurrences* of each character.\n \n\n**Example 1:**\n\n**Input:** s = \"bcbbbcba\"\n\n**Output:** 4\n\n**Explanation:**\n\nThe following substring has a length of 4 and contains at most two occurrences of each character: `\"bcbbbcba\"`.\n\n**Example 2:**\n\n**Input:** s = \"aaaa\"\n\n**Output:** 2\n\n**Explanation:**\n\nThe following substring has a length of 2 and contains at most two occurrences of each character: `\"aaaa\"`.\n\n \n\n**Constraints:**\n\n- `2 <= s.length <= 100`\n\n- `s` consists only of lowercase English letters.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "We can try all substrings by brute-force since the constraints are very small."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a sliding window to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

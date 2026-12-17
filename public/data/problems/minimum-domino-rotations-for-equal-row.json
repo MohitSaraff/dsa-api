@@ -1,0 +1,59 @@
+{
+  "id": 0,
+  "slug": "minimum-domino-rotations-for-equal-row",
+  "title": "Minimum Domino Rotations For Equal Row",
+  "difficulty": "Medium",
+  "pattern": "greedy",
+  "topics": [
+    "Array",
+    "Greedy"
+  ],
+  "statementMd": "In a row of dominoes, `tops[i]` and `bottoms[i]` represent the top and bottom halves of the `ith` domino. (A domino is a tile with two numbers from 1 to 6 - one on each half of the tile.)\n\nWe may rotate the `ith` domino, so that `tops[i]` and `bottoms[i]` swap values.\n\nReturn the minimum number of rotations so that all the values in `tops` are the same, or all the values in `bottoms` are the same.\n\nIf it cannot be done, return `-1`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** tops = [2,1,2,4,2,2], bottoms = [5,2,6,2,3,2]\n**Output:** 2\n**Explanation:**\nThe first figure represents the dominoes as given by tops and bottoms: before we do any rotations.\nIf we rotate the second and fourth dominoes, we can make every value in the top row equal to 2, as indicated by the second figure.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** tops = [3,5,1,2,3], bottoms = [3,6,3,3,4]\n**Output:** -1\n**Explanation:**\nIn this case, it is not possible to rotate the dominoes to make one row of values equal.\n\n```\n\n \n\n**Constraints:**\n\n- `2 <= tops.length <= 2 * 104`\n\n- `bottoms.length == tops.length`\n\n- `1 <= tops[i], bottoms[i] <= 6`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a greedy to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution:\n  def minDominoRotations(self, A: List[int], B: List[int]) -> int:\n    for num in range(1, 7):\n      if all(num in pair for pair in zip(A, B)):\n        return len(A) - max(A.count(num), B.count(num))\n    return -1",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int minDominoRotations(vector<int>& A, vector<int>& B) {\n    const int n = A.size();\n    vector<int> countA(7);\n    vector<int> countB(7);\n    vector<int> countBoth(7);\n\n    for (int i = 0; i < n; ++i) {\n      ++countA[A[i]];\n      ++countB[B[i]];\n      if (A[i] == B[i])\n        ++countBoth[A[i]];\n    }\n\n    for (int i = 1; i <= 6; ++i)\n      if (countA[i] + countB[i] - countBoth[i] == n)\n        return n - max(countA[i], countB[i]);\n\n    return -1;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,76 @@
+{
+  "id": 0,
+  "slug": "number-of-provinces",
+  "title": "Number of Provinces",
+  "difficulty": "Medium",
+  "pattern": "graphs",
+  "topics": [
+    "Depth-First Search",
+    "Breadth-First Search",
+    "Union Find",
+    "Graph"
+  ],
+  "statementMd": "There are `n` cities. Some of them are connected, while some are not. If city `a` is connected directly with city `b`, and city `b` is connected directly with city `c`, then city `a` is connected indirectly with city `c`.\n\nA **province** is a group of directly or indirectly connected cities and no other cities outside of the group.\n\nYou are given an `n x n` matrix `isConnected` where `isConnected[i][j] = 1` if the `ith` city and the `jth` city are directly connected, and `isConnected[i][j] = 0` otherwise.\n\nReturn *the total number of **provinces***.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** isConnected = [[1,1,0],[1,1,0],[0,0,1]]\n**Output:** 2\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** isConnected = [[1,0,0],[0,1,0],[0,0,1]]\n**Output:** 3\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= n <= 200`\n\n- `n == isConnected.length`\n\n- `n == isConnected[i].length`\n\n- `isConnected[i][j]` is `1` or `0`.\n\n- `isConnected[i][i] == 1`\n\n- `isConnected[i][j] == isConnected[j][i]`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a graphs to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass UnionFind:\n  def __init__(self, n: int):\n    self.count = n\n    self.id = list(range(n))\n\n  def union(self, u: int, v: int) -> None:\n    i = self.find(u)\n    j = self.find(v)\n    if i == j:\n      return\n    self.id[i] = j\n    self.count -= 1\n\n  def find(self, u: int) -> int:\n    if self.id[u] != u:\n      self.id[u] = self.find(self.id[u])\n    return self.id[u]\n\n\nclass Solution:\n  def findCircleNum(self, M: List[List[int]]) -> int:\n    n = len(M)\n    uf = UnionFind(n)\n\n    for i in range(n):\n      for j in range(i, n):\n        if M[i][j] == 1:\n          uf.union(i, j)\n\n    return uf.count",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class UnionFind {\n  public UnionFind(int n) {\n    count = n;\n    id = new int[n];\n    for (int i = 0; i < n; ++i)\n      id[i] = i;\n  }\n\n  public void union(int u, int v) {\n    final int i = find(u);\n    final int j = find(v);\n    if (i == j)\n      return;\n    id[i] = j;\n    --count;\n  }\n\n  public int getCount() {\n    return count;\n  }\n\n  private int count;\n  private int[] id;\n\n  private int find(int u) {\n    return id[u] == u ? u : (id[u] = find(id[u]));\n  }\n}\n\nclass Solution {\n  public int findCircleNum(int[][] M) {\n    final int n = M.length;\n    UnionFind uf = new UnionFind(n);\n\n    for (int i = 0; i < n; ++i)\n      for (int j = i; j < n; ++j)\n        if (M[i][j] == 1)\n          uf.union(i, j);\n\n    return uf.getCount();\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class UnionFind {\n public:\n  UnionFind(int n) : count(n), id(n) {\n    iota(begin(id), end(id), 0);\n  }\n\n  void union_(int u, int v) {\n    const int i = find(u);\n    const int j = find(v);\n    if (i == j)\n      return;\n    id[i] = j;\n    --count;\n  }\n\n  int getCount() const {\n    return count;\n  }\n\n private:\n  int count;\n  vector<int> id;\n\n  int find(int u) {\n    return id[u] == u ? u : id[u] = find(id[u]);\n  }\n};\n\nclass Solution {\n public:\n  int findCircleNum(vector<vector<int>>& M) {\n    const int n = M.size();\n    UnionFind uf(n);\n\n    for (int i = 0; i < n; ++i)\n      for (int j = i; j < n; ++j)\n        if (M[i][j] == 1)\n          uf.union_(i, j);\n\n    return uf.getCount();\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "number-of-connected-components-in-an-undirected-graph",
+    "robot-return-to-origin",
+    "sentence-similarity",
+    "sentence-similarity-ii",
+    "the-earliest-moment-when-everyone-become-friends",
+    "detonate-the-maximum-bombs"
+  ],
+  "hasPythonJudge": false
+}

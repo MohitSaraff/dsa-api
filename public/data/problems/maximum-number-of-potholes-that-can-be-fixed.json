@@ -1,0 +1,43 @@
+{
+  "id": 0,
+  "slug": "maximum-number-of-potholes-that-can-be-fixed",
+  "title": "Maximum Number of Potholes That Can Be Fixed",
+  "difficulty": "Medium",
+  "pattern": "greedy",
+  "topics": [
+    "String",
+    "Greedy",
+    "Sorting"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Find all consecutive blocks of `’x’`."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Sort them by their length."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Try to fix the block from the largest one until you have enough budget."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

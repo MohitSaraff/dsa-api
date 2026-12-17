@@ -1,0 +1,43 @@
+{
+  "id": 0,
+  "slug": "maximize-the-minimum-game-score",
+  "title": "Maximize the Minimum Game Score",
+  "difficulty": "Hard",
+  "pattern": "binary-search",
+  "topics": [
+    "Array",
+    "Binary Search",
+    "Greedy"
+  ],
+  "statementMd": "You are given an array `points` of size `n` and an integer `m`. There is another array `gameScore` of size `n`, where `gameScore[i]` represents the score achieved at the `ith` game. Initially, `gameScore[i] == 0` for all `i`.\n\nYou start at index -1, which is outside the array (before the first position at index 0). You can make **at most** `m` moves. In each move, you can either:\n\n- Increase the index by 1 and add `points[i]` to `gameScore[i]`.\n\n- Decrease the index by 1 and add `points[i]` to `gameScore[i]`.\n\n**Note** that the index must always remain within the bounds of the array after the first move.\n\nReturn the **maximum possible minimum** value in `gameScore` after **at most** `m` moves.\n\n \n\n**Example 1:**\n\n**Input:** points = [2,4], m = 3\n\n**Output:** 4\n\n**Explanation:**\n\nInitially, index `i = -1` and `gameScore = [0, 0]`.\n\n\t\t\tMove\n\t\t\tIndex\n\t\t\tgameScore\n\n\t\t\tIncrease `i`\n\t\t\t0\n\t\t\t`[2, 0]`\n\n\t\t\tIncrease `i`\n\t\t\t1\n\t\t\t`[2, 4]`\n\n\t\t\tDecrease `i`\n\t\t\t0\n\t\t\t`[4, 4]`\n\nThe minimum value in `gameScore` is 4, and this is the maximum possible minimum among all configurations. Hence, 4 is the output.\n\n**Example 2:**\n\n**Input:** points = [1,2,3], m = 5\n\n**Output:** 2\n\n**Explanation:**\n\nInitially, index `i = -1` and `gameScore = [0, 0, 0]`.\n\n\t\t\tMove\n\t\t\tIndex\n\t\t\tgameScore\n\n\t\t\tIncrease `i`\n\t\t\t0\n\t\t\t`[1, 0, 0]`\n\n\t\t\tIncrease `i`\n\t\t\t1\n\t\t\t`[1, 2, 0]`\n\n\t\t\tDecrease `i`\n\t\t\t0\n\t\t\t`[2, 2, 0]`\n\n\t\t\tIncrease `i`\n\t\t\t1\n\t\t\t`[2, 4, 0]`\n\n\t\t\tIncrease `i`\n\t\t\t2\n\t\t\t`[2, 4, 3]`\n\nThe minimum value in `gameScore` is 2, and this is the maximum possible minimum among all configurations. Hence, 2 is the output.\n\n \n\n**Constraints:**\n\n- `2 <= n == points.length <= 5 * 104`\n\n- `1 <= points[i] <= 106`\n\n- `1 <= m <= 109`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Can we use binary search?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "What happens if you fix the game score as x?"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "We should go from i to (i + 1) back and forth, making the value for each index i (from left to right) no less than x."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

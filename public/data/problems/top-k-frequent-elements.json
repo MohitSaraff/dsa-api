@@ -1,0 +1,76 @@
+{
+  "id": 0,
+  "slug": "top-k-frequent-elements",
+  "title": "Top K Frequent Elements",
+  "difficulty": "Medium",
+  "pattern": "heap-priority-queue",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "Divide and Conquer",
+    "Sorting",
+    "Heap (Priority Queue)",
+    "Bucket Sort",
+    "Counting",
+    "Quickselect"
+  ],
+  "statementMd": "Given an integer array `nums` and an integer `k`, return *the* `k` *most frequent elements*. You may return the answer in **any order**.\n\n \n\n**Example 1:**\n\n```\n**Input:** nums = [1,1,1,2,2,3], k = 2\n**Output:** [1,2]\n\n```\n**Example 2:**\n\n```\n**Input:** nums = [1], k = 1\n**Output:** [1]\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= nums.length <= 105`\n\n- `-104 <= nums[i] <= 104`\n\n- `k` is in the range `[1, the number of unique elements in the array]`.\n\n- It is **guaranteed** that the answer is **unique**.\n\n \n\n**Follow up:** Your algorithm's time complexity must be better than `O(n log n)`, where n is the array's size.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a heap priority queue to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class T {\n  public int num;\n  public int freq;\n  public T(int num, int freq) {\n    this.num = num;\n    this.freq = freq;\n  }\n}\n\nclass Solution {\n  public int[] topKFrequent(int[] nums, int k) {\n    final int n = nums.length;\n    int[] ans = new int[k];\n    Map<Integer, Integer> count = new HashMap<>();\n    Queue<T> minHeap = new PriorityQueue<>((a, b) -> a.freq - b.freq);\n\n    for (final int num : nums)\n      count.merge(num, 1, Integer::sum);\n\n    for (Map.Entry<Integer, Integer> entry : count.entrySet()) {\n      final int num = entry.getKey();\n      final int freq = entry.getValue();\n      minHeap.offer(new T(num, freq));\n      if (minHeap.size() > k)\n        minHeap.poll();\n    }\n\n    for (int i = 0; i < k; ++i)\n      ans[i] = minHeap.poll().num;\n\n    return ans;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "struct T {\n  int num;\n  int freq;\n  T(int num, int freq) : num(num), freq(freq) {}\n};\n\nclass Solution {\n public:\n  vector<int> topKFrequent(vector<int>& nums, int k) {\n    const int n = nums.size();\n    vector<int> ans;\n    unordered_map<int, int> count;\n    auto compare = [](const T& a, const T& b) { return a.freq > b.freq; };\n    priority_queue<T, vector<T>, decltype(compare)> minHeap(compare);\n\n    for (const int num : nums)\n      ++count[num];\n\n    for (const auto& [num, freq] : count) {\n      minHeap.emplace(num, freq);\n      if (minHeap.size() > k)\n        minHeap.pop();\n    }\n\n    while (!minHeap.empty())\n      ans.push_back(minHeap.top().num), minHeap.pop();\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "word-frequency",
+    "kth-largest-element-in-an-array",
+    "sort-characters-by-frequency",
+    "split-array-into-consecutive-subsequences",
+    "top-k-frequent-words",
+    "k-closest-points-to-origin",
+    "sort-features-by-popularity",
+    "sender-with-largest-word-count",
+    "most-frequent-even-element",
+    "linked-list-frequency"
+  ],
+  "hasPythonJudge": false
+}

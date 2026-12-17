@@ -1,0 +1,73 @@
+{
+  "id": 0,
+  "slug": "palindrome-permutation",
+  "title": "Palindrome Permutation",
+  "difficulty": "Easy",
+  "pattern": "bit-manipulation",
+  "topics": [
+    "Hash Table",
+    "String",
+    "Bit Manipulation"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Consider the palindromes of odd vs even length. What difference do you notice?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Count the frequency of each character."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "If each character occurs even number of times, then it must be a palindrome. How about character which occurs odd number of times?"
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def canPermutePalindrome(self, s: str) -> bool:\n    seen = set()\n\n    for c in s:\n      if c in seen:\n        seen.remove(c)\n      else:\n        seen.add(c)\n\n    return len(seen) <= 1",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public boolean canPermutePalindrome(String s) {\n    Set<Character> seen = new HashSet<>();\n\n    for (final char c : s.toCharArray())\n      if (!seen.add(c))\n        seen.remove(c);\n\n    return seen.size() <= 1;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  bool canPermutePalindrome(string s) {\n    unordered_set<char> seen;\n\n    for (const char c : s)\n      if (!seen.insert(c).second)\n        seen.erase(c);\n\n    return seen.size() <= 1;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "longest-palindromic-substring",
+    "valid-anagram",
+    "palindrome-permutation-ii",
+    "longest-palindrome"
+  ],
+  "hasPythonJudge": false
+}

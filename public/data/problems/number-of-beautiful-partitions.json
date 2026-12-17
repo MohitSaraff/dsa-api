@@ -1,0 +1,45 @@
+{
+  "id": 1020,
+  "slug": "number-of-beautiful-partitions",
+  "title": "Number of Beautiful Partitions",
+  "difficulty": "Hard",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "String",
+    "Dynamic Programming"
+  ],
+  "statementMd": "You are given a string `s` that consists of the digits `'1'` to `'9'` and two integers `k` and `minLength`.\n\nA partition of `s` is called **beautiful** if:\n\n- `s` is partitioned into `k` non-intersecting substrings.\n\n- Each substring has a length of **at least** `minLength`.\n\n- Each substring starts with a **prime** digit and ends with a **non-prime** digit. Prime digits are `'2'`, `'3'`, `'5'`, and `'7'`, and the rest of the digits are non-prime.\n\nReturn* the number of **beautiful** partitions of *`s`. Since the answer may be very large, return it **modulo** `109 + 7`.\n\nA **substring** is a contiguous sequence of characters within a string.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** s = \"23542185131\", k = 3, minLength = 2\n**Output:** 3\n**Explanation:** There exists three ways to create a beautiful partition:\n\"2354 | 218 | 5131\"\n\"2354 | 21851 | 31\"\n\"2354218 | 51 | 31\"\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** s = \"23542185131\", k = 3, minLength = 3\n**Output:** 1\n**Explanation:** There exists one way to create a beautiful partition: \"2354 | 218 | 5131\".\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** s = \"3312958\", k = 3, minLength = 1\n**Output:** 1\n**Explanation:** There exists one way to create a beautiful partition: \"331 | 29 | 58\".\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= k, minLength <= s.length <= 1000`\n\n- `s` consists of the digits `'1'` to `'9'`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Try using a greedy approach where you take as many digits as possible from the left of the string for each partition."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "You can also use a dynamic programming approach, let an array dp where dp[i] is the solution of the problem for the prefix of the string ending at index i, the answer of the problem will be dp[n-1]. What are the transitions of this dp?"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "restore-the-array",
+    "number-of-ways-to-separate-numbers"
+  ],
+  "hasPythonJudge": false
+}

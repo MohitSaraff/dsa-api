@@ -1,0 +1,98 @@
+{
+  "id": 714,
+  "slug": "palindromic-substrings",
+  "title": "Palindromic Substrings",
+  "difficulty": "Medium",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Two Pointers",
+    "String",
+    "Dynamic Programming"
+  ],
+  "statementMd": "Given a string `s`, return *the number of **palindromic substrings** in it*.\n\nA string is a **palindrome** when it reads the same backward as forward.\n\nA **substring** is a contiguous sequence of characters within the string.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** s = \"abc\"\n**Output:** 3\n**Explanation:** Three palindromic strings: \"a\", \"b\", \"c\".\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** s = \"aaa\"\n**Output:** 6\n**Explanation:** Six palindromic strings: \"a\", \"a\", \"a\", \"aa\", \"aa\", \"aaa\".\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= s.length <= 1000`\n\n- `s` consists of lowercase English letters.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "How can we reuse a previously computed palindrome to compute a larger palindrome?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "If “aba” is a palindrome, is “xabax” a palindrome? Similarly is “xabay” a palindrome?"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Complexity based hint:\r\nIf we use brute force and check whether for every start and end position a substring is a palindrome we have O(n^2) start - end pairs and O(n) palindromic checks. Can we reduce the time for palindromic checks to O(1) by reusing some previous computation?"
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n  def countSubstrings(self, s: str) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"intervals\":[[0,1],[1,2],[2,3]]}",
+      "expectedStdout": "3"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"intervals\":[[0,2],[1,3],[4,5]]}",
+      "expectedStdout": "2"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"intervals\":[[1,5],[8,9],[8,9]]}",
+      "expectedStdout": "2"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"intervals\":[]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"intervals\":[[1,2],[2,3],[3,4],[4,5],[5,6]]}",
+      "expectedStdout": "5"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def countSubstrings(self, s: str) -> int:\n    def extendPalindromes(l: int, r: int) -> int:\n      count = 0\n\n      while l >= 0 and r < len(s) and s[l] == s[r]:\n        count += 1\n        l -= 1\n        r += 1\n\n      return count\n\n    ans = 0\n\n    for i in range(len(s)):\n      ans += extendPalindromes(i, i)\n      ans += extendPalindromes(i, i + 1)\n\n    return ans",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int countSubstrings(String s) {\n    int ans = 0;\n\n    for (int i = 0; i < s.length(); ++i) {\n      ans += extendPalindromes(s, i, i);\n      ans += extendPalindromes(s, i, i + 1);\n    }\n\n    return ans;\n  }\n\n  private int extendPalindromes(final String s, int l, int r) {\n    int count = 0;\n\n    while (l >= 0 && r < s.length() && s.charAt(l) == s.charAt(r)) {\n      ++count;\n      --l;\n      ++r;\n    }\n\n    return count;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int countSubstrings(string s) {\n    int ans = 0;\n\n    for (int i = 0; i < s.length(); ++i) {\n      ans += extendPalindromes(s, i, i);\n      ans += extendPalindromes(s, i, i + 1);\n    }\n\n    return ans;\n  }\n\n private:\n  int extendPalindromes(const string& s, int l, int r) {\n    int count = 0;\n\n    while (l >= 0 && r < s.length() && s[l] == s[r]) {\n      ++count;\n      --l;\n      ++r;\n    }\n\n    return count;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "longest-palindromic-substring",
+    "longest-palindromic-subsequence"
+  ],
+  "hasPythonJudge": false
+}

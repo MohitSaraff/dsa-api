@@ -1,0 +1,46 @@
+{
+  "id": 1057,
+  "slug": "ways-to-split-array-into-good-subarrays",
+  "title": "Ways to Split Array Into Good Subarrays",
+  "difficulty": "Medium",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Math",
+    "Dynamic Programming"
+  ],
+  "statementMd": "You are given a binary array `nums`.\n\nA subarray of an array is **good** if it contains **exactly** **one** element with the value `1`.\n\nReturn *an integer denoting the number of ways to split the array *`nums`* into **good** subarrays*. As the number may be too large, return it **modulo** `109 + 7`.\n\nA subarray is a contiguous **non-empty** sequence of elements within an array.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** nums = [0,1,0,0,1]\n**Output:** 3\n**Explanation:** There are 3 ways to split nums into good subarrays:\n- [0,1] [0,0,1]\n- [0,1,0] [0,1]\n- [0,1,0,0] [1]\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** nums = [0,1,0]\n**Output:** 1\n**Explanation:** There is 1 way to split nums into good subarrays:\n- [0,1,0]\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= nums.length <= 105`\n\n- `0 <= nums[i] <= 1`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "If the array consists of only 0s answer is 0."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "In the final split, exactly one separation point exists between two consecutive 1s."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "In how many ways can separation points be put?"
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "binary-subarrays-with-sum",
+    "count-number-of-nice-subarrays"
+  ],
+  "hasPythonJudge": false
+}

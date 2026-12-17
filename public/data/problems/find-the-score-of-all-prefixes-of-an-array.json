@@ -1,0 +1,44 @@
+{
+  "id": 0,
+  "slug": "find-the-score-of-all-prefixes-of-an-array",
+  "title": "Find the Score of All Prefixes of an Array",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Prefix Sum"
+  ],
+  "statementMd": "We define the **conversion array** `conver` of an array `arr` as follows:\n\n- `conver[i] = arr[i] + max(arr[0..i])` where `max(arr[0..i])` is the maximum value of `arr[j]` over `0 <= j <= i`.\n\nWe also define the **score** of an array `arr` as the sum of the values of the conversion array of `arr`.\n\nGiven a **0-indexed** integer array `nums` of length `n`, return *an array *`ans`* of length *`n`* where *`ans[i]`* is the score of the prefix* `nums[0..i]`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** nums = [2,3,7,5,10]\n**Output:** [4,10,24,36,56]\n**Explanation:**\nFor the prefix [2], the conversion array is [4] hence the score is 4\nFor the prefix [2, 3], the conversion array is [4, 6] hence the score is 10\nFor the prefix [2, 3, 7], the conversion array is [4, 6, 14] hence the score is 24\nFor the prefix [2, 3, 7, 5], the conversion array is [4, 6, 14, 12] hence the score is 36\nFor the prefix [2, 3, 7, 5, 10], the conversion array is [4, 6, 14, 12, 20] hence the score is 56\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** nums = [1,1,2,4,8,16]\n**Output:** [2,4,8,16,32,64]\n**Explanation:**\nFor the prefix [1], the conversion array is [2] hence the score is 2\nFor the prefix [1, 1], the conversion array is [2, 2] hence the score is 4\nFor the prefix [1, 1, 2], the conversion array is [2, 2, 4] hence the score is 8\nFor the prefix [1, 1, 2, 4], the conversion array is [2, 2, 4, 8] hence the score is 16\nFor the prefix [1, 1, 2, 4, 8], the conversion array is [2, 2, 4, 8, 16] hence the score is 32\nFor the prefix [1, 1, 2, 4, 8, 16], the conversion array is [2, 2, 4, 8, 16, 32] hence the score is 64\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= nums.length <= 105`\n\n- `1 <= nums[i] <= 109`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Keep track of the prefix maximum of the array"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Establish a relationship between ans[i] and ans[i-1]"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "for 0 < i < n, ans[i] = ans[i-1]+conver[i]. In other words, array ans is the prefix sum array of the conversion array"
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "most-beautiful-item-for-each-query"
+  ],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,194 @@
+{
+  "id": 482,
+  "slug": "valid-b-tree-node-children-count",
+  "title": "Valid B-Tree Node Children Count",
+  "difficulty": "Easy",
+  "pattern": "trees",
+  "topics": [
+    "dataset",
+    "trees"
+  ],
+  "statementMd": "In a B-Tree of order m, each internal node (except the root) must have between ceil(m/2) and m children.  Given an array of integers representing the number of children for each node in a tree and an integer 'order' representing the order of a B-Tree, determine if all nodes in the tree could be valid internal nodes of a B-Tree of that order based on their number of children. Return 1 if all nodes satisfy the condition, otherwise return 0.",
+  "constraintsMd": "- 2 ≤ order ≤ 10\n- 0 ≤ child_counts[i] ≤ 100\n- 1 ≤ child_counts.length ≤ 10^4",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a trees to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, order: int, child_counts: list) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"order\":2,\"child_counts\":[1,2]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"order\":10,\"child_counts\":[5,6,7,8,9,10]}",
+      "expectedStdout": "1"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"order\":3,\"child_counts\":[2,3,2,3]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"order\":5,\"child_counts\":[3,4,5,3,4]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"order\":8,\"child_counts\":[4,5,6,7,8]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"order\":9,\"child_counts\":[0,1,4,5,6,7,8,9]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"order\":7,\"child_counts\":[3,4,5,6,7,3,4]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"order\":6,\"child_counts\":[3,4,5,6,3,4,5]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"order\":2,\"child_counts\":[2,2,2,2]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"order\":10,\"child_counts\":[5,5,5,5,5,5,5,5,5,5]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"order\":3,\"child_counts\":[1,2,3,4]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"order\":5,\"child_counts\":[2,2,2,2,2]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"order\":8,\"child_counts\":[0,0,0,0,0]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"order\":9,\"child_counts\":[10,10,10,10,10]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"order\":7,\"child_counts\":[4,4,4,4,4,4,4]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"order\":6,\"child_counts\":[3,3,3,3,3,3,3,3]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 16,
+      "stdin": "{\"order\":4,\"child_counts\":[2,3,4,2]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"order\":8,\"child_counts\":[4,5,6,7,8,4,5,6]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 18,
+      "stdin": "{\"order\":5,\"child_counts\":[3,4,3,4,3]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 19,
+      "stdin": "{\"order\":9,\"child_counts\":[5,6,7,8,9,5,6,7,8]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 20,
+      "stdin": "{\"order\":10,\"child_counts\":[5,6,7,8,9,10,5,6,7,8]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"order\":2,\"child_counts\":[1,1,1,1]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 22,
+      "stdin": "{\"order\":6,\"child_counts\":[3,4,5,6,3,4,5,6,3,4]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 23,
+      "stdin": "{\"order\":7,\"child_counts\":[4,5,6,7,3,4,5,6,7,3]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 24,
+      "stdin": "{\"order\":4,\"child_counts\":[3,3,3,3]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 25,
+      "stdin": "{\"order\":8,\"child_counts\":[5,6,7,8,4]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 26,
+      "stdin": "{\"order\":9,\"child_counts\":[4,5,6,7,8,9,4,5]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 27,
+      "stdin": "{\"order\":6,\"child_counts\":[0,0,0,0]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 28,
+      "stdin": "{\"order\":5,\"child_counts\":[2,2,2,2,2,2]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 29,
+      "stdin": "{\"order\":3,\"child_counts\":[1,1,1,1,1]}",
+      "expectedStdout": "0"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

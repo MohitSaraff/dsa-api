@@ -1,0 +1,44 @@
+{
+  "id": 0,
+  "slug": "deepest-leaves-sum",
+  "title": "Deepest Leaves Sum",
+  "difficulty": "Medium",
+  "pattern": "trees",
+  "topics": [
+    "Tree",
+    "Depth-First Search",
+    "Breadth-First Search",
+    "Binary Tree"
+  ],
+  "statementMd": "Given the `root` of a binary tree, return *the sum of values of its deepest leaves*.\n \n\n**Example 1:**\n\n```\n\n**Input:** root = [1,2,3,4,5,null,6,7,null,null,null,null,8]\n**Output:** 15\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** root = [6,7,8,2,7,1,3,9,null,1,4,null,null,null,5]\n**Output:** 19\n\n```\n\n \n\n**Constraints:**\n\n- The number of nodes in the tree is in the range `[1, 104]`.\n\n- `1 <= Node.val <= 100`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Traverse the tree to find the max depth."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Traverse the tree again to compute the sum required."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

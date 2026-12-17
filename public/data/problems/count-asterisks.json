@@ -1,0 +1,41 @@
+{
+  "id": 0,
+  "slug": "count-asterisks",
+  "title": "Count Asterisks",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "String"
+  ],
+  "statementMd": "You are given a string `s`, where every **two** consecutive vertical bars `'|'` are grouped into a **pair**. In other words, the 1st and 2nd `'|'` make a pair, the 3rd and 4th `'|'` make a pair, and so forth.\n\nReturn *the number of *`'*'`* in *`s`*, **excluding** the *`'*'`* between each pair of *`'|'`.\n\n**Note** that each `'|'` will belong to **exactly** one pair.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** s = \"l|*e*et|c**o|*de|\"\n**Output:** 2\n**Explanation:** The considered characters are underlined: \"l|*e*et|c**o|*de|\".\nThe characters between the first and second '|' are excluded from the answer.\nAlso, the characters between the third and fourth '|' are excluded from the answer.\nThere are 2 asterisks considered. Therefore, we return 2.\n```\n\n**Example 2:**\n\n```\n\n**Input:** s = \"iamprogrammer\"\n**Output:** 0\n**Explanation:** In this example, there are no asterisks in s. Therefore, we return 0.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** s = \"yo|uar|e**|b|e***au|tifu|l\"\n**Output:** 5\n**Explanation:** The considered characters are underlined: \"yo|uar|e**|b|e***au|tifu|l\". There are 5 asterisks considered. Therefore, we return 5.\n```\n\n \n\n**Constraints:**\n\n- `1 <= s.length <= 1000`\n\n- `s` consists of lowercase English letters, vertical bars `'|'`, and asterisks `'*'`.\n\n- `s` contains an **even** number of vertical bars `'|'`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Iterate through each character, while maintaining whether we are currently between a pair of ‘|’ or not."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "If we are not in between a pair of ‘|’ and there is a ‘*’, increment the answer by 1."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

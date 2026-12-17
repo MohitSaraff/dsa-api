@@ -1,0 +1,101 @@
+{
+  "id": 639,
+  "slug": "house-robber-ii",
+  "title": "House Robber II",
+  "difficulty": "Medium",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Dynamic Programming"
+  ],
+  "statementMd": "You are a professional robber planning to rob houses along a street. Each house has a certain amount of money stashed. All houses at this place are **arranged in a circle.** That means the first house is the neighbor of the last one. Meanwhile, adjacent houses have a security system connected, and **it will automatically contact the police if two adjacent houses were broken into on the same night**.\n\nGiven an integer array `nums` representing the amount of money of each house, return *the maximum amount of money you can rob tonight **without alerting the police***.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** nums = [2,3,2]\n**Output:** 3\n**Explanation:** You cannot rob house 1 (money = 2) and then rob house 3 (money = 2), because they are adjacent houses.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** nums = [1,2,3,1]\n**Output:** 4\n**Explanation:** Rob house 1 (money = 1) and then rob house 3 (money = 3).\nTotal amount you can rob = 1 + 3 = 4.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** nums = [1,2,3]\n**Output:** 3\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= nums.length <= 100`\n\n- `0 <= nums[i] <= 1000`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Since House[1] and House[n] are adjacent, they cannot be robbed together. Therefore, the problem becomes to rob either House[1]-House[n-1] or House[2]-House[n], depending on which choice offers more money. Now the problem has degenerated to the House Robber, which is already been solved."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a dynamic programming to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n  def rob(self, nums: List[int]) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"head\":[1,2,3,4,5],\"n\":2}",
+      "expectedStdout": "4"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"head\":[1,2,3],\"n\":1}",
+      "expectedStdout": "3"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"head\":[],\"n\":1}",
+      "expectedStdout": "null"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"head\":[1],\"n\":2}",
+      "expectedStdout": "null"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"head\":[1,2,3,4,5],\"n\":5}",
+      "expectedStdout": "1"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def rob(self, nums: List[int]) -> int:\n    if not nums:\n      return 0\n    if len(nums) < 2:\n      return nums[0]\n\n    def rob(l: int, r: int) -> int:\n      dp1 = 0\n      dp2 = 0\n\n      for i in range(l, r + 1):\n        temp = dp1\n        dp1 = max(dp1, dp2 + nums[i])\n        dp2 = temp\n\n      return dp1\n\n    return max(rob(0, len(nums) - 2),\n               rob(1, len(nums) - 1))",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int rob(int[] nums) {\n    if (nums.length == 0)\n      return 0;\n    if (nums.length == 1)\n      return nums[0];\n    return Math.max(rob(nums, 0, nums.length - 2), rob(nums, 1, nums.length - 1));\n  }\n\n  private int rob(int[] nums, int l, int r) {\n    int prev1 = 0; // dp[i - 1]\n    int prev2 = 0; // dp[i - 2]\n\n    for (int i = l; i <= r; ++i) {\n      final int dp = Math.max(prev1, prev2 + nums[i]);\n      prev2 = prev1;\n      prev1 = dp;\n    }\n\n    return prev1;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int rob(vector<int>& nums) {\n    if (nums.empty())\n      return 0;\n    if (nums.size() == 1)\n      return nums[0];\n\n    auto rob = [&](int l, int r) {\n      int prev1 = 0;  // dp[i - 1]\n      int prev2 = 0;  // dp[i - 2]\n\n      for (int i = l; i <= r; ++i) {\n        const int dp = max(prev1, prev2 + nums[i]);\n        prev2 = prev1;\n        prev1 = dp;\n      }\n\n      return prev1;\n    };\n\n    return max(rob(0, nums.size() - 2), rob(1, nums.size() - 1));\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "house-robber",
+    "paint-house",
+    "paint-fence",
+    "house-robber-iii",
+    "non-negative-integers-without-consecutive-ones",
+    "coin-path"
+  ],
+  "hasPythonJudge": false
+}

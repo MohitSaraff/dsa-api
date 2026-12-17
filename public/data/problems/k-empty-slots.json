@@ -1,0 +1,73 @@
+{
+  "id": 0,
+  "slug": "k-empty-slots",
+  "title": "K Empty Slots",
+  "difficulty": "Hard",
+  "pattern": "sliding-window",
+  "topics": [
+    "Array",
+    "Binary Indexed Tree",
+    "Segment Tree",
+    "Queue",
+    "Sliding Window",
+    "Heap (Priority Queue)",
+    "Ordered Set",
+    "Monotonic Queue"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a sliding window to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def kEmptySlots(self, bulbs: List[int], k: int) -> int:\n    n = len(bulbs)\n    ans = math.inf\n    # day[i] := the day when bulbs[i] is turned on\n    day = [0] * n\n\n    for i, bulb in enumerate(bulbs):\n      day[bulb - 1] = i + 1\n\n    # Find a subarray of day[l..r], where its length is k + 2\n    # For all that l < i < r, day[i] > max(day[l], day[r])\n    l = 0\n    r = l + k + 1\n    i = 1\n    while r < n:\n      if i == r:\n        ans = min(ans, max(day[l], day[r]))\n        l = i\n        r = i + k + 1\n      elif day[i] < max(day[l], day[r]):\n        l = i\n        r = i + k + 1\n      i += 1\n\n    return -1 if ans == math.inf else ans",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int kEmptySlots(int[] bulbs, int k) {\n    final int n = bulbs.length;\n    int ans = Integer.MAX_VALUE;\n    // day[i] := the day when bulbs[i] is turned on\n    int[] day = new int[n];\n\n    for (int i = 0; i < n; ++i)\n      day[bulbs[i] - 1] = i + 1;\n\n    // Find a subarray of day[l..r], where its length is k + 2\n    // For all that l < i < r, day[i] > max(day[l], day[r])\n    int l = 0;\n    int r = l + k + 1;\n    for (int i = 1; r < n; ++i)\n      if (i == r) {\n        ans = Math.min(ans, Math.max(day[l], day[r]));\n        l = i;\n        r = i + k + 1;\n      } else if (day[i] < Math.max(day[l], day[r])) {\n        l = i;\n        r = i + k + 1;\n      }\n\n    return ans == Integer.MAX_VALUE ? -1 : ans;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int kEmptySlots(vector<int>& bulbs, int k) {\n    const int n = bulbs.size();\n    int ans = INT_MAX;\n    // day[i] := the day when bulbs[i] is turned on\n    vector<int> day(n);\n\n    for (int i = 0; i < n; ++i)\n      day[bulbs[i] - 1] = i + 1;\n\n    // Find a subarray of day[l..r], where its length is k + 2\n    // For all that l < i < r, day[i] > max(day[l], day[r])\n    int l = 0;\n    int r = l + k + 1;\n    for (int i = 1; r < n; ++i)\n      if (i == r) {\n        ans = min(ans, max(day[l], day[r]));\n        l = i;\n        r = i + k + 1;\n      } else if (day[i] < max(day[l], day[r])) {\n        l = i;\n        r = i + k + 1;\n      }\n\n    return ans == INT_MAX ? -1 : ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

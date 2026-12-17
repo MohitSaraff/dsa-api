@@ -1,0 +1,48 @@
+{
+  "id": 0,
+  "slug": "count-integers-in-intervals",
+  "title": "Count Integers in Intervals",
+  "difficulty": "Hard",
+  "pattern": "trees",
+  "topics": [
+    "Design",
+    "Segment Tree",
+    "Ordered Set"
+  ],
+  "statementMd": "Given an **empty** set of intervals, implement a data structure that can:\n\n- **Add** an interval to the set of intervals.\n\n- **Count** the number of integers that are present in **at least one** interval.\n\nImplement the `CountIntervals` class:\n\n- `CountIntervals()` Initializes the object with an empty set of intervals.\n\n- `void add(int left, int right)` Adds the interval `[left, right]` to the set of intervals.\n\n- `int count()` Returns the number of integers that are present in **at least one** interval.\n\n**Note** that an interval `[left, right]` denotes all the integers `x` where `left <= x <= right`.\n\n \n\n**Example 1:**\n\n```\n\n**Input**\n[\"CountIntervals\", \"add\", \"add\", \"count\", \"add\", \"count\"]\n[[], [2, 3], [7, 10], [], [5, 8], []]\n**Output**\n[null, null, null, 6, null, 8]\n\n**Explanation**\nCountIntervals countIntervals = new CountIntervals(); // initialize the object with an empty set of intervals.\ncountIntervals.add(2, 3);  // add [2, 3] to the set of intervals.\ncountIntervals.add(7, 10); // add [7, 10] to the set of intervals.\ncountIntervals.count();    // return 6\n                           // the integers 2 and 3 are present in the interval [2, 3].\n                           // the integers 7, 8, 9, and 10 are present in the interval [7, 10].\ncountIntervals.add(5, 8);  // add [5, 8] to the set of intervals.\ncountIntervals.count();    // return 8\n                           // the integers 2 and 3 are present in the interval [2, 3].\n                           // the integers 5 and 6 are present in the interval [5, 8].\n                           // the integers 7 and 8 are present in the intervals [5, 8] and [7, 10].\n                           // the integers 9 and 10 are present in the interval [7, 10].\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= left <= right <= 109`\n\n- At most `105` calls **in total** will be made to `add` and `count`.\n\n- At least **one** call will be made to `count`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "How can you efficiently add intervals to the set of intervals? Can a data structure like a Binary Search Tree help?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "How can you ensure that the intervals present in the set are non-overlapping? Try merging the overlapping intervals whenever a new interval is added."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "How can you update the count of integers present in at least one interval when a new interval is added to the set?"
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "merge-intervals",
+    "insert-interval",
+    "data-stream-as-disjoint-intervals",
+    "my-calendar-iii"
+  ],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,47 @@
+{
+  "id": 0,
+  "slug": "minimum-number-of-steps-to-make-two-strings-anagram",
+  "title": "Minimum Number of Steps to Make Two Strings Anagram",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Hash Table",
+    "String",
+    "Counting"
+  ],
+  "statementMd": "You are given two strings of the same length `s` and `t`. In one step you can choose **any character** of `t` and replace it with **another character**.\n\nReturn *the minimum number of steps* to make `t` an anagram of `s`.\n\nAn **Anagram** of a string is a string that contains the same characters with a different (or the same) ordering.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** s = \"bab\", t = \"aba\"\n**Output:** 1\n**Explanation:** Replace the first 'a' in t with b, t = \"bba\" which is anagram of s.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** s = \"leetcode\", t = \"practice\"\n**Output:** 5\n**Explanation:** Replace 'p', 'r', 'a', 'i' and 'c' from t with proper characters to make t anagram of s.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** s = \"anagram\", t = \"mangaar\"\n**Output:** 0\n**Explanation:** \"anagram\" and \"mangaar\" are anagrams.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= s.length <= 5 * 104`\n\n- `s.length == t.length`\n\n- `s` and `t` consist of lowercase English letters only.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Count the frequency of characters of each string."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Loop over all characters if the frequency of a character in t is less than the frequency of the same character in s then add the difference between the frequencies to the answer."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "determine-if-two-strings-are-close",
+    "minimum-number-of-steps-to-make-two-strings-anagram-ii",
+    "minimum-operations-to-make-character-frequencies-equal"
+  ],
+  "hasPythonJudge": false
+}

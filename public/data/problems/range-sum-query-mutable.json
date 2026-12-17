@@ -1,0 +1,73 @@
+{
+  "id": 0,
+  "slug": "range-sum-query-mutable",
+  "title": "Range Sum Query - Mutable",
+  "difficulty": "Medium",
+  "pattern": "trees",
+  "topics": [
+    "Array",
+    "Design",
+    "Binary Indexed Tree",
+    "Segment Tree"
+  ],
+  "statementMd": "Given an integer array `nums`, handle multiple queries of the following types:\n\n- **Update** the value of an element in `nums`.\n\n- Calculate the **sum** of the elements of `nums` between indices `left` and `right` **inclusive** where `left <= right`.\n\nImplement the `NumArray` class:\n\n- `NumArray(int[] nums)` Initializes the object with the integer array `nums`.\n\n- `void update(int index, int val)` **Updates** the value of `nums[index]` to be `val`.\n\n- `int sumRange(int left, int right)` Returns the **sum** of the elements of `nums` between indices `left` and `right` **inclusive** (i.e. `nums[left] + nums[left + 1] + ... + nums[right]`).\n\n \n\n**Example 1:**\n\n```\n\n**Input**\n[\"NumArray\", \"sumRange\", \"update\", \"sumRange\"]\n[[[1, 3, 5]], [0, 2], [1, 2], [0, 2]]\n**Output**\n[null, 9, null, 8]\n\n**Explanation**\nNumArray numArray = new NumArray([1, 3, 5]);\nnumArray.sumRange(0, 2); // return 1 + 3 + 5 = 9\nnumArray.update(1, 2);   // nums = [1, 2, 5]\nnumArray.sumRange(0, 2); // return 1 + 2 + 5 = 8\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= nums.length <= 3 * 104`\n\n- `-100 <= nums[i] <= 100`\n\n- `0 <= index < nums.length`\n\n- `-100 <= val <= 100`\n\n- `0 <= left <= right < nums.length`\n\n- At most `3 * 104` calls will be made to `update` and `sumRange`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a trees to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass FenwickTree:\n  def __init__(self, n: int):\n    self.sums = [0] * (n + 1)\n\n  def update(self, i: int, delta: int) -> None:\n    while i < len(self.sums):\n      self.sums[i] += delta\n      i += self._lowbit(i)\n\n  def get(self, i: int) -> int:\n    summ = 0\n    while i > 0:\n      summ += self.sums[i]\n      i -= self._lowbit(i)\n    return summ\n\n  def _lowbit(self, i) -> int:\n    return i & -i\n\n\nclass NumArray:\n  def __init__(self, nums: List[int]):\n    self.nums = nums\n    self.tree = FenwickTree(len(nums))\n    for i, num in enumerate(nums):\n      self.tree.update(i + 1, num)\n\n  def update(self, index: int, val: int) -> None:\n    self.tree.update(index + 1, val - self.nums[index])\n    self.nums[index] = val\n\n  def sumRange(self, left: int, right: int) -> int:\n    return self.tree.get(right + 1) - self.tree.get(left)",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class FenwickTree {\n  public FenwickTree(int n) {\n    sums = new int[n + 1];\n  }\n\n  public void update(int i, int delta) {\n    while (i < sums.length) {\n      sums[i] += delta;\n      i += lowbit(i);\n    }\n  }\n\n  public int get(int i) {\n    int sum = 0;\n    while (i > 0) {\n      sum += sums[i];\n      i -= lowbit(i);\n    }\n    return sum;\n  }\n\n  private int[] sums;\n\n  private static int lowbit(int i) {\n    return i & -i;\n  }\n}\n\nclass NumArray {\n  public NumArray(int[] nums) {\n    this.nums = nums;\n    tree = new FenwickTree(nums.length);\n    for (int i = 0; i < nums.length; ++i)\n      tree.update(i + 1, nums[i]);\n  }\n\n  public void update(int index, int val) {\n    tree.update(index + 1, val - nums[index]);\n    nums[index] = val;\n  }\n\n  public int sumRange(int left, int right) {\n    return tree.get(right + 1) - tree.get(left);\n  }\n\n  private int[] nums;\n  private FenwickTree tree;\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class FenwickTree {\n public:\n  FenwickTree(int n) : sums(n + 1) {}\n\n  void update(int i, int delta) {\n    while (i < sums.size()) {\n      sums[i] += delta;\n      i += lowbit(i);\n    }\n  }\n\n  int get(int i) const {\n    int sum = 0;\n    while (i > 0) {\n      sum += sums[i];\n      i -= lowbit(i);\n    }\n    return sum;\n  }\n\n private:\n  vector<int> sums;\n\n  static inline int lowbit(int i) {\n    return i & -i;\n  }\n};\n\nclass NumArray {\n public:\n  NumArray(vector<int>& nums) : nums(nums), tree(nums.size()) {\n    for (int i = 0; i < nums.size(); ++i)\n      tree.update(i + 1, nums[i]);\n  }\n\n  void update(int index, int val) {\n    tree.update(index + 1, val - nums[index]);\n    nums[index] = val;\n  }\n\n  int sumRange(int left, int right) {\n    return tree.get(right + 1) - tree.get(left);\n  }\n\n private:\n  vector<int> nums;\n  FenwickTree tree;\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "range-sum-query-immutable",
+    "range-sum-query-2d-mutable",
+    "shifting-letters-ii"
+  ],
+  "hasPythonJudge": false
+}

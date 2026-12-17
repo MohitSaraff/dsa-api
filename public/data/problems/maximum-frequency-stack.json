@@ -1,0 +1,69 @@
+{
+  "id": 0,
+  "slug": "maximum-frequency-stack",
+  "title": "Maximum Frequency Stack",
+  "difficulty": "Hard",
+  "pattern": "stack",
+  "topics": [
+    "Hash Table",
+    "Stack",
+    "Design",
+    "Ordered Set"
+  ],
+  "statementMd": "Design a stack-like data structure to push elements to the stack and pop the most frequent element from the stack.\n\nImplement the `FreqStack` class:\n\n- `FreqStack()` constructs an empty frequency stack.\n\n- `void push(int val)` pushes an integer `val` onto the top of the stack.\n\n- `int pop()` removes and returns the most frequent element in the stack.\n\n- If there is a tie for the most frequent element, the element closest to the stack's top is removed and returned.\n\n \n\n**Example 1:**\n\n```\n\n**Input**\n[\"FreqStack\", \"push\", \"push\", \"push\", \"push\", \"push\", \"push\", \"pop\", \"pop\", \"pop\", \"pop\"]\n[[], [5], [7], [5], [7], [4], [5], [], [], [], []]\n**Output**\n[null, null, null, null, null, null, null, 5, 7, 5, 4]\n\n**Explanation**\nFreqStack freqStack = new FreqStack();\nfreqStack.push(5); // The stack is [5]\nfreqStack.push(7); // The stack is [5,7]\nfreqStack.push(5); // The stack is [5,7,5]\nfreqStack.push(7); // The stack is [5,7,5,7]\nfreqStack.push(4); // The stack is [5,7,5,7,4]\nfreqStack.push(5); // The stack is [5,7,5,7,4,5]\nfreqStack.pop();   // return 5, as 5 is the most frequent. The stack becomes [5,7,5,7,4].\nfreqStack.pop();   // return 7, as 5 and 7 is the most frequent, but 7 is closest to the top. The stack becomes [5,7,5,4].\nfreqStack.pop();   // return 5, as 5 is the most frequent. The stack becomes [5,7,4].\nfreqStack.pop();   // return 4, as 4, 5 and 7 is the most frequent, but 4 is closest to the top. The stack becomes [5,7].\n\n```\n\n \n\n**Constraints:**\n\n- `0 <= val <= 109`\n\n- At most `2 * 104` calls will be made to `push` and `pop`.\n\n- It is guaranteed that there will be at least one element in the stack before calling `pop`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a stack to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass FreqStack:\n  def __init__(self):\n    self.maxFreq = 0\n    self.count = Counter()\n    self.countToStack = defaultdict(list)\n\n  def push(self, val: int) -> None:\n    self.count[val] += 1\n    self.countToStack[self.count[val]].append(val)\n    self.maxFreq = max(self.maxFreq, self.count[val])\n\n  def pop(self) -> int:\n    val = self.countToStack[self.maxFreq].pop()\n    self.count[val] -= 1\n    if not self.countToStack[self.maxFreq]:\n      self.maxFreq -= 1\n    return val",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class FreqStack {\n  public void push(int val) {\n    count.merge(val, 1, Integer::sum);\n    countToStack.putIfAbsent(count.get(val), new ArrayDeque<>());\n    countToStack.get(count.get(val)).push(val);\n    maxFreq = Math.max(maxFreq, count.get(val));\n  }\n\n  public int pop() {\n    final int val = countToStack.get(maxFreq).pop();\n    count.merge(val, -1, Integer::sum);\n    if (countToStack.get(maxFreq).isEmpty())\n      --maxFreq;\n    return val;\n  }\n\n  private int maxFreq = 0;\n  private Map<Integer, Integer> count = new HashMap<>();\n  private Map<Integer, Deque<Integer>> countToStack = new HashMap<>();\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class FreqStack {\n public:\n  void push(int val) {\n    countToStack[++count[val]].push(val);\n    maxFreq = max(maxFreq, count[val]);\n  }\n\n  int pop() {\n    const int val = countToStack[maxFreq].top();\n    countToStack[maxFreq].pop();\n    --count[val];\n    if (countToStack[maxFreq].empty())\n      --maxFreq;\n    return val;\n  }\n\n private:\n  int maxFreq = 0;\n  unordered_map<int, int> count;\n  unordered_map<int, stack<int>> countToStack;\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

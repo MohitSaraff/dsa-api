@@ -1,0 +1,42 @@
+{
+  "id": 0,
+  "slug": "maximum-increasing-triplet-value",
+  "title": "Maximum Increasing Triplet Value",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Ordered Set"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "For each element, define `right[i]` as the value of the greatest element with an index greater than `i`."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Start iterating from the beginning, define a set containing the elements seen so far."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "When you are at index `i`, use binary search on the set to find the greatest element on the left of index `i` that is smaller than `nums[i]` and name it `greatest_left`."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

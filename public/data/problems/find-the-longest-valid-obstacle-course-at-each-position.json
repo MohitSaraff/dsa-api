@@ -1,0 +1,45 @@
+{
+  "id": 0,
+  "slug": "find-the-longest-valid-obstacle-course-at-each-position",
+  "title": "Find the Longest Valid Obstacle Course at Each Position",
+  "difficulty": "Hard",
+  "pattern": "binary-search",
+  "topics": [
+    "Array",
+    "Binary Search",
+    "Binary Indexed Tree"
+  ],
+  "statementMd": "You want to build some obstacle courses. You are given a **0-indexed** integer array `obstacles` of length `n`, where `obstacles[i]` describes the height of the `ith` obstacle.\n\nFor every index `i` between `0` and `n - 1` (**inclusive**), find the length of the **longest obstacle course** in `obstacles` such that:\n\n- You choose any number of obstacles between `0` and `i` **inclusive**.\n\n- You must include the `ith` obstacle in the course.\n\n- You must put the chosen obstacles in the **same order** as they appear in `obstacles`.\n\n- Every obstacle (except the first) is **taller** than or the **same height** as the obstacle immediately before it.\n\nReturn *an array* `ans` *of length* `n`, *where* `ans[i]` *is the length of the **longest obstacle course** for index* `i`* as described above*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** obstacles = [1,2,3,2]\n**Output:** [1,2,3,3]\n**Explanation:** The longest valid obstacle course at each position is:\n- i = 0: [1], [1] has length 1.\n- i = 1: [1,2], [1,2] has length 2.\n- i = 2: [1,2,3], [1,2,3] has length 3.\n- i = 3: [1,2,3,2], [1,2,2] has length 3.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** obstacles = [2,2,1]\n**Output:** [1,2,1]\n**Explanation: **The longest valid obstacle course at each position is:\n- i = 0: [2], [2] has length 1.\n- i = 1: [2,2], [2,2] has length 2.\n- i = 2: [2,2,1], [1] has length 1.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** obstacles = [3,1,5,6,4,2]\n**Output:** [1,1,2,3,2,2]\n**Explanation:** The longest valid obstacle course at each position is:\n- i = 0: [3], [3] has length 1.\n- i = 1: [3,1], [1] has length 1.\n- i = 2: [3,1,5], [3,5] has length 2. [1,5] is also valid.\n- i = 3: [3,1,5,6], [3,5,6] has length 3. [1,5,6] is also valid.\n- i = 4: [3,1,5,6,4], [3,4] has length 2. [1,4] is also valid.\n- i = 5: [3,1,5,6,4,2], [1,2] has length 2.\n\n```\n\n \n\n**Constraints:**\n\n- `n == obstacles.length`\n\n- `1 <= n <= 105`\n\n- `1 <= obstacles[i] <= 107`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Can you keep track of the minimum height for each obstacle course length?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "You can use binary search to find the longest previous obstacle course length that satisfies the conditions."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "longest-increasing-subsequence"
+  ],
+  "hasPythonJudge": false
+}

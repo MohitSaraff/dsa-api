@@ -1,0 +1,46 @@
+{
+  "id": 0,
+  "slug": "shortest-cycle-in-a-graph",
+  "title": "Shortest Cycle in a Graph",
+  "difficulty": "Hard",
+  "pattern": "graphs",
+  "topics": [
+    "Breadth-First Search",
+    "Graph"
+  ],
+  "statementMd": "There is a **bi-directional **graph with `n` vertices, where each vertex is labeled from `0` to `n - 1`. The edges in the graph are represented by a given 2D integer array `edges`, where `edges[i] = [ui, vi]` denotes an edge between vertex `ui` and vertex `vi`. Every vertex pair is connected by at most one edge, and no vertex has an edge to itself.\n\nReturn *the length of the **shortest **cycle in the graph*. If no cycle exists, return `-1`.\n\nA cycle is a path that starts and ends at the same node, and each edge in the path is used only once.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** n = 7, edges = [[0,1],[1,2],[2,0],[3,4],[4,5],[5,6],[6,3]]\n**Output:** 3\n**Explanation:** The cycle with the smallest length is : 0 -> 1 -> 2 -> 0\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** n = 4, edges = [[0,1],[0,2]]\n**Output:** -1\n**Explanation:** There are no cycles in this graph.\n\n```\n\n \n\n**Constraints:**\n\n- `2 <= n <= 1000`\n\n- `1 <= edges.length <= 1000`\n\n- `edges[i].length == 2`\n\n- `0 <= ui, vi < n`\n\n- `ui != vi`\n\n- There are no repeated edges.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "How can BFS be used?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "For each vertex u, calculate the length of the shortest cycle that contains vertex u using BFS"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "redundant-connection",
+    "longest-cycle-in-a-graph",
+    "divide-nodes-into-the-maximum-number-of-groups"
+  ],
+  "hasPythonJudge": false
+}

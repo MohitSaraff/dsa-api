@@ -1,0 +1,194 @@
+{
+  "id": 360,
+  "slug": "expression-target",
+  "title": "Expression Target",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "dataset",
+    "strings"
+  ],
+  "statementMd": "Given a string `s` that contains only digits (0-9) and an integer `target`, find the number of ways to add binary operators ('+', '-', or '*') between the digits so that the expression evaluates to the given `target` value. Return the number of possible expressions.",
+  "constraintsMd": "- -2^31 <= target <= 2^31 - 1\n- s consists of only digits 0-9\n- 1 <= s.length <= 12",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, s: str, target: int) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"s\":\"105\",\"target\":5}",
+      "expectedStdout": "2"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"s\":\"100\",\"target\":100}",
+      "expectedStdout": "1"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"s\":\"0\",\"target\":0}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"s\":\"5\",\"target\":5}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"s\":\"12345\",\"target\":120}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"s\":\"99999\",\"target\":0}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"s\":\"12\",\"target\":-10}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"s\":\"888\",\"target\":30}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"s\":\"9\",\"target\":9}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"s\":\"99\",\"target\":99}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"s\":\"109\",\"target\":10}",
+      "expectedStdout": "2"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"s\":\"1000\",\"target\":1000}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"s\":\"1234\",\"target\":-10}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"s\":\"7\",\"target\":7}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"s\":\"88\",\"target\":16}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"s\":\"1111\",\"target\":4}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 16,
+      "stdin": "{\"s\":\"111\",\"target\":3}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"s\":\"2468\",\"target\":20}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 18,
+      "stdin": "{\"s\":\"1230\",\"target\":6}",
+      "expectedStdout": "4"
+    },
+    {
+      "order": 19,
+      "stdin": "{\"s\":\"9876\",\"target\":100}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 20,
+      "stdin": "{\"s\":\"555\",\"target\":15}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"s\":\"6789\",\"target\":50}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 22,
+      "stdin": "{\"s\":\"1\",\"target\":1}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 23,
+      "stdin": "{\"s\":\"2222\",\"target\":10}",
+      "expectedStdout": "2"
+    },
+    {
+      "order": 24,
+      "stdin": "{\"s\":\"246\",\"target\":12}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 25,
+      "stdin": "{\"s\":\"11111\",\"target\":5}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 26,
+      "stdin": "{\"s\":\"9999\",\"target\":-1}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 27,
+      "stdin": "{\"s\":\"678\",\"target\":14}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 28,
+      "stdin": "{\"s\":\"123456\",\"target\":123}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 29,
+      "stdin": "{\"s\":\"7654\",\"target\":-2}",
+      "expectedStdout": "0"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

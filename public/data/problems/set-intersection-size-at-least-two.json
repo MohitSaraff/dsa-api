@@ -1,0 +1,60 @@
+{
+  "id": 0,
+  "slug": "set-intersection-size-at-least-two",
+  "title": "Set Intersection Size At Least Two",
+  "difficulty": "Hard",
+  "pattern": "greedy",
+  "topics": [
+    "Array",
+    "Greedy",
+    "Sorting"
+  ],
+  "statementMd": "You are given a 2D integer array `intervals` where `intervals[i] = [starti, endi]` represents all the integers from `starti` to `endi` inclusively.\n\nA **containing set** is an array `nums` where each interval from `intervals` has **at least two** integers in `nums`.\n\n- For example, if `intervals = [[1,3], [3,7], [8,9]]`, then `[1,2,4,7,8,9]` and `[2,3,4,8,9]` are **containing sets**.\n\nReturn *the minimum possible size of a containing set*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** intervals = [[1,3],[3,7],[8,9]]\n**Output:** 5\n**Explanation:** let nums = [2, 3, 4, 8, 9].\nIt can be shown that there cannot be any containing array of size 4.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** intervals = [[1,3],[1,4],[2,5],[3,5]]\n**Output:** 3\n**Explanation:** let nums = [2, 3, 4].\nIt can be shown that there cannot be any containing array of size 2.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** intervals = [[1,2],[2,3],[2,4],[4,5]]\n**Output:** 5\n**Explanation:** let nums = [1, 2, 3, 4, 5].\nIt can be shown that there cannot be any containing array of size 4.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= intervals.length <= 3000`\n\n- `intervals[i].length == 2`\n\n- `0 <= starti < endi <= 108`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a greedy to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int intersectionSizeTwo(int[][] intervals) {\n    int ans = 0;\n    int max = -1;\n    int secondMax = -1;\n\n    Arrays.sort(intervals, (a, b) -> a[1] == b[1] ? b[0] - a[0] : a[1] - b[1]);\n\n    for (int[] interval : intervals) {\n      final int a = interval[0];\n      final int b = interval[1];\n      // Max and 2nd max still satisfy\n      if (max >= a && secondMax >= a)\n        continue;\n      if (max >= a) { // Max still satisfy\n        secondMax = max;\n        max = b; // Add b to the set S\n        ans += 1;\n      } else {             // Max and 2nd max can't satisfy\n        max = b;           // Add b to the set S\n        secondMax = b - 1; // Add b - 1 to the set S\n        ans += 2;\n      }\n    }\n\n    return ans;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int intersectionSizeTwo(vector<vector<int>>& intervals) {\n    int ans = 0;\n    int max = -1;\n    int secondMax = -1;\n\n    sort(begin(intervals), end(intervals), [](const auto& a, const auto& b) {\n      return a[1] == b[1] ? a[0] > b[0] : a[1] < b[1];\n    });\n\n    for (const vector<int>& interval : intervals) {\n      const int a = interval[0];\n      const int b = interval[1];\n      // Max and 2nd max still satisfy\n      if (max >= a && secondMax >= a)\n        continue;\n      if (max >= a) {  // Max still satisfy\n        secondMax = max;\n        max = b;  // Add b to the set S\n        ans += 1;\n      } else {              // Max and 2nd max can't satisfy\n        max = b;            // Add b to the set S\n        secondMax = b - 1;  // Add b - 1 to the set S\n        ans += 2;\n      }\n    }\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

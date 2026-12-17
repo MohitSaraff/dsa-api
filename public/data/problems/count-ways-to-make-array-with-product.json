@@ -1,0 +1,49 @@
+{
+  "id": 907,
+  "slug": "count-ways-to-make-array-with-product",
+  "title": "Count Ways to Make Array With Product",
+  "difficulty": "Hard",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Math",
+    "Dynamic Programming",
+    "Combinatorics",
+    "Number Theory"
+  ],
+  "statementMd": "You are given a 2D integer array, `queries`. For each `queries[i]`, where `queries[i] = [ni, ki]`, find the number of different ways you can place positive integers into an array of size `ni` such that the product of the integers is `ki`. As the number of ways may be too large, the answer to the `ith` query is the number of ways **modulo** `109 + 7`.\n\nReturn *an integer array *`answer`* where *`answer.length == queries.length`*, and *`answer[i]`* is the answer to the *`ith`* query.*\n\n \n\n**Example 1:**\n\n```\n\n**Input:** queries = [[2,6],[5,1],[73,660]]\n**Output:** [4,1,50734910]\n**Explanation:** Each query is independent.\n[2,6]: There are 4 ways to fill an array of size 2 that multiply to 6: [1,6], [2,3], [3,2], [6,1].\n[5,1]: There is 1 way to fill an array of size 5 that multiply to 1: [1,1,1,1,1].\n[73,660]: There are 1050734917 ways to fill an array of size 73 that multiply to 660. 1050734917 modulo 109 + 7 = 50734910.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** queries = [[1,1],[2,2],[3,3],[4,4],[5,5]]\n**Output:** [1,2,3,10,5]\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= queries.length <= 104 `\n\n- `1 <= ni, ki <= 104`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Prime-factorize ki and count how many ways you can distribute the primes among the ni positions."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "After prime factorizing ki, suppose there are x amount of prime factor. There are (x + n - 1) choose (n - 1) ways to distribute the x prime factors into n positions, allowing repetitions."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "count-the-number-of-ideal-arrays",
+    "smallest-value-after-replacing-with-sum-of-prime-factors",
+    "closest-prime-numbers-in-range"
+  ],
+  "hasPythonJudge": false
+}

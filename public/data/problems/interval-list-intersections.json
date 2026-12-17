@@ -1,0 +1,73 @@
+{
+  "id": 0,
+  "slug": "interval-list-intersections",
+  "title": "Interval List Intersections",
+  "difficulty": "Medium",
+  "pattern": "two-pointers",
+  "topics": [
+    "Array",
+    "Two Pointers",
+    "Line Sweep"
+  ],
+  "statementMd": "You are given two lists of closed intervals, `firstList` and `secondList`, where `firstList[i] = [starti, endi]` and `secondList[j] = [startj, endj]`. Each list of intervals is pairwise **disjoint** and in **sorted order**.\n\nReturn *the intersection of these two interval lists*.\n\nA **closed interval** `[a, b]` (with `a <= b`) denotes the set of real numbers `x` with `a <= x <= b`.\n\nThe **intersection** of two closed intervals is a set of real numbers that are either empty or represented as a closed interval. For example, the intersection of `[1, 3]` and `[2, 4]` is `[2, 3]`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** firstList = [[0,2],[5,10],[13,23],[24,25]], secondList = [[1,5],[8,12],[15,24],[25,26]]\n**Output:** [[1,2],[5,5],[8,10],[15,23],[24,24],[25,25]]\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** firstList = [[1,3],[5,9]], secondList = []\n**Output:** []\n\n```\n\n \n\n**Constraints:**\n\n- `0 <= firstList.length, secondList.length <= 1000`\n\n- `firstList.length + secondList.length >= 1`\n\n- `0 <= starti < endi <= 109`\n\n- `endi < starti+1`\n\n- `0 <= startj < endj <= 109 `\n\n- `endj < startj+1`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a two pointers to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def intervalIntersection(self, firstList: List[List[int]], secondList: List[List[int]]) -> List[List[int]]:\n    ans = []\n    i = 0\n    j = 0\n\n    while i < len(firstList) and j < len(secondList):\n      # Lo := the start of the intersection\n      # Hi := the end of the intersection\n      lo = max(firstList[i][0], secondList[j][0])\n      hi = min(firstList[i][1], secondList[j][1])\n      if lo <= hi:\n        ans.append([lo, hi])\n      if firstList[i][1] < secondList[j][1]:\n        i += 1\n      else:\n        j += 1\n\n    return ans",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int[][] intervalIntersection(int[][] firstList, int[][] secondList) {\n    List<int[]> ans = new ArrayList<>();\n    short i = 0;\n    short j = 0;\n\n    while (i < firstList.length && j < secondList.length) {\n      // Lo := the start of the intersection\n      // Hi := the end of the intersection\n      final int lo = Math.max(firstList[i][0], secondList[j][0]);\n      final int hi = Math.min(firstList[i][1], secondList[j][1]);\n      if (lo <= hi)\n        ans.add(new int[] {lo, hi});\n      if (firstList[i][1] < secondList[j][1])\n        ++i;\n      else\n        ++j;\n    }\n\n    return ans.toArray(new int[ans.size()][]);\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  vector<vector<int>> intervalIntersection(vector<vector<int>>& firstList,\n                                           vector<vector<int>>& secondList) {\n    vector<vector<int>> ans;\n    short i = 0;\n    short j = 0;\n\n    while (i < firstList.size() && j < secondList.size()) {\n      // Lo := the start of the intersection\n      // Hi := the end of the intersection\n      const int lo = max(firstList[i][0], secondList[j][0]);\n      const int hi = min(firstList[i][1], secondList[j][1]);\n      if (lo <= hi)\n        ans.push_back({lo, hi});\n      firstList[i][1] < secondList[j][1] ? ++i : ++j;\n    }\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "merge-intervals",
+    "merge-sorted-array",
+    "employee-free-time",
+    "maximum-matching-of-players-with-trainers"
+  ],
+  "hasPythonJudge": false
+}

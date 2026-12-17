@@ -1,0 +1,44 @@
+{
+  "id": 0,
+  "slug": "minimum-possible-integer-after-at-most-k-adjacent-swaps-on-digits",
+  "title": "Minimum Possible Integer After at Most K Adjacent Swaps On Digits",
+  "difficulty": "Hard",
+  "pattern": "trees",
+  "topics": [
+    "String",
+    "Greedy",
+    "Binary Indexed Tree",
+    "Segment Tree"
+  ],
+  "statementMd": "You are given a string `num` representing **the digits** of a very large integer and an integer `k`. You are allowed to swap any two adjacent digits of the integer **at most** `k` times.\n\nReturn *the minimum integer you can obtain also as a string*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** num = \"4321\", k = 4\n**Output:** \"1342\"\n**Explanation:** The steps to obtain the minimum integer from 4321 with 4 adjacent swaps are shown.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** num = \"100\", k = 1\n**Output:** \"010\"\n**Explanation:** It's ok for the output to have leading zeros, but the input is guaranteed not to have any leading zeros.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** num = \"36789\", k = 1000\n**Output:** \"36789\"\n**Explanation:** We can keep the number without any swaps.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= num.length <= 3 * 104`\n\n- `num` consists of only **digits** and does not contain **leading zeros**.\n\n- `1 <= k <= 109`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "We want to make the smaller digits the most significant digits in the number."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "For each index i, check the smallest digit in a window of size k and append it to the answer. Update the indices of all digits in this range accordingly."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

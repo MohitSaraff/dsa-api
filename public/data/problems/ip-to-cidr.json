@@ -1,0 +1,70 @@
+{
+  "id": 0,
+  "slug": "ip-to-cidr",
+  "title": "IP to CIDR",
+  "difficulty": "Medium",
+  "pattern": "bit-manipulation",
+  "topics": [
+    "String",
+    "Bit Manipulation"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Convert the ip addresses to and from (long) integers.  You want to know what is the most addresses you can put in this block starting from the \"start\" ip, up to n.  It is the smallest between the lowest bit of start and the highest bit of n.  Then, repeat this process with a new start and n."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a bit manipulation to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def ipToCIDR(self, ip: str, n: int) -> List[str]:\n    ans = []\n    num = self._getNum(ip.split('.'))\n\n    while n > 0:\n      lowbit = num & -num\n      count = self._maxLow(n) if lowbit == 0 else self._firstFit(lowbit, n)\n      ans.append(self._getCIDR(num, self._getPrefix(count)))\n      n -= count\n      num += count\n\n    return ans\n\n  def _getNum(self, x: List[str]) -> int:\n    num = 0\n    for i in range(4):\n      num = num * 256 + int(x[i])\n    return num\n\n  # Returns max i s.t. 2^i < n\n  def _maxLow(self, n: int) -> Optional[int]:\n    for i in range(32):\n      if 1 << i + 1 > n:\n        return 1 << i\n\n  def _firstFit(self, lowbit: int, n: int) -> int:\n    while lowbit > n:\n      lowbit >>= 1\n    return lowbit\n\n  def _getCIDR(self, num: int, prefix: int) -> str:\n    d = num & 255\n    num >>= 8\n    c = num & 255\n    num >>= 8\n    b = num & 255\n    num >>= 8\n    a = num & 255\n    return '.'.join([str(s) for s in [a, b, c, d]]) + '/' + str(prefix)\n\n  # E.g. count = 8 = 2^3 . prefix = 32 - 3 = 29\n  #      count = 1 = 2^0 . prefix = 32 - 0 = 32\n  def _getPrefix(self, count: int) -> Optional[int]:\n    for i in range(32):\n      if count == 1 << i:\n        return 32 - i",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public List<String> ipToCIDR(String ip, int n) {\n    List<String> ans = new ArrayList<>();\n    long num = getNum(ip.split(\"\\\\.\"));\n\n    while (n > 0) {\n      final long lowbit = num & -num;\n      final long count = lowbit == 0 ? maxLow(n) : firstFit(lowbit, n);\n      ans.add(getCIDR(num, getPrefix(count)));\n      n -= (int) count;\n      num += count;\n    }\n\n    return ans;\n  }\n\n  private long getNum(String[] x) {\n    long num = 0;\n    for (int i = 0; i < 4; ++i)\n      num = num * 256 + Long.parseLong(x[i]);\n    return num;\n  }\n\n  // Returns max i s.t. 2^i < n\n  private int maxLow(int n) {\n    for (int i = 0; i < 32; ++i)\n      if (1 << i + 1 > n)\n        return 1 << i;\n    throw new IllegalArgumentException();\n  }\n\n  private long firstFit(long lowbit, long n) {\n    while (lowbit > n)\n      lowbit >>= 1;\n    return lowbit;\n  }\n\n  private String getCIDR(long num, long prefix) {\n    final long d = num & 255;\n    num >>= 8;\n    final long c = num & 255;\n    num >>= 8;\n    final long b = num & 255;\n    num >>= 8;\n    final long a = num & 255;\n    return new StringBuilder()\n        .append(a)\n        .append(\".\")\n        .append(b)\n        .append(\".\")\n        .append(c)\n        .append(\".\")\n        .append(d)\n        .append(\"/\")\n        .append(prefix)\n        .toString();\n  }\n\n  // E.g. count = 8 = 2^3 -> prefix = 32 - 3 = 29\n  //      count = 1 = 2^0 -> prefix = 32 - 0 = 32\n  private int getPrefix(long count) {\n    for (int i = 0; i < 32; ++i)\n      if (count == 1 << i)\n        return 32 - i;\n    throw new IllegalArgumentException();\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  vector<string> ipToCIDR(string ip, int n) {\n    vector<string> ans;\n    long num = getNum(ip);\n\n    while (n > 0) {\n      const long lowbit = num & -num;\n      const long count = lowbit == 0 ? maxLow(n) : firstFit(lowbit, n);\n      ans.push_back(getCIDR(num, getPrefix(count)));\n      n -= count;\n      num += count;\n    }\n\n    return ans;\n  }\n\n private:\n  long getNum(const string& ip) {\n    istringstream iss(ip);\n    long num = 0;\n    for (string token; getline(iss, token, '.');)\n      num = num * 256 + stol(token);\n    return num;\n  }\n\n  // Returns max i s.t. 2^i < n\n  int maxLow(int n) {\n    for (int i = 0; i < 32; ++i)\n      if (1 << i + 1 > n)\n        return 1 << i;\n    throw;\n  }\n\n  long firstFit(long lowbit, long n) {\n    while (lowbit > n)\n      lowbit >>= 1;\n    return lowbit;\n  }\n\n  string getCIDR(long num, long prefix) {\n    const long d = num & 255;\n    num >>= 8;\n    const long c = num & 255;\n    num >>= 8;\n    const long b = num & 255;\n    num >>= 8;\n    const long a = num & 255;\n    return to_string(a) + '.' + to_string(b) + '.' + to_string(c) + '.' +\n           to_string(d) + '/' + to_string(prefix);\n  }\n\n  // E.g. count = 8 = 2^3 -> prefix = 32 - 3 = 29\n  //      count = 1 = 2^0 -> prefix = 32 - 0 = 32\n  int getPrefix(long count) {\n    for (int i = 0; i < 32; ++i)\n      if (count == 1 << i)\n        return 32 - i;\n    throw;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "restore-ip-addresses",
+    "validate-ip-address"
+  ],
+  "hasPythonJudge": false
+}

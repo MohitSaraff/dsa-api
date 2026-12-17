@@ -1,0 +1,74 @@
+{
+  "id": 414,
+  "slug": "b-tree-node-split-check",
+  "title": "B-Tree Node Split Check",
+  "difficulty": "Easy",
+  "pattern": "trees",
+  "topics": [
+    "dataset",
+    "trees"
+  ],
+  "statementMd": "In a B-Tree of order 'm', each node can hold at most 'm-1' keys. When a node is already full (contains 'm-1' keys) and a new key is to be inserted, a split operation is required. Given a B-Tree node (represented by its keys) and a value to insert, determine if inserting this value into the node will cause a split. Assume that we are only considering the immediate effect on the given node and not the subsequent split propagation up the tree.",
+  "constraintsMd": "- node_keys are sorted in ascending order and contain unique integers.\n- -10^5 ≤ value_to_insert ≤ 10^5\n- -10^5 ≤ node_keys[i] ≤ 10^5\n- 0 ≤ node_keys.length ≤ order - 1\n- 3 ≤ order ≤ 10",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a trees to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, order: int, node_keys: list, value_to_insert: int) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"order\":3,\"node_keys\":[5,10],\"value_to_insert\":7}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"order\":3,\"node_keys\":[5,10],\"value_to_insert\":15}",
+      "expectedStdout": "1"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"order\":4,\"node_keys\":[1,2,3],\"value_to_insert\":4}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"order\":4,\"node_keys\":[1,2],\"value_to_insert\":3}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"order\":5,\"node_keys\":[10,20,30,40],\"value_to_insert\":50}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"order\":5,\"node_keys\":[10,20,30],\"value_to_insert\":25}",
+      "expectedStdout": "0"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

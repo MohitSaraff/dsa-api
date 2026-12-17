@@ -1,0 +1,70 @@
+{
+  "id": 0,
+  "slug": "lonely-pixel-ii",
+  "title": "Lonely Pixel II",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "Matrix"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def findBlackPixel(self, picture: List[List[str]], target: int) -> int:\n    m = len(picture)\n    n = len(picture[0])\n    ans = 0\n    rows = [row.count('B') for row in picture]\n    cols = [col.count('B') for col in zip(*picture)]\n    rowStrings = [''.join(row) for row in picture]\n    countRowStrings = Counter(rowStrings)\n\n    for i, (row, stringRow) in enumerate(zip(rows, rowStrings)):\n      if row == target and countRowStrings[stringRow] == target:\n        for j, col in enumerate(cols):\n          if picture[i][j] == 'B' and col == target:\n            ans += 1\n\n    return ans",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int findBlackPixel(char[][] picture, int target) {\n    final int m = picture.length;\n    final int n = picture[0].length;\n    int ans = 0;\n    int[] rows = new int[m];\n    int[] cols = new int[n];\n    String[] rowStrings = new String[m];\n    Map<String, Integer> countRowStrings = new HashMap<>();\n\n    for (int i = 0; i < m; ++i) {\n      StringBuilder sb = new StringBuilder();\n      for (int j = 0; j < n; ++j) {\n        if (picture[i][j] == 'B') {\n          ++rows[i];\n          ++cols[j];\n        }\n        sb.append(picture[i][j]);\n      }\n      rowStrings[i] = sb.toString();\n      countRowStrings.merge(rowStrings[i], 1, Integer::sum);\n    }\n\n    for (int i = 0; i < m; ++i)\n      if (rows[i] == target && countRowStrings.get(rowStrings[i]) == target)\n        for (int j = 0; j < n; ++j)\n          if (picture[i][j] == 'B' && cols[j] == target)\n            ++ans;\n\n    return ans;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int findBlackPixel(vector<vector<char>>& picture, int target) {\n    const int m = picture.size();\n    const int n = picture[0].size();\n    int ans = 0;\n    vector<int> rows(m);\n    vector<int> cols(n);\n    vector<string> rowStrings(m);\n    unordered_map<string, int> countRowStrings;\n\n    for (int i = 0; i < m; ++i) {\n      string s;\n      for (int j = 0; j < n; ++j) {\n        if (picture[i][j] == 'B') {\n          ++rows[i];\n          ++cols[j];\n        }\n        s += picture[i][j];\n      }\n      rowStrings[i] = s;\n      ++countRowStrings[s];\n    }\n\n    for (int i = 0; i < m; ++i)\n      if (rows[i] == target && countRowStrings[rowStrings[i]] == target)\n        for (int j = 0; j < n; ++j)\n          if (picture[i][j] == 'B' && cols[j] == target)\n            ++ans;\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "lonely-pixel-i"
+  ],
+  "hasPythonJudge": false
+}

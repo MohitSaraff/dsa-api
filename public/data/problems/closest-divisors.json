@@ -1,0 +1,43 @@
+{
+  "id": 0,
+  "slug": "closest-divisors",
+  "title": "Closest Divisors",
+  "difficulty": "Medium",
+  "pattern": "math-geometry",
+  "topics": [
+    "Math"
+  ],
+  "statementMd": "Given an integer `num`, find the closest two integers in absolute difference whose product equals `num + 1` or `num + 2`.\n\nReturn the two integers in any order.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** num = 8\n**Output:** [3,3]\n**Explanation:** For num + 1 = 9, the closest divisors are 3 & 3, for num + 2 = 10, the closest divisors are 2 & 5, hence 3 & 3 is chosen.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** num = 123\n**Output:** [5,25]\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** num = 999\n**Output:** [40,25]\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= num <= 10^9`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Find the divisors of n+1 and n+2."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "To find the divisors of a number, you only need to iterate to the square root of that number."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "distinct-prime-factors-of-product-of-array"
+  ],
+  "hasPythonJudge": false
+}

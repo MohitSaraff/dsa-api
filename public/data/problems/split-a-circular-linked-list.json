@@ -1,0 +1,44 @@
+{
+  "id": 0,
+  "slug": "split-a-circular-linked-list",
+  "title": "Split a Circular Linked List",
+  "difficulty": "Medium",
+  "pattern": "two-pointers",
+  "topics": [
+    "Linked List",
+    "Two Pointers"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Do a while loop to calculate the size of the linked list."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Determine the size of the first half and create a new linked list in its size."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Do not forget that this half itself should be circular!"
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "split-linked-list-in-parts"
+  ],
+  "hasPythonJudge": false
+}

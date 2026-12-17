@@ -1,0 +1,175 @@
+{
+  "id": 512,
+  "slug": "fruit-basket-arrangement-1784505601",
+  "title": "Fruit Basket Arrangement",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [],
+  "statementMd": "In a fruit shop, there are `n` baskets of fruits. Each basket contains a certain number of fruits. The shop owner wants to arrange the baskets in a row such that the total number of fruits in the first `i` baskets is greater than the total number of fruits in the last `i` baskets for all `i` from 1 to `n-1`. Given an array of integers representing the number of fruits in each basket, determine if it is possible to arrange the baskets in the desired way. If it is possible, return 1, otherwise return 0.\n   ###### Example\n   * Input: `[3, 2, 1]`\n   * Output: `1`\n   * Explanation: One possible arrangement is `[3, 2, 1]`. The total number of fruits in the first basket is 3, which is greater than the total number of fruits in the last basket (1). The total number of fruits in the first two baskets is 5, which is greater than the total number of fruits in the last two baskets (3).\n   * Input: `[1, 2, 3]`\n   * Output: `0`\n   * Explanation: It is not possible to arrange the baskets in the desired way.\n   ###### Constraints\n   * `1 <= n <= 100`\n   * `1 <= fruits[i] <= 100`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, fruits: list[int]) -> int:\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 1,
+      "stdin": "{\"fruits\":[3,2,1]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 2,
+      "stdin": "{\"fruits\":[1,2,3]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"fruits\":[5,4,3,2,1]}",
+      "expectedStdout": "1"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 4,
+      "stdin": "{\"fruits\":[1,2,3,4,5]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 23,
+      "stdin": "{\"fruits\":[10,9,8,7,6,5,4,3,2,1]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"fruits\":[1,1,1,1,1]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"fruits\":[1,2]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"fruits\":[2,1]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"fruits\":[5]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"fruits\":[1]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"fruits\":[3,3,3]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"fruits\":[1,1,1,1]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"fruits\":[2,2,2]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"fruits\":[10,1]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"fruits\":[1,10]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 16,
+      "stdin": "{\"fruits\":[100,1]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"fruits\":[1,100]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 18,
+      "stdin": "{\"fruits\":[50,50]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 19,
+      "stdin": "{\"fruits\":[25,25,25,25]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 22,
+      "stdin": "{\"fruits\":[1,2,3,4,5,6,7,8,9,10]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 25,
+      "stdin": "{\"fruits\":[2,4,6,8,10]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 26,
+      "stdin": "{\"fruits\":[10,8,6,4,2]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 27,
+      "stdin": "{\"fruits\":[5,10,5,10,5]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 28,
+      "stdin": "{\"fruits\":[10,5,10,5,10]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 29,
+      "stdin": "{\"fruits\":[1,3,5,7,9,11,13,15,17,19]}",
+      "expectedStdout": "1"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Optimal Solution",
+      "language": "python",
+      "code": "class Solution:\n    def solve(self, fruits: list[int]) -> int:\n        from itertools import permutations\n        for p in permutations(fruits):\n            valid = True\n            for i in range(1, len(p)):\n                if sum(p[:i]) <= sum(p[-i:]):\n                    valid = False\n                    break\n            if valid:\n                return 1\n        return 0",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": true
+}

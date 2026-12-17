@@ -1,0 +1,75 @@
+{
+  "id": 0,
+  "slug": "number-of-connected-components-in-an-undirected-graph",
+  "title": "Number of Connected Components in an Undirected Graph",
+  "difficulty": "Medium",
+  "pattern": "graphs",
+  "topics": [
+    "Depth-First Search",
+    "Breadth-First Search",
+    "Union Find",
+    "Graph"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a graphs to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def countComponents(self, n: int, edges: List[List[int]]) -> int:\n    ans = 0\n    graph = [[] for _ in range(n)]\n    seen = set()\n\n    for u, v in edges:\n      graph[u].append(v)\n      graph[v].append(u)\n\n    def bfs(node: int, seen: Set[int]) -> None:\n      q = deque([node])\n      seen.add(node)\n\n      while q:\n        u = q.pop()\n        for v in graph[u]:\n          if v not in seen:\n            q.append(v)\n            seen.add(v)\n\n    for i in range(n):\n      if i not in seen:\n        bfs(i, seen)\n        ans += 1\n\n    return ans",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int countComponents(int n, int[][] edges) {\n    int ans = 0;\n    List<Integer>[] graph = new List[n];\n    Set<Integer> seen = new HashSet<>();\n\n    for (int i = 0; i < n; ++i)\n      graph[i] = new ArrayList<>();\n\n    for (int[] e : edges) {\n      final int u = e[0];\n      final int v = e[1];\n      graph[u].add(v);\n      graph[v].add(u);\n    }\n\n    for (int i = 0; i < n; ++i)\n      if (!seen.contains(i)) {\n        bfs(graph, i, seen);\n        ++ans;\n      }\n\n    return ans;\n  }\n\n  private void bfs(List<Integer>[] graph, int node, Set<Integer> seen) {\n    Queue<Integer> q = new ArrayDeque<>(Arrays.asList(node));\n    seen.add(node);\n\n    while (!q.isEmpty()) {\n      final int u = q.poll();\n      for (final int v : graph[u])\n        if (!seen.contains(v)) {\n          q.offer(v);\n          seen.add(v);\n        }\n    }\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int countComponents(int n, vector<vector<int>>& edges) {\n    int ans = 0;\n    vector<vector<int>> graph(n);\n    unordered_set<int> seen;\n\n    for (const vector<int>& e : edges) {\n      const int u = e[0];\n      const int v = e[1];\n      graph[u].push_back(v);\n      graph[v].push_back(u);\n    }\n\n    for (int i = 0; i < n; ++i)\n      if (!seen.count(i)) {\n        bfs(graph, i, seen);\n        ++ans;\n      }\n\n    return ans;\n  }\n\n private:\n  void bfs(const vector<vector<int>>& graph, int node,\n           unordered_set<int>& seen) {\n    queue<int> q{{node}};\n    seen.insert(node);\n\n    while (!q.empty()) {\n      const int u = q.front();\n      q.pop();\n      for (const int v : graph[u])\n        if (!seen.count(v)) {\n          q.push(v);\n          seen.insert(v);\n        }\n    }\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "number-of-islands",
+    "graph-valid-tree",
+    "number-of-provinces",
+    "paths-in-maze-that-lead-to-same-room",
+    "count-the-number-of-complete-components"
+  ],
+  "hasPythonJudge": false
+}

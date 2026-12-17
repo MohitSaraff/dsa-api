@@ -1,0 +1,46 @@
+{
+  "id": 0,
+  "slug": "minimum-index-of-a-valid-split",
+  "title": "Minimum Index of a Valid Split",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "Sorting"
+  ],
+  "statementMd": "An element `x` of an integer array `arr` of length `m` is **dominant** if **more than half** the elements of `arr` have a value of `x`.\n\nYou are given a **0-indexed** integer array `nums` of length `n` with one **dominant** element.\n\nYou can split `nums` at an index `i` into two arrays `nums[0, ..., i]` and `nums[i + 1, ..., n - 1]`, but the split is only **valid** if:\n\n- `0 <= i < n - 1`\n\n- `nums[0, ..., i]`, and `nums[i + 1, ..., n - 1]` have the same dominant element.\n\nHere, `nums[i, ..., j]` denotes the subarray of `nums` starting at index `i` and ending at index `j`, both ends being inclusive. Particularly, if `j < i` then `nums[i, ..., j]` denotes an empty subarray.\n\nReturn *the **minimum** index of a **valid split***. If no valid split exists, return `-1`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** nums = [1,2,2,2]\n**Output:** 2\n**Explanation:** We can split the array at index 2 to obtain arrays [1,2,2] and [2].\nIn array [1,2,2], element 2 is dominant since it occurs twice in the array and 2 * 2 > 3.\nIn array [2], element 2 is dominant since it occurs once in the array and 1 * 2 > 1.\nBoth [1,2,2] and [2] have the same dominant element as nums, so this is a valid split.\nIt can be shown that index 2 is the minimum index of a valid split.\n```\n\n**Example 2:**\n\n```\n\n**Input:** nums = [2,1,3,1,1,1,7,1,2,1]\n**Output:** 4\n**Explanation:** We can split the array at index 4 to obtain arrays [2,1,3,1,1] and [1,7,1,2,1].\nIn array [2,1,3,1,1], element 1 is dominant since it occurs thrice in the array and 3 * 2 > 5.\nIn array [1,7,1,2,1], element 1 is dominant since it occurs thrice in the array and 3 * 2 > 5.\nBoth [2,1,3,1,1] and [1,7,1,2,1] have the same dominant element as nums, so this is a valid split.\nIt can be shown that index 4 is the minimum index of a valid split.\n```\n\n**Example 3:**\n\n```\n\n**Input:** nums = [3,3,3,3,7,2,2]\n**Output:** -1\n**Explanation:** It can be shown that there is no valid split.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= nums.length <= 105`\n\n- `1 <= nums[i] <= 109`\n\n- `nums` has exactly one dominant element.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Find the dominant element of nums by using a hashmap to maintain element frequency, we denote the dominant element as x and its frequency as f."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "For each index in [0, n - 2], calculate f1, x’s frequency in the subarray [0, i] when looping the index. And f2, x’s frequency in the subarray [i + 1, n - 1] which is equal to f - f1. Then we can check whether x is dominant in both subarrays."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "majority-element",
+    "partition-array-into-disjoint-intervals"
+  ],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,194 @@
+{
+  "id": 417,
+  "slug": "b-tree-search",
+  "title": "B-Tree Search",
+  "difficulty": "Medium",
+  "pattern": "trees",
+  "topics": [
+    "dataset",
+    "trees"
+  ],
+  "statementMd": "Given a B-Tree of order 'm' (represented as a nested dictionary) and a key, determine if the key exists in the B-Tree. Return 1 if the key exists, and 0 otherwise. Assume the B-Tree is properly constructed, meaning it adheres to the B-Tree properties (all leaves are at the same level, nodes are at least half full, etc.).",
+  "constraintsMd": "- Keys are integers.\n- The order 'm' is implicitly defined by the structure of the B-Tree.\n- The B-Tree is a valid B-Tree.",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a trees to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, key: int, btree: dict) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"key\":5,\"btree\":{\"keys\":[3,6,9],\"children\":[{\"keys\":[1,2],\"children\":[]},{\"keys\":[4,5],\"children\":[]},{\"keys\":[7,8],\"children\":[]},{\"keys\":[10,11],\"children\":[]}]}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"key\":15,\"btree\":{\"keys\":[10,20],\"children\":[{\"keys\":[5,8],\"children\":[]},{\"keys\":[12,15,18],\"children\":[]},{\"keys\":[22,25],\"children\":[]}]}}",
+      "expectedStdout": "1"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"key\":0,\"btree\":{\"keys\":[],\"children\":[{\"keys\":[0],\"children\":[]}]}}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"key\":100,\"btree\":{\"keys\":[50,100],\"children\":[{\"keys\":[20,30,40],\"children\":[]},{\"keys\":[60,70,80],\"children\":[]},{\"keys\":[90,95],\"children\":[]}]}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"key\":-10,\"btree\":{\"keys\":[-20,0],\"children\":[{\"keys\":[-30,-25,-15],\"children\":[]},{\"keys\":[-5,-10],\"children\":[]},{\"keys\":[5,10],\"children\":[]}]}}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"key\":7,\"btree\":{\"keys\":[3,6,9],\"children\":[{\"keys\":[1,2],\"children\":[]},{\"keys\":[4,5,7],\"children\":[]},{\"keys\":[8,10],\"children\":[]}]}}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"key\":40,\"btree\":{\"keys\":[20,60],\"children\":[{\"keys\":[10,15,30],\"children\":[]},{\"keys\":[35,40,50],\"children\":[]},{\"keys\":[65,70,80],\"children\":[]}]}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"key\":-5,\"btree\":{\"keys\":[-10,-5],\"children\":[{\"keys\":[-20,-15],\"children\":[]},{\"keys\":[0,5],\"children\":[]}]}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"key\":1,\"btree\":{\"keys\":[2,3],\"children\":[{\"keys\":[1],\"children\":[]},{\"keys\":[4,5],\"children\":[]}]}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"key\":11,\"btree\":{\"keys\":[10],\"children\":[{\"keys\":[5,7],\"children\":[]},{\"keys\":[11,12,15],\"children\":[]}]}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"key\":0,\"btree\":{\"keys\":[0],\"children\":[{\"keys\":[-5,-3],\"children\":[]},{\"keys\":[2,4],\"children\":[]}]}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"key\":50,\"btree\":{\"keys\":[30,60],\"children\":[{\"keys\":[20,25],\"children\":[]},{\"keys\":[35,40,45],\"children\":[]},{\"keys\":[50,55],\"children\":[]}]}}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"key\":-20,\"btree\":{\"keys\":[-30,-10],\"children\":[{\"keys\":[-40,-35],\"children\":[]},{\"keys\":[-25,-20],\"children\":[]},{\"keys\":[-5,0],\"children\":[]}]}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"key\":8,\"btree\":{\"keys\":[5,9],\"children\":[{\"keys\":[2,3,4],\"children\":[]},{\"keys\":[6,7,8],\"children\":[]}]}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"key\":100,\"btree\":{\"keys\":[50,150],\"children\":[{\"keys\":[20,30,40],\"children\":[]},{\"keys\":[60,70,80,90,100],\"children\":[]},{\"keys\":[110,120,130],\"children\":[]}]}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"key\":-1,\"btree\":{\"keys\":[-5,0],\"children\":[{\"keys\":[-10,-8,-6],\"children\":[]},{\"keys\":[-4,-3,-2,-1],\"children\":[]}]}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 16,
+      "stdin": "{\"key\":17,\"btree\":{\"keys\":[10,20],\"children\":[{\"keys\":[5,7,8],\"children\":[]},{\"keys\":[12,15,17,18],\"children\":[]},{\"keys\":[22,25],\"children\":[]}]}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"key\":-8,\"btree\":{\"keys\":[-10,0],\"children\":[{\"keys\":[-20,-15,-12],\"children\":[]},{\"keys\":[-9,-8,-5],\"children\":[]},{\"keys\":[5,10],\"children\":[]}]}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 18,
+      "stdin": "{\"key\":42,\"btree\":{\"keys\":[20,60],\"children\":[{\"keys\":[10,15,18],\"children\":[]},{\"keys\":[22,25,30,35],\"children\":[]},{\"keys\":[40,42,45],\"children\":[]},{\"keys\":[50,55,58],\"children\":[]}]}}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 19,
+      "stdin": "{\"key\":99,\"btree\":{\"keys\":[50,100],\"children\":[{\"keys\":[20,30,40],\"children\":[]},{\"keys\":[55,60,65,70],\"children\":[]},{\"keys\":[80,85,90,95,99],\"children\":[]}]}}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 20,
+      "stdin": "{\"key\":13,\"btree\":{\"keys\":[10,20],\"children\":[{\"keys\":[5,8],\"children\":[]},{\"keys\":[12,13,15],\"children\":[]},{\"keys\":[22,25],\"children\":[]}]}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"key\":-3,\"btree\":{\"keys\":[-5,0],\"children\":[{\"keys\":[-10,-8,-6],\"children\":[]},{\"keys\":[-4,-3,-2,-1],\"children\":[]}]}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 22,
+      "stdin": "{\"key\":28,\"btree\":{\"keys\":[20,40,60],\"children\":[{\"keys\":[10,15],\"children\":[]},{\"keys\":[22,25,28],\"children\":[]},{\"keys\":[35,38],\"children\":[]},{\"keys\":[50,55,58],\"children\":[]}]}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 23,
+      "stdin": "{\"key\":66,\"btree\":{\"keys\":[20,40,60],\"children\":[{\"keys\":[10,15],\"children\":[]},{\"keys\":[25,30,35],\"children\":[]},{\"keys\":[45,50,55],\"children\":[]},{\"keys\":[65,66,70],\"children\":[]}]}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 24,
+      "stdin": "{\"key\":-11,\"btree\":{\"keys\":[-20,-10],\"children\":[{\"keys\":[-30,-25],\"children\":[]},{\"keys\":[-15,-11,-5],\"children\":[]},{\"keys\":[0,5],\"children\":[]}]}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 25,
+      "stdin": "{\"key\":4,\"btree\":{\"keys\":[2,6],\"children\":[{\"keys\":[1,3,4],\"children\":[]},{\"keys\":[5,7,8],\"children\":[]}]}}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 26,
+      "stdin": "{\"key\":19,\"btree\":{\"keys\":[10,20],\"children\":[{\"keys\":[5,8],\"children\":[]},{\"keys\":[12,15,18,19],\"children\":[]},{\"keys\":[22,25],\"children\":[]}]}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 27,
+      "stdin": "{\"key\":88,\"btree\":{\"keys\":[50,100],\"children\":[{\"keys\":[20,30,40],\"children\":[]},{\"keys\":[55,60,65,70],\"children\":[]},{\"keys\":[80,85,88,95],\"children\":[]}]}}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 28,
+      "stdin": "{\"key\":31,\"btree\":{\"keys\":[20,40,60],\"children\":[{\"keys\":[10,15,18],\"children\":[]},{\"keys\":[22,25,28,30],\"children\":[]},{\"keys\":[35,38,42],\"children\":[]},{\"keys\":[50,55,58,61],\"children\":[]}]}}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 29,
+      "stdin": "{\"key\":-22,\"btree\":{\"keys\":[-30,-10],\"children\":[{\"keys\":[-40,-35,-32],\"children\":[]},{\"keys\":[-25,-22,-20],\"children\":[]},{\"keys\":[-5,0,5],\"children\":[]}]}}",
+      "expectedStdout": "1"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

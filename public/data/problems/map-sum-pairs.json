@@ -1,0 +1,72 @@
+{
+  "id": 0,
+  "slug": "map-sum-pairs",
+  "title": "Map Sum Pairs",
+  "difficulty": "Medium",
+  "pattern": "tries",
+  "topics": [
+    "Hash Table",
+    "String",
+    "Design",
+    "Trie"
+  ],
+  "statementMd": "Design a map that allows you to do the following:\n\n- Maps a string key to a given value.\n\n- Returns the sum of the values that have a key with a prefix equal to a given string.\n\nImplement the `MapSum` class:\n\n- `MapSum()` Initializes the `MapSum` object.\n\n- `void insert(String key, int val)` Inserts the `key-val` pair into the map. If the `key` already existed, the original `key-value` pair will be overridden to the new one.\n\n- `int sum(string prefix)` Returns the sum of all the pairs' value whose `key` starts with the `prefix`.\n\n \n\n**Example 1:**\n\n```\n\n**Input**\n[\"MapSum\", \"insert\", \"sum\", \"insert\", \"sum\"]\n[[], [\"apple\", 3], [\"ap\"], [\"app\", 2], [\"ap\"]]\n**Output**\n[null, null, 3, null, 5]\n\n**Explanation**\nMapSum mapSum = new MapSum();\nmapSum.insert(\"apple\", 3);\nmapSum.sum(\"ap\");           // return 3 (apple = 3)\nmapSum.insert(\"app\", 2);\nmapSum.sum(\"ap\");           // return 5 (apple + app = 3 + 2 = 5)\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= key.length, prefix.length <= 50`\n\n- `key` and `prefix` consist of only lowercase English letters.\n\n- `1 <= val <= 1000`\n\n- At most `50` calls will be made to `insert` and `sum`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a tries to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass TrieNode:\n  def __init__(self):\n    self.children: Dict[str, TrieNode] = defaultdict(TrieNode)\n    self.sum = 0\n\n\nclass MapSum:\n  def __init__(self):\n    self.root = TrieNode()\n    self.keyToVal = {}\n\n  def insert(self, key: str, val: int) -> None:\n    diff = val - self.keyToVal.get(key, 0)\n    node: TrieNode = self.root\n    for c in key:\n      if c not in node.children:\n        node.children[c] = TrieNode()\n      node = node.children[c]\n      node.sum += diff\n    self.keyToVal[key] = val\n\n  def sum(self, prefix: str) -> int:\n    node: TrieNode = self.root\n    for c in prefix:\n      if c not in node.children:\n        return 0\n      node = node.children[c]\n    return node.sum",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class TrieNode {\n  public TrieNode[] children = new TrieNode[26];\n  public int sum = 0;\n}\n\nclass MapSum {\n  public void insert(String key, int val) {\n    final int diff = val - keyToVal.getOrDefault(key, 0);\n    TrieNode node = root;\n    for (final char c : key.toCharArray()) {\n      final int i = c - 'a';\n      if (node.children[i] == null)\n        node.children[i] = new TrieNode();\n      node = node.children[i];\n      node.sum += diff;\n    }\n    keyToVal.put(key, val);\n  }\n\n  public int sum(String prefix) {\n    TrieNode node = root;\n    for (final char c : prefix.toCharArray()) {\n      final int i = c - 'a';\n      if (node.children[i] == null)\n        return 0;\n      node = node.children[i];\n    }\n    return node.sum;\n  }\n\n  private TrieNode root = new TrieNode();\n  private Map<String, Integer> keyToVal = new HashMap<>();\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "struct TrieNode {\n  vector<shared_ptr<TrieNode>> children;\n  int sum = 0;\n  TrieNode() : children(26) {}\n};\n\nclass MapSum {\n public:\n  void insert(string key, int val) {\n    const int diff = val - keyToVal[key];\n    shared_ptr<TrieNode> node = root;\n    for (const char c : key) {\n      const int i = c - 'a';\n      if (node->children[i] == nullptr)\n        node->children[i] = make_shared<TrieNode>();\n      node = node->children[i];\n      node->sum += diff;\n    }\n    keyToVal[key] = val;\n  }\n\n  int sum(string prefix) {\n    shared_ptr<TrieNode> node = root;\n    for (const char c : prefix) {\n      const int i = c - 'a';\n      if (node->children[i] == nullptr)\n        return 0;\n      node = node->children[i];\n    }\n    return node->sum;\n  }\n\n private:\n  shared_ptr<TrieNode> root = make_shared<TrieNode>();\n  unordered_map<string, int> keyToVal;\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "sort-the-jumbled-numbers",
+    "sum-of-prefix-scores-of-strings"
+  ],
+  "hasPythonJudge": false
+}

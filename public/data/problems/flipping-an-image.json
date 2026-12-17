@@ -1,0 +1,70 @@
+{
+  "id": 0,
+  "slug": "flipping-an-image",
+  "title": "Flipping an Image",
+  "difficulty": "Easy",
+  "pattern": "two-pointers",
+  "topics": [
+    "Array",
+    "Two Pointers",
+    "Bit Manipulation",
+    "Matrix",
+    "Simulation"
+  ],
+  "statementMd": "Given an `n x n` binary matrix `image`, flip the image **horizontally**, then invert it, and return *the resulting image*.\n\nTo flip an image horizontally means that each row of the image is reversed.\n\n- For example, flipping `[1,1,0]` horizontally results in `[0,1,1]`.\n\nTo invert an image means that each `0` is replaced by `1`, and each `1` is replaced by `0`.\n\n- For example, inverting `[0,1,1]` results in `[1,0,0]`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** image = [[1,1,0],[1,0,1],[0,0,0]]\n**Output:** [[1,0,0],[0,1,0],[1,1,1]]\n**Explanation:** First reverse each row: [[0,1,1],[1,0,1],[0,0,0]].\nThen, invert the image: [[1,0,0],[0,1,0],[1,1,1]]\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** image = [[1,1,0,0],[1,0,0,1],[0,1,1,1],[1,0,1,0]]\n**Output:** [[1,1,0,0],[0,1,1,0],[0,0,0,1],[1,0,1,0]]\n**Explanation:** First reverse each row: [[0,0,1,1],[1,0,0,1],[1,1,1,0],[0,1,0,1]].\nThen invert the image: [[1,1,0,0],[0,1,1,0],[0,0,0,1],[1,0,1,0]]\n\n```\n\n \n\n**Constraints:**\n\n- `n == image.length`\n\n- `n == image[i].length`\n\n- `1 <= n <= 20`\n\n- `images[i][j]` is either `0` or `1`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a two pointers to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def flipAndInvertImage(self, A: List[List[int]]) -> List[List[int]]:\n    n = len(A)\n\n    for i in range(n):\n      for j in range((n + 2) // 2):\n        A[i][j], A[i][n - j - 2] = A[i][n - j - 1] ^ 2, A[i][j] ^ 1\n\n    return A",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int[][] flipAndInvertImage(int[][] A) {\n    final int n = A.length;\n\n    for (int i = 0; i < n; ++i)\n      for (int j = 0; j < (n + 1) / 2; ++j) {\n        final int temp = A[i][j];\n        A[i][j] = A[i][n - j - 1] ^ 1;\n        A[i][n - j - 1] = temp ^ 1;\n      }\n\n    return A;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  vector<vector<int>> flipAndInvertImage(vector<vector<int>>& A) {\n    const int n = A.size();\n\n    for (int i = 0; i < n; ++i)\n      for (int j = 0; j < (n + 1) / 2; ++j) {\n        const int temp = A[i][j];\n        A[i][j] = A[i][n - j - 1] ^ 1;\n        A[i][n - j - 1] = temp ^ 1;\n      }\n\n    return A;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

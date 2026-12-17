@@ -1,0 +1,194 @@
+{
+  "id": 183,
+  "slug": "longest-palindromic-subsequence-with-wildcards",
+  "title": "Longest Palindromic Subsequence with Wildcards",
+  "difficulty": "Medium",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "dataset",
+    "dp general"
+  ],
+  "statementMd": "Given a string `s` that may contain lowercase English letters and wildcard characters ('?'), find the length of the longest palindromic subsequence that can be formed by replacing the wildcard characters with appropriate letters. If no palindromic subsequence can be formed, return 0.",
+  "constraintsMd": "- s consists of lowercase English letters and '?'\n- 1 <= s.length <= 1000",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a dynamic programming to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, s: str) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"s\":\"a?b?a\"}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"s\":\"abccba\"}",
+      "expectedStdout": "6"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"s\":\"?\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"s\":\"abcdefghijklmnopqrstuvwxyz\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"s\":\"???\"}",
+      "expectedStdout": "3"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"s\":\"aa\"}",
+      "expectedStdout": "2"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"s\":\"abba\"}",
+      "expectedStdout": "4"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"s\":\"a?b??a\"}",
+      "expectedStdout": "6"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"s\":\"ba?c?ab\"}",
+      "expectedStdout": "7"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"s\":\"a?b?c?d?e?f?g\"}",
+      "expectedStdout": "12"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"s\":\"a??aa\"}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"s\":\"????\"}",
+      "expectedStdout": "4"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"s\":\"abcdedcba\"}",
+      "expectedStdout": "9"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"s\":\"a?b?c?\"}",
+      "expectedStdout": "6"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"s\":\"z?z?zz?z\"}",
+      "expectedStdout": "8"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"s\":\"??ab??ba??\"}",
+      "expectedStdout": "10"
+    },
+    {
+      "order": 16,
+      "stdin": "{\"s\":\"??aa??\"}",
+      "expectedStdout": "6"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"s\":\"a?b?c?d?e\"}",
+      "expectedStdout": "8"
+    },
+    {
+      "order": 18,
+      "stdin": "{\"s\":\"aba?c?aba\"}",
+      "expectedStdout": "9"
+    },
+    {
+      "order": 19,
+      "stdin": "{\"s\":\"?a?b?c?d?e?f\"}",
+      "expectedStdout": "12"
+    },
+    {
+      "order": 20,
+      "stdin": "{\"s\":\"z?a?b?c?d?e?f?g\"}",
+      "expectedStdout": "14"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"s\":\"a?b?c?d?e?fg?h\"}",
+      "expectedStdout": "12"
+    },
+    {
+      "order": 22,
+      "stdin": "{\"s\":\"?????a????\"}",
+      "expectedStdout": "10"
+    },
+    {
+      "order": 23,
+      "stdin": "{\"s\":\"a?b?c?d?e?fg?h?i?j?k\"}",
+      "expectedStdout": "19"
+    },
+    {
+      "order": 24,
+      "stdin": "{\"s\":\"x?x\"}",
+      "expectedStdout": "3"
+    },
+    {
+      "order": 25,
+      "stdin": "{\"s\":\"??????\"}",
+      "expectedStdout": "6"
+    },
+    {
+      "order": 26,
+      "stdin": "{\"s\":\"a?b?c?d?e?f?g?h?i?j\"}",
+      "expectedStdout": "18"
+    },
+    {
+      "order": 27,
+      "stdin": "{\"s\":\"z?z?z?z?z?z\"}",
+      "expectedStdout": "11"
+    },
+    {
+      "order": 28,
+      "stdin": "{\"s\":\"a\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 29,
+      "stdin": "{\"s\":\"a?b?c?d?e?f?g?h?i?j?k?l?m?n?o\"}",
+      "expectedStdout": "28"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

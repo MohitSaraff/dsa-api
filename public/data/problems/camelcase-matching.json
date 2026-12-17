@@ -1,0 +1,70 @@
+{
+  "id": 0,
+  "slug": "camelcase-matching",
+  "title": "Camelcase Matching",
+  "difficulty": "Medium",
+  "pattern": "two-pointers",
+  "topics": [
+    "Array",
+    "Two Pointers",
+    "String",
+    "Trie",
+    "String Matching"
+  ],
+  "statementMd": "Given an array of strings `queries` and a string `pattern`, return a boolean array `answer` where `answer[i]` is `true` if `queries[i]` matches `pattern`, and `false` otherwise.\n\nA query word `queries[i]` matches `pattern` if you can insert lowercase English letters into the pattern so that it equals the query. You may insert a character at any position in pattern or you may choose not to insert any characters **at all**.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** queries = [\"FooBar\",\"FooBarTest\",\"FootBall\",\"FrameBuffer\",\"ForceFeedBack\"], pattern = \"FB\"\n**Output:** [true,false,true,true,false]\n**Explanation:** \"FooBar\" can be generated like this \"F\" + \"oo\" + \"B\" + \"ar\".\n\"FootBall\" can be generated like this \"F\" + \"oot\" + \"B\" + \"all\".\n\"FrameBuffer\" can be generated like this \"F\" + \"rame\" + \"B\" + \"uffer\".\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** queries = [\"FooBar\",\"FooBarTest\",\"FootBall\",\"FrameBuffer\",\"ForceFeedBack\"], pattern = \"FoBa\"\n**Output:** [true,false,true,false,false]\n**Explanation:** \"FooBar\" can be generated like this \"Fo\" + \"o\" + \"Ba\" + \"r\".\n\"FootBall\" can be generated like this \"Fo\" + \"ot\" + \"Ba\" + \"ll\".\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** queries = [\"FooBar\",\"FooBarTest\",\"FootBall\",\"FrameBuffer\",\"ForceFeedBack\"], pattern = \"FoBaT\"\n**Output:** [false,true,false,false,false]\n**Explanation:** \"FooBarTest\" can be generated like this \"Fo\" + \"o\" + \"Ba\" + \"r\" + \"T\" + \"est\".\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= pattern.length, queries.length <= 100`\n\n- `1 <= queries[i].length <= 100`\n\n- `queries[i]` and `pattern` consist of English letters.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Given a single pattern and word, how can we solve it?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "One way to do it is using a DP (pos1, pos2) where pos1 is a pointer to the word and pos2 to the pattern and returns true if we can match the pattern with the given word."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "We have two scenarios: The first one is when `word[pos1] == pattern[pos2]`, then the transition will be just DP(pos1 + 1, pos2 + 1). The second scenario is when `word[pos1]` is lowercase then we can add this character to the pattern so that the transition is just DP(pos1 + 1, pos2)\r\nThe case base is `if (pos1 == n && pos2 == m) return true;` Where n and m are the sizes of the strings word and pattern respectively."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def camelMatch(self, queries: List[str], pattern: str) -> List[bool]:\n    def isMatch(q: str) -> bool:\n      j = 0\n\n      for i, c in enumerate(q):\n        if j < len(pattern) and c == pattern[j]:\n          j += 1\n        elif c.isupper():\n          return False\n\n      return j == len(pattern)\n\n    return [isMatch(q) for q in queries]",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public List<Boolean> camelMatch(String[] queries, String pattern) {\n    List<Boolean> ans = new ArrayList<>();\n\n    for (final String q : queries)\n      ans.add(isMatch(q, pattern));\n\n    return ans;\n  }\n\n  private boolean isMatch(final String q, final String pattern) {\n    int j = 0;\n\n    for (int i = 0; i < q.length(); ++i)\n      if (j < pattern.length() && q.charAt(i) == pattern.charAt(j))\n        ++j;\n      else if (Character.isUpperCase(q.charAt(i)))\n        return false;\n\n    return j == pattern.length();\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  vector<bool> camelMatch(vector<string>& queries, string pattern) {\n    vector<bool> ans;\n\n    for (const string& q : queries)\n      ans.push_back(isMatch(q, pattern));\n\n    return ans;\n  }\n\n private:\n  bool isMatch(const string& q, const string& pattern) {\n    int j = 0;\n\n    for (int i = 0; i < q.length(); ++i)\n      if (j < pattern.length() && q[i] == pattern[j])\n        ++j;\n      else if (isupper(q[i]))\n        return false;\n\n    return j == pattern.length();\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

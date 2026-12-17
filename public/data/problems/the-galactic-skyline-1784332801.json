@@ -1,0 +1,265 @@
+{
+  "id": 510,
+  "slug": "the-galactic-skyline-1784332801",
+  "title": "The Galactic Skyline",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [],
+  "statementMd": "In a distant galaxy, there are `n` skyscrapers of different heights. The heights of the skyscrapers are given in an array `heights`. The galaxy is experiencing a severe storm, and the skyscrapers are in danger of being destroyed. The storm's intensity is given by an array `intensities`. The `i-th` skyscraper can withstand the storm if the sum of its height and the maximum intensity of the storm in the range `[i - `k`, i + `k`]` is less than or equal to the height of the tallest skyscraper in that range. Find the minimum `k` such that all skyscrapers can withstand the storm. If no such `k` exists, return `-1`.\n\n   **Constraints:**\n   - `1 <= n <= 100000`\n   - `1 <= heights[i] <= 1000000`\n   - `1 <= intensities[i] <= 1000000`\n   - `0 <= k <= n - 1`\n\n   **Example:**\n   - Input: `heights = [10, 20, 30, 40, 50]`, `intensities = [5, 10, 15, 20, 25]`\n   - Output: `2`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, heights: List[int], intensities: List[int]) -> int:\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 1,
+      "stdin": "{\"heights\":[1],\"intensities\":[1]}",
+      "expectedStdout": "2"
+    },
+    {
+      "order": 2,
+      "stdin": "{\"heights\":[10,20,30],\"intensities\":[5,10,15]}",
+      "expectedStdout": "4"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"heights\":[1000000],\"intensities\":[1000000]}",
+      "expectedStdout": "2"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 4,
+      "stdin": "{\"heights\":[1,2,3,4,5],\"intensities\":[5,10,15,20,25]}",
+      "expectedStdout": "6"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"heights\":[10,20,30,40,50],\"intensities\":[5,10,15,20,25]}",
+      "expectedStdout": "6"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"heights\":[100,200,300,400,500],\"intensities\":[50,100,150,200,250]}",
+      "expectedStdout": "6"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"heights\":[1,1,1,1,1],\"intensities\":[1,1,1,1,1]}",
+      "expectedStdout": "6"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"heights\":[1000000,1000000,1000000,1000000,1000000],\"intensities\":[1000000,1000000,1000000,1000000,1000000]}",
+      "expectedStdout": "6"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"heights\":[10,20,30,40,50,60,70,80,90,100],\"intensities\":[5,10,15,20,25,30,35,40,45,50]}",
+      "expectedStdout": "11"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"heights\":[1,2,3,4,5,6,7,8,9,10],\"intensities\":[1,2,3,4,5,6,7,8,9,10]}",
+      "expectedStdout": "11"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"heights\":[100,200,300,400,500,600,700,800,900,1000],\"intensities\":[50,100,150,200,250,300,350,400,450,500]}",
+      "expectedStdout": "11"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"heights\":[1,1,1,1,1,1,1,1,1,1],\"intensities\":[1,1,1,1,1,1,1,1,1,1]}",
+      "expectedStdout": "11"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"heights\":[1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000],\"intensities\":[1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000]}",
+      "expectedStdout": "11"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"heights\":[10,20,30,40,50,60,70,80,90,100,110,120],\"intensities\":[5,10,15,20,25,30,35,40,45,50,55,60]}",
+      "expectedStdout": "13"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"heights\":[1,2,3,4,5,6,7,8,9,10,11,12],\"intensities\":[1,2,3,4,5,6,7,8,9,10,11,12]}",
+      "expectedStdout": "13"
+    },
+    {
+      "order": 16,
+      "stdin": "{\"heights\":[100,200,300,400,500,600,700,800,900,1000,1100,1200],\"intensities\":[50,100,150,200,250,300,350,400,450,500,550,600]}",
+      "expectedStdout": "13"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"heights\":[1,1,1,1,1,1,1,1,1,1,1,1],\"intensities\":[1,1,1,1,1,1,1,1,1,1,1,1]}",
+      "expectedStdout": "13"
+    },
+    {
+      "order": 18,
+      "stdin": "{\"heights\":[1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000],\"intensities\":[1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000]}",
+      "expectedStdout": "13"
+    },
+    {
+      "order": 19,
+      "stdin": "{\"heights\":[10,20,30,40,50,60,70,80,90,100,110,120,130],\"intensities\":[5,10,15,20,25,30,35,40,45,50,55,60,65]}",
+      "expectedStdout": "14"
+    },
+    {
+      "order": 20,
+      "stdin": "{\"heights\":[1,2,3,4,5,6,7,8,9,10,11,12,13],\"intensities\":[1,2,3,4,5,6,7,8,9,10,11,12,13]}",
+      "expectedStdout": "14"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"heights\":[100,200,300,400,500,600,700,800,900,1000,1100,1200,1300],\"intensities\":[50,100,150,200,250,300,350,400,450,500,550,600,650]}",
+      "expectedStdout": "14"
+    },
+    {
+      "order": 22,
+      "stdin": "{\"heights\":[1,1,1,1,1,1,1,1,1,1,1,1,1],\"intensities\":[1,1,1,1,1,1,1,1,1,1,1,1,1]}",
+      "expectedStdout": "14"
+    },
+    {
+      "order": 23,
+      "stdin": "{\"heights\":[1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000],\"intensities\":[1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000]}",
+      "expectedStdout": "14"
+    },
+    {
+      "order": 24,
+      "stdin": "{\"heights\":[10,20,30,40,50,60,70,80,90,100,110,120,130,140],\"intensities\":[5,10,15,20,25,30,35,40,45,50,55,60,65,70]}",
+      "expectedStdout": "15"
+    },
+    {
+      "order": 25,
+      "stdin": "{\"heights\":[1,2,3,4,5,6,7,8,9,10,11,12,13,14],\"intensities\":[1,2,3,4,5,6,7,8,9,10,11,12,13,14]}",
+      "expectedStdout": "15"
+    },
+    {
+      "order": 26,
+      "stdin": "{\"heights\":[100,200,300,400,500,600,700,800,900,1000,1100,1200,1300,1400],\"intensities\":[50,100,150,200,250,300,350,400,450,500,550,600,650,700]}",
+      "expectedStdout": "15"
+    },
+    {
+      "order": 27,
+      "stdin": "{\"heights\":[1,1,1,1,1,1,1,1,1,1,1,1,1,1],\"intensities\":[1,1,1,1,1,1,1,1,1,1,1,1,1,1]}",
+      "expectedStdout": "15"
+    },
+    {
+      "order": 28,
+      "stdin": "{\"heights\":[1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000],\"intensities\":[1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000]}",
+      "expectedStdout": "15"
+    },
+    {
+      "order": 29,
+      "stdin": "{\"heights\":[10,20,30,40,50,60,70,80,90,100,110,120,130,140,150],\"intensities\":[5,10,15,20,25,30,35,40,45,50,55,60,65,70,75]}",
+      "expectedStdout": "16"
+    },
+    {
+      "order": 30,
+      "stdin": "{\"heights\":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],\"intensities\":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]}",
+      "expectedStdout": "16"
+    },
+    {
+      "order": 31,
+      "stdin": "{\"heights\":[100,200,300,400,500,600,700,800,900,1000,1100,1200,1300,1400,1500],\"intensities\":[50,100,150,200,250,300,350,400,450,500,550,600,650,700,750]}",
+      "expectedStdout": "16"
+    },
+    {
+      "order": 32,
+      "stdin": "{\"heights\":[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],\"intensities\":[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]}",
+      "expectedStdout": "16"
+    },
+    {
+      "order": 33,
+      "stdin": "{\"heights\":[1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000],\"intensities\":[1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000]}",
+      "expectedStdout": "16"
+    },
+    {
+      "order": 34,
+      "stdin": "{\"heights\":[10,20,30,40,50,60,70,80,90,100,110,120,130,140,150,160],\"intensities\":[5,10,15,20,25,30,35,40,45,50,55,60,65,70,75,80]}",
+      "expectedStdout": "17"
+    },
+    {
+      "order": 35,
+      "stdin": "{\"heights\":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16],\"intensities\":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16]}",
+      "expectedStdout": "17"
+    },
+    {
+      "order": 36,
+      "stdin": "{\"heights\":[100,200,300,400,500,600,700,800,900,1000,1100,1200,1300,1400,1500,1600],\"intensities\":[50,100,150,200,250,300,350,400,450,500,550,600,650,700,750,800]}",
+      "expectedStdout": "17"
+    },
+    {
+      "order": 37,
+      "stdin": "{\"heights\":[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],\"intensities\":[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]}",
+      "expectedStdout": "17"
+    },
+    {
+      "order": 38,
+      "stdin": "{\"heights\":[1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000],\"intensities\":[1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000]}",
+      "expectedStdout": "17"
+    },
+    {
+      "order": 39,
+      "stdin": "{\"heights\":[10,20,30,40,50,60,70,80,90,100,110,120,130,140,150,160,170],\"intensities\":[5,10,15,20,25,30,35,40,45,50,55,60,65,70,75,80,85]}",
+      "expectedStdout": "18"
+    },
+    {
+      "order": 40,
+      "stdin": "{\"heights\":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17],\"intensities\":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17]}",
+      "expectedStdout": "18"
+    },
+    {
+      "order": 41,
+      "stdin": "{\"heights\":[100,200,300,400,500,600,700,800,900,1000,1100,1200,1300,1400,1500,1600,1700],\"intensities\":[50,100,150,200,250,300,350,400,450,500,550,600,650,700,750,800,850]}",
+      "expectedStdout": "18"
+    },
+    {
+      "order": 42,
+      "stdin": "{\"heights\":[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],\"intensities\":[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]}",
+      "expectedStdout": "18"
+    },
+    {
+      "order": 43,
+      "stdin": "{\"heights\":[1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000],\"intensities\":[1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000]}",
+      "expectedStdout": "18"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Optimal Solution",
+      "language": "python",
+      "code": "class Solution:\n    def solve(self, heights: List[int], intensities: List[int]) -> int:\n        def can_withstand(k):\n            for i in range(len(heights)):\n                max_height = 0\n                max_intensity = 0\n                for j in range(max(0, i - k), min(len(heights), i + k + 1)):\n                    max_height = max(max_height, heights[j])\n                    max_intensity = max(max_intensity, intensities[j])\n                if heights[i] + max_intensity > max_height:\n                    return False\n            return True\n        \n        left, right = 0, len(heights)\n        while left <= right:\n            mid = (left + right) // 2\n            if can_withstand(mid):\n                right = mid - 1\n            else:\n                left = mid + 1\n        if left == len(heights):\n            return -1\n        return left",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": true
+}

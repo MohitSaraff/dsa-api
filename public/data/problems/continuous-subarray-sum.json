@@ -1,0 +1,74 @@
+{
+  "id": 0,
+  "slug": "continuous-subarray-sum",
+  "title": "Continuous Subarray Sum",
+  "difficulty": "Medium",
+  "pattern": "math-geometry",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "Math",
+    "Prefix Sum"
+  ],
+  "statementMd": "Given an integer array nums and an integer k, return `true` *if *`nums`* has a **good subarray** or *`false`* otherwise*.\n\nA **good subarray** is a subarray where:\n\n- its length is **at least two**, and\n\n- the sum of the elements of the subarray is a multiple of `k`.\n\n**Note** that:\n\n- A **subarray** is a contiguous part of the array.\n\n- An integer `x` is a multiple of `k` if there exists an integer `n` such that `x = n * k`. `0` is **always** a multiple of `k`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** nums = [23,2,4,6,7], k = 6\n**Output:** true\n**Explanation:** [2, 4] is a continuous subarray of size 2 whose elements sum up to 6.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** nums = [23,2,6,4,7], k = 6\n**Output:** true\n**Explanation:** [23, 2, 6, 4, 7] is an continuous subarray of size 5 whose elements sum up to 42.\n42 is a multiple of 6 because 42 = 7 * 6 and 7 is an integer.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** nums = [23,2,6,4,7], k = 13\n**Output:** false\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= nums.length <= 105`\n\n- `0 <= nums[i] <= 109`\n\n- `0 <= sum(nums[i]) <= 231 - 1`\n\n- `1 <= k <= 231 - 1`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a math geometry to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def checkSubarraySum(self, nums: List[int], k: int) -> bool:\n    prefix = 0\n    prefixToIndex = {0: -1}\n\n    for i, num in enumerate(nums):\n      prefix += num\n      if k != 0:\n        prefix %= k\n      if prefix in prefixToIndex:\n        if i - prefixToIndex[prefix] > 1:\n          return True\n      else:\n        prefixToIndex[prefix] = i\n\n    return False",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public boolean checkSubarraySum(int[] nums, int k) {\n    int prefix = 0;\n    Map<Integer, Integer> prefixToIndex = new HashMap<>();\n    prefixToIndex.put(0, -1);\n\n    for (int i = 0; i < nums.length; ++i) {\n      prefix += nums[i];\n      if (k != 0)\n        prefix %= k;\n      if (prefixToIndex.containsKey(prefix)) {\n        if (i - prefixToIndex.get(prefix) > 1)\n          return true;\n      } else {\n        // Only add if absent, because the previous index is better\n        prefixToIndex.put(prefix, i);\n      }\n    }\n\n    return false;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  bool checkSubarraySum(vector<int>& nums, int k) {\n    unordered_map<int, int> prefixToIndex{{0, -1}};\n    int prefix = 0;\n\n    for (int i = 0; i < nums.size(); ++i) {\n      prefix += nums[i];\n      if (k != 0)\n        prefix %= k;\n      if (prefixToIndex.count(prefix)) {\n        if (i - prefixToIndex[prefix] > 1)\n          return true;\n      } else {\n        // Only add if absent, because the previous index is better\n        prefixToIndex[prefix] = i;\n      }\n    }\n\n    return false;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "subarray-sum-equals-k",
+    "minimum-number-of-operations-to-make-array-continuous",
+    "intervals-between-identical-elements",
+    "apply-operations-to-make-all-array-elements-equal-to-zero"
+  ],
+  "hasPythonJudge": false
+}

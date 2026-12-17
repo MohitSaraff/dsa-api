@@ -1,0 +1,48 @@
+{
+  "id": 0,
+  "slug": "number-of-subsequences-that-satisfy-the-given-sum-condition",
+  "title": "Number of Subsequences That Satisfy the Given Sum Condition",
+  "difficulty": "Medium",
+  "pattern": "two-pointers",
+  "topics": [
+    "Array",
+    "Two Pointers",
+    "Binary Search",
+    "Sorting"
+  ],
+  "statementMd": "You are given an array of integers `nums` and an integer `target`.\n\nReturn *the number of **non-empty** subsequences of *`nums`* such that the sum of the minimum and maximum element on it is less or equal to *`target`. Since the answer may be too large, return it **modulo** `109 + 7`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** nums = [3,5,6,7], target = 9\n**Output:** 4\n**Explanation:** There are 4 subsequences that satisfy the condition.\n[3] -> Min value + max value <= target (3 + 3 <= 9)\n[3,5] -> (3 + 5 <= 9)\n[3,5,6] -> (3 + 6 <= 9)\n[3,6] -> (3 + 6 <= 9)\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** nums = [3,3,6,8], target = 10\n**Output:** 6\n**Explanation:** There are 6 subsequences that satisfy the condition. (nums can have repeated numbers).\n[3] , [3] , [3,3], [3,6] , [3,6] , [3,3,6]\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** nums = [2,3,3,4,6,7], target = 12\n**Output:** 61\n**Explanation:** There are 63 non-empty subsequences, two of them do not satisfy the condition ([6,7], [7]).\nNumber of valid subsequences (63 - 2 = 61).\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= nums.length <= 105`\n\n- `1 <= nums[i] <= 106`\n\n- `1 <= target <= 106`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Sort the array nums."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Use two pointers approach: Given an index i (choose it as the minimum in a subsequence) find the maximum j where j ≥ i and nums[i] +nums[j] ≤ target."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Count the number of subsequences."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "minimum-operations-to-form-subsequence-with-target-sum",
+    "find-the-sum-of-subsequence-powers",
+    "find-the-sum-of-the-power-of-all-subsequences"
+  ],
+  "hasPythonJudge": false
+}

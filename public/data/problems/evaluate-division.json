@@ -1,0 +1,75 @@
+{
+  "id": 0,
+  "slug": "evaluate-division",
+  "title": "Evaluate Division",
+  "difficulty": "Medium",
+  "pattern": "graphs",
+  "topics": [
+    "Array",
+    "String",
+    "Depth-First Search",
+    "Breadth-First Search",
+    "Union Find",
+    "Graph",
+    "Shortest Path"
+  ],
+  "statementMd": "You are given an array of variable pairs `equations` and an array of real numbers `values`, where `equations[i] = [Ai, Bi]` and `values[i]` represent the equation `Ai / Bi = values[i]`. Each `Ai` or `Bi` is a string that represents a single variable.\n\nYou are also given some `queries`, where `queries[j] = [Cj, Dj]` represents the `jth` query where you must find the answer for `Cj / Dj = ?`.\n\nReturn *the answers to all queries*. If a single answer cannot be determined, return `-1.0`.\n\n**Note:** The input is always valid. You may assume that evaluating the queries will not result in division by zero and that there is no contradiction.\n\n**Note: **The variables that do not occur in the list of equations are undefined, so the answer cannot be determined for them.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** equations = [[\"a\",\"b\"],[\"b\",\"c\"]], values = [2.0,3.0], queries = [[\"a\",\"c\"],[\"b\",\"a\"],[\"a\",\"e\"],[\"a\",\"a\"],[\"x\",\"x\"]]\n**Output:** [6.00000,0.50000,-1.00000,1.00000,-1.00000]\n**Explanation:**\nGiven: *a / b = 2.0*, *b / c = 3.0*\nqueries are: *a / c = ?*, *b / a = ?*, *a / e = ?*, *a / a = ?*, *x / x = ? *\nreturn: [6.0, 0.5, -1.0, 1.0, -1.0 ]\nnote: x is undefined => -1.0\n```\n\n**Example 2:**\n\n```\n\n**Input:** equations = [[\"a\",\"b\"],[\"b\",\"c\"],[\"bc\",\"cd\"]], values = [1.5,2.5,5.0], queries = [[\"a\",\"c\"],[\"c\",\"b\"],[\"bc\",\"cd\"],[\"cd\",\"bc\"]]\n**Output:** [3.75000,0.40000,5.00000,0.20000]\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** equations = [[\"a\",\"b\"]], values = [0.5], queries = [[\"a\",\"b\"],[\"b\",\"a\"],[\"a\",\"c\"],[\"x\",\"y\"]]\n**Output:** [0.50000,2.00000,-1.00000,-1.00000]\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= equations.length <= 20`\n\n- `equations[i].length == 2`\n\n- `1 <= Ai.length, Bi.length <= 5`\n\n- `values.length == equations.length`\n\n- `0.0 < values[i] <= 20.0`\n\n- `1 <= queries.length <= 20`\n\n- `queries[i].length == 2`\n\n- `1 <= Cj.length, Dj.length <= 5`\n\n- `Ai, Bi, Cj, Dj` consist of lower case English letters and digits.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Do you recognize this as a graph problem?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a graphs to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def calcEquation(self, equations: List[List[str]], values: List[float], queries: List[List[str]]) -> List[float]:\n    ans = []\n    # graph[A][B] := A / B\n    graph = defaultdict(dict)\n\n    for (A, B), value in zip(equations, values):\n      graph[A][B] = value\n      graph[B][A] = 1 / value\n\n    # Returns A / C\n    def devide(A: str, C: str, seen: Set[str]) -> float:\n      if A == C:\n        return 1.0\n\n      seen.add(A)\n\n      # Value := A / B\n      for B, value in graph[A].items():\n        if B in seen:\n          continue\n        res = devide(B, C, seen)  # B / C\n        if res > 0:  # Valid\n          return value * res  # (A / B) * (B / C) = A / C\n\n      return -1.0  # Invalid\n\n    for A, C in queries:\n      if A not in graph and C not in graph:\n        ans.append(-1.0)\n      else:\n        ans.append(devide(A, C, set()))\n\n    return ans",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public double[] calcEquation(List<List<String>> equations, double[] values,\n                               List<List<String>> queries) {\n    double[] ans = new double[queries.size()];\n    // Graph.get(A).get(B) := A / B\n    Map<String, Map<String, Double>> graph = new HashMap<>();\n\n    // Construct the graph\n    for (int i = 0; i < equations.size(); ++i) {\n      final String A = equations.get(i).get(0);\n      final String B = equations.get(i).get(1);\n      graph.putIfAbsent(A, new HashMap<>());\n      graph.putIfAbsent(B, new HashMap<>());\n      graph.get(A).put(B, values[i]);\n      graph.get(B).put(A, 1.0 / values[i]);\n    }\n\n    for (int i = 0; i < queries.size(); ++i) {\n      final String A = queries.get(i).get(0);\n      final String C = queries.get(i).get(1);\n      if (!graph.containsKey(A) || !graph.containsKey(C))\n        ans[i] = -1.0;\n      else\n        ans[i] = divide(graph, A, C, new HashSet<>());\n    }\n\n    return ans;\n  }\n\n  // Returns A / C\n  private double divide(Map<String, Map<String, Double>> graph, final String A, final String C,\n                        Set<String> seen) {\n    if (A.equals(C))\n      return 1.0;\n\n    seen.add(A);\n\n    for (final String B : graph.get(A).keySet()) {\n      if (seen.contains(B))\n        continue;\n      final double res = divide(graph, B, C, seen); // B / C\n      if (res > 0)                                  // Valid result\n        return graph.get(A).get(B) * res;           // A / C = (A / B) * (B / C)\n    }\n\n    return -1.0; // Invalid result\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  vector<double> calcEquation(vector<vector<string>>& equations,\n                              vector<double>& values,\n                              vector<vector<string>>& queries) {\n    vector<double> ans;\n    // graph[A][B] := A / B\n    unordered_map<string, unordered_map<string, double>> graph;\n\n    for (int i = 0; i < equations.size(); ++i) {\n      const string& A = equations[i][0];\n      const string& B = equations[i][1];\n      graph[A][B] = values[i];\n      graph[B][A] = 1 / values[i];\n    }\n\n    for (const vector<string>& q : queries) {\n      const string& A = q[0];\n      const string& C = q[1];\n      if (!graph.count(A) || !graph.count(C))\n        ans.push_back(-1);\n      else\n        ans.push_back(divide(graph, A, C, unordered_set<string>()));\n    }\n\n    return ans;\n  }\n\n private:\n  // Returns A / C\n  double divide(\n      const unordered_map<string, unordered_map<string, double>>& graph,\n      const string& A, const string& C, unordered_set<string>&& seen) {\n    if (A == C)\n      return 1.0;\n\n    seen.insert(A);\n\n    // Value := A / B\n    for (const auto& [B, value] : graph.at(A)) {\n      if (seen.count(B))\n        continue;\n      const double res = divide(graph, B, C, move(seen));  // B / C\n      if (res > 0)                                         // Valid result\n        return value * res;  // A / C = (A / B) * (B / C)\n    }\n\n    return -1;  // Invalid result\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "check-for-contradictions-in-equations",
+    "maximize-amount-after-two-days-of-conversions"
+  ],
+  "hasPythonJudge": false
+}

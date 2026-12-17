@@ -1,0 +1,45 @@
+{
+  "id": 0,
+  "slug": "longer-contiguous-segments-of-ones-than-zeros",
+  "title": "Longer Contiguous Segments of Ones than Zeros",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "String"
+  ],
+  "statementMd": "Given a binary string `s`, return `true`* if the **longest** contiguous segment of *`1`'*s is **strictly longer** than the **longest** contiguous segment of *`0`'*s in *`s`, or return `false`* otherwise*.\n\n- For example, in `s = \"110100010\"` the longest continuous segment of `1`s has length `2`, and the longest continuous segment of `0`s has length `3`.\n\nNote that if there are no `0`'s, then the longest continuous segment of `0`'s is considered to have a length `0`. The same applies if there is no `1`'s.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** s = \"1101\"\n**Output:** true\n**Explanation:**\nThe longest contiguous segment of 1s has length 2: \"1101\"\nThe longest contiguous segment of 0s has length 1: \"1101\"\nThe segment of 1s is longer, so return true.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** s = \"111000\"\n**Output:** false\n**Explanation:**\nThe longest contiguous segment of 1s has length 3: \"111000\"\nThe longest contiguous segment of 0s has length 3: \"111000\"\nThe segment of 1s is not longer, so return false.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** s = \"110100010\"\n**Output:** false\n**Explanation:**\nThe longest contiguous segment of 1s has length 2: \"110100010\"\nThe longest contiguous segment of 0s has length 3: \"110100010\"\nThe segment of 1s is not longer, so return false.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= s.length <= 100`\n\n- `s[i]` is either `'0'` or `'1'`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Check every possible segment of 0s and 1s."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Is there a way to iterate through the string to keep track of the current character and its count?"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "max-consecutive-ones",
+    "count-subarrays-with-more-ones-than-zeros",
+    "check-if-binary-string-has-at-most-one-segment-of-ones"
+  ],
+  "hasPythonJudge": false
+}

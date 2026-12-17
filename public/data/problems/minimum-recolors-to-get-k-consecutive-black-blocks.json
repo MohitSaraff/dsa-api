@@ -1,0 +1,46 @@
+{
+  "id": 0,
+  "slug": "minimum-recolors-to-get-k-consecutive-black-blocks",
+  "title": "Minimum Recolors to Get K Consecutive Black Blocks",
+  "difficulty": "Easy",
+  "pattern": "sliding-window",
+  "topics": [
+    "String",
+    "Sliding Window"
+  ],
+  "statementMd": "You are given a **0-indexed** string `blocks` of length `n`, where `blocks[i]` is either `'W'` or `'B'`, representing the color of the `ith` block. The characters `'W'` and `'B'` denote the colors white and black, respectively.\n\nYou are also given an integer `k`, which is the desired number of **consecutive** black blocks.\n\nIn one operation, you can **recolor** a white block such that it becomes a black block.\n\nReturn* the **minimum** number of operations needed such that there is at least **one** occurrence of *`k`* consecutive black blocks.*\n\n \n\n**Example 1:**\n\n```\n\n**Input:** blocks = \"WBBWWBBWBW\", k = 7\n**Output:** 3\n**Explanation:**\nOne way to achieve 7 consecutive black blocks is to recolor the 0th, 3rd, and 4th blocks\nso that blocks = \"BBBBBBBWBW\".\nIt can be shown that there is no way to achieve 7 consecutive black blocks in less than 3 operations.\nTherefore, we return 3.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** blocks = \"WBWBBBW\", k = 2\n**Output:** 0\n**Explanation:**\nNo changes need to be made, since 2 consecutive black blocks already exist.\nTherefore, we return 0.\n\n```\n\n \n\n**Constraints:**\n\n- `n == blocks.length`\n\n- `1 <= n <= 100`\n\n- `blocks[i]` is either `'W'` or `'B'`.\n\n- `1 <= k <= n`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Iterate through all possible consecutive substrings of k characters."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Find the number of changes for each substring to make all blocks black, and return the minimum of these."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "max-consecutive-ones-iii",
+    "maximum-points-you-can-obtain-from-cards",
+    "maximum-number-of-vowels-in-a-substring-of-given-length"
+  ],
+  "hasPythonJudge": false
+}

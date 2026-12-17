@@ -1,0 +1,45 @@
+{
+  "id": 893,
+  "slug": "distribute-repeating-integers",
+  "title": "Distribute Repeating Integers",
+  "difficulty": "Hard",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Dynamic Programming",
+    "Backtracking",
+    "Bit Manipulation",
+    "Bitmask"
+  ],
+  "statementMd": "You are given an array of `n` integers, `nums`, where there are at most `50` unique values in the array. You are also given an array of `m` customer order quantities, `quantity`, where `quantity[i]` is the amount of integers the `ith` customer ordered. Determine if it is possible to distribute `nums` such that:\n\n- The `ith` customer gets **exactly** `quantity[i]` integers,\n\n- The integers the `ith` customer gets are **all equal**, and\n\n- Every customer is satisfied.\n\nReturn `true`* if it is possible to distribute *`nums`* according to the above conditions*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** nums = [1,2,3,4], quantity = [2]\n**Output:** false\n**Explanation:** The 0th customer cannot be given two different integers.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** nums = [1,2,3,3], quantity = [2]\n**Output:** true\n**Explanation:** The 0th customer is given [3,3]. The integers [1,2] are not used.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** nums = [1,1,2,2], quantity = [2,2]\n**Output:** true\n**Explanation:** The 0th customer is given [1,1], and the 1st customer is given [2,2].\n\n```\n\n \n\n**Constraints:**\n\n- `n == nums.length`\n\n- `1 <= n <= 105`\n\n- `1 <= nums[i] <= 1000`\n\n- `m == quantity.length`\n\n- `1 <= m <= 10`\n\n- `1 <= quantity[i] <= 105`\n\n- There are at most `50` unique values in `nums`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Count the frequencies of each number. For example, if nums = [4,4,5,5,5], frequencies = [2,3]."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Each customer wants all of their numbers to be the same. This means that each customer will be assigned to one number."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Use dynamic programming. Iterate through the numbers' frequencies, and choose some subset of customers to be assigned to this number."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

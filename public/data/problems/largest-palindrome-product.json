@@ -1,0 +1,67 @@
+{
+  "id": 0,
+  "slug": "largest-palindrome-product",
+  "title": "Largest Palindrome Product",
+  "difficulty": "Hard",
+  "pattern": "math-geometry",
+  "topics": [
+    "Math",
+    "Enumeration"
+  ],
+  "statementMd": "Given an integer n, return *the **largest palindromic integer** that can be represented as the product of two `n`-digits integers*. Since the answer can be very large, return it **modulo** `1337`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** n = 2\n**Output:** 987\nExplanation: 99 x 91 = 9009, 9009 % 1337 = 987\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** n = 1\n**Output:** 9\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= n <= 8`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a math geometry to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def largestPalindrome(self, n: int) -> int:\n    if n == 1:\n      return 9\n\n    kMod = 1337\n    upper = pow(10, n) - 1\n    lower = pow(10, n - 1) - 1\n\n    for i in range(upper, lower, -1):\n      cand = int(str(i) + str(i)[::-1])\n      j = upper\n      while j * j >= cand:\n        if cand % j == 0:\n          return cand % kMod\n        j -= 1",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int largestPalindrome(int n) {\n    if (n == 1)\n      return 9;\n\n    final int kMod = 1337;\n    final int upper = (int) Math.pow(10, n) - 1;\n    final int lower = (int) Math.pow(10, n - 1) - 1;\n\n    for (int i = upper; i > lower; --i) {\n      final long cand = getPalindromeCandidate(i);\n      for (long j = upper; j * j >= cand; --j)\n        if (cand % j == 0)\n          return (int) (cand % kMod);\n    }\n\n    throw new IllegalArgumentException();\n  }\n\n  private long getPalindromeCandidate(int i) {\n    final String reversed = new StringBuilder().append(i).reverse().toString();\n    return Long.valueOf(i + reversed);\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int largestPalindrome(int n) {\n    if (n == 1)\n      return 9;\n\n    constexpr int kMod = 1337;\n    const int upper = pow(10, n) - 1;\n    const int lower = pow(10, n - 1) - 1;\n\n    for (int i = upper; i > lower; --i) {\n      const long cand = getPalindromeCandidate(i);\n      for (long j = upper; j * j >= cand; --j)\n        if (cand % j == 0)\n          return cand % kMod;\n    }\n\n    throw;\n  }\n\n private:\n  long getPalindromeCandidate(int i) {\n    string reversed = to_string(i);\n    reverse(begin(reversed), end(reversed));\n    return stol(to_string(i) + reversed);\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

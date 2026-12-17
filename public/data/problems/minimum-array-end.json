@@ -1,0 +1,41 @@
+{
+  "id": 0,
+  "slug": "minimum-array-end",
+  "title": "Minimum Array End",
+  "difficulty": "Medium",
+  "pattern": "bit-manipulation",
+  "topics": [
+    "Bit Manipulation"
+  ],
+  "statementMd": "You are given two integers `n` and `x`. You have to construct an array of **positive** integers `nums` of size `n` where for every `0 <= i < n - 1`, `nums[i + 1]` is **greater than** `nums[i]`, and the result of the bitwise `AND` operation between all elements of `nums` is `x`.\n\nReturn the **minimum** possible value of `nums[n - 1]`.\n\n \n\n**Example 1:**\n\n**Input:** n = 3, x = 4\n\n**Output:** 6\n\n**Explanation:**\n\n`nums` can be `[4,5,6]` and its last element is 6.\n\n**Example 2:**\n\n**Input:** n = 2, x = 7\n\n**Output:** 15\n\n**Explanation:**\n\n`nums` can be `[7,15]` and its last element is 15.\n\n \n\n**Constraints:**\n\n- `1 <= n, x <= 108`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Each element of the array should be obtained by “merging” `x` and `v` where `v = 0, 1, 2, …(n - 1)`."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "To merge `x` with another number `v`, keep the set bits of `x` untouched, for all the other bits, fill the set bits of `v` from right to left in order one by one."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "So the final answer is the “merge” of `x` and `n - 1`."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

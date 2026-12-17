@@ -1,0 +1,98 @@
+{
+  "id": 658,
+  "slug": "power-of-three",
+  "title": "Power of Three",
+  "difficulty": "Easy",
+  "pattern": "backtracking",
+  "topics": [
+    "Math",
+    "Recursion"
+  ],
+  "statementMd": "Given an integer `n`, return *`true` if it is a power of three. Otherwise, return `false`*.\n\nAn integer `n` is a power of three, if there exists an integer `x` such that `n == 3x`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** n = 27\n**Output:** true\n**Explanation:** 27 = 33\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** n = 0\n**Output:** false\n**Explanation:** There is no x where 3x = 0.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** n = -1\n**Output:** false\n**Explanation:** There is no x where 3x = (-1).\n\n```\n\n \n\n**Constraints:**\n\n- `-231 <= n <= 231 - 1`\n\n \n\n**Follow up:** Could you solve it without loops/recursion?",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a backtracking to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n  def isPowerOfThree(self, n: int) -> bool:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"n\":8}",
+      "expectedStdout": "true"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"n\":10}",
+      "expectedStdout": "false"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"n\":1}",
+      "expectedStdout": "true"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"n\":1073741824}",
+      "expectedStdout": "true"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"n\":0}",
+      "expectedStdout": "false"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def isPowerOfThree(self, n: int) -> bool:\n    return n > 0 and 3**19 % n == 0",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public boolean isPowerOfThree(int n) {\n    return n > 0 && Math.pow(3, 19) % n == 0;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  bool isPowerOfThree(int n) {\n    return n > 0 && static_cast<int>(pow(3, 19)) % n == 0;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "power-of-two",
+    "power-of-four",
+    "check-if-number-is-a-sum-of-powers-of-three"
+  ],
+  "hasPythonJudge": false
+}

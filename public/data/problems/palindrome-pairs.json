@@ -1,0 +1,74 @@
+{
+  "id": 0,
+  "slug": "palindrome-pairs",
+  "title": "Palindrome Pairs",
+  "difficulty": "Hard",
+  "pattern": "tries",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "String",
+    "Trie"
+  ],
+  "statementMd": "You are given a **0-indexed** array of **unique** strings `words`.\n\nA **palindrome pair** is a pair of integers `(i, j)` such that:\n\n- `0 <= i, j < words.length`,\n\n- `i != j`, and\n\n- `words[i] + words[j]` (the concatenation of the two strings) is a palindrome.\n\nReturn *an array of all the **palindrome pairs** of *`words`.\n\nYou must write an algorithm with `O(sum of words[i].length)` runtime complexity.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** words = [\"abcd\",\"dcba\",\"lls\",\"s\",\"sssll\"]\n**Output:** [[0,1],[1,0],[3,2],[2,4]]\n**Explanation:** The palindromes are [\"abcddcba\",\"dcbaabcd\",\"slls\",\"llssssll\"]\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** words = [\"bat\",\"tab\",\"cat\"]\n**Output:** [[0,1],[1,0]]\n**Explanation:** The palindromes are [\"battab\",\"tabbat\"]\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** words = [\"a\",\"\"]\n**Output:** [[0,1],[1,0]]\n**Explanation:** The palindromes are [\"a\",\"a\"]\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= words.length <= 5000`\n\n- `0 <= words[i].length <= 300`\n\n- `words[i]` consists of lowercase English letters.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Checking every two pairs will exceed the time limit. It will be O(n^2 * k). We need a faster way."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "If we hash every string in the array, how can we check if two pairs form a palindrome after the concatenation?"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "We can check every string in words and consider it as words[j] (i.e., the suffix of the target palindrome). We can check if there is a hash of string that can be the prefix to make it a palindrome."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def palindromePairs(self, words: List[str]) -> List[List[int]]:\n    ans = []\n    dict = {word[::-1]: i for i, word in enumerate(words)}\n\n    for i, word in enumerate(words):\n      if \"\" in dict and dict[\"\"] != i and word == word[::-1]:\n        ans.append([i, dict[\"\"]])\n\n      for j in range(1, len(word) + 1):\n        l = word[:j]\n        r = word[j:]\n        if l in dict and dict[l] != i and r == r[::-1]:\n          ans.append([i, dict[l]])\n        if r in dict and dict[r] != i and l == l[::-1]:\n          ans.append([dict[r], i])\n\n    return ans",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public List<List<Integer>> palindromePairs(String[] words) {\n    List<List<Integer>> ans = new ArrayList<>();\n    Map<String, Integer> map = new HashMap<>(); // {reversed word: its index}\n\n    for (int i = 0; i < words.length; ++i)\n      map.put(new StringBuilder(words[i]).reverse().toString(), i);\n\n    for (int i = 0; i < words.length; ++i) {\n      final String word = words[i];\n      // Special case to prevent duplicate calculation\n      if (map.containsKey(\"\") && map.get(\"\") != i && isPalindrome(word))\n        ans.add(Arrays.asList(i, map.get(\"\")));\n      for (int j = 1; j <= word.length(); ++j) {\n        final String l = word.substring(0, j);\n        final String r = word.substring(j);\n        if (map.containsKey(l) && map.get(l) != i && isPalindrome(r))\n          ans.add(Arrays.asList(i, map.get(l)));\n        if (map.containsKey(r) && map.get(r) != i && isPalindrome(l))\n          ans.add(Arrays.asList(map.get(r), i));\n      }\n    }\n\n    return ans;\n  }\n\n  private boolean isPalindrome(final String word) {\n    int l = 0;\n    int r = word.length() - 1;\n    while (l < r)\n      if (word.charAt(l++) != word.charAt(r--))\n        return false;\n    return true;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  vector<vector<int>> palindromePairs(vector<string>& words) {\n    vector<vector<int>> ans;\n    unordered_map<string, int> map;  // {reversed word: its index}\n\n    for (int i = 0; i < words.size(); ++i) {\n      string word = words[i];\n      reverse(begin(word), end(word));\n      map[word] = i;\n    }\n\n    for (int i = 0; i < words.size(); ++i) {\n      const string& word = words[i];\n      // Special case to prevent duplicate calculation\n      if (map.count(\"\") && map[\"\"] != i && isPalindrome(word))\n        ans.push_back({i, map[\"\"]});\n      for (int j = 1; j <= word.length(); ++j) {\n        const string& l = word.substr(0, j);\n        const string& r = word.substr(j);\n        if (map.count(l) && map[l] != i && isPalindrome(r))\n          ans.push_back({i, map[l]});\n        if (map.count(r) && map[r] != i && isPalindrome(l))\n          ans.push_back({map[r], i});\n      }\n    }\n\n    return ans;\n  }\n\n private:\n  bool isPalindrome(const string& word) {\n    int l = 0;\n    int r = word.length() - 1;\n    while (l < r)\n      if (word[l++] != word[r--])\n        return false;\n    return true;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "longest-palindromic-substring",
+    "shortest-palindrome",
+    "longest-palindrome-by-concatenating-two-letter-words",
+    "find-maximum-number-of-string-pairs"
+  ],
+  "hasPythonJudge": false
+}

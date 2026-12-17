@@ -1,0 +1,100 @@
+{
+  "id": 699,
+  "slug": "01-matrix",
+  "title": "01 Matrix",
+  "difficulty": "Medium",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Dynamic Programming",
+    "Breadth-First Search",
+    "Matrix"
+  ],
+  "statementMd": "Given an `m x n` binary matrix `mat`, return *the distance of the nearest *`0`* for each cell*.\n\nThe distance between two cells sharing a common edge is `1`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** mat = [[0,0,0],[0,1,0],[0,0,0]]\n**Output:** [[0,0,0],[0,1,0],[0,0,0]]\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** mat = [[0,0,0],[0,1,0],[1,1,1]]\n**Output:** [[0,0,0],[0,1,0],[1,2,1]]\n\n```\n\n \n\n**Constraints:**\n\n- `m == mat.length`\n\n- `n == mat[i].length`\n\n- `1 <= m, n <= 104`\n\n- `1 <= m * n <= 104`\n\n- `mat[i][j]` is either `0` or `1`.\n\n- There is at least one `0` in `mat`.\n\n \n\n**Note:** This question is the same as 1765: https://leetcode.com/problems/map-of-highest-peak/",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a dynamic programming to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n  def updateMatrix(self, mat: List[List[int]]) -> List[List[int]]:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"s\":\"abca\",\"c\":\"a\"}",
+      "expectedStdout": "[0,3]"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"s\":\"hello\",\"c\":\"l\"}",
+      "expectedStdout": "[2,3]"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"s\":\"abcdefg\",\"c\":\"h\"}",
+      "expectedStdout": "[-1,-1]"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"s\":\"aaaaa\",\"c\":\"a\"}",
+      "expectedStdout": "[0,4]"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"s\":\"bcdfg\",\"c\":\"b\"}",
+      "expectedStdout": "[0,0]"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def updateMatrix(self, mat: List[List[int]]) -> List[List[int]]:\n    m = len(mat)\n    n = len(mat[0])\n    dirs = [0, 1, 0, -1, 0]\n    q = deque()\n    seen = [[False] * n for _ in range(m)]\n\n    for i in range(m):\n      for j in range(n):\n        if mat[i][j] == 0:\n          q.append((i, j))\n          seen[i][j] = True\n\n    while q:\n      i, j = q.popleft()\n      for k in range(4):\n        x = i + dirs[k]\n        y = j + dirs[k + 1]\n        if x < 0 or x == m or y < 0 or y == n:\n          continue\n        if seen[x][y]:\n          continue\n        mat[x][y] = mat[i][j] + 1\n        q.append((x, y))\n        seen[x][y] = True\n\n    return mat",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int[][] updateMatrix(int[][] mat) {\n    final int m = mat.length;\n    final int n = mat[0].length;\n    final int[] dirs = new int[] {0, 1, 0, -1, 0};\n    Queue<int[]> q = new ArrayDeque<>();\n    boolean[][] seen = new boolean[m][n];\n\n    for (int i = 0; i < m; ++i)\n      for (int j = 0; j < n; ++j)\n        if (mat[i][j] == 0) {\n          q.offer(new int[] {i, j});\n          seen[i][j] = true;\n        }\n\n    while (!q.isEmpty()) {\n      final int i = q.peek()[0];\n      final int j = q.poll()[1];\n      for (int k = 0; k < 4; ++k) {\n        final int x = i + dirs[k];\n        final int y = j + dirs[k + 1];\n        if (x < 0 || x == m || y < 0 || y == n)\n          continue;\n        if (seen[x][y])\n          continue;\n        mat[x][y] = mat[i][j] + 1;\n        q.offer(new int[] {x, y});\n        seen[x][y] = true;\n      }\n    }\n\n    return mat;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  vector<vector<int>> updateMatrix(vector<vector<int>>& mat) {\n    const int m = mat.size();\n    const int n = mat[0].size();\n    const vector<int> dirs{0, 1, 0, -1, 0};\n    queue<pair<int, int>> q;\n    vector<vector<bool>> seen(m, vector<bool>(n));\n\n    for (int i = 0; i < m; ++i)\n      for (int j = 0; j < n; ++j)\n        if (mat[i][j] == 0) {\n          q.emplace(i, j);\n          seen[i][j] = true;\n        }\n\n    while (!q.empty()) {\n      const auto [i, j] = q.front();\n      q.pop();\n      for (int k = 0; k < 4; ++k) {\n        const int x = i + dirs[k];\n        const int y = j + dirs[k + 1];\n        if (x < 0 || x == m || y < 0 || y == n)\n          continue;\n        if (seen[x][y])\n          continue;\n        mat[x][y] = mat[i][j] + 1;\n        q.emplace(x, y);\n        seen[x][y] = true;\n      }\n    }\n\n    return mat;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "shortest-path-to-get-food",
+    "minimum-operations-to-remove-adjacent-ones-in-matrix",
+    "difference-between-ones-and-zeros-in-row-and-column"
+  ],
+  "hasPythonJudge": false
+}

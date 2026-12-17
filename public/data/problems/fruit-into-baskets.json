@@ -1,0 +1,71 @@
+{
+  "id": 0,
+  "slug": "fruit-into-baskets",
+  "title": "Fruit Into Baskets",
+  "difficulty": "Medium",
+  "pattern": "sliding-window",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "Sliding Window"
+  ],
+  "statementMd": "You are visiting a farm that has a single row of fruit trees arranged from left to right. The trees are represented by an integer array `fruits` where `fruits[i]` is the **type** of fruit the `ith` tree produces.\n\nYou want to collect as much fruit as possible. However, the owner has some strict rules that you must follow:\n\n- You only have **two** baskets, and each basket can only hold a **single type** of fruit. There is no limit on the amount of fruit each basket can hold.\n\n- Starting from any tree of your choice, you must pick **exactly one fruit** from **every** tree (including the start tree) while moving to the right. The picked fruits must fit in one of your baskets.\n\n- Once you reach a tree with fruit that cannot fit in your baskets, you must stop.\n\nGiven the integer array `fruits`, return *the **maximum** number of fruits you can pick*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** fruits = [1,2,1]\n**Output:** 3\n**Explanation:** We can pick from all 3 trees.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** fruits = [0,1,2,2]\n**Output:** 3\n**Explanation:** We can pick from trees [1,2,2].\nIf we had started at the first tree, we would only pick from trees [0,1].\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** fruits = [1,2,3,2,2]\n**Output:** 4\n**Explanation:** We can pick from trees [2,3,2,2].\nIf we had started at the first tree, we would only pick from trees [1,2].\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= fruits.length <= 105`\n\n- `0 <= fruits[i] < fruits.length`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a sliding window to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def totalFruit(self, tree: List[int]) -> int:\n    ans = 0\n    count = defaultdict(int)\n\n    l = 0\n    for r, t in enumerate(tree):\n      count[t] += 1\n      while len(count) > 2:\n        count[tree[l]] -= 1\n        if count[tree[l]] == 0:\n          del count[tree[l]]\n        l += 1\n      ans = max(ans, r - l + 1)\n\n    return ans",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int totalFruit(int[] tree) {\n    int ans = 0;\n    Map<Integer, Integer> count = new HashMap<>();\n\n    for (int l = 0, r = 0; r < tree.length; ++r) {\n      count.put(tree[r], count.getOrDefault(tree[r], 0) + 1);\n      while (count.size() > 2) {\n        count.put(tree[l], count.get(tree[l]) - 1);\n        count.remove(tree[l], 0);\n        ++l;\n      }\n      ans = Math.max(ans, r - l + 1);\n    }\n\n    return ans;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int totalFruit(vector<int>& tree) {\n    int ans = 0;\n    unordered_map<int, int> count;\n\n    for (int l = 0, r = 0; r < tree.size(); ++r) {\n      ++count[tree[r]];\n      while (count.size() > 2) {\n        if (--count[tree[l]] == 0)\n          count.erase(tree[l]);\n        ++l;\n      }\n      ans = max(ans, r - l + 1);\n    }\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "longest-nice-subarray",
+    "fruits-into-baskets-ii"
+  ],
+  "hasPythonJudge": false
+}

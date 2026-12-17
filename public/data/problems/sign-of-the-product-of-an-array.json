@@ -1,0 +1,42 @@
+{
+  "id": 0,
+  "slug": "sign-of-the-product-of-an-array",
+  "title": "Sign of the Product of an Array",
+  "difficulty": "Easy",
+  "pattern": "math-geometry",
+  "topics": [
+    "Array",
+    "Math"
+  ],
+  "statementMd": "Implement a function `signFunc(x)` that returns:\n\n- `1` if `x` is positive.\n\n- `-1` if `x` is negative.\n\n- `0` if `x` is equal to `0`.\n\nYou are given an integer array `nums`. Let `product` be the product of all values in the array `nums`.\n\nReturn `signFunc(product)`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** nums = [-1,-2,-3,-4,3,2,1]\n**Output:** 1\n**Explanation:** The product of all values in the array is 144, and signFunc(144) = 1\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** nums = [1,5,0,2,-3]\n**Output:** 0\n**Explanation:** The product of all values in the array is 0, and signFunc(0) = 0\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** nums = [-1,1,-1,1,-1]\n**Output:** -1\n**Explanation:** The product of all values in the array is -1, and signFunc(-1) = -1\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= nums.length <= 1000`\n\n- `-100 <= nums[i] <= 100`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "If there is a 0 in the array the answer is 0"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "To avoid overflow make all the negative numbers -1 and all positive numbers 1 and calculate the prod"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

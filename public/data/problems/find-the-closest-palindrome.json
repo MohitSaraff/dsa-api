@@ -1,0 +1,72 @@
+{
+  "id": 0,
+  "slug": "find-the-closest-palindrome",
+  "title": "Find the Closest Palindrome",
+  "difficulty": "Hard",
+  "pattern": "math-geometry",
+  "topics": [
+    "Math",
+    "String"
+  ],
+  "statementMd": "Given a string `n` representing an integer, return *the closest integer (not including itself), which is a palindrome*. If there is a tie, return ***the smaller one***.\n\nThe closest is defined as the absolute difference minimized between two integers.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** n = \"123\"\n**Output:** \"121\"\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** n = \"1\"\n**Output:** \"0\"\n**Explanation:** 0 and 2 are the closest palindromes but we return the smallest which is 0.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= n.length <= 18`\n\n- `n` consists of only digits.\n\n- `n` does not have leading zeros.\n\n- `n` is representing an integer in the range `[1, 1018 - 1]`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Will brute force work for this problem? Think of something else."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Take some examples like 1234, 999,1000, etc and check their closest palindromes. How many different cases are possible?"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Do we have to consider only left half or right half of the string or both?"
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def nearestPalindromic(self, n: str) -> str:\n    def getPalindromes(s: str) -> tuple:\n      num = int(s)\n      k = len(s)\n      palindromes = []\n      half = s[0:(k + 1) // 2]\n      reversedHalf = half[:k // 2][::-1]\n      candidate = int(half + reversedHalf)\n\n      if candidate < num:\n        palindromes.append(candidate)\n      else:\n        prevHalf = str(int(half) - 1)\n        reversedPrevHalf = prevHalf[:k // 2][::-1]\n        if k % 2 == 0 and int(prevHalf) == 0:\n          palindromes.append(9)\n        elif k % 2 == 0 and (int(prevHalf) + 1) % 10 == 0:\n          palindromes.append(int(prevHalf + '9' + reversedPrevHalf))\n        else:\n          palindromes.append(int(prevHalf + reversedPrevHalf))\n\n      if candidate > num:\n        palindromes.append(candidate)\n      else:\n        nextHalf = str(int(half) + 1)\n        reversedNextHalf = nextHalf[:k // 2][::-1]\n        palindromes.append(int(nextHalf + reversedNextHalf))\n\n      return palindromes\n\n    prevPalindrome, nextPalindrome = getPalindromes(n)\n    return str(prevPalindrome) if abs(prevPalindrome - int(n)) <= abs(nextPalindrome - int(n)) else str(nextPalindrome)",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public String nearestPalindromic(String n) {\n    final long[] palindromes = getPalindromes(n);\n    return Math.abs(palindromes[0] - Long.parseLong(n)) <=\n            Math.abs(palindromes[1] - Long.parseLong(n))\n        ? String.valueOf(palindromes[0])\n        : String.valueOf(palindromes[1]);\n  }\n\n  private long[] getPalindromes(final String s) {\n    final long num = Long.parseLong(s);\n    final int n = s.length();\n    long[] palindromes = new long[2];\n    final String half = s.substring(0, (n + 1) / 2);\n    final String reversedHalf = new StringBuilder(half.substring(0, n / 2)).reverse().toString();\n    final long candidate = Long.parseLong(half + reversedHalf);\n\n    if (candidate < num)\n      palindromes[0] = candidate;\n    else {\n      final String prevHalf = String.valueOf(Long.parseLong(half) - 1);\n      final String reversedPrevHalf =\n          new StringBuilder(prevHalf.substring(0, Math.min(prevHalf.length(), n / 2)))\n              .reverse()\n              .toString();\n      if (n % 2 == 0 && Long.parseLong(prevHalf) == 0)\n        palindromes[0] = 9;\n      else if (n % 2 == 0 && (Long.parseLong(prevHalf) + 1) % 10 == 0)\n        palindromes[0] = Long.parseLong(prevHalf + '9' + reversedPrevHalf);\n      else\n        palindromes[0] = Long.parseLong(prevHalf + reversedPrevHalf);\n    }\n\n    if (candidate > num)\n      palindromes[1] = candidate;\n    else {\n      final String nextHalf = String.valueOf(Long.parseLong(half) + 1);\n      final String reversedNextHalf =\n          new StringBuilder(nextHalf.substring(0, n / 2)).reverse().toString();\n      palindromes[1] = Long.parseLong(nextHalf + reversedNextHalf);\n    }\n\n    return palindromes;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  string nearestPalindromic(string n) {\n    const auto& [prevPalindrome, nextPalindrome] = getPalindromes(n);\n    return abs(prevPalindrome - stol(n)) <= abs(nextPalindrome - stol(n))\n               ? to_string(prevPalindrome)\n               : to_string(nextPalindrome);\n  }\n\n private:\n  pair<long, long> getPalindromes(const string& s) {\n    const long num = stol(s);\n    const int n = s.length();\n    pair<long, long> palindromes;\n    const string& half = s.substr(0, (n + 1) / 2);\n    const string& reversedHalf = reversed(half.substr(0, n / 2));\n    const long candidate = stol(half + reversedHalf);\n\n    if (candidate < num)\n      palindromes.first = candidate;\n    else {\n      const string& prevHalf = to_string(stol(half) - 1);\n      const string& reversedPrevHalf = reversed(prevHalf.substr(0, n / 2));\n      if (n % 2 == 0 && stol(prevHalf) == 0)\n        palindromes.first = 9;\n      else if (n % 2 == 0 && (stol(prevHalf) + 1) % 10 == 0)\n        palindromes.first = stol(prevHalf + '9' + reversedPrevHalf);\n      else\n        palindromes.first = stol(prevHalf + reversedPrevHalf);\n    }\n\n    if (candidate > num)\n      palindromes.second = candidate;\n    else {\n      const string& nextHalf = to_string(stol(half) + 1);\n      const string& reversedNextHalf = reversed(nextHalf.substr(0, n / 2));\n      palindromes.second = stol(nextHalf + reversedNextHalf);\n    }\n\n    return palindromes;\n  }\n\n  string reversed(const string& s) {\n    return {rbegin(s), rend(s)};\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "find-palindrome-with-fixed-length",
+    "next-palindrome-using-same-digits",
+    "find-the-count-of-good-integers",
+    "find-the-largest-palindrome-divisible-by-k"
+  ],
+  "hasPythonJudge": false
+}

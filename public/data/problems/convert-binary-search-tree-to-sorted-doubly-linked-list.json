@@ -1,0 +1,74 @@
+{
+  "id": 0,
+  "slug": "convert-binary-search-tree-to-sorted-doubly-linked-list",
+  "title": "Convert Binary Search Tree to Sorted Doubly Linked List",
+  "difficulty": "Medium",
+  "pattern": "stack",
+  "topics": [
+    "Linked List",
+    "Stack",
+    "Tree",
+    "Depth-First Search",
+    "Binary Search Tree",
+    "Binary Tree",
+    "Doubly-Linked List"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a stack to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution {\n public:\n  // Very simliar to 94. Binary Tree Inorder Traversal\n  Node* treeToDoublyList(Node* root) {\n    if (root == nullptr)\n      return nullptr;\n\n    stack<Node*> stack;\n    Node* first = nullptr;\n    Node* pred = nullptr;\n\n    while (root || !stack.empty()) {\n      while (root) {\n        stack.push(root);\n        root = root->left;\n      }\n      root = stack.top(), stack.pop();\n      if (first == nullptr)\n        first = root;\n      if (pred != nullptr) {\n        pred->right = root;\n        root->left = pred;\n      }\n      pred = root;\n      root = root->right;\n    }\n\n    pred->right = first;\n    first->left = pred;\n    return first;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public Node treeToDoublyList(Node root) {\n    if (root == null)\n      return null;\n\n    Node leftHead = treeToDoublyList(root.left);\n    Node rightHead = treeToDoublyList(root.right);\n    root.left = root;\n    root.right = root;\n    return connect(connect(leftHead, root), rightHead);\n  }\n\n  private Node connect(Node node1, Node node2) {\n    if (node1 == null)\n      return node2;\n    if (node2 == null)\n      return node1;\n\n    Node tail1 = node1.left;\n    Node tail2 = node2.left;\n\n    // Connect node1's tail with node2\n    tail1.right = node2;\n    node2.left = tail1;\n\n    // Connect node2's tail with node1\n    tail2.right = node1;\n    node1.left = tail2;\n    return node1;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  Node* treeToDoublyList(Node* root) {\n    if (root == nullptr)\n      return nullptr;\n\n    Node* leftHead = treeToDoublyList(root->left);\n    Node* rightHead = treeToDoublyList(root->right);\n    root->left = root;\n    root->right = root;\n    return connect(connect(leftHead, root), rightHead);\n  }\n\n private:\n  Node* connect(Node* node1, Node* node2) {\n    if (node1 == nullptr)\n      return node2;\n    if (node2 == nullptr)\n      return node1;\n\n    Node* tail1 = node1->left;\n    Node* tail2 = node2->left;\n\n    // Connect node1's tail with node2\n    tail1->right = node2;\n    node2->left = tail1;\n\n    // Connect node2's tail with node1\n    tail2->right = node1;\n    node1->left = tail2;\n    return node1;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "binary-tree-inorder-traversal"
+  ],
+  "hasPythonJudge": false
+}

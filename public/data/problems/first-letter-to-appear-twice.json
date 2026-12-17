@@ -1,0 +1,47 @@
+{
+  "id": 0,
+  "slug": "first-letter-to-appear-twice",
+  "title": "First Letter to Appear Twice",
+  "difficulty": "Easy",
+  "pattern": "bit-manipulation",
+  "topics": [
+    "Hash Table",
+    "String",
+    "Bit Manipulation",
+    "Counting"
+  ],
+  "statementMd": "Given a string `s` consisting of lowercase English letters, return *the first letter to appear **twice***.\n\n**Note**:\n\n- A letter `a` appears twice before another letter `b` if the **second** occurrence of `a` is before the **second** occurrence of `b`.\n\n- `s` will contain at least one letter that appears twice.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** s = \"abccbaacz\"\n**Output:** \"c\"\n**Explanation:**\nThe letter 'a' appears on the indexes 0, 5 and 6.\nThe letter 'b' appears on the indexes 1 and 4.\nThe letter 'c' appears on the indexes 2, 3 and 7.\nThe letter 'z' appears on the index 8.\nThe letter 'c' is the first letter to appear twice, because out of all the letters the index of its second occurrence is the smallest.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** s = \"abcdd\"\n**Output:** \"d\"\n**Explanation:**\nThe only letter that appears twice is 'd' so we return 'd'.\n\n```\n\n \n\n**Constraints:**\n\n- `2 <= s.length <= 100`\n\n- `s` consists of lowercase English letters.\n\n- `s` has at least one repeated letter.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Iterate through the string from left to right. Keep track of the elements you have already seen in a set."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "If the current element is already in the set, return that element."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "two-sum",
+    "first-unique-character-in-a-string"
+  ],
+  "hasPythonJudge": false
+}

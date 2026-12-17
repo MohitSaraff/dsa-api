@@ -1,0 +1,49 @@
+{
+  "id": 0,
+  "slug": "number-of-flowers-in-full-bloom",
+  "title": "Number of Flowers in Full Bloom",
+  "difficulty": "Hard",
+  "pattern": "binary-search",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "Binary Search",
+    "Sorting",
+    "Prefix Sum",
+    "Ordered Set"
+  ],
+  "statementMd": "You are given a **0-indexed** 2D integer array `flowers`, where `flowers[i] = [starti, endi]` means the `ith` flower will be in **full bloom** from `starti` to `endi` (**inclusive**). You are also given a **0-indexed** integer array `people` of size `n`, where `people[i]` is the time that the `ith` person will arrive to see the flowers.\n\nReturn *an integer array *`answer`* of size *`n`*, where *`answer[i]`* is the **number** of flowers that are in full bloom when the *`ith`* person arrives.*\n\n \n\n**Example 1:**\n\n```\n\n**Input:** flowers = [[1,6],[3,7],[9,12],[4,13]], people = [2,3,7,11]\n**Output:** [1,2,2,2]\n**Explanation: **The figure above shows the times when the flowers are in full bloom and when the people arrive.\nFor each person, we return the number of flowers in full bloom during their arrival.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** flowers = [[1,10],[3,3]], people = [3,3,2]\n**Output:** [2,2,1]\n**Explanation:** The figure above shows the times when the flowers are in full bloom and when the people arrive.\nFor each person, we return the number of flowers in full bloom during their arrival.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= flowers.length <= 5 * 104`\n\n- `flowers[i].length == 2`\n\n- `1 <= starti <= endi <= 109`\n\n- `1 <= people.length <= 5 * 104`\n\n- `1 <= people[i] <= 109`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Notice that for any given time t, the number of flowers blooming at time t is equal to the number of flowers that have started blooming minus the number of flowers that have already stopped blooming."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "We can obtain these values efficiently using binary search."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "We can store the starting times in sorted order, which then allows us to binary search to find how many flowers have started blooming for a given time t."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "meeting-rooms-ii",
+    "minimum-interval-to-include-each-query"
+  ],
+  "hasPythonJudge": false
+}

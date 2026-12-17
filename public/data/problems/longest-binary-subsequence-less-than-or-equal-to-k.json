@@ -1,0 +1,46 @@
+{
+  "id": 990,
+  "slug": "longest-binary-subsequence-less-than-or-equal-to-k",
+  "title": "Longest Binary Subsequence Less Than or Equal to K",
+  "difficulty": "Medium",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "String",
+    "Dynamic Programming",
+    "Greedy",
+    "Memoization"
+  ],
+  "statementMd": "You are given a binary string `s` and a positive integer `k`.\n\nReturn *the length of the **longest** subsequence of *`s`* that makes up a **binary** number less than or equal to* `k`.\n\nNote:\n\n- The subsequence can contain **leading zeroes**.\n\n- The empty string is considered to be equal to `0`.\n\n- A **subsequence** is a string that can be derived from another string by deleting some or no characters without changing the order of the remaining characters.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** s = \"1001010\", k = 5\n**Output:** 5\n**Explanation:** The longest subsequence of s that makes up a binary number less than or equal to 5 is \"00010\", as this number is equal to 2 in decimal.\nNote that \"00100\" and \"00101\" are also possible, which are equal to 4 and 5 in decimal, respectively.\nThe length of this subsequence is 5, so 5 is returned.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** s = \"00101001\", k = 1\n**Output:** 6\n**Explanation:** \"000001\" is the longest subsequence of s that makes up a binary number less than or equal to 1, as this number is equal to 1 in decimal.\nThe length of this subsequence is 6, so 6 is returned.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= s.length <= 1000`\n\n- `s[i]` is either `'0'` or `'1'`.\n\n- `1 <= k <= 109`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Choosing a subsequence from the string is equivalent to deleting all the other digits."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "If you were to remove a digit, which one should you remove to reduce the value of the string?"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "maximum-binary-string-after-change"
+  ],
+  "hasPythonJudge": false
+}

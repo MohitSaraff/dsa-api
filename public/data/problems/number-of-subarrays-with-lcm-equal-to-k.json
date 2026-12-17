@@ -1,0 +1,45 @@
+{
+  "id": 0,
+  "slug": "number-of-subarrays-with-lcm-equal-to-k",
+  "title": "Number of Subarrays With LCM Equal to K",
+  "difficulty": "Medium",
+  "pattern": "math-geometry",
+  "topics": [
+    "Array",
+    "Math",
+    "Number Theory"
+  ],
+  "statementMd": "Given an integer array `nums` and an integer `k`, return *the number of **subarrays** of *`nums`* where the least common multiple of the subarray's elements is *`k`.\n\nA **subarray** is a contiguous non-empty sequence of elements within an array.\n\nThe **least common multiple of an array** is the smallest positive integer that is divisible by all the array elements.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** nums = [3,6,2,7,1], k = 6\n**Output:** 4\n**Explanation:** The subarrays of nums where 6 is the least common multiple of all the subarray's elements are:\n- [**3**,**6**,2,7,1]\n- [**3**,**6**,**2**,7,1]\n- [3,**6**,2,7,1]\n- [3,**6**,**2**,7,1]\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** nums = [3], k = 2\n**Output:** 0\n**Explanation:** There are no subarrays of nums where 2 is the least common multiple of all the subarray's elements.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= nums.length <= 1000`\n\n- `1 <= nums[i], k <= 1000`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "The constraints on nums.length are small. It is possible to check every subarray."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "To calculate LCM, you can use a built-in function or the formula lcm(a, b) = a * b / gcd(a, b)."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "As you calculate the LCM of more numbers, it can only become greater. Once it becomes greater than k, you know that any larger subarrays containing all the current elements will not work."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "number-of-subarrays-with-gcd-equal-to-k"
+  ],
+  "hasPythonJudge": false
+}

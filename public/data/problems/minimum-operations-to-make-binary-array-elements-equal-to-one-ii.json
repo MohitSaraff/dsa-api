@@ -1,0 +1,45 @@
+{
+  "id": 1126,
+  "slug": "minimum-operations-to-make-binary-array-elements-equal-to-one-ii",
+  "title": "Minimum Operations to Make Binary Array Elements Equal to One II",
+  "difficulty": "Medium",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Dynamic Programming",
+    "Greedy"
+  ],
+  "statementMd": "You are given a binary array `nums`.\n\nYou can do the following operation on the array **any** number of times (possibly zero):\n\n- Choose **any** index `i` from the array and **flip** **all** the elements from index `i` to the end of the array.\n\n**Flipping** an element means changing its value from 0 to 1, and from 1 to 0.\n\nReturn the **minimum** number of operations required to make all elements in `nums` equal to 1.\n\n \n\n**Example 1:**\n\n**Input:** nums = [0,1,1,0,1]\n\n**Output:** 4\n\n**Explanation:**\n\nWe can do the following operations:\n\n- Choose the index `i = 1`. The resulting array will be `nums = [0,**0**,**0**,**1**,**0**]`.\n\n- Choose the index `i = 0`. The resulting array will be `nums = [**1**,**1**,**1**,**0**,**1**]`.\n\n- Choose the index `i = 4`. The resulting array will be `nums = [1,1,1,0,**0**]`.\n\n- Choose the index `i = 3`. The resulting array will be `nums = [1,1,1,**1**,**1**]`.\n\n**Example 2:**\n\n**Input:** nums = [1,0,0,0]\n\n**Output:** 1\n\n**Explanation:**\n\nWe can do the following operation:\n\n- Choose the index `i = 1`. The resulting array will be `nums = [1,**1**,**1**,**1**]`.\n\n \n\n**Constraints:**\n\n- `1 <= nums.length <= 105`\n\n- `0 <= nums[i] <= 1`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "The only way to change `nums[0]` to 1 is by performing an operation with index `i = 0`."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Iterate from left to right and perform an operation at each index i where nums[i] is 0, and keep track of how many operations are currently performed on the suffix."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "minimum-suffix-flips"
+  ],
+  "hasPythonJudge": false
+}

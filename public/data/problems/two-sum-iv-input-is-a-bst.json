@@ -1,0 +1,77 @@
+{
+  "id": 0,
+  "slug": "two-sum-iv-input-is-a-bst",
+  "title": "Two Sum IV - Input is a BST",
+  "difficulty": "Easy",
+  "pattern": "two-pointers",
+  "topics": [
+    "Hash Table",
+    "Two Pointers",
+    "Tree",
+    "Depth-First Search",
+    "Breadth-First Search",
+    "Binary Search Tree",
+    "Binary Tree"
+  ],
+  "statementMd": "Given the `root` of a binary search tree and an integer `k`, return `true` *if there exist two elements in the BST such that their sum is equal to* `k`, *or* `false` *otherwise*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** root = [5,3,6,2,4,null,7], k = 9\n**Output:** true\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** root = [5,3,6,2,4,null,7], k = 28\n**Output:** false\n\n```\n\n \n\n**Constraints:**\n\n- The number of nodes in the tree is in the range `[1, 104]`.\n\n- `-104 <= Node.val <= 104`\n\n- `root` is guaranteed to be a **valid** binary search tree.\n\n- `-105 <= k <= 105`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a two pointers to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass BSTIterator:\n  def __init__(self, root: Optional[TreeNode], leftToRight: bool):\n    self.stack = []\n    self.leftToRight = leftToRight\n    self.pushUntilNone(root)\n\n  def next(self) -> int:\n    node = self.stack.pop()\n    if self.leftToRight:\n      self.pushUntilNone(node.right)\n    else:\n      self.pushUntilNone(node.left)\n    return node.val\n\n  def pushUntilNone(self, root: Optional[TreeNode]):\n    while root:\n      self.stack.append(root)\n      root = root.left if self.leftToRight else root.right\n\n\nclass Solution:\n  def findTarget(self, root: Optional[TreeNode], k: int) -> bool:\n    if not root:\n      return False\n\n    left = BSTIterator(root, True)\n    right = BSTIterator(root, False)\n\n    l = left.next()\n    r = right.next()\n\n    while l < r:\n      summ = l + r\n      if summ == k:\n        return True\n      if summ < k:\n        l = left.next()\n      else:\n        r = right.next()\n\n    return False",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class BSTIterator {\n  public BSTIterator(TreeNode root, boolean leftToRight) {\n    this.leftToRight = leftToRight;\n    pushLeftsUntilNull(root);\n  }\n\n  public int next() {\n    TreeNode root = stack.pop();\n    pushLeftsUntilNull(leftToRight ? root.right : root.left);\n    return root.val;\n  }\n\n  public boolean hasNext() {\n    return !stack.isEmpty();\n  }\n\n  private Deque<TreeNode> stack = new ArrayDeque<>();\n  private boolean leftToRight;\n\n  private void pushLeftsUntilNull(TreeNode root) {\n    while (root != null) {\n      stack.push(root);\n      root = leftToRight ? root.left : root.right;\n    }\n  }\n}\n\nclass Solution {\n  public boolean findTarget(TreeNode root, int k) {\n    if (root == null)\n      return false;\n\n    BSTIterator left = new BSTIterator(root, true);\n    BSTIterator right = new BSTIterator(root, false);\n\n    for (int l = left.next(), r = right.next(); l < r;) {\n      final int sum = l + r;\n      if (sum == k)\n        return true;\n      if (sum < k)\n        l = left.next();\n      else\n        r = right.next();\n    }\n\n    return false;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class BSTIterator {\n public:\n  BSTIterator(TreeNode* root, bool leftToRight) : leftToRight(leftToRight) {\n    pushUntilNull(root);\n  }\n\n  int next() {\n    TreeNode* root = stack.top();\n    stack.pop();\n    pushUntilNull(leftToRight ? root->right : root->left);\n    return root->val;\n  }\n\n private:\n  stack<TreeNode*> stack;\n  bool leftToRight;\n\n  void pushUntilNull(TreeNode* root) {\n    while (root) {\n      stack.push(root);\n      root = leftToRight ? root->left : root->right;\n    }\n  }\n};\n\nclass Solution {\n public:\n  bool findTarget(TreeNode* root, int k) {\n    if (root == nullptr)\n      return false;\n\n    BSTIterator left(root, true);\n    BSTIterator right(root, false);\n\n    for (int l = left.next(), r = right.next(); l < r;) {\n      const int sum = l + r;\n      if (sum == k)\n        return true;\n      if (sum < k)\n        l = left.next();\n      else\n        r = right.next();\n    }\n\n    return false;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "two-sum",
+    "two-sum-ii-input-array-is-sorted",
+    "two-sum-iii-data-structure-design",
+    "two-sum-bsts"
+  ],
+  "hasPythonJudge": false
+}

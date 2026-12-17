@@ -1,0 +1,72 @@
+{
+  "id": 0,
+  "slug": "rectangle-area",
+  "title": "Rectangle Area",
+  "difficulty": "Medium",
+  "pattern": "math-geometry",
+  "topics": [
+    "Math",
+    "Geometry"
+  ],
+  "statementMd": "Given the coordinates of two **rectilinear** rectangles in a 2D plane, return *the total area covered by the two rectangles*.\n\nThe first rectangle is defined by its **bottom-left** corner `(ax1, ay1)` and its **top-right** corner `(ax2, ay2)`.\n\nThe second rectangle is defined by its **bottom-left** corner `(bx1, by1)` and its **top-right** corner `(bx2, by2)`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** ax1 = -3, ay1 = 0, ax2 = 3, ay2 = 4, bx1 = 0, by1 = -1, bx2 = 9, by2 = 2\n**Output:** 45\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** ax1 = -2, ay1 = -2, ax2 = 2, ay2 = 2, bx1 = -2, by1 = -2, bx2 = 2, by2 = 2\n**Output:** 16\n\n```\n\n \n\n**Constraints:**\n\n- `-104 <= ax1 <= ax2 <= 104`\n\n- `-104 <= ay1 <= ay2 <= 104`\n\n- `-104 <= bx1 <= bx2 <= 104`\n\n- `-104 <= by1 <= by2 <= 104`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a math geometry to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def computeArea(self, A: int, B: int, C: int, D: int, E: int, F: int, G: int, H: int) -> int:\n    x = min(C, G) - max(A, E) if max(A, E) < min(C, G) else 0\n    y = min(D, H) - max(B, F) if max(B, F) < min(D, H) else 0\n    return (C - A) * (D - B) + (G - E) * (H - F) - x * y",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int computeArea(long A, long B, long C, long D, long E, long F, long G, long H) {\n    final long x = Math.max(A, E) < Math.min(C, G) ? (Math.min(C, G) - Math.max(A, E)) : 0;\n    final long y = Math.max(B, F) < Math.min(D, H) ? (Math.min(D, H) - Math.max(B, F)) : 0;\n    return (int) ((C - A) * (D - B) + (G - E) * (H - F) - x * y);\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int computeArea(long A, long B, long C, long D,\n                  long E, long F, long G, long H) {\n    const long x = max(A, E) < min(C, G) ? (min(C, G) - max(A, E)) : 0;\n    const long y = max(B, F) < min(D, H) ? (min(D, H) - max(B, F)) : 0;\n    return (C - A) * (D - B) + (G - E) * (H - F) - x * y;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "rectangle-overlap",
+    "find-the-number-of-ways-to-place-people-ii",
+    "find-the-number-of-ways-to-place-people-i",
+    "find-the-largest-area-of-square-inside-two-rectangles"
+  ],
+  "hasPythonJudge": false
+}

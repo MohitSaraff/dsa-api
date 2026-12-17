@@ -1,0 +1,70 @@
+{
+  "id": 0,
+  "slug": "h-index",
+  "title": "H-Index",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Sorting",
+    "Counting Sort"
+  ],
+  "statementMd": "Given an array of integers `citations` where `citations[i]` is the number of citations a researcher received for their `ith` paper, return *the researcher's h-index*.\n\nAccording to the definition of h-index on Wikipedia: The h-index is defined as the maximum value of `h` such that the given researcher has published at least `h` papers that have each been cited at least `h` times.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** citations = [3,0,6,1,5]\n**Output:** 3\n**Explanation:** [3,0,6,1,5] means the researcher has 5 papers in total and each of them had received 3, 0, 6, 1, 5 citations respectively.\nSince the researcher has 3 papers with at least 3 citations each and the remaining two with no more than 3 citations each, their h-index is 3.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** citations = [1,3,1]\n**Output:** 1\n\n```\n\n \n\n**Constraints:**\n\n- `n == citations.length`\n\n- `1 <= n <= 5000`\n\n- `0 <= citations[i] <= 1000`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "An easy approach is to sort the array first."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "What are the possible values of h-index?"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "A faster approach is to use extra space."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def hIndex(self, citations: List[int]) -> int:\n    n = len(citations)\n    accumulate = 0\n    count = [0] * (n + 1)\n\n    for citation in citations:\n      count[min(citation, n)] += 1\n\n    # To find the largeset h-index, loop from back to front\n    # I is the candidate h-index\n    for i, c in reversed(list(enumerate(count))):\n      accumulate += c\n      if accumulate >= i:\n        return i",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int hIndex(int[] citations) {\n    final int n = citations.length;\n    int accumulate = 0;\n    int[] count = new int[n + 1];\n\n    for (final int citation : citations)\n      ++count[Math.min(citation, n)];\n\n    // To find the largeset h-index, loop from back to front\n    // I is the candidate h-index\n    for (int i = n; i >= 0; --i) {\n      accumulate += count[i];\n      if (accumulate >= i)\n        return i;\n    }\n\n    throw new IllegalArgumentException();\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int hIndex(vector<int>& citations) {\n    const int n = citations.size();\n    int accumulate = 0;\n    vector<int> count(n + 1);\n\n    for (const int citation : citations)\n      ++count[min(citation, n)];\n\n    // To find the largeset h-index, loop from back to front\n    // I is the candidate h-index\n    for (int i = n; i >= 0; --i) {\n      accumulate += count[i];\n      if (accumulate >= i)\n        return i;\n    }\n\n    throw;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "h-index-ii"
+  ],
+  "hasPythonJudge": false
+}

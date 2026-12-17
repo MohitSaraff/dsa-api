@@ -1,0 +1,72 @@
+{
+  "id": 0,
+  "slug": "increasing-triplet-subsequence",
+  "title": "Increasing Triplet Subsequence",
+  "difficulty": "Medium",
+  "pattern": "greedy",
+  "topics": [
+    "Array",
+    "Greedy"
+  ],
+  "statementMd": "Given an integer array `nums`, return `true`* if there exists a triple of indices *`(i, j, k)`* such that *`i < j < k`* and *`nums[i] < nums[j] < nums[k]`. If no such indices exists, return `false`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** nums = [1,2,3,4,5]\n**Output:** true\n**Explanation:** Any triplet where i < j < k is valid.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** nums = [5,4,3,2,1]\n**Output:** false\n**Explanation:** No triplet exists.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** nums = [2,1,5,0,4,6]\n**Output:** true\n**Explanation:** The triplet (3, 4, 5) is valid because nums[3] == 0 < nums[4] == 4 < nums[5] == 6.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= nums.length <= 5 * 105`\n\n- `-231 <= nums[i] <= 231 - 1`\n\n \n\n**Follow up:** Could you implement a solution that runs in `O(n)` time complexity and `O(1)` space complexity?",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a greedy to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def increasingTriplet(self, nums: List[int]) -> bool:\n    first = math.inf\n    second = math.inf\n\n    for num in nums:\n      if num <= first:\n        first = num\n      elif num <= second:  # First < num <= second\n        second = num\n      else:\n        return True  # First < second < num (third)\n\n    return False",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public boolean increasingTriplet(int[] nums) {\n    int first = Integer.MAX_VALUE;\n    int second = Integer.MAX_VALUE;\n\n    for (final int num : nums)\n      if (num <= first)\n        first = num;\n      else if (num <= second) // First < num <= second\n        second = num;\n      else // First < second < num (third)\n        return true;\n\n    return false;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  bool increasingTriplet(vector<int>& nums) {\n    int first = INT_MAX;\n    int second = INT_MAX;\n\n    for (const int num : nums)\n      if (num <= first)\n        first = num;\n      else if (num <= second)  // First < num <= second\n        second = num;\n      else\n        return true;  // First < second < num (third)\n\n    return false;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "longest-increasing-subsequence",
+    "count-special-quadruplets",
+    "count-good-triplets-in-an-array",
+    "count-increasing-quadruplets"
+  ],
+  "hasPythonJudge": false
+}

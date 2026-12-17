@@ -1,0 +1,75 @@
+{
+  "id": 0,
+  "slug": "maximum-size-subarray-sum-equals-k",
+  "title": "Maximum Size Subarray Sum Equals k",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "Prefix Sum"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Compute the prefix sum array where psum[i] is the sum of all the elements from *0* to *i*."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "At each index *i*, the sum of the prefix is psum[i], so we are searching for the index x where psum[x] = psum[i] - k.\r\nThe subarray [x + 1, i] will be of sum k."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Use a hashmap to get the index x efficiently or to determine that it does not exist."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def maxSubArrayLen(self, nums: List[int], k: int) -> int:\n    ans = 0\n    prefix = 0\n    prefixToIndex = {0: -1}\n\n    for i, num in enumerate(nums):\n      prefix += num\n      target = prefix - k\n      if target in prefixToIndex:\n        ans = max(ans, i - prefixToIndex[target])\n      if prefix not in prefixToIndex:\n        prefixToIndex[prefix] = i\n\n    return ans",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int maxSubArrayLen(int[] nums, int k) {\n    int ans = 0;\n    int prefix = 0;\n    Map<Integer, Integer> prefixToIndex = new HashMap<>();\n    prefixToIndex.put(0, -1);\n\n    for (int i = 0; i < nums.length; ++i) {\n      prefix += nums[i];\n      final int target = prefix - k;\n      if (prefixToIndex.containsKey(target))\n        ans = Math.max(ans, i - prefixToIndex.get(target));\n      prefixToIndex.putIfAbsent(prefix, i);\n    }\n\n    return ans;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int maxSubArrayLen(vector<int>& nums, int k) {\n    int ans = 0;\n    int prefix = 0;\n    unordered_map<int, int> prefixToIndex{{0, -1}};\n\n    for (int i = 0; i < nums.size(); ++i) {\n      prefix += nums[i];\n      const int target = prefix - k;\n      if (prefixToIndex.count(target))\n        ans = max(ans, i - prefixToIndex[target]);\n      if (!prefixToIndex.count(prefix))\n        prefixToIndex[prefix] = i;\n    }\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "minimum-size-subarray-sum",
+    "range-sum-query-immutable",
+    "contiguous-array",
+    "subarray-product-less-than-k",
+    "maximum-beauty-of-an-array-after-applying-operation",
+    "shortest-subarray-with-or-at-least-k-ii"
+  ],
+  "hasPythonJudge": false
+}

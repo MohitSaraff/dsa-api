@@ -1,0 +1,48 @@
+{
+  "id": 0,
+  "slug": "cousins-in-binary-tree-ii",
+  "title": "Cousins in Binary Tree II",
+  "difficulty": "Medium",
+  "pattern": "trees",
+  "topics": [
+    "Hash Table",
+    "Tree",
+    "Depth-First Search",
+    "Breadth-First Search",
+    "Binary Tree"
+  ],
+  "statementMd": "Given the `root` of a binary tree, replace the value of each node in the tree with the **sum of all its cousins' values**.\n\nTwo nodes of a binary tree are **cousins** if they have the same depth with different parents.\n\nReturn *the *`root`* of the modified tree*.\n\n**Note** that the depth of a node is the number of edges in the path from the root node to it.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** root = [5,4,9,1,10,null,7]\n**Output:** [0,0,0,7,7,null,11]\n**Explanation:** The diagram above shows the initial binary tree and the binary tree after changing the value of each node.\n- Node with value 5 does not have any cousins so its sum is 0.\n- Node with value 4 does not have any cousins so its sum is 0.\n- Node with value 9 does not have any cousins so its sum is 0.\n- Node with value 1 has a cousin with value 7 so its sum is 7.\n- Node with value 10 has a cousin with value 7 so its sum is 7.\n- Node with value 7 has cousins with values 1 and 10 so its sum is 11.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** root = [3,1,2]\n**Output:** [0,0,0]\n**Explanation:** The diagram above shows the initial binary tree and the binary tree after changing the value of each node.\n- Node with value 3 does not have any cousins so its sum is 0.\n- Node with value 1 does not have any cousins so its sum is 0.\n- Node with value 2 does not have any cousins so its sum is 0.\n\n```\n\n \n\n**Constraints:**\n\n- The number of nodes in the tree is in the range `[1, 105]`.\n\n- `1 <= Node.val <= 104`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Use DFS two times."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "For the first time, find the sum of values of all the levels of the binary tree."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "For the second time, update the value of the node with the sum of the values of the current level - sibling node’s values."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "cousins-in-binary-tree",
+    "maximum-level-sum-of-a-binary-tree"
+  ],
+  "hasPythonJudge": false
+}

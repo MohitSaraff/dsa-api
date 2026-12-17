@@ -1,0 +1,232 @@
+{
+  "id": 297,
+  "slug": "longest-substring-without-repeating-characters",
+  "title": "Longest Substring Without Repeating Characters",
+  "difficulty": "Medium",
+  "pattern": "sliding-window",
+  "topics": [
+    "Hash Table",
+    "String",
+    "Sliding Window"
+  ],
+  "statementMd": "Given a string s, find the length of the longest substring without repeating characters. Return the length of the longest substring.",
+  "constraintsMd": "- s consists of English letters, digits, symbols and spaces.\n- 0 <= s.length <= 5 * 10^4",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Generate all possible substrings & check for each substring if it's valid and keep updating maxLen accordingly."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a sliding window to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, s: str) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"s\":\"abcdefg\"}",
+      "expectedStdout": "7"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"s\":\"aaaaaa\"}",
+      "expectedStdout": "1"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"s\":\"abcdeabcde\"}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"s\":\"!@#$%^&*()\"}",
+      "expectedStdout": "10"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"s\":\"1234567890\"}",
+      "expectedStdout": "10"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"s\":\"abcdefghij\"}",
+      "expectedStdout": "10"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"s\":\"abcdefghijklmnopqrstuvwxyz\"}",
+      "expectedStdout": "26"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"s\":\"\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"s\":\"aabbccddeeff\"}",
+      "expectedStdout": "2"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"s\":\"abcdefghij1234567890\"}",
+      "expectedStdout": "20"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"s\":\"!@#$%^&*()_+-=\"}",
+      "expectedStdout": "14"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"s\":\"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ\"}",
+      "expectedStdout": "52"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"s\":\"123456789012345678901234567890\"}",
+      "expectedStdout": "10"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"s\":\"aaaaaabbbbbcccccddddd\"}",
+      "expectedStdout": "2"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"s\":\"abcdefghij0123456789!@#$%^&*()\"}",
+      "expectedStdout": "30"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"s\":\"abcabcabcabcabcabcab\"}",
+      "expectedStdout": "3"
+    },
+    {
+      "order": 16,
+      "stdin": "{\"s\":\"ababababab\"}",
+      "expectedStdout": "2"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"s\":\"123451234512345\"}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 18,
+      "stdin": "{\"s\":\"!@#$!@#$!@#$\"}",
+      "expectedStdout": "4"
+    },
+    {
+      "order": 19,
+      "stdin": "{\"s\":\"abcdefghijabcdefghijklmnopqrstuvwxyzABC\"}",
+      "expectedStdout": "29"
+    },
+    {
+      "order": 20,
+      "stdin": "{\"s\":\"aaaaaaaabbbbbbbbbbcccccccccc\"}",
+      "expectedStdout": "2"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"s\":\"abcdefghij0123456789012345678901234567890\"}",
+      "expectedStdout": "20"
+    },
+    {
+      "order": 22,
+      "stdin": "{\"s\":\"abcabcabcabcabcabcabcabcabcabcabc\"}",
+      "expectedStdout": "3"
+    },
+    {
+      "order": 23,
+      "stdin": "{\"s\":\"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()_+-=\"}",
+      "expectedStdout": "76"
+    },
+    {
+      "order": 24,
+      "stdin": "{\"s\":\"abcdefabcdef\"}",
+      "expectedStdout": "6"
+    },
+    {
+      "order": 25,
+      "stdin": "{\"s\":\"1234567890abcde\"}",
+      "expectedStdout": "15"
+    },
+    {
+      "order": 26,
+      "stdin": "{\"s\":\"abcdefghij ABCDEFGHIJ\"}",
+      "expectedStdout": "21"
+    },
+    {
+      "order": 27,
+      "stdin": "{\"s\":\"!@#$%^&*()_+-= !@#$%^&*()_+-=\"}",
+      "expectedStdout": "15"
+    },
+    {
+      "order": 28,
+      "stdin": "{\"s\":\"abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyz\"}",
+      "expectedStdout": "26"
+    },
+    {
+      "order": 29,
+      "stdin": "{\"s\":\"aabbccddeeffgghhiijjkkllmmnnooppqqrrssttuuvvwwxxyyzz\"}",
+      "expectedStdout": "2"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def lengthOfLongestSubstring(self, s: str) -> int:\n    ans = 0\n    count = Counter()\n\n    l = 0\n    for r, c in enumerate(s):\n      count[c] += 1\n      while count[c] > 1:\n        count[s[l]] -= 1\n        l += 1\n      ans = max(ans, r - l + 1)\n\n    return ans",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int lengthOfLongestSubstring(String s) {\n    int ans = 0;\n    int[] count = new int[128];\n\n    for (int l = 0, r = 0; r < s.length(); ++r) {\n      ++count[s.charAt(r)];\n      while (count[s.charAt(r)] > 1)\n        --count[s.charAt(l++)];\n      ans = Math.max(ans, r - l + 1);\n    }\n\n    return ans;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int lengthOfLongestSubstring(string s) {\n    int ans = 0;\n    vector<int> count(128);\n\n    for (int l = 0, r = 0; r < s.length(); ++r) {\n      ++count[s[r]];\n      while (count[s[r]] > 1)\n        --count[s[l++]];\n      ans = max(ans, r - l + 1);\n    }\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "longest-substring-with-at-most-two-distinct-characters",
+    "longest-substring-with-at-most-k-distinct-characters",
+    "subarrays-with-k-different-integers",
+    "maximum-erasure-value",
+    "number-of-equal-count-substrings",
+    "minimum-consecutive-cards-to-pick-up",
+    "longest-nice-subarray",
+    "optimal-partition-of-string",
+    "count-complete-subarrays-in-an-array",
+    "find-longest-special-substring-that-occurs-thrice-ii",
+    "find-longest-special-substring-that-occurs-thrice-i"
+  ],
+  "hasPythonJudge": false
+}

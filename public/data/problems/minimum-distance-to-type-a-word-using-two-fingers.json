@@ -1,0 +1,44 @@
+{
+  "id": 833,
+  "slug": "minimum-distance-to-type-a-word-using-two-fingers",
+  "title": "Minimum Distance to Type a Word Using Two Fingers",
+  "difficulty": "Hard",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "String",
+    "Dynamic Programming"
+  ],
+  "statementMd": "You have a keyboard layout as shown above in the **X-Y** plane, where each English uppercase letter is located at some coordinate.\n\n- For example, the letter `'A'` is located at coordinate `(0, 0)`, the letter `'B'` is located at coordinate `(0, 1)`, the letter `'P'` is located at coordinate `(2, 3)` and the letter `'Z'` is located at coordinate `(4, 1)`.\n\nGiven the string `word`, return *the minimum total **distance** to type such string using only two fingers*.\n\nThe **distance** between coordinates `(x1, y1)` and `(x2, y2)` is `|x1 - x2| + |y1 - y2|`.\n\n**Note** that the initial positions of your two fingers are considered free so do not count towards your total distance, also your two fingers do not have to start at the first letter or the first two letters.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** word = \"CAKE\"\n**Output:** 3\n**Explanation:** Using two fingers, one optimal way to type \"CAKE\" is:\nFinger 1 on letter 'C' -> cost = 0\nFinger 1 on letter 'A' -> cost = Distance from letter 'C' to letter 'A' = 2\nFinger 2 on letter 'K' -> cost = 0\nFinger 2 on letter 'E' -> cost = Distance from letter 'K' to letter 'E' = 1\nTotal distance = 3\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** word = \"HAPPY\"\n**Output:** 6\n**Explanation:** Using two fingers, one optimal way to type \"HAPPY\" is:\nFinger 1 on letter 'H' -> cost = 0\nFinger 1 on letter 'A' -> cost = Distance from letter 'H' to letter 'A' = 2\nFinger 2 on letter 'P' -> cost = 0\nFinger 2 on letter 'P' -> cost = Distance from letter 'P' to letter 'P' = 0\nFinger 1 on letter 'Y' -> cost = Distance from letter 'A' to letter 'Y' = 4\nTotal distance = 6\n\n```\n\n \n\n**Constraints:**\n\n- `2 <= word.length <= 300`\n\n- `word` consists of uppercase English letters.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Use dynamic programming."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "dp[i][j][k]: smallest movements when you have one finger on i-th char and the other one on j-th char already having written k first characters from word."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "minimum-time-to-type-word-using-special-typewriter"
+  ],
+  "hasPythonJudge": false
+}

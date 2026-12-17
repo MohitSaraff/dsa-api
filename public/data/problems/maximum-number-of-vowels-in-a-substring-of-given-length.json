@@ -1,0 +1,46 @@
+{
+  "id": 0,
+  "slug": "maximum-number-of-vowels-in-a-substring-of-given-length",
+  "title": "Maximum Number of Vowels in a Substring of Given Length",
+  "difficulty": "Medium",
+  "pattern": "sliding-window",
+  "topics": [
+    "String",
+    "Sliding Window"
+  ],
+  "statementMd": "Given a string `s` and an integer `k`, return *the maximum number of vowel letters in any substring of *`s`* with length *`k`.\n\n**Vowel letters** in English are `'a'`, `'e'`, `'i'`, `'o'`, and `'u'`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** s = \"abciiidef\", k = 3\n**Output:** 3\n**Explanation:** The substring \"iii\" contains 3 vowel letters.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** s = \"aeiou\", k = 2\n**Output:** 2\n**Explanation:** Any substring of length 2 contains 2 vowels.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** s = \"leetcode\", k = 3\n**Output:** 2\n**Explanation:** \"lee\", \"eet\" and \"ode\" contain 2 vowels.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= s.length <= 105`\n\n- `s` consists of lowercase English letters.\n\n- `1 <= k <= s.length`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Keep a window of size k and maintain the number of vowels in it."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Keep moving the window and update the number of vowels while moving. Answer is max number of vowels of any window."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "maximum-white-tiles-covered-by-a-carpet",
+    "minimum-recolors-to-get-k-consecutive-black-blocks",
+    "length-of-the-longest-alphabetical-continuous-substring"
+  ],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,69 @@
+{
+  "id": 0,
+  "slug": "maximum-width-ramp",
+  "title": "Maximum Width Ramp",
+  "difficulty": "Medium",
+  "pattern": "two-pointers",
+  "topics": [
+    "Array",
+    "Two Pointers",
+    "Stack",
+    "Monotonic Stack"
+  ],
+  "statementMd": "A **ramp** in an integer array `nums` is a pair `(i, j)` for which `i < j` and `nums[i] <= nums[j]`. The **width** of such a ramp is `j - i`.\n\nGiven an integer array `nums`, return *the maximum width of a **ramp** in *`nums`. If there is no **ramp** in `nums`, return `0`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** nums = [6,0,8,2,1,5]\n**Output:** 4\n**Explanation:** The maximum width ramp is achieved at (i, j) = (1, 5): nums[1] = 0 and nums[5] = 5.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** nums = [9,8,1,0,1,9,4,0,4,1]\n**Output:** 7\n**Explanation:** The maximum width ramp is achieved at (i, j) = (2, 9): nums[2] = 1 and nums[9] = 1.\n\n```\n\n \n\n**Constraints:**\n\n- `2 <= nums.length <= 5 * 104`\n\n- `0 <= nums[i] <= 5 * 104`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a two pointers to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def maxWidthRamp(self, nums: List[int]) -> int:\n    ans = 0\n    stack = []\n\n    for i, num in enumerate(nums):\n      if stack == [] or num <= nums[stack[-1]]:\n        stack.append(i)\n\n    for i, num in reversed(list(enumerate(nums))):\n      while stack and num >= nums[stack[-1]]:\n        ans = max(ans, i - stack.pop())\n\n    return ans",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int maxWidthRamp(int[] nums) {\n    int ans = 0;\n    Deque<Integer> stack = new ArrayDeque<>();\n\n    for (int i = 0; i < nums.length; ++i)\n      if (stack.isEmpty() || nums[i] < nums[stack.peek()])\n        stack.push(i);\n\n    for (int i = nums.length - 1; i > ans; --i)\n      while (!stack.isEmpty() && nums[i] >= nums[stack.peek()])\n        ans = Math.max(ans, i - stack.pop());\n\n    return ans;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int maxWidthRamp(vector<int>& nums) {\n    int ans = 0;\n    stack<int> stack;\n\n    for (int i = 0; i < nums.size(); ++i)\n      if (stack.empty() || nums[i] < nums[stack.top()])\n        stack.push(i);\n\n    for (int i = nums.size() - 1; i > ans; --i)\n      while (!stack.empty() && nums[i] >= nums[stack.top()])\n        ans = max(ans, i - stack.top()), stack.pop();\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

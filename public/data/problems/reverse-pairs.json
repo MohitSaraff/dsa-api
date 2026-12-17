@@ -1,0 +1,75 @@
+{
+  "id": 0,
+  "slug": "reverse-pairs",
+  "title": "Reverse Pairs",
+  "difficulty": "Hard",
+  "pattern": "binary-search",
+  "topics": [
+    "Array",
+    "Binary Search",
+    "Divide and Conquer",
+    "Binary Indexed Tree",
+    "Segment Tree",
+    "Merge Sort",
+    "Ordered Set"
+  ],
+  "statementMd": "Given an integer array `nums`, return *the number of **reverse pairs** in the array*.\n\nA **reverse pair** is a pair `(i, j)` where:\n\n- `0 <= i < j < nums.length` and\n\n- `nums[i] > 2 * nums[j]`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** nums = [1,3,2,3,1]\n**Output:** 2\n**Explanation:** The reverse pairs are:\n(1, 4) --> nums[1] = 3, nums[4] = 1, 3 > 2 * 1\n(3, 4) --> nums[3] = 3, nums[4] = 1, 3 > 2 * 1\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** nums = [2,4,3,5,1]\n**Output:** 3\n**Explanation:** The reverse pairs are:\n(1, 4) --> nums[1] = 4, nums[4] = 1, 4 > 2 * 1\n(2, 4) --> nums[2] = 3, nums[4] = 1, 3 > 2 * 1\n(3, 4) --> nums[3] = 5, nums[4] = 1, 5 > 2 * 1\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= nums.length <= 5 * 104`\n\n- `-231 <= nums[i] <= 231 - 1`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Use the merge-sort technique."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Divide the array into two parts and sort them."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "For each integer in the first part, count the number of integers that satisfy the condition from the second part. Use the pointer to help you in the counting process."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution {\n public:\n  int reversePairs(vector<int>& nums) {\n    int ans = 0;\n    mergeSort(nums, 0, nums.size() - 1, ans);\n    return ans;\n  }\n\n private:\n  void mergeSort(vector<int>& nums, int l, int r, int& ans) {\n    if (l >= r)\n      return;\n\n    const int m = (l + r) / 2;\n    mergeSort(nums, l, m, ans);\n    mergeSort(nums, m + 1, r, ans);\n    merge(nums, l, m, r, ans);\n  }\n\n  void merge(vector<int>& nums, int l, int m, int r, int& ans) {\n    const int lo = m + 1;\n    int hi = m + 1;  // 1st index s.t. nums[i] <= 2 * nums[hi]\n\n    // For each index i in range [l, m], add hi - lo to ans\n    for (int i = l; i <= m; ++i) {\n      while (hi <= r && nums[i] > 2L * nums[hi])\n        ++hi;\n      ans += hi - lo;\n    }\n\n    vector<int> sorted(r - l + 1);\n    int k = 0;      // sorted's index\n    int i = l;      // left's index\n    int j = m + 1;  // right's index\n\n    while (i <= m && j <= r)\n      if (nums[i] < nums[j])\n        sorted[k++] = nums[i++];\n      else\n        sorted[k++] = nums[j++];\n\n    // Put possible remaining left part to the sorted array\n    while (i <= m)\n      sorted[k++] = nums[i++];\n\n    // Put possible remaining right part to the sorted array\n    while (j <= r)\n      sorted[k++] = nums[j++];\n\n    copy(begin(sorted), end(sorted), begin(nums) + l);\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "struct SegmentTreeNode {\n  int lo;\n  int hi;\n  int sum;\n  SegmentTreeNode* left;\n  SegmentTreeNode* right;\n  SegmentTreeNode(int lo, int hi, int sum, SegmentTreeNode* left = nullptr,\n                  SegmentTreeNode* right = nullptr)\n      : lo(lo), hi(hi), sum(sum), left(left), right(right) {}\n  ~SegmentTreeNode() {\n    delete left;\n    delete right;\n    left = nullptr;\n    right = nullptr;\n  }\n};\n\nclass SegmentTree {\n public:\n  SegmentTree(const vector<int>& nums)\n      : root(build(nums, 0, nums.size() - 1)) {}\n\n  void update(int i, int val) {\n    update(root.get(), i, val);\n  }\n\n  int sumRange(int i, int j) const {\n    return sumRange(root.get(), i, j);\n  }\n\n private:\n  std::unique_ptr<SegmentTreeNode> root;\n\n  SegmentTreeNode* build(const vector<int>& nums, int lo, int hi) const {\n    if (lo == hi)\n      return new SegmentTreeNode(lo, hi, nums[lo]);\n    const int mid = (lo + hi) / 2;\n    auto left = build(nums, lo, mid);\n    auto right = build(nums, mid + 1, hi);\n    return new SegmentTreeNode(lo, hi, left->sum + right->sum, left, right);\n  }\n\n  void update(SegmentTreeNode* root, int i, int val) {\n    if (root->lo == i && root->hi == i) {\n      root->sum += val;\n      return;\n    }\n    const int mid = (root->lo + root->hi) / 2;\n    if (i <= mid)\n      update(root->left, i, val);\n    else\n      update(root->right, i, val);\n    root->sum = root->left->sum + root->right->sum;\n  }\n\n  int sumRange(SegmentTreeNode* root, int i, int j) const {\n    if (root->lo == i && root->hi == j)\n      return root->sum;\n    const int mid = (root->lo + root->hi) / 2;\n    if (j <= mid)\n      return sumRange(root->left, i, j);\n    if (i > mid)\n      return sumRange(root->right, i, j);\n    return sumRange(root->left, i, mid) + sumRange(root->right, mid + 1, j);\n  }\n};\n\nclass Solution {\n public:\n  int reversePairs(vector<int>& nums) {\n    int ans = 0;\n    unordered_map<long, int> ranks;\n    getRanks(nums, ranks);\n    SegmentTree tree(vector<int>(ranks.size() + 1));\n\n    for (int i = nums.size() - 1; i >= 0; --i) {\n      const long num = nums[i];\n      ans += tree.sumRange(0, ranks[num] - 1);\n      tree.update(ranks[num * 2], 1);\n    }\n\n    return ans;\n  }\n\n private:\n  void getRanks(const vector<int>& nums, unordered_map<long, int>& ranks) {\n    set<long> sorted(begin(nums), end(nums));\n    for (const long num : nums)\n      sorted.insert(num * 2);\n    int rank = 0;\n    for (const long num : sorted)\n      ranks[num] = ++rank;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class FenwickTree {\n public:\n  FenwickTree(int n) : sums(n + 1) {}\n\n  void update(int i, int delta) {\n    while (i < sums.size()) {\n      sums[i] += delta;\n      i += lowbit(i);\n    }\n  }\n\n  int get(int i) const {\n    int sum = 0;\n    while (i > 0) {\n      sum += sums[i];\n      i -= lowbit(i);\n    }\n    return sum;\n  }\n\n private:\n  vector<int> sums;\n\n  static inline int lowbit(int i) {\n    return i & -i;\n  }\n};\n\nclass Solution {\n public:\n  int reversePairs(vector<int>& nums) {\n    int ans = 0;\n    unordered_map<long, int> ranks;\n    getRanks(nums, ranks);\n    FenwickTree tree(ranks.size());\n\n    for (int i = nums.size() - 1; i >= 0; --i) {\n      const long num = nums[i];\n      ans += tree.get(ranks[num] - 1);\n      tree.update(ranks[num * 2], 1);\n    }\n\n    return ans;\n  }\n\n private:\n  void getRanks(const vector<int>& nums, unordered_map<long, int>& ranks) {\n    set<long> sorted(begin(nums), end(nums));\n    for (const long num : nums)\n      sorted.insert(num * 2);\n    int rank = 0;\n    for (const long num : sorted)\n      ranks[num] = ++rank;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "count-of-smaller-numbers-after-self",
+    "count-of-range-sum"
+  ],
+  "hasPythonJudge": false
+}

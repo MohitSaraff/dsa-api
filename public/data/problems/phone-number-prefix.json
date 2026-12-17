@@ -1,0 +1,44 @@
+{
+  "id": 0,
+  "slug": "phone-number-prefix",
+  "title": "Phone Number Prefix",
+  "difficulty": "Easy",
+  "pattern": "tries",
+  "topics": [
+    "Array",
+    "String",
+    "Trie",
+    "Sorting"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Sort the array."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "For every adjacent pair, check if the left number is a prefix of the right number."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

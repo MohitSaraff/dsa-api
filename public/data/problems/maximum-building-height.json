@@ -1,0 +1,43 @@
+{
+  "id": 0,
+  "slug": "maximum-building-height",
+  "title": "Maximum Building Height",
+  "difficulty": "Hard",
+  "pattern": "math-geometry",
+  "topics": [
+    "Array",
+    "Math",
+    "Sorting"
+  ],
+  "statementMd": "You want to build `n` new buildings in a city. The new buildings will be built in a line and are labeled from `1` to `n`.\n\nHowever, there are city restrictions on the heights of the new buildings:\n\n- The height of each building must be a non-negative integer.\n\n- The height of the first building **must** be `0`.\n\n- The height difference between any two adjacent buildings **cannot exceed** `1`.\n\nAdditionally, there are city restrictions on the maximum height of specific buildings. These restrictions are given as a 2D integer array `restrictions` where `restrictions[i] = [idi, maxHeighti]` indicates that building `idi` must have a height **less than or equal to** `maxHeighti`.\n\nIt is guaranteed that each building will appear **at most once** in `restrictions`, and building `1` will **not** be in `restrictions`.\n\nReturn *the **maximum possible height** of the **tallest** building*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** n = 5, restrictions = [[2,1],[4,1]]\n**Output:** 2\n**Explanation:** The green area in the image indicates the maximum allowed height for each building.\nWe can build the buildings with heights [0,1,2,1,2], and the tallest building has a height of 2.\n```\n\n**Example 2:**\n\n```\n\n**Input:** n = 6, restrictions = []\n**Output:** 5\n**Explanation:** The green area in the image indicates the maximum allowed height for each building.\nWe can build the buildings with heights [0,1,2,3,4,5], and the tallest building has a height of 5.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** n = 10, restrictions = [[5,3],[2,5],[7,4],[10,3]]\n**Output:** 5\n**Explanation:** The green area in the image indicates the maximum allowed height for each building.\nWe can build the buildings with heights [0,1,2,3,3,4,4,5,4,3], and the tallest building has a height of 5.\n\n```\n\n \n\n**Constraints:**\n\n- `2 <= n <= 109`\n\n- `0 <= restrictions.length <= min(n - 1, 105)`\n\n- `2 <= idi <= n`\n\n- `idi` is **unique**.\n\n- `0 <= maxHeighti <= 109`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Is it possible to find the max height if given the height range of a particular building?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "You can find the height range of a restricted building by doing 2 passes from the left and right."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

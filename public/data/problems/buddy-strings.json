@@ -1,0 +1,71 @@
+{
+  "id": 0,
+  "slug": "buddy-strings",
+  "title": "Buddy Strings",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Hash Table",
+    "String"
+  ],
+  "statementMd": "Given two strings `s` and `goal`, return `true`* if you can swap two letters in *`s`* so the result is equal to *`goal`*, otherwise, return *`false`*.*\n\nSwapping letters is defined as taking two indices `i` and `j` (0-indexed) such that `i != j` and swapping the characters at `s[i]` and `s[j]`.\n\n- For example, swapping at indices `0` and `2` in `\"abcd\"` results in `\"cbad\"`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** s = \"ab\", goal = \"ba\"\n**Output:** true\n**Explanation:** You can swap s[0] = 'a' and s[1] = 'b' to get \"ba\", which is equal to goal.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** s = \"ab\", goal = \"ab\"\n**Output:** false\n**Explanation:** The only letters you can swap are s[0] = 'a' and s[1] = 'b', which results in \"ba\" != goal.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** s = \"aa\", goal = \"aa\"\n**Output:** true\n**Explanation:** You can swap s[0] = 'a' and s[1] = 'a' to get \"aa\", which is equal to goal.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= s.length, goal.length <= 2 * 104`\n\n- `s` and `goal` consist of lowercase letters.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def buddyStrings(self, A: str, B: str) -> bool:\n    if len(A) != len(B):\n      return False\n    if A == B and len(set(A)) < len(A):\n      return True\n\n    diff = [(a, b) for a, b in zip(A, B) if a != b]\n\n    return len(diff) == 2 and diff[0] == diff[1][::-1]",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public boolean buddyStrings(String A, String B) {\n    if (A.length() != B.length())\n      return false;\n    if (A.equals(B)) {\n      Set<Character> set = new HashSet<>();\n      for (char c : A.toCharArray())\n        set.add(c);\n      return set.size() < A.length();\n    }\n\n    List<Integer> diff = new ArrayList<>();\n\n    for (int i = 0; i < A.length(); ++i)\n      if (A.charAt(i) != B.charAt(i))\n        diff.add(i);\n\n    return diff.size() == 2 &&\n           A.charAt(diff.get(0)) == B.charAt(diff.get(1)) &&\n           A.charAt(diff.get(1)) == B.charAt(diff.get(0));\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  bool buddyStrings(string A, string B) {\n    if (A.length() != B.length())\n      return false;\n    if (A == B && set<char>(begin(A), end(A)).size() < A.length())\n      return true;\n\n    vector<int> diff;\n\n    for (int i = 0; i < A.length(); ++i)\n      if (A[i] != B[i])\n        diff.push_back(i);\n\n    return diff.size() == 2 && A[diff[0]] == B[diff[1]] &&\n           A[diff[1]] == B[diff[0]];\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "determine-if-two-strings-are-close",
+    "check-if-one-string-swap-can-make-strings-equal",
+    "make-number-of-distinct-characters-equal"
+  ],
+  "hasPythonJudge": false
+}

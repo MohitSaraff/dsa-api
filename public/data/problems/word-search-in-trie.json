@@ -1,0 +1,84 @@
+{
+  "id": 499,
+  "slug": "word-search-in-trie",
+  "title": "Word Search in Trie",
+  "difficulty": "Hard",
+  "pattern": "tries",
+  "topics": [
+    "dataset",
+    "trie"
+  ],
+  "statementMd": "Given a list of words, build a Trie from these words. Then, given a target word, determine if the target word exists in the Trie. Return 1 if the word exists, and 0 otherwise.",
+  "constraintsMd": "- words[i] and targetWord consist of lowercase English letters.\n- 1 ≤ targetWord.length ≤ 20\n- 1 ≤ words[i].length ≤ 20\n- 1 ≤ words.length ≤ 100",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a tries to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, words: list, targetWord: str) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"words\":[\"hello\",\"world\"],\"targetWord\":\"hello\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"words\":[\"apple\",\"banana\",\"cherry\"],\"targetWord\":\"date\"}",
+      "expectedStdout": "0"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"words\":[\"xyz\",\"abc\",\"def\"],\"targetWord\":\"xyz\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"words\":[\"a\",\"b\",\"c\"],\"targetWord\":\"d\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"words\":[\"abc\",\"def\",\"ghi\",\"jkl\",\"mno\",\"pqr\",\"stu\",\"vwx\",\"yz\"],\"targetWord\":\"abc\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"words\":[\"apple\",\"app\",\"application\"],\"targetWord\":\"app\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"words\":[\"\",\"test\"],\"targetWord\":\"test\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"words\":[\"test\",\"testing\",\"tester\"],\"targetWord\":\"testing\"}",
+      "expectedStdout": "1"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

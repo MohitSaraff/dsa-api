@@ -1,0 +1,100 @@
+{
+  "id": 667,
+  "slug": "guess-number-higher-or-lower-ii",
+  "title": "Guess Number Higher or Lower II",
+  "difficulty": "Medium",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Math",
+    "Dynamic Programming",
+    "Game Theory"
+  ],
+  "statementMd": "We are playing the Guessing Game. The game will work as follows:\n\n- I pick a number between `1` and `n`.\n\n- You guess a number.\n\n- If you guess the right number, **you win the game**.\n\n- If you guess the wrong number, then I will tell you whether the number I picked is **higher or lower**, and you will continue guessing.\n\n- Every time you guess a wrong number `x`, you will pay `x` dollars. If you run out of money, **you lose the game**.\n\nGiven a particular `n`, return *the minimum amount of money you need to **guarantee a win regardless of what number I pick***.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** n = 10\n**Output:** 16\n**Explanation:** The winning strategy is as follows:\n- The range is [1,10]. Guess 7.\n    - If this is my number, your total is $0. Otherwise, you pay $7.\n    - If my number is higher, the range is [8,10]. Guess 9.\n        - If this is my number, your total is $7. Otherwise, you pay $9.\n        - If my number is higher, it must be 10. Guess 10. Your total is $7 + $9 = $16.\n        - If my number is lower, it must be 8. Guess 8. Your total is $7 + $9 = $16.\n    - If my number is lower, the range is [1,6]. Guess 3.\n        - If this is my number, your total is $7. Otherwise, you pay $3.\n        - If my number is higher, the range is [4,6]. Guess 5.\n            - If this is my number, your total is $7 + $3 = $10. Otherwise, you pay $5.\n            - If my number is higher, it must be 6. Guess 6. Your total is $7 + $3 + $5 = $15.\n            - If my number is lower, it must be 4. Guess 4. Your total is $7 + $3 + $5 = $15.\n        - If my number is lower, the range is [1,2]. Guess 1.\n            - If this is my number, your total is $7 + $3 = $10. Otherwise, you pay $1.\n            - If my number is higher, it must be 2. Guess 2. Your total is $7 + $3 + $1 = $11.\nThe worst case in all these scenarios is that you pay $16. Hence, you only need $16 to guarantee a win.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** n = 1\n**Output:** 0\n**Explanation:** There is only one possible number, so you can guess 1 and not have to pay anything.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** n = 2\n**Output:** 1\n**Explanation:** There are two possible numbers, 1 and 2.\n- Guess 1.\n    - If this is my number, your total is $0. Otherwise, you pay $1.\n    - If my number is higher, it must be 2. Guess 2. Your total is $1.\nThe worst case is that you pay $1.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= n <= 200`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "The best strategy to play the game is to minimize the maximum loss you could possibly face. Another strategy is to minimize the expected loss. Here, we are interested in the **first** scenario."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Take a small example (n = 3). What do you end up paying in the worst case?"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Check out this article if you're still stuck."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n  def getMoneyAmount(self, n: int) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"nums\":[1,2,3,4,5],\"k\":2}",
+      "expectedStdout": "[4,5,1,2,3]"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"nums\":[1,2,3,4,5],\"k\":5}",
+      "expectedStdout": "[1,2,3,4,5]"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"nums\":[],\"k\":3}",
+      "expectedStdout": "[]"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"nums\":[1],\"k\":1}",
+      "expectedStdout": "[1]"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"nums\":[1,2,3,4,5],\"k\":7}",
+      "expectedStdout": "[4,5,1,2,3]"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def getMoneyAmount(self, n: int) -> int:\n    # Dp(i, j) := min money you need to guarantee a win of picking i..j\n    @functools.lru_cache(None)\n    def dp(i: int, j: int) -> int:\n      if i >= j:\n        return 0\n\n      ans = math.inf\n\n      for k in range(i, j + 1):\n        ans = min(ans, max(dp(i, k - 1), dp(k + 1, j)) + k)\n\n      return ans\n\n    return dp(1, n)",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int getMoneyAmount(int n) {\n    // dp[i][j] := min money you need to guarantee a win of picking i..j\n    dp = new int[n + 1][n + 1];\n    Arrays.stream(dp).forEach(A -> Arrays.fill(A, Integer.MAX_VALUE));\n    return getMoneyAmount(1, n);\n  }\n\n  private int[][] dp;\n\n  private int getMoneyAmount(int i, int j) {\n    if (i >= j)\n      return 0;\n    if (dp[i][j] != Integer.MAX_VALUE)\n      return dp[i][j];\n\n    for (int k = i; k <= j; ++k)\n      dp[i][j] = Math.min(\n          dp[i][j],\n          Math.max(getMoneyAmount(i, k - 1), getMoneyAmount(k + 1, j)) + k);\n\n    return dp[i][j];\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int getMoneyAmount(int n) {\n    // dp[i][j] := min money you need to guarantee a win of picking i..j\n    dp.resize(n + 1, vector<int>(n + 1, INT_MAX));\n    return getMoneyAmount(1, n);\n  }\n\n private:\n  vector<vector<int>> dp;\n\n  int getMoneyAmount(int i, int j) {\n    if (i >= j)\n      return 0;\n    if (dp[i][j] != INT_MAX)\n      return dp[i][j];\n\n    for (int k = i; k <= j; ++k)\n      dp[i][j] =\n          min(dp[i][j],\n              max(getMoneyAmount(i, k - 1), getMoneyAmount(k + 1, j)) + k);\n\n    return dp[i][j];\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "flip-game-ii",
+    "guess-number-higher-or-lower",
+    "can-i-win",
+    "find-k-closest-elements"
+  ],
+  "hasPythonJudge": false
+}

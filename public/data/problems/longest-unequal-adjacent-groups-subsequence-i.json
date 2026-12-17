@@ -1,0 +1,44 @@
+{
+  "id": 1078,
+  "slug": "longest-unequal-adjacent-groups-subsequence-i",
+  "title": "Longest Unequal Adjacent Groups Subsequence I",
+  "difficulty": "Easy",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "String",
+    "Dynamic Programming",
+    "Greedy"
+  ],
+  "statementMd": "You are given a string array `words` and a **binary** array `groups` both of length `n`.\n\nA subsequence of `words` is **alternating** if for any two *consecutive* strings in the sequence, their corresponding elements at the *same* indices in `groups` are **different** (that is, there *cannot* be consecutive 0 or 1).\n\nYour task is to select the **longest alternating** subsequence from `words`.\n\nReturn *the selected subsequence. If there are multiple answers, return **any** of them.*\n\n**Note:** The elements in `words` are distinct.\n\n \n\n**Example 1:**\n\n**Input:** words = [\"e\",\"a\",\"b\"], groups = [0,0,1]\n\n**Output:** [\"e\",\"b\"]\n\n**Explanation:** A subsequence that can be selected is `[\"e\",\"b\"]` because `groups[0] != groups[2]`. Another subsequence that can be selected is `[\"a\",\"b\"]` because `groups[1] != groups[2]`. It can be demonstrated that the length of the longest subsequence of indices that satisfies the condition is `2`.\n\n**Example 2:**\n\n**Input:** words = [\"a\",\"b\",\"c\",\"d\"], groups = [1,0,1,1]\n\n**Output:** [\"a\",\"b\",\"c\"]\n\n**Explanation:** A subsequence that can be selected is `[\"a\",\"b\",\"c\"]` because `groups[0] != groups[1]` and `groups[1] != groups[2]`. Another subsequence that can be selected is `[\"a\",\"b\",\"d\"]` because `groups[0] != groups[1]` and `groups[1] != groups[3]`. It can be shown that the length of the longest subsequence of indices that satisfies the condition is `3`.\n\n \n\n**Constraints:**\n\n- `1 <= n == words.length == groups.length <= 100`\n\n- `1 <= words[i].length <= 10`\n\n- `groups[i]` is either `0` or `1.`\n\n- `words` consists of **distinct** strings.\n\n- `words[i]` consists of lowercase English letters.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "This problem can be solved greedily."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Begin by constructing the answer starting with the first number in `groups`."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "For each index `i` in the range `[1, n - 1]`, add `i` to the answer if `groups[i] != groups[i - 1]`."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,43 @@
+{
+  "id": 0,
+  "slug": "number-of-single-divisor-triplets",
+  "title": "Number of Single Divisor Triplets",
+  "difficulty": "Medium",
+  "pattern": "math-geometry",
+  "topics": [
+    "Math"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "The maximum value of nums.length is very large, but the maximum value of nums[i] is not."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Count the number of times each value appears in nums. Brute force through every possible combination of values and count how many single divisor triplets can be made with that combination of values."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "count-array-pairs-divisible-by-k"
+  ],
+  "hasPythonJudge": false
+}

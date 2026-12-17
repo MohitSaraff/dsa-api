@@ -1,0 +1,47 @@
+{
+  "id": 0,
+  "slug": "longest-substring-of-all-vowels-in-order",
+  "title": "Longest Substring Of All Vowels in Order",
+  "difficulty": "Medium",
+  "pattern": "sliding-window",
+  "topics": [
+    "String",
+    "Sliding Window"
+  ],
+  "statementMd": "A string is considered **beautiful** if it satisfies the following conditions:\n\n- Each of the 5 English vowels (`'a'`, `'e'`, `'i'`, `'o'`, `'u'`) must appear **at least once** in it.\n\n- The letters must be sorted in **alphabetical order** (i.e. all `'a'`s before `'e'`s, all `'e'`s before `'i'`s, etc.).\n\nFor example, strings `\"aeiou\"` and `\"aaaaaaeiiiioou\"` are considered **beautiful**, but `\"uaeio\"`, `\"aeoiu\"`, and `\"aaaeeeooo\"` are **not beautiful**.\n\nGiven a string `word` consisting of English vowels, return *the **length of the longest beautiful substring** of *`word`*. If no such substring exists, return *`0`.\n\nA **substring** is a contiguous sequence of characters in a string.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** word = \"aeiaaioaaaaeiiiiouuuooaauuaeiu\"\n**Output:** 13\n**Explanation:** The longest beautiful substring in word is \"aaaaeiiiiouuu\" of length 13.\n```\n\n**Example 2:**\n\n```\n\n**Input:** word = \"aeeeiiiioooauuuaeiou\"\n**Output:** 5\n**Explanation:** The longest beautiful substring in word is \"aeiou\" of length 5.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** word = \"a\"\n**Output:** 0\n**Explanation:** There is no beautiful substring, so return 0.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= word.length <= 5 * 105`\n\n- `word` consists of characters `'a'`, `'e'`, `'i'`, `'o'`, and `'u'`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Start from each 'a' and find the longest beautiful substring starting at that index."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Based on the current character decide if you should include the next character in the beautiful substring."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "count-vowel-substrings-of-a-string",
+    "longest-nice-subarray",
+    "count-of-substrings-containing-every-vowel-and-k-consonants-ii",
+    "count-of-substrings-containing-every-vowel-and-k-consonants-i"
+  ],
+  "hasPythonJudge": false
+}

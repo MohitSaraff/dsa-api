@@ -1,0 +1,44 @@
+{
+  "id": 909,
+  "slug": "maximum-subarray-sum-after-one-operation",
+  "title": "Maximum Subarray Sum After One Operation",
+  "difficulty": "Medium",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Dynamic Programming"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Think about dynamic programming"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Define an array dp[nums.length][2], where dp[i][0] is the max subarray sum including nums[i] and without squaring any element."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "dp[i][1] is the max subarray sum including nums[i] and having only one element squared."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "maximum-subarray"
+  ],
+  "hasPythonJudge": false
+}

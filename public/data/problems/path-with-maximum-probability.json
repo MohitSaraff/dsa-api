@@ -1,0 +1,68 @@
+{
+  "id": 244,
+  "slug": "path-with-maximum-probability",
+  "title": "Path with Maximum Probability",
+  "difficulty": "Medium",
+  "pattern": "graphs",
+  "topics": [
+    "Array",
+    "Graph",
+    "Heap (Priority Queue)",
+    "Shortest Path"
+  ],
+  "statementMd": "You are given an undirected weighted graph of n nodes (0-indexed), represented by an edge list where edges[i] = [a, b, weight] denotes an edge between nodes a and b with weight equivalent to the probability of traversing this edge successfully. You are also given a start node start and a target node end. Return the maximum probability of a successful path starting at start and ending at end. If there is no path between start and end, return 0. Your answer will be accepted if it differs from the correct answer by at most 1e-5.",
+  "constraintsMd": "- 0 <= weight <= 1\n- a != b\n- 0 <= a, b < n\n- edges[i].length == 3\n- 0 <= edges.length <= 2 * 10^4\n- start != end\n- 0 <= start, end < n\n- 2 <= n <= 10^4",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Multiplying probabilities will result in precision errors."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Take log probabilities to sum up numbers instead of multiplying them."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Use Dijkstra's algorithm to find the minimum path between the two nodes after negating all costs."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, n: int, end: int, edges: list, start: int) -> float:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 1,
+      "stdin": "{\"n\":3,\"end\":2,\"edges\":[[0,1,0.5],[0,2,0.2],[1,2,0.5]],\"start\":0}",
+      "expectedStdout": "0"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"n\":5,\"end\":4,\"edges\":[[0,1,0.1],[0,2,0.9],[2,3,0.3],[3,4,0.5],[2,0,0.1],[1,4,0.2]],\"start\":0}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"n\":3,\"end\":2,\"edges\":[],\"start\":0}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"n\":4,\"end\":3,\"edges\":[[0,1,0.5],[1,2,0.5],[2,3,0.5]],\"start\":0}",
+      "expectedStdout": "0"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [
+    "number-of-ways-to-arrive-at-destination"
+  ],
+  "hasPythonJudge": false
+}

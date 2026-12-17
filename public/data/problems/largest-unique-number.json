@@ -1,0 +1,43 @@
+{
+  "id": 0,
+  "slug": "largest-unique-number",
+  "title": "Largest Unique Number",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "Sorting"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Find the number of occurrences of each value."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Use an array or a hash table to do that."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Look for the largest value with number of occurrences = 1."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

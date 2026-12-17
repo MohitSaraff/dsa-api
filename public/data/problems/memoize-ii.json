@@ -1,0 +1,42 @@
+{
+  "id": 0,
+  "slug": "memoize-ii",
+  "title": "Memoize II",
+  "difficulty": "Hard",
+  "pattern": "arrays-hashing",
+  "topics": [],
+  "statementMd": "Given a function `fn`, return a **memoized** version of that function.\n\nA **memoized **function is a function that will never be called twice with the same inputs. Instead it will return a cached value.\n\n`fn` can be any function and there are no constraints on what type of values it accepts. Inputs are considered identical if they are `===` to each other.\n\n \n\n**Example 1:**\n\n```\n\n**Input:**\ngetInputs = () => [[2,2],[2,2],[1,2]]\nfn = function (a, b) { return a + b; }\n**Output:** [{\"val\":4,\"calls\":1},{\"val\":4,\"calls\":1},{\"val\":3,\"calls\":2}]\n**Explanation:**\nconst inputs = getInputs();\nconst memoized = memoize(fn);\nfor (const arr of inputs) {\n  memoized(...arr);\n}\n\nFor the inputs of (2, 2): 2 + 2 = 4, and it required a call to fn().\nFor the inputs of (2, 2): 2 + 2 = 4, but those inputs were seen before so no call to fn() was required.\nFor the inputs of (1, 2): 1 + 2 = 3, and it required another call to fn() for a total of 2.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:**\ngetInputs = () => [[{},{}],[{},{}],[{},{}]]\nfn = function (a, b) { return ({...a, ...b}); }\n**Output:** [{\"val\":{},\"calls\":1},{\"val\":{},\"calls\":2},{\"val\":{},\"calls\":3}]\n**Explanation:**\nMerging two empty objects will always result in an empty object. It may seem like there should only be 1 call to fn() because of cache-hits, however none of those objects are === to each other.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:**\ngetInputs = () => { const o = {}; return [[o,o],[o,o],[o,o]]; }\nfn = function (a, b) { return ({...a, ...b}); }\n**Output:** [{\"val\":{},\"calls\":1},{\"val\":{},\"calls\":1},{\"val\":{},\"calls\":1}]\n**Explanation:**\nMerging two empty objects will always result in an empty object. The 2nd and 3rd third function calls result in a cache-hit. This is because every object passed in is identical.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= inputs.length <= 105`\n\n- `0 <= inputs.flat().length <= 105`\n\n- `inputs[i][j] != NaN`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Just because JSON.stringify(obj1) === JSON.stringify(obj2), doesn't necessarily mean obj1 === obj2."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "You could iterate over all previously passed inputs to check if there has been a match. However, that will be very slow."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Javascript Maps are a could way to associate arbitrary data."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "memoize",
+    "curry"
+  ],
+  "hasPythonJudge": false
+}

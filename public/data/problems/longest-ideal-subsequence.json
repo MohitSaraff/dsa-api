@@ -1,0 +1,45 @@
+{
+  "id": 1002,
+  "slug": "longest-ideal-subsequence",
+  "title": "Longest Ideal Subsequence",
+  "difficulty": "Medium",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Hash Table",
+    "String",
+    "Dynamic Programming"
+  ],
+  "statementMd": "You are given a string `s` consisting of lowercase letters and an integer `k`. We call a string `t` **ideal** if the following conditions are satisfied:\n\n- `t` is a **subsequence** of the string `s`.\n\n- The absolute difference in the alphabet order of every two **adjacent** letters in `t` is less than or equal to `k`.\n\nReturn *the length of the **longest** ideal string*.\n\nA **subsequence** is a string that can be derived from another string by deleting some or no characters without changing the order of the remaining characters.\n\n**Note** that the alphabet order is not cyclic. For example, the absolute difference in the alphabet order of `'a'` and `'z'` is `25`, not `1`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** s = \"acfgbd\", k = 2\n**Output:** 4\n**Explanation:** The longest ideal string is \"acbd\". The length of this string is 4, so 4 is returned.\nNote that \"acfgbd\" is not ideal because 'c' and 'f' have a difference of 3 in alphabet order.\n```\n\n**Example 2:**\n\n```\n\n**Input:** s = \"abcd\", k = 3\n**Output:** 4\n**Explanation:** The longest ideal string is \"abcd\". The length of this string is 4, so 4 is returned.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= s.length <= 105`\n\n- `0 <= k <= 25`\n\n- `s` consists of lowercase English letters.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "How can you calculate the longest ideal subsequence that ends at a specific index i?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Can you calculate it for all positions i? How can you use previously calculated answers to calculate the answer for the next position?"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "longest-increasing-subsequence"
+  ],
+  "hasPythonJudge": false
+}

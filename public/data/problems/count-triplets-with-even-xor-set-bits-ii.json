@@ -1,0 +1,42 @@
+{
+  "id": 0,
+  "slug": "count-triplets-with-even-xor-set-bits-ii",
+  "title": "Count Triplets with Even XOR Set Bits II",
+  "difficulty": "Medium",
+  "pattern": "bit-manipulation",
+  "topics": [
+    "Array",
+    "Bit Manipulation"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "If `x` and `y` both have an even number of set bits, how many set bits do their XOR have?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "If exactly one of `x` and `y` has an even number of set bits, how many set bits do their XOR have?"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Conclude that if the XOR of three elements would have an even number of set bits, an even number of them (0 or 2) should have an odd number of set bits!"
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

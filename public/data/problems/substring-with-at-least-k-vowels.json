@@ -1,0 +1,194 @@
+{
+  "id": 390,
+  "slug": "substring-with-at-least-k-vowels",
+  "title": "Substring with At Least K Vowels",
+  "difficulty": "Medium",
+  "pattern": "sliding-window",
+  "topics": [
+    "dataset",
+    "strings"
+  ],
+  "statementMd": "Given a string 's' and an integer 'k', determine if there exists a substring of length 'k' that contains at least 3 vowels ('a', 'e', 'i', 'o', 'u'). Return 1 if such a substring exists, and 0 otherwise.",
+  "constraintsMd": "- s consists of lowercase English letters.\n- 1 ≤ k ≤ s.length\n- 1 ≤ s.length ≤ 10^5",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a sliding window to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, k: int, s: str) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"k\":1,\"s\":\"a\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"k\":10,\"s\":\"abcdefghijklmnopqrstuvwxyz\"}",
+      "expectedStdout": "1"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"k\":3,\"s\":\"aeiou\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"k\":5,\"s\":\"bcdfg\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"k\":2,\"s\":\"ao\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"k\":8,\"s\":\"abcdefgh\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"k\":1,\"s\":\"b\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"k\":7,\"s\":\"aeiouae\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"k\":4,\"s\":\"aaaabbbbeee\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"k\":9,\"s\":\"abcdefghij\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"k\":6,\"s\":\"aeiouxyz\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"k\":8,\"s\":\"aeiouaeiou\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"k\":2,\"s\":\"ei\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"k\":15,\"s\":\"abcdefghijklmnopqrstuvwxyz\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"k\":10,\"s\":\"aeiouaeiouae\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"k\":3,\"s\":\"ooo\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 16,
+      "stdin": "{\"k\":20,\"s\":\"aeiouaeiouaeiouaeiouaeiou\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"k\":1,\"s\":\"e\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 18,
+      "stdin": "{\"k\":5,\"s\":\"iouae\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 19,
+      "stdin": "{\"k\":15,\"s\":\"bcdfghjklmnpqrst\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 20,
+      "stdin": "{\"k\":8,\"s\":\"aeiouuuu\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"k\":4,\"s\":\"aeio\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 22,
+      "stdin": "{\"k\":12,\"s\":\"abcdefghijklmnopqrstuvwxyz\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 23,
+      "stdin": "{\"k\":6,\"s\":\"aeioua\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 24,
+      "stdin": "{\"k\":13,\"s\":\"aeiouxyzabcdefghijklmnopqrstuvwxyz\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 25,
+      "stdin": "{\"k\":1,\"s\":\"u\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 26,
+      "stdin": "{\"k\":17,\"s\":\"bcdfghjklmnpqrstuvw\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 27,
+      "stdin": "{\"k\":3,\"s\":\"oee\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 28,
+      "stdin": "{\"k\":10,\"s\":\"iouaeiouaeiou\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 29,
+      "stdin": "{\"k\":5,\"s\":\"aeiouy\"}",
+      "expectedStdout": "1"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

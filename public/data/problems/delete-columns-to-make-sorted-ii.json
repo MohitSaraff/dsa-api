@@ -1,0 +1,60 @@
+{
+  "id": 0,
+  "slug": "delete-columns-to-make-sorted-ii",
+  "title": "Delete Columns to Make Sorted II",
+  "difficulty": "Medium",
+  "pattern": "greedy",
+  "topics": [
+    "Array",
+    "String",
+    "Greedy"
+  ],
+  "statementMd": "You are given an array of `n` strings `strs`, all of the same length.\n\nWe may choose any deletion indices, and we delete all the characters in those indices for each string.\n\nFor example, if we have `strs = [\"abcdef\",\"uvwxyz\"]` and deletion indices `{0, 2, 3}`, then the final array after deletions is `[\"bef\", \"vyz\"]`.\n\nSuppose we chose a set of deletion indices `answer` such that after deletions, the final array has its elements in **lexicographic** order (i.e., `strs[0] <= strs[1] <= strs[2] <= ... <= strs[n - 1]`). Return *the minimum possible value of* `answer.length`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** strs = [\"ca\",\"bb\",\"ac\"]\n**Output:** 1\n**Explanation:**\nAfter deleting the first column, strs = [\"a\", \"b\", \"c\"].\nNow strs is in lexicographic order (ie. strs[0] <= strs[1] <= strs[2]).\nWe require at least 1 deletion since initially strs was not in lexicographic order, so the answer is 1.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** strs = [\"xc\",\"yb\",\"za\"]\n**Output:** 0\n**Explanation:**\nstrs is already in lexicographic order, so we do not need to delete anything.\nNote that the rows of strs are not necessarily in lexicographic order:\ni.e., it is NOT necessarily true that (strs[0][0] <= strs[0][1] <= ...)\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** strs = [\"zyx\",\"wvu\",\"tsr\"]\n**Output:** 3\n**Explanation:** We have to delete every column.\n\n```\n\n \n\n**Constraints:**\n\n- `n == strs.length`\n\n- `1 <= n <= 100`\n\n- `1 <= strs[i].length <= 100`\n\n- `strs[i]` consists of lowercase English letters.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a greedy to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int minDeletionSize(String[] A) {\n    final int n = A[0].length();\n    int ans = 0;\n    // sorted[i] := true if A[i] < A[i + 1]\n    boolean[] sorted = new boolean[A.length - 1];\n\n    for (int j = 0; j < n; ++j) {\n      int i;\n      for (i = 0; i + 1 < A.length; ++i)\n        if (!sorted[i] && A[i].charAt(j) > A[i + 1].charAt(j)) {\n          ++ans;\n          break;\n        }\n      // Already compared each pair, update the sorted array if needed\n      if (i + 1 == A.length)\n        for (i = 0; i + 1 < A.length; ++i)\n          sorted[i] = sorted[i] || A[i].charAt(j) < A[i + 1].charAt(j);\n    }\n\n    return ans;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int minDeletionSize(vector<string>& A) {\n    const int n = A[0].length();\n    int ans = 0;\n    // sorted[i] := true if A[i] < A[i + 1]\n    vector<bool> sorted(A.size() - 1);\n\n    for (int j = 0; j < n; ++j) {\n      int i;\n      for (i = 0; i + 1 < A.size(); ++i)\n        if (!sorted[i] && A[i][j] > A[i + 1][j]) {\n          ++ans;\n          break;\n        }\n      // Already compared each pair, update the sorted array if needed\n      if (i + 1 == A.size())\n        for (i = 0; i + 1 < A.size(); ++i)\n          sorted[i] = sorted[i] || A[i][j] < A[i + 1][j];\n    }\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

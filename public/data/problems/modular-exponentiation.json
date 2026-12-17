@@ -1,0 +1,194 @@
+{
+  "id": 292,
+  "slug": "modular-exponentiation",
+  "title": "Modular Exponentiation",
+  "difficulty": "Easy",
+  "pattern": "math-geometry",
+  "topics": [
+    "dataset",
+    "math"
+  ],
+  "statementMd": "Given three integers, a, b, and n, compute a^b mod n efficiently. Return the result as an integer.",
+  "constraintsMd": "- 1 <= n <= 10^9\n- 0 <= b <= 10^9\n- 1 <= a <= 10^9",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a math geometry to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, a: int, b: int, n: int) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"a\":2,\"b\":3,\"n\":5}",
+      "expectedStdout": "3"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"a\":10,\"b\":0,\"n\":100}",
+      "expectedStdout": "1"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"a\":7,\"b\":4,\"n\":11}",
+      "expectedStdout": "3"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"a\":5,\"b\":2,\"n\":13}",
+      "expectedStdout": "12"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"a\":3,\"b\":9,\"n\":17}",
+      "expectedStdout": "14"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"a\":11,\"b\":1,\"n\":19}",
+      "expectedStdout": "11"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"a\":13,\"b\":8,\"n\":23}",
+      "expectedStdout": "2"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"a\":17,\"b\":6,\"n\":29}",
+      "expectedStdout": "28"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"a\":25,\"b\":1000000000,\"n\":1000000000}",
+      "expectedStdout": "212890625"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"a\":1,\"b\":10,\"n\":1}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"a\":1000000000,\"b\":1,\"n\":1000000000}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"a\":2,\"b\":0,\"n\":2}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"a\":10,\"b\":5,\"n\":7}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"a\":7,\"b\":10,\"n\":8}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"a\":3,\"b\":100,\"n\":1000}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"a\":9,\"b\":50,\"n\":100}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 16,
+      "stdin": "{\"a\":4,\"b\":12,\"n\":25}",
+      "expectedStdout": "16"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"a\":6,\"b\":8,\"n\":15}",
+      "expectedStdout": "6"
+    },
+    {
+      "order": 18,
+      "stdin": "{\"a\":20,\"b\":3,\"n\":30}",
+      "expectedStdout": "20"
+    },
+    {
+      "order": 19,
+      "stdin": "{\"a\":15,\"b\":9,\"n\":20}",
+      "expectedStdout": "15"
+    },
+    {
+      "order": 20,
+      "stdin": "{\"a\":8,\"b\":6,\"n\":12}",
+      "expectedStdout": "4"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"a\":24,\"b\":4,\"n\":36}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 22,
+      "stdin": "{\"a\":28,\"b\":2,\"n\":42}",
+      "expectedStdout": "28"
+    },
+    {
+      "order": 23,
+      "stdin": "{\"a\":32,\"b\":7,\"n\":50}",
+      "expectedStdout": "18"
+    },
+    {
+      "order": 24,
+      "stdin": "{\"a\":999999999,\"b\":999999999,\"n\":1000000000}",
+      "expectedStdout": "999999999"
+    },
+    {
+      "order": 25,
+      "stdin": "{\"a\":1,\"b\":999999999,\"n\":1000000000}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 26,
+      "stdin": "{\"a\":1000000000,\"b\":1,\"n\":3}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 27,
+      "stdin": "{\"a\":2,\"b\":1000000000,\"n\":1000000007}",
+      "expectedStdout": "140625001"
+    },
+    {
+      "order": 28,
+      "stdin": "{\"a\":5,\"b\":100000000,\"n\":1000000009}",
+      "expectedStdout": "245057845"
+    },
+    {
+      "order": 29,
+      "stdin": "{\"a\":3,\"b\":1000000,\"n\":1000003}",
+      "expectedStdout": "222223"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,96 @@
+{
+  "id": 795,
+  "slug": "last-stone-weight-ii",
+  "title": "Last Stone Weight II",
+  "difficulty": "Medium",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Dynamic Programming"
+  ],
+  "statementMd": "You are given an array of integers `stones` where `stones[i]` is the weight of the `ith` stone.\n\nWe are playing a game with the stones. On each turn, we choose any two stones and smash them together. Suppose the stones have weights `x` and `y` with `x <= y`. The result of this smash is:\n\n- If `x == y`, both stones are destroyed, and\n\n- If `x != y`, the stone of weight `x` is destroyed, and the stone of weight `y` has new weight `y - x`.\n\nAt the end of the game, there is **at most one** stone left.\n\nReturn *the smallest possible weight of the left stone*. If there are no stones left, return `0`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** stones = [2,7,4,1,8,1]\n**Output:** 1\n**Explanation:**\nWe can combine 2 and 4 to get 2, so the array converts to [2,7,1,8,1] then,\nwe can combine 7 and 8 to get 1, so the array converts to [2,1,1,1] then,\nwe can combine 2 and 1 to get 1, so the array converts to [1,1,1] then,\nwe can combine 1 and 1 to get 0, so the array converts to [1], then that's the optimal value.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** stones = [31,26,33,21,40]\n**Output:** 5\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= stones.length <= 30`\n\n- `1 <= stones[i] <= 100`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Think of the final answer as a sum of weights with + or - sign symbols infront of each weight.  Actually, all sums with 1 of each sign symbol are possible."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Use dynamic programming: for every possible sum with N stones, those sums +x or -x is possible with N+1 stones, where x is the value of the newest stone.  (This overcounts sums that are all positive or all negative, but those don't matter.)"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n  def lastStoneWeightII(self, stones: List[int]) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"nums\":[4,2,7,1,3]}",
+      "expectedStdout": "[1,2,3,4,7]"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"nums\":[5,5,5,5,5]}",
+      "expectedStdout": "[5,5,5,5,5]"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"nums\":[]}",
+      "expectedStdout": "[]"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"nums\":[1]}",
+      "expectedStdout": "[1]"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"nums\":[-10,0,10]}",
+      "expectedStdout": "[-10,0,10]"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def lastStoneWeightII(self, stones: List[int]) -> int:\n    summ = sum(stones)\n    s = 0\n    dp = [True] + [False] * summ\n\n    for stone in stones:\n      for w in range(summ // 2 + 1)[::-1]:\n        if w >= stone:\n          dp[w] = dp[w] or dp[w - stone]\n        if dp[w]:\n          s = max(s, w)\n\n    return summ - 2 * s",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int lastStoneWeightII(int[] stones) {\n    final int sum = Arrays.stream(stones).sum();\n    boolean[] dp = new boolean[sum + 1];\n    dp[0] = true;\n    int s = 0;\n\n    for (int stone : stones)\n      for (int w = sum / 2; w > 0; --w) {\n        if (w >= stone)\n          dp[w] = dp[w] || dp[w - stone];\n        if (dp[w])\n          s = Math.max(s, w);\n      }\n\n    return sum - 2 * s;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int lastStoneWeightII(vector<int>& stones) {\n    const int sum = accumulate(begin(stones), end(stones), 0);\n    vector<bool> dp(sum + 1);\n    dp[0] = true;\n    int s = 0;\n\n    for (int stone : stones)\n      for (int w = sum / 2; w > 0; --w) {\n        if (w >= stone)\n          dp[w] = dp[w] || dp[w - stone];\n        if (dp[w])\n          s = max(s, w);\n      }\n\n    return sum - 2 * s;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "partition-array-into-two-arrays-to-minimize-sum-difference"
+  ],
+  "hasPythonJudge": false
+}

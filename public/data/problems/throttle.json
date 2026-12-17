@@ -1,0 +1,43 @@
+{
+  "id": 0,
+  "slug": "throttle",
+  "title": "Throttle",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Store a variable for currArguments."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "If no timeout is in progress, immediately execute the function and create a timeout. If a timeout is in progress, set the currArguments to the new arguments."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "When the timeout is done: if currArguments is null, do nothing. Otherwise, execute the function with currArguments and create another timeout."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "debounce",
+    "promise-time-limit",
+    "promise-pool"
+  ],
+  "hasPythonJudge": false
+}

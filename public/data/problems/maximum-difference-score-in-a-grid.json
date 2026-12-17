@@ -1,0 +1,45 @@
+{
+  "id": 1116,
+  "slug": "maximum-difference-score-in-a-grid",
+  "title": "Maximum Difference Score in a Grid",
+  "difficulty": "Medium",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Dynamic Programming",
+    "Matrix"
+  ],
+  "statementMd": "You are given an `m x n` matrix `grid` consisting of **positive** integers. You can move from a cell in the matrix to **any** other cell that is either to the bottom or to the right (not necessarily adjacent). The score of a move from a cell with the value `c1` to a cell with the value `c2` is `c2 - c1`.\n\nYou can start at **any** cell, and you have to make **at least** one move.\n\nReturn the **maximum** total score you can achieve.\n\n \n\n**Example 1:**\n\n**Input:** grid = [[9,5,7,3],[8,9,6,1],[6,7,14,3],[2,5,3,1]]\n\n**Output:** 9\n\n**Explanation:** We start at the cell `(0, 1)`, and we perform the following moves:\n\n- Move from the cell `(0, 1)` to `(2, 1)` with a score of `7 - 5 = 2`.\n\n- Move from the cell `(2, 1)` to `(2, 2)` with a score of `14 - 7 = 7`.\n\nThe total score is `2 + 7 = 9`.\n\n**Example 2:**\n\n**Input:** grid = [[4,3,2],[3,2,1]]\n\n**Output:** -1\n\n**Explanation:** We start at the cell `(0, 0)`, and we perform one move: `(0, 0)` to `(0, 1)`. The score is `3 - 4 = -1`.\n\n \n\n**Constraints:**\n\n- `m == grid.length`\n\n- `n == grid[i].length`\n\n- `2 <= m, n <= 1000`\n\n- `4 <= m * n <= 105`\n\n- `1 <= grid[i][j] <= 105`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Any path from a cell `(x1, y1)` to another cell `(x2, y2)` will always have a score of `grid[x2][y2] - grid[x1][y1]`."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Let’s say we fix the starting cell `(x1, y1)`, how to the find a cell `(x2, y2)` such that the value `grid[x2][y2] - grid[x1][y1]` is the maximum possible?"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "maximum-score-from-grid-operations"
+  ],
+  "hasPythonJudge": false
+}

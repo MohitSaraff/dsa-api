@@ -1,0 +1,46 @@
+{
+  "id": 0,
+  "slug": "count-positions-on-street-with-required-brightness",
+  "title": "Count Positions on Street With Required Brightness",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Prefix Sum"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "How can we find the brightness at every position on the street?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "We can use a hash table to store the change in brightness from the previous position to the current position."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "range-addition",
+    "brightest-position-on-street",
+    "increment-submatrices-by-one"
+  ],
+  "hasPythonJudge": false
+}

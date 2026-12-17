@@ -1,0 +1,108 @@
+{
+  "id": 648,
+  "slug": "ugly-number-ii",
+  "title": "Ugly Number II",
+  "difficulty": "Medium",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Hash Table",
+    "Math",
+    "Dynamic Programming",
+    "Heap (Priority Queue)"
+  ],
+  "statementMd": "An **ugly number** is a positive integer whose prime factors are limited to `2`, `3`, and `5`.\n\nGiven an integer `n`, return *the* `nth` ***ugly number***.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** n = 10\n**Output:** 12\n**Explanation:** [1, 2, 3, 4, 5, 6, 8, 9, 10, 12] is the sequence of the first 10 ugly numbers.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** n = 1\n**Output:** 1\n**Explanation:** 1 has no prime factors, therefore all of its prime factors are limited to 2, 3, and 5.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= n <= 1690`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "The naive approach is to call `isUgly` for every number until you reach the nth one. Most numbers are *not* ugly. Try to focus your effort on generating only the ugly ones."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "An ugly number must be multiplied by either 2, 3, or 5 from a smaller ugly number."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "The key is how to maintain the order of the ugly numbers. Try a similar approach of merging from three sorted lists: L1, L2, and L3."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n  def nthUglyNumber(self, n: int) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"root\":{\"value\":1,\"left\":{\"value\":2,\"left\":{\"value\":4,\"left\":{\"value\":8},\"right\":{\"value\":9}},\"right\":{\"value\":5}},\"right\":{\"value\":3,\"left\":{\"value\":6},\"right\":{\"value\":7}}}}",
+      "expectedStdout": "[1,2,4,8,9,5,6,7,3]"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"root\":{\"value\":1,\"left\":{\"value\":2},\"right\":{\"value\":3}}}",
+      "expectedStdout": "[1,2,3]"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"root\":{\"value\":1}}",
+      "expectedStdout": "[1]"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"root\":null}",
+      "expectedStdout": "[]"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"root\":{\"value\":1,\"left\":{\"value\":2,\"left\":{\"value\":4}},\"right\":{\"value\":3,\"right\":{\"value\":5}}}}",
+      "expectedStdout": "[1,2,4,5,3]"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"root\":{\"value\":1,\"right\":{\"value\":2,\"right\":{\"value\":3}}}}",
+      "expectedStdout": "[1,3,2]"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def nthUglyNumber(self, n: int) -> int:\n    nums = [1]\n    i2 = 0\n    i3 = 0\n    i5 = 0\n\n    while len(nums) < n:\n      next2 = nums[i2] * 2\n      next3 = nums[i3] * 3\n      next5 = nums[i5] * 5\n      next = min(next2, next3, next5)\n      if next == next2:\n        i2 += 1\n      if next == next3:\n        i3 += 1\n      if next == next5:\n        i5 += 1\n      nums.append(next)\n\n    return nums[-1]",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int nthUglyNumber(int n) {\n    List<Integer> uglyNums = new ArrayList<>();\n    uglyNums.add(1);\n    int i2 = 0;\n    int i3 = 0;\n    int i5 = 0;\n\n    while (uglyNums.size() < n) {\n      final int next2 = uglyNums.get(i2) * 2;\n      final int next3 = uglyNums.get(i3) * 3;\n      final int next5 = uglyNums.get(i5) * 5;\n      final int next = Math.min(next2, Math.min(next3, next5));\n      if (next == next2)\n        ++i2;\n      if (next == next3)\n        ++i3;\n      if (next == next5)\n        ++i5;\n      uglyNums.add(next);\n    }\n\n    return uglyNums.get(uglyNums.size() - 1);\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int nthUglyNumber(int n) {\n    vector<int> uglyNums{1};\n    int i2 = 0;\n    int i3 = 0;\n    int i5 = 0;\n\n    while (uglyNums.size() < n) {\n      const int next2 = uglyNums[i2] * 2;\n      const int next3 = uglyNums[i3] * 3;\n      const int next5 = uglyNums[i5] * 5;\n      const int next = min({next2, next3, next5});\n      if (next == next2)\n        ++i2;\n      if (next == next3)\n        ++i3;\n      if (next == next5)\n        ++i5;\n      uglyNums.push_back(next);\n    }\n\n    return uglyNums.back();\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "merge-k-sorted-lists",
+    "count-primes",
+    "ugly-number",
+    "perfect-squares",
+    "super-ugly-number",
+    "ugly-number-iii"
+  ],
+  "hasPythonJudge": false
+}

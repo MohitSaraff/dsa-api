@@ -1,0 +1,42 @@
+{
+  "id": 0,
+  "slug": "minimum-number-of-increasing-subsequence-to-be-removed",
+  "title": "Minimum Number of Increasing Subsequence to Be Removed",
+  "difficulty": "Hard",
+  "pattern": "binary-search",
+  "topics": [
+    "Array",
+    "Binary Search"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Find the longest non-increasing subsequence."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "No two elements of this sequence can be removed in one operation."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Try to prove that the answer is equal to the length of this sequence."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

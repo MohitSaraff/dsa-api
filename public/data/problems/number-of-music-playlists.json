@@ -1,0 +1,97 @@
+{
+  "id": 771,
+  "slug": "number-of-music-playlists",
+  "title": "Number of Music Playlists",
+  "difficulty": "Hard",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Math",
+    "Dynamic Programming",
+    "Combinatorics"
+  ],
+  "statementMd": "Your music player contains `n` different songs. You want to listen to `goal` songs (not necessarily different) during your trip. To avoid boredom, you will create a playlist so that:\n\n- Every song is played **at least once**.\n\n- A song can only be played again only if `k` other songs have been played.\n\nGiven `n`, `goal`, and `k`, return *the number of possible playlists that you can create*. Since the answer can be very large, return it **modulo** `109 + 7`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** n = 3, goal = 3, k = 1\n**Output:** 6\n**Explanation:** There are 6 possible playlists: [1, 2, 3], [1, 3, 2], [2, 1, 3], [2, 3, 1], [3, 1, 2], and [3, 2, 1].\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** n = 2, goal = 3, k = 0\n**Output:** 6\n**Explanation:** There are 6 possible playlists: [1, 1, 2], [1, 2, 1], [2, 1, 1], [2, 2, 1], [2, 1, 2], and [1, 2, 2].\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** n = 2, goal = 3, k = 1\n**Output:** 2\n**Explanation:** There are 2 possible playlists: [1, 2, 1] and [2, 1, 2].\n\n```\n\n \n\n**Constraints:**\n\n- `0 <= k < n <= goal <= 100`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a dynamic programming to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n public:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"coins\":[1,2,5],\"amount\":5}",
+      "expectedStdout": "4"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"coins\":[2],\"amount\":3}",
+      "expectedStdout": "0"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"coins\":[1],\"amount\":0}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"coins\":[1,2,5],\"amount\":11}",
+      "expectedStdout": "3"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"coins\":[1,2,5],\"amount\":100}",
+      "expectedStdout": "292"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution {\n public:\n  int numMusicPlaylists(int n, int goal, int k) {\n    constexpr int kMod = 1'000'000'007;\n    // dp[i][j] := # of playlists with i songs and j different songs\n    vector<vector<long>> dp(goal + 1, vector<long>(n + 1));\n    dp[0][0] = 1;\n\n    for (int i = 1; i <= goal; ++i)\n      for (int j = 1; j <= n; ++j) {\n        dp[i][j] += dp[i - 1][j - 1] * (n - (j - 1));  // Last song is new\n        dp[i][j] += dp[i - 1][j] * max(0, j - k);      // Last song is old\n        dp[i][j] %= kMod;\n      }\n\n    return dp[goal][n];\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int numMusicPlaylists(int n, int goal, int k) {\n    this.n = n;\n    this.k = k;\n    // dp[i][j] := # of playlists with i songs and j different songs\n    dp = new long[goal + 1][n + 1];\n    Arrays.stream(dp).forEach(row -> Arrays.fill(row, -1));\n    return (int) playlists(goal, n);\n  }\n\n  private static final int kMod = 1_000_000_007;\n  private int n;\n  private int k;\n  private long[][] dp;\n\n  private long playlists(int i, int j) {\n    if (i == 0)\n      return j == 0 ? 1 : 0;\n    if (j == 0)\n      return 0;\n    if (dp[i][j] >= 0)\n      return dp[i][j];\n\n    dp[i][j] = playlists(i - 1, j - 1) * (n - (j - 1));   // Last song is new\n    dp[i][j] += playlists(i - 1, j) * Math.max(0, j - k); // Last song is old\n    return dp[i][j] %= kMod;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int numMusicPlaylists(int n, int goal, int k) {\n    this->n = n;\n    this->k = k;\n    // dp[i][j] := # of playlists with i songs and j different songs\n    dp.resize(goal + 1, vector<long>(n + 1, -1));\n    return playlists(goal, n);\n  }\n\n private:\n  constexpr static int kMod = 1'000'000'007;\n  int n;\n  int k;\n  vector<vector<long>> dp;\n\n  long playlists(int i, int j) {\n    if (i == 0)\n      return j == 0;\n    if (j == 0)\n      return 0;\n    if (dp[i][j] >= 0)\n      return dp[i][j];\n\n    dp[i][j] = playlists(i - 1, j - 1) * (n - (j - 1));  // Last song is new\n    dp[i][j] += playlists(i - 1, j) * max(0, j - k);     // Last song is old\n    return dp[i][j] %= kMod;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "count-the-number-of-good-subsequences"
+  ],
+  "hasPythonJudge": false
+}

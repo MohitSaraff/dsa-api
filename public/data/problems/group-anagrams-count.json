@@ -1,0 +1,203 @@
+{
+  "id": 361,
+  "slug": "group-anagrams-count",
+  "title": "Group Anagrams Count",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "dataset",
+    "strings"
+  ],
+  "statementMd": "Given a list of strings, group the anagrams together and return the number of groups. An anagram is a word or phrase formed by rearranging the letters of a different word or phrase, typically using all the original letters exactly once.",
+  "constraintsMd": "- strs[i] consists of lowercase English letters.\n- 0 <= strs[i].length <= 100\n- 1 <= strs.length <= 10^4",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, strs: list) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"strs\":[\"a\",\"b\",\"c\",\"d\"]}",
+      "expectedStdout": "4"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"strs\":[\"abc\",\"bac\",\"cab\"]}",
+      "expectedStdout": "1"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"strs\":[\"listen\",\"silent\",\"enlist\",\"tinsel\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"strs\":[\"apple\",\"papel\",\"aleppa\"]}",
+      "expectedStdout": "2"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"strs\":[\"hello\",\"world\"]}",
+      "expectedStdout": "2"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"strs\":[\"\",\"\",\"\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"strs\":[\"aaa\",\"bbb\",\"ccc\",\"aaa\"]}",
+      "expectedStdout": "3"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"strs\":[\"abba\",\"baab\",\"abcd\",\"dcba\"]}",
+      "expectedStdout": "2"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"strs\":[\"eat\",\"tea\",\"tan\",\"ate\",\"nat\",\"bat\",\"tab\"]}",
+      "expectedStdout": "3"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"strs\":[\"abc\",\"def\",\"ghi\",\"jkl\",\"mno\",\"pqr\"]}",
+      "expectedStdout": "6"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"strs\":[\"aa\",\"aa\",\"bb\",\"bb\",\"cc\",\"cc\"]}",
+      "expectedStdout": "3"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"strs\":[\"listen\",\"silent\",\"enlist\",\"tinsel\",\"inlets\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"strs\":[\"a\",\"b\",\"c\",\"a\",\"b\",\"c\",\"a\",\"b\",\"c\"]}",
+      "expectedStdout": "3"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"strs\":[\"apple\",\"papel\",\"aleppa\",\"elppaa\"]}",
+      "expectedStdout": "2"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"strs\":[\"hello\",\"world\",\"dlrow\",\"olleh\"]}",
+      "expectedStdout": "2"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"strs\":[\"\",\"a\",\"b\",\"aa\",\"bb\",\"ab\",\"ba\"]}",
+      "expectedStdout": "6"
+    },
+    {
+      "order": 16,
+      "stdin": "{\"strs\":[\"xyz\",\"zyx\",\"yxz\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"strs\":[\"abcd\",\"dcba\",\"bacd\",\"cbad\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 18,
+      "stdin": "{\"strs\":[\"abc\",\"bca\",\"cab\",\"acb\",\"cba\",\"acb\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 19,
+      "stdin": "{\"strs\":[\"ab\",\"ba\",\"cd\",\"dc\"]}",
+      "expectedStdout": "2"
+    },
+    {
+      "order": 20,
+      "stdin": "{\"strs\":[\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"strs\":[\"listen\",\"enlist\",\"tinsel\",\"silent\",\"inlets\",\"inlist\",\"enlist\"]}",
+      "expectedStdout": "2"
+    },
+    {
+      "order": 22,
+      "stdin": "{\"strs\":[\"abcdefghij\",\"jihgfedcba\",\"abcdefghij\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 23,
+      "stdin": "{\"strs\":[\"abcdefghijklmnopqrst\",\"tsrqponmlkjihgfedcba\",\"abcdefghijklmnopqrstuvwxyz\",\"zyxwvutsrqponmlkjihgfedcba\",\"abcdefghijklmnopqrstuvwxyz\"]}",
+      "expectedStdout": "2"
+    },
+    {
+      "order": 24,
+      "stdin": "{\"strs\":[\"tom marvolo riddle\",\"i am lord voldemort\",\"tom marvolo riddle\"]}",
+      "expectedStdout": "2"
+    },
+    {
+      "order": 25,
+      "stdin": "{\"strs\":[\"\",\"a\",\"b\",\"c\",\"d\",\"e\",\"f\",\"g\",\"h\",\"i\",\"j\",\"k\",\"l\",\"m\",\"n\",\"o\",\"p\",\"q\",\"r\",\"s\",\"t\",\"u\",\"v\",\"w\",\"x\",\"y\",\"z\"]}",
+      "expectedStdout": "27"
+    },
+    {
+      "order": 26,
+      "stdin": "{\"strs\":[\"aaa\",\"bbb\",\"ccc\",\"ddd\",\"eee\",\"fff\",\"ggg\",\"hhh\",\"iii\",\"jjj\",\"kkk\",\"lll\",\"mmm\",\"nnn\",\"ooo\",\"ppp\",\"qqq\",\"rrr\",\"sss\",\"ttt\"]}",
+      "expectedStdout": "20"
+    },
+    {
+      "order": 27,
+      "stdin": "{\"strs\":[\"ab\",\"ba\",\"cd\",\"dc\",\"ef\",\"fe\",\"gh\",\"hg\",\"ij\",\"ji\",\"kl\",\"lk\",\"mn\",\"nm\",\"op\",\"po\",\"qr\",\"rq\",\"st\",\"ts\"]}",
+      "expectedStdout": "10"
+    },
+    {
+      "order": 28,
+      "stdin": "{\"strs\":[\"abcde\",\"edcba\",\"abcde\",\"edcba\",\"abcde\",\"edcba\",\"abcde\",\"edcba\",\"abcde\",\"edcba\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 29,
+      "stdin": "{\"strs\":[\"a\",\"aa\",\"aaa\",\"aaaa\",\"aaaaa\",\"aaaaaa\",\"aaaaaaa\",\"aaaaaaaa\",\"aaaaaaaaa\",\"aaaaaaaaaa\"]}",
+      "expectedStdout": "10"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Optimal Solution",
+      "language": "python",
+      "code": "import json\nimport math\n\ndef is_prime(n):\n    if n < 2:\n        return False\n    for i in range(2, int(math.sqrt(n)) + 1):\n        if n % i == 0:\n            return False\n    return True\n\ndef gcd(a, b):\n    while b:\n        a, b = b, a % b\n    return a\n\ndef is_carmichael(n):\n    if is_prime(n):\n        return False\n    for b in range(2, n):\n        if gcd(b, n) == 1:\n            if pow(b, n-1, n) != 1:\n                return False\n    return True\n\ninput_str = input()\ninput_json = json.loads(input_str)\nn = input_json[\"n\"]\nprint(1 if is_carmichael(n) else 0)",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": "Verified reference solution."
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

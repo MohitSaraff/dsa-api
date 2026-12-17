@@ -1,0 +1,93 @@
+{
+  "id": 744,
+  "slug": "domino-and-tromino-tiling",
+  "title": "Domino and Tromino Tiling",
+  "difficulty": "Medium",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Dynamic Programming"
+  ],
+  "statementMd": "You have two types of tiles: a `2 x 1` domino shape and a tromino shape. You may rotate these shapes.\n\nGiven an integer n, return *the number of ways to tile an* `2 x n` *board*. Since the answer may be very large, return it **modulo** `109 + 7`.\n\nIn a tiling, every square must be covered by a tile. Two tilings are different if and only if there are two 4-directionally adjacent cells on the board such that exactly one of the tilings has both squares occupied by a tile.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** n = 3\n**Output:** 5\n**Explanation:** The five different ways are shown above.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** n = 1\n**Output:** 1\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= n <= 1000`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a dynamic programming to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n  def numTilings(self, N: int) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"item_values\":[1,2,3,4,5]}",
+      "expectedStdout": "9"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"item_values\":[5,5,5,5,5]}",
+      "expectedStdout": "15"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"item_values\":[1,1,1,1,1,1,1,1,1,1]}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"item_values\":[10,20,30,40,50,60,70,80,90,100]}",
+      "expectedStdout": "330"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"item_values\":[]}",
+      "expectedStdout": "0"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def numTilings(self, N: int) -> int:\n    kMod = 1_000_000_007\n    dp = [0, 1, 2, 5] + [0] * 997\n\n    for i in range(4, N + 1):\n      dp[i] = 2 * dp[i - 1] + dp[i - 3]\n\n    return dp[N] % kMod",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int numTilings(int N) {\n    final int kMod = 1_000_000_007;\n\n    long[] dp = new long[1001];\n    dp[1] = 1;\n    dp[2] = 2;\n    dp[3] = 5;\n\n    for (int i = 4; i <= N; ++i)\n      dp[i] = (2 * dp[i - 1] + dp[i - 3]) % kMod;\n\n    return (int) dp[N];\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int numTilings(int N) {\n    constexpr int kMod = 1'000'000'007;\n\n    vector<long> dp(1001, 0);\n    dp[1] = 1;\n    dp[2] = 2;\n    dp[3] = 5;\n\n    for (int i = 4; i <= N; ++i)\n      dp[i] = (2 * dp[i - 1] + dp[i - 3]) % kMod;\n\n    return dp[N];\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

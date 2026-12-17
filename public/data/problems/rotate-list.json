@@ -1,0 +1,70 @@
+{
+  "id": 0,
+  "slug": "rotate-list",
+  "title": "Rotate List",
+  "difficulty": "Medium",
+  "pattern": "two-pointers",
+  "topics": [
+    "Linked List",
+    "Two Pointers"
+  ],
+  "statementMd": "Given the `head` of a linked list, rotate the list to the right by `k` places.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** head = [1,2,3,4,5], k = 2\n**Output:** [4,5,1,2,3]\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** head = [0,1,2], k = 4\n**Output:** [2,0,1]\n\n```\n\n \n\n**Constraints:**\n\n- The number of nodes in the list is in the range `[0, 500]`.\n\n- `-100 <= Node.val <= 100`\n\n- `0 <= k <= 2 * 109`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a two pointers to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def rotateRight(self, head: ListNode, k: int) -> ListNode:\n    if not head or not head.next or k == 0:\n      return head\n\n    tail = head\n    length = 1\n    while tail.next:\n      tail = tail.next\n      length += 1\n    tail.next = head  # Circle the list\n\n    t = length - k % length\n    for _ in range(t):\n      tail = tail.next\n    newHead = tail.next\n    tail.next = None\n\n    return newHead",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public ListNode rotateRight(ListNode head, int k) {\n    if (head == null || head.next == null || k == 0)\n      return head;\n\n    int length = 1;\n    ListNode tail = head;\n    for (; tail.next != null; tail = tail.next)\n      ++length;\n    tail.next = head; // Circle the list\n\n    final int t = length - k % length;\n    for (int i = 0; i < t; ++i)\n      tail = tail.next;\n    ListNode newHead = tail.next;\n    tail.next = null;\n\n    return newHead;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  ListNode* rotateRight(ListNode* head, int k) {\n    if (!head || !head->next || k == 0)\n      return head;\n\n    ListNode* tail;\n    int length = 1;\n    for (tail = head; tail->next; tail = tail->next)\n      ++length;\n    tail->next = head;  // Circle the list\n\n    const int t = length - k % length;\n    for (int i = 0; i < t; ++i)\n      tail = tail->next;\n    ListNode* newHead = tail->next;\n    tail->next = nullptr;\n\n    return newHead;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "rotate-array",
+    "split-linked-list-in-parts"
+  ],
+  "hasPythonJudge": false
+}

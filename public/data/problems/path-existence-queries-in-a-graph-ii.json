@@ -1,0 +1,45 @@
+{
+  "id": 0,
+  "slug": "path-existence-queries-in-a-graph-ii",
+  "title": "Path Existence Queries in a Graph II",
+  "difficulty": "Hard",
+  "pattern": "binary-search",
+  "topics": [
+    "Array",
+    "Binary Search",
+    "Greedy",
+    "Graph",
+    "Sorting"
+  ],
+  "statementMd": "You are given an integer `n` representing the number of nodes in a graph, labeled from 0 to `n - 1`.\n\nYou are also given an integer array `nums` of length `n` and an integer `maxDiff`.\n\nAn **undirected **edge exists between nodes `i` and `j` if the **absolute** difference between `nums[i]` and `nums[j]` is **at most** `maxDiff` (i.e., `|nums[i] - nums[j]| <= maxDiff`).\n\nYou are also given a 2D integer array `queries`. For each `queries[i] = [ui, vi]`, find the **minimum** distance between nodes `ui` and `vi`. If no path exists between the two nodes, return -1 for that query.\n\nReturn an array `answer`, where `answer[i]` is the result of the `ith` query.\n\n**Note:** The edges between the nodes are unweighted.\n\n \n\n**Example 1:**\n\n**Input:** n = 5, nums = [1,8,3,4,2], maxDiff = 3, queries = [[0,3],[2,4]]\n\n**Output:** [1,1]\n\n**Explanation:**\n\nThe resulting graph is:\n\n\t\t\tQuery\n\t\t\tShortest Path\n\t\t\tMinimum Distance\n\n\t\t\t[0, 3]\n\t\t\t0 &rarr; 3\n\t\t\t1\n\n\t\t\t[2, 4]\n\t\t\t2 &rarr; 4\n\t\t\t1\n\nThus, the output is `[1, 1]`.\n\n**Example 2:**\n\n**Input:** n = 5, nums = [5,3,1,9,10], maxDiff = 2, queries = [[0,1],[0,2],[2,3],[4,3]]\n\n**Output:** [1,2,-1,1]\n\n**Explanation:**\n\nThe resulting graph is:\n\n\t\t\tQuery\n\t\t\tShortest Path\n\t\t\tMinimum Distance\n\n\t\t\t[0, 1]\n\t\t\t0 &rarr; 1\n\t\t\t1\n\n\t\t\t[0, 2]\n\t\t\t0 &rarr; 1 &rarr; 2\n\t\t\t2\n\n\t\t\t[2, 3]\n\t\t\tNone\n\t\t\t-1\n\n\t\t\t[4, 3]\n\t\t\t3 &rarr; 4\n\t\t\t1\n\nThus, the output is `[1, 2, -1, 1]`.\n\n**Example 3:**\n\n**Input:** n = 3, nums = [3,6,1], maxDiff = 1, queries = [[0,0],[0,1],[1,2]]\n\n**Output:** [0,-1,-1]\n\n**Explanation:**\n\nThere are no edges between any two nodes because:\n\n- Nodes 0 and 1: `|nums[0] - nums[1]| = |3 - 6| = 3 > 1`\n\n- Nodes 0 and 2: `|nums[0] - nums[2]| = |3 - 1| = 2 > 1`\n\n- Nodes 1 and 2: `|nums[1] - nums[2]| = |6 - 1| = 5 > 1`\n\nThus, no node can reach any other node, and the output is `[0, -1, -1]`.\n\n \n\n**Constraints:**\n\n- `1 <= n == nums.length <= 105`\n\n- `0 <= nums[i] <= 105`\n\n- `0 <= maxDiff <= 105`\n\n- `1 <= queries.length <= 105`\n\n- `queries[i] == [ui, vi]`\n\n- `0 <= ui, vi < n`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Sort the nodes according to `nums[i]`."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Can we use binary jumping?"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Use binary jumping with a sparse table data structure."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

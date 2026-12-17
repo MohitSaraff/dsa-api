@@ -1,0 +1,97 @@
+{
+  "id": 735,
+  "slug": "special-binary-string",
+  "title": "Special Binary String",
+  "difficulty": "Hard",
+  "pattern": "backtracking",
+  "topics": [
+    "String",
+    "Recursion"
+  ],
+  "statementMd": "**Special binary strings** are binary strings with the following two properties:\n\n- The number of `0`'s is equal to the number of `1`'s.\n\n- Every prefix of the binary string has at least as many `1`'s as `0`'s.\n\nYou are given a **special binary** string `s`.\n\nA move consists of choosing two consecutive, non-empty, special substrings of `s`, and swapping them. Two strings are consecutive if the last character of the first string is exactly one index before the first character of the second string.\n\nReturn *the lexicographically largest resulting string possible after applying the mentioned operations on the string*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** s = \"11011000\"\n**Output:** \"11100100\"\n**Explanation:** The strings \"10\" [occuring at s[1]] and \"1100\" [at s[3]] are swapped.\nThis is the lexicographically largest string possible after some number of swaps.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** s = \"10\"\n**Output:** \"10\"\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= s.length <= 50`\n\n- `s[i]` is either `'0'` or `'1'`.\n\n- `s` is a special binary string.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Draw a line from (x, y) to (x+1, y+1) if we see a \"1\", else to (x+1, y-1).\r\nA special substring is just a line that starts and ends at the same y-coordinate, and that is the lowest y-coordinate reached.\r\nCall a mountain a special substring with no special prefixes - ie. only at the beginning and end is the lowest y-coordinate reached.\r\nIf F is the answer function, and S has mountain decomposition M1,M2,M3,...,Mk,  then the answer is:\r\nreverse_sorted(F(M1), F(M2), ..., F(Mk)).\r\nHowever, you'll also need to deal with the case that S is a mountain, such as 11011000 -> 11100100."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a backtracking to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n  def makeLargestSpecial(self, S: str) -> str:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"root\":{\"val\":10,\"left\":{\"val\":2,\"left\":null,\"right\":null},\"right\":{\"val\":10,\"left\":null,\"right\":null}}}",
+      "expectedStdout": "20"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"root\":{\"val\":5,\"left\":{\"val\":3,\"left\":null,\"right\":null},\"right\":{\"val\":8,\"left\":null,\"right\":null}}}",
+      "expectedStdout": "13"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"root\":{\"val\":1,\"left\":{\"val\":2,\"left\":null,\"right\":null},\"right\":{\"val\":3,\"left\":null,\"right\":null}}}",
+      "expectedStdout": "4"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"root\":{\"val\":10,\"left\":{\"val\":5,\"left\":null,\"right\":null},\"right\":{\"val\":15,\"left\":null,\"right\":null}}}",
+      "expectedStdout": "25"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"root\":null}",
+      "expectedStdout": "0"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def makeLargestSpecial(self, S: str) -> str:\n    specials = []\n    count = 0\n\n    i = 0\n    for j, c in enumerate(S):\n      count += 1 if c == '1' else -1\n      if count == 0:\n        specials.append(\n            '1' + self.makeLargestSpecial(S[i + 1:j]) + '0')\n        i = j + 1\n\n    return ''.join(sorted(specials)[::-1])",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public String makeLargestSpecial(String S) {\n    List<String> specials = new ArrayList<>();\n    int count = 0;\n\n    for (int i = 0, j = 0; j < S.length(); ++j) {\n      count += S.charAt(j) == '1' ? 1 : -1;\n      if (count == 0) {\n        specials.add(\"1\" + makeLargestSpecial(S.substring(i + 1, j)) + \"0\");\n        i = j + 1;\n      }\n    }\n\n    Collections.sort(specials, Collections.reverseOrder());\n    return String.join(\"\", specials);\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  string makeLargestSpecial(string S) {\n    vector<string> specials;\n    int count = 0;\n\n    for (int i = 0, j = 0; j < S.length(); ++j) {\n      count += S[j] == '1' ? 1 : -1;\n      if (count == 0) {  // Find a special string\n        const string& inner = S.substr(i + 1, j - i - 1);\n        specials.push_back('1' + makeLargestSpecial(inner) + '0');\n        i = j + 1;\n      }\n    }\n\n    sort(begin(specials), end(specials), greater<>());\n    return join(specials);\n  }\n\n private:\n  string join(const vector<string>& specials) {\n    string joined;\n    for (const string& special : specials)\n      joined += special;\n    return joined;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "valid-parenthesis-string",
+    "number-of-good-binary-strings"
+  ],
+  "hasPythonJudge": false
+}

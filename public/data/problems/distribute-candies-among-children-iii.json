@@ -1,0 +1,42 @@
+{
+  "id": 0,
+  "slug": "distribute-candies-among-children-iii",
+  "title": "Distribute Candies Among Children III",
+  "difficulty": "Hard",
+  "pattern": "math-geometry",
+  "topics": [
+    "Math",
+    "Combinatorics"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Try to solve the problem using combinatorics."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "If the limit didn’t exist, the problem would be distributing `n` candies between `3` children."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "The answer to the above problem would be `C(n + 2, 2)`."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

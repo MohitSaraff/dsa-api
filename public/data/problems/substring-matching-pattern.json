@@ -1,0 +1,44 @@
+{
+  "id": 0,
+  "slug": "substring-matching-pattern",
+  "title": "Substring Matching Pattern",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "String",
+    "String Matching"
+  ],
+  "statementMd": "You are given a string `s` and a pattern string `p`, where `p` contains **exactly one** `'*'` character.\n\nThe `'*'` in `p` can be replaced with any sequence of zero or more characters.\n\nReturn `true` if `p` can be made a substring of `s`, and `false` otherwise.\n\n \n\n**Example 1:**\n\n**Input:** s = \"leetcode\", p = \"ee*e\"\n\n**Output:** true\n\n**Explanation:**\n\nBy replacing the `'*'` with `\"tcod\"`, the substring `\"eetcode\"` matches the pattern.\n\n**Example 2:**\n\n**Input:** s = \"car\", p = \"c*v\"\n\n**Output:** false\n\n**Explanation:**\n\nThere is no substring matching the pattern.\n\n**Example 3:**\n\n**Input:** s = \"luck\", p = \"u*\"\n\n**Output:** true\n\n**Explanation:**\n\nThe substrings `\"u\"`, `\"uc\"`, and `\"uck\"` match the pattern.\n\n \n\n**Constraints:**\n\n- `1 <= s.length <= 50`\n\n- `1 <= p.length <= 50 `\n\n- `s` contains only lowercase English letters.\n\n- `p` contains only lowercase English letters and exactly one `'*'`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Divide the pattern in two strings and search in the string."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "wildcard-matching"
+  ],
+  "hasPythonJudge": false
+}

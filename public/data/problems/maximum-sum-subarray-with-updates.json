@@ -1,0 +1,69 @@
+{
+  "id": 72,
+  "slug": "maximum-sum-subarray-with-updates",
+  "title": "Maximum Sum Subarray with Updates",
+  "difficulty": "Hard",
+  "pattern": "sliding-window",
+  "topics": [
+    "arrays",
+    "dataset"
+  ],
+  "statementMd": "You are given an array of integers `nums` of size `n`. You need to implement a data structure that supports the following two operations:\n\n1.  `update(index, val)`: Update the value of `nums[index]` to `val`.\n2.  `query(left, right)`: Find the maximum sum subarray within the range `[left, right]` (inclusive). Return 1 if the maximum sum subarray is positive, 0 otherwise. If the subarray is empty, it's considered to have a sum of 0 which is not positive, so return 0.\n\nImplement this using a Segment Tree.",
+  "constraintsMd": "- The number of update and query operations combined will not exceed 10^4.\n- 0 <= left <= right < n\n- -10^9 <= val <= 10^9\n- 0 <= index < n\n- -10^9 <= nums[i] <= 10^9\n- 1 <= n <= 10^5",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a sliding window to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, nums: list, queries: list, updates: list) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"nums\":[-2,2,5,-11,6],\"queries\":[{\"left\":0,\"right\":4}],\"updates\":[{\"val\":5,\"index\":0}]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"nums\":[-1,-2,-3,-4,-5],\"queries\":[{\"left\":0,\"right\":4}],\"updates\":[]}",
+      "expectedStdout": "0"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"nums\":[1,2,3,4,5],\"queries\":[{\"left\":0,\"right\":4}],\"updates\":[]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"nums\":[-1,2,-3,4,-5],\"queries\":[{\"left\":0,\"right\":4}],\"updates\":[]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"nums\":[-2,-3,-5,-1,-6],\"queries\":[{\"left\":0,\"right\":4}],\"updates\":[{\"val\":10,\"index\":2}]}",
+      "expectedStdout": "1"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,70 @@
+{
+  "id": 0,
+  "slug": "largest-triangle-area",
+  "title": "Largest Triangle Area",
+  "difficulty": "Easy",
+  "pattern": "math-geometry",
+  "topics": [
+    "Array",
+    "Math",
+    "Geometry"
+  ],
+  "statementMd": "Given an array of points on the **X-Y** plane `points` where `points[i] = [xi, yi]`, return *the area of the largest triangle that can be formed by any three different points*. Answers within `10-5` of the actual answer will be accepted.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** points = [[0,0],[0,1],[1,0],[0,2],[2,0]]\n**Output:** 2.00000\n**Explanation:** The five points are shown in the above figure. The red triangle is the largest.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** points = [[1,0],[0,0],[0,1]]\n**Output:** 0.50000\n\n```\n\n \n\n**Constraints:**\n\n- `3 <= points.length <= 50`\n\n- `-50 <= xi, yi <= 50`\n\n- All the given points are **unique**.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a math geometry to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def largestTriangleArea(self, points: List[List[int]]) -> float:\n    ans = 0\n\n    for Ax, Ay in points:\n      for Bx, By in points:\n        for Cx, Cy in points:\n          ans = max(ans, 0.5 * abs((Bx - Ax) * (Cy - Ay) -\n                                   (Cx - Ax) * (By - Ay)))\n\n    return ans",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public double largestTriangleArea(int[][] points) {\n    double ans = 0;\n\n    for (int[] A : points)\n      for (int[] B : points)\n        for (int[] C : points)\n          ans = Math.max(ans, 0.5 * Math.abs(\n              (B[0] - A[0]) * (C[1] - A[1]) -\n              (C[0] - A[0]) * (B[1] - A[1])));\n\n    return ans;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  double largestTriangleArea(vector<vector<int>>& points) {\n    double ans = 0;\n\n    for (const vector<int>& A : points)\n      for (const vector<int>& B : points)\n        for (const vector<int>& C : points)\n          ans = max(ans, 0.5 * abs((B[0] - A[0]) * (C[1] - A[1]) -\n                                   (C[0] - A[0]) * (B[1] - A[1])));\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "largest-perimeter-triangle"
+  ],
+  "hasPythonJudge": false
+}

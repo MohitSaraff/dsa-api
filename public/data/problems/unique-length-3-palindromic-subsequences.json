@@ -1,0 +1,46 @@
+{
+  "id": 0,
+  "slug": "unique-length-3-palindromic-subsequences",
+  "title": "Unique Length-3 Palindromic Subsequences",
+  "difficulty": "Medium",
+  "pattern": "bit-manipulation",
+  "topics": [
+    "Hash Table",
+    "String",
+    "Bit Manipulation",
+    "Prefix Sum"
+  ],
+  "statementMd": "Given a string `s`, return *the number of **unique palindromes of length three** that are a **subsequence** of *`s`.\n\nNote that even if there are multiple ways to obtain the same subsequence, it is still only counted **once**.\n\nA **palindrome** is a string that reads the same forwards and backwards.\n\nA **subsequence** of a string is a new string generated from the original string with some characters (can be none) deleted without changing the relative order of the remaining characters.\n\n- For example, `\"ace\"` is a subsequence of `\"abcde\"`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** s = \"aabca\"\n**Output:** 3\n**Explanation:** The 3 palindromic subsequences of length 3 are:\n- \"aba\" (subsequence of \"aabca\")\n- \"aaa\" (subsequence of \"aabca\")\n- \"aca\" (subsequence of \"aabca\")\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** s = \"adc\"\n**Output:** 0\n**Explanation:** There are no palindromic subsequences of length 3 in \"adc\".\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** s = \"bbcbaba\"\n**Output:** 4\n**Explanation:** The 4 palindromic subsequences of length 3 are:\n- \"bbb\" (subsequence of \"bbcbaba\")\n- \"bcb\" (subsequence of \"bbcbaba\")\n- \"bab\" (subsequence of \"bbcbaba\")\n- \"aba\" (subsequence of \"bbcbaba\")\n\n```\n\n \n\n**Constraints:**\n\n- `3 <= s.length <= 105`\n\n- `s` consists of only lowercase English letters.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "What is the maximum number of length-3 palindromic strings?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "How can we keep track of the characters that appeared to the left of a given position?"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "count-palindromic-subsequences"
+  ],
+  "hasPythonJudge": false
+}

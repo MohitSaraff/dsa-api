@@ -1,0 +1,72 @@
+{
+  "id": 799,
+  "slug": "shortest-common-supersequence",
+  "title": "Shortest Common Supersequence",
+  "difficulty": "Hard",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "String",
+    "Dynamic Programming"
+  ],
+  "statementMd": "Given two strings `str1` and `str2`, return *the shortest string that has both *`str1`* and *`str2`* as **subsequences***. If there are multiple valid strings, return **any** of them.\n\nA string `s` is a **subsequence** of string `t` if deleting some number of characters from `t` (possibly `0`) results in the string `s`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** str1 = \"abac\", str2 = \"cab\"\n**Output:** \"cabac\"\n**Explanation:**\nstr1 = \"abac\" is a subsequence of \"cabac\" because we can delete the first \"c\".\nstr2 = \"cab\" is a subsequence of \"cabac\" because we can delete the last \"ac\".\nThe answer provided is the shortest such string that satisfies these properties.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** str1 = \"aaaaaaaa\", str2 = \"aaaaaaaa\"\n**Output:** \"aaaaaaaa\"\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= str1.length, str2.length <= 1000`\n\n- `str1` and `str2` consist of lowercase English letters.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "We can find the length of the longest common subsequence between str1[i:] and str2[j:] (for all (i, j)) by using dynamic programming."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "We can use this information to recover the shortest common supersequence."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"root\":{\"val\":5,\"left\":null,\"right\":null},\"new_node\":{\"val\":3}}",
+      "expectedStdout": "{\"val\":5,\"left\":{\"val\":3,\"left\":null,\"right\":null},\"right\":null}"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"root\":{\"val\":5,\"left\":null,\"right\":null},\"new_node\":{\"val\":7}}",
+      "expectedStdout": "{\"val\":5,\"left\":null,\"right\":{\"val\":7,\"left\":null,\"right\":null}}"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"root\":{\"val\":5,\"left\":{\"val\":3,\"left\":null,\"right\":null},\"right\":{\"val\":7,\"left\":null,\"right\":null}},\"new_node\":{\"val\":3}}",
+      "expectedStdout": "{\"val\":5,\"left\":{\"val\":3,\"left\":null,\"right\":null},\"right\":{\"val\":7,\"left\":null,\"right\":null}}"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"root\":{\"val\":5,\"left\":null,\"right\":{\"val\":7,\"left\":{\"val\":6,\"left\":null,\"right\":null},\"right\":null}},\"new_node\":{\"val\":7}}",
+      "expectedStdout": "{\"val\":5,\"left\":null,\"right\":{\"val\":7,\"left\":{\"val\":6,\"left\":null,\"right\":null},\"right\":null}}"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"root\":null,\"new_node\":{\"val\":5}}",
+      "expectedStdout": "{\"val\":5,\"left\":null,\"right\":null}"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [
+    "longest-common-subsequence",
+    "shortest-string-that-contains-three-strings"
+  ],
+  "hasPythonJudge": false
+}

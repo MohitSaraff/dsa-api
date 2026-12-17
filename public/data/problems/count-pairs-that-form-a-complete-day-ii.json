@@ -1,0 +1,46 @@
+{
+  "id": 0,
+  "slug": "count-pairs-that-form-a-complete-day-ii",
+  "title": "Count Pairs That Form a Complete Day II",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "Counting"
+  ],
+  "statementMd": "Given an integer array `hours` representing times in **hours**, return an integer denoting the number of pairs `i`, `j` where `i < j` and `hours[i] + hours[j]` forms a **complete day**.\n\nA **complete day** is defined as a time duration that is an **exact** **multiple** of 24 hours.\n\nFor example, 1 day is 24 hours, 2 days is 48 hours, 3 days is 72 hours, and so on.\n\n \n\n**Example 1:**\n\n**Input:** hours = [12,12,30,24,24]\n\n**Output:** 2\n\n**Explanation:** The pairs of indices that form a complete day are `(0, 1)` and `(3, 4)`.\n\n**Example 2:**\n\n**Input:** hours = [72,48,24,3]\n\n**Output:** 3\n\n**Explanation:** The pairs of indices that form a complete day are `(0, 1)`, `(0, 2)`, and `(1, 2)`.\n\n \n\n**Constraints:**\n\n- `1 <= hours.length <= 5 * 105`\n\n- `1 <= hours[i] <= 109`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "A pair `(i, j)` forms a valid complete day if `(hours[i] + hours[j]) % 24 == 0`."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Using an array or a map, for each index `j` moving from left to right, increase the answer by the count of `(24 - hours[j]) % 24`, and then increase the count of `hours[j]`."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "pairs-of-songs-with-total-durations-divisible-by-60",
+    "check-if-array-pairs-are-divisible-by-k"
+  ],
+  "hasPythonJudge": false
+}

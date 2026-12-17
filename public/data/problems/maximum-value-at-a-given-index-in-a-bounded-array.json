@@ -1,0 +1,42 @@
+{
+  "id": 0,
+  "slug": "maximum-value-at-a-given-index-in-a-bounded-array",
+  "title": "Maximum Value at a Given Index in a Bounded Array",
+  "difficulty": "Medium",
+  "pattern": "binary-search",
+  "topics": [
+    "Binary Search",
+    "Greedy"
+  ],
+  "statementMd": "You are given three positive integers: `n`, `index`, and `maxSum`. You want to construct an array `nums` (**0-indexed**)** **that satisfies the following conditions:\n\n- `nums.length == n`\n\n- `nums[i]` is a **positive** integer where `0 <= i < n`.\n\n- `abs(nums[i] - nums[i+1]) <= 1` where `0 <= i < n-1`.\n\n- The sum of all the elements of `nums` does not exceed `maxSum`.\n\n- `nums[index]` is **maximized**.\n\nReturn `nums[index]`* of the constructed array*.\n\nNote that `abs(x)` equals `x` if `x >= 0`, and `-x` otherwise.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** n = 4, index = 2,  maxSum = 6\n**Output:** 2\n**Explanation:** nums = [1,2,**2**,1] is one array that satisfies all the conditions.\nThere are no arrays that satisfy all the conditions and have nums[2] == 3, so 2 is the maximum nums[2].\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** n = 6, index = 1,  maxSum = 10\n**Output:** 3\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= n <= maxSum <= 109`\n\n- `0 <= index < n`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "What if the problem was instead determining if you could generate a valid array with nums[index] == target?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "To generate the array, set nums[index] to target, nums[index-i] to target-i, and nums[index+i] to target-i. Then, this will give the minimum possible sum, so check if the sum is less than or equal to maxSum."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "n is too large to actually generate the array, so you can use the formula 1 + 2 + ... + n = n * (n+1) / 2 to quickly find the sum of nums[0...index] and nums[index...n-1]."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

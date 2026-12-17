@@ -1,0 +1,98 @@
+{
+  "id": 740,
+  "slug": "split-bst",
+  "title": "Split BST",
+  "difficulty": "Medium",
+  "pattern": "backtracking",
+  "topics": [
+    "Tree",
+    "Binary Search Tree",
+    "Recursion",
+    "Binary Tree"
+  ],
+  "statementMd": "You are given a singly linked list and a value to be inserted. Write a function to insert the value at the end of the linked list. The linked list is represented as a JSON object with a `head` property, where each node is an object with `value` and `next` properties. The `next` property of the last node is `null`. The function should return the updated linked list as a JSON object.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Use recursion.  If root.val <= V, you split root.right into two halves, then join it's left half back on root.right."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a backtracking to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n  def splitBST(self, root: Optional[TreeNode], target: int) -> List[Optional[TreeNode]]:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"head\":{\"value\":1,\"next\":{\"value\":2,\"next\":null}},\"value\":3}",
+      "expectedStdout": "{\"value\":1,\"next\":{\"value\":2,\"next\":{\"value\":3,\"next\":null}}}"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"head\":null,\"value\":1}",
+      "expectedStdout": "{\"value\":1,\"next\":null}"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"head\":{\"value\":1,\"next\":{\"value\":2,\"next\":{\"value\":3,\"next\":null}}},\"value\":4}",
+      "expectedStdout": "{\"value\":1,\"next\":{\"value\":2,\"next\":{\"value\":3,\"next\":{\"value\":4,\"next\":null}}}}"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"head\":{\"value\":1,\"next\":null},\"value\":2}",
+      "expectedStdout": "{\"value\":1,\"next\":{\"value\":2,\"next\":null}}"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"head\":null,\"value\":null}",
+      "expectedStdout": "null"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def splitBST(self, root: Optional[TreeNode], target: int) -> List[Optional[TreeNode]]:\n    if not root:\n      return None, None\n    if root.val > target:\n      left, right = self.splitBST(root.left, target)\n      root.left = right\n      return left, root\n    else:  # Root.val <= target\n      left, right = self.splitBST(root.right, target)\n      root.right = left\n      return root, right",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public TreeNode[] splitBST(TreeNode root, int target) {\n    if (root == null)\n      return new TreeNode[] {null, null};\n    if (root.val > target) {\n      TreeNode[] res = splitBST(root.left, target);\n      root.left = res[1];\n      return new TreeNode[] {res[0], root};\n    } else { root.val <= target\n      TreeNode[] res = splitBST(root.right, target);\n      root.right = res[0];\n      return new TreeNode[] {root, res[1]};\n    }\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  vector<TreeNode*> splitBST(TreeNode* root, int target) {\n    if (root == nullptr)\n      return {nullptr, nullptr};\n    if (root->val > target) {\n      const vector<TreeNode*> res = splitBST(root->left, target);\n      root->left = res[1];\n      return {res[0], root};\n    } else {\n      root->val <= target const vector<TreeNode*> res =\n          splitBST(root->right, target);\n      root->right = res[0];\n      return {root, res[1]};\n    }\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "delete-node-in-a-bst"
+  ],
+  "hasPythonJudge": false
+}

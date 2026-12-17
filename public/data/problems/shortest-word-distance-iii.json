@@ -1,0 +1,70 @@
+{
+  "id": 0,
+  "slug": "shortest-word-distance-iii",
+  "title": "Shortest Word Distance III",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "String"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def shortestWordDistance(self, wordsDict: List[str], word1: str, word2: str) -> int:\n    isSame = word1 == word2\n    ans = math.inf\n    # If word1 == word2, index1 is the newest index\n    index1 = len(wordsDict)\n    # If word1 == word2, index2 is the previous index\n    index2 = -len(wordsDict)\n\n    for i, word in enumerate(wordsDict):\n      if word == word1:\n        if isSame:\n          index2 = index1\n        index1 = i\n      elif word == word2:\n        index2 = i\n      ans = min(ans, abs(index1 - index2))\n\n    return ans",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int shortestWordDistance(String[] words, String word1, String word2) {\n    final boolean isSame = word1.equals(word2);\n    int ans = Integer.MAX_VALUE;\n    int index1 = words.length;  // If word1 == word2, index1 is the newest index\n    int index2 = -words.length; // If word1 == word2, index2 is the previous index\n\n    for (int i = 0; i < words.length; ++i) {\n      if (words[i].equals(word1)) {\n        if (isSame)\n          index2 = index1;\n        index1 = i;\n      } else if (words[i].equals(word2)) {\n        index2 = i;\n      }\n      ans = Math.min(ans, Math.abs(index1 - index2));\n    }\n\n    return ans;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int shortestWordDistance(vector<string>& words, string word1, string word2) {\n    const bool isSame = word1 == word2;\n    int ans = INT_MAX;\n    // If word1 == word2, index1 is the newest index\n    int index1 = words.size();\n    // If word1 == word2, index2 is the previous index\n    int index2 = -words.size();\n\n    for (int i = 0; i < words.size(); ++i) {\n      if (words[i] == word1) {\n        if (isSame)\n          index2 = index1;\n        index1 = i;\n      } else if (words[i] == word2) {\n        index2 = i;\n      }\n      ans = min(ans, abs(index1 - index2));\n    }\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "shortest-word-distance",
+    "shortest-word-distance-ii"
+  ],
+  "hasPythonJudge": false
+}

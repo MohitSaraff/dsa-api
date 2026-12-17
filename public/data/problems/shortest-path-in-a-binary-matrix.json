@@ -1,0 +1,69 @@
+{
+  "id": 248,
+  "slug": "shortest-path-in-a-binary-matrix",
+  "title": "Shortest Path in a Binary Matrix",
+  "difficulty": "Medium",
+  "pattern": "graphs",
+  "topics": [
+    "dataset",
+    "graphs"
+  ],
+  "statementMd": "Given an n x n binary matrix grid, return the length of the shortest path from top-left (0, 0) to bottom-right (n - 1, n - 1). If no such path exists, return 0. The path can only move to cells that contain 0. The path can move in 8 directions (horizontally, vertically, and diagonally).",
+  "constraintsMd": "- grid[i][j] is 0 or 1.\n- 1 <= n <= 100\n- n == grid[i].length\n- n == grid.length",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a graphs to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, grid: list) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"s\":\"abc\"}",
+      "expectedStdout": "3"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"s\":\"aaa\"}",
+      "expectedStdout": "6"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"s\":\"aba\"}",
+      "expectedStdout": "4"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"s\":\"racecar\"}",
+      "expectedStdout": "7"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"s\":\"a\"}",
+      "expectedStdout": "1"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,47 @@
+{
+  "id": 0,
+  "slug": "count-almost-equal-pairs-i",
+  "title": "Count Almost Equal Pairs I",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "Sorting",
+    "Counting",
+    "Enumeration"
+  ],
+  "statementMd": "You are given an array `nums` consisting of positive integers.\n\nWe call two integers `x` and `y` in this problem **almost equal** if both integers can become equal after performing the following operation **at most once**:\n\n- Choose **either** `x` or `y` and swap any two digits within the chosen number.\n\nReturn the number of indices `i` and `j` in `nums` where `i < j` such that `nums[i]` and `nums[j]` are **almost equal**.\n\n**Note** that it is allowed for an integer to have leading zeros after performing an operation.\n\n \n\n**Example 1:**\n\n**Input:** nums = [3,12,30,17,21]\n\n**Output:** 2\n\n**Explanation:**\n\nThe almost equal pairs of elements are:\n\n- 3 and 30. By swapping 3 and 0 in 30, you get 3.\n\n- 12 and 21. By swapping 1 and 2 in 12, you get 21.\n\n**Example 2:**\n\n**Input:** nums = [1,1,1,1,1]\n\n**Output:** 10\n\n**Explanation:**\n\nEvery two elements in the array are almost equal.\n\n**Example 3:**\n\n**Input:** nums = [123,231]\n\n**Output:** 0\n\n**Explanation:**\n\nWe cannot swap any two digits of 123 or 231 to reach the other.\n\n \n\n**Constraints:**\n\n- `2 <= nums.length <= 100`\n\n- `1 <= nums[i] <= 106`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Since the constraint on the number of elements is small, you can check all pairs in the array."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "For each pair, perform an operation on one of the elements and check if it becomes equal to the other."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "check-if-one-string-swap-can-make-strings-equal"
+  ],
+  "hasPythonJudge": false
+}

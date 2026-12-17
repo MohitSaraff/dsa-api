@@ -1,0 +1,227 @@
+{
+  "id": 298,
+  "slug": "longest-substring-with-at-most-k-distinct-characters",
+  "title": "Longest Substring with At Most K Distinct Characters",
+  "difficulty": "Medium",
+  "pattern": "sliding-window",
+  "topics": [
+    "Hash Table",
+    "String",
+    "Sliding Window"
+  ],
+  "statementMd": "Given a string s and an integer k, find the length of the longest substring that contains at most k distinct characters. Return the length of the longest substring.",
+  "constraintsMd": "- s consists of English letters.\n- 0 <= k <= 50\n- 1 <= s.length <= 5 * 10^4",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a sliding window to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, k: int, s: str) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"k\":1,\"s\":\"abcdefghijklmnopqrstuvwxyz\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"k\":50,\"s\":\"abcdefghijklmnopqrstuvwxyz\"}",
+      "expectedStdout": "26"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"k\":2,\"s\":\"aaaaaa\"}",
+      "expectedStdout": "6"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"k\":0,\"s\":\"abcde\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"k\":3,\"s\":\"abcabcabc\"}",
+      "expectedStdout": "9"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"k\":1,\"s\":\"ababab\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"k\":5,\"s\":\"aaaaabbbbbcccccdddddeeeeee\"}",
+      "expectedStdout": "26"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"k\":10,\"s\":\"abcdefghijabcdefghij\"}",
+      "expectedStdout": "20"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"k\":0,\"s\":\"a\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"k\":50,\"s\":\"aabbccddeeffgghhiijjkkllmmnnooppqqrrssttuuvvwwxxyyzz\"}",
+      "expectedStdout": "52"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"k\":1,\"s\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}",
+      "expectedStdout": "28"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"k\":2,\"s\":\"abababababababababababababab\"}",
+      "expectedStdout": "28"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"k\":5,\"s\":\"abcdeabcdeabcdeabcdeabcdeabcde\"}",
+      "expectedStdout": "30"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"k\":10,\"s\":\"abcdefghijabcdefghijabcdefghij\"}",
+      "expectedStdout": "30"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"k\":20,\"s\":\"abcdefghijklmnopabcdefghijklmnop\"}",
+      "expectedStdout": "32"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"k\":3,\"s\":\"abcabcabcabcabcabcabcabcabcabc\"}",
+      "expectedStdout": "30"
+    },
+    {
+      "order": 16,
+      "stdin": "{\"k\":4,\"s\":\"aaaaaabbbbbbccccdd\"}",
+      "expectedStdout": "18"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"k\":15,\"s\":\"abcdefghijklmnopq\"}",
+      "expectedStdout": "15"
+    },
+    {
+      "order": 18,
+      "stdin": "{\"k\":20,\"s\":\"aabbccddeeffgghhiijjkkllmmnnooppqqrrssttuuvvwwxxyyzz\"}",
+      "expectedStdout": "40"
+    },
+    {
+      "order": 19,
+      "stdin": "{\"k\":1,\"s\":\"zzzzzzzzzzzzzzzzzzzz\"}",
+      "expectedStdout": "20"
+    },
+    {
+      "order": 20,
+      "stdin": "{\"k\":0,\"s\":\"abcdefghijklmnopqrstuvwxyz\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"k\":10,\"s\":\"aaaaaaaaaabbbbbbbbbbcccccccccc\"}",
+      "expectedStdout": "30"
+    },
+    {
+      "order": 22,
+      "stdin": "{\"k\":5,\"s\":\"abcdeabcdeabcdeabcdeabcde\"}",
+      "expectedStdout": "25"
+    },
+    {
+      "order": 23,
+      "stdin": "{\"k\":8,\"s\":\"abcdefghabcdefghabcdefghabcdefgh\"}",
+      "expectedStdout": "32"
+    },
+    {
+      "order": 24,
+      "stdin": "{\"k\":2,\"s\":\"aabbcc\"}",
+      "expectedStdout": "4"
+    },
+    {
+      "order": 25,
+      "stdin": "{\"k\":1,\"s\":\"abcdefg\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 26,
+      "stdin": "{\"k\":3,\"s\":\"abcabcab\"}",
+      "expectedStdout": "8"
+    },
+    {
+      "order": 27,
+      "stdin": "{\"k\":0,\"s\":\"aaaaaa\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 28,
+      "stdin": "{\"k\":5,\"s\":\"abcdefghij\"}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 29,
+      "stdin": "{\"k\":4,\"s\":\"abababab\"}",
+      "expectedStdout": "8"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def lengthOfLongestSubstringKDistinct(self, s: str, k: int) -> int:\n    ans = 0\n    distinct = 0\n    count = Counter()\n\n    l = 0\n    for r, c in enumerate(s):\n      count[c] += 1\n      if count[c] == 1:\n        distinct += 1\n      while distinct == k + 1:\n        count[s[l]] -= 1\n        if count[s[l]] == 0:\n          distinct -= 1\n        l += 1\n      ans = max(ans, r - l + 1)\n\n    return ans",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int lengthOfLongestSubstringKDistinct(String s, int k) {\n    int ans = 0;\n    int distinct = 0;\n    int[] count = new int[128];\n\n    for (int l = 0, r = 0; r < s.length(); ++r) {\n      if (++count[s.charAt(r)] == 1)\n        ++distinct;\n      while (distinct == k + 1)\n        if (--count[s.charAt(l++)] == 0)\n          --distinct;\n      ans = Math.max(ans, r - l + 1);\n    }\n\n    return ans;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int lengthOfLongestSubstringKDistinct(string s, int k) {\n    int ans = 0;\n    int distinct = 0;\n    vector<int> count(128);\n\n    for (int l = 0, r = 0; r < s.length(); ++r) {\n      if (++count[s[r]] == 1)\n        ++distinct;\n      while (distinct == k + 1)\n        if (--count[s[l++]] == 0)\n          --distinct;\n      ans = max(ans, r - l + 1);\n    }\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "longest-substring-without-repeating-characters",
+    "longest-substring-with-at-most-two-distinct-characters",
+    "longest-repeating-character-replacement",
+    "subarrays-with-k-different-integers",
+    "max-consecutive-ones-iii",
+    "maximize-the-confusion-of-an-exam"
+  ],
+  "hasPythonJudge": false
+}

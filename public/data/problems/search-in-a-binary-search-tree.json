@@ -1,0 +1,224 @@
+{
+  "id": 145,
+  "slug": "search-in-a-binary-search-tree",
+  "title": "Search in a Binary Search Tree",
+  "difficulty": "Easy",
+  "pattern": "binary-search",
+  "topics": [
+    "Tree",
+    "Binary Search Tree",
+    "Binary Tree"
+  ],
+  "statementMd": "Given the root node of a Binary Search Tree (BST) and an integer value, determine if the value exists in the BST. Return 1 if the value exists, otherwise return 0. Assume the BST is valid and contains unique integer values.",
+  "constraintsMd": "- -10^4 <= target <= 10^4\n- -10^4 <= Node.val <= 10^4\n- The number of nodes in the tree is in the range [1, 100].",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a binary search to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, root: dict  # node dict; use TreeNode.from_dict() / ListNode.from_list(), target: int) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"root\":{\"val\":1,\"left\":null,\"right\":null},\"target\":1}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"root\":{\"val\":2,\"left\":{\"val\":1,\"left\":null,\"right\":null},\"right\":null},\"target\":3}",
+      "expectedStdout": "0"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"root\":{\"val\":5,\"left\":null,\"right\":{\"val\":6,\"left\":null,\"right\":null}},\"target\":6}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"root\":{\"val\":-1,\"left\":null,\"right\":null},\"target\":-1}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"root\":{\"val\":10,\"left\":{\"val\":5,\"left\":{\"val\":3,\"left\":null,\"right\":null},\"right\":null},\"right\":null},\"target\":3}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"root\":{\"val\":0,\"left\":null,\"right\":null},\"target\":0}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"root\":{\"val\":-10,\"left\":null,\"right\":{\"val\":-5,\"left\":null,\"right\":null}},\"target\":-5}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"root\":{\"val\":100,\"left\":{\"val\":50,\"left\":{\"val\":25,\"left\":null,\"right\":null},\"right\":null},\"right\":null},\"target\":25}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"root\":{\"val\":5,\"left\":null,\"right\":{\"val\":6,\"left\":null,\"right\":null}},\"target\":5}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"root\":{\"val\":-1,\"left\":{\"val\":-2,\"left\":null,\"right\":null},\"right\":null},\"target\":-2}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"root\":{\"val\":10,\"left\":{\"val\":5,\"left\":{\"val\":3,\"left\":null,\"right\":null},\"right\":null},\"right\":{\"val\":15,\"left\":null,\"right\":null}},\"target\":15}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"root\":{\"val\":8,\"left\":{\"val\":3,\"left\":null,\"right\":{\"val\":6,\"left\":null,\"right\":null}},\"right\":null},\"target\":3}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"root\":{\"val\":2,\"left\":null,\"right\":{\"val\":4,\"left\":{\"val\":3,\"left\":null,\"right\":null},\"right\":null}},\"target\":4}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"root\":{\"val\":50,\"left\":{\"val\":25,\"left\":{\"val\":10,\"left\":null,\"right\":null},\"right\":null},\"right\":{\"val\":75,\"left\":null,\"right\":null}},\"target\":25}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"root\":{\"val\":0,\"left\":{\"val\":-5,\"left\":{\"val\":-10,\"left\":null,\"right\":null},\"right\":null},\"right\":{\"val\":5,\"left\":null,\"right\":null}},\"target\":-10}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"root\":{\"val\":20,\"left\":{\"val\":10,\"left\":{\"val\":5,\"left\":null,\"right\":null},\"right\":{\"val\":15,\"left\":null,\"right\":null}},\"right\":{\"val\":30,\"left\":null,\"right\":null}},\"target\":5}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 16,
+      "stdin": "{\"root\":{\"val\":9,\"left\":{\"val\":5,\"left\":null,\"right\":null},\"right\":{\"val\":11,\"left\":null,\"right\":null}},\"target\":5}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"root\":{\"val\":15,\"left\":{\"val\":10,\"left\":{\"val\":6,\"left\":null,\"right\":null},\"right\":null},\"right\":null},\"target\":6}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 18,
+      "stdin": "{\"root\":{\"val\":-8,\"left\":{\"val\":-9,\"left\":null,\"right\":null},\"right\":{\"val\":-7,\"left\":null,\"right\":null}},\"target\":-7}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 19,
+      "stdin": "{\"root\":{\"val\":4,\"left\":null,\"right\":{\"val\":6,\"left\":{\"val\":5,\"left\":null,\"right\":null},\"right\":null}},\"target\":5}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 20,
+      "stdin": "{\"root\":{\"val\":7,\"left\":{\"val\":3,\"left\":{\"val\":2,\"left\":null,\"right\":null},\"right\":{\"val\":4,\"left\":null,\"right\":null}},\"right\":null},\"target\":2}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"root\":{\"val\":12,\"left\":null,\"right\":{\"val\":15,\"left\":{\"val\":13,\"left\":null,\"right\":null},\"right\":null}},\"target\":13}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 22,
+      "stdin": "{\"root\":{\"val\":1,\"left\":{\"val\":0,\"left\":null,\"right\":null},\"right\":{\"val\":3,\"left\":{\"val\":2,\"left\":null,\"right\":null},\"right\":null}},\"target\":0}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 23,
+      "stdin": "{\"root\":{\"val\":-4,\"left\":{\"val\":-6,\"left\":{\"val\":-8,\"left\":null,\"right\":null},\"right\":null},\"right\":null},\"target\":-8}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 24,
+      "stdin": "{\"root\":{\"val\":10000,\"left\":null,\"right\":null},\"target\":10000}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 25,
+      "stdin": "{\"root\":{\"val\":-10000,\"left\":null,\"right\":null},\"target\":-10000}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 26,
+      "stdin": "{\"root\":{\"val\":0,\"left\":{\"val\":-1,\"left\":null,\"right\":null},\"right\":{\"val\":1,\"left\":null,\"right\":null}},\"target\":0}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 27,
+      "stdin": "{\"root\":{\"val\":10,\"left\":{\"val\":5,\"left\":null,\"right\":null},\"right\":null},\"target\":20}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 28,
+      "stdin": "{\"root\":{\"val\":50,\"left\":null,\"right\":{\"val\":75,\"left\":null,\"right\":null}},\"target\":25}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 29,
+      "stdin": "{\"root\":{\"val\":20,\"left\":{\"val\":10,\"left\":null,\"right\":null},\"right\":{\"val\":30,\"left\":null,\"right\":null}},\"target\":20}",
+      "expectedStdout": "1"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def searchBST(self, root: Optional[TreeNode], val: int) -> Optional[TreeNode]:\n    if not root:\n      return None\n    if root.val == val:\n      return root\n    if root.val > val:\n      return self.searchBST(root.left, val)\n    return self.searchBST(root.right, val)",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "public class Solution {\n  public TreeNode searchBST(TreeNode root, int val) {\n    if (root == null)\n      return null;\n    if (root.val == val)\n      return root;\n    if (root.val > val)\n      return searchBST(root.left, val);\n    return searchBST(root.right, val);\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  TreeNode* searchBST(TreeNode* root, int val) {\n    if (root == nullptr)\n      return nullptr;\n    if (root->val == val)\n      return root;\n    if (root->val > val)\n      return searchBST(root->left, val);\n    return searchBST(root->right, val);\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "closest-binary-search-tree-value",
+    "insert-into-a-binary-search-tree",
+    "closest-nodes-queries-in-a-binary-search-tree"
+  ],
+  "hasPythonJudge": false
+}

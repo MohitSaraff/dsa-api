@@ -1,0 +1,43 @@
+{
+  "id": 0,
+  "slug": "find-the-k-beauty-of-a-number",
+  "title": "Find the K-Beauty of a Number",
+  "difficulty": "Easy",
+  "pattern": "sliding-window",
+  "topics": [
+    "Math",
+    "String",
+    "Sliding Window"
+  ],
+  "statementMd": "The **k-beauty** of an integer `num` is defined as the number of **substrings** of `num` when it is read as a string that meet the following conditions:\n\n- It has a length of `k`.\n\n- It is a divisor of `num`.\n\nGiven integers `num` and `k`, return *the k-beauty of *`num`.\n\nNote:\n\n- **Leading zeros** are allowed.\n\n- `0` is not a divisor of any value.\n\nA **substring** is a contiguous sequence of characters in a string.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** num = 240, k = 2\n**Output:** 2\n**Explanation:** The following are the substrings of num of length k:\n- \"24\" from \"**24**0\": 24 is a divisor of 240.\n- \"40\" from \"2**40**\": 40 is a divisor of 240.\nTherefore, the k-beauty is 2.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** num = 430043, k = 2\n**Output:** 2\n**Explanation:** The following are the substrings of num of length k:\n- \"43\" from \"**43**0043\": 43 is a divisor of 430043.\n- \"30\" from \"4**30**043\": 30 is not a divisor of 430043.\n- \"00\" from \"43**00**43\": 0 is not a divisor of 430043.\n- \"04\" from \"430**04**3\": 4 is not a divisor of 430043.\n- \"43\" from \"4300**43**\": 43 is a divisor of 430043.\nTherefore, the k-beauty is 2.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= num <= 109`\n\n- `1 <= k <= num.length` (taking `num` as a string)",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "We should check all the substrings of num with a length of k and see if it is a divisor of num."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "We can more easily obtain the substrings by converting num into a string and converting back to an integer to check for divisibility."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

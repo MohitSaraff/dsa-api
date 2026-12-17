@@ -1,0 +1,45 @@
+{
+  "id": 1024,
+  "slug": "longest-square-streak-in-an-array",
+  "title": "Longest Square Streak in an Array",
+  "difficulty": "Medium",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "Binary Search",
+    "Dynamic Programming",
+    "Sorting"
+  ],
+  "statementMd": "You are given an integer array `nums`. A subsequence of `nums` is called a **square streak** if:\n\n- The length of the subsequence is at least `2`, and\n\n- **after** sorting the subsequence, each element (except the first element) is the **square** of the previous number.\n\nReturn* the length of the **longest square streak** in *`nums`*, or return *`-1`* if there is no **square streak**.*\n\nA **subsequence** is an array that can be derived from another array by deleting some or no elements without changing the order of the remaining elements.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** nums = [4,3,6,16,8,2]\n**Output:** 3\n**Explanation:** Choose the subsequence [4,16,2]. After sorting it, it becomes [2,4,16].\n- 4 = 2 * 2.\n- 16 = 4 * 4.\nTherefore, [4,16,2] is a square streak.\nIt can be shown that every subsequence of length 4 is not a square streak.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** nums = [2,3,5,6,7]\n**Output:** -1\n**Explanation:** There is no square streak in nums so return -1.\n\n```\n\n \n\n**Constraints:**\n\n- `2 <= nums.length <= 105`\n\n- `2 <= nums[i] <= 105`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "With the constraints, the length of the longest square streak possible is 5."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Store the elements of nums in a set to quickly check if it exists."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

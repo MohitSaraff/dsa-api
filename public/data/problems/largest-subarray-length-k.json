@@ -1,0 +1,42 @@
+{
+  "id": 0,
+  "slug": "largest-subarray-length-k",
+  "title": "Largest Subarray Length K",
+  "difficulty": "Easy",
+  "pattern": "greedy",
+  "topics": [
+    "Array",
+    "Greedy"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Search for the largest integer in the range [0, n - k]"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "This integer is the first element in the subarray. You should take it with the k - 1 elements after it."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

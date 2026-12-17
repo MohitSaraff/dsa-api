@@ -1,0 +1,43 @@
+{
+  "id": 1023,
+  "slug": "number-of-subarrays-having-even-product",
+  "title": "Number of Subarrays Having Even Product",
+  "difficulty": "Medium",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Math",
+    "Dynamic Programming"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "The product of elements in a subarray is even if it contains at least one even element."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Iterate from left to right and save the last index of an even number. Let that saved index be “j”."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "It can be seen that every subarray starting from earlier than index “j” and ending at the current index has an even product."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

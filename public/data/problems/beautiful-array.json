@@ -1,0 +1,68 @@
+{
+  "id": 0,
+  "slug": "beautiful-array",
+  "title": "Beautiful Array",
+  "difficulty": "Medium",
+  "pattern": "math-geometry",
+  "topics": [
+    "Array",
+    "Math",
+    "Divide and Conquer"
+  ],
+  "statementMd": "An array `nums` of length `n` is **beautiful** if:\n\n- `nums` is a permutation of the integers in the range `[1, n]`.\n\n- For every `0 <= i < j < n`, there is no index `k` with `i < k < j` where `2 * nums[k] == nums[i] + nums[j]`.\n\nGiven the integer `n`, return *any **beautiful** array *`nums`* of length *`n`. There will be at least one valid answer for the given `n`.\n\n \n\n**Example 1:**\n\n```\n**Input:** n = 4\n**Output:** [2,1,4,3]\n\n```\n**Example 2:**\n\n```\n**Input:** n = 5\n**Output:** [3,1,2,5,4]\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= n <= 1000`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a math geometry to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def beautifulArray(self, n: int) -> List[int]:\n    A = [i for i in range(1, n + 1)]\n\n    def partition(l: int, r: int, mask: int) -> int:\n      nextSwapped = l\n      for i in range(l, r + 1):\n        if A[i] & mask:\n          A[i], A[nextSwapped] = A[nextSwapped], A[i]\n          nextSwapped += 1\n      return nextSwapped - 1\n\n    def divide(l: int, r: int, mask: int) -> None:\n      if l >= r:\n        return\n      m = partition(l, r, mask)\n      divide(l, m, mask << 1)\n      divide(m + 1, r, mask << 1)\n\n    divide(0, n - 1, 1)\n    return A",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int[] beautifulArray(int n) {\n    int[] A = new int[n];\n    for (int i = 0; i < n; ++i)\n      A[i] = i + 1;\n    divide(A, 0, n - 1, 1);\n    return A;\n  }\n\n  private void divide(int[] A, int l, int r, int mask) {\n    if (l >= r)\n      return;\n    final int m = partition(A, l, r, mask);\n    divide(A, l, m, mask << 1);\n    divide(A, m + 1, r, mask << 1);\n  }\n\n  private int partition(int[] A, int l, int r, int mask) {\n    int nextSwapped = l;\n    for (int i = l; i <= r; ++i)\n      if ((A[i] & mask) > 0)\n        swap(A, i, nextSwapped++);\n    return nextSwapped - 1;\n  }\n\n  private void swap(int[] A, int i, int j) {\n    final int temp = A[i];\n    A[i] = A[j];\n    A[j] = temp;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  vector<int> beautifulArray(int n) {\n    vector<int> A(n);\n    iota(begin(A), end(A), 1);\n    divide(A, 0, n - 1, 1);\n    return A;\n  }\n\n private:\n  void divide(vector<int>& A, int l, int r, int mask) {\n    if (l >= r)\n      return;\n    const int m = partition(A, l, r, mask);\n    divide(A, l, m, mask << 1);\n    divide(A, m + 1, r, mask << 1);\n  }\n\n  int partition(vector<int>& A, int l, int r, int mask) {\n    int nextSwapped = l;\n    for (int i = l; i <= r; ++i)\n      if (A[i] & mask)\n        swap(A[i], A[nextSwapped++]);\n    return nextSwapped - 1;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

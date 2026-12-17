@@ -1,0 +1,79 @@
+{
+  "id": 0,
+  "slug": "course-schedule-ii",
+  "title": "Course Schedule II",
+  "difficulty": "Medium",
+  "pattern": "graphs",
+  "topics": [
+    "Depth-First Search",
+    "Breadth-First Search",
+    "Graph",
+    "Topological Sort"
+  ],
+  "statementMd": "There are a total of `numCourses` courses you have to take, labeled from `0` to `numCourses - 1`. You are given an array `prerequisites` where `prerequisites[i] = [ai, bi]` indicates that you **must** take course `bi` first if you want to take course `ai`.\n\n- For example, the pair `[0, 1]`, indicates that to take course `0` you have to first take course `1`.\n\nReturn *the ordering of courses you should take to finish all courses*. If there are many valid answers, return **any** of them. If it is impossible to finish all courses, return **an empty array**.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** numCourses = 2, prerequisites = [[1,0]]\n**Output:** [0,1]\n**Explanation:** There are a total of 2 courses to take. To take course 1 you should have finished course 0. So the correct course order is [0,1].\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** numCourses = 4, prerequisites = [[1,0],[2,0],[3,1],[3,2]]\n**Output:** [0,2,1,3]\n**Explanation:** There are a total of 4 courses to take. To take course 3 you should have finished both courses 1 and 2. Both courses 1 and 2 should be taken after you finished course 0.\nSo one correct course order is [0,1,2,3]. Another correct ordering is [0,2,1,3].\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** numCourses = 1, prerequisites = []\n**Output:** [0]\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= numCourses <= 2000`\n\n- `0 <= prerequisites.length <= numCourses * (numCourses - 1)`\n\n- `prerequisites[i].length == 2`\n\n- `0 <= ai, bi < numCourses`\n\n- `ai != bi`\n\n- All the pairs `[ai, bi]` are **distinct**.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "This problem is equivalent to finding the topological order in a directed graph. If a cycle exists, no topological ordering exists and therefore it will be impossible to take all courses."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Topological Sort via DFS - A great video tutorial (21 minutes) on Coursera explaining the basic concepts of Topological Sort."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Topological sort could also be done via BFS."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nfrom enum import Enum\n\n\nclass State(Enum):\n  kInit = 0\n  kVisiting = 1\n  kVisited = 2\n\n\nclass Solution:\n  def findOrder(self, numCourses: int, prerequisites: List[List[int]]) -> List[int]:\n    ans = []\n    graph = [[] for _ in range(numCourses)]\n    state = [State.kInit] * numCourses\n\n    for v, u in prerequisites:\n      graph[u].append(v)\n\n    def hasCycle(u: int) -> bool:\n      if state[u] == State.kVisiting:\n        return True\n      if state[u] == State.kVisited:\n        return False\n\n      state[u] = State.kVisiting\n      if any(hasCycle(v) for v in graph[u]):\n        return True\n      state[u] = State.kVisited\n      ans.append(u)\n\n      return False\n\n    if any(hasCycle(i) for i in range(numCourses)):\n      return []\n\n    return ans[::-1]",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "enum State { kInit, kVisiting, kVisited }\n\nclass Solution {\n  public int[] findOrder(int numCourses, int[][] prerequisites) {\n    Deque<Integer> ans = new ArrayDeque<>();\n    List<Integer>[] graph = new List[numCourses];\n    State[] state = new State[numCourses];\n\n    for (int i = 0; i < numCourses; ++i)\n      graph[i] = new ArrayList<>();\n\n    for (int[] p : prerequisites)\n      graph[p[1]].add(p[0]);\n\n    for (int i = 0; i < numCourses; ++i)\n      if (hasCycle(graph, i, state, ans))\n        return new int[] {};\n\n    return ans.stream().mapToInt(Integer::intValue).toArray();\n  }\n\n  private boolean hasCycle(List<Integer>[] graph, int u, State[] state, Deque<Integer> ans) {\n    if (state[u] == State.kVisiting)\n      return true;\n    if (state[u] == State.kVisited)\n      return false;\n\n    state[u] = State.kVisiting;\n    for (final int v : graph[u])\n      if (hasCycle(graph, v, state, ans))\n        return true;\n    state[u] = State.kVisited;\n    ans.addFirst(u);\n\n    return false;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "enum class State { kInit, kVisiting, kVisited };\n\nclass Solution {\n public:\n  vector<int> findOrder(int numCourses, vector<vector<int>>& prerequisites) {\n    vector<int> ans;\n    vector<vector<int>> graph(numCourses);\n    vector<State> state(numCourses);\n\n    for (const auto& p : prerequisites)\n      graph[p[1]].push_back(p[0]);\n\n    for (int i = 0; i < numCourses; ++i)\n      if (hasCycle(graph, i, state, ans))\n        return {};\n\n    reverse(begin(ans), end(ans));\n    return ans;\n  }\n\n private:\n  bool hasCycle(const vector<vector<int>>& graph, int u, vector<State>& state,\n                vector<int>& ans) {\n    if (state[u] == State::kVisiting)\n      return true;\n    if (state[u] == State::kVisited)\n      return false;\n\n    state[u] = State::kVisiting;\n    for (const int v : graph[u])\n      if (hasCycle(graph, v, state, ans))\n        return true;\n    state[u] = State::kVisited;\n    ans.push_back(u);\n\n    return false;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "course-schedule",
+    "alien-dictionary",
+    "minimum-height-trees",
+    "sequence-reconstruction",
+    "course-schedule-iii",
+    "parallel-courses",
+    "find-all-possible-recipes-from-given-supplies",
+    "build-a-matrix-with-conditions",
+    "sort-array-by-moving-items-to-empty-space"
+  ],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,42 @@
+{
+  "id": 0,
+  "slug": "determine-the-minimum-sum-of-a-k-avoiding-array",
+  "title": "Determine the Minimum Sum of a k-avoiding Array",
+  "difficulty": "Medium",
+  "pattern": "greedy",
+  "topics": [
+    "Math",
+    "Greedy"
+  ],
+  "statementMd": "You are given two integers, `n` and `k`.\n\nAn array of **distinct** positive integers is called a **k-avoiding** array if there does not exist any pair of distinct elements that sum to `k`.\n\nReturn *the **minimum** possible sum of a k-avoiding array of length *`n`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** n = 5, k = 4\n**Output:** 18\n**Explanation:** Consider the k-avoiding array [1,2,4,5,6], which has a sum of 18.\nIt can be proven that there is no k-avoiding array with a sum less than 18.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** n = 2, k = 6\n**Output:** 3\n**Explanation:** We can construct the array [1,2], which has a sum of 3.\nIt can be proven that there is no k-avoiding array with a sum less than 3.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= n, k <= 50`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Try to start with the smallest possible integers."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Check if the current number can be added to the array."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "To check if the current number can be added, keep track of already added numbers in a set."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

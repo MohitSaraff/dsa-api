@@ -1,0 +1,43 @@
+{
+  "id": 0,
+  "slug": "find-shortest-path-with-k-hops",
+  "title": "Find Shortest Path with K Hops",
+  "difficulty": "Hard",
+  "pattern": "heap-priority-queue",
+  "topics": [
+    "Graph",
+    "Heap (Priority Queue)",
+    "Shortest Path"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Let's construct a new graph and run Dijkstra on it to get the answer to the problem."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "We define the new graph as follows: Each node of this graph is a pair (v, c) where v is a node from the given graph and c is any number between 0 and k (inclusive)."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Try to make edges of the defined graph in such a way that if we run Dijkstra on the node (s, 0), then the shortest path to node (d, k) would be the final answer."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

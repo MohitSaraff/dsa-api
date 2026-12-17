@@ -1,0 +1,39 @@
+{
+  "id": 0,
+  "slug": "chunk-array",
+  "title": "Chunk Array",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [],
+  "statementMd": "Given an array `arr` and a chunk size `size`, return a **chunked** array.\n\nA **chunked** array contains the original elements in `arr`, but consists of subarrays each of length `size`. The length of the last subarray may be less than `size` if `arr.length` is not evenly divisible by `size`.\n\nYou may assume the array is the output of `JSON.parse`. In other words, it is valid JSON.\n\nPlease solve it without using lodash's `_.chunk` function.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** arr = [1,2,3,4,5], size = 1\n**Output:** [[1],[2],[3],[4],[5]]\n**Explanation:** The arr has been split into subarrays each with 1 element.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** arr = [1,9,6,3,2], size = 3\n**Output:** [[1,9,6],[3,2]]\n**Explanation:** The arr has been split into subarrays with 3 elements. However, only two elements are left for the 2nd subarray.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** arr = [8,5,3,2,6], size = 6\n**Output:** [[8,5,3,2,6]]\n**Explanation:** Size is greater than arr.length thus all elements are in the first subarray.\n\n```\n\n**Example 4:**\n\n```\n\n**Input:** arr = [], size = 1\n**Output:** []\n**Explanation:** There are no elements to be chunked so an empty array is returned.\n```\n\n \n\n**Constraints:**\n\n- `arr` is a valid JSON array\n\n- `2 <= JSON.stringify(arr).length <= 105`\n\n- `1 <= size <= arr.length + 1`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

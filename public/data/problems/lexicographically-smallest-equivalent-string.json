@@ -1,0 +1,61 @@
+{
+  "id": 0,
+  "slug": "lexicographically-smallest-equivalent-string",
+  "title": "Lexicographically Smallest Equivalent String",
+  "difficulty": "Medium",
+  "pattern": "graphs",
+  "topics": [
+    "String",
+    "Union Find"
+  ],
+  "statementMd": "You are given two strings of the same length `s1` and `s2` and a string `baseStr`.\n\nWe say `s1[i]` and `s2[i]` are equivalent characters.\n\n- For example, if `s1 = \"abc\"` and `s2 = \"cde\"`, then we have `'a' == 'c'`, `'b' == 'd'`, and `'c' == 'e'`.\n\nEquivalent characters follow the usual rules of any equivalence relation:\n\n- **Reflexivity:** `'a' == 'a'`.\n\n- **Symmetry:** `'a' == 'b'` implies `'b' == 'a'`.\n\n- **Transitivity:** `'a' == 'b'` and `'b' == 'c'` implies `'a' == 'c'`.\n\nFor example, given the equivalency information from `s1 = \"abc\"` and `s2 = \"cde\"`, `\"acd\"` and `\"aab\"` are equivalent strings of `baseStr = \"eed\"`, and `\"aab\"` is the lexicographically smallest equivalent string of `baseStr`.\n\nReturn *the lexicographically smallest equivalent string of *`baseStr`* by using the equivalency information from *`s1`* and *`s2`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** s1 = \"parker\", s2 = \"morris\", baseStr = \"parser\"\n**Output:** \"makkek\"\n**Explanation:** Based on the equivalency information in s1 and s2, we can group their characters as [m,p], [a,o], [k,r,s], [e,i].\nThe characters in each group are equivalent and sorted in lexicographical order.\nSo the answer is \"makkek\".\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** s1 = \"hello\", s2 = \"world\", baseStr = \"hold\"\n**Output:** \"hdld\"\n**Explanation: **Based on the equivalency information in s1 and s2, we can group their characters as [h,w], [d,e,o], [l,r].\nSo only the second letter 'o' in baseStr is changed to 'd', the answer is \"hdld\".\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** s1 = \"leetcode\", s2 = \"programs\", baseStr = \"sourcecode\"\n**Output:** \"aauaaaaada\"\n**Explanation:** We group the equivalent characters in s1 and s2 as [a,o,e,r,s,c], [l,p], [g,t] and [d,m], thus all letters in baseStr except 'u' and 'd' are transformed to 'a', the answer is \"aauaaaaada\".\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= s1.length, s2.length, baseStr <= 1000`\n\n- `s1.length == s2.length`\n\n- `s1`, `s2`, and `baseStr` consist of lowercase English letters.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Model these equalities as edges of a graph."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Group each connected component of the graph and assign each node of this component to the node with the lowest lexicographically character."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Finally convert the string with the precalculated information."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class UnionFind {\n  public UnionFind(int n) {\n    id = new int[n];\n    for (int i = 0; i < n; ++i)\n      id[i] = i;\n  }\n\n  public void union(int u, int v) {\n    final int i = find(u);\n    final int j = find(v);\n    if (i > j)\n      id[i] = j;\n    else\n      id[j] = i;\n  }\n\n  public int find(int u) {\n    return id[u] == u ? u : (id[u] = find(id[u]));\n  }\n\n  private int[] id;\n}\n\nclass Solution {\n  public String smallestEquivalentString(String A, String B, String S) {\n    StringBuilder sb = new StringBuilder();\n    UnionFind uf = new UnionFind(26);\n\n    for (int i = 0; i < A.length(); ++i)\n      uf.union(A.charAt(i) - 'a', B.charAt(i) - 'a');\n\n    for (final char c : S.toCharArray())\n      sb.append((char) ('a' + uf.find(c - 'a')));\n\n    return sb.toString();\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class UnionFind {\n public:\n  UnionFind(int n) : id(n) {\n    iota(begin(id), end(id), 0);\n  }\n\n  void union_(int u, int v) {\n    const int i = find(u);\n    const int j = find(v);\n    if (i > j)\n      id[i] = j;\n    else\n      id[j] = i;\n  }\n\n  int find(int u) {\n    return id[u] == u ? u : id[u] = find(id[u]);\n  }\n\n private:\n  vector<int> id;\n};\n\nclass Solution {\n public:\n  string smallestEquivalentString(string A, string B, string S) {\n    string ans;\n    UnionFind uf(26);\n\n    for (int i = 0; i < A.length(); ++i)\n      uf.union_(A[i] - 'a', B[i] - 'a');\n\n    for (const char c : S)\n      ans += (char)'a' + uf.find(c - 'a');\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "lexicographically-smallest-generated-string"
+  ],
+  "hasPythonJudge": false
+}

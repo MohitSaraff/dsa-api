@@ -1,0 +1,72 @@
+{
+  "id": 0,
+  "slug": "valid-palindrome-ii",
+  "title": "Valid Palindrome II",
+  "difficulty": "Easy",
+  "pattern": "two-pointers",
+  "topics": [
+    "Two Pointers",
+    "String",
+    "Greedy"
+  ],
+  "statementMd": "Given a string `s`, return `true` *if the *`s`* can be palindrome after deleting **at most one** character from it*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** s = \"aba\"\n**Output:** true\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** s = \"abca\"\n**Output:** true\n**Explanation:** You could delete the character 'c'.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** s = \"abc\"\n**Output:** false\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= s.length <= 105`\n\n- `s` consists of lowercase English letters.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a two pointers to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def validPalindrome(self, s: str) -> bool:\n    def validPalindrome(l: int, r: int) -> bool:\n      return all(s[i] == s[r - i + l] for i in range(l, (l + r) // 2 + 1))\n\n    n = len(s)\n\n    for i in range(n // 2):\n      if s[i] != s[~i]:\n        return validPalindrome(i + 1, n - 1 - i) or validPalindrome(i, n - 2 - i)\n\n    return True",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public boolean validPalindrome(String s) {\n    for (int l = 0, r = s.length() - 1; l < r; ++l, --r)\n      if (s.charAt(l) != s.charAt(r))\n        return validPalindrome(s, l + 1, r) || validPalindrome(s, l, r - 1);\n    return true;\n  }\n\n  private boolean validPalindrome(final String s, int l, int r) {\n    while (l < r)\n      if (s.charAt(l++) != s.charAt(r--))\n        return false;\n    return true;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  bool validPalindrome(string s) {\n    for (int l = 0, r = s.length() - 1; l < r; ++l, --r)\n      if (s[l] != s[r])\n        return validPalindrome(s, l + 1, r) ||\n               validPalindrome(s, l, r - 1);\n    return true;\n  }\n\n private:\n  bool validPalindrome(const string& s, int l, int r) {\n    while (l < r)\n      if (s[l++] != s[r--])\n        return false;\n    return true;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "valid-palindrome",
+    "valid-palindrome-iii",
+    "valid-palindrome-iv"
+  ],
+  "hasPythonJudge": false
+}

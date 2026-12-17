@@ -1,0 +1,75 @@
+{
+  "id": 0,
+  "slug": "the-skyline-problem",
+  "title": "The Skyline Problem",
+  "difficulty": "Hard",
+  "pattern": "trees",
+  "topics": [
+    "Array",
+    "Divide and Conquer",
+    "Binary Indexed Tree",
+    "Segment Tree",
+    "Line Sweep",
+    "Heap (Priority Queue)",
+    "Ordered Set"
+  ],
+  "statementMd": "A city's **skyline** is the outer contour of the silhouette formed by all the buildings in that city when viewed from a distance. Given the locations and heights of all the buildings, return *the **skyline** formed by these buildings collectively*.\n\nThe geometric information of each building is given in the array `buildings` where `buildings[i] = [lefti, righti, heighti]`:\n\n- `lefti` is the x coordinate of the left edge of the `ith` building.\n\n- `righti` is the x coordinate of the right edge of the `ith` building.\n\n- `heighti` is the height of the `ith` building.\n\nYou may assume all buildings are perfect rectangles grounded on an absolutely flat surface at height `0`.\n\nThe **skyline** should be represented as a list of \"key points\" **sorted by their x-coordinate** in the form `[[x1,y1],[x2,y2],...]`. Each key point is the left endpoint of some horizontal segment in the skyline except the last point in the list, which always has a y-coordinate `0` and is used to mark the skyline's termination where the rightmost building ends. Any ground between the leftmost and rightmost buildings should be part of the skyline's contour.\n\n**Note:** There must be no consecutive horizontal lines of equal height in the output skyline. For instance, `[...,[2 3],[4 5],[7 5],[11 5],[12 7],...]` is not acceptable; the three lines of height 5 should be merged into one in the final output as such: `[...,[2 3],[4 5],[12 7],...]`\n\n \n\n**Example 1:**\n\n```\n\n**Input:** buildings = [[2,9,10],[3,7,15],[5,12,12],[15,20,10],[19,24,8]]\n**Output:** [[2,10],[3,15],[7,12],[12,0],[15,10],[20,8],[24,0]]\n**Explanation:**\nFigure A shows the buildings of the input.\nFigure B shows the skyline formed by those buildings. The red points in figure B represent the key points in the output list.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** buildings = [[0,2,3],[2,5,3]]\n**Output:** [[0,3],[5,0]]\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= buildings.length <= 104`\n\n- `0 <= lefti < righti <= 231 - 1`\n\n- `1 <= heighti <= 231 - 1`\n\n- `buildings` is sorted by `lefti` in non-decreasing order.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a trees to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def getSkyline(self, buildings: List[List[int]]) -> List[List[int]]:\n    n = len(buildings)\n    if n == 0:\n      return []\n    if n == 1:\n      left, right, height = buildings[0]\n      return [[left, height], [right, 0]]\n\n    left = self.getSkyline(buildings[:n // 2])\n    right = self.getSkyline(buildings[n // 2:])\n    return self._merge(left, right)\n\n  def _merge(self, left: List[List[int]], right: List[List[int]]) -> List[List[int]]:\n    ans = []\n    i = 0  # left's index\n    j = 0  # right's index\n    leftY = 0\n    rightY = 0\n\n    while i < len(left) and j < len(right):\n      # Choose the powith smaller x\n      if left[i][0] < right[j][0]:\n        leftY = left[i][1]  # Update the ongoing leftY\n        self._addPoint(ans, left[i][0], max(left[i][1], rightY))\n        i += 1\n      else:\n        rightY = right[j][1]  # Update the ongoing rightY\n        self._addPoint(ans, right[j][0], max(right[j][1], leftY))\n        j += 1\n\n    while i < len(left):\n      self._addPoint(ans, left[i][0], left[i][1])\n      i += 1\n\n    while j < len(right):\n      self._addPoint(ans, right[j][0], right[j][1])\n      j += 1\n\n    return ans\n\n  def _addPoint(self, ans: List[List[int]], x: int, y: int) -> None:\n    if ans and ans[-1][0] == x:\n      ans[-1][1] = y\n      return\n    if ans and ans[-1][1] == y:\n      return\n    ans.append([x, y])",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public List<List<Integer>> getSkyline(int[][] buildings) {\n    final int n = buildings.length;\n    if (n == 0)\n      return new ArrayList<>();\n    if (n == 1) {\n      final int left = buildings[0][0];\n      final int right = buildings[0][1];\n      final int height = buildings[0][2];\n      List<List<Integer>> ans = new ArrayList<>();\n      ans.add(new ArrayList<>(Arrays.asList(left, height)));\n      ans.add(new ArrayList<>(Arrays.asList(right, 0)));\n      return ans;\n    }\n\n    List<List<Integer>> leftSkyline = getSkyline(Arrays.copyOfRange(buildings, 0, n / 2));\n    List<List<Integer>> rightSkyline = getSkyline(Arrays.copyOfRange(buildings, n / 2, n));\n    return merge(leftSkyline, rightSkyline);\n  }\n\n  private List<List<Integer>> merge(List<List<Integer>> left, List<List<Integer>> right) {\n    List<List<Integer>> ans = new ArrayList<>();\n    int i = 0; // left's index\n    int j = 0; // right's index\n    int leftY = 0;\n    int rightY = 0;\n\n    while (i < left.size() && j < right.size())\n      // Choose the point with smaller x\n      if (left.get(i).get(0) < right.get(j).get(0)) {\n        leftY = left.get(i).get(1); // Update the ongoing leftY\n        addPoint(ans, left.get(i).get(0), Math.max(left.get(i++).get(1), rightY));\n      } else {\n        rightY = right.get(j).get(1); // Update the ongoing rightY\n        addPoint(ans, right.get(j).get(0), Math.max(right.get(j++).get(1), leftY));\n      }\n\n    while (i < left.size())\n      addPoint(ans, left.get(i).get(0), left.get(i++).get(1));\n\n    while (j < right.size())\n      addPoint(ans, right.get(j).get(0), right.get(j++).get(1));\n\n    return ans;\n  }\n\n  private void addPoint(List<List<Integer>> ans, int x, int y) {\n    if (!ans.isEmpty() && ans.get(ans.size() - 1).get(0) == x) {\n      ans.get(ans.size() - 1).set(1, y);\n      return;\n    }\n    if (!ans.isEmpty() && ans.get(ans.size() - 1).get(1) == y)\n      return;\n    ans.add(new ArrayList<>(Arrays.asList(x, y)));\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  vector<vector<int>> getSkyline(const vector<vector<int>>& buildings) {\n    const int n = buildings.size();\n    if (n == 0)\n      return {};\n    if (n == 1) {\n      const int left = buildings[0][0];\n      const int right = buildings[0][1];\n      const int height = buildings[0][2];\n      return {{left, height}, {right, 0}};\n    }\n\n    const vector<vector<int>> left =\n        getSkyline({begin(buildings), begin(buildings) + n / 2});\n    const vector<vector<int>> right =\n        getSkyline({begin(buildings) + n / 2, end(buildings)});\n    return merge(left, right);\n  }\n\n private:\n  vector<vector<int>> merge(const vector<vector<int>>& left,\n                            const vector<vector<int>>& right) {\n    vector<vector<int>> ans;\n    int i = 0;  // left's index\n    int j = 0;  // right's index\n    int leftY = 0;\n    int rightY = 0;\n\n    while (i < left.size() && j < right.size())\n      // Choose the point with smaller x\n      if (left[i][0] < right[j][0]) {\n        leftY = left[i][1];  // Update the ongoing leftY\n        addPoint(ans, left[i][0], max(left[i++][1], rightY));\n      } else {\n        rightY = right[j][1];  // Update the ongoing rightY\n        addPoint(ans, right[j][0], max(right[j++][1], leftY));\n      }\n\n    while (i < left.size())\n      addPoint(ans, left[i][0], left[i++][1]);\n\n    while (j < right.size())\n      addPoint(ans, right[j][0], right[j++][1]);\n\n    return ans;\n  }\n\n  void addPoint(vector<vector<int>>& ans, int x, int y) {\n    if (!ans.empty() && ans.back()[0] == x) {\n      ans.back()[1] = y;\n      return;\n    }\n    if (!ans.empty() && ans.back()[1] == y)\n      return;\n    ans.push_back({x, y});\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "falling-squares",
+    "shifting-letters-ii"
+  ],
+  "hasPythonJudge": false
+}

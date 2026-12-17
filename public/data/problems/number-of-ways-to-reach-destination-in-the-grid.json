@@ -1,0 +1,43 @@
+{
+  "id": 1082,
+  "slug": "number-of-ways-to-reach-destination-in-the-grid",
+  "title": "Number of Ways to Reach Destination in the Grid",
+  "difficulty": "Hard",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Math",
+    "Dynamic Programming",
+    "Combinatorics"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "We are asked to count the number of sequences of length `k + 1` that start from `(xs, ys)` and end with `(xd, yd)`. i.e., `(xs, ys), (x1, y1), ..., (xk - 1, yk - 1), (xd, yd)`."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "The key point is to see `x` and `y` separately."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Suppose we do `i` vertical moves and `k - i` horizontal moves."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,68 @@
+{
+  "id": 0,
+  "slug": "check-completeness-of-a-binary-tree",
+  "title": "Check Completeness of a Binary Tree",
+  "difficulty": "Medium",
+  "pattern": "trees",
+  "topics": [
+    "Tree",
+    "Breadth-First Search",
+    "Binary Tree"
+  ],
+  "statementMd": "Given the `root` of a binary tree, determine if it is a *complete binary tree*.\n\nIn a **complete binary tree**, every level, except possibly the last, is completely filled, and all nodes in the last level are as far left as possible. It can have between `1` and `2h` nodes inclusive at the last level `h`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** root = [1,2,3,4,5,6]\n**Output:** true\n**Explanation:** Every level before the last is full (ie. levels with node-values {1} and {2, 3}), and all nodes in the last level ({4, 5, 6}) are as far left as possible.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** root = [1,2,3,4,5,null,7]\n**Output:** false\n**Explanation:** The node with value 7 isn't as far left as possible.\n\n```\n\n \n\n**Constraints:**\n\n- The number of nodes in the tree is in the range `[1, 100]`.\n\n- `1 <= Node.val <= 1000`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a trees to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution {\n public:\n  bool isCompleteTree(TreeNode* root) {\n    const int count = getCount(root);\n    return validIndex(root, 1, count);\n  }\n\n private:\n  // Calculate the # of nodes\n  int getCount(TreeNode* root) {\n    if (root == nullptr)\n      return 0;\n    return 1 + getCount(root->left) + getCount(root->right);\n  }\n\n  // Make sure no index is > the # of nodes\n  bool validIndex(TreeNode* root, int index, int count) {\n    if (root == nullptr)\n      return true;\n    if (index > count)\n      return false;\n    return validIndex(root->left, index * 2, count) &&\n           validIndex(root->right, index * 2 + 1, count);\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public boolean isCompleteTree(TreeNode root) {\n    if (root == null)\n      return true;\n\n    Queue<TreeNode> q = new LinkedList<>(Arrays.asList(root));\n\n    while (q.peek() != null) {\n      TreeNode node = q.poll();\n      q.offer(node.left);\n      q.offer(node.right);\n    }\n\n    while (!q.isEmpty() && q.peek() == null)\n      q.poll();\n\n    return q.isEmpty();\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  bool isCompleteTree(TreeNode* root) {\n    if (root == nullptr)\n      return true;\n\n    queue<TreeNode*> q{{root}};\n\n    while (q.front() != nullptr) {\n      TreeNode* node = q.front();\n      q.pop();\n      q.push(node->left);\n      q.push(node->right);\n    }\n\n    while (!q.empty() && q.front() == nullptr)\n      q.pop();\n\n    return q.empty();\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

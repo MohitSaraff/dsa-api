@@ -1,0 +1,42 @@
+{
+  "id": 0,
+  "slug": "html-entity-parser",
+  "title": "HTML Entity Parser",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Hash Table",
+    "String"
+  ],
+  "statementMd": "**HTML entity parser** is the parser that takes HTML code as input and replace all the entities of the special characters by the characters itself.\n\nThe special characters and their entities for HTML are:\n\n- **Quotation Mark:** the entity is `&quot;` and symbol character is `\"`.\n\n- **Single Quote Mark:** the entity is `&apos;` and symbol character is `'`.\n\n- **Ampersand:** the entity is `&amp;` and symbol character is `&`.\n\n- **Greater Than Sign:** the entity is `&gt;` and symbol character is `>`.\n\n- **Less Than Sign:** the entity is `&lt;` and symbol character is `<`.\n\n- **Slash:** the entity is `&frasl;` and symbol character is `/`.\n\nGiven the input `text` string to the HTML parser, you have to implement the entity parser.\n\nReturn *the text after replacing the entities by the special characters*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** text = \"&amp; is an HTML entity but &ambassador; is not.\"\n**Output:** \"& is an HTML entity but &ambassador; is not.\"\n**Explanation:** The parser will replace the &amp; entity by &\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** text = \"and I quote: &quot;...&quot;\"\n**Output:** \"and I quote: \\\"...\\\"\"\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= text.length <= 105`\n\n- The string may contain any possible characters out of all the 256 ASCII characters.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Search the string for all the occurrences of the character '&'."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "For every '&' check if it matches an HTML entity by checking the ';' character and if entity found replace it in the answer."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

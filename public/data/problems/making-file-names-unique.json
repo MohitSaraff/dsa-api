@@ -1,0 +1,43 @@
+{
+  "id": 0,
+  "slug": "making-file-names-unique",
+  "title": "Making File Names Unique",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "String"
+  ],
+  "statementMd": "Given an array of strings `names` of size `n`. You will create `n` folders in your file system **such that**, at the `ith` minute, you will create a folder with the name `names[i]`.\n\nSince two files **cannot** have the same name, if you enter a folder name that was previously used, the system will have a suffix addition to its name in the form of `(k)`, where, `k` is the **smallest positive integer** such that the obtained name remains unique.\n\nReturn *an array of strings of length *`n` where `ans[i]` is the actual name the system will assign to the `ith` folder when you create it.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** names = [\"pes\",\"fifa\",\"gta\",\"pes(2019)\"]\n**Output:** [\"pes\",\"fifa\",\"gta\",\"pes(2019)\"]\n**Explanation:** Let's see how the file system creates folder names:\n\"pes\" --> not assigned before, remains \"pes\"\n\"fifa\" --> not assigned before, remains \"fifa\"\n\"gta\" --> not assigned before, remains \"gta\"\n\"pes(2019)\" --> not assigned before, remains \"pes(2019)\"\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** names = [\"gta\",\"gta(1)\",\"gta\",\"avalon\"]\n**Output:** [\"gta\",\"gta(1)\",\"gta(2)\",\"avalon\"]\n**Explanation:** Let's see how the file system creates folder names:\n\"gta\" --> not assigned before, remains \"gta\"\n\"gta(1)\" --> not assigned before, remains \"gta(1)\"\n\"gta\" --> the name is reserved, system adds (k), since \"gta(1)\" is also reserved, systems put k = 2. it becomes \"gta(2)\"\n\"avalon\" --> not assigned before, remains \"avalon\"\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** names = [\"onepiece\",\"onepiece(1)\",\"onepiece(2)\",\"onepiece(3)\",\"onepiece\"]\n**Output:** [\"onepiece\",\"onepiece(1)\",\"onepiece(2)\",\"onepiece(3)\",\"onepiece(4)\"]\n**Explanation:** When the last folder is created, the smallest positive valid k is 4, and it becomes \"onepiece(4)\".\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= names.length <= 5 * 104`\n\n- `1 <= names[i].length <= 20`\n\n- `names[i]` consists of lowercase English letters, digits, and/or round brackets.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Keep a map of each name and the smallest valid integer that can be appended as a suffix to it."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "If the name is not present in the map, you can use it without adding any suffixes."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "If the name is present in the map, append the smallest proper suffix, and add the new name to the map."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

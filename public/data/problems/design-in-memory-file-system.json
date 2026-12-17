@@ -1,0 +1,58 @@
+{
+  "id": 0,
+  "slug": "design-in-memory-file-system",
+  "title": "Design In-Memory File System",
+  "difficulty": "Hard",
+  "pattern": "tries",
+  "topics": [
+    "Hash Table",
+    "String",
+    "Design",
+    "Trie",
+    "Sorting"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a tries to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "struct TrieNode {\n  map<string, shared_ptr<TrieNode>> children;  // Map: lexicographical\n  bool isFile = false;\n  string content;\n};\n\nclass FileSystem {\n public:\n  vector<string> ls(string path) {\n    auto [node, lastDir] = createDirAndGetPair(path);\n    if (node->isFile)\n      return {lastDir};\n\n    vector<string> ans;\n\n    for (const auto& [file, _] : node->children)\n      ans.push_back(file);\n\n    return ans;\n  }\n\n  void mkdir(string path) {\n    createDirAndGetPair(path);\n  }\n\n  void addContentToFile(string filePath, string content) {\n    shared_ptr<TrieNode> node = createDirAndGetPair(filePath).first;\n    node->isFile = true;\n    node->content += content;\n  }\n\n  string readContentFromFile(string filePath) {\n    shared_ptr<TrieNode> node = createDirAndGetPair(filePath).first;\n    return node->content;\n  }\n\n private:\n  shared_ptr<TrieNode> root = make_shared<TrieNode>();\n\n  // CreateDirAndGetPair(\"/a//b\") -> {TrieNode b, string \"b\"}\n  pair<shared_ptr<TrieNode>, string> createDirAndGetPair(const string& path) {\n    const vector<string> dirs = getDirs(path);\n    shared_ptr<TrieNode> node = root;\n\n    for (const string& dir : dirs) {\n      if (!node->children.count(dir))\n        node->children[dir] = make_shared<TrieNode>();\n      node = node->children[dir];\n    }\n\n    return {node, dirs.empty() ? \"\" : dirs.back()};\n  }\n\n  // GetDirs(\"/a//b\") -> [\"a\", \"b\"]\n  vector<string> getDirs(const string& path) {\n    vector<string> dirs;\n    istringstream iss(path);\n\n    for (string dir; getline(iss, dir, '/');)\n      if (!dir.empty())  // \"/a//b\" == \"/a/b\"\n        dirs.push_back(dir);\n\n    return dirs;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "lru-cache",
+    "lfu-cache",
+    "design-log-storage-system"
+  ],
+  "hasPythonJudge": false
+}

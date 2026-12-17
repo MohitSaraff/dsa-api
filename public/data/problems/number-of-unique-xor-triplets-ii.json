@@ -1,0 +1,44 @@
+{
+  "id": 0,
+  "slug": "number-of-unique-xor-triplets-ii",
+  "title": "Number of Unique XOR Triplets II",
+  "difficulty": "Medium",
+  "pattern": "bit-manipulation",
+  "topics": [
+    "Array",
+    "Math",
+    "Bit Manipulation",
+    "Enumeration"
+  ],
+  "statementMd": "You are given an integer array `nums`.\n\nA **XOR triplet** is defined as the XOR of three elements `nums[i] XOR nums[j] XOR nums[k]` where `i <= j <= k`.\n\nReturn the number of **unique** XOR triplet values from all possible triplets `(i, j, k)`.\n\n \n\n**Example 1:**\n\n**Input:** nums = [1,3]\n\n**Output:** 2\n\n**Explanation:**\n\nThe possible XOR triplet values are:\n\n- `(0, 0, 0) &rarr; 1 XOR 1 XOR 1 = 1`\n\n- `(0, 0, 1) &rarr; 1 XOR 1 XOR 3 = 3`\n\n- `(0, 1, 1) &rarr; 1 XOR 3 XOR 3 = 1`\n\n- `(1, 1, 1) &rarr; 3 XOR 3 XOR 3 = 3`\n\nThe unique XOR values are `{1, 3}`. Thus, the output is 2.\n\n**Example 2:**\n\n**Input:** nums = [6,7,8,9]\n\n**Output:** 4\n\n**Explanation:**\n\nThe possible XOR triplet values are `{6, 7, 8, 9}`. Thus, the output is 4.\n\n \n\n**Constraints:**\n\n- `1 <= nums.length <= 1500`\n\n- `1 <= nums[i] <= 1500`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "What is the maximum possible XOR value achievable by any triplet?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Let the maximum possible XOR value be stored in `max_xor`."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "For each index `i`, consider all pairs of indices `(j, k)` such that `i <= j <= k`. For each such pair, compute the triplet XOR as `nums[i] XOR nums[j] XOR nums[k]`."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

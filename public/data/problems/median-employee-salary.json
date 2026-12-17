@@ -1,0 +1,43 @@
+{
+  "id": 0,
+  "slug": "median-employee-salary",
+  "title": "Median Employee Salary",
+  "difficulty": "Hard",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Database"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Still remember how to select the sum which group by one column?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Try to think about how to get the median from a sorted list."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "How to get the median one item for odd number list while how to get the median two items for even number list, try to unify them."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "find-median-given-frequency-of-numbers"
+  ],
+  "hasPythonJudge": false
+}

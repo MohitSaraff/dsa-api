@@ -1,0 +1,194 @@
+{
+  "id": 352,
+  "slug": "regex-code-generator-validation",
+  "title": "Regex Code Generator Validation",
+  "difficulty": "Medium",
+  "pattern": "stack",
+  "topics": [
+    "dataset",
+    "stack"
+  ],
+  "statementMd": "You are given a string representing a code generator's output. This output consists of lines of code, each potentially containing a regular expression. A valid regular expression must adhere to a simplified syntax: it can only contain alphanumeric characters, parentheses '()', the pipe symbol '|', and the Kleene star '*'. Additionally, parentheses must be balanced.  Any other character makes the regular expression invalid. Each line starts with an identifier (a sequence of alphanumeric characters), followed by an equals sign '=', and then the regular expression.  Your task is to determine if all regular expressions in the code generator's output are valid. Return 1 if all regular expressions are valid; otherwise, return 0.",
+  "constraintsMd": "- 1 ≤ length of each line ≤ 200\n- 1 ≤ number of lines in code ≤ 100",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a stack to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, code: str) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"code\":\"test1=a\\n test2=b*\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"code\":\"id1=(a|b)*c\\ndef2=d(e|f)\"}",
+      "expectedStdout": "1"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"code\":\"regex=a+b\\nregex2=c(d|e)\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"code\":\"r1=a\\nr2=b\\nr3=c\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"code\":\"t1=(a|b)*(c|d)\\nt2=e*f\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"code\":\"id=a(b|c)*d\\nid2=efg\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"code\":\"regex1=a(b|c)*d\\nregex2=efg\\nregex3=h(i|j)*k\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"code\":\"test=a\\n test2=b|\\n test3=c*\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"code\":\"id1=(a|b)*(c|d)\\nregex2=e*f\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"code\":\"r1=a(b|c)\\nr2=d*e\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"code\":\"t1=(a|b)*\\nt2=c(d|e)\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"code\":\"id=a(b|c)*d\\nid2=efg\\nid3=h(i|j)*\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"code\":\"regex1=a(b|c)*d\\nregex2=efg\\nregex3=h(i|j)*k\\nregex4=(a|b)*(c|d)\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"code\":\"test1=a\\n test2=b*\\n test3=c(d|e)\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"code\":\"id1=(a|b)*(c|d)\\nregex2=e*f\\nid3=h(i|j)*k\\nid4=a(b|c)*d\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"code\":\"r1=a\\nr2=b\\nr3=c\\nr4=d(e|f)\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 16,
+      "stdin": "{\"code\":\"r1=a\\nr2=b|\\n\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"code\":\"t1=(a|b)*(c|d)\\nt2=e*f\\nt3=g|h\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 18,
+      "stdin": "{\"code\":\"id1=(a|b)*(c|d)\\nregex2=e*f\\nid3=h(i|j)*k\\nid4=a(b|c)*d\\nid5=(p|q)*(r|s)\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 19,
+      "stdin": "{\"code\":\"regex1=a(b|c)*d\\nregex2=efg\\nregex3=h(i|j)*k\\nregex4=(a|b)*(c|d)\\nregex5=p(q|r)*s\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 20,
+      "stdin": "{\"code\":\"test1=a\\n test2=b*\\n test3=c(d|e)\\n test4=f(g|h)*i\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"code\":\"id=a(b|c)*d\\nid2=efg\\nid3=h(i|j)*k\\nid4=(a|b)*(c|d)\\nid5=p(q|r)*s\\nid6=t(u|v)*w\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 22,
+      "stdin": "{\"code\":\"r1=a\\nr2=b\\nr3=c\\nr4=d(e|f)\\nr5=g(h|i)*j\\nr6=k(l|m)*n\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 23,
+      "stdin": "{\"code\":\"t1=(a|b)*\\nt2=c(d|e)\\nt3=f(g|h)*i\\nt4=j(k|l)*m\\nt5=n(o|p)*q\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 24,
+      "stdin": "{\"code\":\"regex1=(a|b)*(c|d)\\nregex2=e*f*g\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 25,
+      "stdin": "{\"code\":\"id=a(b|c)*d\\nid2=efg\\nid3=h(i|j)*k\\nid4=(x|y)*(z|w)\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 26,
+      "stdin": "{\"code\":\"test1=a\\n test2=b|\\n test3=c(d|e)\\n test4=f*g*h\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 27,
+      "stdin": "{\"code\":\"r1=a(b|c)\\n r2=d*e\\n r3=f(g|h)*i\\n r4=j(k|l)*m\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 28,
+      "stdin": "{\"code\":\"t1=(a|b)*(c|d)\\n t2=e*f\\n t3=g(h|i)*j\\n t4=k(l|m)*n\\n t5=o(p|q)*r\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 29,
+      "stdin": "{\"code\":\"id1=a(b|c)*d\\n id2=efg\\n id3=h(i|j)*k\\n id4=(a|b)*(c|d)\\n id5=p(q|r)*s\\n id6=t(u|v)*w\\n id7=x(y|z)*a\"}",
+      "expectedStdout": "1"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,95 @@
+{
+  "id": 750,
+  "slug": "largest-sum-of-averages",
+  "title": "Largest Sum of Averages",
+  "difficulty": "Medium",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Dynamic Programming",
+    "Prefix Sum"
+  ],
+  "statementMd": "You are given an integer array `nums` and an integer `k`. You can partition the array into **at most** `k` non-empty adjacent subarrays. The **score** of a partition is the sum of the averages of each subarray.\n\nNote that the partition must use every integer in `nums`, and that the score is not necessarily an integer.\n\nReturn *the maximum **score** you can achieve of all the possible partitions*. Answers within `10-6` of the actual answer will be accepted.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** nums = [9,1,2,3,9], k = 3\n**Output:** 20.00000\n**Explanation:**\nThe best choice is to partition nums into [9], [1, 2, 3], [9]. The answer is 9 + (1 + 2 + 3) / 3 + 9 = 20.\nWe could have also partitioned nums into [9, 1], [2], [3, 9], for example.\nThat partition would lead to a score of 5 + 2 + 6 = 13, which is worse.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** nums = [1,2,3,4,5,6,7], k = 4\n**Output:** 20.50000\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= nums.length <= 100`\n\n- `1 <= nums[i] <= 104`\n\n- `1 <= k <= nums.length`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a dynamic programming to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n public:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"arr\":[1,2,3,4,5],\"diff\":1}",
+      "expectedStdout": "[1,2]"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"arr\":[1,5,10,15],\"diff\":5}",
+      "expectedStdout": "[1,5]"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"arr\":[1,1,1,1,1],\"diff\":0}",
+      "expectedStdout": "[1,1]"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"arr\":[1,2,3,4,5],\"diff\":10}",
+      "expectedStdout": "null"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"arr\":[],\"diff\":1}",
+      "expectedStdout": "null"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution {\n public:\n  double largestSumOfAverages(vector<int>& nums, int K) {\n    const int n = nums.size();\n    // dp[i][k] := largest score to partition first i nums into k groups\n    vector<vector<double>> dp(n + 1, vector<double>(K + 1));\n    vector<double> prefix(n + 1);\n\n    partial_sum(begin(nums), end(nums), begin(prefix) + 1);\n\n    for (int i = 1; i <= n; ++i)\n      dp[i][1] = prefix[i] / i;\n\n    for (int k = 2; k <= K; ++k)\n      for (int i = k; i <= n; ++i)\n        for (int j = k - 1; j < i; ++j) {\n          const double average = (prefix[i] - prefix[j]) / (i - j);\n          dp[i][k] = max(dp[i][k], dp[j][k - 1] + average);\n        }\n\n    return dp[n][K];\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public double largestSumOfAverages(int[] A, int K) {\n    final int n = A.length;\n    // dp[i][k] := largest score to partition first i nums into k groups\n    dp = new double[n + 1][K + 1];\n    prefix = new double[n + 1];\n\n    for (int i = 0; i < n; ++i)\n      prefix[i + 1] = A[i] + prefix[i];\n\n    return largestSumOfAverages(A, n, K);\n  }\n\n  private double[][] dp;\n  private double[] prefix;\n\n  private double largestSumOfAverages(int[] A, int i, int k) {\n    if (k == 1)\n      return prefix[i] / i;\n    if (dp[i][k] > 0.0)\n      return dp[i][k];\n\n    // Try all possible partitions\n    for (int j = k - 1; j < i; ++j)\n      dp[i][k] =\n          Math.max(dp[i][k], largestSumOfAverages(A, j, k - 1) + (prefix[i] - prefix[j]) / (i - j));\n\n    return dp[i][k];\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  double largestSumOfAverages(vector<int>& nums, int K) {\n    const int n = nums.size();\n    // dp[i][k] := largest score to partition first i nums into k groups\n    dp.resize(n + 1, vector<double>(K + 1));\n    prefix.resize(n + 1);\n\n    partial_sum(begin(nums), end(nums), begin(prefix) + 1);\n    return largestSumOfAverages(nums, n, K);\n  }\n\n private:\n  vector<vector<double>> dp;\n  vector<double> prefix;\n\n  double largestSumOfAverages(const vector<int>& A, int i, int k) {\n    if (k == 1)\n      return prefix[i] / i;\n    if (dp[i][k])\n      return dp[i][k];\n\n    // Try all possible partitions\n    for (int j = k - 1; j < i; ++j)\n      dp[i][k] = max(dp[i][k], largestSumOfAverages(A, j, k - 1) +\n                                   (prefix[i] - prefix[j]) / (i - j));\n\n    return dp[i][k];\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

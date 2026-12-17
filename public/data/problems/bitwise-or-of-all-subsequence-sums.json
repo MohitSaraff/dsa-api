@@ -1,0 +1,46 @@
+{
+  "id": 0,
+  "slug": "bitwise-or-of-all-subsequence-sums",
+  "title": "Bitwise OR of All Subsequence Sums",
+  "difficulty": "Medium",
+  "pattern": "bit-manipulation",
+  "topics": [
+    "Array",
+    "Math",
+    "Bit Manipulation",
+    "Brainteaser"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Think of each bit separately, i.e. try to figure out if `ith` bit is set in the answer."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "`ith` bit is set in the answer if it's set in one of the array elements or it can be made using some of them."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Try to sum up lower bits and make higher bits."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "bitwise-ors-of-subarrays"
+  ],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,89 @@
+{
+  "id": 798,
+  "slug": "digit-count-in-range",
+  "title": "Digit Count in Range",
+  "difficulty": "Hard",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Math",
+    "Dynamic Programming"
+  ],
+  "statementMd": "Given a binary search tree and an integer k, find the kth largest element in the tree. The tree is represented as a list of nodes, where each node is an object with 'val', 'left', and 'right' properties. The 'val' property represents the value of the node, and the 'left' and 'right' properties represent the left and right child nodes, respectively. If the tree is empty or k is larger than the number of nodes in the tree, return null.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Define a function f(x) to get the requested sum from 1 to x. So the answer will be f(hi) - f(lo - 1)"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "In order to solve f(x) we need to do a DP over digits approach."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"root\":{\"val\":5,\"left\":null,\"right\":null},\"k\":1}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"root\":{\"val\":5,\"left\":{\"val\":3,\"left\":null,\"right\":null},\"right\":{\"val\":7,\"left\":null,\"right\":null}},\"k\":2}",
+      "expectedStdout": "7"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"root\":{\"val\":5,\"left\":{\"val\":3,\"left\":{\"val\":1,\"left\":null,\"right\":null},\"right\":null},\"right\":{\"val\":7,\"left\":{\"val\":6,\"left\":null,\"right\":null},\"right\":null}},\"k\":3}",
+      "expectedStdout": "6"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"root\":{\"val\":5,\"left\":{\"val\":3,\"left\":{\"val\":1,\"left\":null,\"right\":null},\"right\":null},\"right\":{\"val\":7,\"left\":{\"val\":6,\"left\":null,\"right\":null},\"right\":null}},\"k\":7}",
+      "expectedStdout": "null"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"root\":null,\"k\":1}",
+      "expectedStdout": "null"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int digitsCount(int d, int low, int high) {\n    return countDigit(high, d) - countDigit(low - 1, d);\n  }\n\n  private int countDigit(int n, int d) {\n    int count = 0;\n\n    for (int pow10 = 1; pow10 <= n; pow10 *= 10) {\n      final int divisor = pow10 * 10;\n      final int quotient = n / divisor;\n      final int remainder = n % divisor;\n\n      if (quotient > 0)\n        count += quotient * pow10;\n      if (d == 0)\n        count -= pow10;\n      if (remainder >= d * pow10)\n        count += Math.min(remainder - d * pow10 + 1, pow10);\n    }\n\n    return count;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int digitsCount(int d, int low, int high) {\n    return countDigit(high, d) - countDigit(low - 1, d);\n  }\n\n private:\n  int countDigit(int n, int d) {\n    int count = 0;\n\n    for (int pow10 = 1; pow10 <= n; pow10 *= 10) {\n      const int divisor = pow10 * 10;\n      const int quotient = n / divisor;\n      const int remainder = n % divisor;\n\n      if (quotient > 0)\n        count += quotient * pow10;\n      if (d == 0)\n        count -= pow10;\n      if (remainder >= d * pow10)\n        count += min(remainder - d * pow10 + 1, pow10);\n    }\n\n    return count;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "number-of-digit-one",
+    "sum-of-numbers-with-units-digit-k"
+  ],
+  "hasPythonJudge": false
+}

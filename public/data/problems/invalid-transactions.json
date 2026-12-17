@@ -1,0 +1,44 @@
+{
+  "id": 0,
+  "slug": "invalid-transactions",
+  "title": "Invalid Transactions",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "String",
+    "Sorting"
+  ],
+  "statementMd": "A transaction is possibly invalid if:\n\n- the amount exceeds `$1000`, or;\n\n- if it occurs within (and including) `60` minutes of another transaction with the **same name** in a **different city**.\n\nYou are given an array of strings `transaction` where `transactions[i]` consists of comma-separated values representing the name, time (in minutes), amount, and city of the transaction.\n\nReturn a list of `transactions` that are possibly invalid. You may return the answer in **any order**.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** transactions = [\"alice,20,800,mtv\",\"alice,50,100,beijing\"]\n**Output:** [\"alice,20,800,mtv\",\"alice,50,100,beijing\"]\n**Explanation:** The first transaction is invalid because the second transaction occurs within a difference of 60 minutes, have the same name and is in a different city. Similarly the second one is invalid too.\n```\n\n**Example 2:**\n\n```\n\n**Input:** transactions = [\"alice,20,800,mtv\",\"alice,50,1200,mtv\"]\n**Output:** [\"alice,50,1200,mtv\"]\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** transactions = [\"alice,20,800,mtv\",\"bob,50,1200,mtv\"]\n**Output:** [\"bob,50,1200,mtv\"]\n\n```\n\n \n\n**Constraints:**\n\n- `transactions.length <= 1000`\n\n- Each `transactions[i]` takes the form `\"{name},{time},{amount},{city}\"`\n\n- Each `{name}` and `{city}` consist of lowercase English letters, and have lengths between `1` and `10`.\n\n- Each `{time}` consist of digits, and represent an integer between `0` and `1000`.\n\n- Each `{amount}` consist of digits, and represent an integer between `0` and `2000`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Split each string into four arrays."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "For each transaction check if it's invalid, you can do this with just a loop with help of the four arrays generated on step 1."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "At the end you perform O(N ^ 2) operations."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

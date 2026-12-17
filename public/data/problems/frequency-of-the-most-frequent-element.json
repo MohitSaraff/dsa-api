@@ -1,0 +1,53 @@
+{
+  "id": 0,
+  "slug": "frequency-of-the-most-frequent-element",
+  "title": "Frequency of the Most Frequent Element",
+  "difficulty": "Medium",
+  "pattern": "sliding-window",
+  "topics": [
+    "Array",
+    "Binary Search",
+    "Greedy",
+    "Sliding Window",
+    "Sorting",
+    "Prefix Sum"
+  ],
+  "statementMd": "The **frequency** of an element is the number of times it occurs in an array.\n\nYou are given an integer array `nums` and an integer `k`. In one operation, you can choose an index of `nums` and increment the element at that index by `1`.\n\nReturn *the **maximum possible frequency** of an element after performing **at most** *`k`* operations*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** nums = [1,2,4], k = 5\n**Output:** 3**\nExplanation:** Increment the first element three times and the second element two times to make nums = [4,4,4].\n4 has a frequency of 3.\n```\n\n**Example 2:**\n\n```\n\n**Input:** nums = [1,4,8,13], k = 5\n**Output:** 2\n**Explanation:** There are multiple optimal solutions:\n- Increment the first element three times to make nums = [4,4,8,13]. 4 has a frequency of 2.\n- Increment the second element four times to make nums = [1,8,8,13]. 8 has a frequency of 2.\n- Increment the third element five times to make nums = [1,4,13,13]. 13 has a frequency of 2.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** nums = [3,9,6], k = 2\n**Output:** 1\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= nums.length <= 105`\n\n- `1 <= nums[i] <= 105`\n\n- `1 <= k <= 105`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Note that you can try all values in a brute force manner and find the maximum frequency of that value."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "To find the maximum frequency of a value consider the biggest elements smaller than or equal to this value"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "find-all-lonely-numbers-in-the-array",
+    "longest-nice-subarray",
+    "apply-operations-to-maximize-frequency-score",
+    "maximum-frequency-of-an-element-after-performing-operations-i",
+    "maximum-frequency-of-an-element-after-performing-operations-ii",
+    "maximum-difference-between-even-and-odd-frequency-ii"
+  ],
+  "hasPythonJudge": false
+}

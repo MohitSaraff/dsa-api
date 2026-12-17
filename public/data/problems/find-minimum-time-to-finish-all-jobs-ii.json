@@ -1,0 +1,47 @@
+{
+  "id": 0,
+  "slug": "find-minimum-time-to-finish-all-jobs-ii",
+  "title": "Find Minimum Time to Finish All Jobs II",
+  "difficulty": "Medium",
+  "pattern": "greedy",
+  "topics": [
+    "Array",
+    "Greedy",
+    "Sorting"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "It is always optimal to pair the worker with the least amount of time with the job that requires the least amount of time."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Sort both arrays."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "task-scheduler",
+    "find-minimum-time-to-finish-all-jobs",
+    "minimum-number-of-work-sessions-to-finish-the-tasks"
+  ],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,45 @@
+{
+  "id": 0,
+  "slug": "maximum-sum-with-at-most-k-elements",
+  "title": "Maximum Sum With at Most K Elements",
+  "difficulty": "Medium",
+  "pattern": "heap-priority-queue",
+  "topics": [
+    "Array",
+    "Greedy",
+    "Sorting",
+    "Heap (Priority Queue)",
+    "Matrix"
+  ],
+  "statementMd": "You are given a 2D integer matrix `grid` of size `n x m`, an integer array `limits` of length `n`, and an integer `k`. The task is to find the **maximum sum** of **at most** `k` elements from the matrix `grid` such that:\n\n-\n\tThe number of elements taken from the `ith` row of `grid` does not exceed `limits[i]`.\n\nReturn the **maximum sum**.\n\n \n\n**Example 1:**\n\n**Input:** grid = [[1,2],[3,4]], limits = [1,2], k = 2\n\n**Output:** 7\n\n**Explanation:**\n\n- From the second row, we can take at most 2 elements. The elements taken are 4 and 3.\n\n- The maximum possible sum of at most 2 selected elements is `4 + 3 = 7`.\n\n**Example 2:**\n\n**Input:** grid = [[5,3,7],[8,2,6]], limits = [2,2], k = 3\n\n**Output:** 21\n\n**Explanation:**\n\n- From the first row, we can take at most 2 elements. The element taken is 7.\n\n- From the second row, we can take at most 2 elements. The elements taken are 8 and 6.\n\n- The maximum possible sum of at most 3 selected elements is `7 + 8 + 6 = 21`.\n\n \n\n**Constraints:**\n\n- `n == grid.length == limits.length`\n\n- `m == grid[i].length`\n\n- `1 <= n, m <= 500`\n\n- `0 <= grid[i][j] <= 105`\n\n- `0 <= limits[i] <= m`\n\n- `0 <= k <= min(n * m, sum(limits))`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Sort each row in descending order and extract the top `limits[i]` elements."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Use a max-heap to efficiently pick the largest `k` elements across all rows."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

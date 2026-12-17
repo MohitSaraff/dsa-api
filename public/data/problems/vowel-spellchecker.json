@@ -1,0 +1,68 @@
+{
+  "id": 0,
+  "slug": "vowel-spellchecker",
+  "title": "Vowel Spellchecker",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "String"
+  ],
+  "statementMd": "Given a `wordlist`, we want to implement a spellchecker that converts a query word into a correct word.\n\nFor a given `query` word, the spell checker handles two categories of spelling mistakes:\n\n- Capitalization: If the query matches a word in the wordlist (**case-insensitive**), then the query word is returned with the same case as the case in the wordlist.\n\n- Example: `wordlist = [\"yellow\"]`, `query = \"YellOw\"`: `correct = \"yellow\"`\n\n- Example: `wordlist = [\"Yellow\"]`, `query = \"yellow\"`: `correct = \"Yellow\"`\n\n- Example: `wordlist = [\"yellow\"]`, `query = \"yellow\"`: `correct = \"yellow\"`\n\n- Vowel Errors: If after replacing the vowels `('a', 'e', 'i', 'o', 'u')` of the query word with any vowel individually, it matches a word in the wordlist (**case-insensitive**), then the query word is returned with the same case as the match in the wordlist.\n\n- Example: `wordlist = [\"YellOw\"]`, `query = \"yollow\"`: `correct = \"YellOw\"`\n\n- Example: `wordlist = [\"YellOw\"]`, `query = \"yeellow\"`: `correct = \"\"` (no match)\n\n- Example: `wordlist = [\"YellOw\"]`, `query = \"yllw\"`: `correct = \"\"` (no match)\n\nIn addition, the spell checker operates under the following precedence rules:\n\n- When the query exactly matches a word in the wordlist (**case-sensitive**), you should return the same word back.\n\n- When the query matches a word up to capitlization, you should return the first such match in the wordlist.\n\n- When the query matches a word up to vowel errors, you should return the first such match in the wordlist.\n\n- If the query has no matches in the wordlist, you should return the empty string.\n\nGiven some `queries`, return a list of words `answer`, where `answer[i]` is the correct word for `query = queries[i]`.\n\n \n\n**Example 1:**\n\n```\n**Input:** wordlist = [\"KiTe\",\"kite\",\"hare\",\"Hare\"], queries = [\"kite\",\"Kite\",\"KiTe\",\"Hare\",\"HARE\",\"Hear\",\"hear\",\"keti\",\"keet\",\"keto\"]\n**Output:** [\"kite\",\"KiTe\",\"KiTe\",\"Hare\",\"hare\",\"\",\"\",\"KiTe\",\"\",\"KiTe\"]\n\n```\n**Example 2:**\n\n```\n**Input:** wordlist = [\"yellow\"], queries = [\"YellOw\"]\n**Output:** [\"yellow\"]\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= wordlist.length, queries.length <= 5000`\n\n- `1 <= wordlist[i].length, queries[i].length <= 7`\n\n- `wordlist[i]` and `queries[i]` consist only of only English letters.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def spellchecker(self, wordlist: List[str], queries: List[str]) -> List[str]:\n    def lowerKey(word: str) -> str:\n      return '$' + ''.join([c.lower() for c in word])\n\n    def vowelKey(word: str) -> str:\n      return ''.join(['*' if c.lower() in 'aeiou' else c.lower() for c in word])\n\n    ans = []\n    dict = {}\n\n    for word in wordlist:\n      dict.setdefault(word, word)\n      dict.setdefault(lowerKey(word), word)\n      dict.setdefault(vowelKey(word), word)\n\n    for q in queries:\n      if q in dict:\n        ans.append(dict[q])\n      elif lowerKey(q) in dict:\n        ans.append(dict[lowerKey(q)])\n      elif vowelKey(q) in dict:\n        ans.append(dict[vowelKey(q)])\n      else:\n        ans.append('')\n\n    return ans",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public String[] spellchecker(String[] wordlist, String[] queries) {\n    List<String> ans = new ArrayList<>();\n    Map<String, String> dict = new HashMap<>();\n\n    for (final String word : wordlist) {\n      dict.putIfAbsent(word, word);\n      dict.putIfAbsent(lowerKey(word), word);\n      dict.putIfAbsent(vowelKey(word), word);\n    }\n\n    for (final String q : queries)\n      if (dict.containsKey(q))\n        ans.add(dict.get(q));\n      else if (dict.containsKey(lowerKey(q)))\n        ans.add(dict.get(lowerKey(q)));\n      else if (dict.containsKey(vowelKey(q)))\n        ans.add(dict.get(vowelKey(q)));\n      else\n        ans.add(\"\");\n\n    return ans.toArray(new String[0]);\n  }\n\n  private String lowerKey(final String word) {\n    return \"$\" + word.toLowerCase();\n  }\n\n  private String vowelKey(final String word) {\n    String s = \"\";\n    for (char c : word.toCharArray())\n      s += isVowel(c) ? '*' : Character.toLowerCase(c);\n    return s;\n  }\n\n  private boolean isVowel(char c) {\n    c = Character.toLowerCase(c);\n    return c == 'a' || c == 'e' || c == 'i' || c == 'o' || c == 'u';\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  vector<string> spellchecker(vector<string>& wordlist,\n                              vector<string>& queries) {\n    vector<string> ans;\n    unordered_map<string, string> dict;\n\n    for (const string& word : wordlist) {\n      dict.insert({word, word});\n      dict.insert({lowerKey(word), word});\n      dict.insert({vowelKey(word), word});\n    }\n\n    for (const string& q : queries)\n      if (dict.count(q))\n        ans.push_back(dict[q]);\n      else if (dict.count(lowerKey(q)))\n        ans.push_back(dict[lowerKey(q)]);\n      else if (dict.count(vowelKey(q)))\n        ans.push_back(dict[vowelKey(q)]);\n      else\n        ans.push_back(\"\");\n\n    return ans;\n  }\n\n private:\n  string lowerKey(const string& word) {\n    string s{\"$\"};\n    for (char c : word)\n      s += tolower(c);\n    return s;\n  }\n\n  string vowelKey(const string& word) {\n    string s;\n    for (char c : word)\n      s += string(\"aeiou\").find(tolower(c)) != string::npos ? '*' : tolower(c);\n    return s;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

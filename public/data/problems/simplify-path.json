@@ -1,0 +1,67 @@
+{
+  "id": 0,
+  "slug": "simplify-path",
+  "title": "Simplify Path",
+  "difficulty": "Medium",
+  "pattern": "stack",
+  "topics": [
+    "String",
+    "Stack"
+  ],
+  "statementMd": "You are given an *absolute* path for a Unix-style file system, which always begins with a slash `'/'`. Your task is to transform this absolute path into its **simplified canonical path**.\n\nThe *rules* of a Unix-style file system are as follows:\n\n- A single period `'.'` represents the current directory.\n\n- A double period `'..'` represents the previous/parent directory.\n\n- Multiple consecutive slashes such as `'//'` and `'///'` are treated as a single slash `'/'`.\n\n- Any sequence of periods that does **not match** the rules above should be treated as a **valid directory or** **file ****name**. For example, `'...' `and `'....'` are valid directory or file names.\n\nThe simplified canonical path should follow these *rules*:\n\n- The path must start with a single slash `'/'`.\n\n- Directories within the path must be separated by exactly one slash `'/'`.\n\n- The path must not end with a slash `'/'`, unless it is the root directory.\n\n- The path must not have any single or double periods (`'.'` and `'..'`) used to denote current or parent directories.\n\nReturn the **simplified canonical path**.\n\n \n\n**Example 1:**\n\n**Input:** path = \"/home/\"\n\n**Output:** \"/home\"\n\n**Explanation:**\n\nThe trailing slash should be removed.\n\n**Example 2:**\n\n**Input:** path = \"/home//foo/\"\n\n**Output:** \"/home/foo\"\n\n**Explanation:**\n\nMultiple consecutive slashes are replaced by a single one.\n\n**Example 3:**\n\n**Input:** path = \"/home/user/Documents/../Pictures\"\n\n**Output:** \"/home/user/Pictures\"\n\n**Explanation:**\n\nA double period `\"..\"` refers to the directory up a level (the parent directory).\n\n**Example 4:**\n\n**Input:** path = \"/../\"\n\n**Output:** \"/\"\n\n**Explanation:**\n\nGoing one level up from the root directory is not possible.\n\n**Example 5:**\n\n**Input:** path = \"/.../a/../b/c/../d/./\"\n\n**Output:** \"/.../b/d\"\n\n**Explanation:**\n\n`\"...\"` is a valid name for a directory in this problem.\n\n \n\n**Constraints:**\n\n- `1 <= path.length <= 3000`\n\n- `path` consists of English letters, digits, period `'.'`, slash `'/'` or `'_'`.\n\n- `path` is a valid absolute Unix path.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a stack to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def simplifyPath(self, path: str) -> str:\n    stack = []\n\n    for str in path.split('/'):\n      if str in ('', '.'):\n        continue\n      if str == '..':\n        if stack:\n          stack.pop()\n      else:\n        stack.append(str)\n\n    return '/' + '/'.join(stack)",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public String simplifyPath(String path) {\n    final String[] dirs = path.split(\"/\");\n    Stack<String> stack = new Stack<>();\n\n    for (final String dir : dirs) {\n      if (dir.isEmpty() || dir.equals(\".\"))\n        continue;\n      if (dir.equals(\"..\")) {\n        if (!stack.isEmpty())\n          stack.pop();\n      } else {\n        stack.push(dir);\n      }\n    }\n\n    return \"/\" + String.join(\"/\", stack);\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  string simplifyPath(string path) {\n    string ans;\n    istringstream iss(path);\n    vector<string> stack;\n\n    for (string dir; getline(iss, dir, '/');) {\n      if (dir.empty() || dir == \".\")\n        continue;\n      if (dir == \"..\") {\n        if (!stack.empty())\n          stack.pop_back();\n      } else {\n        stack.push_back(dir);\n      }\n    }\n\n    for (const string& s : stack)\n      ans += \"/\" + s;\n\n    return ans.empty() ? \"/\" : ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

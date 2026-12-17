@@ -1,0 +1,107 @@
+{
+  "id": 659,
+  "slug": "longest-increasing-path-in-a-matrix",
+  "title": "Longest Increasing Path in a Matrix",
+  "difficulty": "Hard",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Dynamic Programming",
+    "Depth-First Search",
+    "Breadth-First Search",
+    "Graph",
+    "Topological Sort",
+    "Memoization",
+    "Matrix"
+  ],
+  "statementMd": "Given an `m x n` integers `matrix`, return *the length of the longest increasing path in *`matrix`.\n\nFrom each cell, you can either move in four directions: left, right, up, or down. You **may not** move **diagonally** or move **outside the boundary** (i.e., wrap-around is not allowed).\n\n \n\n**Example 1:**\n\n```\n\n**Input:** matrix = [[9,9,4],[6,6,8],[2,1,1]]\n**Output:** 4\n**Explanation:** The longest increasing path is `[1, 2, 6, 9]`.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** matrix = [[3,4,5],[3,2,6],[2,2,1]]\n**Output:** 4\n**Explanation: **The longest increasing path is `[3, 4, 5, 6]`. Moving diagonally is not allowed.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** matrix = [[1]]\n**Output:** 1\n\n```\n\n \n\n**Constraints:**\n\n- `m == matrix.length`\n\n- `n == matrix[i].length`\n\n- `1 <= m, n <= 200`\n\n- `0 <= matrix[i][j] <= 231 - 1`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a dynamic programming to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n  def longestIncreasingPath(self, matrix: List[List[int]]) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"s\":\"babad\"}",
+      "expectedStdout": "3"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"s\":\"cbbd\"}",
+      "expectedStdout": "2"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"s\":\"\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"s\":\"a\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"s\":\"abcdefghijklmnopqrstuvwxyz\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"s\":\"abccba\"}",
+      "expectedStdout": "6"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def longestIncreasingPath(self, matrix: List[List[int]]) -> int:\n    m = len(matrix)\n    n = len(matrix[0])\n\n    @functools.lru_cache(None)\n    def dfs(i: int, j: int, prev: int) -> int:\n      if i < 0 or i == m or j < 0 or j == n:\n        return 0\n      if matrix[i][j] <= prev:\n        return 0\n\n      curr = matrix[i][j]\n      return 1 + max(dfs(i + 1, j, curr),\n                     dfs(i - 1, j, curr),\n                     dfs(i, j + 1, curr),\n                     dfs(i, j - 1, curr))\n\n    return max(dfs(i, j, -math.inf) for i in range(m) for j in range(n))",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int longestIncreasingPath(int[][] matrix) {\n    final int m = matrix.length;\n    final int n = matrix[0].length;\n    int ans = 0;\n    // memo[i][j] := the LIP starting from matrix[i][j]\n    int[][] memo = new int[m][n];\n\n    for (int i = 0; i < m; ++i)\n      for (int j = 0; j < n; ++j)\n        ans = Math.max(ans, dfs(matrix, i, j, Integer.MIN_VALUE, memo));\n\n    return ans;\n  }\n\n  private int dfs(int[][] matrix, int i, int j, int prev, int[][] memo) {\n    if (i < 0 || i == matrix.length || j < 0 || j == matrix[0].length)\n      return 0;\n    if (matrix[i][j] <= prev)\n      return 0;\n    if (memo[i][j] > 0)\n      return memo[i][j];\n\n    final int curr = matrix[i][j];\n    final int a = dfs(matrix, i + 1, j, curr, memo);\n    final int b = dfs(matrix, i - 1, j, curr, memo);\n    final int c = dfs(matrix, i, j + 1, curr, memo);\n    final int d = dfs(matrix, i, j - 1, curr, memo);\n    return memo[i][j] = 1 + Math.max(Math.max(a, b), Math.max(c, d));\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int longestIncreasingPath(vector<vector<int>>& matrix) {\n    const int m = matrix.size();\n    const int n = matrix[0].size();\n    int ans = 0;\n    vector<vector<int>> memo(m, vector<int>(n));\n\n    for (int i = 0; i < m; ++i)\n      for (int j = 0; j < n; ++j)\n        ans = max(ans, dfs(matrix, i, j, INT_MIN, memo));\n\n    return ans;\n  }\n\n private:\n  // memo[i][j] := the LIP starting from matrix[i][j]\n  int dfs(const vector<vector<int>>& matrix, int i, int j, int prev,\n          vector<vector<int>>& memo) {\n    if (i < 0 || i == matrix.size() || j < 0 || j == matrix[0].size())\n      return 0;\n    if (matrix[i][j] <= prev)\n      return 0;\n    int& ans = memo[i][j];\n    if (ans > 0)\n      return ans;\n\n    const int curr = matrix[i][j];\n    return ans = 1 + max({dfs(matrix, i + 1, j, curr, memo),\n                          dfs(matrix, i - 1, j, curr, memo),\n                          dfs(matrix, i, j + 1, curr, memo),\n                          dfs(matrix, i, j - 1, curr, memo)});\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "number-of-increasing-paths-in-a-grid"
+  ],
+  "hasPythonJudge": false
+}

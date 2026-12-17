@@ -1,0 +1,43 @@
+{
+  "id": 0,
+  "slug": "simplified-fractions",
+  "title": "Simplified Fractions",
+  "difficulty": "Medium",
+  "pattern": "math-geometry",
+  "topics": [
+    "Math",
+    "String",
+    "Number Theory"
+  ],
+  "statementMd": "Given an integer `n`, return *a list of all **simplified** fractions between *`0`* and *`1`* (exclusive) such that the denominator is less-than-or-equal-to *`n`. You can return the answer in **any order**.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** n = 2\n**Output:** [\"1/2\"]\n**Explanation:** \"1/2\" is the only unique fraction with a denominator less-than-or-equal-to 2.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** n = 3\n**Output:** [\"1/2\",\"1/3\",\"2/3\"]\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** n = 4\n**Output:** [\"1/2\",\"1/3\",\"1/4\",\"2/3\",\"3/4\"]\n**Explanation:** \"2/4\" is not a simplified fraction because it can be simplified to \"1/2\".\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= n <= 100`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "A fraction is fully simplified if there is no integer that divides cleanly into the numerator and denominator."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "In other words the greatest common divisor of the numerator and the denominator of a simplified fraction is 1."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

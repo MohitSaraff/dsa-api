@@ -1,0 +1,44 @@
+{
+  "id": 0,
+  "slug": "maximum-number-of-ones",
+  "title": "Maximum Number of Ones",
+  "difficulty": "Hard",
+  "pattern": "heap-priority-queue",
+  "topics": [
+    "Math",
+    "Greedy",
+    "Sorting",
+    "Heap (Priority Queue)"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Think of a greedy mathematical solution."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Say you choose to set some cell (i, j) to 1, all cells (x, y) such that i % sideLength == x % sideLength and j % sideLength == y % sideLength can also be set to 1 without increasing the max number of ones in a sub-matrix."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "In one move, choose to set all the cells with some modulus (i % sideLength, j % sideLength) to 1."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

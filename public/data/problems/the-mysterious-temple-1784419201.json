@@ -1,0 +1,575 @@
+{
+  "id": 511,
+  "slug": "the-mysterious-temple-1784419201",
+  "title": "The Mysterious Temple",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [],
+  "statementMd": "In the heart of a mysterious temple, there are two statues that face each other. The high priest has placed `n` stones of different colors between them. He wants to count the number of stones that have the same color on both sides. The stones are represented by a list of colors where `colors[i]` is the color of the stone at position `i`. Two stones have the same color if their colors are equal. Help the high priest by writing a function that takes a list of stone colors as input and returns the number of stones that have the same color on both sides.\n\n   The function should use the two-pointer technique to compare stones from the start and end of the list, moving towards the center. If the colors of the stones at the current positions are equal, it should increment the count. The function should return the count of stones with the same color on both sides.\n\n   **Constraints:**\n   - `1 <= n <= 1000`\n   - `n` is the number of stones\n   - `colors` is a list of integers representing stone colors\n\n   **Example:**\n   If the input is `[1, 2, 3, 2, 1]`, the function should return `2` because the stones at positions `0` and `4` have the same color, and the stones at positions `1` and `3` have the same color.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, colors: list[int]) -> int:\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 1,
+      "stdin": "{\"colors\":[1]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 2,
+      "stdin": "{\"colors\":[1,1]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"colors\":[1,2]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"weights\":[1,2,3,4,5],\"max_weight\":7}",
+      "expectedStdout": "3"
+    },
+    {
+      "order": 2,
+      "stdin": "{\"weights\":[1,1,1,1,1],\"max_weight\":3}",
+      "expectedStdout": "3"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"weights\":[5,5,5,5,5],\"max_weight\":9}",
+      "expectedStdout": "1"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 4,
+      "stdin": "{\"colors\":[1,2,1]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"colors\":[1,2,3]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"colors\":[1,2,3,2,1]}",
+      "expectedStdout": "2"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"colors\":[1,1,1,1,1]}",
+      "expectedStdout": "2"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"colors\":[1,2,3,4,5]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"colors\":[5,4,3,2,1]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"colors\":[1,1,2,2,3]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"colors\":[3,2,2,1,1]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"colors\":[1,2,3,4,5,6]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"colors\":[6,5,4,3,2,1]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"colors\":[1,2,3,4,5,6,7]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"colors\":[7,6,5,4,3,2,1]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 16,
+      "stdin": "{\"colors\":[1,1,1,1,1,1,1]}",
+      "expectedStdout": "3"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"colors\":[1,2,3,4,5,6,7,8]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 18,
+      "stdin": "{\"colors\":[8,7,6,5,4,3,2,1]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 19,
+      "stdin": "{\"colors\":[1,2,3,4,5,6,7,8,9]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 20,
+      "stdin": "{\"colors\":[9,8,7,6,5,4,3,2,1]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"colors\":[1,1,1,1,1,1,1,1,1]}",
+      "expectedStdout": "4"
+    },
+    {
+      "order": 22,
+      "stdin": "{\"colors\":[1,2,3,4,5,6,7,8,9,10]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 23,
+      "stdin": "{\"colors\":[10,9,8,7,6,5,4,3,2,1]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 24,
+      "stdin": "{\"colors\":[1,2,3,4,5,6,7,8,9,10,11]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 25,
+      "stdin": "{\"colors\":[11,10,9,8,7,6,5,4,3,2,1]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 26,
+      "stdin": "{\"colors\":[1,1,1,1,1,1,1,1,1,1,1]}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 27,
+      "stdin": "{\"colors\":[1,2,3,4,5,6,7,8,9,10,11,12]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 28,
+      "stdin": "{\"colors\":[12,11,10,9,8,7,6,5,4,3,2,1]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 29,
+      "stdin": "{\"colors\":[1,2,3,4,5,6,7,8,9,10,11,12,13]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 30,
+      "stdin": "{\"colors\":[13,12,11,10,9,8,7,6,5,4,3,2,1]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 31,
+      "stdin": "{\"colors\":[1,1,1,1,1,1,1,1,1,1,1,1,1]}",
+      "expectedStdout": "6"
+    },
+    {
+      "order": 32,
+      "stdin": "{\"colors\":[1,2,3,4,5,6,7,8,9,10,11,12,13,14]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 33,
+      "stdin": "{\"colors\":[14,13,12,11,10,9,8,7,6,5,4,3,2,1]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 34,
+      "stdin": "{\"colors\":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 35,
+      "stdin": "{\"colors\":[15,14,13,12,11,10,9,8,7,6,5,4,3,2,1]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 36,
+      "stdin": "{\"colors\":[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]}",
+      "expectedStdout": "7"
+    },
+    {
+      "order": 37,
+      "stdin": "{\"colors\":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 38,
+      "stdin": "{\"colors\":[16,15,14,13,12,11,10,9,8,7,6,5,4,3,2,1]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 39,
+      "stdin": "{\"colors\":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 40,
+      "stdin": "{\"colors\":[17,16,15,14,13,12,11,10,9,8,7,6,5,4,3,2,1]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 41,
+      "stdin": "{\"colors\":[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]}",
+      "expectedStdout": "8"
+    },
+    {
+      "order": 42,
+      "stdin": "{\"colors\":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 43,
+      "stdin": "{\"colors\":[18,17,16,15,14,13,12,11,10,9,8,7,6,5,4,3,2,1]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 44,
+      "stdin": "{\"colors\":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 45,
+      "stdin": "{\"colors\":[19,18,17,16,15,14,13,12,11,10,9,8,7,6,5,4,3,2,1]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 46,
+      "stdin": "{\"colors\":[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]}",
+      "expectedStdout": "9"
+    },
+    {
+      "order": 47,
+      "stdin": "{\"colors\":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 48,
+      "stdin": "{\"colors\":[20,19,18,17,16,15,14,13,12,11,10,9,8,7,6,5,4,3,2,1]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 49,
+      "stdin": "{\"colors\":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 50,
+      "stdin": "{\"colors\":[21,20,19,18,17,16,15,14,13,12,11,10,9,8,7,6,5,4,3,2,1]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 51,
+      "stdin": "{\"colors\":[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]}",
+      "expectedStdout": "10"
+    },
+    {
+      "order": 52,
+      "stdin": "{\"colors\":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 53,
+      "stdin": "{\"colors\":[22,21,20,19,18,17,16,15,14,13,12,11,10,9,8,7,6,5,4,3,2,1]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 54,
+      "stdin": "{\"colors\":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 55,
+      "stdin": "{\"colors\":[23,22,21,20,19,18,17,16,15,14,13,12,11,10,9,8,7,6,5,4,3,2,1]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 56,
+      "stdin": "{\"colors\":[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]}",
+      "expectedStdout": "11"
+    },
+    {
+      "order": 57,
+      "stdin": "{\"colors\":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 58,
+      "stdin": "{\"colors\":[24,23,22,21,20,19,18,17,16,15,14,13,12,11,10,9,8,7,6,5,4,3,2,1]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 59,
+      "stdin": "{\"colors\":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 60,
+      "stdin": "{\"colors\":[25,24,23,22,21,20,19,18,17,16,15,14,13,12,11,10,9,8,7,6,5,4,3,2,1]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 61,
+      "stdin": "{\"colors\":[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]}",
+      "expectedStdout": "12"
+    },
+    {
+      "order": 62,
+      "stdin": "{\"colors\":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 63,
+      "stdin": "{\"colors\":[26,25,24,23,22,21,20,19,18,17,16,15,14,13,12,11,10,9,8,7,6,5,4,3,2,1]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 64,
+      "stdin": "{\"colors\":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 65,
+      "stdin": "{\"colors\":[27,26,25,24,23,22,21,20,19,18,17,16,15,14,13,12,11,10,9,8,7,6,5,4,3,2,1]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 66,
+      "stdin": "{\"colors\":[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]}",
+      "expectedStdout": "13"
+    },
+    {
+      "order": 67,
+      "stdin": "{\"colors\":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 68,
+      "stdin": "{\"colors\":[28,27,26,25,24,23,22,21,20,19,18,17,16,15,14,13,12,11,10,9,8,7,6,5,4,3,2,1]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 69,
+      "stdin": "{\"colors\":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 70,
+      "stdin": "{\"colors\":[29,28,27,26,25,24,23,22,21,20,19,18,17,16,15,14,13,12,11,10,9,8,7,6,5,4,3,2,1]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 71,
+      "stdin": "{\"colors\":[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]}",
+      "expectedStdout": "14"
+    },
+    {
+      "order": 72,
+      "stdin": "{\"colors\":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 73,
+      "stdin": "{\"colors\":[30,29,28,27,26,25,24,23,22,21,20,19,18,17,16,15,14,13,12,11,10,9,8,7,6,5,4,3,2,1]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"weights\":[10,20,30,40,50],\"max_weight\":100}",
+      "expectedStdout": "4"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"weights\":[1],\"max_weight\":1}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"weights\":[1,2],\"max_weight\":2}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"weights\":[1,2,3],\"max_weight\":5}",
+      "expectedStdout": "2"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"weights\":[1,2,3,4],\"max_weight\":8}",
+      "expectedStdout": "3"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"weights\":[5,4,3,2,1],\"max_weight\":7}",
+      "expectedStdout": "3"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"weights\":[1,1,1,1,1,1,1,1,1,1],\"max_weight\":5}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"weights\":[10,10,10,10,10],\"max_weight\":20}",
+      "expectedStdout": "2"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"weights\":[1,2,3,4,5,6,7,8,9,10],\"max_weight\":20}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"weights\":[5,5,5,5,5,5,5,5,5,5],\"max_weight\":25}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"weights\":[],\"max_weight\":10}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"weights\":[1],\"max_weight\":0}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 16,
+      "stdin": "{\"weights\":[1,2,3,4,5],\"max_weight\":0}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"weights\":[10,20,30,40,50],\"max_weight\":0}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 18,
+      "stdin": "{\"weights\":[1,2,3,4,5],\"max_weight\":1}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 19,
+      "stdin": "{\"weights\":[1,1,1,1,1],\"max_weight\":1}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 20,
+      "stdin": "{\"weights\":[5,5,5,5,5],\"max_weight\":5}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"weights\":[10,20,30,40,50],\"max_weight\":10}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 22,
+      "stdin": "{\"weights\":[1,2,3,4,5,6,7,8,9,10],\"max_weight\":10}",
+      "expectedStdout": "4"
+    },
+    {
+      "order": 23,
+      "stdin": "{\"weights\":[5,4,3,2,1,6,7,8,9,10],\"max_weight\":20}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 24,
+      "stdin": "{\"weights\":[1,1,1,1,1,1,1,1,1,1],\"max_weight\":10}",
+      "expectedStdout": "10"
+    },
+    {
+      "order": 25,
+      "stdin": "{\"weights\":[10,10,10,10,10,10,10,10,10,10],\"max_weight\":50}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 26,
+      "stdin": "{\"weights\":[1,2,3,4,5,6,7,8,9,10],\"max_weight\":50}",
+      "expectedStdout": "9"
+    },
+    {
+      "order": 27,
+      "stdin": "{\"weights\":[5,5,5,5,5,5,5,5,5,5],\"max_weight\":30}",
+      "expectedStdout": "6"
+    },
+    {
+      "order": 28,
+      "stdin": "{\"weights\":[10,20,30,40,50,60,70,80,90,100],\"max_weight\":100}",
+      "expectedStdout": "4"
+    },
+    {
+      "order": 29,
+      "stdin": "{\"weights\":[1,2,3,4,5,6,7,8,9,10],\"max_weight\":100}",
+      "expectedStdout": "10"
+    },
+    {
+      "order": 30,
+      "stdin": "{\"weights\":[5,4,3,2,1,6,7,8,9,10],\"max_weight\":100}",
+      "expectedStdout": "10"
+    },
+    {
+      "order": 31,
+      "stdin": "{\"weights\":[1,1,1,1,1,1,1,1,1,1],\"max_weight\":100}",
+      "expectedStdout": "10"
+    },
+    {
+      "order": 32,
+      "stdin": "{\"weights\":[10,10,10,10,10,10,10,10,10,10],\"max_weight\":100}",
+      "expectedStdout": "10"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Optimal Solution",
+      "language": "python",
+      "code": "class Solution:\n    def solve(self, colors: list[int]) -> int:\n        count = 0\n        left = 0\n        right = len(colors) - 1\n        while left < right:\n            if colors[left] == colors[right]:\n                count += 1\n            left += 1\n            right -= 1\n        return count",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

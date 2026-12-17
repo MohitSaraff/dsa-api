@@ -1,0 +1,44 @@
+{
+  "id": 0,
+  "slug": "remove-zero-sum-consecutive-nodes-from-linked-list",
+  "title": "Remove Zero Sum Consecutive Nodes from Linked List",
+  "difficulty": "Medium",
+  "pattern": "linked-list",
+  "topics": [
+    "Hash Table",
+    "Linked List"
+  ],
+  "statementMd": "Given the `head` of a linked list, we repeatedly delete consecutive sequences of nodes that sum to `0` until there are no such sequences.\n\n\r\n\r\nAfter doing so, return the head of the final linked list.  You may return any such answer.\n\n\r\n\n \n\n(Note that in the examples below, all sequences are serializations of `ListNode` objects.)\n\n**Example 1:**\n\n```\n\n**Input:** head = [1,2,-3,3,1]\n**Output:** [3,1]\n**Note:** The answer [1,2,1] would also be accepted.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** head = [1,2,3,-3,4]\n**Output:** [1,2,4]\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** head = [1,2,3,-3,-2]\n**Output:** [1]\n\n```\n\n \n\n**Constraints:**\n\n- The given linked list will contain between `1` and `1000` nodes.\n\n- Each node in the linked list has `-1000 <= node.val <= 1000`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Convert the linked list into an array."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "While you can find a non-empty subarray with sum = 0, erase it."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Convert the array into a linked list."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "delete-n-nodes-after-m-nodes-of-a-linked-list"
+  ],
+  "hasPythonJudge": false
+}

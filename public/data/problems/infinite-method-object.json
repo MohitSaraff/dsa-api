@@ -1,0 +1,42 @@
+{
+  "id": 0,
+  "slug": "infinite-method-object",
+  "title": "Infinite Method Object",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Javascript has the concept of Proxy. That concept is critical to this problem."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Override all \"get\" for the object. Return a function instead."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "That function should return the \"prop\", i.e. the method name."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "immutability-helper",
+    "make-object-immutable"
+  ],
+  "hasPythonJudge": false
+}

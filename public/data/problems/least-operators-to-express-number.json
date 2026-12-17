@@ -1,0 +1,95 @@
+{
+  "id": 779,
+  "slug": "least-operators-to-express-number",
+  "title": "Least Operators to Express Number",
+  "difficulty": "Hard",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Math",
+    "Dynamic Programming",
+    "Memoization"
+  ],
+  "statementMd": "Given a single positive integer `x`, we will write an expression of the form `x (op1) x (op2) x (op3) x ...` where each operator `op1`, `op2`, etc. is either addition, subtraction, multiplication, or division (`+`, `-`, `*`, or `/)`. For example, with `x = 3`, we might write `3 * 3 / 3 + 3 - 3` which is a value of 3.\n\nWhen writing such an expression, we adhere to the following conventions:\n\n- The division operator (`/`) returns rational numbers.\n\n- There are no parentheses placed anywhere.\n\n- We use the usual order of operations: multiplication and division happen before addition and subtraction.\n\n- It is not allowed to use the unary negation operator (`-`). For example, \"`x - x`\" is a valid expression as it only uses subtraction, but \"`-x + x`\" is not because it uses negation.\n\nWe would like to write an expression with the least number of operators such that the expression equals the given `target`. Return the least number of operators used.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** x = 3, target = 19\n**Output:** 5\n**Explanation:** 3 * 3 + 3 * 3 + 3 / 3.\nThe expression contains 5 operations.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** x = 5, target = 501\n**Output:** 8\n**Explanation:** 5 * 5 * 5 * 5 - 5 * 5 * 5 + 5 / 5.\nThe expression contains 8 operations.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** x = 100, target = 100000000\n**Output:** 3\n**Explanation:** 100 * 100 * 100 * 100.\nThe expression contains 3 operations.\n\n```\n\n \n\n**Constraints:**\n\n- `2 <= x <= 100`\n\n- `1 <= target <= 2 * 108`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a dynamic programming to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n  def leastOpsExpressTarget(self, x: int, target: int) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"nums\":[1,-2,3,-4,5]}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"nums\":[10,-20,30,-40,50]}",
+      "expectedStdout": "50"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"nums\":[1,-1,1,-1,1]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"nums\":[-1,1,-1,1,-1]}",
+      "expectedStdout": "-1"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"nums\":[100,-200,300,-400,500,-600,700,-800,900,-1000]}",
+      "expectedStdout": "900"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def leastOpsExpressTarget(self, x: int, target: int) -> int:\n    @functools.lru_cache(None)\n    def dfs(target):\n      if x > target:\n        return min(2 * target - 1, 2 * (x - target))\n      if x == target:\n        return 0\n\n      prod = x\n      n = 0\n      while prod < target:\n        prod *= x\n        n += 1\n      if prod == target:\n        return n\n\n      ans = dfs(target - prod // x) + n\n      if prod < 2 * target:\n        ans = min(ans, dfs(prod - target) + n + 1)\n      return ans\n\n    return dfs(target)",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int leastOpsExpressTarget(int x, int target) {\n    return dfs(x, target);\n  }\n\n  private Map<Integer, Integer> memo = new HashMap<>();\n\n  private int dfs(int x, int target) {\n    if (memo.containsKey(target))\n      return memo.get(target);\n    if (x > target)\n      return Math.min(2 * target - 1, 2 * (x - target));\n    if (x == target)\n      return 0;\n\n    long prod = x;\n    int n = 0;\n    while (prod < target) {\n      prod *= x;\n      ++n;\n    }\n    if (prod == target) {\n      memo.put(target, n);\n      return memo.get(target);\n    }\n\n    int ans = dfs(x, target - (int) (prod / (long) x)) + n;\n    if (prod < 2 * target)\n      ans = Math.min(ans, dfs(x, (int) (prod - (long) target)) + n + 1);\n    memo.put(target, ans);\n    return ans;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int leastOpsExpressTarget(int x, int target) {\n    return dfs(x, target, {});\n  }\n\n private:\n  int dfs(int x, int target, unordered_map<int, int>&& memo) {\n    if (memo.count(target))\n      return memo[target];\n    if (x > target)\n      return min(2 * target - 1, 2 * (x - target));\n    if (x == target)\n      return 0;\n\n    long prod = x;\n    int n = 0;\n    while (prod < target) {\n      prod *= x;\n      ++n;\n    }\n    if (prod == target)\n      return memo[target] = n;\n\n    int ans = dfs(x, target - prod / x, move(memo)) + n;\n    if (prod < 2 * target)\n      ans = min(ans, dfs(x, prod - target, move(memo)) + n + 1);\n    return memo[target] = ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

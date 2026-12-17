@@ -1,0 +1,60 @@
+{
+  "id": 0,
+  "slug": "maximum-difference-between-node-and-ancestor",
+  "title": "Maximum Difference Between Node and Ancestor",
+  "difficulty": "Medium",
+  "pattern": "trees",
+  "topics": [
+    "Tree",
+    "Depth-First Search",
+    "Binary Tree"
+  ],
+  "statementMd": "Given the `root` of a binary tree, find the maximum value `v` for which there exist **different** nodes `a` and `b` where `v = |a.val - b.val|` and `a` is an ancestor of `b`.\n\nA node `a` is an ancestor of `b` if either: any child of `a` is equal to `b` or any child of `a` is an ancestor of `b`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** root = [8,3,10,1,6,null,14,null,null,4,7,13]\n**Output:** 7\n**Explanation: **We have various ancestor-node differences, some of which are given below :\n|8 - 3| = 5\n|3 - 7| = 4\n|8 - 1| = 7\n|10 - 13| = 3\nAmong all possible differences, the maximum value of 7 is obtained by |8 - 1| = 7.\n```\n\n**Example 2:**\n\n```\n\n**Input:** root = [1,null,2,null,0,3]\n**Output:** 3\n\n```\n\n \n\n**Constraints:**\n\n- The number of nodes in the tree is in the range `[2, 5000]`.\n\n- `0 <= Node.val <= 105`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "For each subtree, find the minimum value and maximum value of its descendants."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a trees to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int maxAncestorDiff(TreeNode root) {\n    return maxAncestorDiff(root, root.val, root.val);\n  }\n\n  // Returns |max - min| of the tree w/ root\n  private int maxAncestorDiff(TreeNode root, int min, int max) {\n    if (root == null)\n      return 0;\n\n    min = Math.min(min, root.val);\n    max = Math.max(max, root.val);\n    final int l = maxAncestorDiff(root.left, min, max);\n    final int r = maxAncestorDiff(root.right, min, max);\n    return Math.max(max - min, Math.max(l, r));\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int maxAncestorDiff(TreeNode* root) {\n    return maxAncestorDiff(root, root->val, root->val);\n  }\n\n private:\n  // Returns |max - min| of the tree w/ root\n  int maxAncestorDiff(TreeNode* root, int mini, int maxi) {\n    if (root == nullptr)\n      return 0;\n\n    mini = min(mini, root->val);\n    maxi = max(maxi, root->val);\n    const int l = maxAncestorDiff(root->left, mini, maxi);\n    const int r = maxAncestorDiff(root->right, mini, maxi);\n    return max({maxi - mini, l, r});\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

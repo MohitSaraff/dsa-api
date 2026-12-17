@@ -1,0 +1,45 @@
+{
+  "id": 0,
+  "slug": "number-of-common-factors",
+  "title": "Number of Common Factors",
+  "difficulty": "Easy",
+  "pattern": "math-geometry",
+  "topics": [
+    "Math",
+    "Enumeration",
+    "Number Theory"
+  ],
+  "statementMd": "Given two positive integers `a` and `b`, return *the number of **common** factors of *`a`* and *`b`.\n\nAn integer `x` is a **common factor** of `a` and `b` if `x` divides both `a` and `b`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** a = 12, b = 6\n**Output:** 4\n**Explanation:** The common factors of 12 and 6 are 1, 2, 3, 6.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** a = 25, b = 30\n**Output:** 2\n**Explanation:** The common factors of 25 and 30 are 1, 5.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= a, b <= 1000`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "For each integer in range [1,1000], check if it’s divisible by both A and B."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a math geometry to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "count-primes"
+  ],
+  "hasPythonJudge": false
+}

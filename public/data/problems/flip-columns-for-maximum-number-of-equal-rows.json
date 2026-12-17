@@ -1,0 +1,68 @@
+{
+  "id": 0,
+  "slug": "flip-columns-for-maximum-number-of-equal-rows",
+  "title": "Flip Columns For Maximum Number of Equal Rows",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "Matrix"
+  ],
+  "statementMd": "You are given an `m x n` binary matrix `matrix`.\n\nYou can choose any number of columns in the matrix and flip every cell in that column (i.e., Change the value of the cell from `0` to `1` or vice versa).\n\nReturn *the maximum number of rows that have all values equal after some number of flips*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** matrix = [[0,1],[1,1]]\n**Output:** 1\n**Explanation:** After flipping no values, 1 row has all values equal.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** matrix = [[0,1],[1,0]]\n**Output:** 2\n**Explanation:** After flipping values in the first column, both rows have equal values.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** matrix = [[0,0,0],[0,0,1],[1,1,0]]\n**Output:** 2\n**Explanation:** After flipping values in the first two columns, the last two rows have equal values.\n\n```\n\n \n\n**Constraints:**\n\n- `m == matrix.length`\n\n- `n == matrix[i].length`\n\n- `1 <= m, n <= 300`\n\n- `matrix[i][j]` is either `0` or `1`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Flipping a subset of columns is like doing a bitwise XOR of some number K onto each row.  We want rows X with X ^ K = all 0s or all 1s.  This is the same as X = X^K ^K = (all 0s or all 1s) ^ K, so we want to count rows that have opposite bits set.  For example, if K = 1, then we count rows X = (00000...001, or 1111....110)."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def maxEqualRowsAfterFlips(self, matrix: List[List[int]]) -> int:\n    patterns = [tuple(a ^ row[0] for a in row) for row in matrix]\n    return max(Counter(patterns).values())",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int maxEqualRowsAfterFlips(int[][] matrix) {\n    final int m = matrix.length;\n    final int n = matrix[0].length;\n    int ans = 0;\n    int[] flip = new int[n];\n    Set<Integer> seen = new HashSet<>();\n\n    for (int i = 0; i < m; ++i) {\n      if (seen.contains(i))\n        continue;\n      int count = 0;\n      for (int j = 0; j < n; ++j)\n        flip[j] = 1 ^ matrix[i][j];\n      for (int k = 0; k < m; ++k)\n        if (Arrays.equals(matrix[k], matrix[i]) || Arrays.equals(matrix[k], flip)) {\n          seen.add(k);\n          ++count;\n        }\n      ans = Math.max(ans, count);\n    }\n\n    return ans;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int maxEqualRowsAfterFlips(vector<vector<int>>& matrix) {\n    const int m = matrix.size();\n    const int n = matrix[0].size();\n    int ans = 0;\n    vector<int> flip(n);\n    unordered_set<int> seen;\n\n    for (int i = 0; i < m; ++i) {\n      if (seen.count(i))\n        continue;\n      int count = 0;\n      for (int j = 0; j < n; ++j)\n        flip[j] = 1 ^ matrix[i][j];\n      for (int k = 0; k < m; ++k)\n        if (matrix[k] == matrix[i] || matrix[k] == flip) {\n          seen.insert(k);\n          ++count;\n        }\n      ans = max(ans, count);\n    }\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

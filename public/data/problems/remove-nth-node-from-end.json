@@ -1,0 +1,74 @@
+{
+  "id": 286,
+  "slug": "remove-nth-node-from-end",
+  "title": "Remove Nth Node From End",
+  "difficulty": "Medium",
+  "pattern": "linked-list",
+  "topics": [
+    "dataset",
+    "linked list"
+  ],
+  "statementMd": "Given the head of a singly linked list, represented as an array, and an integer n, remove the nth node from the end of the list. Return 1 if the removal was successful (n is valid and list is not empty), otherwise return 0.",
+  "constraintsMd": "- 1 <= n <= length of head array\n- 0 <= Node value <= 100\n- 1 <= length of head array <= 30",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a linked list to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, n: int, head: list) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"n\":2,\"head\":[1,2,3,4,5]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"n\":1,\"head\":[1]}",
+      "expectedStdout": "1"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"n\":1,\"head\":[1,2]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"n\":2,\"head\":[1,2]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"n\":5,\"head\":[1,2,3,4,5]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"n\":6,\"head\":[1,2,3,4,5]}",
+      "expectedStdout": "0"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

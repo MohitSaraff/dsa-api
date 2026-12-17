@@ -1,0 +1,70 @@
+{
+  "id": 0,
+  "slug": "logger-rate-limiter",
+  "title": "Logger Rate Limiter",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Hash Table",
+    "Design",
+    "Data Stream"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Logger:\n  def __init__(self):\n    # [(timestamp, message)]\n    self.messageQueue = deque()\n    self.messageSet = set()\n\n  def shouldPrintMessage(self, timestamp: int, message: str) -> bool:\n    # Remove messages that are 10 secs from the current timestamp\n    while self.messageQueue:\n      headTimestamp, headMessage = self.messageQueue[0]\n      if timestamp < headTimestamp + 10:\n        break\n      self.messageQueue.popleft()\n      self.messageSet.remove(headMessage)\n\n    if message in self.messageSet:\n      return False\n\n    self.messageQueue.append((timestamp, message))\n    self.messageSet.add(message)\n    return True",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Logger {\n  public boolean shouldPrintMessage(int timestamp, String message) {\n    // Remove messages that are 10 secs from the current timestamp\n    while (!messageQueue.isEmpty()) {\n      Pair<Integer, String> head = messageQueue.peekFirst();\n      if (timestamp - head.getKey() < 10)\n        break;\n      messageQueue.pollFirst();\n      messageSet.remove(head.getValue());\n    }\n\n    if (messageSet.contains(message))\n      return false;\n\n    messageQueue.offerLast(new Pair<>(timestamp, message));\n    messageSet.add(message);\n    return true;\n  }\n\n  // [(timestamp, message)]\n  private Deque<Pair<Integer, String>> messageQueue = new ArrayDeque<>();\n  private Set<String> messageSet = new HashSet<>();\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Logger {\n public:\n  bool shouldPrintMessage(int timestamp, string message) {\n    // Remove messages that are 10 secs from the current timestamp\n    while (!messageQueue.empty()) {\n      const auto [headTimestamp, headMessage] = messageQueue.front();\n      if (timestamp < headTimestamp + 10)\n        break;\n      messageQueue.pop_front();\n      messageSet.erase(headMessage);\n    }\n\n    if (messageSet.count(message))\n      return false;\n\n    messageQueue.emplace_back(timestamp, message);\n    messageSet.insert(message);\n    return true;\n  }\n\n private:\n  // [(timestamp, message)]\n  deque<pair<int, string>> messageQueue;\n  unordered_set<string> messageSet;\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "design-hit-counter"
+  ],
+  "hasPythonJudge": false
+}

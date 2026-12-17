@@ -1,0 +1,46 @@
+{
+  "id": 0,
+  "slug": "find-the-lexicographically-largest-string-from-the-box-i",
+  "title": "Find the Lexicographically Largest String From the Box I",
+  "difficulty": "Medium",
+  "pattern": "two-pointers",
+  "topics": [
+    "Two Pointers",
+    "String",
+    "Enumeration"
+  ],
+  "statementMd": "You are given a string `word`, and an integer `numFriends`.\n\nAlice is organizing a game for her `numFriends` friends. There are multiple rounds in the game, where in each round:\n\n- `word` is split into `numFriends` **non-empty** strings, such that no previous round has had the **exact** same split.\n\n- All the split words are put into a box.\n\nFind the lexicographically largest string from the box after all the rounds are finished.\n\n \n\n**Example 1:**\n\n**Input:** word = \"dbca\", numFriends = 2\n\n**Output:** \"dbc\"\n\n**Explanation:** \n\nAll possible splits are:\n\n- `\"d\"` and `\"bca\"`.\n\n- `\"db\"` and `\"ca\"`.\n\n- `\"dbc\"` and `\"a\"`.\n\n**Example 2:**\n\n**Input:** word = \"gggg\", numFriends = 4\n\n**Output:** \"g\"\n\n**Explanation:** \n\nThe only possible split is: `\"g\"`, `\"g\"`, `\"g\"`, and `\"g\"`.\n\n \n\n**Constraints:**\n\n- `1 <= word.length <= 5 * 103`\n\n- `word` consists only of lowercase English letters.\n\n- `1 <= numFriends <= word.length`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Find lexicographically largest substring of size `n - numFriends + 1` or less starting at every index."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a two pointers to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "last-substring-in-lexicographical-order",
+    "construct-the-lexicographically-largest-valid-sequence"
+  ],
+  "hasPythonJudge": false
+}

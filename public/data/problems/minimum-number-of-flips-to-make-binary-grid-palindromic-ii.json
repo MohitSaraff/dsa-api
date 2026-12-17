@@ -1,0 +1,43 @@
+{
+  "id": 0,
+  "slug": "minimum-number-of-flips-to-make-binary-grid-palindromic-ii",
+  "title": "Minimum Number of Flips to Make Binary Grid Palindromic II",
+  "difficulty": "Medium",
+  "pattern": "two-pointers",
+  "topics": [
+    "Array",
+    "Two Pointers",
+    "Matrix"
+  ],
+  "statementMd": "You are given an `m x n` binary matrix `grid`.\n\nA row or column is considered **palindromic** if its values read the same forward and backward.\n\nYou can **flip** any number of cells in `grid` from `0` to `1`, or from `1` to `0`.\n\nReturn the **minimum** number of cells that need to be flipped to make **all** rows and columns **palindromic**, and the total number of `1`'s in `grid` **divisible** by `4`.\n\n \n\n**Example 1:**\n\n**Input:** grid = [[1,0,0],[0,1,0],[0,0,1]]\n\n**Output:** 3\n\n**Explanation:**\n\n**Example 2:**\n\n**Input:** grid = [[0,1],[0,1],[0,0]]\n\n**Output:** 2\n\n**Explanation:**\n\n**Example 3:**\n\n**Input:** grid = [[1],[1]]\n\n**Output:** 2\n\n**Explanation:**\n\n \n\n**Constraints:**\n\n- `m == grid.length`\n\n- `n == grid[i].length`\n\n- `1 <= m * n <= 2 * 105`\n\n- `0 <= grid[i][j] <= 1`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "For each `(x, y)`, find `(m - 1 - x, y)`, `(m - 1 - x, n - 1 - y)`, and `(x, n - 1 - y)`; they should be the same."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Note that we need to specially handle the middle row (column) if the number of rows (columns) is odd."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

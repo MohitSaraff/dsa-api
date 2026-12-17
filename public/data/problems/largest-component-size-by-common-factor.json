@@ -1,0 +1,73 @@
+{
+  "id": 0,
+  "slug": "largest-component-size-by-common-factor",
+  "title": "Largest Component Size by Common Factor",
+  "difficulty": "Hard",
+  "pattern": "graphs",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "Math",
+    "Union Find",
+    "Number Theory"
+  ],
+  "statementMd": "You are given an integer array of unique positive integers `nums`. Consider the following graph:\n\n- There are `nums.length` nodes, labeled `nums[0]` to `nums[nums.length - 1]`,\n\n- There is an undirected edge between `nums[i]` and `nums[j]` if `nums[i]` and `nums[j]` share a common factor greater than `1`.\n\nReturn *the size of the largest connected component in the graph*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** nums = [4,6,15,35]\n**Output:** 4\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** nums = [20,50,9,63]\n**Output:** 2\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** nums = [2,3,6,7,4,12,21,39]\n**Output:** 8\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= nums.length <= 2 * 104`\n\n- `1 <= nums[i] <= 105`\n\n- All the values of `nums` are **unique**.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a graphs to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass UnionFind:\n  def __init__(self, n: int):\n    self.id = [i for i in range(n + 1)]\n\n  def union(self, u: int, v: int) -> bool:\n    i = self.find(u)\n    j = self.find(v)\n    if i == j:\n      return False\n    self.id[i] = j\n    return True\n\n  def find(self, u: int) -> int:\n    if self.id[u] != u:\n      self.id[u] = self.find(self.id[u])\n    return self.id[u]\n\n\nclass Solution:\n  def largestComponentSize(self, A: List[int]) -> int:\n    ans = 0\n    uf = UnionFind(max(A))\n    count = Counter()\n\n    for a in A:\n      for num in range(2, int(sqrt(a) + 1)):\n        if a % num == 0:\n          uf.union(a, num)\n          uf.union(a, a // num)\n\n    for a in A:\n      pa = uf.find(a)\n      count[pa] += 1\n      ans = max(ans, count[pa])\n\n    return ans",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class UnionFind {\n  public UnionFind(int n) {\n    id = new int[n + 1];\n    for (int i = 0; i < id.length; ++i)\n      id[i] = i;\n  }\n\n  public void union(int u, int v) {\n    id[find(u)] = find(v);\n  }\n\n  public int find(int u) {\n    return id[u] == u ? u : (id[u] = find(id[u]));\n  }\n\n  private int[] id;\n}\n\nclass Solution {\n  public int largestComponentSize(int[] A) {\n    final int n = Arrays.stream(A).max().getAsInt();\n    int ans = 0;\n    UnionFind uf = new UnionFind(n);\n    Map<Integer, Integer> count = new HashMap<>();\n\n    for (int a : A)\n      for (int num = 2; num <= (int) Math.sqrt(a); ++num)\n        if (a % num == 0) {\n          uf.union(a, num);\n          uf.union(a, a / num);\n        }\n\n    for (int a : A) {\n      int pa = uf.find(a);\n      count.put(pa, count.getOrDefault(pa, 0) + 1);\n      ans = Math.max(ans, count.get(pa));\n    }\n\n    return ans;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class UnionFind {\n public:\n  UnionFind(int n) : id(n + 1) {\n    iota(begin(id), end(id), 0);\n  }\n\n  void union_(int u, int v) {\n    id[find(u)] = find(v);\n  }\n\n  int find(int u) {\n    return id[u] == u ? u : id[u] = find(id[u]);\n  }\n\n private:\n  vector<int> id;\n};\n\nclass Solution {\n public:\n  int largestComponentSize(vector<int>& A) {\n    const int n = *max_element(begin(A), end(A));\n    int ans = 0;\n    UnionFind uf(n);\n    unordered_map<int, int> count;\n\n    for (const int a : A)\n      for (int num = 2; num <= sqrt(a); ++num)\n        if (a % num == 0) {\n          uf.union_(a, num);\n          uf.union_(a, a / num);\n        }\n\n    for (const int a : A)\n      ans = max(ans, ++count[uf.find(a)]);\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "groups-of-strings",
+    "distinct-prime-factors-of-product-of-array"
+  ],
+  "hasPythonJudge": false
+}

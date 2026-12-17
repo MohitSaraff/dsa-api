@@ -1,0 +1,45 @@
+{
+  "id": 0,
+  "slug": "the-earliest-moment-when-everyone-become-friends",
+  "title": "The Earliest Moment When Everyone Become Friends",
+  "difficulty": "Medium",
+  "pattern": "graphs",
+  "topics": [
+    "Array",
+    "Union Find",
+    "Sorting"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Sort the log items by their timestamp."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "How can we model this problem as a graph problem?"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Let's use a union-find data structure. At the beginning we have a graph with N nodes but no edges."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "number-of-provinces"
+  ],
+  "hasPythonJudge": false
+}

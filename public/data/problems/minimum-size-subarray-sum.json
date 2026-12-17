@@ -1,0 +1,78 @@
+{
+  "id": 0,
+  "slug": "minimum-size-subarray-sum",
+  "title": "Minimum Size Subarray Sum",
+  "difficulty": "Medium",
+  "pattern": "sliding-window",
+  "topics": [
+    "Array",
+    "Binary Search",
+    "Sliding Window",
+    "Prefix Sum"
+  ],
+  "statementMd": "Given an array of positive integers `nums` and a positive integer `target`, return *the **minimal length** of a **subarray** whose sum is greater than or equal to* `target`. If there is no such subarray, return `0` instead.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** target = 7, nums = [2,3,1,2,4,3]\n**Output:** 2\n**Explanation:** The subarray [4,3] has the minimal length under the problem constraint.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** target = 4, nums = [1,4,4]\n**Output:** 1\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** target = 11, nums = [1,1,1,1,1,1,1,1]\n**Output:** 0\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= target <= 109`\n\n- `1 <= nums.length <= 105`\n\n- `1 <= nums[i] <= 104`\n\n \n\n**Follow up:** If you have figured out the `O(n)` solution, try coding another solution of which the time complexity is `O(n log(n))`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a sliding window to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def minSubArrayLen(self, s: int, nums: List[int]) -> int:\n    ans = math.inf\n    summ = 0\n    j = 0\n\n    for i, num in enumerate(nums):\n      summ += num\n      while summ >= s:\n        ans = min(ans, i - j + 1)\n        summ -= nums[j]\n        j += 1\n\n    return ans if ans != math.inf else 0",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int minSubArrayLen(int s, int[] nums) {\n    int ans = Integer.MAX_VALUE;\n    int sum = 0;\n\n    for (int l = 0, r = 0; r < nums.length; ++r) {\n      sum += nums[r];\n      while (sum >= s) {\n        ans = Math.min(ans, r - l + 1);\n        sum -= nums[l++];\n      }\n    }\n\n    return ans != Integer.MAX_VALUE ? ans : 0;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int minSubArrayLen(int s, vector<int>& nums) {\n    int ans = INT_MAX;\n    int sum = 0;\n\n    for (int l = 0, r = 0; r < nums.size(); ++r) {\n      sum += nums[r];\n      while (sum >= s) {\n        ans = min(ans, r - l + 1);\n        sum -= nums[l++];\n      }\n    }\n\n    return ans < INT_MAX ? ans : 0;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "minimum-window-substring",
+    "maximum-size-subarray-sum-equals-k",
+    "maximum-length-of-repeated-subarray",
+    "minimum-operations-to-reduce-x-to-zero",
+    "k-radius-subarray-averages",
+    "maximum-product-after-k-increments",
+    "shortest-subarray-with-or-at-least-k-i",
+    "minimum-positive-sum-subarray"
+  ],
+  "hasPythonJudge": false
+}

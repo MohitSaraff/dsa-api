@@ -1,0 +1,42 @@
+{
+  "id": 0,
+  "slug": "faulty-sensor",
+  "title": "Faulty Sensor",
+  "difficulty": "Easy",
+  "pattern": "two-pointers",
+  "topics": [
+    "Array",
+    "Two Pointers"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Check for a common prefix of the two arrays."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "After this common prefix, there should be one array similar to the other but shifted by one."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "If both arrays can be shifted, return -1."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

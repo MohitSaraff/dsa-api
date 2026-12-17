@@ -1,0 +1,48 @@
+{
+  "id": 0,
+  "slug": "minimum-array-length-after-pair-removals",
+  "title": "Minimum Array Length After Pair Removals",
+  "difficulty": "Medium",
+  "pattern": "two-pointers",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "Two Pointers",
+    "Binary Search",
+    "Greedy",
+    "Counting"
+  ],
+  "statementMd": "Given an integer array `num` sorted in non-decreasing order.\n\nYou can perform the following operation any number of times:\n\n- Choose **two** indices, `i` and `j`, where `nums[i] < nums[j]`.\n\n- Then, remove the elements at indices `i` and `j` from `nums`. The remaining elements retain their original order, and the array is re-indexed.\n\nReturn the **minimum** length of `nums` after applying the operation zero or more times.\n\n \n\n**Example 1:**\n\n**Input:** nums = [1,2,3,4]\n\n**Output:** 0\n\n**Explanation:**\n\n**Example 2:**\n\n**Input:** nums = [1,1,2,2,3,3]\n\n**Output:** 0\n\n**Explanation:**\n\n**Example 3:**\n\n**Input:** nums = [1000000000,1000000000]\n\n**Output:** 2\n\n**Explanation:**\n\nSince both numbers are equal, they cannot be removed.\n\n**Example 4:**\n\n**Input:** nums = [2,3,4,4,4]\n\n**Output:** 1\n\n**Explanation:**\n\n \n\n**Constraints:**\n\n- `1 <= nums.length <= 105`\n\n- `1 <= nums[i] <= 109`\n\n- `nums` is sorted in **non-decreasing** order.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "To minimize the length of the array, we should maximize the number of operations performed."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "To perform `k` operations, it is optimal to use the smallest `k` values and the largest `k` values in `nums`."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "What is the best way to make pairs from the smallest `k` values and the largest `k` values so it is possible to remove all the pairs?"
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "find-the-maximum-number-of-marked-indices"
+  ],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,43 @@
+{
+  "id": 0,
+  "slug": "minimum-knight-moves",
+  "title": "Minimum Knight Moves",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Breadth-First Search"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "You can simulate the movements since the limits are low."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Is there a search algorithm applicable to this problem?"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Since we want the minimum number of moves, we can use Breadth First Search."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "check-knight-tour-configuration"
+  ],
+  "hasPythonJudge": false
+}

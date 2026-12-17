@@ -1,0 +1,49 @@
+{
+  "id": 0,
+  "slug": "path-with-maximum-minimum-value",
+  "title": "Path With Maximum Minimum Value",
+  "difficulty": "Medium",
+  "pattern": "binary-search",
+  "topics": [
+    "Array",
+    "Binary Search",
+    "Depth-First Search",
+    "Breadth-First Search",
+    "Union Find",
+    "Heap (Priority Queue)",
+    "Matrix"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "What if we sort each cell of the matrix by the value?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Don't include small values in your path if you can only include large values."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Let's keep adding a possible cell to use in the path incrementally with decreasing values."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "path-with-minimum-effort"
+  ],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,44 @@
+{
+  "id": 0,
+  "slug": "print-zero-even-odd",
+  "title": "Print Zero Even Odd",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Concurrency"
+  ],
+  "statementMd": "You have a function `printNumber` that can be called with an integer parameter and prints it to the console.\n\n- For example, calling `printNumber(7)` prints `7` to the console.\n\nYou are given an instance of the class `ZeroEvenOdd` that has three functions: `zero`, `even`, and `odd`. The same instance of `ZeroEvenOdd` will be passed to three different threads:\n\n- **Thread A:** calls `zero()` that should only output `0`'s.\n\n- **Thread B:** calls `even()` that should only output even numbers.\n\n- **Thread C:** calls `odd()` that should only output odd numbers.\n\nModify the given class to output the series `\"010203040506...\"` where the length of the series must be `2n`.\n\nImplement the `ZeroEvenOdd` class:\n\n- `ZeroEvenOdd(int n)` Initializes the object with the number `n` that represents the numbers that should be printed.\n\n- `void zero(printNumber)` Calls `printNumber` to output one zero.\n\n- `void even(printNumber)` Calls `printNumber` to output one even number.\n\n- `void odd(printNumber)` Calls `printNumber` to output one odd number.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** n = 2\n**Output:** \"0102\"\n**Explanation:** There are three threads being fired asynchronously.\nOne of them calls zero(), the other calls even(), and the last one calls odd().\n\"0102\" is the correct output.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** n = 5\n**Output:** \"0102030405\"\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= n <= 1000`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "print-foobar-alternately",
+    "fizz-buzz-multithreaded"
+  ],
+  "hasPythonJudge": false
+}

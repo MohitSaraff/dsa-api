@@ -1,0 +1,75 @@
+{
+  "id": 808,
+  "slug": "longest-chunked-palindrome-decomposition",
+  "title": "Longest Chunked Palindrome Decomposition",
+  "difficulty": "Hard",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Two Pointers",
+    "String",
+    "Dynamic Programming",
+    "Greedy",
+    "Rolling Hash",
+    "Hash Function"
+  ],
+  "statementMd": "You are given a string `text`. You should split it to k substrings `(subtext1, subtext2, ..., subtextk)` such that:\n\n- `subtexti` is a **non-empty** string.\n\n- The concatenation of all the substrings is equal to `text` (i.e., `subtext1 + subtext2 + ... + subtextk == text`).\n\n- `subtexti == subtextk - i + 1` for all valid values of `i` (i.e., `1 <= i <= k`).\n\nReturn the largest possible value of `k`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** text = \"ghiabcdefhelloadamhelloabcdefghi\"\n**Output:** 7\n**Explanation:** We can split the string on \"(ghi)(abcdef)(hello)(adam)(hello)(abcdef)(ghi)\".\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** text = \"merchant\"\n**Output:** 1\n**Explanation:** We can split the string on \"(merchant)\".\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** text = \"antaprezatepzapreanta\"\n**Output:** 11\n**Explanation:** We can split the string on \"(a)(nt)(a)(pre)(za)(tep)(za)(pre)(a)(nt)(a)\".\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= text.length <= 1000`\n\n- `text` consists only of lowercase English characters.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Using a rolling hash, we can quickly check whether two strings are equal."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Use that as the basis of a dp."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"root1\":{\"val\":1,\"left\":null,\"right\":null},\"root2\":{\"val\":1,\"left\":null,\"right\":null}}",
+      "expectedStdout": "true"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"root1\":{\"val\":1,\"left\":null,\"right\":null},\"root2\":{\"val\":2,\"left\":null,\"right\":null}}",
+      "expectedStdout": "false"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"root1\":{\"val\":1,\"left\":{\"val\":2,\"left\":null,\"right\":null},\"right\":{\"val\":3,\"left\":null,\"right\":null}},\"root2\":{\"val\":2,\"left\":null,\"right\":null}}",
+      "expectedStdout": "false"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"root1\":{\"val\":1,\"left\":{\"val\":2,\"left\":null,\"right\":null},\"right\":{\"val\":3,\"left\":null,\"right\":null}},\"root2\":{\"val\":1,\"left\":{\"val\":2,\"left\":null,\"right\":null},\"right\":{\"val\":3,\"left\":null,\"right\":null}}}",
+      "expectedStdout": "true"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"root1\":{\"val\":1,\"left\":{\"val\":2,\"left\":{\"val\":4,\"left\":null,\"right\":null},\"right\":null},\"right\":{\"val\":3,\"left\":null,\"right\":null}},\"root2\":{\"val\":1,\"left\":{\"val\":2,\"left\":{\"val\":4,\"left\":null,\"right\":null},\"right\":null},\"right\":{\"val\":3,\"left\":null,\"right\":null}}}",
+      "expectedStdout": "true"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [
+    "palindrome-rearrangement-queries"
+  ],
+  "hasPythonJudge": false
+}

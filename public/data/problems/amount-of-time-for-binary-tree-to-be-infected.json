@@ -1,0 +1,50 @@
+{
+  "id": 0,
+  "slug": "amount-of-time-for-binary-tree-to-be-infected",
+  "title": "Amount of Time for Binary Tree to Be Infected",
+  "difficulty": "Medium",
+  "pattern": "trees",
+  "topics": [
+    "Hash Table",
+    "Tree",
+    "Depth-First Search",
+    "Breadth-First Search",
+    "Binary Tree"
+  ],
+  "statementMd": "You are given the `root` of a binary tree with **unique** values, and an integer `start`. At minute `0`, an **infection** starts from the node with value `start`.\n\nEach minute, a node becomes infected if:\n\n- The node is currently uninfected.\n\n- The node is adjacent to an infected node.\n\nReturn *the number of minutes needed for the entire tree to be infected.*\n\n \n\n**Example 1:**\n\n```\n\n**Input:** root = [1,5,3,null,4,10,6,9,2], start = 3\n**Output:** 4\n**Explanation:** The following nodes are infected during:\n- Minute 0: Node 3\n- Minute 1: Nodes 1, 10 and 6\n- Minute 2: Node 5\n- Minute 3: Node 4\n- Minute 4: Nodes 9 and 2\nIt takes 4 minutes for the whole tree to be infected so we return 4.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** root = [1], start = 1\n**Output:** 0\n**Explanation:** At minute 0, the only node in the tree is infected so we return 0.\n\n```\n\n \n\n**Constraints:**\n\n- The number of nodes in the tree is in the range `[1, 105]`.\n\n- `1 <= Node.val <= 105`\n\n- Each node has a **unique** value.\n\n- A node with a value of `start` exists in the tree.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Convert the tree to an undirected graph to make it easier to handle."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Use BFS starting at the start node to find the distance between each node and the start node. The answer is the maximum distance."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "maximum-depth-of-binary-tree",
+    "shortest-path-to-get-food",
+    "all-nodes-distance-k-in-binary-tree",
+    "count-the-number-of-infection-sequences"
+  ],
+  "hasPythonJudge": false
+}

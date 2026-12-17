@@ -1,0 +1,45 @@
+{
+  "id": 0,
+  "slug": "generate-binary-strings-without-adjacent-zeros",
+  "title": "Generate Binary Strings Without Adjacent Zeros",
+  "difficulty": "Medium",
+  "pattern": "backtracking",
+  "topics": [
+    "String",
+    "Backtracking",
+    "Bit Manipulation"
+  ],
+  "statementMd": "You are given a positive integer `n`.\n\nA binary string `x` is **valid** if all substrings of `x` of length 2 contain **at least** one `\"1\"`.\n\nReturn all **valid** strings with length `n`**, **in *any* order.\n\n \n\n**Example 1:**\n\n**Input:** n = 3\n\n**Output:** [\"010\",\"011\",\"101\",\"110\",\"111\"]\n\n**Explanation:**\n\nThe valid strings of length 3 are: `\"010\"`, `\"011\"`, `\"101\"`, `\"110\"`, and `\"111\"`.\n\n**Example 2:**\n\n**Input:** n = 1\n\n**Output:** [\"0\",\"1\"]\n\n**Explanation:**\n\nThe valid strings of length 1 are: `\"0\"` and `\"1\"`.\n\n \n\n**Constraints:**\n\n- `1 <= n <= 18`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "If we have a string `s` of length `x`, we can generate all strings of length `x + 1`."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "If `s` has 0 as the last character, we can only append 1, whereas if the last character is 1, we can append both 0 and 1."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "We can use recursion and backtracking to generate all such strings."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "non-negative-integers-without-consecutive-ones"
+  ],
+  "hasPythonJudge": false
+}

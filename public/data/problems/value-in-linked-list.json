@@ -1,0 +1,164 @@
+{
+  "id": 287,
+  "slug": "value-in-linked-list",
+  "title": "Value in Linked List",
+  "difficulty": "Easy",
+  "pattern": "linked-list",
+  "topics": [
+    "dataset",
+    "linked list"
+  ],
+  "statementMd": "# Problem Statement\nGiven the head of a singly linked list and an integer target, return 1 if the target exists in the linked list, otherwise return 0.",
+  "constraintsMd": "- -100 <= target <= 100\n- -100 <= Node.val <= 100\n- 1 <= length of linked list <= 100",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a linked list to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, head: ListNode, target: int) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"head\":{\"val\":1,\"next\":{\"val\":2,\"next\":null}},\"target\":1}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"head\":{\"val\":1,\"next\":{\"val\":2,\"next\":{\"val\":3,\"next\":null}}},\"target\":4}",
+      "expectedStdout": "0"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"head\":{\"val\":-1,\"next\":null},\"target\":-1}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"head\":{\"val\":0,\"next\":null},\"target\":1}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"head\":{\"val\":1,\"next\":{\"val\":1,\"next\":{\"val\":1,\"next\":null}}},\"target\":1}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"head\":{\"val\":1,\"next\":{\"val\":2,\"next\":{\"val\":3,\"next\":null}}},\"target\":2}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"head\":{\"val\":-100,\"next\":{\"val\":100,\"next\":null}},\"target\":-100}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"head\":{\"val\":50,\"next\":{\"val\":50,\"next\":{\"val\":50,\"next\":null}}},\"target\":0}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"head\":{\"val\":1,\"next\":{\"val\":-1,\"next\":{\"val\":0,\"next\":null}}},\"target\":0}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"head\":{\"val\":100,\"next\":{\"val\":-100,\"next\":{\"val\":50,\"next\":null}}},\"target\":50}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"head\":{\"val\":0,\"next\":{\"val\":-50,\"next\":{\"val\":50,\"next\":null}}},\"target\":-50}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"head\":{\"val\":-1,\"next\":{\"val\":-2,\"next\":{\"val\":-3,\"next\":null}}},\"target\":-2}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"head\":{\"val\":0,\"next\":{\"val\":0,\"next\":{\"val\":0,\"next\":null}}},\"target\":-1}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"head\":{\"val\":10,\"next\":{\"val\":20,\"next\":{\"val\":30,\"next\":null}}},\"target\":20}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"head\":{\"val\":-10,\"next\":{\"val\":-20,\"next\":{\"val\":-30,\"next\":null}}},\"target\":-30}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"head\":{\"val\":5,\"next\":{\"val\":5,\"next\":{\"val\":5,\"next\":{\"val\":5,\"next\":null}}}},\"target\":5}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 16,
+      "stdin": "{\"head\":{\"val\":4,\"next\":{\"val\":5,\"next\":{\"val\":6,\"next\":null}}},\"target\":5}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"head\":{\"val\":7,\"next\":{\"val\":8,\"next\":{\"val\":9,\"next\":null}}},\"target\":10}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 18,
+      "stdin": "{\"head\":{\"val\":15,\"next\":{\"val\":25,\"next\":{\"val\":35,\"next\":null}}},\"target\":20}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 19,
+      "stdin": "{\"head\":{\"val\":-15,\"next\":{\"val\":-25,\"next\":{\"val\":-35,\"next\":null}}},\"target\":-15}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 20,
+      "stdin": "{\"head\":{\"val\":0,\"next\":{\"val\":0,\"next\":{\"val\":0,\"next\":{\"val\":0,\"next\":null}}}},\"target\":0}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"head\":{\"val\":100,\"next\":{\"val\":100,\"next\":{\"val\":100,\"next\":null}}},\"target\":100}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 22,
+      "stdin": "{\"head\":{\"val\":-1,\"next\":{\"val\":1,\"next\":{\"val\":-1,\"next\":null}}},\"target\":-1}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 23,
+      "stdin": "{\"head\":{\"val\":50,\"next\":{\"val\":-50,\"next\":{\"val\":0,\"next\":null}}},\"target\":0}",
+      "expectedStdout": "0"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

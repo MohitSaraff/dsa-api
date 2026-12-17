@@ -1,0 +1,43 @@
+{
+  "id": 0,
+  "slug": "word-frequency",
+  "title": "Word Frequency",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Shell"
+  ],
+  "statementMd": "Write a bash script to calculate the frequency of each word in a text file `words.txt`.\n\nFor simplicity sake, you may assume:\n\n- `words.txt` contains only lowercase characters and space `' '` characters.\n\n- Each word must consist of lowercase characters only.\n\n- Words are separated by one or more whitespace characters.\n\n**Example:**\n\nAssume that `words.txt` has the following content:\n\n```\n\nthe day is sunny the the\nthe sunny is is\n\n```\n\nYour script should output the following, sorted by descending frequency:\n\n```\n\nthe 4\nis 3\nsunny 2\nday 1\n\n```\n\n**Note:**\n\n- Don't worry about handling ties, it is guaranteed that each word's frequency count is unique.\n\n- Could you write it in one-line using Unix pipes?",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "top-k-frequent-elements"
+  ],
+  "hasPythonJudge": false
+}

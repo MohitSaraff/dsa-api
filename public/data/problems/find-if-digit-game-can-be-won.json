@@ -1,0 +1,45 @@
+{
+  "id": 0,
+  "slug": "find-if-digit-game-can-be-won",
+  "title": "Find if Digit Game Can Be Won",
+  "difficulty": "Easy",
+  "pattern": "math-geometry",
+  "topics": [
+    "Array",
+    "Math"
+  ],
+  "statementMd": "You are given an array of **positive** integers `nums`.\n\nAlice and Bob are playing a game. In the game, Alice can choose **either** all single-digit numbers or all double-digit numbers from `nums`, and the rest of the numbers are given to Bob. Alice wins if the sum of her numbers is **strictly greater** than the sum of Bob's numbers.\n\nReturn `true` if Alice can win this game, otherwise, return `false`.\n\n \n\n**Example 1:**\n\n**Input:** nums = [1,2,3,4,10]\n\n**Output:** false\n\n**Explanation:**\n\nAlice cannot win by choosing either single-digit or double-digit numbers.\n\n**Example 2:**\n\n**Input:** nums = [1,2,3,4,5,14]\n\n**Output:** true\n\n**Explanation:**\n\nAlice can win by choosing single-digit numbers which have a sum equal to 15.\n\n**Example 3:**\n\n**Input:** nums = [5,5,5,25]\n\n**Output:** true\n\n**Explanation:**\n\nAlice can win by choosing double-digit numbers which have a sum equal to 25.\n\n \n\n**Constraints:**\n\n- `1 <= nums.length <= 100`\n\n- `1 <= nums[i] <= 99`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Alice wins if the sum of all single-digit numbers and the sum of all double-digit numbers are different."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a math geometry to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "find-numbers-with-even-number-of-digits",
+    "count-integers-with-even-digit-sum"
+  ],
+  "hasPythonJudge": false
+}

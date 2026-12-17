@@ -1,0 +1,47 @@
+{
+  "id": 0,
+  "slug": "find-smallest-common-element-in-all-rows",
+  "title": "Find Smallest Common Element in All Rows",
+  "difficulty": "Medium",
+  "pattern": "binary-search",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "Binary Search",
+    "Matrix",
+    "Counting"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Notice that each row has no duplicates."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Is counting the frequency of elements enough to find the answer?"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Use a data structure to count the frequency of elements."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "intersection-of-multiple-arrays"
+  ],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,69 @@
+{
+  "id": 266,
+  "slug": "stream-median-check",
+  "title": "Stream Median Check",
+  "difficulty": "Medium",
+  "pattern": "heap-priority-queue",
+  "topics": [
+    "dataset",
+    "heap"
+  ],
+  "statementMd": "Given a stream of integers arriving one by one, determine if at any point the median of the numbers received so far is equal to a given target median value. Return 1 if the median is equal to the target at any point, otherwise return 0 after processing the entire stream.",
+  "constraintsMd": "- -10^9 ≤ target_median ≤ 10^9\n- -10^9 ≤ stream[i] ≤ 10^9\n- 1 ≤ stream.length ≤ 10^5",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a heap priority queue to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, stream: list, target_median: int) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"stream\":[1,2,3,4,5],\"target_median\":3}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"stream\":[5,2,8,1,9],\"target_median\":5}",
+      "expectedStdout": "1"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"stream\":[5,2,8,1,9],\"target_median\":7}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"stream\":[4,4,4,4,4],\"target_median\":4}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"stream\":[1,5,2,4,3],\"target_median\":3}",
+      "expectedStdout": "1"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

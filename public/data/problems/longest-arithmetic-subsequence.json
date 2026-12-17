@@ -1,0 +1,98 @@
+{
+  "id": 789,
+  "slug": "longest-arithmetic-subsequence",
+  "title": "Longest Arithmetic Subsequence",
+  "difficulty": "Medium",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "Binary Search",
+    "Dynamic Programming"
+  ],
+  "statementMd": "Given an array `nums` of integers, return *the length of the longest arithmetic subsequence in* `nums`.\n\n**Note** that:\n\n- A **subsequence** is an array that can be derived from another array by deleting some or no elements without changing the order of the remaining elements.\n\n- A sequence `seq` is arithmetic if `seq[i + 1] - seq[i]` are all the same value (for `0 <= i < seq.length - 1`).\n\n \n\n**Example 1:**\n\n```\n\n**Input:** nums = [3,6,9,12]\n**Output:** 4\n**Explanation: ** The whole array is an arithmetic sequence with steps of length = 3.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** nums = [9,4,7,2,10]\n**Output:** 3\n**Explanation: ** The longest arithmetic subsequence is [4,7,10].\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** nums = [20,1,15,3,10,5,8]\n**Output:** 4\n**Explanation: ** The longest arithmetic subsequence is [20,15,10,5].\n\n```\n\n \n\n**Constraints:**\n\n- `2 <= nums.length <= 1000`\n\n- `0 <= nums[i] <= 500`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a dynamic programming to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n  def longestArithSeqLength(self, nums: List[int]) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"arr\":[],\"op\":\"push\",\"val\":1}",
+      "expectedStdout": "[1]"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"arr\":[1],\"op\":\"push\",\"val\":2}",
+      "expectedStdout": "[1, 2]"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"arr\":[1,2],\"op\":\"pop\",\"val\":null}",
+      "expectedStdout": "[1, 2]"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"arr\":[1,2],\"op\":\"peek\",\"val\":null}",
+      "expectedStdout": "[1, 2]"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"arr\":[],\"op\":\"pop\",\"val\":null}",
+      "expectedStdout": "[]"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def longestArithSeqLength(self, nums: List[int]) -> int:\n    n = len(nums)\n    ans = 0\n    # dp[i][k] := length of the longest arithmetic subseq ofnums\n    # nums[0..i] with k = diff + 500\n    dp = [[0] * 1001 for _ in range(n)]\n\n    for i in range(n):\n      for j in range(i):\n        k = nums[i] - nums[j] + 500\n        dp[i][k] = max(2, dp[j][k] + 1)\n        ans = max(ans, dp[i][k])\n\n    return ans",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int longestArithSeqLength(int[] nums) {\n    final int n = nums.length;\n    int ans = 0;\n    // dp[i][k] := length of the longest arithmetic subseq ofnums\n    // nums[0..i] with k = diff + 500\n    int[][] dp = new int[n][1001];\n\n    for (int i = 0; i < n; ++i)\n      for (int j = 0; j < i; ++j) {\n        final int k = nums[i] - nums[j] + 500;\n        dp[i][k] = Math.max(2, dp[j][k] + 1);\n        ans = Math.max(ans, dp[i][k]);\n      }\n\n    return ans;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int longestArithSeqLength(vector<int>& nums) {\n    const int n = nums.size();\n    int ans = 0;\n    // dp[i][k] := length of the longest arithmetic subseq ofnums\n    // nums[0..i] with k = diff + 500\n    vector<vector<int>> dp(n, vector<int>(1001));\n\n    for (int i = 0; i < n; ++i)\n      for (int j = 0; j < i; ++j) {\n        const int k = nums[i] - nums[j] + 500;\n        dp[i][k] = max(2, dp[j][k] + 1);\n        ans = max(ans, dp[i][k]);\n      }\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "destroy-sequential-targets"
+  ],
+  "hasPythonJudge": false
+}

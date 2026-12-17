@@ -1,0 +1,73 @@
+{
+  "id": 0,
+  "slug": "implement-magic-dictionary",
+  "title": "Implement Magic Dictionary",
+  "difficulty": "Medium",
+  "pattern": "tries",
+  "topics": [
+    "Hash Table",
+    "String",
+    "Depth-First Search",
+    "Design",
+    "Trie"
+  ],
+  "statementMd": "Design a data structure that is initialized with a list of **different** words. Provided a string, you should determine if you can change exactly one character in this string to match any word in the data structure.\n\nImplement the `MagicDictionary` class:\n\n- `MagicDictionary()` Initializes the object.\n\n- `void buildDict(String[] dictionary)` Sets the data structure with an array of distinct strings `dictionary`.\n\n- `bool search(String searchWord)` Returns `true` if you can change **exactly one character** in `searchWord` to match any string in the data structure, otherwise returns `false`.\n\n \n\n**Example 1:**\n\n```\n\n**Input**\n[\"MagicDictionary\", \"buildDict\", \"search\", \"search\", \"search\", \"search\"]\n[[], [[\"hello\", \"leetcode\"]], [\"hello\"], [\"hhllo\"], [\"hell\"], [\"leetcoded\"]]\n**Output**\n[null, null, false, true, false, false]\n\n**Explanation**\nMagicDictionary magicDictionary = new MagicDictionary();\nmagicDictionary.buildDict([\"hello\", \"leetcode\"]);\nmagicDictionary.search(\"hello\"); // return False\nmagicDictionary.search(\"hhllo\"); // We can change the second 'h' to 'e' to match \"hello\" so we return True\nmagicDictionary.search(\"hell\"); // return False\nmagicDictionary.search(\"leetcoded\"); // return False\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= dictionary.length <= 100`\n\n- `1 <= dictionary[i].length <= 100`\n\n- `dictionary[i]` consists of only lower-case English letters.\n\n- All the strings in `dictionary` are **distinct**.\n\n- `1 <= searchWord.length <= 100`\n\n- `searchWord` consists of only lower-case English letters.\n\n- `buildDict` will be called only once before `search`.\n\n- At most `100` calls will be made to `search`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a tries to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass MagicDictionary:\n  def __init__(self):\n    self.dict = {}\n\n  def buildDict(self, dictionary: List[str]) -> None:\n    for word in dictionary:\n      for i, c in enumerate(word):\n        replaced = self._getReplaced(word, i)\n        self.dict[replaced] = '*' if replaced in self.dict else c\n\n  def search(self, searchWord: str) -> bool:\n    for i, c in enumerate(searchWord):\n      replaced = self._getReplaced(searchWord, i)\n      if self.dict.get(replaced, c) != c:\n        return True\n    return False\n\n  def _getReplaced(self, s: str, i: int) -> str:\n    return s[:i] + '*' + s[i + 1:]",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class MagicDictionary {\n  public void buildDict(String[] dictionary) {\n    for (final String word : dictionary)\n      for (int i = 0; i < word.length(); ++i) {\n        final String replaced = getReplaced(word, i);\n        dict.put(replaced, dict.containsKey(replaced) ? '*' : word.charAt(i));\n      }\n  }\n\n  public boolean search(String searchWord) {\n    for (int i = 0; i < searchWord.length(); ++i) {\n      final String replaced = getReplaced(searchWord, i);\n      if (dict.getOrDefault(replaced, searchWord.charAt(i)) != searchWord.charAt(i))\n        return true;\n    }\n    return false;\n  }\n\n  private Map<String, Character> dict = new HashMap<>();\n\n  private String getReplaced(final String s, int i) {\n    return s.substring(0, i) + '*' + s.substring(i + 1);\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class MagicDictionary {\n public:\n  void buildDict(vector<string> dictionary) {\n    for (const string& word : dictionary)\n      for (int i = 0; i < word.length(); ++i) {\n        const string replaced = getReplaced(word, i);\n        dict[replaced] = dict.count(replaced) ? '*' : word[i];\n      }\n  }\n\n  bool search(string searchWord) {\n    for (int i = 0; i < searchWord.length(); ++i) {\n      const string replaced = getReplaced(searchWord, i);\n      if (dict.count(replaced) && dict[replaced] != searchWord[i])\n        return true;\n    }\n    return false;\n  }\n\n private:\n  unordered_map<string, char> dict;\n\n  string getReplaced(const string& s, int i) {\n    return s.substr(0, i) + '*' + s.substr(i + 1);\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "implement-trie-prefix-tree",
+    "longest-word-in-dictionary"
+  ],
+  "hasPythonJudge": false
+}

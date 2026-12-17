@@ -1,0 +1,89 @@
+{
+  "id": 0,
+  "slug": "two-sum",
+  "title": "Two Sum",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Hash Table"
+  ],
+  "statementMd": "Given an array of integers `nums` and an integer `target`, return *indices of the two numbers such that they add up to `target`*.\n\nYou may assume that each input would have ***exactly* one solution**, and you may not use the *same* element twice.\n\nYou can return the answer in any order.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** nums = [2,7,11,15], target = 9\n**Output:** [0,1]\n**Explanation:** Because nums[0] + nums[1] == 9, we return [0, 1].\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** nums = [3,2,4], target = 6\n**Output:** [1,2]\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** nums = [3,3], target = 6\n**Output:** [0,1]\n\n```\n\n \n\n**Constraints:**\n\n- `2 <= nums.length <= 104`\n\n- `-109 <= nums[i] <= 109`\n\n- `-109 <= target <= 109`\n\n- **Only one valid answer exists.**\n\n \n\n**Follow-up: **Can you come up with an algorithm that is less than `O(n2)` time complexity?",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "A really brute force way would be to search for all possible pairs of numbers but that would be too slow. Again, it's best to try out brute force solutions for just for completeness. It is from these brute force solutions that you can come up with optimizations."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "So, if we fix one of the numbers, say `x`, we have to scan the entire array to find the next number `y` which is `value - x` where value is the input parameter. Can we change our array somehow so that this search becomes faster?"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "The second train of thought is, without changing the array, can we use additional space somehow? Like maybe a hash map to speed up the search?"
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def twoSum(self, nums: List[int], target: int) -> List[int]:\n    numToIndex = {}\n\n    for i, num in enumerate(nums):\n      if target - num in numToIndex:\n        return numToIndex[target - num], i\n      numToIndex[num] = i",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int[] twoSum(int[] nums, int target) {\n    Map<Integer, Integer> numToIndex = new HashMap<>();\n\n    for (int i = 0; i < nums.length; ++i) {\n      if (numToIndex.containsKey(target - nums[i]))\n        return new int[] {numToIndex.get(target - nums[i]), i};\n      numToIndex.put(nums[i], i);\n    }\n\n    throw new IllegalArgumentException();\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  vector<int> twoSum(vector<int>& nums, int target) {\n    unordered_map<int, int> numToIndex;\n\n    for (int i = 0; i < nums.size(); ++i) {\n      if (numToIndex.count(target - nums[i]))\n        return {numToIndex[target - nums[i]], i};\n      numToIndex[nums[i]] = i;\n    }\n\n    throw;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "3sum",
+    "4sum",
+    "two-sum-ii-input-array-is-sorted",
+    "two-sum-iii-data-structure-design",
+    "subarray-sum-equals-k",
+    "two-sum-iv-input-is-a-bst",
+    "two-sum-less-than-k",
+    "max-number-of-k-sum-pairs",
+    "count-good-meals",
+    "count-number-of-pairs-with-absolute-difference-k",
+    "number-of-pairs-of-strings-with-concatenation-equal-to-target",
+    "find-all-k-distant-indices-in-an-array",
+    "first-letter-to-appear-twice",
+    "number-of-excellent-pairs",
+    "number-of-arithmetic-triplets",
+    "node-with-highest-edge-score",
+    "check-distances-between-same-letters",
+    "find-subarrays-with-equal-sum",
+    "largest-positive-integer-that-exists-with-its-negative",
+    "number-of-distinct-averages",
+    "count-pairs-whose-sum-is-less-than-target"
+  ],
+  "hasPythonJudge": false
+}

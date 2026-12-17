@@ -1,0 +1,72 @@
+{
+  "id": 0,
+  "slug": "longest-uncommon-subsequence-ii",
+  "title": "Longest Uncommon Subsequence II",
+  "difficulty": "Medium",
+  "pattern": "two-pointers",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "Two Pointers",
+    "String",
+    "Sorting"
+  ],
+  "statementMd": "Given an array of strings `strs`, return *the length of the **longest uncommon subsequence** between them*. If the longest uncommon subsequence does not exist, return `-1`.\n\nAn **uncommon subsequence** between an array of strings is a string that is a **subsequence of one string but not the others**.\n\nA **subsequence** of a string `s` is a string that can be obtained after deleting any number of characters from `s`.\n\n- For example, `\"abc\"` is a subsequence of `\"aebdc\"` because you can delete the underlined characters in `\"aebdc\"` to get `\"abc\"`. Other subsequences of `\"aebdc\"` include `\"aebdc\"`, `\"aeb\"`, and `\"\"` (empty string).\n\n \n\n**Example 1:**\n\n```\n**Input:** strs = [\"aba\",\"cdc\",\"eae\"]\n**Output:** 3\n\n```\n**Example 2:**\n\n```\n**Input:** strs = [\"aaa\",\"aaa\",\"aa\"]\n**Output:** -1\n\n```\n\n \n\n**Constraints:**\n\n- `2 <= strs.length <= 50`\n\n- `1 <= strs[i].length <= 10`\n\n- `strs[i]` consists of lowercase English letters.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a two pointers to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def findLUSlength(self, strs: List[str]) -> int:\n    def isSubsequence(a: str, b: str) -> bool:\n      i = 0\n      j = 0\n\n      while i < len(a) and j < len(b):\n        if a[i] == b[j]:\n          i += 1\n        j += 1\n\n      return i == len(a)\n\n    seen = set()\n    duplicates = set()\n\n    for s in strs:\n      if s in seen:\n        duplicates.add(s)\n      seen.add(s)\n\n    strs.sort(key=lambda s: -len(s))\n\n    for i in range(len(strs)):\n      if strs[i] in duplicates:\n        continue\n      isASubsequence = False\n      for j in range(i):\n        isASubsequence |= isSubsequence(strs[i], strs[j])\n      if not isASubsequence:\n        return len(strs[i])\n\n    return -1",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int findLUSlength(String[] strs) {\n    Set<String> seen = new HashSet<>();\n    Set<String> duplicates = new HashSet<>();\n\n    for (final String str : strs)\n      if (seen.contains(str))\n        duplicates.add(str);\n      else\n        seen.add(str);\n\n    Arrays.sort(strs, (a, b) -> b.length() - a.length());\n\n    for (int i = 0; i < strs.length; ++i) {\n      if (duplicates.contains(strs[i]))\n        continue;\n      boolean isASubsequence = false;\n      for (int j = 0; j < i; ++j)\n        isASubsequence |= isSubsequence(strs[i], strs[j]);\n      if (!isASubsequence)\n        return strs[i].length();\n    }\n\n    return -1;\n  }\n\n  // Returns true if a is a subsequence of b\n  private boolean isSubsequence(final String a, final String b) {\n    int i = 0;\n    for (final char c : b.toCharArray())\n      if (i < a.length() && c == a.charAt(i))\n        ++i;\n    return i == a.length();\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int findLUSlength(vector<string>& strs) {\n    unordered_set<string> seen;\n    unordered_set<string> duplicates;\n\n    for (const string& str : strs)\n      if (seen.count(str))\n        duplicates.insert(str);\n      else\n        seen.insert(str);\n\n    sort(begin(strs), end(strs),\n         [](const auto& a, const auto& b) { return a.length() > b.length(); });\n\n    for (int i = 0; i < strs.size(); ++i) {\n      if (duplicates.count(strs[i]))\n        continue;\n      bool isASubsequence = false;\n      for (int j = 0; j < i; ++j)\n        isASubsequence |= isSubsequence(strs[i], strs[j]);\n      if (!isASubsequence)\n        return strs[i].length();\n    }\n\n    return -1;\n  }\n\n private:\n  // Returns true if a is a subsequence of b\n  bool isSubsequence(const string& a, const string& b) {\n    int i = 0;\n    for (const char c : b)\n      if (i < a.length() && c == a[i])\n        ++i;\n    return i == a.length();\n  };\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "longest-uncommon-subsequence-i"
+  ],
+  "hasPythonJudge": false
+}

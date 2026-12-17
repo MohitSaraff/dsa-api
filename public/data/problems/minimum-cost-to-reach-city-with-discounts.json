@@ -1,0 +1,48 @@
+{
+  "id": 0,
+  "slug": "minimum-cost-to-reach-city-with-discounts",
+  "title": "Minimum Cost to Reach City With Discounts",
+  "difficulty": "Medium",
+  "pattern": "heap-priority-queue",
+  "topics": [
+    "Graph",
+    "Heap (Priority Queue)",
+    "Shortest Path"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Try to construct a graph out of highways. What type of graph is this?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "We essentially need to find the minimum distance to get from node 0 to node n - 1 in an undirected weighted graph. What algorithm should we use to do this?"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Use Dijkstra's algorithm to find the minimum weight path. Keep track of the minimum distance to each vertex with d discounts left"
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "cheapest-flights-within-k-stops",
+    "connecting-cities-with-minimum-cost",
+    "maximum-cost-of-trip-with-k-highways",
+    "minimum-cost-to-reach-destination-in-time"
+  ],
+  "hasPythonJudge": false
+}

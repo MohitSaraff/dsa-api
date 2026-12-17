@@ -1,0 +1,68 @@
+{
+  "id": 0,
+  "slug": "leaf-similar-trees",
+  "title": "Leaf-Similar Trees",
+  "difficulty": "Easy",
+  "pattern": "trees",
+  "topics": [
+    "Tree",
+    "Depth-First Search",
+    "Binary Tree"
+  ],
+  "statementMd": "Consider all the leaves of a binary tree, from left to right order, the values of those leaves form a **leaf value sequence***.*\n\nFor example, in the given tree above, the leaf value sequence is `(6, 7, 4, 9, 8)`.\n\nTwo binary trees are considered *leaf-similar* if their leaf value sequence is the same.\n\nReturn `true` if and only if the two given trees with head nodes `root1` and `root2` are leaf-similar.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** root1 = [3,5,1,6,2,9,8,null,null,7,4], root2 = [3,5,1,6,7,4,2,null,null,null,null,null,null,9,8]\n**Output:** true\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** root1 = [1,2,3], root2 = [1,3,2]\n**Output:** false\n\n```\n\n \n\n**Constraints:**\n\n- The number of nodes in each tree will be in the range `[1, 200]`.\n\n- Both of the given trees will have values in the range `[0, 200]`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a trees to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def leafSimilar(self, root1: Optional[TreeNode], root2: Optional[TreeNode]) -> bool:\n    def dfs(root: Optional[TreeNode]) -> None:\n      if not root:\n        return\n      if not root.left and not root.right:\n        yield root.val\n        return\n\n      yield from dfs(root.left)\n      yield from dfs(root.right)\n\n    return list(dfs(root1)) == list(dfs(root2))",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public boolean leafSimilar(TreeNode root1, TreeNode root2) {\n    List<Integer> leaves1 = new ArrayList<>();\n    List<Integer> leaves2 = new ArrayList<>();\n    dfs(root1, leaves1);\n    dfs(root2, leaves2);\n    return leaves1.equals(leaves2);\n  }\n\n  public void dfs(TreeNode node, List<Integer> leaves) {\n    if (node == null)\n      return;\n    if (node.left == null && node.right == null) {\n      leaves.add(node.val);\n      return;\n    }\n\n    dfs(node.left, leaves);\n    dfs(node.right, leaves);\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  bool leafSimilar(TreeNode* root1, TreeNode* root2) {\n    vector<int> leaves1;\n    vector<int> leaves2;\n    dfs(root1, leaves1);\n    dfs(root2, leaves2);\n    return leaves1 == leaves2;\n  }\n\n  void dfs(TreeNode* root, vector<int>& leaves) {\n    if (root == nullptr)\n      return;\n    if (root->left == nullptr && root->right == nullptr) {\n      leaves.push_back(root->val);\n      return;\n    }\n\n    dfs(root->left, leaves);\n    dfs(root->right, leaves);\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

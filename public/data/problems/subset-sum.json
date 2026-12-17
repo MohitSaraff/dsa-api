@@ -1,0 +1,69 @@
+{
+  "id": 113,
+  "slug": "subset-sum",
+  "title": "Subset Sum",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "arrays",
+    "dataset"
+  ],
+  "statementMd": "Given a set of non-negative integers, and a value sum, determine if there is a subset of the given set with sum equal to given sum. Return 1 if such a subset exists, otherwise return 0.",
+  "constraintsMd": "- 0 ≤ sum ≤ 100\n- 0 ≤ set[i] ≤ 100\n- 1 ≤ set.length ≤ 10",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, set: list, sum: int) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"set\":[3,34,4,12,5,2],\"sum\":9}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"set\":[3,34,4,12,5,2],\"sum\":30}",
+      "expectedStdout": "0"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"set\":[1,2,3,4,5],\"sum\":10}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"set\":[1,2,3,4,5],\"sum\":100}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"set\":[2,4,6,8],\"sum\":6}",
+      "expectedStdout": "1"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

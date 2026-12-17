@@ -1,0 +1,69 @@
+{
+  "id": 294,
+  "slug": "range-minimum-query-with-updates-and-range-gcd-query",
+  "title": "Range Minimum Query with Updates and Range GCD Query",
+  "difficulty": "Hard",
+  "pattern": "math-geometry",
+  "topics": [
+    "dataset",
+    "math"
+  ],
+  "statementMd": "You are given an array of positive integers. You need to implement a data structure that supports the following operations efficiently:\n\n1. **Update(i, val)**: Update the value at index `i` to `val`.\n2. **RangeMinimumQuery(l, r)**: Find the minimum value in the range `[l, r]` (inclusive).\n3. **RangeGCDQuery(l, r)**: Find the greatest common divisor (GCD) of all numbers in the range `[l, r]` (inclusive).\n\nReturn 1 if all queries are answered correctly, otherwise return 0. Assume that a query is answered correctly if and only if the returned value matches the expected value.",
+  "constraintsMd": "- 0 ≤ l ≤ r < initial_array.length for RangeMinimumQuery and RangeGCDQuery operations\n- 1 ≤ val ≤ 10^9 for Update operations\n- 0 ≤ i < initial_array.length for Update operations\n- 1 ≤ number of operations ≤ 10^4\n- 1 ≤ initial_array[i] ≤ 10^9\n- 1 ≤ initial_array.length ≤ 10^5",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a math geometry to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, operations: list, initial_array: list) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"operations\":[{\"l\":0,\"r\":4,\"type\":\"RangeMinimumQuery\",\"expected\":2},{\"l\":0,\"r\":4,\"type\":\"RangeGCDQuery\",\"expected\":2},{\"i\":1,\"val\":5,\"type\":\"Update\"},{\"l\":0,\"r\":4,\"type\":\"RangeMinimumQuery\",\"expected\":2},{\"l\":0,\"r\":4,\"type\":\"RangeGCDQuery\",\"expected\":1}],\"initial_array\":[2,4,6,8,10]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"operations\":[{\"l\":1,\"r\":3,\"type\":\"RangeMinimumQuery\",\"expected\":10},{\"l\":0,\"r\":2,\"type\":\"RangeGCDQuery\",\"expected\":5},{\"i\":2,\"val\":7,\"type\":\"Update\"},{\"l\":0,\"r\":4,\"type\":\"RangeMinimumQuery\",\"expected\":5},{\"l\":2,\"r\":4,\"type\":\"RangeGCDQuery\",\"expected\":1}],\"initial_array\":[5,10,15,20,25]}",
+      "expectedStdout": "1"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"operations\":[{\"l\":0,\"r\":4,\"type\":\"RangeMinimumQuery\",\"expected\":12},{\"l\":0,\"r\":4,\"type\":\"RangeGCDQuery\",\"expected\":6},{\"i\":3,\"val\":1,\"type\":\"Update\"},{\"l\":0,\"r\":4,\"type\":\"RangeMinimumQuery\",\"expected\":1},{\"l\":0,\"r\":4,\"type\":\"RangeGCDQuery\",\"expected\":1}],\"initial_array\":[12,18,24,30,36]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"operations\":[{\"l\":0,\"r\":4,\"type\":\"RangeMinimumQuery\",\"expected\":7},{\"l\":0,\"r\":4,\"type\":\"RangeGCDQuery\",\"expected\":7},{\"i\":0,\"val\":11,\"type\":\"Update\"},{\"l\":0,\"r\":4,\"type\":\"RangeMinimumQuery\",\"expected\":11},{\"l\":0,\"r\":4,\"type\":\"RangeGCDQuery\",\"expected\":1}],\"initial_array\":[7,14,21,28,35]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"operations\":[{\"l\":1,\"r\":3,\"type\":\"RangeMinimumQuery\",\"expected\":6},{\"l\":0,\"r\":2,\"type\":\"RangeGCDQuery\",\"expected\":3},{\"i\":2,\"val\":5,\"type\":\"Update\"},{\"l\":0,\"r\":4,\"type\":\"RangeMinimumQuery\",\"expected\":3},{\"l\":2,\"r\":4,\"type\":\"RangeGCDQuery\",\"expected\":1}],\"initial_array\":[3,6,9,12,15]}",
+      "expectedStdout": "1"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

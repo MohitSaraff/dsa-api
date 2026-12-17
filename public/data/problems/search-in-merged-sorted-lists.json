@@ -1,0 +1,194 @@
+{
+  "id": 142,
+  "slug": "search-in-merged-sorted-lists",
+  "title": "Search in Merged Sorted Lists",
+  "difficulty": "Medium",
+  "pattern": "binary-search",
+  "topics": [
+    "binary search",
+    "dataset"
+  ],
+  "statementMd": "Given k sorted lists of integers, determine if a given integer 'target' exists in the merged sorted list formed by these k lists. Return 1 if it exists, otherwise return 0.",
+  "constraintsMd": "- The sum of the lengths of all lists will not exceed 500.\n- -1000 ≤ target ≤ 1000\n- 1 ≤ lists[i][j] ≤ 1000\n- 1 ≤ lists[i].length ≤ 100\n- 1 ≤ k ≤ 10",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a binary search to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, lists: list, target: int) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"lists\":[[1],[2],[3]],\"target\":2}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"lists\":[[1,3,5],[2,4,6],[7,8,9]],\"target\":5}",
+      "expectedStdout": "1"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"lists\":[[1000],[1000],[1000]],\"target\":1000}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"lists\":[[-1000],[-999],[-998]],\"target\":-999}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"lists\":[[1,1,1],[1,1,1],[1,1,1]],\"target\":1}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"lists\":[[1,2,3],[4,5,6],[7,8,9]],\"target\":10}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"lists\":[[5,10,15],[20,25,30],[35,40,45]],\"target\":25}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"lists\":[[-5,-4,-3],[-2,-1,0],[1,2,3]],\"target\":0}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"lists\":[[1,3,5],[2,4,6],[7,8,9]],\"target\":8}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"lists\":[[-10,-8,-6],[-5,-3,-1],[0,2,4]],\"target\":-9}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"lists\":[[100,200,300],[400,500,600],[700,800,900]],\"target\":550}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"lists\":[[1,1,1],[2,2,2],[3,3,3]],\"target\":2}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"lists\":[[-1000,-500],[0,500],[1000,1500]],\"target\":1500}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"lists\":[[10,20,30],[40,50,60],[70,80,90]],\"target\":55}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"lists\":[[5,10,15],[20,25,30],[35,40,45]],\"target\":-1}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"lists\":[[-5,0,5],[-10,-5,0],[5,10,15]],\"target\":10}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 16,
+      "stdin": "{\"lists\":[[1,2,3],[4,5,6],[7,8,9]],\"target\":9}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"lists\":[[100,200],[300,400],[500,600]],\"target\":300}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 18,
+      "stdin": "{\"lists\":[[-1,-2,-3],[-4,-5,-6],[-7,-8,-9]],\"target\":-5}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 19,
+      "stdin": "{\"lists\":[[10,20,30,40,50],[60,70,80,90,100]],\"target\":50}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 20,
+      "stdin": "{\"lists\":[[1,1,1,1,1],[2,2,2,2,2],[3,3,3,3,3]],\"target\":4}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"lists\":[[-10,-9,-8],[-7,-6,-5],[-4,-3,-2]],\"target\":-6}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 22,
+      "stdin": "{\"lists\":[[1,3,5,7,9],[2,4,6,8,10]],\"target\":6}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 23,
+      "stdin": "{\"lists\":[[1000,900,800],[700,600,500],[400,300,200]],\"target\":250}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 24,
+      "stdin": "{\"lists\":[[1,2,3],[4,5,6],[7,8,9]],\"target\":11}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 25,
+      "stdin": "{\"lists\":[[-1000,-999],[-998,-997],[-996,-995]],\"target\":-1000}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 26,
+      "stdin": "{\"lists\":[[1],[1],[1],[1],[1],[1],[1],[1],[1],[1]],\"target\":1}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 27,
+      "stdin": "{\"lists\":[[100],[200],[300],[400],[500],[600],[700],[800],[900],[1000]],\"target\":550}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 28,
+      "stdin": "{\"lists\":[[-5,0,5],[-10,-5,0],[5,10,15]],\"target\":15}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 29,
+      "stdin": "{\"lists\":[[1,3,5],[2,4,6],[7,8,9]],\"target\":10}",
+      "expectedStdout": "0"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,46 @@
+{
+  "id": 981,
+  "slug": "make-array-non-decreasing-or-non-increasing",
+  "title": "Make Array Non-decreasing or Non-increasing",
+  "difficulty": "Hard",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Dynamic Programming",
+    "Greedy"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "To find the minimum cost to make nums non-decreasing, use a max heap that contains all of the elements that you have seen so far."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "If the largest number in the heap is greater than the current number, calculate the cost to make the two numbers equal. Then, in the heap, replace the largest number with the current number."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Now that we have found the minimum cost to make nums non-decreasing, we can set every nums[i] to -nums[i] and do the same process to find the minimum cost to make nums non-increasing."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "non-decreasing-array",
+    "make-array-strictly-increasing",
+    "minimum-operations-to-make-the-array-increasing"
+  ],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,43 @@
+{
+  "id": 0,
+  "slug": "maximum-price-to-fill-a-bag",
+  "title": "Maximum Price to Fill a Bag",
+  "difficulty": "Medium",
+  "pattern": "greedy",
+  "topics": [
+    "Array",
+    "Greedy",
+    "Sorting"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "If the total weight of the items is less than the capacity, then it is impossible to fill a bag."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "The intended solution greedily chooses items to fill a bag."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Sort items in decreasing order of price/weight and greedily fill a bag. The main intuition behind the greedy strategy is that we try to take the highest possible price for 1 unit of weight."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

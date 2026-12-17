@@ -1,0 +1,47 @@
+{
+  "id": 1173,
+  "slug": "minimum-operations-to-make-character-frequencies-equal",
+  "title": "Minimum Operations to Make Character Frequencies Equal",
+  "difficulty": "Hard",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Hash Table",
+    "String",
+    "Dynamic Programming",
+    "Counting",
+    "Enumeration"
+  ],
+  "statementMd": "You are given a string `s`.\n\nA string `t` is called **good** if all characters of `t` occur the same number of times.\n\nYou can perform the following operations **any number of times**:\n\n- Delete a character from `s`.\n\n- Insert a character in `s`.\n\n- Change a character in `s` to its next letter in the alphabet.\n\n**Note** that you cannot change `'z'` to `'a'` using the third operation.\n\nReturn* *the **minimum** number of operations required to make `s` **good**.\n\n \n\n**Example 1:**\n\n**Input:** s = \"acab\"\n\n**Output:** 1\n\n**Explanation:**\n\nWe can make `s` good by deleting one occurrence of character `'a'`.\n\n**Example 2:**\n\n**Input:** s = \"wddw\"\n\n**Output:** 0\n\n**Explanation:**\n\nWe do not need to perform any operations since `s` is initially good.\n\n**Example 3:**\n\n**Input:** s = \"aaabc\"\n\n**Output:** 2\n\n**Explanation:**\n\nWe can make `s` good by applying these operations:\n\n- Change one occurrence of `'a'` to `'b'`\n\n- Insert one occurrence of `'c'` into `s`\n\n \n\n**Constraints:**\n\n- `3 <= s.length <= 2 * 104`\n\n- `s` contains only lowercase English letters.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "The order of the letters in the string is irrelevant."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Compute an occurrence array `occ` where `occ[x]` is the number of occurrences of the `x` character of the alphabet. How do the described operations change `occ`?"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "We have three types of operations: increase any `occ[x]` by 1, decrease any `occ[x]` by 1, or decrease any `occ[x]` by 1 and simultaneously increase `occ[x + 1]` by 1 at the same time. To make `s` good, we need to make `occ` good. `occ` is good if and only if every `occ[x]` equals either 0 or some constant `c`."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "minimum-number-of-steps-to-make-two-strings-anagram"
+  ],
+  "hasPythonJudge": false
+}

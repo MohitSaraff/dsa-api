@@ -1,0 +1,43 @@
+{
+  "id": 0,
+  "slug": "maximal-range-that-each-element-is-maximum-in-it",
+  "title": "Maximal Range That Each Element Is Maximum in It",
+  "difficulty": "Medium",
+  "pattern": "stack",
+  "topics": [
+    "Array",
+    "Stack",
+    "Monotonic Stack"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "For each index, we must find the nearest bigger element on both its left and right sides."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "First, find the nearest bigger element on the left side of each element. To do that, use a stack of pairs `(value, index)`."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Start iterating from the beginning of the array."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

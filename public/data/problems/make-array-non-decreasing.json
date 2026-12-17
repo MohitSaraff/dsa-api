@@ -1,0 +1,44 @@
+{
+  "id": 0,
+  "slug": "make-array-non-decreasing",
+  "title": "Make Array Non-decreasing",
+  "difficulty": "Medium",
+  "pattern": "stack",
+  "topics": [
+    "Array",
+    "Stack",
+    "Greedy",
+    "Monotonic Stack"
+  ],
+  "statementMd": "You are given an integer array `nums`. In one operation, you can select a subarray and replace it with a single element equal to its **maximum** value.\n\nReturn the **maximum possible size** of the array after performing zero or more operations such that the resulting array is **non-decreasing**.\n\n \n\n**Example 1:**\n\n**Input:** nums = [4,2,5,3,5]\n\n**Output:** 3\n\n**Explanation:**\n\nOne way to achieve the maximum size is:\n\n- Replace subarray `nums[1..2] = [2, 5]` with `5` &rarr; `[4, 5, 3, 5]`.\n\n- Replace subarray `nums[2..3] = [3, 5]` with `5` &rarr; `[4, 5, 5]`.\n\nThe final array `[4, 5, 5]` is non-decreasing with size 3.\n\n**Example 2:**\n\n**Input:** nums = [1,2,3]\n\n**Output:** 3\n\n**Explanation:**\n\nNo operation is needed as the array `[1,2,3]` is already non-decreasing.\n\n \n\n**Constraints:**\n\n- `1 <= nums.length <= 2 * 105`\n\n- `1 <= nums[i] <= 2 * 105`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Iterate backwards."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Can you remove the largest element in the array? Is that ever helpful?"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

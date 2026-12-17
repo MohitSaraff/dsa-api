@@ -1,0 +1,39 @@
+{
+  "id": 0,
+  "slug": "to-be-or-not-to-be",
+  "title": "To Be Or Not To Be",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [],
+  "statementMd": "Write a function `expect` that helps developers test their code. It should take in any value `val` and return an object with the following two functions.\n\n- `toBe(val)` accepts another value and returns `true` if the two values `===` each other. If they are not equal, it should throw an error `\"Not Equal\"`.\n\n- `notToBe(val)` accepts another value and returns `true` if the two values `!==` each other. If they are equal, it should throw an error `\"Equal\"`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** func = () => expect(5).toBe(5)\n**Output:** {\"value\": true}\n**Explanation:** 5 === 5 so this expression returns true.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** func = () => expect(5).toBe(null)\n**Output:** {\"error\": \"Not Equal\"}\n**Explanation:** 5 !== null so this expression throw the error \"Not Equal\".\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** func = () => expect(5).notToBe(null)\n**Output:** {\"value\": true}\n**Explanation:** 5 !== null so this expression returns true.\n\n```",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,47 @@
+{
+  "id": 0,
+  "slug": "sort-the-people",
+  "title": "Sort the People",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "String",
+    "Sorting"
+  ],
+  "statementMd": "You are given an array of strings `names`, and an array `heights` that consists of **distinct** positive integers. Both arrays are of length `n`.\n\nFor each index `i`, `names[i]` and `heights[i]` denote the name and height of the `ith` person.\n\nReturn `names`* sorted in **descending** order by the people's heights*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** names = [\"Mary\",\"John\",\"Emma\"], heights = [180,165,170]\n**Output:** [\"Mary\",\"Emma\",\"John\"]\n**Explanation:** Mary is the tallest, followed by Emma and John.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** names = [\"Alice\",\"Bob\",\"Bob\"], heights = [155,185,150]\n**Output:** [\"Bob\",\"Alice\",\"Bob\"]\n**Explanation:** The first Bob is the tallest, followed by Alice and the second Bob.\n\n```\n\n \n\n**Constraints:**\n\n- `n == names.length == heights.length`\n\n- `1 <= n <= 103`\n\n- `1 <= names[i].length <= 20`\n\n- `1 <= heights[i] <= 105`\n\n- `names[i]` consists of lower and upper case English letters.\n\n- All the values of `heights` are distinct.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Find the tallest person and swap with the first person, then find the second tallest person and swap with the second person, etc. Repeat until you fix all n people."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "sort-array-by-increasing-frequency",
+    "sort-the-students-by-their-kth-score"
+  ],
+  "hasPythonJudge": false
+}

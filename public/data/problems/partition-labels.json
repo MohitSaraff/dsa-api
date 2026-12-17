@@ -1,0 +1,72 @@
+{
+  "id": 0,
+  "slug": "partition-labels",
+  "title": "Partition Labels",
+  "difficulty": "Medium",
+  "pattern": "two-pointers",
+  "topics": [
+    "Hash Table",
+    "Two Pointers",
+    "String",
+    "Greedy"
+  ],
+  "statementMd": "You are given a string `s`. We want to partition the string into as many parts as possible so that each letter appears in at most one part. For example, the string `\"ababcc\"` can be partitioned into `[\"abab\", \"cc\"]`, but partitions such as `[\"aba\", \"bcc\"]` or `[\"ab\", \"ab\", \"cc\"]` are invalid.\n\nNote that the partition is done so that after concatenating all the parts in order, the resultant string should be `s`.\n\nReturn *a list of integers representing the size of these parts*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** s = \"ababcbacadefegdehijhklij\"\n**Output:** [9,7,8]\n**Explanation:**\nThe partition is \"ababcbaca\", \"defegde\", \"hijhklij\".\nThis is a partition so that each letter appears in at most one part.\nA partition like \"ababcbacadefegde\", \"hijhklij\" is incorrect, because it splits s into less parts.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** s = \"eccbbbbdec\"\n**Output:** [10]\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= s.length <= 500`\n\n- `s` consists of lowercase English letters.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Try to greedily choose the smallest partition that includes the first letter.  If you have something like \"abaccbdeffed\", then you might need to add b.  You can use an map like \"last['b'] = 5\" to help you expand the width of your partition."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a two pointers to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def partitionLabels(self, S: str) -> List[int]:\n    ans = []\n    letterToRightmostIndex = {c: i for i, c in enumerate(S)}\n\n    l = 0\n    r = 0\n\n    for i, c in enumerate(S):\n      r = max(r, letterToRightmostIndex[c])\n      if i == r:\n        ans.append(r - l + 1)\n        l = r + 1\n\n    return ans",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public List<Integer> partitionLabels(String S) {\n    List<Integer> ans = new ArrayList<>();\n    int[] rightmost = new int[128];\n\n    for (int i = 0; i < S.length(); ++i)\n      rightmost[S.charAt(i)] = i;\n\n    int l = 0; // First index of current running string\n    int r = 0; // Right most so far\n\n    for (int i = 0; i < S.length(); ++i) {\n      r = Math.max(r, rightmost[S.charAt(i)]);\n      if (r == i) {\n        ans.add(i - l + 1);\n        l = i + 1;\n      }\n    }\n\n    return ans;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  vector<int> partitionLabels(string S) {\n    vector<int> ans;\n    vector<int> rightmost(128);\n\n    for (int i = 0; i < S.length(); ++i)\n      rightmost[S[i]] = i;\n\n    int l = 0;  // First index of current running string\n    int r = 0;  // Right most so far\n\n    for (int i = 0; i < S.length(); ++i) {\n      r = max(r, rightmost[S[i]]);\n      if (r == i) {\n        ans.push_back(i - l + 1);\n        l = i + 1;\n      }\n    }\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "merge-intervals",
+    "optimal-partition-of-string"
+  ],
+  "hasPythonJudge": false
+}

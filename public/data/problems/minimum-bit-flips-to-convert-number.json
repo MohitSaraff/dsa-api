@@ -1,0 +1,45 @@
+{
+  "id": 0,
+  "slug": "minimum-bit-flips-to-convert-number",
+  "title": "Minimum Bit Flips to Convert Number",
+  "difficulty": "Easy",
+  "pattern": "bit-manipulation",
+  "topics": [
+    "Bit Manipulation"
+  ],
+  "statementMd": "A **bit flip** of a number `x` is choosing a bit in the binary representation of `x` and **flipping** it from either `0` to `1` or `1` to `0`.\n\n- For example, for `x = 7`, the binary representation is `111` and we may choose any bit (including any leading zeros not shown) and flip it. We can flip the first bit from the right to get `110`, flip the second bit from the right to get `101`, flip the fifth bit from the right (a leading zero) to get `10111`, etc.\n\nGiven two integers `start` and `goal`, return* the **minimum** number of **bit flips** to convert *`start`* to *`goal`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** start = 10, goal = 7\n**Output:** 3\n**Explanation:** The binary representation of 10 and 7 are 1010 and 0111 respectively. We can convert 10 to 7 in 3 steps:\n- Flip the first bit from the right: 1010 -> 1011.\n- Flip the third bit from the right: 1011 -> 1111.\n- Flip the fourth bit from the right: 1111 -> 0111.\nIt can be shown we cannot convert 10 to 7 in less than 3 steps. Hence, we return 3.\n```\n\n**Example 2:**\n\n```\n\n**Input:** start = 3, goal = 4\n**Output:** 3\n**Explanation:** The binary representation of 3 and 4 are 011 and 100 respectively. We can convert 3 to 4 in 3 steps:\n- Flip the first bit from the right: 011 -> 010.\n- Flip the second bit from the right: 010 -> 000.\n- Flip the third bit from the right: 000 -> 100.\nIt can be shown we cannot convert 3 to 4 in less than 3 steps. Hence, we return 3.\n\n```\n\n \n\n**Constraints:**\n\n- `0 <= start, goal <= 109`\n\n \n\n**Note:** This question is the same as 461: Hamming Distance.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "If the value of a bit in start and goal differ, then we need to flip that bit."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Consider using the XOR operation to determine which bits need a bit flip."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "minimum-flips-to-make-a-or-b-equal-to-c",
+    "minimum-number-of-operations-to-make-array-xor-equal-to-k",
+    "smallest-number-with-all-set-bits"
+  ],
+  "hasPythonJudge": false
+}

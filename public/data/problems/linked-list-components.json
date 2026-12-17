@@ -1,0 +1,70 @@
+{
+  "id": 0,
+  "slug": "linked-list-components",
+  "title": "Linked List Components",
+  "difficulty": "Medium",
+  "pattern": "linked-list",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "Linked List"
+  ],
+  "statementMd": "You are given the `head` of a linked list containing unique integer values and an integer array `nums` that is a subset of the linked list values.\n\nReturn *the number of connected components in *`nums`* where two values are connected if they appear **consecutively** in the linked list*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** head = [0,1,2,3], nums = [0,1,3]\n**Output:** 2\n**Explanation:** 0 and 1 are connected, so [0, 1] and [3] are the two connected components.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** head = [0,1,2,3,4], nums = [0,3,1,4]\n**Output:** 2\n**Explanation:** 0 and 1 are connected, 3 and 4 are connected, so [0, 1] and [3, 4] are the two connected components.\n\n```\n\n \n\n**Constraints:**\n\n- The number of nodes in the linked list is `n`.\n\n- `1 <= n <= 104`\n\n- `0 <= Node.val < n`\n\n- All the values `Node.val` are **unique**.\n\n- `1 <= nums.length <= n`\n\n- `0 <= nums[i] < n`\n\n- All the values of `nums` are **unique**.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a linked list to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def numComponents(self, head: ListNode, G: List[int]) -> int:\n    ans = 0\n    G = set(G)\n\n    while head:\n      if head.val in G and (head.next == None or head.next.val not in G):\n        ans += 1\n      head = head.next\n\n    return ans",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int numComponents(ListNode head, int[] G) {\n    int ans = 0;\n    Set<Integer> setG = new HashSet<>();\n\n    for (final int g : G)\n      setG.add(g);\n\n    for (; head != null; head = head.next)\n      if (setG.contains(head.val) && (head.next == null || !setG.contains(head.next.val)))\n        ++ans;\n\n    return ans;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int numComponents(ListNode* head, vector<int>& G) {\n    int ans = 0;\n    unordered_set<int> setG{begin(G), end(G)};\n\n    for (; head; head = head->next)\n      if (setG.count(head->val) &&\n          (!head->next || !setG.count(head->next->val)))\n        ++ans;\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "merge-nodes-in-between-zeros"
+  ],
+  "hasPythonJudge": false
+}

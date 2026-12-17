@@ -1,0 +1,46 @@
+{
+  "id": 0,
+  "slug": "maximum-element-sum-of-a-complete-subset-of-indices",
+  "title": "Maximum Element-Sum of a Complete Subset of Indices",
+  "difficulty": "Hard",
+  "pattern": "math-geometry",
+  "topics": [
+    "Array",
+    "Math",
+    "Number Theory"
+  ],
+  "statementMd": "You are given a **1****-indexed** array `nums`. Your task is to select a **complete subset** from `nums` where every pair of selected indices multiplied is a perfect square,. i. e. if you select `ai` and `aj`, `i * j` must be a perfect square.\n\nReturn the *sum* of the complete subset with the *maximum sum*.\n\n \n\n**Example 1:**\n\n**Input:** nums = [8,7,3,5,7,2,4,9]\n\n**Output:** 16\n\n**Explanation:**\n\nWe select elements at indices 2 and 8 and `2 * 8` is a perfect square.\n\n**Example 2:**\n\n**Input:** nums = [8,10,3,8,1,13,7,9,4]\n\n**Output:** 20\n\n**Explanation:**\n\nWe select elements at indices 1, 4, and 9. `1 * 4`, `1 * 9`, `4 * 9` are perfect squares.\n\n \n\n**Constraints:**\n\n- `1 <= n == nums.length <= 104`\n\n- `1 <= nums[i] <= 109`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Define **P(x)** as the product of primes **p** with odd exponents in **x**'s factorization. Examples: For `x = 18`, factorization `21 × 32`, **P(18) = 2**; for `x = 45`, factorization `32 × 51`, **P(45) = 5**; for `x = 50`, factorization `21 × 52`, **P(50) = 2**; for `x = 210`, factorization `21 × 31 × 51 × 71`, **P(210) = 210**."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "If `P(i) = P(j)`, `nums[i]` and `nums[j]` can be grouped together."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Pick the group with the largest sum."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "constrained-subsequence-sum",
+    "maximum-alternating-subsequence-sum"
+  ],
+  "hasPythonJudge": false
+}

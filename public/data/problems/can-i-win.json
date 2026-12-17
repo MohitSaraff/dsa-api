@@ -1,0 +1,101 @@
+{
+  "id": 683,
+  "slug": "can-i-win",
+  "title": "Can I Win",
+  "difficulty": "Medium",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Math",
+    "Dynamic Programming",
+    "Bit Manipulation",
+    "Memoization",
+    "Game Theory",
+    "Bitmask"
+  ],
+  "statementMd": "In the \"100 game\" two players take turns adding, to a running total, any integer from `1` to `10`. The player who first causes the running total to **reach or exceed** 100 wins.\n\nWhat if we change the game so that players **cannot** re-use integers?\n\nFor example, two players might take turns drawing from a common pool of numbers from 1 to 15 without replacement until they reach a total >= 100.\n\nGiven two integers `maxChoosableInteger` and `desiredTotal`, return `true` if the first player to move can force a win, otherwise, return `false`. Assume both players play **optimally**.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** maxChoosableInteger = 10, desiredTotal = 11\n**Output:** false\n**Explanation:**\nNo matter which integer the first player choose, the first player will lose.\nThe first player can choose an integer from 1 up to 10.\nIf the first player choose 1, the second player can only choose integers from 2 up to 10.\nThe second player will win by choosing 10 and get a total = 11, which is >= desiredTotal.\nSame with other integers chosen by the first player, the second player will always win.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** maxChoosableInteger = 10, desiredTotal = 0\n**Output:** true\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** maxChoosableInteger = 10, desiredTotal = 1\n**Output:** true\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= maxChoosableInteger <= 20`\n\n- `0 <= desiredTotal <= 300`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a dynamic programming to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"matrix\":[[1,2,3],[4,5,6],[7,8,9]]}",
+      "expectedStdout": "[1,2,3,6,9,8,7,4,5]"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"matrix\":[[1,2],[3,4]]}",
+      "expectedStdout": "[1,2,4,3]"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"matrix\":[[1]]}",
+      "expectedStdout": "[1]"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"matrix\":[[1,2,3,4,5],[6,7,8,9,10],[11,12,13,14,15],[16,17,18,19,20]]}",
+      "expectedStdout": "[1,2,3,4,5,10,15,20,19,18,17,16,11,6,7,8,9,14,13,12]"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"matrix\":[]}",
+      "expectedStdout": "[]"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"matrix\":[[1,2,3,4],[5,6,7,8],[9,10,11,12],[13,14,15,16]]}",
+      "expectedStdout": "[1,2,3,4,8,12,16,15,14,13,9,5,6,7,11,10]"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public boolean canIWin(int maxChoosableInteger, int desiredTotal) {\n    if (desiredTotal <= 0)\n      return true;\n\n    final int sum = maxChoosableInteger * (maxChoosableInteger + 1) / 2;\n    if (sum < desiredTotal)\n      return false;\n\n    return dp(desiredTotal, 0, maxChoosableInteger);\n  }\n\n  // True: can win, false: can't win\n  private Map<Integer, Boolean> memo = new HashMap<>();\n\n  // State: record integers that have been chosen\n  private boolean dp(int total, int state, int n) {\n    if (total <= 0)\n      return false;\n    if (memo.containsKey(state))\n      return memo.get(state);\n\n    for (int i = 1; i <= n; ++i) {\n      if ((state & 1 << i) == 1) // Integer i is used\n        continue;\n      if (!dp(total - i, state | 1 << i, n))\n        return true;\n    }\n\n    memo.put(state, false);\n    return false;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  bool canIWin(int maxChoosableInteger, int desiredTotal) {\n    if (desiredTotal <= 0)\n      return true;\n\n    const int sum = maxChoosableInteger * (maxChoosableInteger + 1) / 2;\n    if (sum < desiredTotal)\n      return false;\n\n    return dp(desiredTotal, 0, maxChoosableInteger);\n  }\n\n private:\n  unordered_map<int, bool> memo;  // True: can win, false: can't win\n\n  // State: record integers that have been chosen\n  bool dp(int total, int state, int n) {\n    if (total <= 0)\n      return false;\n    if (memo.count(state))\n      return memo[state];\n\n    for (int i = 1; i <= n; ++i) {\n      if (state & 1 << i)  // Integer i is used\n        continue;\n      if (!dp(total - i, state | 1 << i, n))\n        return true;\n    }\n\n    return memo[state] = false;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "flip-game-ii",
+    "guess-number-higher-or-lower-ii",
+    "predict-the-winner",
+    "find-the-winning-player-in-coin-game",
+    "find-the-number-of-winning-players"
+  ],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,70 @@
+{
+  "id": 0,
+  "slug": "find-the-celebrity",
+  "title": "Find the Celebrity",
+  "difficulty": "Medium",
+  "pattern": "two-pointers",
+  "topics": [
+    "Two Pointers",
+    "Graph",
+    "Interactive"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "The best hint for this problem can be provided by the following figure:"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Well, if you understood the gist of the above idea, you can extend it to find a candidate that can possibly be a celebrity. Why do we say a \"candidate\"? That is for you to think. This is clearly a greedy approach to find the answer. However, there is some information that would still remain to be verified without which we can't obtain an answer with certainty. To get that stake in the ground, we would need some more calls to the knows API."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\n# The knows API is already defined for you.\n# Returns a bool, whether a knows b\n# Def knows(a: int, b: int) -> bool:\n\n\nclass Solution:\n  def findCelebrity(self, n: int) -> int:\n    candidate = 0\n\n    # Everyone knows the celebrity\n    for i in range(1, n):\n      if knows(candidate, i):\n        candidate = i\n\n    # Candidate knows nobody and everyone knows the celebrity\n    for i in range(n):\n      if i < candidate and knows(candidate, i) or not knows(i, candidate):\n        return -1\n      if i > candidate and not knows(i, candidate):\n        return -1\n\n    return candidate",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "public class Solution extends Relation {\n  public int findCelebrity(int n) {\n    int candidate = 0;\n\n    // Everyone knows the celebrity\n    for (int i = 1; i < n; ++i)\n      if (knows(candidate, i))\n        candidate = i;\n\n    // Candidate knows nobody and everyone knows the celebrity\n    for (int i = 0; i < n; ++i) {\n      if (i < candidate && knows(candidate, i) || !knows(i, candidate))\n        return -1;\n      if (i > candidate && !knows(i, candidate))\n        return -1;\n    }\n\n    return candidate;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int findCelebrity(int n) {\n    int candidate = 0;\n\n    // Everyone knows the celebrity\n    for (int i = 1; i < n; ++i)\n      if (knows(candidate, i))\n        candidate = i;\n\n    // Candidate knows nobody and everyone knows the celebrity\n    for (int i = 0; i < n; ++i) {\n      if (i < candidate && knows(candidate, i) || !knows(i, candidate))\n        return -1;\n      if (i > candidate && !knows(i, candidate))\n        return -1;\n    }\n\n    return candidate;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "find-the-town-judge"
+  ],
+  "hasPythonJudge": false
+}

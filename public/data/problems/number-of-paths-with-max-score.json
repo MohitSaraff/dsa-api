@@ -1,0 +1,75 @@
+{
+  "id": 831,
+  "slug": "number-of-paths-with-max-score",
+  "title": "Number of Paths with Max Score",
+  "difficulty": "Hard",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Dynamic Programming",
+    "Matrix"
+  ],
+  "statementMd": "You are given a square `board` of characters. You can move on the board starting at the bottom right square marked with the character `'S'`.\n\n\r\n\r\nYou need to reach the top left square marked with the character `'E'`. The rest of the squares are labeled either with a numeric character `1, 2, ..., 9` or with an obstacle `'X'`. In one move you can go up, left or up-left (diagonally) only if there is no obstacle there.\n\n\r\n\r\nReturn a list of two integers: the first integer is the maximum sum of numeric characters you can collect, and the second is the number of such paths that you can take to get that maximum sum, **taken modulo `10^9 + 7`**.\n\n\r\n\r\nIn case there is no path, return `[0, 0]`.\n\n\r\n\r\n \n\n\r\n**Example 1:**\n\n\r\n\n```\n**Input:** board = [\"E23\",\"2X2\",\"12S\"]\r\n**Output:** [7,1]\r\n\n```\n**Example 2:**\n\n\r\n\n```\n**Input:** board = [\"E12\",\"1X1\",\"21S\"]\r\n**Output:** [4,2]\r\n\n```\n**Example 3:**\n\n\r\n\n```\n**Input:** board = [\"E11\",\"XXX\",\"11S\"]\r\n**Output:** [0,0]\r\n\n```\n\r\n \n\n\r\n**Constraints:**\n\n\r\n\r\n\r\n\n- `2 <= board.length == board[i].length <= 100`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Use dynamic programming to find the path with the max score."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Use another dynamic programming array to count the number of paths with max score."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"nums\":[1,2,3]}",
+      "expectedStdout": "[1,3,2]"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"nums\":[3,2,1]}",
+      "expectedStdout": "[1,2,3]"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"nums\":[1,1,5]}",
+      "expectedStdout": "[1,5,1]"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"nums\":[6,2,6,5,1,2,3,3]}",
+      "expectedStdout": "[1,2,1,2,3,3,6,6]"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"nums\":[1,1,1,1,1,1,1,1]}",
+      "expectedStdout": "[1,1,1,1,1,1,1,1]"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"nums\":[]}",
+      "expectedStdout": "[]"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

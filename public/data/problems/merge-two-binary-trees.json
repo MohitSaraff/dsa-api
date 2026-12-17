@@ -1,0 +1,69 @@
+{
+  "id": 0,
+  "slug": "merge-two-binary-trees",
+  "title": "Merge Two Binary Trees",
+  "difficulty": "Easy",
+  "pattern": "trees",
+  "topics": [
+    "Tree",
+    "Depth-First Search",
+    "Breadth-First Search",
+    "Binary Tree"
+  ],
+  "statementMd": "You are given two binary trees `root1` and `root2`.\n\nImagine that when you put one of them to cover the other, some nodes of the two trees are overlapped while the others are not. You need to merge the two trees into a new binary tree. The merge rule is that if two nodes overlap, then sum node values up as the new value of the merged node. Otherwise, the NOT null node will be used as the node of the new tree.\n\nReturn *the merged tree*.\n\n**Note:** The merging process must start from the root nodes of both trees.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** root1 = [1,3,2,5], root2 = [2,1,3,null,4,null,7]\n**Output:** [3,4,5,5,4,null,7]\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** root1 = [1], root2 = [1,2]\n**Output:** [2,2]\n\n```\n\n \n\n**Constraints:**\n\n- The number of nodes in both trees is in the range `[0, 2000]`.\n\n- `-104 <= Node.val <= 104`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a trees to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def mergeTrees(self, root1: Optional[TreeNode], root2: Optional[TreeNode]) -> Optional[TreeNode]:\n    if not root1 and not root2:\n      return None\n    val = (root1.val if root1 else 0) + (root2.val if root2 else 0)\n    root = TreeNode(val)\n    root.left = self.mergeTrees(root1.left if root1 else None,\n                                root2.left if root2 else None)\n    root.right = self.mergeTrees(root1.right if root1 else None,\n                                 root2.right if root2 else None)\n    return root",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public TreeNode mergeTrees(TreeNode root1, TreeNode root2) {\n    if (root1 == null && root2 == null)\n      return null;\n    final int val = (root1 == null ? 0 : root1.val) + (root2 == null ? 0 : root2.val);\n    TreeNode root = new TreeNode(val);\n    root.left = mergeTrees(root1 == null ? null : root1.left, root2 == null ? null : root2.left);\n    root.right = mergeTrees(root1 == null ? null : root1.right, root2 == null ? null : root2.right);\n    return root;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  TreeNode* mergeTrees(TreeNode* root1, TreeNode* root2) {\n    if (root1 == nullptr && root2 == nullptr)\n      return nullptr;\n    const int val = (root1 == nullptr ? 0 : root1->val) +\n                    (root2 == nullptr ? 0 : root2->val);\n    TreeNode* root = new TreeNode(val);\n    root->left = mergeTrees(root1 == nullptr ? nullptr : root1->left,\n                            root2 == nullptr ? nullptr : root2->left);\n    root->right = mergeTrees(root1 == nullptr ? nullptr : root1->right,\n                             root2 == nullptr ? nullptr : root2->right);\n    return root;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

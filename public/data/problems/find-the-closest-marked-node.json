@@ -1,0 +1,44 @@
+{
+  "id": 0,
+  "slug": "find-the-closest-marked-node",
+  "title": "Find the Closest Marked Node",
+  "difficulty": "Medium",
+  "pattern": "heap-priority-queue",
+  "topics": [
+    "Array",
+    "Graph",
+    "Heap (Priority Queue)",
+    "Shortest Path"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Find the distance from s to all nodes."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "You can use Dijkstra to find them."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Find the minimum distance between marked nodes."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

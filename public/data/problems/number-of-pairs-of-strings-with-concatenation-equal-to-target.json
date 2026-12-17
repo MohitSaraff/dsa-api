@@ -1,0 +1,46 @@
+{
+  "id": 0,
+  "slug": "number-of-pairs-of-strings-with-concatenation-equal-to-target",
+  "title": "Number of Pairs of Strings With Concatenation Equal to Target",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "String",
+    "Counting"
+  ],
+  "statementMd": "Given an array of **digit** strings `nums` and a **digit** string `target`, return *the number of pairs of indices *`(i, j)`* (where *`i != j`*) such that the **concatenation** of *`nums[i] + nums[j]`* equals *`target`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** nums = [\"777\",\"7\",\"77\",\"77\"], target = \"7777\"\n**Output:** 4\n**Explanation:** Valid pairs are:\n- (0, 1): \"777\" + \"7\"\n- (1, 0): \"7\" + \"777\"\n- (2, 3): \"77\" + \"77\"\n- (3, 2): \"77\" + \"77\"\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** nums = [\"123\",\"4\",\"12\",\"34\"], target = \"1234\"\n**Output:** 2\n**Explanation:** Valid pairs are:\n- (0, 1): \"123\" + \"4\"\n- (2, 3): \"12\" + \"34\"\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** nums = [\"1\",\"1\",\"1\"], target = \"11\"\n**Output:** 6\n**Explanation:** Valid pairs are:\n- (0, 1): \"1\" + \"1\"\n- (1, 0): \"1\" + \"1\"\n- (0, 2): \"1\" + \"1\"\n- (2, 0): \"1\" + \"1\"\n- (1, 2): \"1\" + \"1\"\n- (2, 1): \"1\" + \"1\"\n\n```\n\n \n\n**Constraints:**\n\n- `2 <= nums.length <= 100`\n\n- `1 <= nums[i].length <= 100`\n\n- `2 <= target.length <= 100`\n\n- `nums[i]` and `target` consist of digits.\n\n- `nums[i]` and `target` do not have leading zeros.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Try to concatenate every two different strings from the list."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Count the number of pairs with concatenation equals to target."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "two-sum"
+  ],
+  "hasPythonJudge": false
+}

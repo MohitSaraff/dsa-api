@@ -1,0 +1,43 @@
+{
+  "id": 0,
+  "slug": "filter-elements-from-array",
+  "title": "Filter Elements from Array",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [],
+  "statementMd": "Given an integer array `arr` and a filtering function `fn`, return a filtered array `filteredArr`.\n\nThe `fn` function takes one or two arguments:\n\n- `arr[i]` - number from the `arr`\n\n- `i` - index of `arr[i]`\n\n`filteredArr` should only contain the elements from the `arr` for which the expression `fn(arr[i], i)` evaluates to a **truthy** value. A **truthy** value is a value where `Boolean(value)` returns `true`.\n\nPlease solve it without the built-in `Array.filter` method.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** arr = [0,10,20,30], fn = function greaterThan10(n) { return n > 10; }\n**Output:** [20,30]\n**Explanation:**\nconst newArray = filter(arr, fn); // [20, 30]\nThe function filters out values that are not greater than 10\n```\n\n**Example 2:**\n\n```\n\n**Input:** arr = [1,2,3], fn = function firstIndex(n, i) { return i === 0; }\n**Output:** [1]\n**Explanation:**\nfn can also accept the index of each element\nIn this case, the function removes elements not at index 0\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** arr = [-2,-1,0,1,2], fn = function plusOne(n) { return n + 1 }\n**Output:** [-2,0,1,2]\n**Explanation:**\nFalsey values such as 0 should be filtered out\n\n```\n\n \n\n**Constraints:**\n\n- `0 <= arr.length <= 1000`\n\n- `-109 <= arr[i] <= 109`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Start by declaring a new array which will eventually be returned."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "In Javascript, there is the concept of \"truthiness\" and \"falsiness\". Values such as 0, undefined, null, and false are falsy. Most values are truthy: 1, {}, [], true, etc. In Javascript, the contents of if-statements don't need to be booleans. You can say \"if ([1,2,3]) {}\", and it's equivalent to saying 'if (true) {}\"."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Loop over each element in the array. If fn(arr[i]) is truthy, push it to the array."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "group-by",
+    "apply-transform-over-each-element-in-array",
+    "array-reduce-transformation"
+  ],
+  "hasPythonJudge": false
+}

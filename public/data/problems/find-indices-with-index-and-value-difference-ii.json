@@ -1,0 +1,45 @@
+{
+  "id": 0,
+  "slug": "find-indices-with-index-and-value-difference-ii",
+  "title": "Find Indices With Index and Value Difference II",
+  "difficulty": "Medium",
+  "pattern": "two-pointers",
+  "topics": [
+    "Array",
+    "Two Pointers"
+  ],
+  "statementMd": "You are given a **0-indexed** integer array `nums` having length `n`, an integer `indexDifference`, and an integer `valueDifference`.\n\nYour task is to find **two** indices `i` and `j`, both in the range `[0, n - 1]`, that satisfy the following conditions:\n\n- `abs(i - j) >= indexDifference`, and\n\n- `abs(nums[i] - nums[j]) >= valueDifference`\n\nReturn *an integer array* `answer`, *where* `answer = [i, j]` *if there are two such indices*, *and* `answer = [-1, -1]` *otherwise*. If there are multiple choices for the two indices, return *any of them*.\n\n**Note:** `i` and `j` may be **equal**.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** nums = [5,1,4,1], indexDifference = 2, valueDifference = 4\n**Output:** [0,3]\n**Explanation:** In this example, i = 0 and j = 3 can be selected.\nabs(0 - 3) >= 2 and abs(nums[0] - nums[3]) >= 4.\nHence, a valid answer is [0,3].\n[3,0] is also a valid answer.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** nums = [2,1], indexDifference = 0, valueDifference = 0\n**Output:** [0,0]\n**Explanation:** In this example, i = 0 and j = 0 can be selected.\nabs(0 - 0) >= 0 and abs(nums[0] - nums[0]) >= 0.\nHence, a valid answer is [0,0].\nOther valid answers are [0,1], [1,0], and [1,1].\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** nums = [1,2,3], indexDifference = 2, valueDifference = 4\n**Output:** [-1,-1]\n**Explanation:** In this example, it can be shown that it is impossible to find two indices that satisfy both conditions.\nHence, [-1,-1] is returned.\n```\n\n \n\n**Constraints:**\n\n- `1 <= n == nums.length <= 105`\n\n- `0 <= nums[i] <= 109`\n\n- `0 <= indexDifference <= 105`\n\n- `0 <= valueDifference <= 109`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "For each index `i >= indexDifference`, keep the indices `j1` and `j2` in the range `[0, i - indexDifference]` such that `nums[j1]` and `nums[j2]` are the minimum and maximum values in the index range."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Check if `abs(nums[i] - nums[j1]) >= valueDifference` or `abs(nums[i] - nums[j2]) >= valueDifference`."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "`j1` and `j2` can be updated dynamically, or they can be pre-computed since they are just prefix minimum and maximum."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "minimum-absolute-difference-between-elements-with-constraint",
+    "find-indices-with-index-and-value-difference-i"
+  ],
+  "hasPythonJudge": false
+}

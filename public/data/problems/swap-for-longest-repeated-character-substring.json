@@ -1,0 +1,43 @@
+{
+  "id": 0,
+  "slug": "swap-for-longest-repeated-character-substring",
+  "title": "Swap For Longest Repeated Character Substring",
+  "difficulty": "Medium",
+  "pattern": "sliding-window",
+  "topics": [
+    "Hash Table",
+    "String",
+    "Sliding Window"
+  ],
+  "statementMd": "You are given a string `text`. You can swap two of the characters in the `text`.\n\nReturn *the length of the longest substring with repeated characters*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** text = \"ababa\"\n**Output:** 3\n**Explanation:** We can swap the first 'b' with the last 'a', or the last 'b' with the first 'a'. Then, the longest repeated character substring is \"aaa\" with length 3.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** text = \"aaabaaa\"\n**Output:** 6\n**Explanation:** Swap 'b' with the last 'a' (or the first 'a'), and we get longest repeated character substring \"aaaaaa\" with length 6.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** text = \"aaaaa\"\n**Output:** 5\n**Explanation:** No need to swap, longest repeated character substring is \"aaaaa\" with length is 5.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= text.length <= 2 * 104`\n\n- `text` consist of lowercase English characters only.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "There are two cases:  a block of characters, or two blocks of characters between one different character. \r\n By keeping a run-length encoded version of the string, we can easily check these cases."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a sliding window to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

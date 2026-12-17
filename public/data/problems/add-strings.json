@@ -1,0 +1,72 @@
+{
+  "id": 0,
+  "slug": "add-strings",
+  "title": "Add Strings",
+  "difficulty": "Easy",
+  "pattern": "math-geometry",
+  "topics": [
+    "Math",
+    "String",
+    "Simulation"
+  ],
+  "statementMd": "Given two non-negative integers, `num1` and `num2` represented as string, return *the sum of* `num1` *and* `num2` *as a string*.\n\nYou must solve the problem without using any built-in library for handling large integers (such as `BigInteger`). You must also not convert the inputs to integers directly.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** num1 = \"11\", num2 = \"123\"\n**Output:** \"134\"\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** num1 = \"456\", num2 = \"77\"\n**Output:** \"533\"\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** num1 = \"0\", num2 = \"0\"\n**Output:** \"0\"\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= num1.length, num2.length <= 104`\n\n- `num1` and `num2` consist of only digits.\n\n- `num1` and `num2` don't have any leading zeros except for the zero itself.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a math geometry to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def addStrings(self, num1: str, num2: str) -> str:\n    ans = []\n    carry = 0\n    i = len(num1) - 1\n    j = len(num2) - 1\n\n    while i >= 0 or j >= 0 or carry:\n      if i >= 0:\n        carry += int(num1[i])\n      if j >= 0:\n        carry += int(num2[j])\n      ans.append(str(carry % 10))\n      carry //= 10\n      i -= 1\n      j -= 1\n\n    return ''.join(reversed(ans))",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public String addStrings(String num1, String num2) {\n    StringBuilder sb = new StringBuilder();\n    int carry = 0;\n    int i = num1.length() - 1;\n    int j = num2.length() - 1;\n\n    while (i >= 0 || j >= 0 || carry > 0) {\n      if (i >= 0)\n        carry += num1.charAt(i--) - '0';\n      if (j >= 0)\n        carry += num2.charAt(j--) - '0';\n      sb.append(carry % 10);\n      carry /= 10;\n    }\n\n    return sb.reverse().toString();\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  string addStrings(string num1, string num2) {\n    string ans;\n    int carry = 0;\n    int i = num1.length() - 1;\n    int j = num2.length() - 1;\n\n    while (i >= 0 || j >= 0 || carry) {\n      if (i >= 0)\n        carry += num1[i--] - '0';\n      if (j >= 0)\n        carry += num2[j--] - '0';\n      ans += carry % 10 + '0';\n      carry /= 10;\n    }\n\n    reverse(begin(ans), end(ans));\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "add-two-numbers",
+    "multiply-strings",
+    "add-to-array-form-of-integer"
+  ],
+  "hasPythonJudge": false
+}

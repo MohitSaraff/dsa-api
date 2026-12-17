@@ -1,0 +1,43 @@
+{
+  "id": 0,
+  "slug": "number-of-unique-categories",
+  "title": "Number of Unique Categories",
+  "difficulty": "Medium",
+  "pattern": "graphs",
+  "topics": [
+    "Union Find",
+    "Interactive",
+    "Counting"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "It can be proven that all pairs should be asked from the helper function."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Iterate from the first element. For each element `i`, ask the helper function `i` with all `j < i`."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "If there is some `j < i` that `i` and `j` belong to the same group, go to next `i`. Otherwise, add one to the current number of groups."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,194 @@
+{
+  "id": 160,
+  "slug": "maximum-xor-sum-of-subarray",
+  "title": "Maximum XOR Sum of Subarray",
+  "difficulty": "Medium",
+  "pattern": "bit-manipulation",
+  "topics": [
+    "bit manipulation",
+    "dataset"
+  ],
+  "statementMd": "Given an array of non-negative integers, find the maximum XOR sum of any contiguous subarray. Return the maximum XOR sum.",
+  "constraintsMd": "- 0 <= nums[i] <= 10^9\n- 1 <= nums.length <= 10^5",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a bit manipulation to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, nums: list) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"nums\":[0,0,0]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"nums\":[1,2,3,4,5]}",
+      "expectedStdout": "7"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"nums\":[10,20,30,40,50]}",
+      "expectedStdout": "54"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"nums\":[1000000000,1000000000,1000000000]}",
+      "expectedStdout": "1000000000"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"nums\":[5,5,5,5]}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"nums\":[1,4,3,2,1]}",
+      "expectedStdout": "7"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"nums\":[10,5,2,3,7,5]}",
+      "expectedStdout": "15"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"nums\":[9,8,7,6,5,4,3,2,1]}",
+      "expectedStdout": "15"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"nums\":[8,1,2,12,7,6]}",
+      "expectedStdout": "15"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"nums\":[0,1,1,0,1,1,0]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"nums\":[200000000,300000000,400000000,500000000]}",
+      "expectedStdout": "500000000"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"nums\":[10,20,30,40,50,60,70,80,90,100]}",
+      "expectedStdout": "126"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"nums\":[5,0,0,0,0,5]}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"nums\":[100,200,300,100,200,300]}",
+      "expectedStdout": "484"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"nums\":[4294967295,4294967295,4294967295,4294967295,4294967295,4294967295,4294967295,4294967295]}",
+      "expectedStdout": "4294967295"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"nums\":[1,3,5,7,9,11,13,15,17,19]}",
+      "expectedStdout": "30"
+    },
+    {
+      "order": 16,
+      "stdin": "{\"nums\":[1,0,1,1,0]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"nums\":[123456789,987654321,111111111]}",
+      "expectedStdout": "1032168868"
+    },
+    {
+      "order": 18,
+      "stdin": "{\"nums\":[100000000,100000000,100000000,100000000,100000000,100000000]}",
+      "expectedStdout": "100000000"
+    },
+    {
+      "order": 19,
+      "stdin": "{\"nums\":[5,10,15,20,25,30]}",
+      "expectedStdout": "30"
+    },
+    {
+      "order": 20,
+      "stdin": "{\"nums\":[0,0,0,0,1,1,1,1]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"nums\":[1024,2048,4096,8192,16384]}",
+      "expectedStdout": "31744"
+    },
+    {
+      "order": 22,
+      "stdin": "{\"nums\":[111,222,333,444,555,666,777,888,999]}",
+      "expectedStdout": "1016"
+    },
+    {
+      "order": 23,
+      "stdin": "{\"nums\":[4294967295,1,4294967295,1,4294967295,1]}",
+      "expectedStdout": "4294967295"
+    },
+    {
+      "order": 24,
+      "stdin": "{\"nums\":[1,2,4,8,16]}",
+      "expectedStdout": "31"
+    },
+    {
+      "order": 25,
+      "stdin": "{\"nums\":[10,20,30,0,0,0]}",
+      "expectedStdout": "30"
+    },
+    {
+      "order": 26,
+      "stdin": "{\"nums\":[1000000000,0,1000000000,0,1000000000]}",
+      "expectedStdout": "1000000000"
+    },
+    {
+      "order": 27,
+      "stdin": "{\"nums\":[5,10,5,10,5,10,5]}",
+      "expectedStdout": "15"
+    },
+    {
+      "order": 28,
+      "stdin": "{\"nums\":[0,1,0,1,0,1,0,1,0,1]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 29,
+      "stdin": "{\"nums\":[1,3,7,15,31,63,127,255]}",
+      "expectedStdout": "255"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

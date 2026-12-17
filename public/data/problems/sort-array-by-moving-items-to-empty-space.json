@@ -1,0 +1,47 @@
+{
+  "id": 0,
+  "slug": "sort-array-by-moving-items-to-empty-space",
+  "title": "Sort Array by Moving Items to Empty Space",
+  "difficulty": "Hard",
+  "pattern": "greedy",
+  "topics": [
+    "Array",
+    "Greedy",
+    "Sorting"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "There are two possibilities for nums to be sorted. Find the minimum number of operations needed for the first possibility, then find the minimum number of operations needed for the second possibility. The answer is the minimum out of the two."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "If the empty space is not at its ending position, then you can move the item that should be where the empty space is to the empty space."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "If the empty space is at its ending position, then you need to move an out-of-place item to the empty space."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "course-schedule-ii",
+    "strange-printer-ii",
+    "create-sorted-array-through-instructions"
+  ],
+  "hasPythonJudge": false
+}

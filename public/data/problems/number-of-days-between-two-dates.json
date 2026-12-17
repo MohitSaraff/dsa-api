@@ -1,0 +1,44 @@
+{
+  "id": 0,
+  "slug": "number-of-days-between-two-dates",
+  "title": "Number of Days Between Two Dates",
+  "difficulty": "Easy",
+  "pattern": "math-geometry",
+  "topics": [
+    "Math",
+    "String"
+  ],
+  "statementMd": "Write a program to count the number of days between two dates.\n\nThe two dates are given as strings, their format is `YYYY-MM-DD` as shown in the examples.\n\n \n\n**Example 1:**\n\n```\n**Input:** date1 = \"2019-06-29\", date2 = \"2019-06-30\"\n**Output:** 1\n\n```\n**Example 2:**\n\n```\n**Input:** date1 = \"2020-01-15\", date2 = \"2019-12-31\"\n**Output:** 15\n\n```\n\n \n\n**Constraints:**\n\n- The given dates are valid dates between the years `1971` and `2100`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Create a function f(date) that counts the number of days from 1900-01-01 to date. How can we calculate the answer ?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "The answer is just |f(date1) - f(date2)|."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "How to construct f(date) ?"
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "count-days-spent-together"
+  ],
+  "hasPythonJudge": false
+}

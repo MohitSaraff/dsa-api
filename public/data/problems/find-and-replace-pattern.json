@@ -1,0 +1,71 @@
+{
+  "id": 0,
+  "slug": "find-and-replace-pattern",
+  "title": "Find and Replace Pattern",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "String"
+  ],
+  "statementMd": "Given a list of strings `words` and a string `pattern`, return *a list of* `words[i]` *that match* `pattern`. You may return the answer in **any order**.\n\nA word matches the pattern if there exists a permutation of letters `p` so that after replacing every letter `x` in the pattern with `p(x)`, we get the desired word.\n\nRecall that a permutation of letters is a bijection from letters to letters: every letter maps to another letter, and no two letters map to the same letter.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** words = [\"abc\",\"deq\",\"mee\",\"aqq\",\"dkd\",\"ccc\"], pattern = \"abb\"\n**Output:** [\"mee\",\"aqq\"]\n**Explanation:** \"mee\" matches the pattern because there is a permutation {a -> m, b -> e, ...}.\n\"ccc\" does not match the pattern because {a -> c, b -> c, ...} is not a permutation, since a and b map to the same letter.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** words = [\"a\",\"b\",\"c\"], pattern = \"a\"\n**Output:** [\"a\",\"b\",\"c\"]\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= pattern.length <= 20`\n\n- `1 <= words.length <= 50`\n\n- `words[i].length == pattern.length`\n\n- `pattern` and `words[i]` are lowercase English letters.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def findAndReplacePattern(self, words: List[str], pattern: str) -> List[str]:\n    def isIsomorphic(w: str, p: str) -> bool:\n      return [*map(w.index, w)] == [*map(p.index, p)]\n    return [word for word in words if isIsomorphic(word, pattern)]",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public List<String> findAndReplacePattern(String[] words, String pattern) {\n    List<String> ans = new ArrayList<>();\n\n    for (final String word : words)\n      if (isIsomorphic(word, pattern))\n        ans.add(word);\n\n    return ans;\n  }\n\n  private boolean isIsomorphic(final String w, final String p) {\n    Map<Character, Integer> map_w = new HashMap<>();\n    Map<Character, Integer> map_p = new HashMap<>();\n\n    for (Integer i = 0; i < w.length(); ++i)\n      if (map_w.put(w.charAt(i), i) != map_p.put(p.charAt(i), i))\n        return false;\n\n    return true;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  vector<string> findAndReplacePattern(vector<string>& words, string pattern) {\n    vector<string> ans;\n\n    for (const string& word : words)\n      if (isIsomorphic(word, pattern))\n        ans.push_back(word);\n\n    return ans;\n  }\n\n private:\n  bool isIsomorphic(const string& w, const string& p) {\n    vector<int> map_w(128);\n    vector<int> map_p(128);\n\n    for (int i = 0; i < w.length(); ++i) {\n      if (map_w[w[i]] != map_p[p[i]])\n        return false;\n      map_w[w[i]] = i + 1;\n      map_p[p[i]] = i + 1;\n    }\n\n    return true;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "isomorphic-strings",
+    "word-pattern"
+  ],
+  "hasPythonJudge": false
+}

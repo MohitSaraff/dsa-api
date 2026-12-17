@@ -1,0 +1,46 @@
+{
+  "id": 0,
+  "slug": "pour-water-between-buckets-to-make-water-levels-equal",
+  "title": "Pour Water Between Buckets to Make Water Levels Equal",
+  "difficulty": "Medium",
+  "pattern": "binary-search",
+  "topics": [
+    "Array",
+    "Binary Search"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "What is the range that the answer must fall into?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "The answer has to be in the range [0, max(buckets)] (inclusive)."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "For a number x, is there an efficient way to check if it is possible to make the amount of water in each bucket x."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "search-in-rotated-sorted-array",
+    "find-peak-element",
+    "minimum-moves-to-equal-array-elements"
+  ],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,43 @@
+{
+  "id": 0,
+  "slug": "minimum-time-visiting-all-points",
+  "title": "Minimum Time Visiting All Points",
+  "difficulty": "Easy",
+  "pattern": "math-geometry",
+  "topics": [
+    "Array",
+    "Math",
+    "Geometry"
+  ],
+  "statementMd": "On a 2D plane, there are `n` points with integer coordinates `points[i] = [xi, yi]`. Return *the **minimum time** in seconds to visit all the points in the order given by *`points`.\n\nYou can move according to these rules:\n\n- In `1` second, you can either:\n\n- move vertically by one unit,\n\n- move horizontally by one unit, or\n\n- move diagonally `sqrt(2)` units (in other words, move one unit vertically then one unit horizontally in `1` second).\n\n- You have to visit the points in the same order as they appear in the array.\n\n- You are allowed to pass through points that appear later in the order, but these do not count as visits.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** points = [[1,1],[3,4],[-1,0]]\n**Output:** 7\n**Explanation: **One optimal path is **[1,1]** -> [2,2] -> [3,3] -> **[3,4] **-> [2,3] -> [1,2] -> [0,1] -> **[-1,0]**\nTime from [1,1] to [3,4] = 3 seconds\nTime from [3,4] to [-1,0] = 4 seconds\nTotal time = 7 seconds\n```\n\n**Example 2:**\n\n```\n\n**Input:** points = [[3,2],[-2,2]]\n**Output:** 5\n\n```\n\n \n\n**Constraints:**\n\n- `points.length == n`\n\n- `1 <= n <= 100`\n\n- `points[i].length == 2`\n\n- `-1000 <= points[i][0], points[i][1] <= 1000`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "To walk from point A to point B there will be an optimal strategy to walk ?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Advance in diagonal as possible then after that go in straight line."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Repeat the process until visiting all the points."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

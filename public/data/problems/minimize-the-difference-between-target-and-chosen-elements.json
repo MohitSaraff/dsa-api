@@ -1,0 +1,47 @@
+{
+  "id": 945,
+  "slug": "minimize-the-difference-between-target-and-chosen-elements",
+  "title": "Minimize the Difference Between Target and Chosen Elements",
+  "difficulty": "Medium",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Dynamic Programming",
+    "Matrix"
+  ],
+  "statementMd": "You are given an `m x n` integer matrix `mat` and an integer `target`.\n\nChoose one integer from **each row** in the matrix such that the **absolute difference** between `target` and the **sum** of the chosen elements is **minimized**.\n\nReturn *the **minimum absolute difference***.\n\nThe **absolute difference** between two numbers `a` and `b` is the absolute value of `a - b`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** mat = [[1,2,3],[4,5,6],[7,8,9]], target = 13\n**Output:** 0\n**Explanation:** One possible choice is to:\n- Choose 1 from the first row.\n- Choose 5 from the second row.\n- Choose 7 from the third row.\nThe sum of the chosen elements is 13, which equals the target, so the absolute difference is 0.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** mat = [[1],[2],[3]], target = 100\n**Output:** 94\n**Explanation:** The best possible choice is to:\n- Choose 1 from the first row.\n- Choose 2 from the second row.\n- Choose 3 from the third row.\nThe sum of the chosen elements is 6, and the absolute difference is 94.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** mat = [[1,2,9,8,7]], target = 6\n**Output:** 1\n**Explanation:** The best choice is to choose 7 from the first row.\nThe absolute difference is 1.\n\n```\n\n \n\n**Constraints:**\n\n- `m == mat.length`\n\n- `n == mat[i].length`\n\n- `1 <= m, n <= 70`\n\n- `1 <= mat[i][j] <= 70`\n\n- `1 <= target <= 800`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "The sum of chosen elements will not be too large. Consider using a hash set to record all possible sums while iterating each row."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Instead of keeping track of all possible sums, since in each row, we are adding positive numbers, only keep those that can be a candidate, not exceeding the target by too much."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "partition-equal-subset-sum",
+    "closest-subsequence-sum",
+    "maximum-number-of-points-with-cost"
+  ],
+  "hasPythonJudge": false
+}

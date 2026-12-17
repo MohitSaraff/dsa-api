@@ -1,0 +1,45 @@
+{
+  "id": 0,
+  "slug": "minimize-xor",
+  "title": "Minimize XOR",
+  "difficulty": "Medium",
+  "pattern": "greedy",
+  "topics": [
+    "Greedy",
+    "Bit Manipulation"
+  ],
+  "statementMd": "Given two positive integers `num1` and `num2`, find the positive integer `x` such that:\n\n- `x` has the same number of set bits as `num2`, and\n\n- The value `x XOR num1` is **minimal**.\n\nNote that `XOR` is the bitwise XOR operation.\n\nReturn *the integer *`x`. The test cases are generated such that `x` is **uniquely determined**.\n\nThe number of **set bits** of an integer is the number of `1`'s in its binary representation.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** num1 = 3, num2 = 5\n**Output:** 3\n**Explanation:**\nThe binary representations of num1 and num2 are 0011 and 0101, respectively.\nThe integer **3** has the same number of set bits as num2, and the value `3 XOR 3 = 0` is minimal.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** num1 = 1, num2 = 12\n**Output:** 3\n**Explanation:**\nThe binary representations of num1 and num2 are 0001 and 1100, respectively.\nThe integer **3** has the same number of set bits as num2, and the value `3 XOR 1 = 2` is minimal.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= num1, num2 <= 109`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "To arrive at a small xor, try to turn off some bits from num1"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "If there are still left bits to set, try to set them from the least significant bit"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "maximum-xor-of-two-numbers-in-an-array",
+    "maximum-xor-with-an-element-from-array"
+  ],
+  "hasPythonJudge": false
+}

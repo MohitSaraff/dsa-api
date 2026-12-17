@@ -1,0 +1,79 @@
+{
+  "id": 372,
+  "slug": "prefix-count-threshold",
+  "title": "Prefix Count Threshold",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "dataset",
+    "strings"
+  ],
+  "statementMd": "Given a list of strings and two integers, 'p' (prefix length) and 'k' (count threshold), determine if there exist at least 'k' strings in the list that share a common prefix of length exactly 'p'. Return 1 if such a set of strings exists, and 0 otherwise.",
+  "constraintsMd": "- Strings consist of lowercase English letters.\n- 1 ≤ k ≤ 10^5\n- 1 ≤ p ≤ 50\n- 1 ≤ strings[i].length ≤ 50\n- 1 ≤ strings.length ≤ 10^5",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, k: int, p: int, strings: list) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"k\":5,\"p\":1,\"strings\":[\"a\",\"ab\",\"ac\",\"ad\",\"ae\",\"af\",\"ag\",\"ah\",\"ai\",\"aj\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"k\":1,\"p\":5,\"strings\":[\"abcde\",\"fghij\",\"klmno\",\"pqrst\",\"uvwxy\"]}",
+      "expectedStdout": "1"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"k\":2,\"p\":2,\"strings\":[\"ab\",\"ac\",\"ad\",\"ae\",\"af\",\"ag\",\"ah\",\"ai\",\"aj\"]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"k\":10,\"p\":3,\"strings\":[\"abc\",\"abd\",\"abe\",\"abf\",\"abg\",\"abh\",\"abi\",\"abj\",\"abk\",\"abl\",\"abm\"]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"k\":3,\"p\":1,\"strings\":[\"a\",\"b\",\"c\",\"d\",\"e\",\"f\",\"g\",\"h\",\"i\",\"j\"]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"k\":5,\"p\":5,\"strings\":[\"abcde\",\"abcdf\",\"abcdd\",\"abcdg\",\"abcdh\",\"abcdb\",\"abcdi\",\"abcdj\",\"abcdk\",\"abcdl\"]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"k\":2,\"p\":10,\"strings\":[\"abcdefghij\",\"abcdefghik\",\"abcdefghijkl\",\"abcdefghilm\",\"abcdefghin\",\"abcdefghio\",\"abcdefghip\",\"abcdefghiq\",\"abcdefghir\",\"abcdefghis\"]}",
+      "expectedStdout": "1"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

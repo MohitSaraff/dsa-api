@@ -1,0 +1,73 @@
+{
+  "id": 0,
+  "slug": "valid-triangle-number",
+  "title": "Valid Triangle Number",
+  "difficulty": "Medium",
+  "pattern": "two-pointers",
+  "topics": [
+    "Array",
+    "Two Pointers",
+    "Binary Search",
+    "Greedy",
+    "Sorting"
+  ],
+  "statementMd": "Given an integer array `nums`, return *the number of triplets chosen from the array that can make triangles if we take them as side lengths of a triangle*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** nums = [2,2,3,4]\n**Output:** 3\n**Explanation:** Valid combinations are:\n2,3,4 (using the first 2)\n2,3,4 (using the second 2)\n2,2,3\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** nums = [4,2,3,4]\n**Output:** 4\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= nums.length <= 1000`\n\n- `0 <= nums[i] <= 1000`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a two pointers to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def triangleNumber(self, nums: List[int]) -> int:\n    ans = 0\n\n    nums.sort()\n\n    for k in range(len(nums) - 1, 1, -1):\n      i = 0\n      j = k - 1\n      while i < j:\n        if nums[i] + nums[j] > nums[k]:\n          ans += j - i\n          j -= 1\n        else:\n          i += 1\n\n    return ans",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int triangleNumber(int[] nums) {\n    if (nums.length < 3)\n      return 0;\n\n    int ans = 0;\n\n    Arrays.sort(nums);\n\n    for (int k = nums.length - 1; k > 1; --k) {\n      int i = 0;\n      int j = k - 1;\n      while (i < j)\n        if (nums[i] + nums[j] > nums[k]) {\n          // (nums[i], nums[j], nums[k])\n          // (nums[i + 1], nums[j], nums[k])\n          // ...\n          // (nums[j - 1], nums[j], nums[k])\n          ans += j - i;\n          --j;\n        } else {\n          ++i;\n        }\n    }\n\n    return ans;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int triangleNumber(vector<int>& nums) {\n    if (nums.size() < 3)\n      return 0;\n\n    int ans = 0;\n\n    sort(begin(nums), end(nums));\n\n    for (int k = nums.size() - 1; k > 1; --k) {\n      int i = 0;\n      int j = k - 1;\n      while (i < j)\n        if (nums[i] + nums[j] > nums[k]) {\n          // (nums[i], nums[j], nums[k])\n          // (nums[i + 1], nums[j], nums[k])\n          // ...\n          // (nums[j - 1], nums[j], nums[k])\n          ans += j - i;\n          --j;\n        } else {\n          ++i;\n        }\n    }\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "3sum-smaller",
+    "find-polygon-with-the-largest-perimeter"
+  ],
+  "hasPythonJudge": false
+}

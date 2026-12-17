@@ -1,0 +1,45 @@
+{
+  "id": 840,
+  "slug": "largest-multiple-of-three",
+  "title": "Largest Multiple of Three",
+  "difficulty": "Hard",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Math",
+    "Dynamic Programming",
+    "Greedy",
+    "Sorting"
+  ],
+  "statementMd": "Given an array of digits `digits`, return *the largest multiple of **three** that can be formed by concatenating some of the given digits in **any order***. If there is no answer return an empty string.\n\nSince the answer may not fit in an integer data type, return the answer as a string. Note that the returning answer must not contain unnecessary leading zeros.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** digits = [8,1,9]\n**Output:** \"981\"\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** digits = [8,6,7,1,0]\n**Output:** \"8760\"\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** digits = [1]\n**Output:** \"\"\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= digits.length <= 104`\n\n- `0 <= digits[i] <= 9`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "A number is a multiple of three if and only if its sum of digits is a multiple of three."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Use dynamic programming."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "To find the maximum number, try to maximize the number of digits of the number."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

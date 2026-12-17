@@ -1,0 +1,47 @@
+{
+  "id": 0,
+  "slug": "count-almost-equal-pairs-ii",
+  "title": "Count Almost Equal Pairs II",
+  "difficulty": "Hard",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "Sorting",
+    "Counting",
+    "Enumeration"
+  ],
+  "statementMd": "**Attention**: In this version, the number of operations that can be performed, has been increased to **twice**.\n\nYou are given an array `nums` consisting of positive integers.\n\nWe call two integers `x` and `y` **almost equal** if both integers can become equal after performing the following operation **at most twice**:\n\n- Choose **either** `x` or `y` and swap any two digits within the chosen number.\n\nReturn the number of indices `i` and `j` in `nums` where `i < j` such that `nums[i]` and `nums[j]` are **almost equal**.\n\n**Note** that it is allowed for an integer to have leading zeros after performing an operation.\n\n \n\n**Example 1:**\n\n**Input:** nums = [1023,2310,2130,213]\n\n**Output:** 4\n\n**Explanation:**\n\nThe almost equal pairs of elements are:\n\n- 1023 and 2310. By swapping the digits 1 and 2, and then the digits 0 and 3 in 1023, you get 2310.\n\n- 1023 and 213. By swapping the digits 1 and 0, and then the digits 1 and 2 in 1023, you get 0213, which is 213.\n\n- 2310 and 213. By swapping the digits 2 and 0, and then the digits 3 and 2 in 2310, you get 0213, which is 213.\n\n- 2310 and 2130. By swapping the digits 3 and 1 in 2310, you get 2130.\n\n**Example 2:**\n\n**Input:** nums = [1,10,100]\n\n**Output:** 3\n\n**Explanation:**\n\nThe almost equal pairs of elements are:\n\n- 1 and 10. By swapping the digits 1 and 0 in 10, you get 01 which is 1.\n\n- 1 and 100. By swapping the second 0 with the digit 1 in 100, you get 001, which is 1.\n\n- 10 and 100. By swapping the first 0 with the digit 1 in 100, you get 010, which is 10.\n\n \n\n**Constraints:**\n\n- `2 <= nums.length <= 5000`\n\n- `1 <= nums[i] < 107`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "For each element, find all possible integers we can get by applying the operations."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Store the frequencies of all the integers in a hashmap."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "find-the-occurrence-of-first-almost-equal-substring"
+  ],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,184 @@
+{
+  "id": 302,
+  "slug": "minimum-window-substring-with-all-characters",
+  "title": "Minimum Window Substring with All Characters",
+  "difficulty": "Medium",
+  "pattern": "sliding-window",
+  "topics": [
+    "dataset",
+    "sliding window"
+  ],
+  "statementMd": "# Minimum Window Substring\nGiven a string `s` and a string `t`, find the minimum window in `s` which will contain all the characters in `t`. If there is no such window in `s` that covers all characters in `t`, return an empty string. If there are multiple minimum-size windows, return the leftmost one.",
+  "constraintsMd": "- `s` and `t` consist of uppercase and lowercase English letters.\n- 1 <= `s.length`, `t.length` <= 10^5",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a sliding window to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, s: str, t: str) -> str:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"s\":\"bba\",\"t\":\"ab\"}",
+      "expectedStdout": "ba"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"s\":\"aa\",\"t\":\"aa\"}",
+      "expectedStdout": "aa"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"s\":\"ADOBECODEBANC\",\"t\":\"ABC\"}",
+      "expectedStdout": "BANC"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"s\":\"a\",\"t\":\"a\"}",
+      "expectedStdout": "a"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"s\":\"abc\",\"t\":\"bca\"}",
+      "expectedStdout": "abc"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"s\":\"abcdef\",\"t\":\"defab\"}",
+      "expectedStdout": "abcdef"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"s\":\"abcdabc\",\"t\":\"abcd\"}",
+      "expectedStdout": "abcd"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"s\":\"abcdefghijklmnopqrstuvwxyz\",\"t\":\"zyxwvutsrqponmlkjihgfedcba\"}",
+      "expectedStdout": "abcdefghijklmnopqrstuvwxyz"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"s\":\"ababababab\",\"t\":\"ab\"}",
+      "expectedStdout": "ab"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"s\":\"abcdefghij\",\"t\":\"hij\"}",
+      "expectedStdout": "hij"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"s\":\"abcdefghijklmnopqrstuvwxyz\",\"t\":\"abc\"}",
+      "expectedStdout": "abc"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"s\":\"aabbccddeeffgghhiijjkkllmmnnooppqqrrssttuuvvwwxxyyzz\",\"t\":\"abc\"}",
+      "expectedStdout": "abbc"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"s\":\"abababababababababab\",\"t\":\"abab\"}",
+      "expectedStdout": "abab"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"s\":\"abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyz\",\"t\":\"abcdefghijklmnopqrstuvwxyz\"}",
+      "expectedStdout": "abcdefghijklmnopqrstuvwxyz"
+    },
+    {
+      "order": 16,
+      "stdin": "{\"s\":\"abcabc\",\"t\":\"abc\"}",
+      "expectedStdout": "abc"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"s\":\"xyz\",\"t\":\"x\"}",
+      "expectedStdout": "x"
+    },
+    {
+      "order": 18,
+      "stdin": "{\"s\":\"aaaa\",\"t\":\"aa\"}",
+      "expectedStdout": "aa"
+    },
+    {
+      "order": 19,
+      "stdin": "{\"s\":\"abcdefg\",\"t\":\"cde\"}",
+      "expectedStdout": "cde"
+    },
+    {
+      "order": 20,
+      "stdin": "{\"s\":\"abababab\",\"t\":\"baba\"}",
+      "expectedStdout": "abab"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"s\":\"abcdefgh\",\"t\":\"hgfedcba\"}",
+      "expectedStdout": "abcdefgh"
+    },
+    {
+      "order": 22,
+      "stdin": "{\"s\":\"zyxwvutsrqponmlkjihgfedcba\",\"t\":\"fedcba\"}",
+      "expectedStdout": "fedcba"
+    },
+    {
+      "order": 23,
+      "stdin": "{\"s\":\"ababababababababababab\",\"t\":\"abababab\"}",
+      "expectedStdout": "abababab"
+    },
+    {
+      "order": 24,
+      "stdin": "{\"s\":\"kkkkkkkkk\",\"t\":\"k\"}",
+      "expectedStdout": "k"
+    },
+    {
+      "order": 25,
+      "stdin": "{\"s\":\"abcdefgh\",\"t\":\"cdef\"}",
+      "expectedStdout": "cdef"
+    },
+    {
+      "order": 26,
+      "stdin": "{\"s\":\"abcdefghij\",\"t\":\"aceg\"}",
+      "expectedStdout": "abcdefg"
+    },
+    {
+      "order": 27,
+      "stdin": "{\"s\":\"zyxwvutsrqponmlkjihgfedcba\",\"t\":\"nop\"}",
+      "expectedStdout": "pon"
+    },
+    {
+      "order": 28,
+      "stdin": "{\"s\":\"ababababababababababababababab\",\"t\":\"ababababab\"}",
+      "expectedStdout": "ababababab"
+    },
+    {
+      "order": 29,
+      "stdin": "{\"s\":\"aaaaabbbbbccccc\",\"t\":\"abc\"}",
+      "expectedStdout": "abbbbbc"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

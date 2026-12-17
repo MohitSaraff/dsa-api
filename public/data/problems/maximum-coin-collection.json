@@ -1,0 +1,42 @@
+{
+  "id": 1187,
+  "slug": "maximum-coin-collection",
+  "title": "Maximum Coin Collection",
+  "difficulty": "Medium",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Dynamic Programming"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Can we use dynamic programming?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Use dynamic programming with states: `dp[i][lane][rem]` = the maximum number of coins you can obtain when you are at mile `i` in the given `lane` with `rem` switches remaining."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

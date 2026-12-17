@@ -1,0 +1,43 @@
+{
+  "id": 0,
+  "slug": "check-if-a-string-can-break-another-string",
+  "title": "Check If a String Can Break Another String",
+  "difficulty": "Medium",
+  "pattern": "greedy",
+  "topics": [
+    "String",
+    "Greedy",
+    "Sorting"
+  ],
+  "statementMd": "Given two strings: `s1` and `s2` with the same size, check if some permutation of string `s1` can break some permutation of string `s2` or vice-versa. In other words `s2` can break `s1` or vice-versa.\n\nA string `x` can break string `y` (both of size `n`) if `x[i] >= y[i]` (in alphabetical order) for all `i` between `0` and `n-1`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** s1 = \"abc\", s2 = \"xya\"\n**Output:** true\n**Explanation:** \"ayx\" is a permutation of s2=\"xya\" which can break to string \"abc\" which is a permutation of s1=\"abc\".\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** s1 = \"abe\", s2 = \"acd\"\n**Output:** false\n**Explanation:** All permutations for s1=\"abe\" are: \"abe\", \"aeb\", \"bae\", \"bea\", \"eab\" and \"eba\" and all permutation for s2=\"acd\" are: \"acd\", \"adc\", \"cad\", \"cda\", \"dac\" and \"dca\". However, there is not any permutation from s1 which can break some permutation from s2 and vice-versa.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** s1 = \"leetcodee\", s2 = \"interview\"\n**Output:** true\n\n```\n\n \n\n**Constraints:**\n\n- `s1.length == n`\n\n- `s2.length == n`\n\n- `1 <= n <= 10^5`\n\n- All strings consist of lowercase English letters.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Sort both strings and then check if one of them can break the other."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a greedy to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

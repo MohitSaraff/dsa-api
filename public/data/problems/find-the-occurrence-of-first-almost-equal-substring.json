@@ -1,0 +1,45 @@
+{
+  "id": 0,
+  "slug": "find-the-occurrence-of-first-almost-equal-substring",
+  "title": "Find the Occurrence of First Almost Equal Substring",
+  "difficulty": "Hard",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "String",
+    "String Matching"
+  ],
+  "statementMd": "You are given two strings `s` and `pattern`.\n\nA string `x` is called **almost equal** to `y` if you can change **at most** one character in `x` to make it *identical* to `y`.\n\nReturn the **smallest** *starting index* of a substring in `s` that is **almost equal** to `pattern`. If no such index exists, return `-1`.\n\nA **substring** is a contiguous **non-empty** sequence of characters within a string.\n \n\n**Example 1:**\n\n**Input:** s = \"abcdefg\", pattern = \"bcdffg\"\n\n**Output:** 1\n\n**Explanation:**\n\nThe substring `s[1..6] == \"bcdefg\"` can be converted to `\"bcdffg\"` by changing `s[4]` to `\"f\"`.\n\n**Example 2:**\n\n**Input:** s = \"ababbababa\", pattern = \"bacaba\"\n\n**Output:** 4\n\n**Explanation:**\n\nThe substring `s[4..9] == \"bababa\"` can be converted to `\"bacaba\"` by changing `s[6]` to `\"c\"`.\n\n**Example 3:**\n\n**Input:** s = \"abcd\", pattern = \"dba\"\n\n**Output:** -1\n\n**Example 4:**\n\n**Input:** s = \"dde\", pattern = \"d\"\n\n**Output:** 0\n\n \n\n**Constraints:**\n\n- `1 <= pattern.length < s.length <= 105`\n\n- `s` and `pattern` consist only of lowercase English letters.\n\n \n\n**Follow-up:** Could you solve the problem if **at most** `k` **consecutive** characters can be changed?",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Let `dp1[i]` represent the maximum length of a substring of `s` starting at index `i` that is also a prefix of `pattern`."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Let `dp2[i]` represent the maximum length of a substring of `s` ending at index `i` that is also a suffix of `pattern`."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Consider a window of size `pattern.length`. If `dp1[i] + i == i + pattern.length - 1 - dp2[i + pattern.length - 1]`, what does this signify?"
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "check-whether-two-strings-are-almost-equivalent",
+    "count-almost-equal-pairs-ii"
+  ],
+  "hasPythonJudge": false
+}

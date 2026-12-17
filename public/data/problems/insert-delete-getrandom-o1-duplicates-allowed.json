@@ -1,0 +1,72 @@
+{
+  "id": 0,
+  "slug": "insert-delete-getrandom-o1-duplicates-allowed",
+  "title": "Insert Delete GetRandom O(1) - Duplicates allowed",
+  "difficulty": "Hard",
+  "pattern": "math-geometry",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "Math",
+    "Design",
+    "Randomized"
+  ],
+  "statementMd": "`RandomizedCollection` is a data structure that contains a collection of numbers, possibly duplicates (i.e., a multiset). It should support inserting and removing specific elements and also reporting a random element.\n\nImplement the `RandomizedCollection` class:\n\n- `RandomizedCollection()` Initializes the empty `RandomizedCollection` object.\n\n- `bool insert(int val)` Inserts an item `val` into the multiset, even if the item is already present. Returns `true` if the item is not present, `false` otherwise.\n\n- `bool remove(int val)` Removes an item `val` from the multiset if present. Returns `true` if the item is present, `false` otherwise. Note that if `val` has multiple occurrences in the multiset, we only remove one of them.\n\n- `int getRandom()` Returns a random element from the current multiset of elements. The probability of each element being returned is **linearly related** to the number of the same values the multiset contains.\n\nYou must implement the functions of the class such that each function works on **average** `O(1)` time complexity.\n\n**Note:** The test cases are generated such that `getRandom` will only be called if there is **at least one** item in the `RandomizedCollection`.\n\n \n\n**Example 1:**\n\n```\n\n**Input**\n[\"RandomizedCollection\", \"insert\", \"insert\", \"insert\", \"getRandom\", \"remove\", \"getRandom\"]\n[[], [1], [1], [2], [], [1], []]\n**Output**\n[null, true, false, true, 2, true, 1]\n\n**Explanation**\nRandomizedCollection randomizedCollection = new RandomizedCollection();\nrandomizedCollection.insert(1);   // return true since the collection does not contain 1.\n                                  // Inserts 1 into the collection.\nrandomizedCollection.insert(1);   // return false since the collection contains 1.\n                                  // Inserts another 1 into the collection. Collection now contains [1,1].\nrandomizedCollection.insert(2);   // return true since the collection does not contain 2.\n                                  // Inserts 2 into the collection. Collection now contains [1,1,2].\nrandomizedCollection.getRandom(); // getRandom should:\n                                  // - return 1 with probability 2/3, or\n                                  // - return 2 with probability 1/3.\nrandomizedCollection.remove(1);   // return true since the collection contains 1.\n                                  // Removes 1 from the collection. Collection now contains [1,2].\nrandomizedCollection.getRandom(); // getRandom should return 1 or 2, both equally likely.\n\n```\n\n \n\n**Constraints:**\n\n- `-231 <= val <= 231 - 1`\n\n- At most `2 * 105` calls **in total** will be made to `insert`, `remove`, and `getRandom`.\n\n- There will be **at least one** element in the data structure when `getRandom` is called.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a math geometry to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass RandomizedCollection:\n  def __init__(self):\n    \"\"\"\n    Initialize your data structure here.\n    \"\"\"\n    self.vals = []\n    self.valToIndices = defaultdict(list)\n\n  def insert(self, val: int) -> bool:\n    \"\"\"\n    Inserts a value to the collection. Returns true if the collection did not already contain the specified element.\n    \"\"\"\n    self.valToIndices[val].append(len(self.vals))\n    self.vals.append([val, len(self.valToIndices[val]) - 1])\n    return len(self.valToIndices[val]) == 1\n\n  def remove(self, val: int) -> bool:\n    \"\"\"\n    Removes a value from the collection. Returns true if the collection contained the specified element.\n    \"\"\"\n    if val not in self.valToIndices or self.valToIndices[val] == []:\n      return False\n\n    index = self.valToIndices[val][-1]\n    self.valToIndices[self.vals[-1][0]][self.vals[-1][1]] = index\n    self.valToIndices[val].pop()\n    self.vals[index] = self.vals[-1]\n    self.vals.pop()\n    return True\n\n  def getRandom(self) -> int:\n    \"\"\"\n    Get a random element from the collection.\n    \"\"\"\n    index = randint(0, len(self.vals) - 1)\n    return self.vals[index][0]",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Item {\n  public int val;\n  public int indexInMap;\n  public Item(int val, int indexInMap) {\n    this.val = val;\n    this.indexInMap = indexInMap;\n  }\n}\n\nclass RandomizedCollection {\n  /**\n   * Inserts a value to the collection. Returns true if the collection did not already contain the\n   * specified element.\n   */\n  public boolean insert(int val) {\n    valToIndices.putIfAbsent(val, new ArrayList<>());\n    valToIndices.get(val).add(items.size());\n    items.add(new Item(val, valToIndices.get(val).size() - 1));\n    return valToIndices.get(val).size() == 1;\n  }\n\n  /**\n   * Removes a value from the collection. Returns true if the collection contained the specified\n   * element.\n   */\n  public boolean remove(int val) {\n    if (!valToIndices.containsKey(val))\n      return false;\n\n    final int index = lastIndex(valToIndices.get(val));\n    valToIndices.get(last(items).val).set(last(items).indexInMap, index);\n    final int indicesSize = valToIndices.get(val).size();\n    valToIndices.get(val).remove(indicesSize - 1);\n    if (valToIndices.get(val).isEmpty())\n      valToIndices.remove(val);\n    items.set(index, last(items));\n    items.remove(items.size() - 1);\n    return true;\n  }\n\n  /** Get a random element from the collection. */\n  public int getRandom() {\n    final int index = rand.nextInt(items.size());\n    return items.get(index).val;\n  }\n\n  private Map<Integer, List<Integer>> valToIndices = new HashMap<>();\n  private List<Item> items = new ArrayList<>();\n  private Random rand = new Random();\n\n  private int lastIndex(List<Integer> indices) {\n    return indices.get(indices.size() - 1);\n  }\n\n  private Item last(List<Item> items) {\n    return items.get(items.size() - 1);\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "struct Item {\n  int val;\n  int indexInMap;\n  Item(int val, int indexInMap) : val(val), indexInMap(indexInMap) {}\n};\n\nclass RandomizedCollection {\n public:\n  /** Inserts a value to the collection. Returns true if the collection did not\n   * already contain the specified element. */\n  bool insert(int val) {\n    valToIndices[val].push_back(items.size());\n    items.emplace_back(val, valToIndices[val].size() - 1);\n    return valToIndices[val].size() == 1;\n  }\n\n  /** Removes a value from the collection. Returns true if the collection\n   * contained the specified element. */\n  bool remove(int val) {\n    if (!valToIndices.count(val))\n      return false;\n\n    const int index = valToIndices[val].back();\n    valToIndices[items.back().val][items.back().indexInMap] = index;\n    valToIndices[val].pop_back();\n    if (valToIndices[val].empty())\n      valToIndices.erase(val);\n    items[index] = items.back();\n    items.pop_back();\n    return true;\n  }\n\n  /** Get a random element from the collection. */\n  int getRandom() {\n    const int index = rand() % items.size();\n    return items[index].val;\n  }\n\n private:\n  unordered_map<int, vector<int>> valToIndices;\n  vector<Item> items;\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "insert-delete-getrandom-o1"
+  ],
+  "hasPythonJudge": false
+}

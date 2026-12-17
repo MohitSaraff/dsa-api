@@ -1,0 +1,71 @@
+{
+  "id": 0,
+  "slug": "nested-list-weight-sum",
+  "title": "Nested List Weight Sum",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Depth-First Search",
+    "Breadth-First Search"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def depthSum(self, nestedList: List[NestedInteger]) -> int:\n    ans = 0\n    depth = 0\n    q = deque()\n\n    def addIntegers(nestedList: List[NestedInteger]) -> None:\n      for ni in nestedList:\n        q.append(ni)\n\n    addIntegers(nestedList)\n\n    while q:\n      depth += 1\n      for _ in range(len(q)):\n        ni = q.popleft()\n        if ni.isInteger():\n          ans += ni.getInteger() * depth\n        else:\n          addIntegers(ni.getList())\n\n    return ans",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int depthSum(List<NestedInteger> nestedList) {\n    int ans = 0;\n    int depth = 0;\n    Queue<NestedInteger> q = new ArrayDeque<>();\n\n    addIntegers(q, nestedList);\n\n    while (!q.isEmpty()) {\n      ++depth;\n      for (int sz = q.size(); sz > 0; --sz) {\n        final NestedInteger ni = q.poll();\n        if (ni.isInteger())\n          ans += ni.getInteger() * depth;\n        else\n          addIntegers(q, ni.getList());\n      }\n    }\n\n    return ans;\n  }\n\n  private void addIntegers(Queue<NestedInteger> q, List<NestedInteger> nestedList) {\n    for (final NestedInteger ni : nestedList)\n      q.offer(ni);\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int depthSum(vector<NestedInteger>& nestedList) {\n    int ans = 0;\n    int depth = 0;\n    queue<NestedInteger> q;\n\n    addIntegers(q, nestedList);\n\n    while (!q.empty()) {\n      ++depth;\n      for (int sz = q.size(); sz > 0; --sz) {\n        const NestedInteger ni = q.front();\n        q.pop();\n        if (ni.isInteger())\n          ans += ni.getInteger() * depth;\n        else\n          addIntegers(q, ni.getList());\n      }\n    }\n\n    return ans;\n  }\n\n private:\n  void addIntegers(queue<NestedInteger>& q,\n                   const vector<NestedInteger>& nestedList) {\n    for (const NestedInteger& ni : nestedList)\n      q.push(ni);\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "nested-list-weight-sum-ii",
+    "array-nesting",
+    "employee-importance"
+  ],
+  "hasPythonJudge": false
+}

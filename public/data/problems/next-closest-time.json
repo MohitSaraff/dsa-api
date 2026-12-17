@@ -1,0 +1,69 @@
+{
+  "id": 0,
+  "slug": "next-closest-time",
+  "title": "Next Closest Time",
+  "difficulty": "Medium",
+  "pattern": "backtracking",
+  "topics": [
+    "Hash Table",
+    "String",
+    "Backtracking",
+    "Enumeration"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a backtracking to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def nextClosestTime(self, time: str) -> str:\n    ans = list(time)\n    digits = sorted(ans)\n\n    def nextClosest(digit: chr, limit: chr) -> chr:\n      next = bisect_right(digits, digit)\n      return digits[0] if next == 4 or digits[next] > limit else digits[next]\n\n    ans[4] = nextClosest(ans[4], '9')\n    if time[4] < ans[4]:\n      return ''.join(ans)\n\n    ans[3] = nextClosest(ans[3], '5')\n    if time[3] < ans[3]:\n      return ''.join(ans)\n\n    ans[1] = nextClosest(ans[1], '3' if ans[0] == '2' else '9')\n    if time[1] < ans[1]:\n      return ''.join(ans)\n\n    ans[0] = nextClosest(ans[0], '2')\n    return ''.join(ans)",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public String nextClosestTime(String time) {\n    char[] ans = time.toCharArray();\n    Character[] digits = {ans[0], ans[1], ans[3], ans[4]};\n    TreeSet<Character> digitsSet = new TreeSet<Character>(Arrays.asList(digits));\n\n    ans[4] = nextClosest(digitsSet, ans[4], '9');\n    if (time.charAt(4) < ans[4])\n      return new String(ans);\n\n    ans[3] = nextClosest(digitsSet, ans[3], '5');\n    if (time.charAt(3) < ans[3])\n      return new String(ans);\n\n    ans[1] = nextClosest(digitsSet, ans[1], ans[0] == '2' ? '3' : '9');\n    if (time.charAt(1) < ans[1])\n      return new String(ans);\n\n    ans[0] = nextClosest(digitsSet, ans[0], '2');\n    return new String(ans);\n  }\n\n  private char nextClosest(TreeSet<Character> digitsSet, char digit, char limit) {\n    Character next = digitsSet.higher(digit);\n    return next == null || next > limit ? digitsSet.first() : next;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  string nextClosestTime(string time) {\n    const set<char> digitsSet{time[0], time[1], time[3], time[4]};\n    string ans = time;\n\n    ans[4] = nextClosest(digitsSet, ans[4], '9');\n    if (time[4] < ans[4])\n      return ans;\n\n    ans[3] = nextClosest(digitsSet, ans[3], '5');\n    if (time[3] < ans[3])\n      return ans;\n\n    ans[1] = nextClosest(digitsSet, ans[1], ans[0] == '2' ? '3' : '9');\n    if (time[1] < ans[1])\n      return ans;\n\n    ans[0] = nextClosest(digitsSet, ans[0], '2');\n    return ans;\n  }\n\n private:\n  char nextClosest(const set<char>& digitsSet, char digit, char limit) {\n    auto it = digitsSet.upper_bound(digit);\n    return it == end(digitsSet) || *it > limit ? *begin(digitsSet) : *it;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

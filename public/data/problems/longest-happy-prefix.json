@@ -1,0 +1,49 @@
+{
+  "id": 0,
+  "slug": "longest-happy-prefix",
+  "title": "Longest Happy Prefix",
+  "difficulty": "Hard",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "String",
+    "Rolling Hash",
+    "String Matching",
+    "Hash Function"
+  ],
+  "statementMd": "A string is called a **happy prefix** if is a **non-empty** prefix which is also a suffix (excluding itself).\n\nGiven a string `s`, return *the **longest happy prefix** of* `s`. Return an empty string `\"\"` if no such prefix exists.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** s = \"level\"\n**Output:** \"l\"\n**Explanation:** s contains 4 prefix excluding itself (\"l\", \"le\", \"lev\", \"leve\"), and suffix (\"l\", \"el\", \"vel\", \"evel\"). The largest prefix which is also suffix is given by \"l\".\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** s = \"ababab\"\n**Output:** \"abab\"\n**Explanation:** \"abab\" is the largest prefix which is also suffix. They can overlap in the original string.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= s.length <= 105`\n\n- `s` contains only lowercase English letters.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Use Longest Prefix Suffix (KMP-table) or String Hashing."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "sum-of-scores-of-built-strings",
+    "maximum-deletions-on-a-string",
+    "minimum-time-to-revert-word-to-initial-state-ii",
+    "minimum-time-to-revert-word-to-initial-state-i"
+  ],
+  "hasPythonJudge": false
+}

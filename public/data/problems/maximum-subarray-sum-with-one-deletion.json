@@ -1,0 +1,72 @@
+{
+  "id": 812,
+  "slug": "maximum-subarray-sum-with-one-deletion",
+  "title": "Maximum Subarray Sum with One Deletion",
+  "difficulty": "Medium",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Dynamic Programming"
+  ],
+  "statementMd": "Given an array of integers, return the maximum sum for a **non-empty** subarray (contiguous elements) with at most one element deletion. In other words, you want to choose a subarray and optionally delete one element from it so that there is still at least one element left and the sum of the remaining elements is maximum possible.\n\nNote that the subarray needs to be **non-empty** after deleting one element.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** arr = [1,-2,0,3]\n**Output:** 4\n**Explanation: **Because we can choose [1, -2, 0, 3] and drop -2, thus the subarray [1, 0, 3] becomes the maximum value.\n```\n\n**Example 2:**\n\n```\n\n**Input:** arr = [1,-2,-2,3]\n**Output:** 3\n**Explanation: **We just choose [3] and it's the maximum sum.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** arr = [-1,-1,-1,-1]\n**Output:** -1\n**Explanation:** The final subarray needs to be non-empty. You can't choose [-1] and delete -1 from it, then get an empty subarray to make the sum equals to 0.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= arr.length <= 105`\n\n- `-104 <= arr[i] <= 104`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "How to solve this problem if no deletions are allowed ?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Try deleting each element and find the maximum subarray sum to both sides of that element."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "To do that efficiently, use the idea of Kadane's algorithm."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"eggs\":2,\"floors\":10}",
+      "expectedStdout": "19"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"eggs\":3,\"floors\":5}",
+      "expectedStdout": "10"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"eggs\":1,\"floors\":100}",
+      "expectedStdout": "100"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"eggs\":10,\"floors\":1}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"eggs\":2,\"floors\":0}",
+      "expectedStdout": "0"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [
+    "maximize-subarray-sum-after-removing-all-occurrences-of-one-element",
+    "maximum-unique-subarray-sum-after-deletion"
+  ],
+  "hasPythonJudge": false
+}

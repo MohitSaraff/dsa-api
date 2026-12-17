@@ -1,0 +1,69 @@
+{
+  "id": 23,
+  "slug": "course-scheduling-with-prerequisites-and-maximum-semester-load",
+  "title": "Course Scheduling with Prerequisites and Maximum Semester Load",
+  "difficulty": "Hard",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "arrays",
+    "dataset"
+  ],
+  "statementMd": "You are given a list of courses that need to be taken to complete a degree. Each course may have prerequisites, represented as pairs of (course, prerequisite). You are also given the maximum number of courses that can be taken in a single semester, `k`. Determine if it is possible to complete all courses, and if so, find the minimum number of semesters required. If it is not possible to complete all courses due to a cycle or the semester load constraint, return -1.",
+  "constraintsMd": "- 1 <= max_courses_per_semester <= num_courses\n- 0 <= prerequisite[i][0], prerequisite[i][1] < num_courses\n- 0 <= len(prerequisites) <= 5000\n- 1 <= num_courses <= 1000",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, num_courses: int, prerequisites: list, max_courses_per_semester: int) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"num_courses\":4,\"prerequisites\":[[1,0],[2,0],[3,1],[3,2]],\"max_courses_per_semester\":2}",
+      "expectedStdout": "2"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"num_courses\":2,\"prerequisites\":[[1,0],[0,1]],\"max_courses_per_semester\":1}",
+      "expectedStdout": "-1"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"num_courses\":3,\"prerequisites\":[[1,0],[2,1]],\"max_courses_per_semester\":1}",
+      "expectedStdout": "3"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"num_courses\":5,\"prerequisites\":[[0,1],[0,2],[1,3],[2,3],[3,4]],\"max_courses_per_semester\":2}",
+      "expectedStdout": "3"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"num_courses\":3,\"prerequisites\":[],\"max_courses_per_semester\":2}",
+      "expectedStdout": "2"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

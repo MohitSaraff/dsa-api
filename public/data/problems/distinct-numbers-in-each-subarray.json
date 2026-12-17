@@ -1,0 +1,43 @@
+{
+  "id": 0,
+  "slug": "distinct-numbers-in-each-subarray",
+  "title": "Distinct Numbers in Each Subarray",
+  "difficulty": "Medium",
+  "pattern": "sliding-window",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "Sliding Window"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Keep a frequency map of the elements in each window."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "When the frequency of the element is 0, remove it from the map."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "The answer to each window is the size of the map."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

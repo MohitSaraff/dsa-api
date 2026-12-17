@@ -1,0 +1,74 @@
+{
+  "id": 0,
+  "slug": "populating-next-right-pointers-in-each-node",
+  "title": "Populating Next Right Pointers in Each Node",
+  "difficulty": "Medium",
+  "pattern": "linked-list",
+  "topics": [
+    "Linked List",
+    "Tree",
+    "Depth-First Search",
+    "Breadth-First Search",
+    "Binary Tree"
+  ],
+  "statementMd": "You are given a **perfect binary tree** where all leaves are on the same level, and every parent has two children. The binary tree has the following definition:\n\n```\n\nstruct Node {\n  int val;\n  Node *left;\n  Node *right;\n  Node *next;\n}\n\n```\n\nPopulate each next pointer to point to its next right node. If there is no next right node, the next pointer should be set to `NULL`.\n\nInitially, all next pointers are set to `NULL`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** root = [1,2,3,4,5,6,7]\n**Output:** [1,#,2,3,#,4,5,6,7,#]\n**Explanation: **Given the above perfect binary tree (Figure A), your function should populate each next pointer to point to its next right node, just like in Figure B. The serialized output is in level order as connected by the next pointers, with '#' signifying the end of each level.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** root = []\n**Output:** []\n\n```\n\n \n\n**Constraints:**\n\n- The number of nodes in the tree is in the range `[0, 212 - 1]`.\n\n- `-1000 <= Node.val <= 1000`\n\n \n\n**Follow-up:**\n\n- You may only use constant extra space.\n\n- The recursive approach is fine. You may assume implicit stack space does not count as extra space for this problem.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a linked list to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def connect(self, root: 'Optional[Node]') -> 'Optional[Node]':\n    if not root:\n      return None\n\n    def connectTwoNodes(p, q) -> None:\n      if not p:\n        return\n      p.next = q\n      connectTwoNodes(p.left, p.right)\n      connectTwoNodes(q.left, q.right)\n      connectTwoNodes(p.right, q.left)\n\n    connectTwoNodes(root.left, root.right)\n    return root",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public Node connect(Node root) {\n    if (root == null)\n      return null;\n    connectTwoNodes(root.left, root.right);\n    return root;\n  }\n\n  private void connectTwoNodes(Node p, Node q) {\n    if (p == null)\n      return;\n    p.next = q;\n    connectTwoNodes(p.left, p.right);\n    connectTwoNodes(q.left, q.right);\n    connectTwoNodes(p.right, q.left);\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  Node* connect(Node* root) {\n    if (root == nullptr)\n      return nullptr;\n    connectTwoNodes(root->left, root->right);\n    return root;\n  }\n\n private:\n  void connectTwoNodes(Node* p, Node* q) {\n    if (p == nullptr)\n      return;\n    p->next = q;\n    connectTwoNodes(p->left, p->right);\n    connectTwoNodes(q->left, q->right);\n    connectTwoNodes(p->right, q->left);\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "populating-next-right-pointers-in-each-node-ii",
+    "binary-tree-right-side-view",
+    "cycle-length-queries-in-a-tree"
+  ],
+  "hasPythonJudge": false
+}

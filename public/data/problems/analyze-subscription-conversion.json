@@ -1,0 +1,41 @@
+{
+  "id": 0,
+  "slug": "analyze-subscription-conversion",
+  "title": "Analyze Subscription Conversion ",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Database"
+  ],
+  "statementMd": "Table: `UserActivity`\n\n```\n\n+------------------+---------+\n| Column Name      | Type    |\n+------------------+---------+\n| user_id          | int     |\n| activity_date    | date    |\n| activity_type    | varchar |\n| activity_duration| int     |\n+------------------+---------+\n(user_id, activity_date, activity_type) is the unique key for this table.\nactivity_type is one of ('free_trial', 'paid', 'cancelled').\nactivity_duration is the number of minutes the user spent on the platform that day.\nEach row represents a user's activity on a specific date.\n\n```\n\nA subscription service wants to analyze user behavior patterns. The company offers a `7`-day **free trial**, after which users can subscribe to a **paid plan** or **cancel**. Write a solution to:\n\n- Find users who converted from free trial to paid subscription\n\n- Calculate each user's **average daily activity duration** during their **free trial** period (rounded to `2` decimal places)\n\n- Calculate each user's **average daily activity duration** during their **paid** subscription period (rounded to `2` decimal places)\n\nReturn *the result table ordered by *`user_id`* in **ascending** order*.\n\nThe result format is in the following example.\n\n \n\n**Example:**\n\n**Input:**\n\nUserActivity table:\n\n```\n\n+---------+---------------+---------------+-------------------+\n| user_id | activity_date | activity_type | activity_duration |\n+---------+---------------+---------------+-------------------+\n| 1       | 2023-01-01    | free_trial    | 45                |\n| 1       | 2023-01-02    | free_trial    | 30                |\n| 1       | 2023-01-05    | free_trial    | 60                |\n| 1       | 2023-01-10    | paid          | 75                |\n| 1       | 2023-01-12    | paid          | 90                |\n| 1       | 2023-01-15    | paid          | 65                |\n| 2       | 2023-02-01    | free_trial    | 55                |\n| 2       | 2023-02-03    | free_trial    | 25                |\n| 2       | 2023-02-07    | free_trial    | 50                |\n| 2       | 2023-02-10    | cancelled     | 0                 |\n| 3       | 2023-03-05    | free_trial    | 70                |\n| 3       | 2023-03-06    | free_trial    | 60                |\n| 3       | 2023-03-08    | free_trial    | 80                |\n| 3       | 2023-03-12    | paid          | 50                |\n| 3       | 2023-03-15    | paid          | 55                |\n| 3       | 2023-03-20    | paid          | 85                |\n| 4       | 2023-04-01    | free_trial    | 40                |\n| 4       | 2023-04-03    | free_trial    | 35                |\n| 4       | 2023-04-05    | paid          | 45                |\n| 4       | 2023-04-07    | cancelled     | 0                 |\n+---------+---------------+---------------+-------------------+\n\n```\n\n**Output:**\n\n```\n\n+---------+--------------------+-------------------+\n| user_id | trial_avg_duration | paid_avg_duration |\n+---------+--------------------+-------------------+\n| 1       | 45.00              | 76.67             |\n| 3       | 70.00              | 63.33             |\n| 4       | 37.50              | 45.00             |\n+---------+--------------------+-------------------+\n\n```\n\n**Explanation:**\n\n- **User 1:**\n\n- Had 3 days of free trial with durations of 45, 30, and 60 minutes.\n\n- Average trial duration: (45 + 30 + 60) / 3 = 45.00 minutes.\n\n- Had 3 days of paid subscription with durations of 75, 90, and 65 minutes.\n\n- Average paid duration: (75 + 90 + 65) / 3 = 76.67 minutes.\n\n- **User 2:**\n\n- Had 3 days of free trial with durations of 55, 25, and 50 minutes.\n\n- Average trial duration: (55 + 25 + 50) / 3 = 43.33 minutes.\n\n- Did not convert to a paid subscription (only had free_trial and cancelled activities).\n\n- Not included in the output because they didn't convert to paid.\n\n- **User 3:**\n\n- Had 3 days of free trial with durations of 70, 60, and 80 minutes.\n\n- Average trial duration: (70 + 60 + 80) / 3 = 70.00 minutes.\n\n- Had 3 days of paid subscription with durations of 50, 55, and 85 minutes.\n\n- Average paid duration: (50 + 55 + 85) / 3 = 63.33 minutes.\n\n- **User 4:**\n\n- Had 2 days of free trial with durations of 40 and 35 minutes.\n\n- Average trial duration: (40 + 35) / 2 = 37.50 minutes.\n\n- Had 1 day of paid subscription with duration of 45 minutes before cancelling.\n\n- Average paid duration: 45.00 minutes.\n\nThe result table only includes users who converted from free trial to paid subscription (users 1, 3, and 4), and is ordered by user_id in ascending order.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

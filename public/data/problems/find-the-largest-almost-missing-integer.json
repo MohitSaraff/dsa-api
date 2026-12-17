@@ -1,0 +1,44 @@
+{
+  "id": 0,
+  "slug": "find-the-largest-almost-missing-integer",
+  "title": "Find the Largest Almost Missing Integer",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Hash Table"
+  ],
+  "statementMd": "You are given an integer array `nums` and an integer `k`.\n\nAn integer `x` is **almost missing** from `nums` if `x` appears in *exactly* one subarray of size `k` within `nums`.\n\nReturn the **largest** **almost missing** integer from `nums`. If no such integer exists, return `-1`.\n\nA **subarray** is a contiguous sequence of elements within an array.\n \n\n**Example 1:**\n\n**Input:** nums = [3,9,2,1,7], k = 3\n\n**Output:** 7\n\n**Explanation:**\n\n- 1 appears in 2 subarrays of size 3: `[9, 2, 1]` and `[2, 1, 7]`.\n\n- 2 appears in 3 subarrays of size 3: `[3, 9, 2]`, `[9, 2, 1]`, `[2, 1, 7]`.\n\n- 3 appears in 1 subarray of size 3: `[3, 9, 2]`.\n\n- 7 appears in 1 subarray of size 3: `[2, 1, 7]`.\n\n- 9 appears in 2 subarrays of size 3: `[3, 9, 2]`, and `[9, 2, 1]`.\n\nWe return 7 since it is the largest integer that appears in exactly one subarray of size `k`.\n\n**Example 2:**\n\n**Input:** nums = [3,9,7,2,1,7], k = 4\n\n**Output:** 3\n\n**Explanation:**\n\n- 1 appears in 2 subarrays of size 4: `[9, 7, 2, 1]`, `[7, 2, 1, 7]`.\n\n- 2 appears in 3 subarrays of size 4: `[3, 9, 7, 2]`, `[9, 7, 2, 1]`, `[7, 2, 1, 7]`.\n\n- 3 appears in 1 subarray of size 4: `[3, 9, 7, 2]`.\n\n- 7 appears in 3 subarrays of size 4: `[3, 9, 7, 2]`, `[9, 7, 2, 1]`, `[7, 2, 1, 7]`.\n\n- 9 appears in 2 subarrays of size 4: `[3, 9, 7, 2]`, `[9, 7, 2, 1]`.\n\nWe return 3 since it is the largest and only integer that appears in exactly one subarray of size `k`.\n\n**Example 3:**\n\n**Input:** nums = [0,0], k = 1\n\n**Output:** -1\n\n**Explanation:**\n\nThere is no integer that appears in only one subarray of size 1.\n\n \n\n**Constraints:**\n\n- `1 <= nums.length <= 50`\n\n- `0 <= nums[i] <= 50`\n\n- `1 <= k <= nums.length`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Solve the problem for three different cases: `k = 1`, `k = n`, and `1 < k < n`"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "If `k = 1`, return the largest element that occurs exactly once in `nums`"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "If `k = n`, return the largest element in `nums`"
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "missing-number"
+  ],
+  "hasPythonJudge": false
+}

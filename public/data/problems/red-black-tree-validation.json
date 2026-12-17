@@ -1,0 +1,69 @@
+{
+  "id": 469,
+  "slug": "red-black-tree-validation",
+  "title": "Red-Black Tree Validation",
+  "difficulty": "Medium",
+  "pattern": "trees",
+  "topics": [
+    "dataset",
+    "trees"
+  ],
+  "statementMd": "Given a binary tree represented as a JSON object, determine if it is a valid Red-Black Tree. Return 1 if it is a valid Red-Black Tree, and 0 otherwise.\n\nA valid Red-Black Tree must satisfy the following properties:\n1. Each node is either red or black.\n2. The root is black.\n3. All leaves (null nodes in this representation) are considered black.\n4. If a node is red, then both its children are black.\n5. For each node, all simple paths from the node to descendant leaves contain the same number of black nodes (black-height property).",
+  "constraintsMd": "- Node values are integers.\n- Node colors are guaranteed to be either 'red' or 'black'.\n- The input tree is a valid binary tree structure represented in JSON.",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a trees to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, tree: dict) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"tree\":{\"left\":{\"left\":null,\"color\":\"red\",\"right\":null,\"value\":5},\"color\":\"black\",\"right\":{\"left\":null,\"color\":\"red\",\"right\":null,\"value\":15},\"value\":10}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"tree\":{\"left\":{\"left\":{\"left\":null,\"color\":\"red\",\"right\":null,\"value\":5},\"color\":\"black\",\"right\":{\"left\":null,\"color\":\"red\",\"right\":null,\"value\":15},\"value\":10},\"color\":\"black\",\"right\":{\"left\":null,\"color\":\"black\",\"right\":null,\"value\":30},\"value\":20}}",
+      "expectedStdout": "1"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"tree\":{\"left\":null,\"color\":\"red\",\"right\":null,\"value\":10}}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"tree\":{\"left\":{\"left\":{\"left\":null,\"color\":\"red\",\"right\":null,\"value\":2},\"color\":\"red\",\"right\":null,\"value\":5},\"color\":\"black\",\"right\":null,\"value\":10}}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"tree\":{\"left\":{\"left\":null,\"color\":\"black\",\"right\":null,\"value\":5},\"color\":\"black\",\"right\":{\"left\":null,\"color\":\"red\",\"right\":{\"left\":null,\"color\":\"black\",\"right\":null,\"value\":20},\"value\":15},\"value\":10}}",
+      "expectedStdout": "0"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,44 @@
+{
+  "id": 0,
+  "slug": "replace-elements-with-greatest-element-on-right-side",
+  "title": "Replace Elements with Greatest Element on Right Side",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array"
+  ],
+  "statementMd": "Given an array `arr`, replace every element in that array with the greatest element among the elements to its right, and replace the last element with `-1`.\n\nAfter doing so, return the array.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** arr = [17,18,5,4,6,1]\n**Output:** [18,6,6,6,1,-1]\n**Explanation:**\n- index 0 --> the greatest element to the right of index 0 is index 1 (18).\n- index 1 --> the greatest element to the right of index 1 is index 4 (6).\n- index 2 --> the greatest element to the right of index 2 is index 4 (6).\n- index 3 --> the greatest element to the right of index 3 is index 4 (6).\n- index 4 --> the greatest element to the right of index 4 is index 5 (1).\n- index 5 --> there are no elements to the right of index 5, so we put -1.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** arr = [400]\n**Output:** [-1]\n**Explanation:** There are no elements to the right of index 0.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= arr.length <= 104`\n\n- `1 <= arr[i] <= 105`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Loop through the array starting from the end."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Keep the maximum value seen so far."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "two-furthest-houses-with-different-colors",
+    "next-greater-element-iv"
+  ],
+  "hasPythonJudge": false
+}

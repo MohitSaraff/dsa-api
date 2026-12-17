@@ -1,0 +1,56 @@
+{
+  "id": 0,
+  "slug": "max-stack",
+  "title": "Max Stack",
+  "difficulty": "Hard",
+  "pattern": "stack",
+  "topics": [
+    "Linked List",
+    "Stack",
+    "Design",
+    "Doubly-Linked List",
+    "Ordered Set"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a stack to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class MaxStack {\n public:\n  void push(int x) {\n    list.push_front(x);\n    keyToIterators[x].push_back(begin(list));\n  }\n\n  int pop() {\n    const int x = list.front();\n    list.pop_front();\n    auto& iterators = keyToIterators[x];\n    iterators.pop_back();\n    if (iterators.empty())\n      keyToIterators.erase(x);\n    return x;\n  }\n\n  int top() {\n    return list.front();\n  }\n\n  int peekMax() {\n    return begin(keyToIterators)->first;\n  }\n\n  int popMax() {\n    const int x = peekMax();\n    auto& iterators = begin(keyToIterators)->second;\n    auto it = iterators.back();\n    list.erase(it);\n    iterators.pop_back();\n    if (iterators.empty())\n      keyToIterators.erase(begin(keyToIterators));\n    return x;\n  }\n\n private:\n  std::list<int> list;\n  map<int, vector<std::list<int>::iterator>, greater<>> keyToIterators;\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "min-stack"
+  ],
+  "hasPythonJudge": false
+}

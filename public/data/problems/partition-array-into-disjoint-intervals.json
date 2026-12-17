@@ -1,0 +1,71 @@
+{
+  "id": 0,
+  "slug": "partition-array-into-disjoint-intervals",
+  "title": "Partition Array into Disjoint Intervals",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array"
+  ],
+  "statementMd": "Given an integer array `nums`, partition it into two (contiguous) subarrays `left` and `right` so that:\n\n- Every element in `left` is less than or equal to every element in `right`.\n\n- `left` and `right` are non-empty.\n\n- `left` has the smallest possible size.\n\nReturn *the length of *`left`* after such a partitioning*.\n\nTest cases are generated such that partitioning exists.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** nums = [5,0,3,8,6]\n**Output:** 3\n**Explanation:** left = [5,0,3], right = [8,6]\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** nums = [1,1,1,0,6,12]\n**Output:** 4\n**Explanation:** left = [1,1,1,0], right = [6,12]\n\n```\n\n \n\n**Constraints:**\n\n- `2 <= nums.length <= 105`\n\n- `0 <= nums[i] <= 106`\n\n- There is at least one valid answer for the given input.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def partitionDisjoint(self, A: List[int]) -> int:\n    n = len(A)\n    mini = [0] * (n - 1) + [A[-1]]\n    maxi = -math.inf\n\n    for i in range(n - 2, - 1, -1):\n      mini[i] = min(mini[i + 1], A[i])\n\n    for i, a in enumerate(A):\n      maxi = max(maxi, a)\n      if maxi <= mini[i + 1]:\n        return i + 1",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int partitionDisjoint(int[] A) {\n    final int n = A.length;\n    int[] min = new int[n];\n    min[n - 1] = A[n - 1];\n    int max = Integer.MIN_VALUE;\n\n    for (int i = n - 2; i >= 0; --i)\n      min[i] = Math.min(min[i + 1], A[i]);\n\n    for (int i = 0; i < n; ++i) {\n      max = Math.max(max, A[i]);\n      if (max <= min[i + 1])\n        return i + 1;\n    }\n\n    throw new IllegalArgumentException();\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int partitionDisjoint(vector<int>& A) {\n    const int n = A.size();\n    vector<int> min(n);\n    min[n - 1] = A[n - 1];\n    int max = INT_MIN;\n\n    for (int i = n - 2; i >= 0; --i)\n      min[i] = std::min(min[i + 1], A[i]);\n\n    for (int i = 0; i < n; ++i) {\n      max = std::max(max, A[i]);\n      if (max <= min[i + 1])\n        return i + 1;\n    }\n\n    throw;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "sum-of-beauty-in-the-array",
+    "optimal-partition-of-string",
+    "minimum-index-of-a-valid-split",
+    "maximum-strength-of-k-disjoint-subarrays"
+  ],
+  "hasPythonJudge": false
+}

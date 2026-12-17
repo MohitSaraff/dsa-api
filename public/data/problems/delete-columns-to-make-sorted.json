@@ -1,0 +1,59 @@
+{
+  "id": 0,
+  "slug": "delete-columns-to-make-sorted",
+  "title": "Delete Columns to Make Sorted",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "String"
+  ],
+  "statementMd": "You are given an array of `n` strings `strs`, all of the same length.\n\nThe strings can be arranged such that there is one on each line, making a grid.\n\n- For example, `strs = [\"abc\", \"bce\", \"cae\"]` can be arranged as follows:\n\n```\n\nabc\nbce\ncae\n\n```\n\nYou want to **delete** the columns that are **not sorted lexicographically**. In the above example (**0-indexed**), columns 0 (`'a'`, `'b'`, `'c'`) and 2 (`'c'`, `'e'`, `'e'`) are sorted, while column 1 (`'b'`, `'c'`, `'a'`) is not, so you would delete column 1.\n\nReturn *the number of columns that you will delete*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** strs = [\"cba\",\"daf\",\"ghi\"]\n**Output:** 1\n**Explanation:** The grid looks as follows:\n  cba\n  daf\n  ghi\nColumns 0 and 2 are sorted, but column 1 is not, so you only need to delete 1 column.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** strs = [\"a\",\"b\"]\n**Output:** 0\n**Explanation:** The grid looks as follows:\n  a\n  b\nColumn 0 is the only column and is sorted, so you will not delete any columns.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** strs = [\"zyx\",\"wvu\",\"tsr\"]\n**Output:** 3\n**Explanation:** The grid looks as follows:\n  zyx\n  wvu\n  tsr\nAll 3 columns are not sorted, so you will delete all 3.\n\n```\n\n \n\n**Constraints:**\n\n- `n == strs.length`\n\n- `1 <= n <= 100`\n\n- `1 <= strs[i].length <= 1000`\n\n- `strs[i]` consists of lowercase English letters.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int minDeletionSize(String[] A) {\n    final int n = A[0].length();\n    int ans = 0;\n\n    for (int j = 0; j < n; ++j)\n      for (int i = 0; i + 1 < A.length; ++i)\n        if (A[i].charAt(j) > A[i + 1].charAt(j)) {\n          ++ans;\n          break;\n        }\n\n    return ans;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int minDeletionSize(vector<string>& A) {\n    const int n = A[0].length();\n    int ans = 0;\n\n    for (int j = 0; j < n; ++j)\n      for (int i = 0; i + 1 < A.size(); ++i)\n        if (A[i][j] > A[i + 1][j]) {\n          ++ans;\n          break;\n        }\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

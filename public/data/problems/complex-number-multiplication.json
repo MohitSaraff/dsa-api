@@ -1,0 +1,68 @@
+{
+  "id": 0,
+  "slug": "complex-number-multiplication",
+  "title": "Complex Number Multiplication",
+  "difficulty": "Medium",
+  "pattern": "math-geometry",
+  "topics": [
+    "Math",
+    "String",
+    "Simulation"
+  ],
+  "statementMd": "A complex number can be represented as a string on the form `\"**real**+**imaginary**i\"` where:\n\n- `real` is the real part and is an integer in the range `[-100, 100]`.\n\n- `imaginary` is the imaginary part and is an integer in the range `[-100, 100]`.\n\n- `i2 == -1`.\n\nGiven two complex numbers `num1` and `num2` as strings, return *a string of the complex number that represents their multiplications*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** num1 = \"1+1i\", num2 = \"1+1i\"\n**Output:** \"0+2i\"\n**Explanation:** (1 + i) * (1 + i) = 1 + i2 + 2 * i = 2i, and you need convert it to the form of 0+2i.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** num1 = \"1+-1i\", num2 = \"1+-1i\"\n**Output:** \"0+-2i\"\n**Explanation:** (1 - i) * (1 - i) = 1 + i2 - 2 * i = -2i, and you need convert it to the form of 0+-2i.\n\n```\n\n \n\n**Constraints:**\n\n- `num1` and `num2` are valid complex numbers.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a math geometry to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def complexNumberMultiply(self, a: str, b: str) -> str:\n    def getRealAndImag(s: str) -> tuple:\n      return int(s[:s.index('+')]), int(s[s.index('+') + 1:-1])\n\n    A, B = getRealAndImag(a)\n    C, D = getRealAndImag(b)\n\n    return str(A * C - B * D) + '+' + str(A * D + B * C) + 'i'",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public String complexNumberMultiply(String a, String b) {\n    int[] A = getRealAndImag(a);\n    int[] B = getRealAndImag(b);\n    return String.valueOf(A[0] * B[0] - A[1] * B[1]) + \"+\" +\n        String.valueOf(A[0] * B[1] + A[1] * B[0]) + \"i\";\n  }\n\n  private int[] getRealAndImag(final String s) {\n    final String real = s.substring(0, s.indexOf('+'));\n    final String imag = s.substring(s.indexOf('+') + 1, s.length() - 1);\n    return new int[] {Integer.valueOf(real), Integer.valueOf(imag)};\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  string complexNumberMultiply(string a, string b) {\n    const auto& [A, B] = getRealAndImag(a);\n    const auto& [C, D] = getRealAndImag(b);\n    return to_string(A * C - B * D) + \"+\" + to_string(A * D + B * C) + \"i\";\n  }\n\n private:\n  pair<int, int> getRealAndImag(const string& s) {\n    const string& real = s.substr(0, s.find_first_of('+'));\n    const string& imag = s.substr(s.find_first_of('+') + 1);\n    return {stoi(real), stoi(imag)};\n  };\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

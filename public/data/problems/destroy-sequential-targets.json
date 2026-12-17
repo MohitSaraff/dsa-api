@@ -1,0 +1,48 @@
+{
+  "id": 0,
+  "slug": "destroy-sequential-targets",
+  "title": "Destroy Sequential Targets",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "Counting"
+  ],
+  "statementMd": "You are given a **0-indexed** array `nums` consisting of positive integers, representing targets on a number line. You are also given an integer `space`.\n\nYou have a machine which can destroy targets. **Seeding** the machine with some `nums[i]` allows it to destroy all targets with values that can be represented as `nums[i] + c * space`, where `c` is any non-negative integer. You want to destroy the **maximum** number of targets in `nums`.\n\nReturn* the **minimum value** of *`nums[i]`* you can seed the machine with to destroy the maximum number of targets.*\n\n \n\n**Example 1:**\n\n```\n\n**Input:** nums = [3,7,8,1,1,5], space = 2\n**Output:** 1\n**Explanation:** If we seed the machine with nums[3], then we destroy all targets equal to 1,3,5,7,9,...\nIn this case, we would destroy 5 total targets (all except for nums[2]).\nIt is impossible to destroy more than 5 targets, so we return nums[3].\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** nums = [1,3,5,2,4,6], space = 2\n**Output:** 1\n**Explanation:** Seeding the machine with nums[0], or nums[3] destroys 3 targets.\nIt is not possible to destroy more than 3 targets.\nSince nums[0] is the minimal integer that can destroy 3 targets, we return 1.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** nums = [6,2,5], space = 100\n**Output:** 2\n**Explanation:** Whatever initial seed we select, we can only destroy 1 target. The minimal seed is nums[1].\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= nums.length <= 105`\n\n- `1 <= nums[i] <= 109`\n\n- `1 <= space <= 109`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Keep track of nums[i] modulo k."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Iterate over nums in sorted order."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "arithmetic-slices-ii-subsequence",
+    "pairs-of-songs-with-total-durations-divisible-by-60",
+    "longest-arithmetic-subsequence",
+    "longest-arithmetic-subsequence-of-given-difference"
+  ],
+  "hasPythonJudge": false
+}

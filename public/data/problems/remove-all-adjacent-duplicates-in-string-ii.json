@@ -1,0 +1,46 @@
+{
+  "id": 0,
+  "slug": "remove-all-adjacent-duplicates-in-string-ii",
+  "title": "Remove All Adjacent Duplicates in String II",
+  "difficulty": "Medium",
+  "pattern": "stack",
+  "topics": [
+    "String",
+    "Stack"
+  ],
+  "statementMd": "You are given a string `s` and an integer `k`, a `k` **duplicate removal** consists of choosing `k` adjacent and equal letters from `s` and removing them, causing the left and the right side of the deleted substring to concatenate together.\n\nWe repeatedly make `k` **duplicate removals** on `s` until we no longer can.\n\nReturn *the final string after all such duplicate removals have been made*. It is guaranteed that the answer is **unique**.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** s = \"abcd\", k = 2\n**Output:** \"abcd\"\n**Explanation: **There's nothing to delete.\n```\n\n**Example 2:**\n\n```\n\n**Input:** s = \"deeedbbcccbdaa\", k = 3\n**Output:** \"aa\"\n**Explanation:\n**First delete \"eee\" and \"ccc\", get \"ddbbbdaa\"\nThen delete \"bbb\", get \"dddaa\"\nFinally delete \"ddd\", get \"aa\"\n```\n\n**Example 3:**\n\n```\n\n**Input:** s = \"pbbcggttciiippooaais\", k = 2\n**Output:** \"ps\"\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= s.length <= 105`\n\n- `2 <= k <= 104`\n\n- `s` only contains lowercase English letters.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Use a stack to store the characters, when there are k same characters, delete them."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "To make it more efficient, use a pair to store the value and the count of each character."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "remove-all-adjacent-duplicates-in-string",
+    "replace-non-coprime-numbers-in-array",
+    "minimize-string-length"
+  ],
+  "hasPythonJudge": false
+}

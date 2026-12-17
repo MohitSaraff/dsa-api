@@ -1,0 +1,68 @@
+{
+  "id": 0,
+  "slug": "orderly-queue",
+  "title": "Orderly Queue",
+  "difficulty": "Hard",
+  "pattern": "math-geometry",
+  "topics": [
+    "Math",
+    "String",
+    "Sorting"
+  ],
+  "statementMd": "You are given a string `s` and an integer `k`. You can choose one of the first `k` letters of `s` and append it at the end of the string.\n\nReturn *the lexicographically smallest string you could have after applying the mentioned step any number of moves*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** s = \"cba\", k = 1\n**Output:** \"acb\"\n**Explanation:**\nIn the first move, we move the 1st character 'c' to the end, obtaining the string \"bac\".\nIn the second move, we move the 1st character 'b' to the end, obtaining the final result \"acb\".\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** s = \"baaca\", k = 3\n**Output:** \"aaabc\"\n**Explanation:**\nIn the first move, we move the 1st character 'b' to the end, obtaining the string \"aacab\".\nIn the second move, we move the 3rd character 'c' to the end, obtaining the final result \"aaabc\".\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= k <= s.length <= 1000`\n\n- `s` consist of lowercase English letters.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a math geometry to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def orderlyQueue(self, S: str, K: int) -> str:\n    return ''.join(sorted(S)) if K > 1 else min(S[i:] + S[:i] for i in range(len(S)))",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public String orderlyQueue(String S, int K) {\n    if (K > 1) {\n      char[] chars = S.toCharArray();\n      Arrays.sort(chars);\n      return String.valueOf(chars);\n    }\n\n    String ans = S;\n\n    for (int i = 1; i < S.length(); ++i) {\n      String S2 = S.substring(i) + S.substring(0, i);\n      if (ans.compareTo(S2) > 0)\n        ans = S2;\n    }\n\n    return ans;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  string orderlyQueue(string S, int K) {\n    if (K > 1) {\n      sort(begin(S), end(S));\n      return S;\n    }\n\n    string ans = S;\n\n    for (int i = 1; i < S.length(); ++i)\n      ans = min(ans, S.substr(i) + S.substr(0, i));\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

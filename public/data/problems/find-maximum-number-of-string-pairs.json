@@ -1,0 +1,47 @@
+{
+  "id": 0,
+  "slug": "find-maximum-number-of-string-pairs",
+  "title": "Find Maximum Number of String Pairs",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "String",
+    "Simulation"
+  ],
+  "statementMd": "You are given a **0-indexed** array `words` consisting of **distinct** strings.\n\nThe string `words[i]` can be paired with the string `words[j]` if:\n\n- The string `words[i]` is equal to the reversed string of `words[j]`.\n\n- `0 <= i < j < words.length`.\n\nReturn *the **maximum** number of pairs that can be formed from the array *`words`*.*\n\nNote that each string can belong in **at most one** pair.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** words = [\"cd\",\"ac\",\"dc\",\"ca\",\"zz\"]\n**Output:** 2\n**Explanation:** In this example, we can form 2 pair of strings in the following way:\n- We pair the 0th string with the 2nd string, as the reversed string of word[0] is \"dc\" and is equal to words[2].\n- We pair the 1st string with the 3rd string, as the reversed string of word[1] is \"ca\" and is equal to words[3].\nIt can be proven that 2 is the maximum number of pairs that can be formed.\n```\n\n**Example 2:**\n\n```\n\n**Input:** words = [\"ab\",\"ba\",\"cc\"]\n**Output:** 1\n**Explanation:** In this example, we can form 1 pair of strings in the following way:\n- We pair the 0th string with the 1st string, as the reversed string of words[1] is \"ab\" and is equal to words[0].\nIt can be proven that 1 is the maximum number of pairs that can be formed.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** words = [\"aa\",\"ab\"]\n**Output:** 0\n**Explanation:** In this example, we are unable to form any pair of strings.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= words.length <= 50`\n\n- `words[i].length == 2`\n\n- `words` consists of distinct strings.\n\n- `words[i]` contains only lowercase English letters.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Notice that array words consist of distinct strings."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Iterate over all indices (i, j) and check if they can be paired."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "group-shifted-strings",
+    "palindrome-pairs"
+  ],
+  "hasPythonJudge": false
+}

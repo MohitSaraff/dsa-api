@@ -1,0 +1,47 @@
+{
+  "id": 0,
+  "slug": "shortest-path-in-a-grid-with-obstacles-elimination",
+  "title": "Shortest Path in a Grid with Obstacles Elimination",
+  "difficulty": "Hard",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Breadth-First Search",
+    "Matrix"
+  ],
+  "statementMd": "You are given an `m x n` integer matrix `grid` where each cell is either `0` (empty) or `1` (obstacle). You can move up, down, left, or right from and to an empty cell in **one step**.\n\nReturn *the minimum number of **steps** to walk from the upper left corner *`(0, 0)`* to the lower right corner *`(m - 1, n - 1)`* given that you can eliminate **at most** *`k`* obstacles*. If it is not possible to find such walk return `-1`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** grid = [[0,0,0],[1,1,0],[0,0,0],[0,1,1],[0,0,0]], k = 1\n**Output:** 6\n**Explanation:**\nThe shortest path without eliminating any obstacle is 10.\nThe shortest path with one obstacle elimination at position (3,2) is 6. Such path is (0,0) -> (0,1) -> (0,2) -> (1,2) -> (2,2) -> **(3,2)** -> (4,2).\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** grid = [[0,1,1],[1,1,1],[1,0,0]], k = 1\n**Output:** -1\n**Explanation:** We need to eliminate at least two obstacles to find such a walk.\n\n```\n\n \n\n**Constraints:**\n\n- `m == grid.length`\n\n- `n == grid[i].length`\n\n- `1 <= m, n <= 40`\n\n- `1 <= k <= m * n`\n\n- `grid[i][j]` is either `0` **or** `1`.\n\n- `grid[0][0] == grid[m - 1][n - 1] == 0`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Use BFS."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "BFS on (x,y,r) x,y is coordinate, r is remain number of obstacles you can remove."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "shortest-path-to-get-food",
+    "minimum-obstacle-removal-to-reach-corner",
+    "find-a-safe-walk-through-a-grid"
+  ],
+  "hasPythonJudge": false
+}

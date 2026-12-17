@@ -1,0 +1,47 @@
+{
+  "id": 0,
+  "slug": "remove-stones-to-minimize-the-total",
+  "title": "Remove Stones to Minimize the Total",
+  "difficulty": "Medium",
+  "pattern": "heap-priority-queue",
+  "topics": [
+    "Array",
+    "Greedy",
+    "Heap (Priority Queue)"
+  ],
+  "statementMd": "You are given a **0-indexed** integer array `piles`, where `piles[i]` represents the number of stones in the `ith` pile, and an integer `k`. You should apply the following operation **exactly** `k` times:\n\n- Choose any `piles[i]` and **remove** `ceil(piles[i] / 2)` stones from it.\n\n**Notice** that you can apply the operation on the **same** pile more than once.\n\nReturn *the **minimum** possible total number of stones remaining after applying the *`k`* operations*.\n\n`ceil(x)` is the **smallest** integer that is **greater** than or **equal** to `x` (i.e., rounds `x` up).\n\n \n\n**Example 1:**\n\n```\n\n**Input:** piles = [5,4,9], k = 2\n**Output:** 12\n**Explanation:** Steps of a possible scenario are:\n- Apply the operation on pile 2. The resulting piles are [5,4,5].\n- Apply the operation on pile 0. The resulting piles are [3,4,5].\nThe total number of stones in [3,4,5] is 12.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** piles = [4,3,6,7], k = 3\n**Output:** 12\n**Explanation:** Steps of a possible scenario are:\n- Apply the operation on pile 2. The resulting piles are [4,3,3,7].\n- Apply the operation on pile 3. The resulting piles are [4,3,3,4].\n- Apply the operation on pile 0. The resulting piles are [2,3,3,4].\nThe total number of stones in [2,3,3,4] is 12.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= piles.length <= 105`\n\n- `1 <= piles[i] <= 104`\n\n- `1 <= k <= 105`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Choose the pile with the maximum number of stones each time."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Use a data structure that helps you find the mentioned pile each time efficiently."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "One such data structure is a Priority Queue."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "minimum-operations-to-halve-array-sum",
+    "maximal-score-after-applying-k-operations",
+    "take-gifts-from-the-richest-pile"
+  ],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,69 @@
+{
+  "id": 0,
+  "slug": "advantage-shuffle",
+  "title": "Advantage Shuffle",
+  "difficulty": "Medium",
+  "pattern": "two-pointers",
+  "topics": [
+    "Array",
+    "Two Pointers",
+    "Greedy",
+    "Sorting"
+  ],
+  "statementMd": "You are given two integer arrays `nums1` and `nums2` both of the same length. The **advantage** of `nums1` with respect to `nums2` is the number of indices `i` for which `nums1[i] > nums2[i]`.\n\nReturn *any permutation of *`nums1`* that maximizes its **advantage** with respect to *`nums2`.\n\n \n\n**Example 1:**\n\n```\n**Input:** nums1 = [2,7,11,15], nums2 = [1,10,4,11]\n**Output:** [2,11,7,15]\n\n```\n**Example 2:**\n\n```\n**Input:** nums1 = [12,24,8,32], nums2 = [13,25,32,11]\n**Output:** [24,32,8,12]\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= nums1.length <= 105`\n\n- `nums2.length == nums1.length`\n\n- `0 <= nums1[i], nums2[i] <= 109`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a two pointers to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nfrom sortedcontainers import SortedList\n\n\nclass Solution:\n  def advantageCount(self, A: List[int], B: List[int]) -> List[int]:\n    sl = SortedList(A)\n\n    for i, b in enumerate(B):\n      index = 0 if sl[-1] <= b else sl.bisect_right(b)\n      A[i] = sl[index]\n      del sl[index]\n\n    return A",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int[] advantageCount(int[] A, int[] B) {\n    TreeMap<Integer, Integer> map = new TreeMap<>();\n\n    for (int a : A)\n      map.put(a, map.getOrDefault(a, 0) + 1);\n\n    for (int i = 0; i < B.length; i++) {\n      Integer key = map.higherKey(B[i]);\n      if (key == null)\n        key = map.firstKey();\n      map.put(key, map.get(key) - 1);\n      if (map.get(key) == 0)\n        map.remove(key);\n      A[i] = key;\n    }\n\n    return A;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  vector<int> advantageCount(vector<int>& A, vector<int>& B) {\n    multiset<int> set{begin(A), end(A)};\n\n    for (int i = 0; i < B.size(); ++i) {\n      auto p = *rbegin(set) <= B[i] ? begin(set) : set.upper_bound(B[i]);\n      A[i] = *p;\n      set.erase(p);\n    }\n\n    return A;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

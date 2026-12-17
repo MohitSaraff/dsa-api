@@ -1,0 +1,98 @@
+{
+  "id": 782,
+  "slug": "longest-turbulent-subarray",
+  "title": "Longest Turbulent Subarray",
+  "difficulty": "Medium",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Dynamic Programming",
+    "Sliding Window"
+  ],
+  "statementMd": "Given an integer array `arr`, return *the length of a maximum size turbulent subarray of* `arr`.\n\nA subarray is **turbulent** if the comparison sign flips between each adjacent pair of elements in the subarray.\n\nMore formally, a subarray `[arr[i], arr[i + 1], ..., arr[j]]` of `arr` is said to be turbulent if and only if:\n\n- For `i <= k < j`:\n\n- `arr[k] > arr[k + 1]` when `k` is odd, and\n\n- `arr[k] < arr[k + 1]` when `k` is even.\n\n- Or, for `i <= k < j`:\n\n- `arr[k] > arr[k + 1]` when `k` is even, and\n\n- `arr[k] < arr[k + 1]` when `k` is odd.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** arr = [9,4,2,10,7,8,8,1,9]\n**Output:** 5\n**Explanation:** arr[1] > arr[2] < arr[3] > arr[4] < arr[5]\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** arr = [4,8,12,16]\n**Output:** 2\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** arr = [100]\n**Output:** 1\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= arr.length <= 4 * 104`\n\n- `0 <= arr[i] <= 109`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a dynamic programming to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n  def maxTurbulenceSize(self, A: List[int]) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"s\":\"abcde\",\"k\":1}",
+      "expectedStdout": "bcdea"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"s\":\"abcd\",\"k\":2}",
+      "expectedStdout": "cdab"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"s\":\"a\",\"k\":1}",
+      "expectedStdout": "a"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"s\":\"abc\",\"k\":0}",
+      "expectedStdout": "abc"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"s\":\"abcdef\",\"k\":6}",
+      "expectedStdout": "abcdef"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def maxTurbulenceSize(self, A: List[int]) -> int:\n    ans = 1\n    increasing = 1\n    decreasing = 1\n\n    for i in range(1, len(A)):\n      if A[i] > A[i - 1]:\n        increasing = decreasing + 1\n        decreasing = 1\n      elif A[i] < A[i - 1]:\n        decreasing = increasing + 1\n        increasing = 1\n      else:\n        increasing = 1\n        decreasing = 1\n      ans = max(ans, max(increasing, decreasing))\n\n    return ans",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int maxTurbulenceSize(int[] A) {\n    int ans = 1;\n    int increasing = 1;\n    int decreasing = 1;\n\n    for (int i = 1; i < A.length; ++i) {\n      if (A[i] > A[i - 1]) {\n        increasing = decreasing + 1;\n        decreasing = 1;\n      } else if (A[i] < A[i - 1]) {\n        decreasing = increasing + 1;\n        increasing = 1;\n      } else {\n        increasing = 1;\n        decreasing = 1;\n      }\n      ans = Math.max(ans, Math.max(increasing, decreasing));\n    }\n\n    return ans;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int maxTurbulenceSize(vector<int>& A) {\n    int ans = 1;\n    int increasing = 1;\n    int decreasing = 1;\n\n    for (int i = 1; i < A.size(); ++i) {\n      if (A[i] > A[i - 1]) {\n        increasing = decreasing + 1;\n        decreasing = 1;\n      } else if (A[i] < A[i - 1]) {\n        decreasing = increasing + 1;\n        increasing = 1;\n      } else {\n        increasing = 1;\n        decreasing = 1;\n      }\n      ans = max({ans, increasing, decreasing});\n    }\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "maximum-subarray",
+    "longest-alternating-subarray"
+  ],
+  "hasPythonJudge": false
+}

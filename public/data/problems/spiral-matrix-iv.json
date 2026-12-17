@@ -1,0 +1,48 @@
+{
+  "id": 0,
+  "slug": "spiral-matrix-iv",
+  "title": "Spiral Matrix IV",
+  "difficulty": "Medium",
+  "pattern": "linked-list",
+  "topics": [
+    "Array",
+    "Linked List",
+    "Matrix",
+    "Simulation"
+  ],
+  "statementMd": "You are given two integers `m` and `n`, which represent the dimensions of a matrix.\n\nYou are also given the `head` of a linked list of integers.\n\nGenerate an `m x n` matrix that contains the integers in the linked list presented in **spiral** order **(clockwise)**, starting from the **top-left** of the matrix. If there are remaining empty spaces, fill them with `-1`.\n\nReturn *the generated matrix*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** m = 3, n = 5, head = [3,0,2,6,8,1,7,9,4,2,5,5,0]\n**Output:** [[3,0,2,6,8],[5,0,-1,-1,1],[5,2,4,9,7]]\n**Explanation:** The diagram above shows how the values are printed in the matrix.\nNote that the remaining spaces in the matrix are filled with -1.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** m = 1, n = 4, head = [0,1,2]\n**Output:** [[0,1,2,-1]]\n**Explanation:** The diagram above shows how the values are printed from left to right in the matrix.\nThe last space in the matrix is set to -1.\n```\n\n \n\n**Constraints:**\n\n- `1 <= m, n <= 105`\n\n- `1 <= m * n <= 105`\n\n- The number of nodes in the list is in the range `[1, m * n]`.\n\n- `0 <= Node.val <= 1000`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "First, generate an m x n matrix filled with -1s."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Navigate within the matrix at (i, j) with the help of a direction vector ⟨di, dj⟩. At (i, j), you need to decide if you can keep going in the current direction."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "If you cannot keep going, rotate the direction vector clockwise by 90 degrees."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "spiral-matrix",
+    "spiral-matrix-ii",
+    "spiral-matrix-iii"
+  ],
+  "hasPythonJudge": false
+}

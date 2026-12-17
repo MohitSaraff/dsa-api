@@ -1,0 +1,72 @@
+{
+  "id": 0,
+  "slug": "reverse-vowels-of-a-string",
+  "title": "Reverse Vowels of a String",
+  "difficulty": "Easy",
+  "pattern": "two-pointers",
+  "topics": [
+    "Two Pointers",
+    "String"
+  ],
+  "statementMd": "Given a string `s`, reverse only all the vowels in the string and return it.\n\nThe vowels are `'a'`, `'e'`, `'i'`, `'o'`, and `'u'`, and they can appear in both lower and upper cases, more than once.\n\n \n\n**Example 1:**\n\n**Input:** s = \"IceCreAm\"\n\n**Output:** \"AceCreIm\"\n\n**Explanation:**\n\nThe vowels in `s` are `['I', 'e', 'e', 'A']`. On reversing the vowels, s becomes `\"AceCreIm\"`.\n\n**Example 2:**\n\n**Input:** s = \"leetcode\"\n\n**Output:** \"leotcede\"\n\n \n\n**Constraints:**\n\n- `1 <= s.length <= 3 * 105`\n\n- `s` consist of **printable ASCII** characters.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a two pointers to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def reverseVowels(self, s: str) -> str:\n    charList = list(s)\n    vowels = {'a', 'e', 'i', 'o', 'u', 'A', 'E', 'I', 'O', 'U'}\n    l = 0\n    r = len(s) - 1\n\n    while l < r:\n      while l < r and charList[l] not in vowels:\n        l += 1\n      while l < r and charList[r] not in vowels:\n        r -= 1\n      charList[l], charList[r] = charList[r], charList[l]\n      l += 1\n      r -= 1\n\n    return ''.join(charList)",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public String reverseVowels(String s) {\n    final String vowels = \"aeiouAEIOU\";\n    StringBuilder sb = new StringBuilder(s);\n    int l = 0;\n    int r = s.length() - 1;\n\n    while (l < r) {\n      while (l < r && !vowels.contains(\"\" + sb.charAt(l)))\n        ++l;\n      while (l < r && !vowels.contains(\"\" + sb.charAt(r)))\n        --r;\n      sb.setCharAt(l, s.charAt(r));\n      sb.setCharAt(r, s.charAt(l));\n      ++l;\n      --r;\n    }\n\n    return sb.toString();\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  string reverseVowels(string s) {\n    const unordered_set<char> vowels{'a', 'e', 'i', 'o', 'u',\n                                     'A', 'E', 'I', 'O', 'U'};\n    int l = 0;\n    int r = s.length() - 1;\n\n    while (l < r) {\n      while (l < r && !vowels.count(s[l]))\n        ++l;\n      while (l < r && !vowels.count(s[r]))\n        --r;\n      swap(s[l++], s[r--]);\n    }\n\n    return s;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "reverse-string",
+    "remove-vowels-from-a-string",
+    "faulty-keyboard",
+    "sort-vowels-in-a-string"
+  ],
+  "hasPythonJudge": false
+}

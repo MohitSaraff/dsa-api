@@ -1,0 +1,44 @@
+{
+  "id": 0,
+  "slug": "delete-n-nodes-after-m-nodes-of-a-linked-list",
+  "title": "Delete N Nodes After M Nodes of a Linked List",
+  "difficulty": "Easy",
+  "pattern": "linked-list",
+  "topics": [
+    "Linked List"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Traverse the Linked List, each time you need to delete the next n nodes connect the nodes previous deleting with the next node after deleting."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a linked list to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "remove-nth-node-from-end-of-list",
+    "remove-zero-sum-consecutive-nodes-from-linked-list"
+  ],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,194 @@
+{
+  "id": 288,
+  "slug": "largest-coprime-divisor",
+  "title": "Largest Coprime Divisor",
+  "difficulty": "Medium",
+  "pattern": "math-geometry",
+  "topics": [
+    "dataset",
+    "math"
+  ],
+  "statementMd": "Given two positive integers A and B, find the largest integer d such that d divides A and gcd(d, B) = 1. Return the largest such integer d.",
+  "constraintsMd": "- 1 <= B <= 10^9\n- 1 <= A <= 10^9",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a math geometry to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, A: int, B: int) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"A\":48,\"B\":18}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"A\":7,\"B\":11}",
+      "expectedStdout": "7"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"A\":1,\"B\":1}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"A\":100,\"B\":25}",
+      "expectedStdout": "4"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"A\":13,\"B\":26}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"A\":2,\"B\":3}",
+      "expectedStdout": "2"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"A\":1000000000,\"B\":1}",
+      "expectedStdout": "1000000000"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"A\":999999997,\"B\":999999996}",
+      "expectedStdout": "999999997"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"A\":10,\"B\":15}",
+      "expectedStdout": "2"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"A\":17,\"B\":19}",
+      "expectedStdout": "17"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"A\":24,\"B\":35}",
+      "expectedStdout": "24"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"A\":5,\"B\":1}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"A\":999,\"B\":1001}",
+      "expectedStdout": "999"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"A\":100000,\"B\":99999}",
+      "expectedStdout": "100000"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"A\":3,\"B\":7}",
+      "expectedStdout": "3"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"A\":50,\"B\":8}",
+      "expectedStdout": "25"
+    },
+    {
+      "order": 16,
+      "stdin": "{\"A\":6,\"B\":4}",
+      "expectedStdout": "3"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"A\":9,\"B\":9}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 18,
+      "stdin": "{\"A\":1000000,\"B\":1000001}",
+      "expectedStdout": "1000000"
+    },
+    {
+      "order": 19,
+      "stdin": "{\"A\":23,\"B\":1}",
+      "expectedStdout": "23"
+    },
+    {
+      "order": 20,
+      "stdin": "{\"A\":999999,\"B\":2}",
+      "expectedStdout": "999999"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"A\":15,\"B\":20}",
+      "expectedStdout": "3"
+    },
+    {
+      "order": 22,
+      "stdin": "{\"A\":8,\"B\":8}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 23,
+      "stdin": "{\"A\":100000000,\"B\":3}",
+      "expectedStdout": "100000000"
+    },
+    {
+      "order": 24,
+      "stdin": "{\"A\":210,\"B\":12}",
+      "expectedStdout": "35"
+    },
+    {
+      "order": 25,
+      "stdin": "{\"A\":12345,\"B\":6789}",
+      "expectedStdout": "4115"
+    },
+    {
+      "order": 26,
+      "stdin": "{\"A\":98765,\"B\":54321}",
+      "expectedStdout": "98765"
+    },
+    {
+      "order": 27,
+      "stdin": "{\"A\":4,\"B\":1}",
+      "expectedStdout": "4"
+    },
+    {
+      "order": 28,
+      "stdin": "{\"A\":11,\"B\":11}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 29,
+      "stdin": "{\"A\":99,\"B\":101}",
+      "expectedStdout": "99"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

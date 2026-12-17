@@ -1,0 +1,61 @@
+{
+  "id": 0,
+  "slug": "monotone-increasing-digits",
+  "title": "Monotone Increasing Digits",
+  "difficulty": "Medium",
+  "pattern": "greedy",
+  "topics": [
+    "Math",
+    "Greedy"
+  ],
+  "statementMd": "An integer has **monotone increasing digits** if and only if each pair of adjacent digits `x` and `y` satisfy `x <= y`.\n\nGiven an integer `n`, return *the largest number that is less than or equal to *`n`* with **monotone increasing digits***.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** n = 10\n**Output:** 9\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** n = 1234\n**Output:** 1234\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** n = 332\n**Output:** 299\n\n```\n\n \n\n**Constraints:**\n\n- `0 <= n <= 109`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Build the answer digit by digit, adding the largest possible one that would make the number still less than or equal to N."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a greedy to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int monotoneIncreasingDigits(int N) {\n    char[] s = String.valueOf(N).toCharArray();\n    final int n = s.length;\n    int k = n; // s[k:] -> '9'\n\n    for (int i = n - 1; i > 0; --i)\n      if (s[i] < s[i - 1]) {\n        --s[i - 1];\n        k = i;\n      }\n\n    for (int i = k; i < n; ++i)\n      s[i] = '9';\n\n    return Integer.parseInt(new String(s));\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int monotoneIncreasingDigits(int N) {\n    string s = to_string(N);\n    const int n = s.length();\n    int k = n;  // s[k:] -> '9'\n\n    for (int i = n - 1; i > 0; --i)\n      if (s[i] < s[i - 1]) {\n        --s[i - 1];\n        k = i;\n      }\n\n    for (int i = k; i < n; ++i)\n      s[i] = '9';\n\n    return stoi(s);\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "remove-k-digits"
+  ],
+  "hasPythonJudge": false
+}

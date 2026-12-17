@@ -1,0 +1,42 @@
+{
+  "id": 0,
+  "slug": "minimum-length-of-string-after-deleting-similar-ends",
+  "title": "Minimum Length of String After Deleting Similar Ends",
+  "difficulty": "Medium",
+  "pattern": "two-pointers",
+  "topics": [
+    "Two Pointers",
+    "String"
+  ],
+  "statementMd": "Given a string `s` consisting only of characters `'a'`, `'b'`, and `'c'`. You are asked to apply the following algorithm on the string any number of times:\n\n- Pick a **non-empty** prefix from the string `s` where all the characters in the prefix are equal.\n\n- Pick a **non-empty** suffix from the string `s` where all the characters in this suffix are equal.\n\n- The prefix and the suffix should not intersect at any index.\n\n- The characters from the prefix and suffix must be the same.\n\n- Delete both the prefix and the suffix.\n\nReturn *the **minimum length** of *`s` *after performing the above operation any number of times (possibly zero times)*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** s = \"ca\"\n**Output:** 2\n**Explanation: **You can't remove any characters, so the string stays as is.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** s = \"cabaabac\"\n**Output:** 0\n**Explanation:** An optimal sequence of operations is:\n- Take prefix = \"c\" and suffix = \"c\" and remove them, s = \"abaaba\".\n- Take prefix = \"a\" and suffix = \"a\" and remove them, s = \"baab\".\n- Take prefix = \"b\" and suffix = \"b\" and remove them, s = \"aa\".\n- Take prefix = \"a\" and suffix = \"a\" and remove them, s = \"\".\n```\n\n**Example 3:**\n\n```\n\n**Input:** s = \"aabccabba\"\n**Output:** 3\n**Explanation:** An optimal sequence of operations is:\n- Take prefix = \"aa\" and suffix = \"a\" and remove them, s = \"bccabb\".\n- Take prefix = \"b\" and suffix = \"bb\" and remove them, s = \"cca\".\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= s.length <= 105`\n\n- `s` only consists of characters `'a'`, `'b'`, and `'c'`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "If both ends have distinct characters, no more operations can be made. Otherwise, the only operation is to remove all of the same characters from both ends. We will do this as many times as we can."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Note that if the length is equal 1 the answer is 1"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

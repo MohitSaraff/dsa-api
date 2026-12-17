@@ -1,0 +1,47 @@
+{
+  "id": 0,
+  "slug": "maximum-level-sum-of-a-binary-tree",
+  "title": "Maximum Level Sum of a Binary Tree",
+  "difficulty": "Medium",
+  "pattern": "trees",
+  "topics": [
+    "Tree",
+    "Depth-First Search",
+    "Breadth-First Search",
+    "Binary Tree"
+  ],
+  "statementMd": "Given the `root` of a binary tree, the level of its root is `1`, the level of its children is `2`, and so on.\n\nReturn the **smallest** level `x` such that the sum of all the values of nodes at level `x` is **maximal**.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** root = [1,7,0,7,-8,null,null]\n**Output:** 2\n**Explanation: **\nLevel 1 sum = 1.\nLevel 2 sum = 7 + 0 = 7.\nLevel 3 sum = 7 + -8 = -1.\nSo we return the level with the maximum sum which is level 2.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** root = [989,null,10250,98693,-89388,null,null,null,-32127]\n**Output:** 2\n\n```\n\n \n\n**Constraints:**\n\n- The number of nodes in the tree is in the range `[1, 104]`.\n\n- `-105 <= Node.val <= 105`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Calculate the sum for each level then find the level with the maximum sum."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "How can you traverse the tree ?"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "How can you sum up the values for every level ?"
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "kth-largest-sum-in-a-binary-tree",
+    "cousins-in-binary-tree-ii"
+  ],
+  "hasPythonJudge": false
+}

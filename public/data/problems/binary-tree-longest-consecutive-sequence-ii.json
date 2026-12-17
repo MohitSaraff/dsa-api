@@ -1,0 +1,63 @@
+{
+  "id": 0,
+  "slug": "binary-tree-longest-consecutive-sequence-ii",
+  "title": "Binary Tree Longest Consecutive Sequence II",
+  "difficulty": "Medium",
+  "pattern": "trees",
+  "topics": [
+    "Tree",
+    "Depth-First Search",
+    "Binary Tree"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a trees to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class T {\n  public int inc; // Length of longest incrementing branch\n  public int dec; // Length of longest decrementing branch\n\n  public T(int inc, int dec) {\n    this.inc = inc;\n    this.dec = dec;\n  }\n}\n\nclass Solution {\n  public int longestConsecutive(TreeNode root) {\n    longestPath(root);\n    return ans;\n  }\n\n  private int ans = 0;\n\n  // Returns (longest increment, longest decrement)\n  private T longestPath(TreeNode root) {\n    if (root == null)\n      return new T(0, 0);\n\n    int inc = 1;\n    int dec = 1;\n\n    if (root.left != null) {\n      T l = longestPath(root.left);\n      if (root.val + 1 == root.left.val)\n        inc = l.inc + 1;\n      else if (root.val - 1 == root.left.val)\n        dec = l.dec + 1;\n    }\n\n    if (root.right != null) {\n      T r = longestPath(root.right);\n      if (root.val + 1 == root.right.val)\n        inc = Math.max(inc, r.inc + 1);\n      else if (root.val - 1 == root.right.val)\n        dec = Math.max(dec, r.dec + 1);\n    }\n\n    ans = Math.max(ans, inc + dec - 1);\n    return new T(inc, dec);\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "struct T {\n  int inc;  // Length of longest incrementing branch\n  int dec;  // Length of longest decrementing branch\n};\n\nclass Solution {\n public:\n  int longestConsecutive(TreeNode* root) {\n    int ans = 0;\n    longestPath(root, ans);\n    return ans;\n  }\n\n private:\n  // Returns (longest increment, longest decrement)\n  T longestPath(TreeNode* root, int& ans) {\n    if (root == nullptr)\n      return {0, 0};\n\n    int inc = 1;\n    int dec = 1;\n\n    if (root->left) {\n      T l = longestPath(root->left, ans);\n      if (root->val + 1 == root->left->val)\n        inc = l.inc + 1;\n      else if (root->val - 1 == root->left->val)\n        dec = l.dec + 1;\n    }\n\n    if (root->right) {\n      T r = longestPath(root->right, ans);\n      if (root->val + 1 == root->right->val)\n        inc = max(inc, r.inc + 1);\n      else if (root->val - 1 == root->right->val)\n        dec = max(dec, r.dec + 1);\n    }\n\n    ans = max(ans, inc + dec - 1);\n    return {inc, dec};\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "binary-tree-longest-consecutive-sequence",
+    "check-if-an-array-is-consecutive"
+  ],
+  "hasPythonJudge": false
+}

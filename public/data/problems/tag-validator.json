@@ -1,0 +1,69 @@
+{
+  "id": 0,
+  "slug": "tag-validator",
+  "title": "Tag Validator",
+  "difficulty": "Hard",
+  "pattern": "stack",
+  "topics": [
+    "String",
+    "Stack"
+  ],
+  "statementMd": "Given a string representing a code snippet, implement a tag validator to parse the code and return whether it is valid.\n\nA code snippet is valid if all the following rules hold:\n\n- The code must be wrapped in a **valid closed tag**. Otherwise, the code is invalid.\n\n- A **closed tag** (not necessarily valid) has exactly the following format : `<TAG_NAME>TAG_CONTENT</TAG_NAME>`. Among them, `<TAG_NAME>` is the start tag, and `</TAG_NAME>` is the end tag. The TAG_NAME in start and end tags should be the same. A closed tag is **valid** if and only if the TAG_NAME and TAG_CONTENT are valid.\n\n- A **valid** `TAG_NAME` only contain **upper-case letters**, and has length in range [1,9]. Otherwise, the `TAG_NAME` is **invalid**.\n\n- A **valid** `TAG_CONTENT` may contain other **valid closed tags**, **cdata** and any characters (see note1) **EXCEPT** unmatched `<`, unmatched start and end tag, and unmatched or closed tags with invalid TAG_NAME. Otherwise, the `TAG_CONTENT` is **invalid**.\n\n- A start tag is unmatched if no end tag exists with the same TAG_NAME, and vice versa. However, you also need to consider the issue of unbalanced when tags are nested.\n\n- A `<` is unmatched if you cannot find a subsequent `>`. And when you find a `<` or `</`, all the subsequent characters until the next `>` should be parsed as TAG_NAME (not necessarily valid).\n\n- The cdata has the following format : `<![CDATA[CDATA_CONTENT]]>`. The range of `CDATA_CONTENT` is defined as the characters between `<![CDATA[` and the **first subsequent** `]]>`.\n\n- `CDATA_CONTENT` may contain **any characters**. The function of cdata is to forbid the validator to parse `CDATA_CONTENT`, so even it has some characters that can be parsed as tag (no matter valid or invalid), you should treat it as **regular characters**.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** code = \"<DIV>This is the first line <![CDATA[<div>]]></DIV>\"\n**Output:** true\n**Explanation:**\nThe code is wrapped in a closed tag : <DIV> and </DIV>.\nThe TAG_NAME is valid, the TAG_CONTENT consists of some characters and cdata.\nAlthough CDATA_CONTENT has an unmatched start tag with invalid TAG_NAME, it should be considered as plain text, not parsed as a tag.\nSo TAG_CONTENT is valid, and then the code is valid. Thus return true.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** code = \"<DIV>>>  ![cdata[]] <![CDATA[<div>]>]]>]]>>]</DIV>\"\n**Output:** true\n**Explanation:**\nWe first separate the code into : start_tag|tag_content|end_tag.\nstart_tag -> **\"<DIV>\"**\nend_tag -> **\"</DIV>\"**\ntag_content could also be separated into : text1|cdata|text2.\ntext1 -> **\">>  ![cdata[]] \"**\ncdata -> **\"<![CDATA[<div>]>]]>\"**, where the CDATA_CONTENT is **\"<div>]>\"**\ntext2 -> **\"]]>>]\"**\nThe reason why start_tag is NOT **\"<DIV>>>\"** is because of the rule 6.\nThe reason why cdata is NOT **\"<![CDATA[<div>]>]]>]]>\"** is because of the rule 7.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** code = \"<A>  <B> </A>   </B>\"\n**Output:** false\n**Explanation:** Unbalanced. If \"<A>\" is closed, then \"<B>\" must be unmatched, and vice versa.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= code.length <= 500`\n\n- `code` consists of English letters, digits, `'<'`, `'>'`, `'/'`, `'!'`, `'['`, `']'`, `'.'`, and `' '`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a stack to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def isValid(self, code: str) -> bool:\n    if code[0] != '<' or code[-1] != '>':\n      return False\n\n    containsTag = False\n    stack = []\n\n    def isValidCdata(s: str) -> bool:\n      return s.find('[CDATA[') == 0\n\n    def isValidTagName(tagName: str, isEndTag: bool) -> bool:\n      nonlocal containsTag\n      if not tagName or len(tagName) > 9:\n        return False\n      if any(not c.isupper() for c in tagName):\n        return False\n\n      if isEndTag:\n        return stack and stack.pop() == tagName\n\n      containsTag = True\n      stack.append(tagName)\n      return True\n\n    i = 0\n    while i < len(code):\n      if not stack and containsTag:\n        return False\n      if code[i] == '<':\n        # Inside a tag, so we can check if it's a cdata\n        if stack and code[i + 1] == '!':\n          closeIndex = code.find(']]>', i + 2)\n          if closeIndex == -1 or not isValidCdata(code[i + 2:closeIndex]):\n            return False\n        elif code[i + 1] == '/':  # End tag\n          closeIndex = code.find('>', i + 2)\n          if closeIndex == -1 or not isValidTagName(code[i + 2:closeIndex], True):\n            return False\n        else:  # Start tag\n          closeIndex = code.find('>', i + 1)\n          if closeIndex == -1 or not isValidTagName(code[i + 1:closeIndex], False):\n            return False\n        i = closeIndex\n      i += 1\n\n    return not stack and containsTag",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public boolean isValid(String code) {\n    if (code.charAt(0) != '<' || code.charAt(code.length() - 1) != '>')\n      return false;\n\n    Deque<String> stack = new ArrayDeque<>();\n\n    for (int i = 0; i < code.length(); ++i) {\n      int closeIndex = 0;\n      if (stack.isEmpty() && containsTag)\n        return false;\n      if (code.charAt(i) == '<') {\n        // Inside a tag, so we can check if it's a cdata\n        if (!stack.isEmpty() && code.charAt(i + 1) == '!') {\n          closeIndex = code.indexOf(\"]]>\", i + 2);\n          if (closeIndex < 0 || !isValidCdata(code.substring(i + 2, closeIndex)))\n            return false;\n        } else if (code.charAt(i + 1) == '/') { // End tag\n          closeIndex = code.indexOf('>', i + 2);\n          if (closeIndex < 0 || !isValidTagName(stack, code.substring(i + 2, closeIndex), true))\n            return false;\n        } else { // Start tag\n          closeIndex = code.indexOf('>', i + 1);\n          if (closeIndex < 0 || !isValidTagName(stack, code.substring(i + 1, closeIndex), false))\n            return false;\n        }\n        i = closeIndex;\n      }\n    }\n\n    return stack.isEmpty() && containsTag;\n  }\n\n  private boolean containsTag = false;\n\n  private boolean isValidCdata(final String s) {\n    return s.indexOf(\"[CDATA[\") == 0;\n  }\n\n  private boolean isValidTagName(Deque<String> stack, String tagName, boolean isEndTag) {\n    if (tagName.isEmpty() || tagName.length() > 9)\n      return false;\n\n    for (final char c : tagName.toCharArray())\n      if (!Character.isUpperCase(c))\n        return false;\n\n    if (isEndTag)\n      return !stack.isEmpty() && stack.pop().equals(tagName);\n\n    containsTag = true;\n    stack.push(tagName);\n    return true;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  bool isValid(string code) {\n    if (code[0] != '<' || code.back() != '>')\n      return false;\n\n    stack<string> stack;\n\n    for (int i = 0; i < code.length(); ++i) {\n      int closeIndex = 0;\n      if (stack.empty() && containsTag)\n        return false;\n      if (code[i] == '<') {\n        // Inside a tag, so we can check if it's a cdata\n        if (!stack.empty() && code[i + 1] == '!') {\n          closeIndex = code.find(\"]]>\", i + 2);\n          if (closeIndex == string::npos ||\n              !isValidCdata(code.substr(i + 2, closeIndex - i - 2)))\n            return false;\n        } else if (code[i + 1] == '/') {  // End tag\n          closeIndex = code.find('>', i + 2);\n          if (closeIndex == string::npos ||\n              !isValidTagName(stack, code.substr(i + 2, closeIndex - i - 2),\n                              true))\n            return false;\n        } else {  // Start tag\n          closeIndex = code.find('>', i + 1);\n          if (closeIndex == string::npos ||\n              !isValidTagName(stack, code.substr(i + 1, closeIndex - i - 1),\n                              false))\n            return false;\n        }\n        i = closeIndex;\n      }\n    }\n\n    return stack.empty() && containsTag;\n  }\n\n private:\n  bool containsTag = false;\n\n  bool isValidCdata(const string& s) {\n    return s.find(\"[CDATA[\") == 0;\n  }\n\n  bool isValidTagName(stack<string>& stack, const string& tagName,\n                      bool isEndTag) {\n    if (tagName.empty() || tagName.length() > 9)\n      return false;\n\n    for (const char c : tagName)\n      if (!isupper(c))\n        return false;\n\n    if (isEndTag) {\n      if (stack.empty())\n        return false;\n      if (stack.top() != tagName)\n        return false;\n      stack.pop();\n      return true;\n    }\n\n    containsTag = true;\n    stack.push(tagName);\n    return true;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "add-bold-tag-in-string"
+  ],
+  "hasPythonJudge": false
+}

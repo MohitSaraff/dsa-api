@@ -1,0 +1,63 @@
+{
+  "id": 0,
+  "slug": "remove-all-adjacent-duplicates-in-string",
+  "title": "Remove All Adjacent Duplicates In String",
+  "difficulty": "Easy",
+  "pattern": "stack",
+  "topics": [
+    "String",
+    "Stack"
+  ],
+  "statementMd": "You are given a string `s` consisting of lowercase English letters. A **duplicate removal** consists of choosing two **adjacent** and **equal** letters and removing them.\n\nWe repeatedly make **duplicate removals** on `s` until we no longer can.\n\nReturn *the final string after all such duplicate removals have been made*. It can be proven that the answer is **unique**.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** s = \"abbaca\"\n**Output:** \"ca\"\n**Explanation:**\nFor example, in \"abbaca\" we could remove \"bb\" since the letters are adjacent and equal, and this is the only possible move.  The result of this move is that the string is \"aaca\", of which only \"aa\" is possible, so the final string is \"ca\".\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** s = \"azxxzy\"\n**Output:** \"ay\"\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= s.length <= 105`\n\n- `s` consists of lowercase English letters.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Use a stack to process everything greedily."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a stack to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public String removeDuplicates(final String S) {\n    StringBuilder sb = new StringBuilder();\n\n    for (final char c : S.toCharArray()) {\n      final int n = sb.length();\n      if (n > 0 && sb.charAt(n - 1) == c)\n        sb.deleteCharAt(n - 1);\n      else\n        sb.append(c);\n    }\n\n    return sb.toString();\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  string removeDuplicates(const string& S) {\n    string ans;\n\n    for (const char c : S)\n      if (!ans.empty() && ans.back() == c)\n        ans.pop_back();\n      else\n        ans.push_back(c);\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "remove-all-adjacent-duplicates-in-string-ii",
+    "removing-stars-from-a-string",
+    "minimize-string-length"
+  ],
+  "hasPythonJudge": false
+}

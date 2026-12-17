@@ -1,0 +1,79 @@
+{
+  "id": 0,
+  "slug": "top-k-frequent-words",
+  "title": "Top K Frequent Words",
+  "difficulty": "Medium",
+  "pattern": "tries",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "String",
+    "Trie",
+    "Sorting",
+    "Heap (Priority Queue)",
+    "Bucket Sort",
+    "Counting"
+  ],
+  "statementMd": "Given an array of strings `words` and an integer `k`, return *the *`k`* most frequent strings*.\n\nReturn the answer **sorted** by **the frequency** from highest to lowest. Sort the words with the same frequency by their **lexicographical order**.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** words = [\"i\",\"love\",\"leetcode\",\"i\",\"love\",\"coding\"], k = 2\n**Output:** [\"i\",\"love\"]\n**Explanation:** \"i\" and \"love\" are the two most frequent words.\nNote that \"i\" comes before \"love\" due to a lower alphabetical order.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** words = [\"the\",\"day\",\"is\",\"sunny\",\"the\",\"the\",\"the\",\"sunny\",\"is\",\"is\"], k = 4\n**Output:** [\"the\",\"is\",\"sunny\",\"day\"]\n**Explanation:** \"the\", \"is\", \"sunny\" and \"day\" are the four most frequent words, with the number of occurrence being 4, 3, 2 and 1 respectively.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= words.length <= 500`\n\n- `1 <= words[i].length <= 10`\n\n- `words[i]` consists of lowercase English letters.\n\n- `k` is in the range `[1, The number of **unique** words[i]]`\n\n \n\n**Follow-up:** Could you solve it in `O(n log(k))` time and `O(n)` extra space?",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a tries to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def topKFrequent(self, words: List[str], k: int) -> List[str]:\n    ans = []\n    bucket = [[] for _ in range(len(words) + 1)]\n\n    for word, freq in Counter(words).items():\n      bucket[freq].append(word)\n\n    for b in reversed(bucket):\n      for word in sorted(b):\n        ans.append(word)\n        if len(ans) == k:\n          return ans",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public List<String> topKFrequent(String[] words, int k) {\n    final int n = words.length;\n    List<String> ans = new ArrayList<>();\n    List<String>[] bucket = new List[n + 1];\n    Map<String, Integer> count = new HashMap<>();\n\n    for (final String word : words)\n      count.put(word, count.getOrDefault(word, 0) + 1);\n\n    for (final String word : count.keySet()) {\n      final int freq = count.get(word);\n      if (bucket[freq] == null)\n        bucket[freq] = new ArrayList<>();\n      bucket[freq].add(word);\n    }\n\n    for (int freq = n; freq > 0; --freq)\n      if (bucket[freq] != null) {\n        Collections.sort(bucket[freq]);\n        for (final String word : bucket[freq]) {\n          ans.add(word);\n          if (ans.size() == k)\n            return ans;\n        }\n      }\n\n    throw new IllegalArgumentException();\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  vector<string> topKFrequent(vector<string>& words, int k) {\n    const int n = words.size();\n    vector<string> ans;\n    vector<vector<string>> bucket(n + 1);\n    unordered_map<string, int> count;\n\n    for (const string& word : words)\n      ++count[word];\n\n    for (const auto& [word, freq] : count)\n      bucket[freq].push_back(word);\n\n    for (int freq = n; freq > 0; --freq) {\n      sort(begin(bucket[freq]), end(bucket[freq]));\n      for (const string& word : bucket[freq]) {\n        ans.push_back(word);\n        if (ans.size() == k)\n          return ans;\n      }\n    }\n\n    throw;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "top-k-frequent-elements",
+    "k-closest-points-to-origin",
+    "sort-features-by-popularity",
+    "sender-with-largest-word-count",
+    "maximum-number-of-pairs-in-array"
+  ],
+  "hasPythonJudge": false
+}

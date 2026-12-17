@@ -1,0 +1,42 @@
+{
+  "id": 0,
+  "slug": "differences-between-two-objects",
+  "title": "Differences Between Two Objects",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Find the intersection of the keys/indices on the two arrays/objects."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Analyze the data structure recursively."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "For each key in the intersection, omit if there are no differences in the leaves. Otherwise return the difference."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "json-deep-equal",
+    "convert-object-to-json-string"
+  ],
+  "hasPythonJudge": false
+}

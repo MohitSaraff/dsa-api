@@ -1,0 +1,47 @@
+{
+  "id": 0,
+  "slug": "lexicographically-smallest-string-after-substring-operation",
+  "title": "Lexicographically Smallest String After Substring Operation",
+  "difficulty": "Medium",
+  "pattern": "greedy",
+  "topics": [
+    "String",
+    "Greedy"
+  ],
+  "statementMd": "Given a string `s` consisting of lowercase English letters. Perform the following operation:\n\n- Select any non-empty substring then replace every letter of the substring with the preceding letter of the English alphabet. For example, 'b' is converted to 'a', and 'a' is converted to 'z'.\n\nReturn the **lexicographically smallest** string **after performing the operation**.\n\n \n\n**Example 1:**\n\n**Input:** s = \"cbabc\"\n\n**Output:** \"baabc\"\n\n**Explanation:**\n\nPerform the operation on the substring starting at index 0, and ending at index 1 inclusive.\n\n**Example 2:**\n\n**Input:** s = \"aa\"\n\n**Output:** \"az\"\n\n**Explanation:**\n\nPerform the operation on the last letter.\n\n**Example 3:**\n\n**Input:** s = \"acbbc\"\n\n**Output:** \"abaab\"\n\n**Explanation:**\n\nPerform the operation on the substring starting at index 1, and ending at index 4 inclusive.\n\n**Example 4:**\n\n**Input:** s = \"leetcode\"\n\n**Output:** \"kddsbncd\"\n\n**Explanation:**\n\nPerform the operation on the entire string.\n\n \n\n**Constraints:**\n\n- `1 <= s.length <= 3 * 105`\n\n- `s` consists of lowercase English letters",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "When a character is replaced by the one that comes before it on the alphabet, it makes the string lexicographically smaller, except for ‘a'."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Find the leftmost substring that doesn’t contain the character 'a' and change all characters in it."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "shifting-letters",
+    "lexicographically-smallest-string-after-applying-operations",
+    "lexicographically-smallest-string-after-operations-with-constraint",
+    "replace-question-marks-in-string-to-minimize-its-value"
+  ],
+  "hasPythonJudge": false
+}

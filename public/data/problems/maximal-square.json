@@ -1,0 +1,101 @@
+{
+  "id": 640,
+  "slug": "maximal-square",
+  "title": "Maximal Square",
+  "difficulty": "Medium",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Dynamic Programming",
+    "Matrix"
+  ],
+  "statementMd": "Given an `m x n` binary `matrix` filled with `0`'s and `1`'s, *find the largest square containing only* `1`'s *and return its area*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** matrix = [[\"1\",\"0\",\"1\",\"0\",\"0\"],[\"1\",\"0\",\"1\",\"1\",\"1\"],[\"1\",\"1\",\"1\",\"1\",\"1\"],[\"1\",\"0\",\"0\",\"1\",\"0\"]]\n**Output:** 4\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** matrix = [[\"0\",\"1\"],[\"1\",\"0\"]]\n**Output:** 1\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** matrix = [[\"0\"]]\n**Output:** 0\n\n```\n\n \n\n**Constraints:**\n\n- `m == matrix.length`\n\n- `n == matrix[i].length`\n\n- `1 <= m, n <= 300`\n\n- `matrix[i][j]` is `'0'` or `'1'`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a dynamic programming to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n  def maximalSquare(self, matrix: List[List[str]]) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"nums\":[2,1,5]}",
+      "expectedStdout": "[5,2,-1]"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"nums\":[4,5,2,25]}",
+      "expectedStdout": "[5,25,25,-1]"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"nums\":[1,2,3,4,5]}",
+      "expectedStdout": "[2,3,4,5,-1]"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"nums\":[5,4,3,2,1]}",
+      "expectedStdout": "[-1,-1,-1,-1,-1]"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"nums\":[1,1,1,1,1]}",
+      "expectedStdout": "[-1,-1,-1,-1,-1]"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def maximalSquare(self, matrix: List[List[str]]) -> int:\n    m = len(matrix)\n    n = len(matrix[0])\n    dp = [[0] * n for _ in range(m)]\n    maxLength = 0\n\n    for i in range(m):\n      for j in range(n):\n        if i == 0 or j == 0 or matrix[i][j] == '0':\n          dp[i][j] = 1 if matrix[i][j] == '1' else 0\n        else:\n          dp[i][j] = min(dp[i - 1][j - 1], dp[i - 1]\n                         [j], dp[i][j - 1]) + 1\n        maxLength = max(maxLength, dp[i][j])\n\n    return maxLength * maxLength",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int maximalSquare(char[][] matrix) {\n    final int m = matrix.length;\n    final int n = matrix[0].length;\n    int[][] dp = new int[m][n];\n    int maxLength = 0;\n\n    for (int i = 0; i < m; ++i)\n      for (int j = 0; j < n; ++j) {\n        if (i == 0 || j == 0 || matrix[i][j] == '0')\n          dp[i][j] = matrix[i][j] == '1' ? 1 : 0;\n        else\n          dp[i][j] = Math.min(dp[i - 1][j - 1], Math.min(dp[i - 1][j], dp[i][j - 1])) + 1;\n        maxLength = Math.max(maxLength, dp[i][j]);\n      }\n\n    return maxLength * maxLength;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int maximalSquare(vector<vector<char>>& matrix) {\n    const int m = matrix.size();\n    const int n = matrix[0].size();\n    vector<vector<int>> dp(m, vector<int>(n));\n    int maxLength = 0;\n\n    for (int i = 0; i < m; ++i)\n      for (int j = 0; j < n; ++j) {\n        if (i == 0 || j == 0 || matrix[i][j] == '0')\n          dp[i][j] = matrix[i][j] == '1' ? 1 : 0;\n        else\n          dp[i][j] = min({dp[i - 1][j - 1], dp[i - 1][j], dp[i][j - 1]}) + 1;\n        maxLength = max(maxLength, dp[i][j]);\n      }\n\n    return maxLength * maxLength;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "maximal-rectangle",
+    "largest-plus-sign",
+    "count-artifacts-that-can-be-extracted",
+    "stamping-the-grid",
+    "maximize-area-of-square-hole-in-grid"
+  ],
+  "hasPythonJudge": false
+}

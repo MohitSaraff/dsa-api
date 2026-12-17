@@ -1,0 +1,73 @@
+{
+  "id": 0,
+  "slug": "binary-tree-postorder-traversal",
+  "title": "Binary Tree Postorder Traversal",
+  "difficulty": "Easy",
+  "pattern": "stack",
+  "topics": [
+    "Stack",
+    "Tree",
+    "Depth-First Search",
+    "Binary Tree"
+  ],
+  "statementMd": "Given the `root` of a binary tree, return *the postorder traversal of its nodes' values*.\n\n \n\n**Example 1:**\n\n**Input:** root = [1,null,2,3]\n\n**Output:** [3,2,1]\n\n**Explanation:**\n\n**Example 2:**\n\n**Input:** root = [1,2,3,4,5,null,8,null,null,6,7,9]\n\n**Output:** [4,6,7,5,2,9,8,3,1]\n\n**Explanation:**\n\n**Example 3:**\n\n**Input:** root = []\n\n**Output:** []\n\n**Example 4:**\n\n**Input:** root = [1]\n\n**Output:** [1]\n\n \n\n**Constraints:**\n\n- The number of the nodes in the tree is in the range `[0, 100]`.\n\n- `-100 <= Node.val <= 100`\n\n \n\n**Follow up:** Recursive solution is trivial, could you do it iteratively?",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a stack to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def postorderTraversal(self, root: Optional[TreeNode]) -> List[int]:\n    ans = []\n\n    def postorder(root: Optional[TreeNode]) -> None:\n      if not root:\n        return\n\n      postorder(root.left)\n      postorder(root.right)\n      ans.append(root.val)\n\n    postorder(root)\n    return ans",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public List<Integer> postorderTraversal(TreeNode root) {\n    List<Integer> ans = new ArrayList<>();\n    postorder(root, ans);\n    return ans;\n  }\n\n  private void postorder(TreeNode root, List<Integer> ans) {\n    if (root == null)\n      return;\n\n    postorder(root.left, ans);\n    postorder(root.right, ans);\n    ans.add(root.val);\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  vector<int> postorderTraversal(TreeNode* root) {\n    vector<int> ans;\n    postorder(root, ans);\n    return ans;\n  }\n\n private:\n  void postorder(TreeNode* root, vector<int>& ans) {\n    if (root == nullptr)\n      return;\n\n    postorder(root->left, ans);\n    postorder(root->right, ans);\n    ans.push_back(root->val);\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "binary-tree-inorder-traversal",
+    "n-ary-tree-postorder-traversal",
+    "minimum-fuel-cost-to-report-to-the-capital"
+  ],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,45 @@
+{
+  "id": 0,
+  "slug": "count-the-number-of-substrings-with-dominant-ones",
+  "title": "Count the Number of Substrings With Dominant Ones",
+  "difficulty": "Medium",
+  "pattern": "sliding-window",
+  "topics": [
+    "String",
+    "Sliding Window",
+    "Enumeration"
+  ],
+  "statementMd": "You are given a binary string `s`.\n\nReturn the number of substrings with **dominant** ones.\n\nA string has **dominant** ones if the number of ones in the string is **greater than or equal to** the **square** of the number of zeros in the string.\n\n \n\n**Example 1:**\n\n**Input:** s = \"00011\"\n\n**Output:** 5\n\n**Explanation:**\n\nThe substrings with dominant ones are shown in the table below.\n\n\t\t\ti\n\t\t\tj\n\t\t\ts[i..j]\n\t\t\tNumber of Zeros\n\t\t\tNumber of Ones\n\n\t\t\t3\n\t\t\t3\n\t\t\t1\n\t\t\t0\n\t\t\t1\n\n\t\t\t4\n\t\t\t4\n\t\t\t1\n\t\t\t0\n\t\t\t1\n\n\t\t\t2\n\t\t\t3\n\t\t\t01\n\t\t\t1\n\t\t\t1\n\n\t\t\t3\n\t\t\t4\n\t\t\t11\n\t\t\t0\n\t\t\t2\n\n\t\t\t2\n\t\t\t4\n\t\t\t011\n\t\t\t1\n\t\t\t2\n\n**Example 2:**\n\n**Input:** s = \"101101\"\n\n**Output:** 16\n\n**Explanation:**\n\nThe substrings with **non-dominant** ones are shown in the table below.\n\nSince there are 21 substrings total and 5 of them have non-dominant ones, it follows that there are 16 substrings with dominant ones.\n\n\t\t\ti\n\t\t\tj\n\t\t\ts[i..j]\n\t\t\tNumber of Zeros\n\t\t\tNumber of Ones\n\n\t\t\t1\n\t\t\t1\n\t\t\t0\n\t\t\t1\n\t\t\t0\n\n\t\t\t4\n\t\t\t4\n\t\t\t0\n\t\t\t1\n\t\t\t0\n\n\t\t\t1\n\t\t\t4\n\t\t\t0110\n\t\t\t2\n\t\t\t2\n\n\t\t\t0\n\t\t\t4\n\t\t\t10110\n\t\t\t2\n\t\t\t3\n\n\t\t\t1\n\t\t\t5\n\t\t\t01101\n\t\t\t2\n\t\t\t3\n\n \n\n**Constraints:**\n\n- `1 <= s.length <= 4 * 104`\n\n- `s` consists only of characters `'0'` and `'1'`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Let us fix the starting index `l` of the substring and count the number of indices `r` such that `l <= r` and the substring `s[l..r]` has dominant ones."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "A substring with dominant ones has at most `sqrt(n)` zeros."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "We cannot iterate over every `r` and check if the  `s[l..r]` has dominant ones. Instead, we iterate over the next `sqrt(n)` zeros to the left of `l` and count the number of substrings with dominant ones where the current zero is the rightmost zero of the substring."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "count-binary-substrings"
+  ],
+  "hasPythonJudge": false
+}

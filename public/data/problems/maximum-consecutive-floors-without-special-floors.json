@@ -1,0 +1,46 @@
+{
+  "id": 0,
+  "slug": "maximum-consecutive-floors-without-special-floors",
+  "title": "Maximum Consecutive Floors Without Special Floors",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Sorting"
+  ],
+  "statementMd": "Alice manages a company and has rented some floors of a building as office space. Alice has decided some of these floors should be **special floors**, used for relaxation only.\n\nYou are given two integers `bottom` and `top`, which denote that Alice has rented all the floors from `bottom` to `top` (**inclusive**). You are also given the integer array `special`, where `special[i]` denotes a special floor that Alice has designated for relaxation.\n\nReturn *the **maximum** number of consecutive floors without a special floor*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** bottom = 2, top = 9, special = [4,6]\n**Output:** 3\n**Explanation:** The following are the ranges (inclusive) of consecutive floors without a special floor:\n- (2, 3) with a total amount of 2 floors.\n- (5, 5) with a total amount of 1 floor.\n- (7, 9) with a total amount of 3 floors.\nTherefore, we return the maximum number which is 3 floors.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** bottom = 6, top = 8, special = [7,6,8]\n**Output:** 0\n**Explanation:** Every floor rented is a special floor, so we return 0.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= special.length <= 105`\n\n- `1 <= bottom <= special[i] <= top <= 109`\n\n- All the values of `special` are **unique**.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Say we have a pair of special floors (x, y) with no other special floors in between. There are x - y - 1 consecutive floors in between them without a special floor."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Say there are n special floors. After sorting special, we have answer = max(answer, special[i] – special[i – 1] – 1) for all 0 < i < n."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "However, there are two special cases left to consider: the floors before special[0] and after special[n-1]."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "longest-consecutive-sequence",
+    "maximum-gap",
+    "widest-vertical-area-between-two-points-containing-no-points"
+  ],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,45 @@
+{
+  "id": 0,
+  "slug": "find-the-index-of-the-large-integer",
+  "title": "Find the Index of the Large Integer",
+  "difficulty": "Medium",
+  "pattern": "binary-search",
+  "topics": [
+    "Array",
+    "Binary Search",
+    "Interactive"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Do a binary search over the array, exclude the half of the array that doesn't contain the largest number."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Keep shrinking the search space till it reaches the size of 2 where you can easily determine which one has the largest integer."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "search-in-a-sorted-array-of-unknown-size"
+  ],
+  "hasPythonJudge": false
+}

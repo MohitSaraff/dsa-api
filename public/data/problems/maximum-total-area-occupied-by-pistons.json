@@ -1,0 +1,46 @@
+{
+  "id": 0,
+  "slug": "maximum-total-area-occupied-by-pistons",
+  "title": "Maximum Total Area Occupied by Pistons",
+  "difficulty": "Hard",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "String",
+    "Simulation",
+    "Counting",
+    "Prefix Sum"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Simulate the process."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "We only need to keep track of the times when a piston reaches one end and let’s call these critical points."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "For each piston, find the first time it reaches one end and sort these times (these times are critical points)."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,72 @@
+{
+  "id": 0,
+  "slug": "range-module",
+  "title": "Range Module",
+  "difficulty": "Hard",
+  "pattern": "trees",
+  "topics": [
+    "Design",
+    "Segment Tree",
+    "Ordered Set"
+  ],
+  "statementMd": "A Range Module is a module that tracks ranges of numbers. Design a data structure to track the ranges represented as **half-open intervals** and query about them.\n\nA **half-open interval** `[left, right)` denotes all the real numbers `x` where `left <= x < right`.\n\nImplement the `RangeModule` class:\n\n- `RangeModule()` Initializes the object of the data structure.\n\n- `void addRange(int left, int right)` Adds the **half-open interval** `[left, right)`, tracking every real number in that interval. Adding an interval that partially overlaps with currently tracked numbers should add any numbers in the interval `[left, right)` that are not already tracked.\n\n- `boolean queryRange(int left, int right)` Returns `true` if every real number in the interval `[left, right)` is currently being tracked, and `false` otherwise.\n\n- `void removeRange(int left, int right)` Stops tracking every real number currently being tracked in the **half-open interval** `[left, right)`.\n\n \n\n**Example 1:**\n\n```\n\n**Input**\n[\"RangeModule\", \"addRange\", \"removeRange\", \"queryRange\", \"queryRange\", \"queryRange\"]\n[[], [10, 20], [14, 16], [10, 14], [13, 15], [16, 17]]\n**Output**\n[null, null, null, true, false, true]\n\n**Explanation**\nRangeModule rangeModule = new RangeModule();\nrangeModule.addRange(10, 20);\nrangeModule.removeRange(14, 16);\nrangeModule.queryRange(10, 14); // return True,(Every number in [10, 14) is being tracked)\nrangeModule.queryRange(13, 15); // return False,(Numbers like 14, 14.03, 14.17 in [13, 15) are not being tracked)\nrangeModule.queryRange(16, 17); // return True, (The number 16 in [16, 17) is still being tracked, despite the remove operation)\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= left < right <= 109`\n\n- At most `104` calls will be made to `addRange`, `queryRange`, and `removeRange`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Maintain a sorted set of disjoint intervals.  addRange and removeRange can be performed with time complexity linear to the size of this set; queryRange can be performed with time complexity logarithmic to the size of this set."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a trees to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass RangeModule {\n  public void addRange(int left, int right) {\n    Integer l = ranges.floorKey(left);\n    Integer r = ranges.floorKey(right);\n\n    if (l != null && ranges.get(l) >= left)\n      left = l;\n    if (r != null && ranges.get(r) > right)\n      right = ranges.get(r);\n\n    ranges.subMap(left, right).clear();\n    ranges.put(left, right);\n  }\n\n  public boolean queryRange(int left, int right) {\n    Integer l = ranges.floorKey(left);\n    return l == null ? false : ranges.get(l) >= right;\n  }\n\n  public void removeRange(int left, int right) {\n    Integer l = ranges.floorKey(left);\n    Integer r = ranges.floorKey(right);\n\n    if (r != null && ranges.get(r) > right)\n      ranges.put(right, ranges.get(r));\n    if (l != null && ranges.get(l) > left)\n      ranges.put(l, left);\n\n    ranges.subMap(left, right).clear();\n  }\n\n  private TreeMap<Integer, Integer> ranges = new TreeMap<>();\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class RangeModule {\n public:\n  void addRange(int left, int right) {\n    const auto [l, r] = getOverlapRanges(left, right);\n    if (l == r) {            // No overlaps\n      ranges[left] = right;  // Add a new range\n      return;\n    }\n\n    auto last = r;\n    const int newLeft = min(l->first, left);\n    const int newRight = max((--last)->second, right);\n    ranges.erase(l, r);\n    ranges[newLeft] = newRight;  // Add a new range\n  }\n\n  bool queryRange(int left, int right) {\n    auto it = ranges.upper_bound(left);\n    return it != begin(ranges) && (--it)->second >= right;\n  }\n\n  void removeRange(int left, int right) {\n    const auto [l, r] = getOverlapRanges(left, right);\n    if (l == r)  // No overlaps\n      return;\n\n    auto last = r;\n    const int newLeft = min(l->first, left);\n    const int newRight = max((--last)->second, right);\n    ranges.erase(l, r);\n    // Add new ranges if needed\n    if (newLeft < left)\n      ranges[newLeft] = left;\n    if (right < newRight)\n      ranges[right] = newRight;\n  }\n\n private:\n  using IT = map<int, int>::iterator;\n  map<int, int> ranges;\n\n  pair<IT, IT> getOverlapRanges(int left, int right) {\n    // Point to 1st element with second >= than left\n    IT l = ranges.upper_bound(left);\n    // Point to 1st element with first > than right\n    IT r = ranges.upper_bound(right);\n    if (l != begin(ranges) && (--l)->second < left)\n      ++l;\n    return {l, r};\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "struct SegmentTreeNode {\n  int lo;\n  int hi;\n  bool tracked = false;\n  SegmentTreeNode* left;\n  SegmentTreeNode* right;\n  SegmentTreeNode(int lo, int hi, bool tracked, SegmentTreeNode* left = nullptr,\n                  SegmentTreeNode* right = nullptr)\n      : lo(lo), hi(hi), tracked(tracked), left(left), right(right) {}\n  ~SegmentTreeNode() {\n    delete left;\n    delete right;\n    left = nullptr;\n    right = nullptr;\n  }\n};\n\nclass SegmentTree {\n public:\n  SegmentTree() : root(make_unique<SegmentTreeNode>(0, 1e9, false)) {}\n\n  void addRange(int i, int j) {\n    update(root.get(), i, j, true);\n  }\n\n  bool queryRange(int i, int j) {\n    return query(root.get(), i, j);\n  }\n\n  void removeRange(int i, int j) {\n    update(root.get(), i, j, false);\n  }\n\n private:\n  std::unique_ptr<SegmentTreeNode> root;\n\n  void update(SegmentTreeNode* root, int i, int j, bool tracked) {\n    if (root->lo == i && root->hi == j) {\n      root->tracked = tracked;\n      root->left = nullptr;\n      root->right = nullptr;\n      return;\n    }\n    const int mid = root->lo + (root->hi - root->lo) / 2;\n    if (root->left == nullptr) {\n      root->left = new SegmentTreeNode(root->lo, mid, root->tracked);\n      root->right = new SegmentTreeNode(mid + 1, root->hi, root->tracked);\n    }\n    if (j <= mid)\n      update(root->left, i, j, tracked);\n    else if (i > mid)\n      update(root->right, i, j, tracked);\n    else {\n      update(root->left, i, mid, tracked);\n      update(root->right, mid + 1, j, tracked);\n    }\n    root->tracked = root->left->tracked && root->right->tracked;\n  }\n\n  bool query(SegmentTreeNode* root, int i, int j) {\n    if (root->left == nullptr)\n      return root->tracked;\n    if (root->lo == i && root->hi == j)\n      return root->tracked;\n    const int mid = root->lo + (root->hi - root->lo) / 2;\n    if (j <= mid)\n      return query(root->left, i, j);\n    if (i > mid)\n      return query(root->right, i, j);\n    return query(root->left, i, mid) && query(root->right, mid + 1, j);\n  }\n};\n\nclass RangeModule {\n public:\n  void addRange(int left, int right) {\n    tree.addRange(left, right - 1);\n  }\n\n  bool queryRange(int left, int right) {\n    return tree.queryRange(left, right - 1);\n  }\n\n  void removeRange(int left, int right) {\n    tree.removeRange(left, right - 1);\n  }\n\n private:\n  SegmentTree tree;\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "merge-intervals",
+    "insert-interval",
+    "data-stream-as-disjoint-intervals"
+  ],
+  "hasPythonJudge": false
+}

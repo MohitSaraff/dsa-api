@@ -1,0 +1,44 @@
+{
+  "id": 0,
+  "slug": "maximum-number-of-accepted-invitations",
+  "title": "Maximum Number of Accepted Invitations",
+  "difficulty": "Medium",
+  "pattern": "graphs",
+  "topics": [
+    "Array",
+    "Depth-First Search",
+    "Graph",
+    "Matrix"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "We can see that the problem can be represented as a directed graph with an edge from each boy to the girl he invited."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "We need to choose a set of edges such that no to source points in the graph (i.e., boys) have an edge with the same endpoint (i.e., the same girl)."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "The problem is maximum bipartite matching in the graph."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,45 @@
+{
+  "id": 0,
+  "slug": "evaluate-the-bracket-pairs-of-a-string",
+  "title": "Evaluate the Bracket Pairs of a String",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "String"
+  ],
+  "statementMd": "You are given a string `s` that contains some bracket pairs, with each pair containing a **non-empty** key.\n\n- For example, in the string `\"(name)is(age)yearsold\"`, there are **two** bracket pairs that contain the keys `\"name\"` and `\"age\"`.\n\nYou know the values of a wide range of keys. This is represented by a 2D string array `knowledge` where each `knowledge[i] = [keyi, valuei]` indicates that key `keyi` has a value of `valuei`.\n\nYou are tasked to evaluate **all** of the bracket pairs. When you evaluate a bracket pair that contains some key `keyi`, you will:\n\n- Replace `keyi` and the bracket pair with the key's corresponding `valuei`.\n\n- If you do not know the value of the key, you will replace `keyi` and the bracket pair with a question mark `\"?\"` (without the quotation marks).\n\nEach key will appear at most once in your `knowledge`. There will not be any nested brackets in `s`.\n\nReturn *the resulting string after evaluating **all** of the bracket pairs.*\n\n \n\n**Example 1:**\n\n```\n\n**Input:** s = \"(name)is(age)yearsold\", knowledge = [[\"name\",\"bob\"],[\"age\",\"two\"]]\n**Output:** \"bobistwoyearsold\"\n**Explanation:**\nThe key \"name\" has a value of \"bob\", so replace \"(name)\" with \"bob\".\nThe key \"age\" has a value of \"two\", so replace \"(age)\" with \"two\".\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** s = \"hi(name)\", knowledge = [[\"a\",\"b\"]]\n**Output:** \"hi?\"\n**Explanation:** As you do not know the value of the key \"name\", replace \"(name)\" with \"?\".\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** s = \"(a)(a)(a)aaa\", knowledge = [[\"a\",\"yes\"]]\n**Output:** \"yesyesyesaaa\"\n**Explanation:** The same key can appear multiple times.\nThe key \"a\" has a value of \"yes\", so replace all occurrences of \"(a)\" with \"yes\".\nNotice that the \"a\"s not in a bracket pair are not evaluated.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= s.length <= 105`\n\n- `0 <= knowledge.length <= 105`\n\n- `knowledge[i].length == 2`\n\n- `1 <= keyi.length, valuei.length <= 10`\n\n- `s` consists of lowercase English letters and round brackets `'('` and `')'`.\n\n- Every open bracket `'('` in `s` will have a corresponding close bracket `')'`.\n\n- The key in each bracket pair of `s` will be non-empty.\n\n- There will not be any nested bracket pairs in `s`.\n\n- `keyi` and `valuei` consist of lowercase English letters.\n\n- Each `keyi` in `knowledge` is unique.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Process pairs from right to left to handle repeats"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Keep track of the current enclosed string using another string"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "apply-substitutions"
+  ],
+  "hasPythonJudge": false
+}

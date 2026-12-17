@@ -1,0 +1,71 @@
+{
+  "id": 0,
+  "slug": "robot-return-to-origin",
+  "title": "Robot Return to Origin",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "String",
+    "Simulation"
+  ],
+  "statementMd": "There is a robot starting at the position `(0, 0)`, the origin, on a 2D plane. Given a sequence of its moves, judge if this robot **ends up at **`(0, 0)` after it completes its moves.\n\nYou are given a string `moves` that represents the move sequence of the robot where `moves[i]` represents its `ith` move. Valid moves are `'R'` (right), `'L'` (left), `'U'` (up), and `'D'` (down).\n\nReturn `true`* if the robot returns to the origin after it finishes all of its moves, or *`false`* otherwise*.\n\n**Note**: The way that the robot is \"facing\" is irrelevant. `'R'` will always make the robot move to the right once, `'L'` will always make it move left, etc. Also, assume that the magnitude of the robot's movement is the same for each move.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** moves = \"UD\"\n**Output:** true\n**Explanation**: The robot moves up once, and then down once. All moves have the same magnitude, so it ended up at the origin where it started. Therefore, we return true.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** moves = \"LL\"\n**Output:** false\n**Explanation**: The robot moves left twice. It ends up two \"moves\" to the left of the origin. We return false because it is not at the origin at the end of its moves.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= moves.length <= 2 * 104`\n\n- `moves` only contains the characters `'U'`, `'D'`, `'L'` and `'R'`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def judgeCircle(self, moves: str) -> bool:\n    return moves.count('R') == moves.count('L') and moves.count('U') == moves.count('D')",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public boolean judgeCircle(String moves) {\n    int right = 0;\n    int up = 0;\n\n    for (final char move : moves.toCharArray()) {\n      switch (move) {\n        case 'R':\n          ++right;\n          break;\n        case 'L':\n          --right;\n          break;\n        case 'U':\n          ++up;\n          break;\n        case 'D':\n          --up;\n          break;\n      }\n    }\n\n    return right == 0 && up == 0;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  bool judgeCircle(string moves) {\n    int right = 0;\n    int up = 0;\n\n    for (const char move : moves) {\n      switch (move) {\n        case 'R':\n          ++right;\n          break;\n        case 'L':\n          --right;\n          break;\n        case 'U':\n          ++up;\n          break;\n        case 'D':\n          --up;\n          break;\n      }\n    }\n\n    return right == 0 && up == 0;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "number-of-provinces",
+    "execution-of-all-suffix-instructions-staying-in-a-grid",
+    "furthest-point-from-origin"
+  ],
+  "hasPythonJudge": false
+}

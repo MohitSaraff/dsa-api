@@ -1,0 +1,71 @@
+{
+  "id": 0,
+  "slug": "count-binary-substrings",
+  "title": "Count Binary Substrings",
+  "difficulty": "Easy",
+  "pattern": "two-pointers",
+  "topics": [
+    "Two Pointers",
+    "String"
+  ],
+  "statementMd": "Given a binary string `s`, return the number of non-empty substrings that have the same number of `0`'s and `1`'s, and all the `0`'s and all the `1`'s in these substrings are grouped consecutively.\n\nSubstrings that occur multiple times are counted the number of times they occur.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** s = \"00110011\"\n**Output:** 6\n**Explanation:** There are 6 substrings that have equal number of consecutive 1's and 0's: \"0011\", \"01\", \"1100\", \"10\", \"0011\", and \"01\".\nNotice that some of these substrings repeat and are counted the number of times they occur.\nAlso, \"00110011\" is not a valid substring because all the 0's (and 1's) are not grouped together.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** s = \"10101\"\n**Output:** 4\n**Explanation:** There are 4 substrings: \"10\", \"01\", \"10\", \"01\" that have equal number of consecutive 1's and 0's.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= s.length <= 105`\n\n- `s[i]` is either `'0'` or `'1'`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "How many valid binary substrings exist in \"000111\", and how many in \"11100\"?  What about \"00011100\"?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a two pointers to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def countBinarySubstrings(self, s: str) -> int:\n    ans = 0\n    prevCount = 0\n    equals = 1\n\n    for i in range(len(s) - 1):\n      if s[i] == s[i + 1]:\n        equals += 1\n      else:\n        ans += min(prevCount, equals)\n        prevCount = equals\n        equals = 1\n\n    return ans + min(prevCount, equals)",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int countBinarySubstrings(String s) {\n    int ans = 0;\n    int prevEquals = 0;\n    int currEquals = 1;\n\n    for (int i = 0; i + 1 < s.length(); ++i)\n      if (s.charAt(i) == s.charAt(i + 1))\n        ++currEquals;\n      else {\n        ans += Math.min(prevEquals, currEquals);\n        prevEquals = currEquals;\n        currEquals = 1;\n      }\n\n    return ans + Math.min(prevEquals, currEquals);\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int countBinarySubstrings(string s) {\n    int ans = 0;\n    int prevEquals = 0;\n    int currEquals = 1;\n\n    for (int i = 0; i + 1 < s.length(); ++i)\n      if (s[i] == s[i + 1])\n        ++currEquals;\n      else {\n        ans += min(prevEquals, currEquals);\n        prevEquals = currEquals;\n        currEquals = 1;\n      }\n\n    return ans + min(prevEquals, currEquals);\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "encode-and-decode-strings",
+    "number-of-substrings-with-fixed-ratio",
+    "count-the-number-of-substrings-with-dominant-ones"
+  ],
+  "hasPythonJudge": false
+}

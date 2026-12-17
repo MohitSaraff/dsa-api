@@ -1,0 +1,48 @@
+{
+  "id": 1118,
+  "slug": "find-number-of-ways-to-reach-the-k-th-stair",
+  "title": "Find Number of Ways to Reach the K-th Stair",
+  "difficulty": "Hard",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Math",
+    "Dynamic Programming",
+    "Bit Manipulation",
+    "Memoization",
+    "Combinatorics"
+  ],
+  "statementMd": "You are given a **non-negative** integer `k`. There exists a staircase with an infinite number of stairs, with the **lowest** stair numbered 0.\n\nAlice has an integer `jump`, with an initial value of 0. She starts on stair 1 and wants to reach stair `k` using **any** number of **operations**. If she is on stair `i`, in one **operation** she can:\n\n- Go down to stair `i - 1`. This operation **cannot** be used consecutively or on stair 0.\n\n- Go up to stair `i + 2jump`. And then, `jump` becomes `jump + 1`.\n\nReturn the *total* number of ways Alice can reach stair `k`.\n\n**Note** that it is possible that Alice reaches the stair `k`, and performs some operations to reach the stair `k` again.\n\n \n\n**Example 1:**\n\n**Input:** k = 0\n\n**Output:** 2\n\n**Explanation:**\n\nThe 2 possible ways of reaching stair 0 are:\n\n- Alice starts at stair 1.\n\n- Using an operation of the first type, she goes down 1 stair to reach stair 0.\n\n- Alice starts at stair 1.\n\n- Using an operation of the first type, she goes down 1 stair to reach stair 0.\n\n- Using an operation of the second type, she goes up 20 stairs to reach stair 1.\n\n- Using an operation of the first type, she goes down 1 stair to reach stair 0.\n\n**Example 2:**\n\n**Input:** k = 1\n\n**Output:** 4\n\n**Explanation:**\n\nThe 4 possible ways of reaching stair 1 are:\n\n- Alice starts at stair 1. Alice is at stair 1.\n\n- Alice starts at stair 1.\n\n- Using an operation of the first type, she goes down 1 stair to reach stair 0.\n\n- Using an operation of the second type, she goes up 20 stairs to reach stair 1.\n\n- Alice starts at stair 1.\n\n- Using an operation of the second type, she goes up 20 stairs to reach stair 2.\n\n- Using an operation of the first type, she goes down 1 stair to reach stair 1.\n\n- Alice starts at stair 1.\n\n- Using an operation of the first type, she goes down 1 stair to reach stair 0.\n\n- Using an operation of the second type, she goes up 20 stairs to reach stair 1.\n\n- Using an operation of the first type, she goes down 1 stair to reach stair 0.\n\n- Using an operation of the second type, she goes up 21 stairs to reach stair 2.\n\n- Using an operation of the first type, she goes down 1 stair to reach stair 1.\n\n \n\n**Constraints:**\n\n- `0 <= k <= 109`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "On using `x` operations of the second type and `y` operations of the first type, the stair `2x - y` is reached."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Since first operations cannot be consecutive, there are exactly `x + 1` positions (before and after each power of 2) to perform the second operation."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Using combinatorics, we have x + 1Cy number of ways to select the positions of second operations."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "climbing-stairs",
+    "min-cost-climbing-stairs"
+  ],
+  "hasPythonJudge": false
+}

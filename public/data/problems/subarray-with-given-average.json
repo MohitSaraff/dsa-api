@@ -1,0 +1,194 @@
+{
+  "id": 110,
+  "slug": "subarray-with-given-average",
+  "title": "Subarray with Given Average",
+  "difficulty": "Easy",
+  "pattern": "sliding-window",
+  "topics": [
+    "arrays",
+    "dataset"
+  ],
+  "statementMd": "Given an array of integers nums, an integer k, and an integer threshold, determine if there exists a subarray of size k with an average value greater than or equal to the threshold. Return 1 if such a subarray exists, and 0 otherwise.",
+  "constraintsMd": "- 0 ≤ threshold ≤ 10^4\n- -10^4 ≤ nums[i] ≤ 10^4\n- 1 ≤ k ≤ nums.length ≤ 10^5",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a sliding window to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, k: int, nums: list, threshold: int) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"k\":1,\"nums\":[10000],\"threshold\":10000}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"k\":10,\"nums\":[1,2,3,4,5,6,7,8,9,10],\"threshold\":6}",
+      "expectedStdout": "0"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"k\":5,\"nums\":[-10000,-10000,-10000,-10000,-10000],\"threshold\":-9999}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"k\":3,\"nums\":[0,0,0],\"threshold\":1}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"k\":2,\"nums\":[-5,5,-5,5],\"threshold\":0}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"k\":7,\"nums\":[1,2,3,4,5,6,7,8,9,10,11,12,13,14],\"threshold\":7}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"k\":10,\"nums\":[10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,10000],\"threshold\":10000}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"k\":5,\"nums\":[10,-10,10,-10,10,-10,10,-10,10,-10],\"threshold\":0}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"k\":4,\"nums\":[1,2,3,4,5],\"threshold\":3}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"k\":2,\"nums\":[-10000,-10000,-10000],\"threshold\":-5000}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"k\":1,\"nums\":[-10000,10000,-10000],\"threshold\":10000}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"k\":5,\"nums\":[10000,10000,10000,10000,10000,10000],\"threshold\":9999}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"k\":3,\"nums\":[0,0,0,0,0,0,0],\"threshold\":0}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"k\":8,\"nums\":[1,2,3,4,5,6,7,8,9,10],\"threshold\":5}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"k\":6,\"nums\":[-10,-10,-10,-10,-10,-10,-10],\"threshold\":-9}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"k\":9,\"nums\":[10000,10000,10000,10000,10000,10000,10000,10000,10000,10000],\"threshold\":10000}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 16,
+      "stdin": "{\"k\":10,\"nums\":[100,200,300,400,500,600,700,800,900,1000],\"threshold\":500}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"k\":5,\"nums\":[1000,-1000,1000,-1000,1000,-1000],\"threshold\":0}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 18,
+      "stdin": "{\"k\":3,\"nums\":[10000,-10000,10000,-10000,10000,-10000],\"threshold\":5000}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 19,
+      "stdin": "{\"k\":7,\"nums\":[-10000,-10000,-10000,-10000,-10000,-10000,-10000,10000],\"threshold\":-7000}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 20,
+      "stdin": "{\"k\":4,\"nums\":[0,0,0,0,10000],\"threshold\":2000}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"k\":2,\"nums\":[5000,5000,-5000,-5000],\"threshold\":0}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 22,
+      "stdin": "{\"k\":6,\"nums\":[10000,10000,10000,10000,10000,10000,-10000],\"threshold\":8000}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 23,
+      "stdin": "{\"k\":8,\"nums\":[1000,1000,1000,1000,1000,1000,1000,1000,1000],\"threshold\":1000}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 24,
+      "stdin": "{\"k\":20,\"nums\":[100,200,300,400,500,600,700,800,900,1000,1100,1200,1300,1400,1500,1600,1700,1800,1900,2000],\"threshold\":1000}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 25,
+      "stdin": "{\"k\":1,\"nums\":[10000,-10000,10000,-10000,10000],\"threshold\":5000}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 26,
+      "stdin": "{\"k\":5,\"nums\":[-10000,-10000,-10000,-10000,-10000,10000,10000,10000,10000,10000],\"threshold\":-5000}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 27,
+      "stdin": "{\"k\":10,\"nums\":[10000,10000,10000,10000,10000,10000,10000,10000,10000,10000,-10000],\"threshold\":9000}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 28,
+      "stdin": "{\"k\":3,\"nums\":[0,0,0,0,0,0,10000],\"threshold\":2500}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 29,
+      "stdin": "{\"k\":8,\"nums\":[-10000,-10000,-10000,-10000,10000,10000,10000,10000,10000,10000],\"threshold\":0}",
+      "expectedStdout": "1"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

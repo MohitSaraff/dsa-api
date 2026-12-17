@@ -1,0 +1,47 @@
+{
+  "id": 0,
+  "slug": "car-pooling",
+  "title": "Car Pooling",
+  "difficulty": "Medium",
+  "pattern": "heap-priority-queue",
+  "topics": [
+    "Array",
+    "Sorting",
+    "Heap (Priority Queue)",
+    "Simulation",
+    "Prefix Sum"
+  ],
+  "statementMd": "There is a car with `capacity` empty seats. The vehicle only drives east (i.e., it cannot turn around and drive west).\n\nYou are given the integer `capacity` and an array `trips` where `trips[i] = [numPassengersi, fromi, toi]` indicates that the `ith` trip has `numPassengersi` passengers and the locations to pick them up and drop them off are `fromi` and `toi` respectively. The locations are given as the number of kilometers due east from the car's initial location.\n\nReturn `true`* if it is possible to pick up and drop off all passengers for all the given trips, or *`false`* otherwise*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** trips = [[2,1,5],[3,3,7]], capacity = 4\n**Output:** false\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** trips = [[2,1,5],[3,3,7]], capacity = 5\n**Output:** true\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= trips.length <= 1000`\n\n- `trips[i].length == 3`\n\n- `1 <= numPassengersi <= 100`\n\n- `0 <= fromi < toi <= 1000`\n\n- `1 <= capacity <= 105`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Sort the pickup and dropoff events by location, then process them in order."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a heap priority queue to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "meeting-rooms-ii"
+  ],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,97 @@
+{
+  "id": 717,
+  "slug": "coin-path",
+  "title": "Coin Path",
+  "difficulty": "Hard",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Dynamic Programming"
+  ],
+  "statementMd": "Given a string of characters, find the first character that appears only once in the string. If no such character exists, return `null`. The string will only contain lowercase English letters. **Example Use Cases:** * Finding the first unique character in a word or phrase * Identifying the first non-repeating character in a sentence * Determining if a string has any unique characters. **Constraints:** * The input string will have a length between 1 and 1000 characters * The input string will only contain lowercase English letters.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a dynamic programming to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n  def cheapestJump(self, coins: List[int], maxJump: int) -> List[int]:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"s\":\"abcda\"}",
+      "expectedStdout": "null"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"s\":\"aabbcc\"}",
+      "expectedStdout": "null"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"s\":\"abcdefghijklmnopqrstuvwxyz\"}",
+      "expectedStdout": "null"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"s\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}",
+      "expectedStdout": "null"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"s\":\"abbc\"}",
+      "expectedStdout": "null"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def cheapestJump(self, coins: List[int], maxJump: int) -> List[int]:\n    if coins[-1] == -1:\n      return []\n\n    n = len(coins)\n    # dp[i] := min cost to jump from i to n - 1\n    dp = [math.inf] * n\n    next = [-1] * n\n\n    def cheapestJump(i: int) -> int:\n      if i == len(coins) - 1:\n        dp[i] = coins[i]\n        return dp[i]\n      if dp[i] < math.inf:\n        return dp[i]\n      if coins[i] == -1:\n        return math.inf\n\n      for j in range(i + 1, min(i + maxJump + 1, n)):\n        res = cheapestJump(j)\n        if res == math.inf:\n          continue\n        cost = coins[i] + res\n        if cost < dp[i]:\n          dp[i] = cost\n          next[i] = j\n\n      return dp[i]\n\n    cheapestJump(0)\n    if dp[0] == math.inf:\n      return []\n    return self._constructPath(next, 0)\n\n  def _constructPath(self, next: List[int], i: int) -> List[int]:\n    ans = []\n    while i != -1:\n      ans.append(i + 1)  # 1-indexed\n      i = next[i]\n    return ans",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public List<Integer> cheapestJump(int[] coins, int maxJump) {\n    if (coins[coins.length - 1] == -1)\n      return new ArrayList<>();\n\n    final int n = coins.length;\n    int[] next = new int[n];\n    Arrays.fill(next, -1);\n\n    // dp[i] := min cost to jump from i to n - 1\n    dp = new int[n];\n    Arrays.fill(dp, Integer.MAX_VALUE);\n    cheapestJump(coins, maxJump, 0, next);\n\n    if (dp[0] == Integer.MAX_VALUE)\n      return new ArrayList<>();\n    return constructPath(next, 0);\n  }\n\n  private int[] dp;\n\n  private int cheapestJump(int[] coins, int maxJump, int i, int[] next) {\n    if (i == coins.length - 1)\n      return dp[i] = coins[i];\n    if (dp[i] < Integer.MAX_VALUE)\n      return dp[i];\n    if (coins[i] == -1)\n      return Integer.MAX_VALUE;\n\n    for (int j = i + 1; j < Math.min(i + maxJump + 1, coins.length); ++j) {\n      final int res = cheapestJump(coins, maxJump, j, next);\n      if (res == Integer.MAX_VALUE)\n        continue;\n      final int cost = coins[i] + res;\n      if (cost < dp[i]) {\n        dp[i] = cost;\n        next[i] = j;\n      }\n    }\n\n    return dp[i];\n  }\n\n  private List<Integer> constructPath(int[] next, int i) {\n    List<Integer> ans = new ArrayList<>();\n    while (i != -1) {\n      ans.add(i + 1); // 1-indexed\n      i = next[i];\n    }\n    return ans;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  vector<int> cheapestJump(vector<int>& coins, int maxJump) {\n    if (coins.back() == -1)\n      return {};\n\n    const int n = coins.size();\n    vector<int> next(n, -1);\n\n    // dp[i] := min cost to jump from i to n - 1\n    dp.resize(n, INT_MAX);\n    cheapestJump(coins, maxJump, 0, next);\n\n    if (dp[0] == INT_MAX)\n      return {};\n    return constructPath(next, 0);\n  }\n\n private:\n  vector<int> dp;\n\n  int cheapestJump(const vector<int>& coins, int maxJump, int i,\n                   vector<int>& next) {\n    if (i == coins.size() - 1)\n      return dp[i] = coins[i];\n    if (dp[i] < INT_MAX)\n      return dp[i];\n    if (coins[i] == -1)\n      return INT_MAX;\n\n    for (int j = i + 1; j <= i + maxJump && j < coins.size(); ++j) {\n      const int res = cheapestJump(coins, maxJump, j, next);\n      if (res == INT_MAX)\n        continue;\n      const int cost = coins[i] + res;\n      if (cost < dp[i]) {\n        dp[i] = cost;\n        next[i] = j;\n      }\n    }\n\n    return dp[i];\n  }\n\n  vector<int> constructPath(const vector<int>& next, int i) {\n    vector<int> ans;\n    while (i != -1) {\n      ans.push_back(i + 1);  // 1-indexed\n      i = next[i];\n    }\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "house-robber",
+    "house-robber-ii"
+  ],
+  "hasPythonJudge": false
+}

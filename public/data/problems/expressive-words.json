@@ -1,0 +1,68 @@
+{
+  "id": 0,
+  "slug": "expressive-words",
+  "title": "Expressive Words",
+  "difficulty": "Medium",
+  "pattern": "two-pointers",
+  "topics": [
+    "Array",
+    "Two Pointers",
+    "String"
+  ],
+  "statementMd": "Sometimes people repeat letters to represent extra feeling. For example:\n\n- `\"hello\" -> \"heeellooo\"`\n\n- `\"hi\" -> \"hiiii\"`\n\nIn these strings like `\"heeellooo\"`, we have groups of adjacent letters that are all the same: `\"h\"`, `\"eee\"`, `\"ll\"`, `\"ooo\"`.\n\nYou are given a string `s` and an array of query strings `words`. A query word is **stretchy** if it can be made to be equal to `s` by any number of applications of the following extension operation: choose a group consisting of characters `c`, and add some number of characters `c` to the group so that the size of the group is **three or more**.\n\n- For example, starting with `\"hello\"`, we could do an extension on the group `\"o\"` to get `\"hellooo\"`, but we cannot get `\"helloo\"` since the group `\"oo\"` has a size less than three. Also, we could do another extension like `\"ll\" -> \"lllll\"` to get `\"helllllooo\"`. If `s = \"helllllooo\"`, then the query word `\"hello\"` would be **stretchy** because of these two extension operations: `query = \"hello\" -> \"hellooo\" -> \"helllllooo\" = s`.\n\nReturn *the number of query strings that are **stretchy***.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** s = \"heeellooo\", words = [\"hello\", \"hi\", \"helo\"]\n**Output:** 1\n**Explanation:**\nWe can extend \"e\" and \"o\" in the word \"hello\" to get \"heeellooo\".\nWe can't extend \"helo\" to get \"heeellooo\" because the group \"ll\" is not size 3 or more.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** s = \"zzzzzyyyyy\", words = [\"zzyy\",\"zy\",\"zyy\"]\n**Output:** 3\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= s.length, words.length <= 100`\n\n- `1 <= words[i].length <= 100`\n\n- `s` and `words[i]` consist of lowercase letters.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a two pointers to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def expressiveWords(self, S: str, words: List[str]) -> int:\n    def isStretchy(word: str) -> bool:\n      n = len(S)\n      m = len(word)\n\n      j = 0\n      for i in range(n):\n        if j < m and S[i] == word[j]:\n          j += 1\n        elif i > 1 and S[i] == S[i - 1] == S[i - 2]:\n          continue\n        elif 0 < i < n - 1 and S[i - 1] == S[i] == S[i + 1]:\n          continue\n        else:\n          return False\n\n      return j == m\n\n    return sum(isStretchy(word) for word in words)",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int expressiveWords(String S, String[] words) {\n    int ans = 0;\n\n    for (final String word : words)\n      if (isStretchy(S, word))\n        ++ans;\n\n    return ans;\n  }\n\n  private boolean isStretchy(final String S, final String word) {\n    final int n = S.length();\n    final int m = word.length();\n\n    int j = 0;\n    for (int i = 0; i < n; ++i)\n      if (j < m && S.charAt(i) == word.charAt(j))\n        ++j;\n      else if (i > 1 && S.charAt(i) == S.charAt(i - 1) && S.charAt(i - 1) == S.charAt(i - 2))\n        continue;\n      else if (0 < i && i + 1 < n &&\n          S.charAt(i - 1) == S.charAt(i) &&\n          S.charAt(i) == S.charAt(i + 1))\n        continue;\n      else\n        return false;\n\n    return j == m;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int expressiveWords(string S, vector<string>& words) {\n    int ans = 0;\n\n    for (const string& word : words)\n      if (isStretchy(S, word))\n        ++ans;\n\n    return ans;\n  }\n\n private:\n  bool isStretchy(const string& S, const string& word) {\n    const int n = S.length();\n    const int m = word.length();\n\n    int j = 0;\n    for (int i = 0; i < n; ++i)\n      if (j < m && S[i] == word[j])\n        ++j;\n      else if (i > 1 && S[i] == S[i - 1] && S[i - 1] == S[i - 2])\n        continue;\n      else if (0 < i && i + 1 < n && S[i - 1] == S[i] && S[i] == S[i + 1])\n        continue;\n      else\n        return false;\n\n    return j == m;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

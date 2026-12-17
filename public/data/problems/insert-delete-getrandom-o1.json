@@ -1,0 +1,72 @@
+{
+  "id": 0,
+  "slug": "insert-delete-getrandom-o1",
+  "title": "Insert Delete GetRandom O(1)",
+  "difficulty": "Medium",
+  "pattern": "math-geometry",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "Math",
+    "Design",
+    "Randomized"
+  ],
+  "statementMd": "Implement the `RandomizedSet` class:\n\n- `RandomizedSet()` Initializes the `RandomizedSet` object.\n\n- `bool insert(int val)` Inserts an item `val` into the set if not present. Returns `true` if the item was not present, `false` otherwise.\n\n- `bool remove(int val)` Removes an item `val` from the set if present. Returns `true` if the item was present, `false` otherwise.\n\n- `int getRandom()` Returns a random element from the current set of elements (it's guaranteed that at least one element exists when this method is called). Each element must have the **same probability** of being returned.\n\nYou must implement the functions of the class such that each function works in **average** `O(1)` time complexity.\n\n \n\n**Example 1:**\n\n```\n\n**Input**\n[\"RandomizedSet\", \"insert\", \"remove\", \"insert\", \"getRandom\", \"remove\", \"insert\", \"getRandom\"]\n[[], [1], [2], [2], [], [1], [2], []]\n**Output**\n[null, true, false, true, 2, true, false, 2]\n\n**Explanation**\nRandomizedSet randomizedSet = new RandomizedSet();\nrandomizedSet.insert(1); // Inserts 1 to the set. Returns true as 1 was inserted successfully.\nrandomizedSet.remove(2); // Returns false as 2 does not exist in the set.\nrandomizedSet.insert(2); // Inserts 2 to the set, returns true. Set now contains [1,2].\nrandomizedSet.getRandom(); // getRandom() should return either 1 or 2 randomly.\nrandomizedSet.remove(1); // Removes 1 from the set, returns true. Set now contains [2].\nrandomizedSet.insert(2); // 2 was already in the set, so return false.\nrandomizedSet.getRandom(); // Since 2 is the only number in the set, getRandom() will always return 2.\n\n```\n\n \n\n**Constraints:**\n\n- `-231 <= val <= 231 - 1`\n\n- At most `2 * ``105` calls will be made to `insert`, `remove`, and `getRandom`.\n\n- There will be **at least one** element in the data structure when `getRandom` is called.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a math geometry to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass RandomizedSet:\n  def __init__(self):\n    \"\"\"\n    Initialize your data structure here.\n    \"\"\"\n    self.vals = []\n    self.valToIndex = defaultdict(int)\n\n  def insert(self, val: int) -> bool:\n    \"\"\"\n    Inserts a value to the set. Returns true if the set did not already contain the specified element.\n    \"\"\"\n    if val in self.valToIndex:\n      return False\n\n    self.valToIndex[val] = len(self.vals)\n    self.vals.append(val)\n    return True\n\n  def remove(self, val: int) -> bool:\n    \"\"\"\n    Removes a value from the set. Returns true if the set contained the specified element.\n    \"\"\"\n    if val not in self.valToIndex:\n      return False\n\n    index = self.valToIndex[val]\n    self.valToIndex[self.vals[-1]] = index\n    del self.valToIndex[val]\n    self.vals[index] = self.vals[-1]\n    self.vals.pop()\n    return True\n\n  def getRandom(self) -> int:\n    \"\"\"\n    Get a random element from the set.\n    \"\"\"\n    index = randint(0, len(self.vals) - 1)\n    return self.vals[index]",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class RandomizedSet {\n  /**\n   * Inserts a value to the set. Returns true if the set did not already contain the specified\n   * element.\n   */\n  public boolean insert(int val) {\n    if (valToIndex.containsKey(val))\n      return false;\n\n    valToIndex.put(val, vals.size());\n    vals.add(val);\n    return true;\n  }\n\n  /** Removes a value from the set. Returns true if the set contained the specified element. */\n  public boolean remove(int val) {\n    if (!valToIndex.containsKey(val))\n      return false;\n\n    final int index = valToIndex.get(val);\n    // Following two lines order are important when vals.size() == 1\n    valToIndex.put(last(vals), index);\n    valToIndex.remove(val);\n    vals.set(index, last(vals));\n    vals.remove(vals.size() - 1);\n    return true;\n  }\n\n  /** Get a random element from the set. */\n  public int getRandom() {\n    final int index = rand.nextInt(vals.size());\n    return vals.get(index);\n  }\n\n  private Map<Integer, Integer> valToIndex = new HashMap<>(); // {val: index in vals}\n  private List<Integer> vals = new ArrayList<>();\n  private Random rand = new Random();\n\n  private int last(List<Integer> vals) {\n    return vals.get(vals.size() - 1);\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class RandomizedSet {\n public:\n  /** Inserts a value to the set. Returns true if the set did not already\n   * contain the specified element. */\n  bool insert(int val) {\n    if (valToIndex.count(val))\n      return false;\n\n    valToIndex[val] = vals.size();\n    vals.push_back(val);\n    return true;\n  }\n\n  /** Removes a value from the set. Returns true if the set contained the\n   * specified element. */\n  bool remove(int val) {\n    if (!valToIndex.count(val))\n      return false;\n\n    const int index = valToIndex[val];\n    // Following two lines order are important when vals.size() == 1\n    valToIndex[vals.back()] = index;\n    valToIndex.erase(val);\n    vals[index] = vals.back();\n    vals.pop_back();\n    return true;\n  }\n\n  /** Get a random element from the set. */\n  int getRandom() {\n    const int index = rand() % vals.size();\n    return vals[index];\n  }\n\n private:\n  unordered_map<int, int> valToIndex;  // {val: index in vals}\n  vector<int> vals;\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "insert-delete-getrandom-o1-duplicates-allowed"
+  ],
+  "hasPythonJudge": false
+}

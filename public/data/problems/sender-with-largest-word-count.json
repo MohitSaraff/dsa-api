@@ -1,0 +1,47 @@
+{
+  "id": 0,
+  "slug": "sender-with-largest-word-count",
+  "title": "Sender With Largest Word Count",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "String",
+    "Counting"
+  ],
+  "statementMd": "You have a chat log of `n` messages. You are given two string arrays `messages` and `senders` where `messages[i]` is a **message** sent by `senders[i]`.\n\nA **message** is list of **words** that are separated by a single space with no leading or trailing spaces. The **word count** of a sender is the total number of **words** sent by the sender. Note that a sender may send more than one message.\n\nReturn *the sender with the **largest** word count*. If there is more than one sender with the largest word count, return *the one with the **lexicographically largest** name*.\n\n**Note:**\n\n- Uppercase letters come before lowercase letters in lexicographical order.\n\n- `\"Alice\"` and `\"alice\"` are distinct.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** messages = [\"Hello userTwooo\",\"Hi userThree\",\"Wonderful day Alice\",\"Nice day userThree\"], senders = [\"Alice\",\"userTwo\",\"userThree\",\"Alice\"]\n**Output:** \"Alice\"\n**Explanation:** Alice sends a total of 2 + 3 = 5 words.\nuserTwo sends a total of 2 words.\nuserThree sends a total of 3 words.\nSince Alice has the largest word count, we return \"Alice\".\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** messages = [\"How is leetcode for everyone\",\"Leetcode is useful for practice\"], senders = [\"Bob\",\"Charlie\"]\n**Output:** \"Charlie\"\n**Explanation:** Bob sends a total of 5 words.\nCharlie sends a total of 5 words.\nSince there is a tie for the largest word count, we return the sender with the lexicographically larger name, Charlie.\n```\n\n \n\n**Constraints:**\n\n- `n == messages.length == senders.length`\n\n- `1 <= n <= 104`\n\n- `1 <= messages[i].length <= 100`\n\n- `1 <= senders[i].length <= 10`\n\n- `messages[i]` consists of uppercase and lowercase English letters and `' '`.\n\n- All the words in `messages[i]` are separated by **a single space**.\n\n- `messages[i]` does not have leading or trailing spaces.\n\n- `senders[i]` consists of uppercase and lowercase English letters only.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "The number of words in a message is equal to the number of spaces + 1."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Use a hash map to count the total number of words from each sender."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "top-k-frequent-elements",
+    "top-k-frequent-words"
+  ],
+  "hasPythonJudge": false
+}

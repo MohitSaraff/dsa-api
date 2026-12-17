@@ -1,0 +1,48 @@
+{
+  "id": 0,
+  "slug": "remove-all-ones-with-row-and-column-flips-ii",
+  "title": "Remove All Ones With Row and Column Flips II",
+  "difficulty": "Medium",
+  "pattern": "bit-manipulation",
+  "topics": [
+    "Array",
+    "Bit Manipulation",
+    "Breadth-First Search",
+    "Matrix"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "With the given constraints, could a brute force solution pass?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "What would a brute force solution look like?"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "We can try every single possibility of choosing to do an operation on a cell with a 1 or choosing to ignore it."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "set-matrix-zeroes",
+    "minimum-number-of-flips-to-convert-binary-matrix-to-zero-matrix",
+    "remove-all-ones-with-row-and-column-flips"
+  ],
+  "hasPythonJudge": false
+}

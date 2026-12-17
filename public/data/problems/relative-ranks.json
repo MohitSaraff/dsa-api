@@ -1,0 +1,60 @@
+{
+  "id": 0,
+  "slug": "relative-ranks",
+  "title": "Relative Ranks",
+  "difficulty": "Easy",
+  "pattern": "heap-priority-queue",
+  "topics": [
+    "Array",
+    "Sorting",
+    "Heap (Priority Queue)"
+  ],
+  "statementMd": "You are given an integer array `score` of size `n`, where `score[i]` is the score of the `ith` athlete in a competition. All the scores are guaranteed to be **unique**.\n\nThe athletes are **placed** based on their scores, where the `1st` place athlete has the highest score, the `2nd` place athlete has the `2nd` highest score, and so on. The placement of each athlete determines their rank:\n\n- The `1st` place athlete's rank is `\"Gold Medal\"`.\n\n- The `2nd` place athlete's rank is `\"Silver Medal\"`.\n\n- The `3rd` place athlete's rank is `\"Bronze Medal\"`.\n\n- For the `4th` place to the `nth` place athlete, their rank is their placement number (i.e., the `xth` place athlete's rank is `\"x\"`).\n\nReturn an array `answer` of size `n` where `answer[i]` is the **rank** of the `ith` athlete.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** score = [5,4,3,2,1]\n**Output:** [\"Gold Medal\",\"Silver Medal\",\"Bronze Medal\",\"4\",\"5\"]\n**Explanation:** The placements are [1st, 2nd, 3rd, 4th, 5th].\n```\n\n**Example 2:**\n\n```\n\n**Input:** score = [10,3,8,9,4]\n**Output:** [\"Gold Medal\",\"5\",\"Bronze Medal\",\"Silver Medal\",\"4\"]\n**Explanation:** The placements are [1st, 5th, 3rd, 2nd, 4th].\n\n```\n\n \n\n**Constraints:**\n\n- `n == score.length`\n\n- `1 <= n <= 104`\n\n- `0 <= score[i] <= 106`\n\n- All the values in `score` are **unique**.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a heap priority queue to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public String[] findRelativeRanks(int[] nums) {\n    final int n = nums.length;\n    String[] ans = new String[n];\n    List<Integer> indices = new ArrayList<>();\n\n    for (int i = 0; i < n; ++i)\n      indices.add(i);\n\n    Collections.sort(indices, (a, b) -> nums[b] - nums[a]);\n\n    for (int i = 0; i < n; ++i)\n      if (i == 0)\n        ans[indices.get(0)] = \"Gold Medal\";\n      else if (i == 1)\n        ans[indices.get(1)] = \"Silver Medal\";\n      else if (i == 2)\n        ans[indices.get(2)] = \"Bronze Medal\";\n      else\n        ans[indices.get(i)] = String.valueOf(i + 1);\n\n    return ans;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  vector<string> findRelativeRanks(vector<int>& nums) {\n    const int n = nums.size();\n    vector<string> ans(n);\n    vector<int> indices(n);\n\n    iota(begin(indices), end(indices), 0);\n\n    sort(begin(indices), end(indices),\n         [&](const int a, const int b) { return nums[a] > nums[b]; });\n\n    for (int i = 0; i < n; ++i)\n      if (i == 0)\n        ans[indices[0]] = \"Gold Medal\";\n      else if (i == 1)\n        ans[indices[1]] = \"Silver Medal\";\n      else if (i == 2)\n        ans[indices[2]] = \"Bronze Medal\";\n      else\n        ans[indices[i]] = to_string(i + 1);\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

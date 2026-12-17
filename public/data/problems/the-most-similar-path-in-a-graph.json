@@ -1,0 +1,69 @@
+{
+  "id": 874,
+  "slug": "the-most-similar-path-in-a-graph",
+  "title": "The Most Similar Path in a Graph",
+  "difficulty": "Hard",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Dynamic Programming",
+    "Graph"
+  ],
+  "statementMd": "Given two binary trees, determine if they are isomorphic. Two binary trees are isomorphic if one can be transformed into the other by a series of operations: swapping the left and right child of a node, or renaming the children of a node. Note that the structure of the trees must remain the same, i.e., the number of nodes at each level must be preserved.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Create an array dp where dp[i][j] is the min edit distance for the path starting at node i and compared to index j of the targetPath."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Traverse the dp array to obtain a valid answer."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"root1\":{\"val\":1,\"left\":null,\"right\":null},\"root2\":{\"val\":1,\"left\":null,\"right\":null}}",
+      "expectedStdout": "true"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"root1\":{\"val\":1,\"left\":{\"val\":2,\"left\":null,\"right\":null},\"right\":{\"val\":3,\"left\":null,\"right\":null}},\"root2\":{\"val\":1,\"left\":{\"val\":3,\"left\":null,\"right\":null},\"right\":{\"val\":2,\"left\":null,\"right\":null}}}",
+      "expectedStdout": "true"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"root1\":{\"val\":1,\"left\":{\"val\":2,\"left\":null,\"right\":null},\"right\":{\"val\":3,\"left\":null,\"right\":null}},\"root2\":{\"val\":1,\"left\":{\"val\":2,\"left\":null,\"right\":null},\"right\":{\"val\":3,\"left\":null,\"right\":{\"val\":4,\"left\":null,\"right\":null}}}}",
+      "expectedStdout": "false"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"root1\":{\"val\":1,\"left\":null,\"right\":null},\"root2\":{\"val\":1,\"left\":{\"val\":2,\"left\":null,\"right\":null},\"right\":{\"val\":3,\"left\":null,\"right\":null}}}",
+      "expectedStdout": "false"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"root1\":{\"val\":1,\"left\":{\"val\":2,\"left\":{\"val\":4,\"left\":null,\"right\":null},\"right\":null},\"right\":{\"val\":3,\"left\":null,\"right\":null}},\"root2\":{\"val\":1,\"left\":{\"val\":2,\"left\":{\"val\":4,\"left\":null,\"right\":null},\"right\":null},\"right\":{\"val\":3,\"left\":null,\"right\":null}}}",
+      "expectedStdout": "true"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

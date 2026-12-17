@@ -1,0 +1,48 @@
+{
+  "id": 0,
+  "slug": "maximum-number-of-events-that-can-be-attended",
+  "title": "Maximum Number of Events That Can Be Attended",
+  "difficulty": "Medium",
+  "pattern": "heap-priority-queue",
+  "topics": [
+    "Array",
+    "Greedy",
+    "Sorting",
+    "Heap (Priority Queue)"
+  ],
+  "statementMd": "You are given an array of `events` where `events[i] = [startDayi, endDayi]`. Every event `i` starts at `startDayi` and ends at `endDayi`.\n\nYou can attend an event `i` at any day `d` where `startTimei <= d <= endTimei`. You can only attend one event at any time `d`.\n\nReturn *the maximum number of events you can attend*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** events = [[1,2],[2,3],[3,4]]\n**Output:** 3\n**Explanation:** You can attend all the three events.\nOne way to attend them all is as shown.\nAttend the first event on day 1.\nAttend the second event on day 2.\nAttend the third event on day 3.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** events= [[1,2],[2,3],[3,4],[1,2]]\n**Output:** 4\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= events.length <= 105`\n\n- `events[i].length == 2`\n\n- `1 <= startDayi <= endDayi <= 105`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Sort the events by the start time and in case of tie by the end time in ascending order."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Loop over the sorted events. Attend as much as you can and keep the last day occupied. When you try to attend new event keep in mind the first day you can attend a new event in."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "maximum-number-of-events-that-can-be-attended-ii",
+    "maximum-earnings-from-taxi",
+    "meeting-rooms-iii"
+  ],
+  "hasPythonJudge": false
+}

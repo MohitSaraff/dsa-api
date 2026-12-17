@@ -1,0 +1,45 @@
+{
+  "id": 0,
+  "slug": "concatenation-of-consecutive-binary-numbers",
+  "title": "Concatenation of Consecutive Binary Numbers",
+  "difficulty": "Medium",
+  "pattern": "bit-manipulation",
+  "topics": [
+    "Math",
+    "Bit Manipulation",
+    "Simulation"
+  ],
+  "statementMd": "Given an integer `n`, return *the **decimal value** of the binary string formed by concatenating the binary representations of *`1`* to *`n`* in order, **modulo ***`109 + 7`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** n = 1\n**Output:** 1\n**Explanation: **\"1\" in binary corresponds to the decimal value 1.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** n = 3\n**Output:** 27\n**Explanation: **In binary, 1, 2, and 3 corresponds to \"1\", \"10\", and \"11\".\nAfter concatenating them, we have \"11011\", which corresponds to the decimal value 27.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** n = 12\n**Output:** 505379714\n**Explanation**: The concatenation results in \"1101110010111011110001001101010111100\".\nThe decimal value of that is 118505380540.\nAfter modulo 109 + 7, the result is 505379714.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= n <= 105`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Express the nth number value in a recursion formula and think about how we can do a fast evaluation."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a bit manipulation to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "maximum-possible-number-by-binary-concatenation"
+  ],
+  "hasPythonJudge": false
+}

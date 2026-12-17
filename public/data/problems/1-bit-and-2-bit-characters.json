@@ -1,0 +1,68 @@
+{
+  "id": 0,
+  "slug": "1-bit-and-2-bit-characters",
+  "title": "1-bit and 2-bit Characters",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array"
+  ],
+  "statementMd": "We have two special characters:\n\n- The first character can be represented by one bit `0`.\n\n- The second character can be represented by two bits (`10` or `11`).\n\nGiven a binary array `bits` that ends with `0`, return `true` if the last character must be a one-bit character.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** bits = [1,0,0]\n**Output:** true\n**Explanation:** The only way to decode it is two-bit character and one-bit character.\nSo the last character is one-bit character.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** bits = [1,1,1,0]\n**Output:** false\n**Explanation:** The only way to decode it is two-bit character and two-bit character.\nSo the last character is not one-bit character.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= bits.length <= 1000`\n\n- `bits[i]` is either `0` or `1`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Keep track of where the next character starts.  At the end, you want to know if you started on the last bit."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def isOneBitCharacter(self, bits: List[int]) -> bool:\n    i = 0\n    while i < len(bits) - 1:\n      i += bits[i] + 1\n\n    return i == len(bits) - 1",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public boolean isOneBitCharacter(int[] bits) {\n    final int n = bits.length;\n\n    int i = 0;\n    while (i < n - 1)\n      if (bits[i] == 0)\n        i += 1;\n      else\n        i += 2;\n\n    return i == n - 1;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  bool isOneBitCharacter(vector<int>& bits) {\n    const int n = bits.size();\n\n    int i = 0;\n    while (i < n - 1)\n      if (bits[i] == 0)\n        i += 1;\n      else\n        i += 2;\n\n    return i == n - 1;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "gray-code"
+  ],
+  "hasPythonJudge": false
+}

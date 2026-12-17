@@ -1,0 +1,71 @@
+{
+  "id": 0,
+  "slug": "generate-random-point-in-a-circle",
+  "title": "Generate Random Point in a Circle",
+  "difficulty": "Medium",
+  "pattern": "math-geometry",
+  "topics": [
+    "Math",
+    "Geometry",
+    "Rejection Sampling",
+    "Randomized"
+  ],
+  "statementMd": "Given the radius and the position of the center of a circle, implement the function `randPoint` which generates a uniform random point inside the circle.\n\nImplement the `Solution` class:\n\n- `Solution(double radius, double x_center, double y_center)` initializes the object with the radius of the circle `radius` and the position of the center `(x_center, y_center)`.\n\n- `randPoint()` returns a random point inside the circle. A point on the circumference of the circle is considered to be in the circle. The answer is returned as an array `[x, y]`.\n\n \n\n**Example 1:**\n\n```\n\n**Input**\n[\"Solution\", \"randPoint\", \"randPoint\", \"randPoint\"]\n[[1.0, 0.0, 0.0], [], [], []]\n**Output**\n[null, [-0.02493, -0.38077], [0.82314, 0.38945], [0.36572, 0.17248]]\n\n**Explanation**\nSolution solution = new Solution(1.0, 0.0, 0.0);\nsolution.randPoint(); // return [-0.02493, -0.38077]\nsolution.randPoint(); // return [0.82314, 0.38945]\nsolution.randPoint(); // return [0.36572, 0.17248]\n\n```\n\n \n\n**Constraints:**\n\n- `0 < radius <= 108`\n\n- `-107 <= x_center, y_center <= 107`\n\n- At most `3 * 104` calls will be made to `randPoint`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a math geometry to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def __init__(self, radius: float, x_center: float, y_center: float):\n    self.radius = radius\n    self.x_center = x_center\n    self.y_center = y_center\n\n  def randPoint(self) -> List[float]:\n    length = sqrt(random.uniform(0, 1)) * self.radius\n    degree = random.uniform(0, 1) * 2 * math.pi\n    x = self.x_center + length * math.cos(degree)\n    y = self.y_center + length * math.sin(degree)\n    return [x, y]",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public Solution(double radius, double x_center, double y_center) {\n    this.radius = radius;\n    this.x_center = x_center;\n    this.y_center = y_center;\n  }\n\n  public double[] randPoint() {\n    final double length = Math.sqrt(Math.random()) * radius;\n    final double degree = Math.random() * 2 * Math.PI;\n    final double x = x_center + length * Math.cos(degree);\n    final double y = y_center + length * Math.sin(degree);\n    return new double[] {x, y};\n  }\n\n  private double radius;\n  private double x_center;\n  private double y_center;\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  Solution(double radius, double x_center, double y_center)\n      : radius(radius), x_center(x_center), y_center(y_center) {}\n\n  vector<double> randPoint() {\n    const double length = sqrt(distribution(generator)) * radius;\n    const double degree = distribution(generator) * 2 * M_PI;\n    const double x = x_center + length * cos(degree);\n    const double y = y_center + length * sin(degree);\n    return {x, y};\n  }\n\n private:\n  const double radius;\n  const double x_center;\n  const double y_center;\n  default_random_engine generator;\n  uniform_real_distribution<double> distribution =\n      uniform_real_distribution<double>(0.0, 1.0);\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "random-point-in-non-overlapping-rectangles"
+  ],
+  "hasPythonJudge": false
+}

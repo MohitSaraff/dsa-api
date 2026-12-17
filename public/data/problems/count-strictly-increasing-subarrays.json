@@ -1,0 +1,45 @@
+{
+  "id": 1006,
+  "slug": "count-strictly-increasing-subarrays",
+  "title": "Count Strictly Increasing Subarrays",
+  "difficulty": "Medium",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Math",
+    "Dynamic Programming"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Find the number of strictly increasing subarrays that end at a specific index. Can you calculate that for each index from 0 to n - 1?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "The answer will be the sum of the number of subarrays that end at each index."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "maximum-ascending-subarray-sum"
+  ],
+  "hasPythonJudge": false
+}

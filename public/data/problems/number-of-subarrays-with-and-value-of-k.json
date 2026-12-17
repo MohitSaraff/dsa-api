@@ -1,0 +1,44 @@
+{
+  "id": 0,
+  "slug": "number-of-subarrays-with-and-value-of-k",
+  "title": "Number of Subarrays With AND Value of K",
+  "difficulty": "Hard",
+  "pattern": "binary-search",
+  "topics": [
+    "Array",
+    "Binary Search",
+    "Bit Manipulation",
+    "Segment Tree"
+  ],
+  "statementMd": "Given an array of integers `nums` and an integer `k`, return the number of subarrays of `nums` where the bitwise `AND` of the elements of the subarray equals `k`.\n\n \n\n**Example 1:**\n\n**Input:** nums = [1,1,1], k = 1\n\n**Output:** 6\n\n**Explanation:**\n\nAll subarrays contain only 1's.\n\n**Example 2:**\n\n**Input:** nums = [1,1,2], k = 1\n\n**Output:** 3\n\n**Explanation:**\n\nSubarrays having an `AND` value of 1 are: `[**1**,1,2]`, `[1,**1**,2]`, `[**1,1**,2]`.\n\n**Example 3:**\n\n**Input:** nums = [1,2,3], k = 2\n\n**Output:** 2\n\n**Explanation:**\n\nSubarrays having an `AND` value of 2 are: `[1,**2**,3]`, `[1,**2,3**]`.\n\n \n\n**Constraints:**\n\n- `1 <= nums.length <= 105`\n\n- `0 <= nums[i], k <= 109`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Let’s say we want to count the number of pairs `(l, r)` such that `nums[l] & nums[l + 1] & … & nums[r] == k`."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Fix the left index `l`."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Note that if you increase `r` for a fixed `l`, then the AND value of the subarray either decreases or remains unchanged."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

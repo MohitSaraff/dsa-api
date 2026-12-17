@@ -1,0 +1,72 @@
+{
+  "id": 0,
+  "slug": "word-ladder-ii",
+  "title": "Word Ladder II",
+  "difficulty": "Hard",
+  "pattern": "backtracking",
+  "topics": [
+    "Hash Table",
+    "String",
+    "Backtracking",
+    "Breadth-First Search"
+  ],
+  "statementMd": "A **transformation sequence** from word `beginWord` to word `endWord` using a dictionary `wordList` is a sequence of words `beginWord -> s1 -> s2 -> ... -> sk` such that:\n\n- Every adjacent pair of words differs by a single letter.\n\n- Every `si` for `1 <= i <= k` is in `wordList`. Note that `beginWord` does not need to be in `wordList`.\n\n- `sk == endWord`\n\nGiven two words, `beginWord` and `endWord`, and a dictionary `wordList`, return *all the **shortest transformation sequences** from* `beginWord` *to* `endWord`*, or an empty list if no such sequence exists. Each sequence should be returned as a list of the words *`[beginWord, s1, s2, ..., sk]`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** beginWord = \"hit\", endWord = \"cog\", wordList = [\"hot\",\"dot\",\"dog\",\"lot\",\"log\",\"cog\"]\n**Output:** [[\"hit\",\"hot\",\"dot\",\"dog\",\"cog\"],[\"hit\",\"hot\",\"lot\",\"log\",\"cog\"]]\n**Explanation:** There are 2 shortest transformation sequences:\n\"hit\" -> \"hot\" -> \"dot\" -> \"dog\" -> \"cog\"\n\"hit\" -> \"hot\" -> \"lot\" -> \"log\" -> \"cog\"\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** beginWord = \"hit\", endWord = \"cog\", wordList = [\"hot\",\"dot\",\"dog\",\"lot\",\"log\"]\n**Output:** []\n**Explanation:** The endWord \"cog\" is not in wordList, therefore there is no valid transformation sequence.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= beginWord.length <= 5`\n\n- `endWord.length == beginWord.length`\n\n- `1 <= wordList.length <= 500`\n\n- `wordList[i].length == beginWord.length`\n\n- `beginWord`, `endWord`, and `wordList[i]` consist of lowercase English letters.\n\n- `beginWord != endWord`\n\n- All the words in `wordList` are **unique**.\n\n- The **sum** of all shortest transformation sequences does not exceed `105`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a backtracking to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def findLadders(self, beginWord: str, endWord: str, wordList: List[str]) -> List[List[str]]:\n    wordSet = set(wordList)\n    if endWord not in wordList:\n      return []\n\n    # {\"hit\": [\"hot\"], \"hot\": [\"dot\", \"lot\"], ...}\n    graph: Dict[str, List[str]] = defaultdict(list)\n\n    # Build graph from beginWord -> endWord\n    if not self._bfs(beginWord, endWord, wordSet, graph):\n      return []\n\n    ans = []\n\n    self._dfs(graph, beginWord, endWord, [beginWord], ans)\n    return ans\n\n  def _bfs(self, beginWord: str, endWord: str, wordSet: Set[str], graph: Dict[str, List[str]]) -> bool:\n    currentLevelWords = {beginWord}\n\n    while currentLevelWords:\n      for word in currentLevelWords:\n        wordSet.discard(word)\n      nextLevelWords = set()\n      reachEndWord = False\n      for parent in currentLevelWords:\n        for child in self._getChildren(parent, wordSet):\n          if child in wordSet:\n            nextLevelWords.add(child)\n            graph[parent].append(child)\n          if child == endWord:\n            reachEndWord = True\n      if reachEndWord:\n        return True\n      currentLevelWords = nextLevelWords\n\n    return False\n\n  def _getChildren(self, parent: str, wordSet: Set[str]) -> List[str]:\n    children = []\n    s = list(parent)\n\n    for i, cache in enumerate(s):\n      for c in string.ascii_lowercase:\n        if c == cache:\n          continue\n        s[i] = c\n        child = ''.join(s)\n        if child in wordSet:\n          children.append(child)\n      s[i] = cache\n\n    return children\n\n  def _dfs(self, graph: Dict[str, List[str]], word: str, endWord: str, path: List[str], ans: List[List[str]]) -> None:\n    if word == endWord:\n      ans.append(path.copy())\n      return\n\n    for child in graph.get(word, []):\n      path.append(child)\n      self._dfs(graph, child, endWord, path, ans)\n      path.pop()",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public List<List<String>> findLadders(String beginWord, String endWord, List<String> wordList) {\n    Set<String> wordSet = new HashSet<>(wordList);\n    if (!wordSet.contains(endWord))\n      return new ArrayList<>();\n\n    // {\"hit\": [\"hot\"], \"hot\": [\"dot\", \"lot\"], ...}\n    Map<String, List<String>> graph = new HashMap<>();\n\n    // Build graph from beginWord -> endWord\n    if (!bfs(beginWord, endWord, wordSet, graph))\n      return new ArrayList<>();\n\n    List<List<String>> ans = new ArrayList<>();\n    List<String> path = new ArrayList<>(Arrays.asList(beginWord));\n\n    dfs(graph, beginWord, endWord, path, ans);\n    return ans;\n  }\n\n  private boolean bfs(final String beginWord, final String endWord, Set<String> wordSet,\n                      Map<String, List<String>> graph) {\n    Set<String> currentLevelWords = new HashSet<>();\n    currentLevelWords.add(beginWord);\n    boolean reachEndWord = false;\n\n    while (!currentLevelWords.isEmpty()) {\n      for (final String word : currentLevelWords)\n        wordSet.remove(word);\n      Set<String> nextLevelWords = new HashSet<>();\n      for (final String parent : currentLevelWords) {\n        graph.putIfAbsent(parent, new ArrayList<>());\n        for (final String child : getChildren(parent, wordSet)) {\n          if (wordSet.contains(child)) {\n            nextLevelWords.add(child);\n            graph.get(parent).add(child);\n          }\n          if (child.equals(endWord))\n            reachEndWord = true;\n        }\n      }\n      if (reachEndWord)\n        return true;\n      currentLevelWords = nextLevelWords;\n    }\n\n    return false;\n  }\n\n  private List<String> getChildren(final String parent, Set<String> wordSet) {\n    List<String> children = new ArrayList<>();\n    StringBuilder sb = new StringBuilder(parent);\n\n    for (int i = 0; i < sb.length(); ++i) {\n      final char cache = sb.charAt(i);\n      for (char c = 'a'; c <= 'z'; ++c) {\n        if (c == cache)\n          continue;\n        sb.setCharAt(i, c);\n        final String child = sb.toString();\n        if (wordSet.contains(child))\n          children.add(child);\n      }\n      sb.setCharAt(i, cache);\n    }\n\n    return children;\n  }\n\n  private void dfs(Map<String, List<String>> graph, final String word, final String endWord,\n                   List<String> path, List<List<String>> ans) {\n    if (word.equals(endWord)) {\n      ans.add(new ArrayList<>(path));\n      return;\n    }\n    if (!graph.containsKey(word))\n      return;\n\n    for (final String child : graph.get(word)) {\n      path.add(child);\n      dfs(graph, child, endWord, path, ans);\n      path.remove(path.size() - 1);\n    }\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  vector<vector<string>> findLadders(string beginWord, string endWord,\n                                     vector<string>& wordList) {\n    unordered_set<string> wordSet{begin(wordList), end(wordList)};\n    if (!wordSet.count(endWord))\n      return {};\n\n    // {\"hit\": [\"hot\"], \"hot\": [\"dot\", \"lot\"], ...}\n    unordered_map<string, vector<string>> graph;\n\n    // Build graph from beginWord -> endWord\n    if (!bfs(beginWord, endWord, wordSet, graph))\n      return {};\n\n    vector<vector<string>> ans;\n\n    dfs(graph, beginWord, endWord, {beginWord}, ans);\n    return ans;\n  }\n\n private:\n  bool bfs(const string& beginWord, const string& endWord,\n           unordered_set<string>& wordSet,\n           unordered_map<string, vector<string>>& graph) {\n    unordered_set<string> currentLevelWords{beginWord};\n\n    while (!currentLevelWords.empty()) {\n      for (const string& word : currentLevelWords)\n        wordSet.erase(word);\n      unordered_set<string> nextLevelWords;\n      bool reachEndWord = false;\n      for (const string& parent : currentLevelWords) {\n        vector<string> children;\n        getChildren(parent, wordSet, children);\n        for (const string& child : children) {\n          if (wordSet.count(child)) {\n            nextLevelWords.insert(child);\n            graph[parent].push_back(child);\n          }\n          if (child == endWord)\n            reachEndWord = true;\n        }\n      }\n      if (reachEndWord)\n        return true;\n      currentLevelWords = move(nextLevelWords);\n    }\n\n    return true;\n  }\n\n  void getChildren(const string& parent, const unordered_set<string>& wordSet,\n                   vector<string>& children) {\n    string s(parent);\n\n    for (int i = 0; i < s.length(); ++i) {\n      const char cache = s[i];\n      for (char c = 'a'; c <= 'z'; ++c) {\n        if (c == cache)\n          continue;\n        s[i] = c;  // Now is `child`\n        if (wordSet.count(s))\n          children.push_back(s);\n      }\n      s[i] = cache;\n    }\n  }\n\n  void dfs(const unordered_map<string, vector<string>>& graph,\n           const string& word, const string& endWord, vector<string>&& path,\n           vector<vector<string>>& ans) {\n    if (word == endWord) {\n      ans.push_back(path);\n      return;\n    }\n    if (!graph.count(word))\n      return;\n\n    for (const string& child : graph.at(word)) {\n      path.push_back(child);\n      dfs(graph, child, endWord, move(path), ans);\n      path.pop_back();\n    }\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "word-ladder",
+    "groups-of-strings"
+  ],
+  "hasPythonJudge": false
+}

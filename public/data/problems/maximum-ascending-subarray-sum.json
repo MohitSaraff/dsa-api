@@ -1,0 +1,45 @@
+{
+  "id": 0,
+  "slug": "maximum-ascending-subarray-sum",
+  "title": "Maximum Ascending Subarray Sum",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array"
+  ],
+  "statementMd": "Given an array of positive integers `nums`, return the **maximum** possible sum of an strictly increasing subarray in* *`nums`.\n\nA subarray is defined as a contiguous sequence of numbers in an array.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** nums = [10,20,30,5,10,50]\n**Output:** 65\n**Explanation: **[5,10,50] is the ascending subarray with the maximum sum of 65.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** nums = [10,20,30,40,50]\n**Output:** 150\n**Explanation: **[10,20,30,40,50] is the ascending subarray with the maximum sum of 150.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** nums = [12,17,15,13,10,11,12]\n**Output:** 33\n**Explanation: **[10,11,12] is the ascending subarray with the maximum sum of 33.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= nums.length <= 100`\n\n- `1 <= nums[i] <= 100`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "It is fast enough to check all possible subarrays"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "The end of each ascending subarray will be the start of the next"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "find-good-days-to-rob-the-bank",
+    "maximum-number-of-books-you-can-take",
+    "count-strictly-increasing-subarrays"
+  ],
+  "hasPythonJudge": false
+}

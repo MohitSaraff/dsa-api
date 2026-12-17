@@ -1,0 +1,45 @@
+{
+  "id": 0,
+  "slug": "sum-of-beauty-in-the-array",
+  "title": "Sum of Beauty in the Array",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array"
+  ],
+  "statementMd": "You are given a **0-indexed** integer array `nums`. For each index `i` (`1 <= i <= nums.length - 2`) the **beauty** of `nums[i]` equals:\n\n- `2`, if `nums[j] < nums[i] < nums[k]`, for **all** `0 <= j < i` and for **all** `i < k <= nums.length - 1`.\n\n- `1`, if `nums[i - 1] < nums[i] < nums[i + 1]`, and the previous condition is not satisfied.\n\n- `0`, if none of the previous conditions holds.\n\nReturn* the **sum of beauty** of all *`nums[i]`* where *`1 <= i <= nums.length - 2`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** nums = [1,2,3]\n**Output:** 2\n**Explanation:** For each index i in the range 1 <= i <= 1:\n- The beauty of nums[1] equals 2.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** nums = [2,4,6,4]\n**Output:** 1\n**Explanation:** For each index i in the range 1 <= i <= 2:\n- The beauty of nums[1] equals 1.\n- The beauty of nums[2] equals 0.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** nums = [3,2,1]\n**Output:** 0\n**Explanation:** For each index i in the range 1 <= i <= 1:\n- The beauty of nums[1] equals 0.\n\n```\n\n \n\n**Constraints:**\n\n- `3 <= nums.length <= 105`\n\n- `1 <= nums[i] <= 105`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Use suffix/prefix arrays."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "prefix[i] records the maximum value in range (0, i - 1) inclusive."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "suffix[i] records the minimum value in range (i + 1, n - 1) inclusive."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "best-time-to-buy-and-sell-stock",
+    "partition-array-into-disjoint-intervals",
+    "maximum-value-of-an-ordered-triplet-ii"
+  ],
+  "hasPythonJudge": false
+}

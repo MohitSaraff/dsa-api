@@ -1,0 +1,99 @@
+{
+  "id": 644,
+  "slug": "strobogrammatic-number-ii",
+  "title": "Strobogrammatic Number II",
+  "difficulty": "Medium",
+  "pattern": "backtracking",
+  "topics": [
+    "Array",
+    "String",
+    "Recursion"
+  ],
+  "statementMd": "Given an array of integers, find the maximum product of a contiguous subarray within the array. A subarray is a contiguous subset of the array. The product of a subarray is the product of all the elements in the subarray. If the array is empty, return 0. Note that the product can be negative, so we need to consider the case where the maximum product is achieved by including negative numbers.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Try to use recursion and notice that it should recurse with *n* - 2 instead of *n* - 1."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a backtracking to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n  def findStrobogrammatic(self, n: int) -> List[str]:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"nums\":[2,3,-2,4]}",
+      "expectedStdout": "6"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"nums\":[-2,0,-1]}",
+      "expectedStdout": "0"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"nums\":[0,0,0]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"nums\":[-4,-3,-2]}",
+      "expectedStdout": "12"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"nums\":[1]}",
+      "expectedStdout": "1"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def findStrobogrammatic(self, n: int) -> List[str]:\n    def helper(n: int, k: int) -> List[str]:\n      if n == 0:\n        return ['']\n      if n == 1:\n        return ['0', '1', '8']\n\n      ans = []\n\n      for inner in helper(n - 2, k):\n        if n < k:\n          ans.append('0' + inner + '0')\n        ans.append('1' + inner + '1')\n        ans.append('6' + inner + '9')\n        ans.append('8' + inner + '8')\n        ans.append('9' + inner + '6')\n\n      return ans\n\n    return helper(n, n)",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public List<String> findStrobogrammatic(int n) {\n    return helper(n, n);\n  }\n\n  private List<String> helper(int n, int k) {\n    if (n == 0)\n      return new ArrayList<>(Arrays.asList(\"\"));\n    if (n == 1)\n      return new ArrayList<>(Arrays.asList(\"0\", \"1\", \"8\"));\n\n    List<String> ans = new ArrayList<>();\n\n    for (final String inner : helper(n - 2, k)) {\n      if (n < k)\n        ans.add(\"0\" + inner + \"0\");\n      ans.add(\"1\" + inner + \"1\");\n      ans.add(\"6\" + inner + \"9\");\n      ans.add(\"8\" + inner + \"8\");\n      ans.add(\"9\" + inner + \"6\");\n    }\n\n    return ans;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  vector<string> findStrobogrammatic(int n) {\n    return helper(n, n);\n  }\n\n private:\n  vector<string> helper(int n, int k) {\n    if (n == 0)\n      return {\"\"};\n    if (n == 1)\n      return {\"0\", \"1\", \"8\"};\n\n    vector<string> ans;\n\n    for (const string& inner : helper(n - 2, k)) {\n      if (n < k)\n        ans.push_back(\"0\" + inner + \"0\");\n      ans.push_back(\"1\" + inner + \"1\");\n      ans.push_back(\"6\" + inner + \"9\");\n      ans.push_back(\"8\" + inner + \"8\");\n      ans.push_back(\"9\" + inner + \"6\");\n    }\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "strobogrammatic-number",
+    "strobogrammatic-number-iii",
+    "sum-of-k-mirror-numbers"
+  ],
+  "hasPythonJudge": false
+}

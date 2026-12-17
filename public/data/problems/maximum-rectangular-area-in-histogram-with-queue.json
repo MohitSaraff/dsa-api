@@ -1,0 +1,194 @@
+{
+  "id": 349,
+  "slug": "maximum-rectangular-area-in-histogram-with-queue",
+  "title": "Maximum Rectangular Area in Histogram with Queue",
+  "difficulty": "Hard",
+  "pattern": "stack",
+  "topics": [
+    "dataset",
+    "stack"
+  ],
+  "statementMd": "Given an array of integers representing the heights of bars in a histogram, where the width of each bar is 1, find the area of the largest rectangle that can be fit into the histogram. Solve this using a queue (or deque) to store indices of the bars.",
+  "constraintsMd": "- 0 <= heights[i] <= 10^4\n- 1 <= heights.length <= 10^5",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a stack to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, heights: list) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"heights\":[1,1,1,1,1]}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"heights\":[10,10,10,10,10]}",
+      "expectedStdout": "50"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"heights\":[5,4,3,2,1]}",
+      "expectedStdout": "9"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"heights\":[1,2,3,4,5,4,3,2,1]}",
+      "expectedStdout": "15"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"heights\":[100,0,100]}",
+      "expectedStdout": "100"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"heights\":[1,0,0,1]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"heights\":[10,9,8,7,6,5,4,3,2,1,0]}",
+      "expectedStdout": "30"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"heights\":[0,0,10,0,0]}",
+      "expectedStdout": "10"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"heights\":[2,1,5,6,2,3]}",
+      "expectedStdout": "10"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"heights\":[2,4]}",
+      "expectedStdout": "4"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"heights\":[10,1,10,1,10]}",
+      "expectedStdout": "10"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"heights\":[5,5,5,5,5]}",
+      "expectedStdout": "25"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"heights\":[1,2,3,4,5,6,7,8,9,10,9,8,7,6,5,4,3,2,1]}",
+      "expectedStdout": "55"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"heights\":[0,1,0,1,0,1,0,1,0,1]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"heights\":[10,0,0,0,0,0,0,0,0,10]}",
+      "expectedStdout": "10"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"heights\":[1,3,5,7,9,7,5,3,1]}",
+      "expectedStdout": "25"
+    },
+    {
+      "order": 16,
+      "stdin": "{\"heights\":[10000,9999,9998,9997,9996]}",
+      "expectedStdout": "49980"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"heights\":[1,10000,1]}",
+      "expectedStdout": "10000"
+    },
+    {
+      "order": 18,
+      "stdin": "{\"heights\":[0,1,2,3,4,5,6,7,8,9,10]}",
+      "expectedStdout": "30"
+    },
+    {
+      "order": 19,
+      "stdin": "{\"heights\":[5,5,5,5,5,5,5,5,5,5,5,5,5]}",
+      "expectedStdout": "65"
+    },
+    {
+      "order": 20,
+      "stdin": "{\"heights\":[10,20,30,40,50,60,70,80,90,100]}",
+      "expectedStdout": "300"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"heights\":[100,99,98,97,96,95,94,93,92,91]}",
+      "expectedStdout": "910"
+    },
+    {
+      "order": 22,
+      "stdin": "{\"heights\":[1,3,5,7,9,11,13,15,17,19]}",
+      "expectedStdout": "55"
+    },
+    {
+      "order": 23,
+      "stdin": "{\"heights\":[0,0,0,0,0,10000,0,0,0,0]}",
+      "expectedStdout": "10000"
+    },
+    {
+      "order": 24,
+      "stdin": "{\"heights\":[1,0,1,0,1,0,1,0]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 25,
+      "stdin": "{\"heights\":[4,3,2,1,0,1,2,3,4]}",
+      "expectedStdout": "6"
+    },
+    {
+      "order": 26,
+      "stdin": "{\"heights\":[10,20,30,40,50,40,30,20,10]}",
+      "expectedStdout": "150"
+    },
+    {
+      "order": 27,
+      "stdin": "{\"heights\":[100,100,100,100,100,100,100,100]}",
+      "expectedStdout": "800"
+    },
+    {
+      "order": 28,
+      "stdin": "{\"heights\":[5,10,5,10,5,10,5,10]}",
+      "expectedStdout": "40"
+    },
+    {
+      "order": 29,
+      "stdin": "{\"heights\":[10000,1,10000,1,10000,1]}",
+      "expectedStdout": "10000"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

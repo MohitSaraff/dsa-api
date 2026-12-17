@@ -1,0 +1,75 @@
+{
+  "id": 0,
+  "slug": "range-sum-query-2d-mutable",
+  "title": "Range Sum Query 2D - Mutable",
+  "difficulty": "Medium",
+  "pattern": "trees",
+  "topics": [
+    "Array",
+    "Design",
+    "Binary Indexed Tree",
+    "Segment Tree",
+    "Matrix"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a trees to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass FenwickTree:\n  def __init__(self, m: int, n: int):\n    self.sums = [[0] * (n + 1) for _ in range(m + 1)]\n\n  def update(self, row: int, col: int, delta: int) -> None:\n    i = row\n    while i < len(self.sums):\n      j = col\n      while j < len(self.sums[0]):\n        self.sums[i][j] += delta\n        j += j & -j\n      i += i & -i\n\n  def get(self, row: int, col: int) -> int:\n    summ = 0\n    i = row\n    while i > 0:\n      j = col\n      while j > 0:\n        summ += self.sums[i][j]\n        j -= j & -j\n      i -= i & -i\n    return summ\n\n\nclass NumMatrix:\n  def __init__(self, matrix: List[List[int]]):\n    self.matrix = matrix\n    self.tree = FenwickTree(len(matrix), len(matrix[0]))\n\n    for i in range(len(matrix)):\n      for j, val in enumerate(matrix[i]):\n        self.tree.update(i + 1, j + 1, val)\n\n  def update(self, row: int, col: int, val: int) -> None:\n    self.tree.update(row + 1, col + 1, val - self.matrix[row][col])\n    self.matrix[row][col] = val\n\n  def sumRegion(self, row1: int, col1: int, row2: int, col2: int) -> int:\n    return self.tree.get(row2 + 1, col2 + 1) - self.tree.get(row1, col2 + 1) - \\\n        self.tree.get(row2 + 1, col1) + self.tree.get(row1, col1)",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class FenwickTree {\n  public FenwickTree(int m, int n) {\n    sums = new int[m + 1][n + 1];\n  }\n\n  public void update(int row, int col, int delta) {\n    for (int i = row; i < sums.length; i += i & -i)\n      for (int j = col; j < sums[0].length; j += j & -j)\n        sums[i][j] += delta;\n  }\n\n  public int get(int row, int col) {\n    int sum = 0;\n    for (int i = row; i > 0; i -= i & -i)\n      for (int j = col; j > 0; j -= j & -j)\n        sum += sums[i][j];\n    return sum;\n  }\n\n  private int[][] sums;\n}\n\nclass NumMatrix {\n  public NumMatrix(int[][] matrix) {\n    this.matrix = matrix;\n    tree = new FenwickTree(matrix.length, matrix[0].length);\n    for (int i = 0; i < matrix.length; ++i)\n      for (int j = 0; j < matrix[0].length; ++j)\n        tree.update(i + 1, j + 1, matrix[i][j]);\n  }\n\n  public void update(int row, int col, int val) {\n    tree.update(row + 1, col + 1, val - matrix[row][col]);\n    matrix[row][col] = val;\n  }\n\n  public int sumRegion(int row1, int col1, int row2, int col2) {\n    return tree.get(row2 + 1, col2 + 1) - tree.get(row1, col2 + 1) - tree.get(row2 + 1, col1) +\n        tree.get(row1, col1);\n  }\n\n  private int[][] matrix;\n  private FenwickTree tree;\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class FenwickTree {\n public:\n  FenwickTree(int m, int n) : sums(m + 1, vector<int>(n + 1)) {}\n\n  void update(int row, int col, int delta) {\n    for (int i = row; i < sums.size(); i += i & -i)\n      for (int j = col; j < sums[0].size(); j += j & -j)\n        sums[i][j] += delta;\n  }\n\n  int get(int row, int col) {\n    int sum = 0;\n    for (int i = row; i > 0; i -= i & -i)\n      for (int j = col; j > 0; j -= j & -j)\n        sum += sums[i][j];\n    return sum;\n  }\n\n private:\n  vector<vector<int>> sums;\n};\n\nclass NumMatrix {\n public:\n  NumMatrix(vector<vector<int>>& matrix)\n      : matrix(matrix), tree(matrix.size(), matrix[0].size()) {\n    for (int i = 0; i < matrix.size(); ++i)\n      for (int j = 0; j < matrix[0].size(); ++j)\n        tree.update(i + 1, j + 1, matrix[i][j]);\n  }\n\n  void update(int row, int col, int val) {\n    tree.update(row + 1, col + 1, val - matrix[row][col]);\n    matrix[row][col] = val;\n  }\n\n  int sumRegion(int row1, int col1, int row2, int col2) {\n    return tree.get(row2 + 1, col2 + 1) - tree.get(row1, col2 + 1) -\n           tree.get(row2 + 1, col1) + tree.get(row1, col1);\n  }\n\n private:\n  vector<vector<int>> matrix;\n  FenwickTree tree;\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "range-sum-query-2d-immutable",
+    "range-sum-query-mutable",
+    "increment-submatrices-by-one",
+    "sum-of-matrix-after-queries"
+  ],
+  "hasPythonJudge": false
+}

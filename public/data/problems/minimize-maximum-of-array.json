@@ -1,0 +1,49 @@
+{
+  "id": 1015,
+  "slug": "minimize-maximum-of-array",
+  "title": "Minimize Maximum of Array",
+  "difficulty": "Medium",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Binary Search",
+    "Dynamic Programming",
+    "Greedy",
+    "Prefix Sum"
+  ],
+  "statementMd": "You are given a **0-indexed** array `nums` comprising of `n` non-negative integers.\n\nIn one operation, you must:\n\n- Choose an integer `i` such that `1 <= i < n` and `nums[i] > 0`.\n\n- Decrease `nums[i]` by 1.\n\n- Increase `nums[i - 1]` by 1.\n\nReturn* the **minimum** possible value of the **maximum** integer of *`nums`* after performing **any** number of operations*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** nums = [3,7,1,6]\n**Output:** 5\n**Explanation:**\nOne set of optimal operations is as follows:\n1. Choose i = 1, and nums becomes [4,6,1,6].\n2. Choose i = 3, and nums becomes [4,6,2,5].\n3. Choose i = 1, and nums becomes [5,5,2,5].\nThe maximum integer of nums is 5. It can be shown that the maximum number cannot be less than 5.\nTherefore, we return 5.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** nums = [10,1]\n**Output:** 10\n**Explanation:**\nIt is optimal to leave nums as is, and since 10 is the maximum value, we return 10.\n\n```\n\n \n\n**Constraints:**\n\n- `n == nums.length`\n\n- `2 <= n <= 105`\n\n- `0 <= nums[i] <= 109`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Try a binary search approach."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Perform a binary search over the minimum value that can be achieved for the maximum number of the array."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "In each binary search iteration, iterate through the array backwards, greedily decreasing the current element until it is within the limit."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "maximum-candies-allocated-to-k-children",
+    "minimum-speed-to-arrive-on-time",
+    "minimum-time-to-complete-trips"
+  ],
+  "hasPythonJudge": false
+}

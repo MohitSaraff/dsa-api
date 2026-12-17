@@ -1,0 +1,73 @@
+{
+  "id": 0,
+  "slug": "flatten-binary-tree-to-linked-list",
+  "title": "Flatten Binary Tree to Linked List",
+  "difficulty": "Medium",
+  "pattern": "stack",
+  "topics": [
+    "Linked List",
+    "Stack",
+    "Tree",
+    "Depth-First Search",
+    "Binary Tree"
+  ],
+  "statementMd": "Given the `root` of a binary tree, flatten the tree into a \"linked list\":\n\n- The \"linked list\" should use the same `TreeNode` class where the `right` child pointer points to the next node in the list and the `left` child pointer is always `null`.\n\n- The \"linked list\" should be in the same order as a **pre-order**** traversal** of the binary tree.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** root = [1,2,5,3,4,null,6]\n**Output:** [1,null,2,null,3,null,4,null,5,null,6]\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** root = []\n**Output:** []\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** root = [0]\n**Output:** [0]\n\n```\n\n \n\n**Constraints:**\n\n- The number of nodes in the tree is in the range `[0, 2000]`.\n\n- `-100 <= Node.val <= 100`\n\n \n\n**Follow up:** Can you flatten the tree in-place (with `O(1)` extra space)?",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "If you notice carefully in the flattened tree, each node's right child points to the next node of a pre-order traversal."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a stack to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def flatten(self, root: Optional[TreeNode]) -> None:\n    if not root:\n      return\n\n    self.flatten(root.left)\n    self.flatten(root.right)\n\n    left = root.left  # Flattened left\n    right = root.right  # Flattened right\n\n    root.left = None\n    root.right = left\n\n    # Connect the original right subtree\n    # To the end of new right subtree\n    rightmost = root\n    while rightmost.right:\n      rightmost = rightmost.right\n    rightmost.right = right",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public void flatten(TreeNode root) {\n    if (root == null)\n      return;\n\n    flatten(root.left);\n    flatten(root.right);\n\n    TreeNode left = root.left;   // Flattened left\n    TreeNode right = root.right; // Flattened right\n\n    root.left = null;\n    root.right = left;\n\n    // Connect the original right subtree\n    // To the end of new right subtree\n    TreeNode rightmost = root;\n    while (rightmost.right != null)\n      rightmost = rightmost.right;\n    rightmost.right = right;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  void flatten(TreeNode* root) {\n    if (root == nullptr)\n      return;\n\n    flatten(root->left);\n    flatten(root->right);\n\n    TreeNode* const left = root->left;    // Flattened left\n    TreeNode* const right = root->right;  // Flattened right\n\n    root->left = nullptr;\n    root->right = left;\n\n    // Connect the original right subtree\n    // To the end of new right subtree\n    TreeNode* rightmost = root;\n    while (rightmost->right)\n      rightmost = rightmost->right;\n    rightmost->right = right;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "flatten-a-multilevel-doubly-linked-list",
+    "correct-a-binary-tree"
+  ],
+  "hasPythonJudge": false
+}

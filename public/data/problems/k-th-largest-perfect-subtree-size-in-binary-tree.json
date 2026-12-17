@@ -1,0 +1,46 @@
+{
+  "id": 0,
+  "slug": "k-th-largest-perfect-subtree-size-in-binary-tree",
+  "title": "K-th Largest Perfect Subtree Size in Binary Tree",
+  "difficulty": "Medium",
+  "pattern": "trees",
+  "topics": [
+    "Tree",
+    "Depth-First Search",
+    "Sorting",
+    "Binary Tree"
+  ],
+  "statementMd": "You are given the `root` of a **binary tree** and an integer `k`.\n\nReturn an integer denoting the size of the `kth` **largest* *perfect binary*** *subtree, or `-1` if it doesn't exist.\n\nA **perfect binary tree** is a tree where all leaves are on the same level, and every parent has two children.\n\n \n\n**Example 1:**\n\n**Input:** root = [5,3,6,5,2,5,7,1,8,null,null,6,8], k = 2\n\n**Output:** 3\n\n**Explanation:**\n\nThe roots of the perfect binary subtrees are highlighted in black. Their sizes, in non-increasing order are `[3, 3, 1, 1, 1, 1, 1, 1]`.\n\nThe `2nd` largest size is 3.\n\n**Example 2:**\n\n**Input:** root = [1,2,3,4,5,6,7], k = 1\n\n**Output:** 7\n\n**Explanation:**\n\nThe sizes of the perfect binary subtrees in non-increasing order are `[7, 3, 3, 1, 1, 1, 1]`. The size of the largest perfect binary subtree is 7.\n\n**Example 3:**\n\n**Input:** root = [1,2,3,null,4], k = 3\n\n**Output:** -1\n\n**Explanation:**\n\nThe sizes of the perfect binary subtrees in non-increasing order are `[1, 1]`. There are fewer than 3 perfect binary subtrees.\n\n \n\n**Constraints:**\n\n- The number of nodes in the tree is in the range `[1, 2000]`.\n\n- `1 <= Node.val <= 2000`\n\n- `1 <= k <= 1024`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "For a subtree to form a perfect binary subtree, its children should also be perfect binary subtrees."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Check recursively that both the node and its children are perfect binary subtrees."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Gather all the perfect binary subtrees and return the kth largest."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "balanced-binary-tree"
+  ],
+  "hasPythonJudge": false
+}

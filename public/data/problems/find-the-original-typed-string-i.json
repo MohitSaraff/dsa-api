@@ -1,0 +1,44 @@
+{
+  "id": 0,
+  "slug": "find-the-original-typed-string-i",
+  "title": "Find the Original Typed String I",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "String"
+  ],
+  "statementMd": "Alice is attempting to type a specific string on her computer. However, she tends to be clumsy and **may** press a key for too long, resulting in a character being typed **multiple** times.\n\nAlthough Alice tried to focus on her typing, she is aware that she may still have done this **at most** *once*.\n\nYou are given a string `word`, which represents the **final** output displayed on Alice's screen.\n\nReturn the total number of *possible* original strings that Alice *might* have intended to type.\n\n \n\n**Example 1:**\n\n**Input:** word = \"abbcccc\"\n\n**Output:** 5\n\n**Explanation:**\n\nThe possible strings are: `\"abbcccc\"`, `\"abbccc\"`, `\"abbcc\"`, `\"abbc\"`, and `\"abcccc\"`.\n\n**Example 2:**\n\n**Input:** word = \"abcd\"\n\n**Output:** 1\n\n**Explanation:**\n\nThe only possible string is `\"abcd\"`.\n\n**Example 3:**\n\n**Input:** word = \"aaaa\"\n\n**Output:** 4\n\n \n\n**Constraints:**\n\n- `1 <= word.length <= 100`\n\n- `word` consists only of lowercase English letters.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Any group of consecutive characters might have been the mistake."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "keyboard-row",
+    "faulty-keyboard"
+  ],
+  "hasPythonJudge": false
+}

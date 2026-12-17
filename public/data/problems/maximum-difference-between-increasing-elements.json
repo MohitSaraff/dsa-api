@@ -1,0 +1,44 @@
+{
+  "id": 0,
+  "slug": "maximum-difference-between-increasing-elements",
+  "title": "Maximum Difference Between Increasing Elements",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array"
+  ],
+  "statementMd": "Given a **0-indexed** integer array `nums` of size `n`, find the **maximum difference** between `nums[i]` and `nums[j]` (i.e., `nums[j] - nums[i]`), such that `0 <= i < j < n` and `nums[i] < nums[j]`.\n\nReturn *the **maximum difference**. *If no such `i` and `j` exists, return `-1`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** nums = [7,**1**,**5**,4]\n**Output:** 4\n**Explanation:**\nThe maximum difference occurs with i = 1 and j = 2, nums[j] - nums[i] = 5 - 1 = 4.\nNote that with i = 1 and j = 0, the difference nums[j] - nums[i] = 7 - 1 = 6, but i > j, so it is not valid.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** nums = [9,4,3,2]\n**Output:** -1\n**Explanation:**\nThere is no i and j such that i < j and nums[i] < nums[j].\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** nums = [**1**,5,2,**10**]\n**Output:** 9\n**Explanation:**\nThe maximum difference occurs with i = 0 and j = 3, nums[j] - nums[i] = 10 - 1 = 9.\n\n```\n\n \n\n**Constraints:**\n\n- `n == nums.length`\n\n- `2 <= n <= 1000`\n\n- `1 <= nums[i] <= 109`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Could you keep track of the minimum element visited while traversing?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "We have a potential candidate for the answer if the prefix min is lesser than nums[i]."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "best-time-to-buy-and-sell-stock",
+    "two-furthest-houses-with-different-colors"
+  ],
+  "hasPythonJudge": false
+}

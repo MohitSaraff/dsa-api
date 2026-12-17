@@ -1,0 +1,67 @@
+{
+  "id": 444,
+  "slug": "maximum-product-of-splitted-binary-tree",
+  "title": "Maximum Product of Splitted Binary Tree",
+  "difficulty": "Easy",
+  "pattern": "trees",
+  "topics": [
+    "Tree",
+    "Depth-First Search",
+    "Binary Tree"
+  ],
+  "statementMd": "Given the root of a binary tree, split the binary tree into two subtrees by removing one edge such that the product of the sums of the subtrees is maximized.\n\nReturn the maximum product of the sums of the two subtrees. Since the answer may be too large, return it modulo 10^9 + 7.\n\nYou must split the tree into exactly two subtrees.",
+  "constraintsMd": "- 1 <= Node.val <= 10^4\n- The number of nodes in the tree is in the range [2, 5 * 10^4].",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "If we know the sum of a subtree, the answer is max( (total_sum - subtree_sum) * subtree_sum) in each node."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a trees to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, root: list) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"root\":[1,2,3,4,5,6]}",
+      "expectedStdout": "110"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"root\":[2,3,9,10,7,8,6,5,4,11,12]}",
+      "expectedStdout": "1025"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"root\":[1,1]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"root\":[1,2,3]}",
+      "expectedStdout": "6"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [
+    "count-nodes-with-the-highest-score"
+  ],
+  "hasPythonJudge": false
+}

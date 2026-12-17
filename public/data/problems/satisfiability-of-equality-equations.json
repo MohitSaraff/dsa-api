@@ -1,0 +1,69 @@
+{
+  "id": 0,
+  "slug": "satisfiability-of-equality-equations",
+  "title": "Satisfiability of Equality Equations",
+  "difficulty": "Medium",
+  "pattern": "graphs",
+  "topics": [
+    "Array",
+    "String",
+    "Union Find",
+    "Graph"
+  ],
+  "statementMd": "You are given an array of strings `equations` that represent relationships between variables where each string `equations[i]` is of length `4` and takes one of two different forms: `\"xi==yi\"` or `\"xi!=yi\"`.Here, `xi` and `yi` are lowercase letters (not necessarily different) that represent one-letter variable names.\n\nReturn `true`* if it is possible to assign integers to variable names so as to satisfy all the given equations, or *`false`* otherwise*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** equations = [\"a==b\",\"b!=a\"]\n**Output:** false\n**Explanation:** If we assign say, a = 1 and b = 1, then the first equation is satisfied, but not the second.\nThere is no way to assign the variables to satisfy both equations.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** equations = [\"b==a\",\"a==b\"]\n**Output:** true\n**Explanation:** We could assign a = 1 and b = 1 to satisfy both equations.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= equations.length <= 500`\n\n- `equations[i].length == 4`\n\n- `equations[i][0]` is a lowercase letter.\n\n- `equations[i][1]` is either `'='` or `'!'`.\n\n- `equations[i][2]` is `'='`.\n\n- `equations[i][3]` is a lowercase letter.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a graphs to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass UnionFind:\n  def __init__(self, n: int):\n    self.id = list(range(n))\n\n  def union(self, u: int, v: int) -> None:\n    self.id[self.find(u)] = self.find(v)\n\n  def find(self, u: int) -> int:\n    if self.id[u] != u:\n      self.id[u] = self.find(self.id[u])\n    return self.id[u]\n\n\nclass Solution:\n  def equationsPossible(self, equations: List[str]) -> bool:\n    uf = UnionFind(26)\n\n    for x, op, _, y in equations:\n      if op == '=':\n        uf.union(ord(x) - ord('a'), ord(y) - ord('a'))\n\n    return all(uf.find(ord(x) - ord('a')) != uf.find(ord(y) - ord('a'))\n               for x, op, _, y in equations\n               if op == '!')",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class UnionFind {\n  public int[] id;\n\n  public UnionFind(int n) {\n    id = new int[n];\n    for (int i = 0; i < n; ++i)\n      id[i] = i;\n  }\n\n  public void union(int u, int v) {\n    id[find(u)] = find(v);\n  }\n\n  public int find(int u) {\n    return id[u] == u ? u : (id[u] = find(id[u]));\n  }\n}\n\nclass Solution {\n  public boolean equationsPossible(String[] equations) {\n    UnionFind uf = new UnionFind(26);\n\n    for (final String e : equations)\n      if (e.charAt(1) == '=') {\n        final int x = e.charAt(0) - 'a';\n        final int y = e.charAt(3) - 'a';\n        uf.union(x, y);\n      }\n\n    for (final String e : equations)\n      if (e.charAt(1) == '!') {\n        final int x = e.charAt(0) - 'a';\n        final int y = e.charAt(3) - 'a';\n        if (uf.find(x) == uf.find(y))\n          return false;\n      }\n\n    return true;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class UnionFind {\n public:\n  UnionFind(int n) : id(n) {\n    iota(begin(id), end(id), 0);\n  }\n\n  void union_(int u, int v) {\n    id[find(u)] = find(v);\n  }\n\n  int find(int u) {\n    return id[u] == u ? u : id[u] = find(id[u]);\n  }\n\n private:\n  vector<int> id;\n};\n\nclass Solution {\n public:\n  bool equationsPossible(vector<string>& equations) {\n    UnionFind uf(26);\n\n    for (const string& e : equations)\n      if (e[1] == '=') {\n        const int x = e[0] - 'a';\n        const int y = e[3] - 'a';\n        uf.union_(x, y);\n      }\n\n    for (const string& e : equations)\n      if (e[1] == '!') {\n        const int x = e[0] - 'a';\n        const int y = e[3] - 'a';\n        if (uf.find(x) == uf.find(y))\n          return false;\n      }\n\n    return true;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

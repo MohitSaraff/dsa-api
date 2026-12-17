@@ -1,0 +1,48 @@
+{
+  "id": 927,
+  "slug": "minimum-xor-sum-of-two-arrays",
+  "title": "Minimum XOR Sum of Two Arrays",
+  "difficulty": "Hard",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Dynamic Programming",
+    "Bit Manipulation",
+    "Bitmask"
+  ],
+  "statementMd": "You are given two integer arrays `nums1` and `nums2` of length `n`.\n\nThe **XOR sum** of the two integer arrays is `(nums1[0] XOR nums2[0]) + (nums1[1] XOR nums2[1]) + ... + (nums1[n - 1] XOR nums2[n - 1])` (**0-indexed**).\n\n- For example, the **XOR sum** of `[1,2,3]` and `[3,2,1]` is equal to `(1 XOR 3) + (2 XOR 2) + (3 XOR 1) = 2 + 0 + 2 = 4`.\n\nRearrange the elements of `nums2` such that the resulting **XOR sum** is **minimized**.\n\nReturn *the **XOR sum** after the rearrangement*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** nums1 = [1,2], nums2 = [2,3]\n**Output:** 2\n**Explanation:** Rearrange `nums2` so that it becomes `[3,2]`.\nThe XOR sum is (1 XOR 3) + (2 XOR 2) = 2 + 0 = 2.\n```\n\n**Example 2:**\n\n```\n\n**Input:** nums1 = [1,0,3], nums2 = [5,3,4]\n**Output:** 8\n**Explanation:** Rearrange `nums2` so that it becomes `[5,4,3]`.\nThe XOR sum is (1 XOR 5) + (0 XOR 4) + (3 XOR 3) = 4 + 4 + 0 = 8.\n\n```\n\n \n\n**Constraints:**\n\n- `n == nums1.length`\n\n- `n == nums2.length`\n\n- `1 <= n <= 14`\n\n- `0 <= nums1[i], nums2[i] <= 107`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Since n <= 14, we can consider every subset of nums2."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "We can represent every subset of nums2 using bitmasks."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "fair-distribution-of-cookies",
+    "choose-numbers-from-two-arrays-in-range",
+    "maximum-and-sum-of-array"
+  ],
+  "hasPythonJudge": false
+}

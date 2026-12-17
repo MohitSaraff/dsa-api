@@ -1,0 +1,43 @@
+{
+  "id": 0,
+  "slug": "minimum-cost-to-equalize-array",
+  "title": "Minimum Cost to Equalize Array",
+  "difficulty": "Hard",
+  "pattern": "greedy",
+  "topics": [
+    "Array",
+    "Greedy",
+    "Enumeration"
+  ],
+  "statementMd": "You are given an integer array `nums` and two integers `cost1` and `cost2`. You are allowed to perform **either** of the following operations **any** number of times:\n\n- Choose an index `i` from `nums` and **increase** `nums[i]` by `1` for a cost of `cost1`.\n\n- Choose two **different** indices `i`, `j`, from `nums` and **increase** `nums[i]` and `nums[j]` by `1` for a cost of `cost2`.\n\nReturn the **minimum** **cost** required to make all elements in the array **equal***. *\n\nSince the answer may be very large, return it **modulo** `109 + 7`.\n\n \n\n**Example 1:**\n\n**Input:** nums = [4,1], cost1 = 5, cost2 = 2\n\n**Output:** 15\n\n**Explanation: **\n\nThe following operations can be performed to make the values equal:\n\n- Increase `nums[1]` by 1 for a cost of 5. `nums` becomes `[4,2]`.\n\n- Increase `nums[1]` by 1 for a cost of 5. `nums` becomes `[4,3]`.\n\n- Increase `nums[1]` by 1 for a cost of 5. `nums` becomes `[4,4]`.\n\nThe total cost is 15.\n\n**Example 2:**\n\n**Input:** nums = [2,3,3,3,5], cost1 = 2, cost2 = 1\n\n**Output:** 6\n\n**Explanation: **\n\nThe following operations can be performed to make the values equal:\n\n- Increase `nums[0]` and `nums[1]` by 1 for a cost of 1. `nums` becomes `[3,4,3,3,5]`.\n\n- Increase `nums[0]` and `nums[2]` by 1 for a cost of 1. `nums` becomes `[4,4,4,3,5]`.\n\n- Increase `nums[0]` and `nums[3]` by 1 for a cost of 1. `nums` becomes `[5,4,4,4,5]`.\n\n- Increase `nums[1]` and `nums[2]` by 1 for a cost of 1. `nums` becomes `[5,5,5,4,5]`.\n\n- Increase `nums[3]` by 1 for a cost of 2. `nums` becomes `[5,5,5,5,5]`.\n\nThe total cost is 6.\n\n**Example 3:**\n\n**Input:** nums = [3,5,3], cost1 = 1, cost2 = 3\n\n**Output:** 4\n\n**Explanation:**\n\nThe following operations can be performed to make the values equal:\n\n- Increase `nums[0]` by 1 for a cost of 1. `nums` becomes `[4,5,3]`.\n\n- Increase `nums[0]` by 1 for a cost of 1. `nums` becomes `[5,5,3]`.\n\n- Increase `nums[2]` by 1 for a cost of 1. `nums` becomes `[5,5,4]`.\n\n- Increase `nums[2]` by 1 for a cost of 1. `nums` becomes `[5,5,5]`.\n\nThe total cost is 4.\n\n \n\n**Constraints:**\n\n- `1 <= nums.length <= 105`\n\n- `1 <= nums[i] <= 106`\n\n- `1 <= cost1 <= 106`\n\n- `1 <= cost2 <= 106`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "How can you determine the minimum cost if you know the maximum value in the array once all values are made equal?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "If `cost2 > cost1 * 2`, we should just use `cost1` to change all the values to the maximum one."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Otherwise, it's optimal to choose the smallest two values and use `cost2` to increase both of them."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

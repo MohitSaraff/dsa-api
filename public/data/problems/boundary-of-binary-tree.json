@@ -1,0 +1,70 @@
+{
+  "id": 0,
+  "slug": "boundary-of-binary-tree",
+  "title": "Boundary of Binary Tree",
+  "difficulty": "Medium",
+  "pattern": "trees",
+  "topics": [
+    "Tree",
+    "Depth-First Search",
+    "Binary Tree"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a trees to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def boundaryOfBinaryTree(self, root: Optional[TreeNode]) -> List[int]:\n    if not root:\n      return []\n\n    ans = [root.val]\n\n    def dfs(root: Optional[TreeNode], lb: bool, rb: bool):\n      \"\"\"\n      1. root.left is left boundary if root is left boundary\n         root.right if left boundary if root.left is None\n      2. same applys for right boundary\n      3. if root is left boundary, add it before 2 children - preorder\n         if root is right boundary, add it after 2 children - postorder\n      4. a leaf that is neighter left/right boundary belongs to the bottom\n      \"\"\"\n      if not root:\n        return\n      if lb:\n        ans.append(root.val)\n      if not lb and not rb and not root.left and not root.right:\n        ans.append(root.val)\n\n      dfs(root.left, lb, rb and not root.right)\n      dfs(root.right, lb and not root.left, rb)\n      if rb:\n        ans.append(root.val)\n\n    dfs(root.left, True, False)\n    dfs(root.right, False, True)\n    return ans",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public List<Integer> boundaryOfBinaryTree(TreeNode root) {\n    if (root == null)\n      return new ArrayList<>();\n    List<Integer> ans = new ArrayList<>(Arrays.asList(root.val));\n    dfs(root.left, true, false, ans);\n    dfs(root.right, false, true, ans);\n    return ans;\n  }\n\n  /**\n   * 1. root.left is left boundary if root is left boundary\n   *    root.right if left boundary if root.left == null\n   * 2. same applys for right boundary\n   * 3. if root is left boundary, add it before 2 children - preorder\n   *    if root is right boundary, add it after 2 children - postorder\n   * 4. a leaf that is neighter left/right boundary belongs to the bottom\n   */\n  private void dfs(TreeNode root, boolean lb, boolean rb, List<Integer> ans) {\n    if (root == null)\n      return;\n    if (lb)\n      ans.add(root.val);\n    if (!lb && !rb && root.left == null && root.right == null)\n      ans.add(root.val);\n\n    dfs(root.left, lb, rb && root.right == null, ans);\n    dfs(root.right, lb && root.left == null, rb, ans);\n    if (rb)\n      ans.add(root.val);\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  vector<int> boundaryOfBinaryTree(TreeNode* root) {\n    if (root == nullptr)\n      return {};\n    vector<int> ans{root->val};\n    dfs(root->left, true, false, ans);\n    dfs(root->right, false, true, ans);\n    return ans;\n  }\n\n private:\n  /**\n   * 1. root->left is left boundary if root is left boundary\n   *    root->right if left boundary if root->left == nullptr\n   * 2. same applys for right boundary\n   * 3. if root is left boundary, add it before 2 children - preorder\n   *    if root is right boundary, add it after 2 children - postorder\n   * 4. a leaf that is neighter left/right boundary belongs to the bottom\n   */\n  void dfs(TreeNode* root, bool lb, bool rb, vector<int>& ans) {\n    if (root == nullptr)\n      return;\n    if (lb)\n      ans.push_back(root->val);\n    if (!lb && !rb && root->left == nullptr && root->right != nullptr)\n      ans.push_back(root->val);\n\n    dfs(root->left, lb, rb && root->right == nullptr, ans);\n    dfs(root->right, lb && root->left == nullptr, rb, ans);\n    if (rb)\n      ans.push_back(root->val);\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "binary-tree-right-side-view"
+  ],
+  "hasPythonJudge": false
+}

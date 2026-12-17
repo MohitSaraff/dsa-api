@@ -1,0 +1,43 @@
+{
+  "id": 0,
+  "slug": "increasing-decreasing-string",
+  "title": "Increasing Decreasing String",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Hash Table",
+    "String",
+    "Counting"
+  ],
+  "statementMd": "You are given a string `s`. Reorder the string using the following algorithm:\n\n- Remove the **smallest** character from `s` and **append** it to the result.\n\n- Remove the **smallest** character from `s` that is greater than the last appended character, and **append** it to the result.\n\n- Repeat step 2 until no more characters can be removed.\n\n- Remove the **largest** character from `s` and **append** it to the result.\n\n- Remove the **largest** character from `s` that is smaller than the last appended character, and **append** it to the result.\n\n- Repeat step 5 until no more characters can be removed.\n\n- Repeat steps 1 through 6 until all characters from `s` have been removed.\n\nIf the smallest or largest character appears more than once, you may choose any occurrence to append to the result.\n\nReturn the resulting string after reordering `s` using this algorithm.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** s = \"aaaabbbbcccc\"\n**Output:** \"abccbaabccba\"\n**Explanation:** After steps 1, 2 and 3 of the first iteration, result = \"abc\"\nAfter steps 4, 5 and 6 of the first iteration, result = \"abccba\"\nFirst iteration is done. Now s = \"aabbcc\" and we go back to step 1\nAfter steps 1, 2 and 3 of the second iteration, result = \"abccbaabc\"\nAfter steps 4, 5 and 6 of the second iteration, result = \"abccbaabccba\"\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** s = \"rat\"\n**Output:** \"art\"\n**Explanation:** The word \"rat\" becomes \"art\" after re-ordering it with the mentioned algorithm.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= s.length <= 500`\n\n- `s` consists of only lowercase English letters.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Count the frequency of each character."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Loop over all character from 'a' to 'z' and append the character if it exists and decrease frequency by 1. Do the same from 'z' to 'a'."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Keep repeating until the frequency of all characters is zero."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

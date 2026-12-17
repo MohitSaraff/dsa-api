@@ -1,0 +1,69 @@
+{
+  "id": 0,
+  "slug": "super-pow",
+  "title": "Super Pow",
+  "difficulty": "Medium",
+  "pattern": "math-geometry",
+  "topics": [
+    "Math",
+    "Divide and Conquer"
+  ],
+  "statementMd": "Your task is to calculate `ab` mod `1337` where `a` is a positive integer and `b` is an extremely large positive integer given in the form of an array.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** a = 2, b = [3]\n**Output:** 8\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** a = 2, b = [1,0]\n**Output:** 1024\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** a = 1, b = [4,3,3,8,5,2]\n**Output:** 1\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= a <= 231 - 1`\n\n- `1 <= b.length <= 2000`\n\n- `0 <= b[i] <= 9`\n\n- `b` does not contain leading zeros.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a math geometry to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def superPow(self, a: int, b: List[int]) -> int:\n    def powMod(x: int, y: int) -> int:\n      pow = 1\n      for _ in range(y):\n        pow = (pow * x) % k\n      return pow\n\n    k = 1337\n    ans = 1\n\n    for i in b:\n      ans = powMod(ans, 10) * powMod(a, i) % k\n\n    return ans",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int superPow(int a, int[] b) {\n    int ans = 1;\n\n    a %= k;\n    for (final int i : b)\n      ans = powMod(ans, 10) * powMod(a, i) % k;\n\n    return ans;\n  }\n\n  private final int k = 1337;\n\n  private int powMod(int x, int y) {\n    int pow = 1;\n    while (y-- > 0)\n      pow = (pow * x) % k;\n    return pow;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int superPow(int a, vector<int>& b) {\n    constexpr int k = 1337;\n    int ans = 1;\n\n    auto powMod = [&](int x, int y) {  // X^y % k\n      int pow = 1;\n      while (y--)\n        pow = (pow * x) % k;\n      return pow;\n    };\n\n    a %= k;\n    for (const int i : b)\n      ans = powMod(ans, 10) * powMod(a, i) % k;\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "powx-n"
+  ],
+  "hasPythonJudge": false
+}

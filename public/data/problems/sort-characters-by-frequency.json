@@ -1,0 +1,80 @@
+{
+  "id": 0,
+  "slug": "sort-characters-by-frequency",
+  "title": "Sort Characters By Frequency",
+  "difficulty": "Medium",
+  "pattern": "heap-priority-queue",
+  "topics": [
+    "Hash Table",
+    "String",
+    "Sorting",
+    "Heap (Priority Queue)",
+    "Bucket Sort",
+    "Counting"
+  ],
+  "statementMd": "Given a string `s`, sort it in **decreasing order** based on the **frequency** of the characters. The **frequency** of a character is the number of times it appears in the string.\n\nReturn *the sorted string*. If there are multiple answers, return *any of them*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** s = \"tree\"\n**Output:** \"eert\"\n**Explanation:** 'e' appears twice while 'r' and 't' both appear once.\nSo 'e' must appear before both 'r' and 't'. Therefore \"eetr\" is also a valid answer.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** s = \"cccaaa\"\n**Output:** \"aaaccc\"\n**Explanation:** Both 'c' and 'a' appear three times, so both \"cccaaa\" and \"aaaccc\" are valid answers.\nNote that \"cacaca\" is incorrect, as the same characters must be together.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** s = \"Aabb\"\n**Output:** \"bbAa\"\n**Explanation:** \"bbaA\" is also a valid answer, but \"Aabb\" is incorrect.\nNote that 'A' and 'a' are treated as two different characters.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= s.length <= 5 * 105`\n\n- `s` consists of uppercase and lowercase English letters and digits.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a heap priority queue to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def frequencySort(self, s: str) -> str:\n    ans = []\n    bucket = [[] for _ in range(len(s) + 1)]\n\n    for c, freq in Counter(s).items():\n      bucket[freq].append(c)\n\n    for freq in reversed(range(len(bucket))):\n      for c in bucket[freq]:\n        ans.append(c * freq)\n\n    return ''.join(ans)",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public String frequencySort(String s) {\n    final int n = s.length();\n    StringBuilder sb = new StringBuilder();\n    int[] count = new int[128];\n    // bucket[i] := stores chars that appear i times in s\n    List<Character>[] bucket = new List[n + 1];\n\n    for (final char c : s.toCharArray())\n      ++count[c];\n\n    for (int i = 0; i < 128; ++i) {\n      final int freq = count[i];\n      if (freq > 0) {\n        if (bucket[freq] == null)\n          bucket[freq] = new ArrayList<>();\n        bucket[freq].add((char) i);\n      }\n    }\n\n    for (int freq = n; freq > 0; --freq)\n      if (bucket[freq] != null)\n        for (final char c : bucket[freq])\n          for (int i = 0; i < freq; ++i)\n            sb.append(c);\n\n    return sb.toString();\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  string frequencySort(string s) {\n    const int n = s.length();\n    string ans;\n    vector<int> count(128);\n    // bucket[i] := stores chars that appear i times in s\n    vector<vector<char>> bucket(n + 1);\n\n    for (const char c : s)\n      ++count[c];\n\n    for (int i = 0; i < 128; ++i) {\n      const int freq = count[i];\n      if (freq > 0)\n        bucket[freq].push_back((char)i);\n    }\n\n    for (int freq = n; freq > 0; --freq)\n      for (const char c : bucket[freq])\n        ans += string(freq, c);\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "top-k-frequent-elements",
+    "first-unique-character-in-a-string",
+    "sort-array-by-increasing-frequency",
+    "percentage-of-letter-in-string",
+    "maximum-number-of-pairs-in-array",
+    "node-with-highest-edge-score",
+    "most-frequent-even-element",
+    "count-pairs-of-similar-strings"
+  ],
+  "hasPythonJudge": false
+}

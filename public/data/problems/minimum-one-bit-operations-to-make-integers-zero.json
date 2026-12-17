@@ -1,0 +1,46 @@
+{
+  "id": 883,
+  "slug": "minimum-one-bit-operations-to-make-integers-zero",
+  "title": "Minimum One Bit Operations to Make Integers Zero",
+  "difficulty": "Hard",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Dynamic Programming",
+    "Bit Manipulation",
+    "Memoization"
+  ],
+  "statementMd": "Given an integer `n`, you must transform it into `0` using the following operations any number of times:\n\n- Change the rightmost (`0th`) bit in the binary representation of `n`.\n\n- Change the `ith` bit in the binary representation of `n` if the `(i-1)th` bit is set to `1` and the `(i-2)th` through `0th` bits are set to `0`.\n\nReturn *the minimum number of operations to transform *`n`* into *`0`*.*\n\n \n\n**Example 1:**\n\n```\n\n**Input:** n = 3\n**Output:** 2\n**Explanation:** The binary representation of 3 is \"11\".\n\"11\" -> \"01\" with the 2nd operation since the 0th bit is 1.\n\"01\" -> \"00\" with the 1st operation.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** n = 6\n**Output:** 4\n**Explanation:** The binary representation of 6 is \"110\".\n\"110\" -> \"010\" with the 2nd operation since the 1st bit is 1 and 0th through 0th bits are 0.\n\"010\" -> \"011\" with the 1st operation.\n\"011\" -> \"001\" with the 2nd operation since the 0th bit is 1.\n\"001\" -> \"000\" with the 1st operation.\n\n```\n\n \n\n**Constraints:**\n\n- `0 <= n <= 109`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "The fastest way to convert n to zero is to remove all set bits starting from the leftmost one. Try some simple examples to learn the rule of how many steps are needed to remove one set bit."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "consider n=2^k case first, then solve for all n."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "minimum-number-of-operations-to-make-array-continuous",
+    "apply-bitwise-operations-to-make-strings-equal"
+  ],
+  "hasPythonJudge": false
+}

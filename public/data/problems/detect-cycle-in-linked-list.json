@@ -1,0 +1,69 @@
+{
+  "id": 279,
+  "slug": "detect-cycle-in-linked-list",
+  "title": "Detect Cycle in Linked List",
+  "difficulty": "Medium",
+  "pattern": "linked-list",
+  "topics": [
+    "dataset",
+    "linked list"
+  ],
+  "statementMd": "Given the head of a singly linked list, determine if the linked list has a cycle in it. Return 1 if there is a cycle. Otherwise, return 0.",
+  "constraintsMd": "- pos is -1 or a valid index in the linked-list.\n- -10^5 <= Node.val <= 10^5\n- The number of the nodes in the list is in the range [0, 10^4].",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a linked list to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, pos: int, head: list) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"pos\":1,\"head\":[3,2,0,-4]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"pos\":0,\"head\":[1,2]}",
+      "expectedStdout": "1"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"pos\":-1,\"head\":[1]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"pos\":-1,\"head\":[1,2,3,4,5]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"pos\":-1,\"head\":[]}",
+      "expectedStdout": "0"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

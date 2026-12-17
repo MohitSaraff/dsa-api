@@ -1,0 +1,100 @@
+{
+  "id": 633,
+  "slug": "maximum-product-subarray",
+  "title": "Maximum Product Subarray",
+  "difficulty": "Medium",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Dynamic Programming"
+  ],
+  "statementMd": "Given an integer array `nums`, find a subarray that has the largest product, and return *the product*.\n\nThe test cases are generated so that the answer will fit in a **32-bit** integer.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** nums = [2,3,-2,4]\n**Output:** 6\n**Explanation:** [2,3] has the largest product 6.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** nums = [-2,0,-1]\n**Output:** 0\n**Explanation:** The result cannot be 2, because [-2,-1] is not a subarray.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= nums.length <= 2 * 104`\n\n- `-10 <= nums[i] <= 10`\n\n- The product of any subarray of `nums` is **guaranteed** to fit in a **32-bit** integer.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a dynamic programming to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n  def maxProduct(self, nums: List[int]) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"values\":[3,2,0,-4],\"pos\":1}",
+      "expectedStdout": "true"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"values\":[1,2],\"pos\":-1}",
+      "expectedStdout": "false"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"values\":[],\"pos\":-1}",
+      "expectedStdout": "false"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"values\":[1],\"pos\":0}",
+      "expectedStdout": "true"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"values\":[1,2,3,4,5],\"pos\":3}",
+      "expectedStdout": "true"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def maxProduct(self, nums: List[int]) -> int:\n    ans = nums[0]\n    prevMin = nums[0]\n    prevMax = nums[0]\n\n    for i in range(1, len(nums)):\n      mini = prevMin * nums[i]\n      maxi = prevMax * nums[i]\n      prevMin = min(nums[i], mini, maxi)\n      prevMax = max(nums[i], mini, maxi)\n      ans = max(ans, prevMax)\n\n    return ans",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int maxProduct(int[] nums) {\n    int ans = nums[0];\n    int dpMin = nums[0]; // Min so far\n    int dpMax = nums[0]; // Max so far\n\n    for (int i = 1; i < nums.length; ++i) {\n      final int num = nums[i];\n      final int prevMin = dpMin; // dpMin[i - 1]\n      final int prevMax = dpMax; // dpMax[i - 1]\n      if (num < 0) {\n        dpMin = Math.min(prevMax * num, num);\n        dpMax = Math.max(prevMin * num, num);\n      } else {\n        dpMin = Math.min(prevMin * num, num);\n        dpMax = Math.max(prevMax * num, num);\n      }\n      ans = Math.max(ans, dpMax);\n    }\n\n    return ans;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int maxProduct(vector<int>& nums) {\n    int ans = nums[0];\n    int dpMin = nums[0];  // Min so far\n    int dpMax = nums[0];  // Max so far\n\n    for (int i = 1; i < nums.size(); ++i) {\n      const int num = nums[i];\n      const int prevMin = dpMin;  // dpMin[i - 1]\n      const int prevMax = dpMax;  // dpMax[i - 1]\n      if (num < 0) {\n        dpMin = min(prevMax * num, num);\n        dpMax = max(prevMin * num, num);\n      } else {\n        dpMin = min(prevMin * num, num);\n        dpMax = max(prevMax * num, num);\n      }\n      ans = max(ans, dpMax);\n    }\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "maximum-subarray",
+    "house-robber",
+    "product-of-array-except-self",
+    "maximum-product-of-three-numbers",
+    "subarray-product-less-than-k"
+  ],
+  "hasPythonJudge": false
+}

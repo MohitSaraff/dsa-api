@@ -1,0 +1,46 @@
+{
+  "id": 0,
+  "slug": "high-five",
+  "title": "High Five",
+  "difficulty": "Easy",
+  "pattern": "heap-priority-queue",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "Sorting",
+    "Heap (Priority Queue)"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "How can we solve the problem if we have just one student?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Given an student sort their grades and get the top 5 average."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Generalize the idea to do it for many students."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "determine-the-winner-of-a-bowling-game"
+  ],
+  "hasPythonJudge": false
+}

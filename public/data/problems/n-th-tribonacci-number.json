@@ -1,0 +1,73 @@
+{
+  "id": 804,
+  "slug": "n-th-tribonacci-number",
+  "title": "N-th Tribonacci Number",
+  "difficulty": "Easy",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Math",
+    "Dynamic Programming",
+    "Memoization"
+  ],
+  "statementMd": "The Tribonacci sequence Tn is defined as follows: \n\nT0 = 0, T1 = 1, T2 = 1, and Tn+3 = Tn + Tn+1 + Tn+2 for n >= 0.\n\nGiven `n`, return the value of Tn.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** n = 4\n**Output:** 4\n**Explanation:**\nT_3 = 0 + 1 + 1 = 2\nT_4 = 1 + 1 + 2 = 4\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** n = 25\n**Output:** 1389537\n\n```\n\n \n\n**Constraints:**\n\n- `0 <= n <= 37`\n\n- The answer is guaranteed to fit within a 32-bit integer, ie. `answer <= 2^31 - 1`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Make an array F of length 38, and set F[0] = 0, F[1] = F[2] = 1."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Now write a loop where you set F[n+3] = F[n] + F[n+1] + F[n+2], and return F[n]."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"nums\":[1,5,11,5]}",
+      "expectedStdout": "9"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"nums\":[1,2,3,5]}",
+      "expectedStdout": "3"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"nums\":[-1,1,2,3,4,5]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"nums\":[1,1,1,1,1,1,1,1,1,1]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"nums\":[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1]}",
+      "expectedStdout": "0"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [
+    "climbing-stairs",
+    "fibonacci-number"
+  ],
+  "hasPythonJudge": false
+}

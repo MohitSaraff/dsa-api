@@ -1,0 +1,47 @@
+{
+  "id": 0,
+  "slug": "minimum-swaps-to-group-all-1s-together",
+  "title": "Minimum Swaps to Group All 1's Together",
+  "difficulty": "Medium",
+  "pattern": "sliding-window",
+  "topics": [
+    "Array",
+    "Sliding Window"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "How many 1's should be grouped together ? Is not a fixed number?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Yeah it's just the number of 1's the whole array has. Let's name this number as ones"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Every subarray of size of ones, needs some number of swaps to reach, Can you find the number of swaps needed to group all 1's in this subarray?"
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "minimum-adjacent-swaps-for-k-consecutive-ones",
+    "minimum-swaps-to-group-all-1s-together-ii",
+    "time-needed-to-rearrange-a-binary-string",
+    "minimum-moves-to-pick-k-ones"
+  ],
+  "hasPythonJudge": false
+}

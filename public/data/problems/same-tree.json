@@ -1,0 +1,69 @@
+{
+  "id": 0,
+  "slug": "same-tree",
+  "title": "Same Tree",
+  "difficulty": "Easy",
+  "pattern": "trees",
+  "topics": [
+    "Tree",
+    "Depth-First Search",
+    "Breadth-First Search",
+    "Binary Tree"
+  ],
+  "statementMd": "Given the roots of two binary trees `p` and `q`, write a function to check if they are the same or not.\n\nTwo binary trees are considered the same if they are structurally identical, and the nodes have the same value.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** p = [1,2,3], q = [1,2,3]\n**Output:** true\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** p = [1,2], q = [1,null,2]\n**Output:** false\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** p = [1,2,1], q = [1,1,2]\n**Output:** false\n\n```\n\n \n\n**Constraints:**\n\n- The number of nodes in both trees is in the range `[0, 100]`.\n\n- `-104 <= Node.val <= 104`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a trees to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def isSameTree(self, p: Optional[TreeNode], q: Optional[TreeNode]) -> bool:\n    if not p or not q:\n      return p == q\n    return p.val == q.val and \\\n        self.isSameTree(p.left, q.left) and \\\n        self.isSameTree(p.right, q.right)",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public boolean isSameTree(TreeNode p, TreeNode q) {\n    if (p == null || q == null)\n      return p == q;\n    return p.val == q.val &&\n           isSameTree(p.left, q.left) &&\n           isSameTree(p.right, q.right);\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  bool isSameTree(TreeNode* p, TreeNode* q) {\n    if (!p || !q)\n      return p == q;\n    return p->val == q->val &&\n           isSameTree(p->left, q->left) &&\n           isSameTree(p->right, q->right);\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

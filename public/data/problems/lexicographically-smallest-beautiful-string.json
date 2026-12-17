@@ -1,0 +1,45 @@
+{
+  "id": 0,
+  "slug": "lexicographically-smallest-beautiful-string",
+  "title": "Lexicographically Smallest Beautiful String",
+  "difficulty": "Hard",
+  "pattern": "greedy",
+  "topics": [
+    "String",
+    "Greedy"
+  ],
+  "statementMd": "A string is **beautiful** if:\n\n- It consists of the first `k` letters of the English lowercase alphabet.\n\n- It does not contain any substring of length `2` or more which is a palindrome.\n\nYou are given a beautiful string `s` of length `n` and a positive integer `k`.\n\nReturn *the lexicographically smallest string of length *`n`*, which is larger than *`s`* and is **beautiful***. If there is no such string, return an empty string.\n\nA string `a` is lexicographically larger than a string `b` (of the same length) if in the first position where `a` and `b` differ, `a` has a character strictly larger than the corresponding character in `b`.\n\n- For example, `\"abcd\"` is lexicographically larger than `\"abcc\"` because the first position they differ is at the fourth character, and `d` is greater than `c`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** s = \"abcz\", k = 26\n**Output:** \"abda\"\n**Explanation:** The string \"abda\" is beautiful and lexicographically larger than the string \"abcz\".\nIt can be proven that there is no string that is lexicographically larger than the string \"abcz\", beautiful, and lexicographically smaller than the string \"abda\".\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** s = \"dc\", k = 4\n**Output:** \"\"\n**Explanation:** It can be proven that there is no string that is lexicographically larger than the string \"dc\" and is beautiful.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= n == s.length <= 105`\n\n- `4 <= k <= 26`\n\n- `s` is a beautiful string.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "If the string does not contain any palindromic substrings of lengths 2 and 3, then the string does not contain any palindromic substrings at all."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Iterate from right to left and if it is possible to increase character at index i without creating any palindromic substrings of lengths 2 and 3, then increase it."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "After increasing the character at index i, set every character after index i equal to character a. With this, we will ensure that we have created a lexicographically larger string than s, which does not contain any palindromes before index i and is lexicographically the smallest."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "smallest-string-with-swaps",
+    "find-palindrome-with-fixed-length"
+  ],
+  "hasPythonJudge": false
+}

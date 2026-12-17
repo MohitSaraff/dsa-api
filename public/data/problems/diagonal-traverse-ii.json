@@ -1,0 +1,43 @@
+{
+  "id": 0,
+  "slug": "diagonal-traverse-ii",
+  "title": "Diagonal Traverse II",
+  "difficulty": "Medium",
+  "pattern": "heap-priority-queue",
+  "topics": [
+    "Array",
+    "Sorting",
+    "Heap (Priority Queue)"
+  ],
+  "statementMd": "Given a 2D integer array `nums`, return *all elements of *`nums`* in diagonal order as shown in the below images*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** nums = [[1,2,3],[4,5,6],[7,8,9]]\n**Output:** [1,4,2,7,5,3,8,6,9]\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** nums = [[1,2,3,4,5],[6,7],[8],[9,10,11],[12,13,14,15,16]]\n**Output:** [1,6,2,8,7,3,9,4,12,10,5,13,11,14,15,16]\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= nums.length <= 105`\n\n- `1 <= nums[i].length <= 105`\n\n- `1 <= sum(nums[i].length) <= 105`\n\n- `1 <= nums[i][j] <= 105`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Notice that numbers with equal sums of row and column indexes belong to the same diagonal."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Store them in tuples (sum, row, val), sort them, and then regroup the answer."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

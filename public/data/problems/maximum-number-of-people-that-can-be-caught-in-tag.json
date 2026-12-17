@@ -1,0 +1,44 @@
+{
+  "id": 0,
+  "slug": "maximum-number-of-people-that-can-be-caught-in-tag",
+  "title": "Maximum Number of People That Can Be Caught in Tag",
+  "difficulty": "Medium",
+  "pattern": "greedy",
+  "topics": [
+    "Array",
+    "Greedy"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Try to use as much of the range of a person who is \"it\" as possible."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Find the leftmost person who is \"it\" that has not caught anyone yet, and the leftmost person who is not \"it\" that has not been caught yet."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "If the person who is not \"it\" can be caught, pair them together and repeat the process."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "minimum-number-of-food-buckets-to-feed-the-hamsters"
+  ],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,68 @@
+{
+  "id": 0,
+  "slug": "to-lower-case",
+  "title": "To Lower Case",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "String"
+  ],
+  "statementMd": "Given a string `s`, return *the string after replacing every uppercase letter with the same lowercase letter*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** s = \"Hello\"\n**Output:** \"hello\"\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** s = \"here\"\n**Output:** \"here\"\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** s = \"LOVELY\"\n**Output:** \"lovely\"\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= s.length <= 100`\n\n- `s` consists of printable ASCII characters.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Most languages support lowercase conversion for a string data type. However, that is certainly not the purpose of the problem. Think about how the implementation of the lowercase function call can be done easily."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "**Think ASCII!**"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Think about the different capital letters and their ASCII codes and how that relates to their lowercase counterparts. Does there seem to be any pattern there? Any mathematical relationship that we can use?"
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def toLowerCase(self, str: str) -> str:\n    return ''.join(chr(ord(c) + 32) if 'A' <= c <= 'Z' else c for c in str)",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public String toLowerCase(String str) {\n    final int diff = 'A' - 'a';\n\n    char[] ans = str.toCharArray();\n\n    for (int i = 0; i < ans.length; ++i)\n      if (ans[i] >= 'A' && ans[i] <= 'Z')\n        ans[i] -= diff;\n\n    return new String(ans);\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  string toLowerCase(string str) {\n    const int diff = 'A' - 'a';\n\n    for (char& c : str)\n      if (c >= 'A' && c <= 'Z')\n        c -= diff;\n\n    return str;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "capitalize-the-title"
+  ],
+  "hasPythonJudge": false
+}

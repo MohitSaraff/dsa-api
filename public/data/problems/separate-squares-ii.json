@@ -1,0 +1,46 @@
+{
+  "id": 0,
+  "slug": "separate-squares-ii",
+  "title": "Separate Squares II",
+  "difficulty": "Hard",
+  "pattern": "binary-search",
+  "topics": [
+    "Array",
+    "Binary Search",
+    "Segment Tree",
+    "Line Sweep"
+  ],
+  "statementMd": "You are given a 2D integer array `squares`. Each `squares[i] = [xi, yi, li]` represents the coordinates of the bottom-left point and the side length of a square parallel to the x-axis.\n\nFind the **minimum** y-coordinate value of a horizontal line such that the total area covered by squares above the line *equals* the total area covered by squares below the line.\n\nAnswers within `10-5` of the actual answer will be accepted.\n\n**Note**: Squares **may** overlap. Overlapping areas should be counted **only once** in this version.\n\n \n\n**Example 1:**\n\n**Input:** squares = [[0,0,1],[2,2,1]]\n\n**Output:** 1.00000\n\n**Explanation:**\n\nAny horizontal line between `y = 1` and `y = 2` results in an equal split, with 1 square unit above and 1 square unit below. The minimum y-value is 1.\n\n**Example 2:**\n\n**Input:** squares = [[0,0,2],[1,1,1]]\n\n**Output:** 1.00000\n\n**Explanation:**\n\nSince the blue square overlaps with the red square, it will not be counted again. Thus, the line `y = 1` splits the squares into two equal parts.\n\n \n\n**Constraints:**\n\n- `1 <= squares.length <= 5 * 104`\n\n- `squares[i] = [xi, yi, li]`\n\n- `squares[i].length == 3`\n\n- `0 <= xi, yi <= 109`\n\n- `1 <= li <= 109`\n\n- The total area of all the squares will not exceed `1015`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Use a line sweep and a segment tree."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "The line must lie in one of the squares."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "rectangle-area-ii"
+  ],
+  "hasPythonJudge": false
+}

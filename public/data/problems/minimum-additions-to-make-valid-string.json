@@ -1,0 +1,46 @@
+{
+  "id": 1043,
+  "slug": "minimum-additions-to-make-valid-string",
+  "title": "Minimum Additions to Make Valid String",
+  "difficulty": "Medium",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "String",
+    "Dynamic Programming",
+    "Stack",
+    "Greedy"
+  ],
+  "statementMd": "Given a string `word` to which you can insert letters \"a\", \"b\" or \"c\" anywhere and any number of times, return *the minimum number of letters that must be inserted so that `word` becomes **valid**.*\n\nA string is called **valid **if it can be formed by concatenating the string \"abc\" several times.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** word = \"b\"\n**Output:** 2\n**Explanation:** Insert the letter \"a\" right before \"b\", and the letter \"c\" right next to \"b\" to obtain the valid string \"**a**b**c**\".\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** word = \"aaa\"\n**Output:** 6\n**Explanation:** Insert letters \"b\" and \"c\" next to each \"a\" to obtain the valid string \"a**bc**a**bc**a**bc**\".\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** word = \"abc\"\n**Output:** 0\n**Explanation:** word is already valid. No modifications are needed.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= word.length <= 50`\n\n- `word` consists of letters \"a\", \"b\" and \"c\" only.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Maintain a pointer on word and another pointer on string “abc”."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "If the two characters that are being pointed to differ, Increment the answer and the pointer to the string “abc” by one."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "merge-strings-alternately"
+  ],
+  "hasPythonJudge": false
+}

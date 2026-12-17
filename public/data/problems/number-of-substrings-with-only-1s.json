@@ -1,0 +1,45 @@
+{
+  "id": 0,
+  "slug": "number-of-substrings-with-only-1s",
+  "title": "Number of Substrings With Only 1s",
+  "difficulty": "Medium",
+  "pattern": "math-geometry",
+  "topics": [
+    "Math",
+    "String"
+  ],
+  "statementMd": "Given a binary string `s`, return *the number of substrings with all characters* `1`*'s*. Since the answer may be too large, return it modulo `109 + 7`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** s = \"0110111\"\n**Output:** 9\n**Explanation:** There are 9 substring in total with only 1's characters.\n\"1\" -> 5 times.\n\"11\" -> 3 times.\n\"111\" -> 1 time.\n```\n\n**Example 2:**\n\n```\n\n**Input:** s = \"101\"\n**Output:** 2\n**Explanation:** Substring \"1\" is shown 2 times in s.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** s = \"111111\"\n**Output:** 21\n**Explanation:** Each substring contains only 1's characters.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= s.length <= 105`\n\n- `s[i]` is either `'0'` or `'1'`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Count number of 1s in each consecutive-1 group. For a group with n consecutive 1s, the total contribution of it to the final answer is (n + 1) * n // 2."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a math geometry to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "count-number-of-homogenous-substrings",
+    "count-vowel-substrings-of-a-string"
+  ],
+  "hasPythonJudge": false
+}

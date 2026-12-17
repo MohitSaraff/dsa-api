@@ -1,0 +1,41 @@
+{
+  "id": 0,
+  "slug": "convert-integer-to-the-sum-of-two-no-zero-integers",
+  "title": "Convert Integer to the Sum of Two No-Zero Integers",
+  "difficulty": "Easy",
+  "pattern": "math-geometry",
+  "topics": [
+    "Math"
+  ],
+  "statementMd": "**No-Zero integer** is a positive integer that **does not contain any `0`** in its decimal representation.\n\nGiven an integer `n`, return *a list of two integers* `[a, b]` *where*:\n\n- `a` and `b` are **No-Zero integers**.\n\n- `a + b = n`\n\nThe test cases are generated so that there is at least one valid solution. If there are many valid solutions, you can return any of them.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** n = 2\n**Output:** [1,1]\n**Explanation:** Let a = 1 and b = 1.\nBoth a and b are no-zero integers, and a + b = 2 = n.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** n = 11\n**Output:** [2,9]\n**Explanation:** Let a = 2 and b = 9.\nBoth a and b are no-zero integers, and a + b = 11 = n.\nNote that there are other valid answers as [8, 3] that can be accepted.\n\n```\n\n \n\n**Constraints:**\n\n- `2 <= n <= 104`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Loop through all elements from 1 to n."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose A = i and B = n - i then check if A and B are both No-Zero integers."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

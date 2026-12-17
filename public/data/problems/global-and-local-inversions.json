@@ -1,0 +1,67 @@
+{
+  "id": 0,
+  "slug": "global-and-local-inversions",
+  "title": "Global and Local Inversions",
+  "difficulty": "Medium",
+  "pattern": "math-geometry",
+  "topics": [
+    "Array",
+    "Math"
+  ],
+  "statementMd": "You are given an integer array `nums` of length `n` which represents a permutation of all the integers in the range `[0, n - 1]`.\n\nThe number of **global inversions** is the number of the different pairs `(i, j)` where:\n\n- `0 <= i < j < n`\n\n- `nums[i] > nums[j]`\n\nThe number of **local inversions** is the number of indices `i` where:\n\n- `0 <= i < n - 1`\n\n- `nums[i] > nums[i + 1]`\n\nReturn `true` *if the number of **global inversions** is equal to the number of **local inversions***.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** nums = [1,0,2]\n**Output:** true\n**Explanation:** There is 1 global inversion and 1 local inversion.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** nums = [1,2,0]\n**Output:** false\n**Explanation:** There are 2 global inversions and 1 local inversion.\n\n```\n\n \n\n**Constraints:**\n\n- `n == nums.length`\n\n- `1 <= n <= 105`\n\n- `0 <= nums[i] < n`\n\n- All the integers of `nums` are **unique**.\n\n- `nums` is a permutation of all the numbers in the range `[0, n - 1]`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Where can the 0 be placed in an ideal permutation?  What about the 1?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a math geometry to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def isIdealPermutation(self, A: List[int]) -> bool:\n    for i, a in enumerate(A):\n      if abs(a - i) > 1:\n        return False\n\n    return True",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public boolean isIdealPermutation(int[] A) {\n    int max = -1; // The most likely to be greater than A[i + 2]\n\n    for (int i = 0; i + 2 < A.length; ++i) {\n      max = Math.max(max, A[i]);\n      if (max > A[i + 2])\n        return false;\n    }\n\n    return true;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  bool isIdealPermutation(vector<int>& A) {\n    int maxi = -1;  // The most likely to be greater than A[i + 2]\n\n    for (int i = 0; i + 2 < A.size(); ++i) {\n      maxi = max(maxi, A[i]);\n      if (maxi > A[i + 2])\n        return false;\n    }\n\n    return true;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

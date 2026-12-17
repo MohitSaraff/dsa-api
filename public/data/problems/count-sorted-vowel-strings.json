@@ -1,0 +1,43 @@
+{
+  "id": 889,
+  "slug": "count-sorted-vowel-strings",
+  "title": "Count Sorted Vowel Strings",
+  "difficulty": "Medium",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Math",
+    "Dynamic Programming",
+    "Combinatorics"
+  ],
+  "statementMd": "Given an integer `n`, return *the number of strings of length *`n`* that consist only of vowels (*`a`*, *`e`*, *`i`*, *`o`*, *`u`*) and are **lexicographically sorted**.*\n\nA string `s` is **lexicographically sorted** if for all valid `i`, `s[i]` is the same as or comes before `s[i+1]` in the alphabet.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** n = 1\n**Output:** 5\n**Explanation:** The 5 sorted strings that consist of vowels only are `[\"a\",\"e\",\"i\",\"o\",\"u\"].`\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** n = 2\n**Output:** 15\n**Explanation:** The 15 sorted strings that consist of vowels only are\n[\"aa\",\"ae\",\"ai\",\"ao\",\"au\",\"ee\",\"ei\",\"eo\",\"eu\",\"ii\",\"io\",\"iu\",\"oo\",\"ou\",\"uu\"].\nNote that \"ea\" is not a valid string since 'e' comes after 'a' in the alphabet.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** n = 33\n**Output:** 66045\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= n <= 50`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "For each character, its possible values will depend on the value of its previous character, because it needs to be not smaller than it."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Think backtracking. Build a recursive function count(n, last_character) that counts the number of valid strings of length n and whose first characters are not less than last_character."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "In this recursive function, iterate on the possible characters for the first character, which will be all the vowels not less than last_character, and for each possible value c, increase the answer by count(n-1, c)."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,42 @@
+{
+  "id": 0,
+  "slug": "remove-max-number-of-edges-to-keep-graph-fully-traversable",
+  "title": "Remove Max Number of Edges to Keep Graph Fully Traversable",
+  "difficulty": "Hard",
+  "pattern": "graphs",
+  "topics": [
+    "Union Find",
+    "Graph"
+  ],
+  "statementMd": "Alice and Bob have an undirected graph of `n` nodes and three types of edges:\n\n- Type 1: Can be traversed by Alice only.\n\n- Type 2: Can be traversed by Bob only.\n\n- Type 3: Can be traversed by both Alice and Bob.\n\nGiven an array `edges` where `edges[i] = [typei, ui, vi]` represents a bidirectional edge of type `typei` between nodes `ui` and `vi`, find the maximum number of edges you can remove so that after removing the edges, the graph can still be fully traversed by both Alice and Bob. The graph is fully traversed by Alice and Bob if starting from any node, they can reach all other nodes.\n\nReturn *the maximum number of edges you can remove, or return* `-1` *if Alice and Bob cannot fully traverse the graph.*\n\n \n\n**Example 1:**\n\n****\n\n```\n\n**Input:** n = 4, edges = [[3,1,2],[3,2,3],[1,1,3],[1,2,4],[1,1,2],[2,3,4]]\n**Output:** 2\n**Explanation: **If we remove the 2 edges [1,1,2] and [1,1,3]. The graph will still be fully traversable by Alice and Bob. Removing any additional edge will not make it so. So the maximum number of edges we can remove is 2.\n\n```\n\n**Example 2:**\n\n****\n\n```\n\n**Input:** n = 4, edges = [[3,1,2],[3,2,3],[1,1,4],[2,1,4]]\n**Output:** 0\n**Explanation: **Notice that removing any edge will not make the graph fully traversable by Alice and Bob.\n\n```\n\n**Example 3:**\n\n****\n\n```\n\n**Input:** n = 4, edges = [[3,2,3],[1,1,2],[2,3,4]]\n**Output:** -1\n**Explanation: **In the current graph, Alice cannot reach node 4 from the other nodes. Likewise, Bob cannot reach 1. Therefore it's impossible to make the graph fully traversable.\n```\n\n \n\n \n\n**Constraints:**\n\n- `1 <= n <= 105`\n\n- `1 <= edges.length <= min(105, 3 * n * (n - 1) / 2)`\n\n- `edges[i].length == 3`\n\n- `1 <= typei <= 3`\n\n- `1 <= ui < vi <= n`\n\n- All tuples `(typei, ui, vi)` are distinct.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Build the network instead of removing extra edges."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Suppose you have the final graph (after removing extra edges). Consider the subgraph with only the edges that Alice can traverse. What structure does this subgraph have? How many edges are there?"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Use disjoint set union data structure for both Alice and Bob."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,61 @@
+{
+  "id": 0,
+  "slug": "shortest-path-to-get-all-keys",
+  "title": "Shortest Path to Get All Keys",
+  "difficulty": "Hard",
+  "pattern": "bit-manipulation",
+  "topics": [
+    "Array",
+    "Bit Manipulation",
+    "Breadth-First Search",
+    "Matrix"
+  ],
+  "statementMd": "You are given an `m x n` grid `grid` where:\n\n- `'.'` is an empty cell.\n\n- `'#'` is a wall.\n\n- `'@'` is the starting point.\n\n- Lowercase letters represent keys.\n\n- Uppercase letters represent locks.\n\nYou start at the starting point and one move consists of walking one space in one of the four cardinal directions. You cannot walk outside the grid, or walk into a wall.\n\nIf you walk over a key, you can pick it up and you cannot walk over a lock unless you have its corresponding key.\n\nFor some `1 <= k <= 6`, there is exactly one lowercase and one uppercase letter of the first `k` letters of the English alphabet in the grid. This means that there is exactly one key for each lock, and one lock for each key; and also that the letters used to represent the keys and locks were chosen in the same order as the English alphabet.\n\nReturn *the lowest number of moves to acquire all keys*. If it is impossible, return `-1`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** grid = [\"@.a..\",\"###.#\",\"b.A.B\"]\n**Output:** 8\n**Explanation:** Note that the goal is to obtain all the keys not to open all the locks.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** grid = [\"@..aA\",\"..B#.\",\"....b\"]\n**Output:** 6\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** grid = [\"@Aa\"]\n**Output:** -1\n\n```\n\n \n\n**Constraints:**\n\n- `m == grid.length`\n\n- `n == grid[i].length`\n\n- `1 <= m, n <= 30`\n\n- `grid[i][j]` is either an English letter, `'.'`, `'#'`, or `'@'`. \n\n- There is exactly one `'@'` in the grid.\n\n- The number of keys in the grid is in the range `[1, 6]`.\n\n- Each key in the grid is **unique**.\n\n- Each key in the grid has a matching lock.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a bit manipulation to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class T {\n  public int i;\n  public int j;\n  public int keys; // Keys in bitmask\n  public T(int i, int j, int keys) {\n    this.i = i;\n    this.j = j;\n    this.keys = keys;\n  }\n}\n\nclass Solution {\n  public int shortestPathAllKeys(String[] grid) {\n    final int m = grid.length;\n    final int n = grid[0].length();\n    final int keysCount = getKeysCount(grid);\n    final int kKeys = (1 << keysCount) - 1;\n    final int[] dirs = {0, 1, 0, -1, 0};\n    final int[] start = getStart(grid);\n    int ans = 0;\n    Queue<T> q = new ArrayDeque<>(Arrays.asList(new T(start[0], start[1], 0)));\n    boolean[][][] seen = new boolean[m][n][kKeys];\n    seen[start[0]][start[1]][0] = true;\n\n    while (!q.isEmpty()) {\n      ++ans;\n      for (int sz = q.size(); sz > 0; --sz) {\n        final int i = q.peek().i;\n        final int j = q.peek().j;\n        final int keys = q.poll().keys;\n        for (int k = 0; k < 4; ++k) {\n          final int x = i + dirs[k];\n          final int y = j + dirs[k + 1];\n          if (x < 0 || x == m || y < 0 || y == n)\n            continue;\n          final char c = grid[x].charAt(y);\n          if (c == '#')\n            continue;\n          final int newKeys = 'a' <= c && c <= 'f' ? keys | 1 << c - 'a' : keys;\n          if (newKeys == kKeys)\n            return ans;\n          if (seen[x][y][newKeys])\n            continue;\n          if ('A' <= c && c <= 'F' && (newKeys >> c - 'A' & 1) == 0)\n            continue;\n          q.offer(new T(x, y, newKeys));\n          seen[x][y][newKeys] = true;\n        }\n      }\n    }\n\n    return -1;\n  }\n\n  private int getKeysCount(String[] grid) {\n    int count = 0;\n    for (final String s : grid)\n      count += (int) s.chars().filter(c -> 'a' <= c && c <= 'f').count();\n    return count;\n  }\n\n  private int[] getStart(String[] grid) {\n    for (int i = 0; i < grid.length; ++i)\n      for (int j = 0; j < grid[0].length(); ++j)\n        if (grid[i].charAt(j) == '@')\n          return new int[] {i, j};\n    throw new IllegalArgumentException();\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "struct T {\n  int i;\n  int j;\n  int keys;  // Keys in bitmask\n  T(int i, int j, int keys) : i(i), j(j), keys(keys) {}\n};\n\nclass Solution {\n public:\n  int shortestPathAllKeys(vector<string>& grid) {\n    const int m = grid.size();\n    const int n = grid[0].length();\n    const int keysCount = getKeysCount(grid);\n    const int kKeys = (1 << keysCount) - 1;\n    const vector<int> dirs{0, 1, 0, -1, 0};\n    const vector<int> start = getStart(grid);\n    int ans = 0;\n    queue<T> q{{{start[0], start[1], 0}}};\n    vector<vector<vector<bool>>> seen(\n        m, vector<vector<bool>>(n, vector<bool>(kKeys)));\n    seen[start[0]][start[1]][0] = true;\n\n    while (!q.empty()) {\n      ++ans;\n      for (int sz = q.size(); sz > 0; --sz) {\n        const auto [i, j, keys] = q.front();\n        q.pop();\n        for (int k = 0; k < 4; ++k) {\n          const int x = i + dirs[k];\n          const int y = j + dirs[k + 1];\n          if (x < 0 || x == m || y < 0 || y == n)\n            continue;\n          const char c = grid[x][y];\n          if (c == '#')\n            continue;\n          const int newKeys = 'a' <= c && c <= 'f' ? keys | 1 << c - 'a' : keys;\n          if (newKeys == kKeys)\n            return ans;\n          if (seen[x][y][newKeys])\n            continue;\n          if ('A' <= c && c <= 'F' && ((newKeys >> c - 'A') & 1) == 0)\n            continue;\n          q.emplace(x, y, newKeys);\n          seen[x][y][newKeys] = true;\n        }\n      }\n    }\n\n    return -1;\n  }\n\n private:\n  int getKeysCount(const vector<string>& grid) {\n    int count = 0;\n    for (const string& s : grid)\n      count += std::count_if(begin(s), end(s),\n                             [](char c) { return 'a' <= c && c <= 'f'; });\n    return count;\n  }\n\n  vector<int> getStart(const vector<string>& grid) {\n    for (int i = 0; i < grid.size(); ++i)\n      for (int j = 0; j < grid[0].length(); ++j)\n        if (grid[i][j] == '@')\n          return {i, j};\n    throw;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

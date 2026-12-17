@@ -1,0 +1,75 @@
+{
+  "id": 852,
+  "slug": "constrained-subsequence-sum",
+  "title": "Constrained Subsequence Sum",
+  "difficulty": "Hard",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Dynamic Programming",
+    "Queue",
+    "Sliding Window",
+    "Heap (Priority Queue)",
+    "Monotonic Queue"
+  ],
+  "statementMd": "Given an integer array `nums` and an integer `k`, return the maximum sum of a **non-empty** subsequence of that array such that for every two **consecutive** integers in the subsequence, `nums[i]` and `nums[j]`, where `i < j`, the condition `j - i <= k` is satisfied.\n\nA *subsequence* of an array is obtained by deleting some number of elements (can be zero) from the array, leaving the remaining elements in their original order.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** nums = [10,2,-10,5,20], k = 2\n**Output:** 37\n**Explanation:** The subsequence is [10, 2, 5, 20].\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** nums = [-1,-2,-3], k = 1\n**Output:** -1\n**Explanation:** The subsequence must be non-empty, so we choose the largest number.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** nums = [10,-2,-10,-5,20], k = 2\n**Output:** 23\n**Explanation:** The subsequence is [10, -2, -5, 20].\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= k <= nums.length <= 105`\n\n- `-104 <= nums[i] <= 104`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Use dynamic programming."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Let dp[i] be the solution for the prefix of the array that ends at index i, if the element at index i is in the subsequence."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "dp[i] = nums[i] + max(0, dp[i-k], dp[i-k+1], ..., dp[i-1])"
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"nums\":[5,2,8,3,1,6,4]}",
+      "expectedStdout": "[1,2,3,4,5,6,8]"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"nums\":[10,9,8,7,6,5,4,3,2,1]}",
+      "expectedStdout": "[1,2,3,4,5,6,7,8,9,10]"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"nums\":[]}",
+      "expectedStdout": "[]"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"nums\":[1]}",
+      "expectedStdout": "[1]"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"nums\":[1,1,1,1,1]}",
+      "expectedStdout": "[1,1,1,1,1]"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [
+    "maximum-element-sum-of-a-complete-subset-of-indices"
+  ],
+  "hasPythonJudge": false
+}

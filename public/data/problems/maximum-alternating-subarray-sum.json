@@ -1,0 +1,44 @@
+{
+  "id": 956,
+  "slug": "maximum-alternating-subarray-sum",
+  "title": "Maximum Alternating Subarray Sum",
+  "difficulty": "Medium",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Dynamic Programming"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "How can Kadane's Algorithm help us?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "If you convert all the numbers at odd indices to the negative version of that number, the problem simplifies to finding the maximum subarray sum."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "However, this strategy needs you to start each subarray at an even index."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "maximum-alternating-subsequence-sum"
+  ],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,76 @@
+{
+  "id": 0,
+  "slug": "add-digits",
+  "title": "Add Digits",
+  "difficulty": "Easy",
+  "pattern": "math-geometry",
+  "topics": [
+    "Math",
+    "Simulation",
+    "Number Theory"
+  ],
+  "statementMd": "Given an integer `num`, repeatedly add all its digits until the result has only one digit, and return it.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** num = 38\n**Output:** 2\n**Explanation:** The process is\n38 --> 3 + 8 --> 11\n11 --> 1 + 1 --> 2\nSince 2 has only one digit, return it.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** num = 0\n**Output:** 0\n\n```\n\n \n\n**Constraints:**\n\n- `0 <= num <= 231 - 1`\n\n \n\n**Follow up:** Could you do it without any loop/recursion in `O(1)` runtime?",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "A naive implementation of the above process is trivial. Could you come up with other methods?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "What are all the possible results?"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "How do they occur, periodically or randomly?"
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def addDigits(self, num: int) -> int:\n    return 0 if num == 0 else 1 + (num - 1) % 9",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int addDigits(int num) {\n    return 1 + (num - 1) % 9;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int addDigits(int num) {\n    return 1 + (num - 1) % 9;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "happy-number",
+    "sum-of-digits-in-the-minimum-number",
+    "sum-of-digits-of-string-after-convert",
+    "minimum-sum-of-four-digit-number-after-splitting-digits",
+    "calculate-digit-sum-of-a-string",
+    "difference-between-element-sum-and-digit-sum-of-an-array",
+    "alternating-digit-sum"
+  ],
+  "hasPythonJudge": false
+}

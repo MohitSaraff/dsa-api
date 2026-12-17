@@ -1,0 +1,47 @@
+{
+  "id": 0,
+  "slug": "create-binary-tree-from-descriptions",
+  "title": "Create Binary Tree From Descriptions",
+  "difficulty": "Medium",
+  "pattern": "trees",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "Tree",
+    "Binary Tree"
+  ],
+  "statementMd": "You are given a 2D integer array `descriptions` where `descriptions[i] = [parenti, childi, isLefti]` indicates that `parenti` is the **parent** of `childi` in a **binary** tree of **unique** values. Furthermore,\n\n- If `isLefti == 1`, then `childi` is the left child of `parenti`.\n\n- If `isLefti == 0`, then `childi` is the right child of `parenti`.\n\nConstruct the binary tree described by `descriptions` and return *its **root***.\n\nThe test cases will be generated such that the binary tree is **valid**.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** descriptions = [[20,15,1],[20,17,0],[50,20,1],[50,80,0],[80,19,1]]\n**Output:** [50,20,80,15,17,19]\n**Explanation:** The root node is the node with value 50 since it has no parent.\nThe resulting binary tree is shown in the diagram.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** descriptions = [[1,2,1],[2,3,0],[3,4,1]]\n**Output:** [1,2,null,null,3,4]\n**Explanation:** The root node is the node with value 1 since it has no parent.\nThe resulting binary tree is shown in the diagram.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= descriptions.length <= 104`\n\n- `descriptions[i].length == 3`\n\n- `1 <= parenti, childi <= 105`\n\n- `0 <= isLefti <= 1`\n\n- The binary tree described by `descriptions` is valid.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Could you represent and store the descriptions more efficiently?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Could you find the root node?"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "The node that is not a child in any of the descriptions is the root node."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "convert-sorted-list-to-binary-search-tree",
+    "number-of-ways-to-reconstruct-a-tree"
+  ],
+  "hasPythonJudge": false
+}

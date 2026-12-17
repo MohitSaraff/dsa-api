@@ -1,0 +1,39 @@
+{
+  "id": 0,
+  "slug": "bind-function-to-context",
+  "title": "Bind Function to Context",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "The easiest way to solve this is to use the built-in fn.apply() method."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Without built-in methods, you need to figure out a way to call the function (this) from context object. That will associate \"this\" appropriately."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "You can create a new Symbol(). Attach the symbol to the context object and set the method to be \"this\". Then call the method on the symbol."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

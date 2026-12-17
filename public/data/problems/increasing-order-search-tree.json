@@ -1,0 +1,70 @@
+{
+  "id": 0,
+  "slug": "increasing-order-search-tree",
+  "title": "Increasing Order Search Tree",
+  "difficulty": "Easy",
+  "pattern": "stack",
+  "topics": [
+    "Stack",
+    "Tree",
+    "Depth-First Search",
+    "Binary Search Tree",
+    "Binary Tree"
+  ],
+  "statementMd": "Given the `root` of a binary search tree, rearrange the tree in **in-order** so that the leftmost node in the tree is now the root of the tree, and every node has no left child and only one right child.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** root = [5,3,6,2,4,null,8,1,null,null,null,7,9]\n**Output:** [1,null,2,null,3,null,4,null,5,null,6,null,7,null,8,null,9]\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** root = [5,1,7]\n**Output:** [1,null,5,null,7]\n\n```\n\n \n\n**Constraints:**\n\n- The number of nodes in the given tree will be in the range `[1, 100]`.\n\n- `0 <= Node.val <= 1000`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a stack to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def increasingBST(self, root: TreeNode, tail: TreeNode = None) -> TreeNode:\n    if not root:\n      return tail\n\n    res = self.increasingBST(root.left, root)\n    root.left = None\n    root.right = self.increasingBST(root.right, tail)\n    return res",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public TreeNode increasingBST(TreeNode root) {\n    return increasingBST(root, null);\n  }\n\n  private TreeNode increasingBST(TreeNode root, TreeNode tail) {\n    if (root == null)\n      return tail;\n\n    TreeNode ans = increasingBST(root.left, root);\n    root.left = null;\n    root.right = increasingBST(root.right, tail);\n    return ans;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  TreeNode* increasingBST(TreeNode* root, TreeNode* tail = nullptr) {\n    if (root == nullptr)\n      return tail;\n\n    TreeNode* ans = increasingBST(root->left, root);\n    root->left = nullptr;\n    root->right = increasingBST(root->right, tail);\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

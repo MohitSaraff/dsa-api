@@ -1,0 +1,69 @@
+{
+  "id": 445,
+  "slug": "maximum-width-ramp-in-binary-tree",
+  "title": "Maximum Width Ramp in Binary Tree",
+  "difficulty": "Easy",
+  "pattern": "trees",
+  "topics": [
+    "dataset",
+    "trees"
+  ],
+  "statementMd": "Given the root of a binary tree, return the maximum width ramp. A ramp is defined as a pair of nodes (i, j) where i comes before j in an inorder traversal of the tree, and node i and node j have the same value. The width of the ramp is the distance between the levels of node i and node j (level of root is 0). If no ramp exists, return 0.",
+  "constraintsMd": "- -1000 <= Node.val <= 1000\n- The number of nodes in the tree is in the range [1, 3000].",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a trees to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, root: dict  # node dict; use TreeNode.from_dict() / ListNode.from_list()) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"root\":{\"val\":1,\"left\":{\"val\":2,\"left\":null,\"right\":null},\"right\":{\"val\":1,\"left\":null,\"right\":null}}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"root\":{\"val\":1,\"left\":{\"val\":2,\"left\":{\"val\":2,\"left\":null,\"right\":null},\"right\":null},\"right\":{\"val\":3,\"left\":null,\"right\":null}}}",
+      "expectedStdout": "0"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"root\":{\"val\":1,\"left\":{\"val\":1,\"left\":null,\"right\":null},\"right\":{\"val\":1,\"left\":null,\"right\":null}}}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"root\":{\"val\":1,\"left\":{\"val\":2,\"left\":{\"val\":1,\"left\":null,\"right\":null},\"right\":null},\"right\":{\"val\":3,\"left\":null,\"right\":null}}}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"root\":{\"val\":1,\"left\":null,\"right\":null}}",
+      "expectedStdout": "0"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

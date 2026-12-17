@@ -1,0 +1,72 @@
+{
+  "id": 0,
+  "slug": "unique-word-abbreviation",
+  "title": "Unique Word Abbreviation",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "String",
+    "Design"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass ValidWordAbbr:\n  def __init__(self, dictionary: List[str]):\n    self.dict = set(dictionary)\n    # T := unique, F := not unique\n    self.abbrUnique = {}\n\n    for word in self.dict:\n      abbr = self._getAbbr(word)\n      self.abbrUnique[abbr] = abbr not in self.abbrUnique\n\n  def isUnique(self, word: str) -> bool:\n    abbr = self._getAbbr(word)\n    return abbr not in self.abbrUnique or self.abbrUnique[abbr] and word in self.dict\n\n  def _getAbbr(self, s: str) -> str:\n    n = len(s)\n    if n <= 2:\n      return s\n    return s[0] + str(n - 2) + s[-1]",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class ValidWordAbbr {\n  public ValidWordAbbr(String[] dictionary) {\n    dict = new HashSet<>(Arrays.asList(dictionary));\n\n    for (final String word : dict) {\n      final String abbr = getAbbr(word);\n      abbrUnique.put(abbr, !abbrUnique.containsKey(abbr));\n    }\n  }\n\n  public boolean isUnique(String word) {\n    final String abbr = getAbbr(word);\n    final Boolean hasAbbr = abbrUnique.get(abbr);\n    return hasAbbr == null || hasAbbr && dict.contains(word);\n  }\n\n  private Set<String> dict;\n  private Map<String, Boolean> abbrUnique = new HashMap<>(); // T := unique, F := not unique\n\n  private String getAbbr(final String s) {\n    final int n = s.length();\n    if (n <= 2)\n      return s;\n    return s.charAt(0) + Integer.toString(n - 2) + s.charAt(n - 1);\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class ValidWordAbbr {\n public:\n  ValidWordAbbr(vector<string>& dictionary) {\n    dict = unordered_set(begin(dictionary), end(dictionary));\n\n    for (const string& word : dict) {\n      const string& abbr = getAbbr(word);\n      abbrUnique[abbr] = !abbrUnique.count(abbr);\n    }\n  }\n\n  bool isUnique(string word) {\n    const string& abbr = getAbbr(word);\n    return !abbrUnique.count(abbr) || abbrUnique[abbr] && dict.count(word);\n  }\n\n private:\n  unordered_set<string> dict;\n  unordered_map<string, bool> abbrUnique;  // T := unique, F := not unique\n\n  string getAbbr(const string& s) {\n    const int n = s.length();\n    if (n <= 2)\n      return s;\n    return s[0] + to_string(n - 2) + s.back();\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "two-sum-iii-data-structure-design",
+    "generalized-abbreviation"
+  ],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,61 @@
+{
+  "id": 0,
+  "slug": "heaters",
+  "title": "Heaters",
+  "difficulty": "Medium",
+  "pattern": "two-pointers",
+  "topics": [
+    "Array",
+    "Two Pointers",
+    "Binary Search",
+    "Sorting"
+  ],
+  "statementMd": "Winter is coming! During the contest, your first job is to design a standard heater with a fixed warm radius to warm all the houses.\n\nEvery house can be warmed, as long as the house is within the heater's warm radius range. \n\nGiven the positions of `houses` and `heaters` on a horizontal line, return *the minimum radius standard of heaters so that those heaters could cover all houses.*\n\n**Notice** that all the `heaters` follow your radius standard, and the warm radius will the same.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** houses = [1,2,3], heaters = [2]\n**Output:** 1\n**Explanation:** The only heater was placed in the position 2, and if we use the radius 1 standard, then all the houses can be warmed.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** houses = [1,2,3,4], heaters = [1,4]\n**Output:** 1\n**Explanation:** The two heaters were placed at positions 1 and 4. We need to use a radius 1 standard, then all the houses can be warmed.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** houses = [1,5], heaters = [2]\n**Output:** 3\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= houses.length, heaters.length <= 3 * 104`\n\n- `1 <= houses[i], heaters[i] <= 109`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a two pointers to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int findRadius(int[] houses, int[] heaters) {\n    Arrays.sort(houses);\n    Arrays.sort(heaters);\n\n    int ans = 0;\n    int i = 0; // Point to the heater that currently used\n\n    for (final int house : houses) {\n      while (i + 1 < heaters.length && house - heaters[i] > heaters[i + 1] - house)\n        ++i; // Next heater is better\n      ans = Math.max(ans, Math.abs(heaters[i] - house));\n    }\n\n    return ans;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int findRadius(vector<int>& houses, vector<int>& heaters) {\n    sort(begin(houses), end(houses));\n    sort(begin(heaters), end(heaters));\n\n    int ans = 0;\n    int i = 0;  // Point to the heater that currently used\n\n    for (const int house : houses) {\n      while (i + 1 < heaters.size() &&\n             house - heaters[i] > heaters[i + 1] - house)\n        ++i;  // Next heater is better\n      ans = max(ans, abs(heaters[i] - house));\n    }\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

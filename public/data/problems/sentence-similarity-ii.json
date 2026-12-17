@@ -1,0 +1,75 @@
+{
+  "id": 0,
+  "slug": "sentence-similarity-ii",
+  "title": "Sentence Similarity II",
+  "difficulty": "Medium",
+  "pattern": "graphs",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "String",
+    "Depth-First Search",
+    "Breadth-First Search",
+    "Union Find"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Consider the graphs where each pair in \"pairs\" is an edge.  Two words are similar if they are the same, or are in the same connected component of this graph."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a graphs to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def areSentencesSimilarTwo(self, words1: List[str], words2: List[str], pairs: List[List[str]]) -> bool:\n    if len(words1) != len(words2):\n      return False\n\n    # graph[key] := all similar words of key\n    graph = defaultdict(set)\n\n    for a, b in pairs:\n      graph[a].add(b)\n      graph[b].add(a)\n\n    def dfs(word1: str, word2: str, seen: set) -> bool:\n      if word1 in graph[word2]:\n        return True\n\n      seen.add(word1)\n\n      for child in graph[word1]:\n        if child in seen:\n          continue\n        if dfs(child, word2, seen):\n          return True\n\n      return False\n\n    for word1, word2 in zip(words1, words2):\n      if word1 == word2:\n        continue\n      if word1 not in graph:\n        return False\n      if not dfs(word1, word2, set()):\n        return False\n\n    return True",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public boolean areSentencesSimilarTwo(String[] words1, String[] words2,\n                                        List<List<String>> pairs) {\n    if (words1.length != words2.length)\n      return false;\n\n    // graph[key] := all similar words of key\n    Map<String, Set<String>> graph = new HashMap<>();\n\n    for (List<String> pair : pairs) {\n      graph.putIfAbsent(pair.get(0), new HashSet<>());\n      graph.putIfAbsent(pair.get(1), new HashSet<>());\n      graph.get(pair.get(1)).add(pair.get(0));\n      graph.get(pair.get(0)).add(pair.get(1));\n    }\n\n    for (int i = 0; i < words1.length; ++i) {\n      if (words1[i].equals(words2[i]))\n        continue;\n      if (!graph.containsKey(words1[i]))\n        return false;\n      if (!dfs(graph, words1[i], words2[i], new HashSet<>()))\n        return false;\n    }\n\n    return true;\n  }\n\n  private boolean dfs(Map<String, Set<String>> graph, final String source, final String target,\n                      Set<String> seen) {\n    if (graph.get(source).contains(target))\n      return true;\n\n    seen.add(source);\n\n    for (final String child : graph.get(source)) {\n      if (seen.contains(child))\n        continue;\n      if (dfs(graph, child, target, seen))\n        return true;\n    }\n\n    return false;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  bool areSentencesSimilarTwo(vector<string>& words1, vector<string>& words2,\n                              vector<vector<string>>& pairs) {\n    if (words1.size() != words2.size())\n      return false;\n\n    // graph[key] := all similar words of key\n    unordered_map<string, unordered_set<string>> graph;\n\n    for (const vector<string>& pair : pairs) {\n      graph[pair[1]].insert(pair[0]);\n      graph[pair[0]].insert(pair[1]);\n    }\n\n    for (int i = 0; i < words1.size(); ++i) {\n      if (words1[i] == words2[i])\n        continue;\n      if (!graph.count(words1[i]))\n        return false;\n      if (!dfs(graph, words1[i], words2[i], {}))\n        return false;\n    }\n\n    return true;\n  }\n\n private:\n  bool dfs(const unordered_map<string, unordered_set<string>>& graph,\n           const string& source, const string& target,\n           unordered_set<string>&& seen) {\n    if (graph.at(source).count(target))\n      return true;\n\n    seen.insert(source);\n\n    for (const string& child : graph.at(source)) {\n      if (seen.count(child))\n        continue;\n      if (dfs(graph, child, target, move(seen)))\n        return true;\n    }\n\n    return false;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "number-of-provinces",
+    "accounts-merge",
+    "sentence-similarity"
+  ],
+  "hasPythonJudge": false
+}

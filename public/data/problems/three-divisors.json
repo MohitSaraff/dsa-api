@@ -1,0 +1,46 @@
+{
+  "id": 0,
+  "slug": "three-divisors",
+  "title": "Three Divisors",
+  "difficulty": "Easy",
+  "pattern": "math-geometry",
+  "topics": [
+    "Math",
+    "Enumeration",
+    "Number Theory"
+  ],
+  "statementMd": "Given an integer `n`, return `true`* if *`n`* has **exactly three positive divisors**. Otherwise, return *`false`.\n\nAn integer `m` is a **divisor** of `n` if there exists an integer `k` such that `n = k * m`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** n = 2\n**Output:** false\n**Explantion:** 2 has only two divisors: 1 and 2.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** n = 4\n**Output:** true\n**Explantion:** 4 has three divisors: 1, 2, and 4.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= n <= 104`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "You can count the number of divisors and just check that they are 3"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Beware of the case of n equal 1 as some solutions might fail in it"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "find-greatest-common-divisor-of-array",
+    "smallest-even-multiple"
+  ],
+  "hasPythonJudge": false
+}

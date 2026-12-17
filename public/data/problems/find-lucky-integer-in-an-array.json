@@ -1,0 +1,43 @@
+{
+  "id": 0,
+  "slug": "find-lucky-integer-in-an-array",
+  "title": "Find Lucky Integer in an Array",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "Counting"
+  ],
+  "statementMd": "Given an array of integers `arr`, a **lucky integer** is an integer that has a frequency in the array equal to its value.\n\nReturn *the largest **lucky integer** in the array*. If there is no **lucky integer** return `-1`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** arr = [2,2,3,4]\n**Output:** 2\n**Explanation:** The only lucky number in the array is 2 because frequency[2] == 2.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** arr = [1,2,2,3,3,3]\n**Output:** 3\n**Explanation:** 1, 2 and 3 are all lucky numbers, return the largest of them.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** arr = [2,2,2,3,3]\n**Output:** -1\n**Explanation:** There are no lucky numbers in the array.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= arr.length <= 500`\n\n- `1 <= arr[i] <= 500`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Count the frequency of each integer in the array."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Get all lucky numbers and return the largest of them."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,119 @@
+{
+  "id": 415,
+  "slug": "b-tree-range-query",
+  "title": "B-Tree Range Query",
+  "difficulty": "Medium",
+  "pattern": "trees",
+  "topics": [
+    "dataset",
+    "trees"
+  ],
+  "statementMd": "Given a B-Tree and a range [low, high], determine the number of keys within the B-Tree that fall within the specified range (inclusive). You are given the root node of the B-Tree, the lower bound 'low', and the upper bound 'high'. The B-Tree node structure is as follows: `{\"keys\": [], \"children\": [], \"is_leaf\": true/false}`. The `keys` array contains the keys in sorted order. The `children` array contains pointers to the child nodes. If a node is a leaf, the `children` array will be empty. Return the count of keys within the range.",
+  "constraintsMd": "- The B-Tree can have a maximum depth of 5.\n- low <= high\n- All keys in the B-Tree are integers.\n- The B-Tree is valid.",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a trees to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, low: int, high: int, root: dict) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"low\":1,\"high\":5,\"root\":{\"keys\":[3],\"is_leaf\":false,\"children\":[{\"keys\":[1,2],\"is_leaf\":true,\"children\":[]},{\"keys\":[4,5],\"is_leaf\":true,\"children\":[]}]}}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"low\":-10,\"high\":0,\"root\":{\"keys\":[-5,0],\"is_leaf\":false,\"children\":[{\"keys\":[-10,-8],\"is_leaf\":true,\"children\":[]},{\"keys\":[-3,-1],\"is_leaf\":true,\"children\":[]}]}}",
+      "expectedStdout": "6"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"low\":0,\"high\":0,\"root\":{\"keys\":[0],\"is_leaf\":true,\"children\":[]}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"low\":10,\"high\":20,\"root\":{\"keys\":[15],\"is_leaf\":false,\"children\":[{\"keys\":[10,12],\"is_leaf\":true,\"children\":[]},{\"keys\":[18,20],\"is_leaf\":true,\"children\":[]}]}}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"low\":5,\"high\":15,\"root\":{\"keys\":[10],\"is_leaf\":false,\"children\":[{\"keys\":[5,8],\"is_leaf\":true,\"children\":[]},{\"keys\":[12,15],\"is_leaf\":true,\"children\":[]}]}}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"low\":-5,\"high\":5,\"root\":{\"keys\":[0],\"is_leaf\":false,\"children\":[{\"keys\":[-5,-2],\"is_leaf\":true,\"children\":[]},{\"keys\":[2,5],\"is_leaf\":true,\"children\":[]}]}}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"low\":20,\"high\":30,\"root\":{\"keys\":[25],\"is_leaf\":false,\"children\":[{\"keys\":[20,22],\"is_leaf\":true,\"children\":[]},{\"keys\":[28,30],\"is_leaf\":true,\"children\":[]}]}}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"low\":15,\"high\":25,\"root\":{\"keys\":[20],\"is_leaf\":false,\"children\":[{\"keys\":[15,18],\"is_leaf\":true,\"children\":[]},{\"keys\":[22,25],\"is_leaf\":true,\"children\":[]}]}}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"low\":0,\"high\":10,\"root\":{\"keys\":[5],\"is_leaf\":false,\"children\":[{\"keys\":[0,2],\"is_leaf\":true,\"children\":[]},{\"keys\":[7,9],\"is_leaf\":true,\"children\":[]}]}}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"low\":-20,\"high\":0,\"root\":{\"keys\":[-10],\"is_leaf\":true,\"children\":[]}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"low\":5,\"high\":15,\"root\":{\"keys\":[10],\"is_leaf\":false,\"children\":[{\"keys\":[5,7],\"is_leaf\":true,\"children\":[]},{\"keys\":[12,15],\"is_leaf\":true,\"children\":[]},{\"keys\":[18,20],\"is_leaf\":true,\"children\":[]}]}}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"low\":15,\"high\":30,\"root\":{\"keys\":[20,25],\"is_leaf\":false,\"children\":[{\"keys\":[15,18],\"is_leaf\":true,\"children\":[]},{\"keys\":[22,24],\"is_leaf\":true,\"children\":[]},{\"keys\":[27,30],\"is_leaf\":true,\"children\":[]}]}}",
+      "expectedStdout": "8"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"low\":0,\"high\":5,\"root\":{\"keys\":[2,4],\"is_leaf\":true,\"children\":[]}}",
+      "expectedStdout": "2"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"low\":-5,\"high\":5,\"root\":{\"keys\":[0],\"is_leaf\":false,\"children\":[{\"keys\":[-5,-2],\"is_leaf\":true,\"children\":[]},{\"keys\":[2,5],\"is_leaf\":true,\"children\":[]},{\"keys\":[7,10],\"is_leaf\":true,\"children\":[]}]}}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"low\":20,\"high\":25,\"root\":{\"keys\":[22],\"is_leaf\":true,\"children\":[]}}",
+      "expectedStdout": "1"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,164 @@
+{
+  "id": 436,
+  "slug": "mst-weight-check",
+  "title": "MST Weight Check",
+  "difficulty": "Hard",
+  "pattern": "trees",
+  "topics": [
+    "dataset",
+    "trees"
+  ],
+  "statementMd": "Given a weighted, undirected graph represented as a list of edges, determine if the weight of its minimum spanning tree (MST) is less than or equal to a given threshold. The graph is represented as a list of edges, where each edge is a tuple (u, v, weight), where u and v are node indices (0-indexed) and weight is the weight of the edge. Return 1 if the MST weight is less than or equal to the threshold, and 0 otherwise. Assume the graph is connected.",
+  "constraintsMd": "- 1 <= threshold <= 10000\n- 1 <= weight <= 1000\n- 0 <= u, v < num_nodes\n- 0 <= number of edges <= num_nodes * (num_nodes - 1) / 2\n- 1 <= num_nodes <= 100",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a trees to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, edges: list, num_nodes: int, threshold: int) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"edges\":[[0,1,1],[0,2,2],[1,2,3]],\"num_nodes\":3,\"threshold\":4}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"edges\":[[0,1,5],[0,2,10],[1,2,3]],\"num_nodes\":3,\"threshold\":8}",
+      "expectedStdout": "1"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"edges\":[[0,1,1],[1,2,1],[2,3,1],[3,4,1]],\"num_nodes\":5,\"threshold\":4}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"edges\":[[0,1,1000],[1,2,1000],[2,3,1000],[3,4,1000]],\"num_nodes\":5,\"threshold\":4000}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"edges\":[[0,1,1],[0,2,2],[0,3,3],[0,4,4]],\"num_nodes\":5,\"threshold\":6}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"edges\":[[0,1,10],[1,2,20],[2,3,30],[3,4,40]],\"num_nodes\":5,\"threshold\":100}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"edges\":[[0,1,5],[0,2,5],[1,2,5]],\"num_nodes\":3,\"threshold\":10}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"edges\":[[0,1,100],[1,2,1],[2,3,1],[3,4,1]],\"num_nodes\":5,\"threshold\":103}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"edges\":[[0,1,1],[0,2,2],[1,2,3],[1,3,4],[2,3,5]],\"num_nodes\":4,\"threshold\":8}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"edges\":[[0,1,5],[0,2,10],[1,2,3],[1,3,1],[2,3,20]],\"num_nodes\":4,\"threshold\":10}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"edges\":[[0,1,100],[1,2,100],[2,3,100],[3,4,100],[4,5,100],[5,6,100],[6,7,100],[7,8,100],[8,9,100]],\"num_nodes\":10,\"threshold\":900}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"edges\":[[0,1,1],[0,2,1],[0,3,1],[0,4,1],[0,5,1],[0,6,1],[0,7,1],[0,8,1],[0,9,1]],\"num_nodes\":10,\"threshold\":10}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"edges\":[[0,1,1],[1,2,1],[2,3,1],[3,4,1],[4,5,1],[5,6,1],[6,7,1],[7,8,1],[8,9,1]],\"num_nodes\":10,\"threshold\":10}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"edges\":[[0,1,1000],[1,2,1000],[2,3,1000]],\"num_nodes\":4,\"threshold\":3000}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"edges\":[[0,1,1],[1,2,2],[2,3,3],[3,4,4],[4,5,5],[5,6,6],[6,7,7],[7,8,8],[8,9,9]],\"num_nodes\":10,\"threshold\":45}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"edges\":[[0,1,10],[1,2,20],[2,3,30],[3,4,40],[4,5,50],[5,6,60],[6,7,70],[7,8,80],[8,9,90]],\"num_nodes\":10,\"threshold\":450}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 16,
+      "stdin": "{\"edges\":[[0,1,5],[0,2,10],[1,2,3],[1,3,1],[2,3,20]],\"num_nodes\":4,\"threshold\":7}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"edges\":[[0,1,1],[0,2,2],[1,2,3]],\"num_nodes\":3,\"threshold\":5}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 18,
+      "stdin": "{\"edges\":[[0,1,100],[1,2,100],[2,3,100],[3,4,100]],\"num_nodes\":5,\"threshold\":405}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 19,
+      "stdin": "{\"edges\":[[0,1,10],[1,2,20],[2,3,30],[3,4,40]],\"num_nodes\":5,\"threshold\":101}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 20,
+      "stdin": "{\"edges\":[[0,1,1],[0,2,2],[1,2,3],[1,3,4],[2,3,5]],\"num_nodes\":4,\"threshold\":9}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"edges\":[[0,1,1000],[1,2,1000],[2,3,1000],[3,4,1000],[4,5,1000]],\"num_nodes\":6,\"threshold\":5000}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 22,
+      "stdin": "{\"edges\":[[0,1,1],[1,2,1],[2,3,1],[3,4,1]],\"num_nodes\":5,\"threshold\":5}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 23,
+      "stdin": "{\"edges\":[[0,1,5],[0,2,5],[1,2,5],[0,3,10],[1,3,10],[2,3,10]],\"num_nodes\":4,\"threshold\":20}",
+      "expectedStdout": "1"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,63 @@
+{
+  "id": 0,
+  "slug": "nested-list-weight-sum-ii",
+  "title": "Nested List Weight Sum II",
+  "difficulty": "Medium",
+  "pattern": "stack",
+  "topics": [
+    "Stack",
+    "Depth-First Search",
+    "Breadth-First Search"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a stack to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int depthSumInverse(List<NestedInteger> nestedList) {\n    int ans = 0;\n    int prevSum = 0;\n    Queue<NestedInteger> q = new ArrayDeque<>(nestedList);\n\n    while (!q.isEmpty()) {\n      for (int sz = q.size(); sz > 0; --sz) {\n        final NestedInteger ni = q.poll();\n        if (ni.isInteger())\n          prevSum += ni.getInteger();\n        else\n          q.addAll(ni.getList());\n      }\n      ans += prevSum;\n    }\n\n    return ans;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int depthSumInverse(vector<NestedInteger>& nestedList) {\n    int ans = 0;\n    int prevSum = 0;\n    queue<NestedInteger> q{{begin(nestedList), end(nestedList)}};\n\n    while (!q.empty()) {\n      for (int sz = q.size(); sz > 0; --sz) {\n        const NestedInteger ni = q.front();\n        q.pop();\n        if (ni.isInteger())\n          prevSum += ni.getInteger();\n        else {\n          for (const NestedInteger nextNi : ni.getList())\n            q.push(nextNi);\n        }\n      }\n      ans += prevSum;\n    }\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "nested-list-weight-sum",
+    "array-nesting"
+  ],
+  "hasPythonJudge": false
+}

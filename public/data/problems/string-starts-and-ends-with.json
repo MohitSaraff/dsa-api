@@ -1,0 +1,194 @@
+{
+  "id": 386,
+  "slug": "string-starts-and-ends-with",
+  "title": "String Starts and Ends With",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "dataset",
+    "strings"
+  ],
+  "statementMd": "Given a string, a prefix, and a suffix, determine if the string starts with the given prefix and ends with the given suffix. Return 1 if it does, and 0 otherwise.",
+  "constraintsMd": "- string, prefix, and suffix consist of lowercase English letters\n- 1 ≤ suffix.length ≤ 10\n- 1 ≤ prefix.length ≤ 10\n- 1 ≤ string.length ≤ 100",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, prefix: str, string: str, suffix: str) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"prefix\":\"a\",\"string\":\"abc\",\"suffix\":\"c\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"prefix\":\"hello\",\"string\":\"hello\",\"suffix\":\"hello\"}",
+      "expectedStdout": "1"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"prefix\":\"world\",\"string\":\"worldclass\",\"suffix\":\"class\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"prefix\":\"ab\",\"string\":\"ababab\",\"suffix\":\"ab\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"prefix\":\"xyz\",\"string\":\"yzxyz\",\"suffix\":\"yz\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"prefix\":\"start\",\"string\":\"startend\",\"suffix\":\"end\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"prefix\":\"test\",\"string\":\"testing\",\"suffix\":\"ing\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"prefix\":\"same\",\"string\":\"same\",\"suffix\":\"same\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"prefix\":\"a\",\"string\":\"aaaaaa\",\"suffix\":\"a\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"prefix\":\"xyz\",\"string\":\"xyzabc\",\"suffix\":\"bc\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"prefix\":\"foo\",\"string\":\"bar\",\"suffix\":\"baz\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"prefix\":\"abc\",\"string\":\"abcdef\",\"suffix\":\"def\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"prefix\":\"mno\",\"string\":\"mno\",\"suffix\":\"mno\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"prefix\":\"jkl\",\"string\":\"jklmno\",\"suffix\":\"jkl\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"prefix\":\"pqr\",\"string\":\"pqrst\",\"suffix\":\"st\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"prefix\":\"tuv\",\"string\":\"tuvwxyz\",\"suffix\":\"xyz\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 16,
+      "stdin": "{\"prefix\":\"x\",\"string\":\"x\",\"suffix\":\"x\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"prefix\":\"abcd\",\"string\":\"abcdef\",\"suffix\":\"ef\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 18,
+      "stdin": "{\"prefix\":\"efgh\",\"string\":\"abcdefgh\",\"suffix\":\"cd\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 19,
+      "stdin": "{\"prefix\":\"ij\",\"string\":\"ijk\",\"suffix\":\"k\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 20,
+      "stdin": "{\"prefix\":\"opq\",\"string\":\"opqrstu\",\"suffix\":\"stu\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"prefix\":\"vw\",\"string\":\"vwx\",\"suffix\":\"x\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 22,
+      "stdin": "{\"prefix\":\"yz\",\"string\":\"yzab\",\"suffix\":\"ab\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 23,
+      "stdin": "{\"prefix\":\"mn\",\"string\":\"mnpqr\",\"suffix\":\"qr\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 24,
+      "stdin": "{\"prefix\":\"a\",\"string\":\"a\",\"suffix\":\"a\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 25,
+      "stdin": "{\"prefix\":\"zz\",\"string\":\"zzzzzz\",\"suffix\":\"zz\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 26,
+      "stdin": "{\"prefix\":\"abc\",\"string\":\"abcdefg\",\"suffix\":\"g\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 27,
+      "stdin": "{\"prefix\":\"def\",\"string\":\"defghi\",\"suffix\":\"i\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 28,
+      "stdin": "{\"prefix\":\"j\",\"string\":\"jklmnop\",\"suffix\":\"p\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 29,
+      "stdin": "{\"prefix\":\"qrs\",\"string\":\"qrstuvwxyz\",\"suffix\":\"z\"}",
+      "expectedStdout": "1"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

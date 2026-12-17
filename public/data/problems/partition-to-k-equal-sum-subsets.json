@@ -1,0 +1,95 @@
+{
+  "id": 724,
+  "slug": "partition-to-k-equal-sum-subsets",
+  "title": "Partition to K Equal Sum Subsets",
+  "difficulty": "Medium",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Dynamic Programming",
+    "Backtracking",
+    "Bit Manipulation",
+    "Memoization",
+    "Bitmask"
+  ],
+  "statementMd": "Given an integer array `nums` and an integer `k`, return `true` if it is possible to divide this array into `k` non-empty subsets whose sums are all equal.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** nums = [4,3,2,3,5,2,1], k = 4\n**Output:** true\n**Explanation:** It is possible to divide it into 4 subsets (5), (1, 4), (2,3), (2,3) with equal sums.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** nums = [1,2,3,4], k = 3\n**Output:** false\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= k <= nums.length <= 16`\n\n- `1 <= nums[i] <= 104`\n\n- The frequency of each element is in the range `[1, 4]`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "We can figure out what target each subset must sum to.  Then, let's recursively search, where at each call to our function, we choose which of k subsets the next value will join."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a dynamic programming to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"arr\":[3,1,2]}",
+      "expectedStdout": "11"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"arr\":[1,2,3,4,5]}",
+      "expectedStdout": "55"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"arr\":[-1,-2,-3,-4,-5]}",
+      "expectedStdout": "-35"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"arr\":[10,10,10,10,10]}",
+      "expectedStdout": "150"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"arr\":[]}",
+      "expectedStdout": "0"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public boolean canPartitionKSubsets(int[] nums, int k) {\n    final int sum = Arrays.stream(nums).sum();\n    if (sum % k != 0)\n      return false;\n\n    final int t = sum / k; // Each subset's target sum\n    boolean[] seen = new boolean[nums.length];\n    return dfs(nums, 0, k, t, t, seen);\n  }\n\n  private boolean dfs(int[] nums, int s, int k, int target, int subsetTargetSum, boolean[] seen) {\n    if (k == 0)\n      return true;\n    if (target < 0)\n      return false;\n    if (target == 0)\n      return dfs(nums, 0, k - 1, subsetTargetSum, subsetTargetSum, seen);\n\n    for (int i = s; i < nums.length; ++i) {\n      if (seen[i])\n        continue;\n      seen[i] = true;\n      if (dfs(nums, i + 1, k, target - nums[i], subsetTargetSum, seen))\n        return true;\n      seen[i] = false;\n    }\n\n    return false;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  bool canPartitionKSubsets(vector<int>& nums, int k) {\n    const int sum = accumulate(begin(nums), end(nums), 0);\n    if (sum % k != 0)\n      return false;\n\n    const int t = sum / k;  // Each subset's target sum\n    return dfs(nums, 0, k, t, t, vector<bool>(nums.size()));\n  }\n\n private:\n  bool dfs(const vector<int>& nums, int s, int k, int target,\n           const int subsetTargetSum, vector<bool>&& seen) {\n    if (k == 0)\n      return true;\n    if (target < 0)\n      return false;\n    if (target == 0)\n      return dfs(nums, 0, k - 1, subsetTargetSum, subsetTargetSum, move(seen));\n\n    for (int i = s; i < nums.size(); ++i) {\n      if (seen[i])\n        continue;\n      seen[i] = true;\n      if (dfs(nums, i + 1, k, target - nums[i], subsetTargetSum, move(seen)))\n        return true;\n      seen[i] = false;\n    }\n\n    return false;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "partition-equal-subset-sum",
+    "fair-distribution-of-cookies",
+    "maximum-number-of-ways-to-partition-an-array",
+    "maximum-rows-covered-by-columns"
+  ],
+  "hasPythonJudge": false
+}

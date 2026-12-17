@@ -1,0 +1,48 @@
+{
+  "id": 992,
+  "slug": "minimum-flips-in-binary-tree-to-get-result",
+  "title": "Minimum Flips in Binary Tree to Get Result",
+  "difficulty": "Hard",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Dynamic Programming",
+    "Tree",
+    "Depth-First Search",
+    "Binary Tree"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Try using tree DP to solve this problem."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Find the minimum operations to change each subtree to true and to false separately."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "For nodes representing boolean operations, find the minimum operations by trying all combinations of values to which the child nodes can evaluate."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "check-if-two-expression-trees-are-equivalent",
+    "design-an-expression-tree-with-evaluate-function",
+    "evaluate-boolean-binary-tree"
+  ],
+  "hasPythonJudge": false
+}

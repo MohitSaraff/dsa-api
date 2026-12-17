@@ -1,0 +1,69 @@
+{
+  "id": 0,
+  "slug": "letter-tile-possibilities",
+  "title": "Letter Tile Possibilities",
+  "difficulty": "Medium",
+  "pattern": "backtracking",
+  "topics": [
+    "Hash Table",
+    "String",
+    "Backtracking",
+    "Counting"
+  ],
+  "statementMd": "You have `n`  `tiles`, where each tile has one letter `tiles[i]` printed on it.\n\nReturn *the number of possible non-empty sequences of letters* you can make using the letters printed on those `tiles`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** tiles = \"AAB\"\n**Output:** 8\n**Explanation: **The possible sequences are \"A\", \"B\", \"AA\", \"AB\", \"BA\", \"AAB\", \"ABA\", \"BAA\".\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** tiles = \"AAABBC\"\n**Output:** 188\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** tiles = \"V\"\n**Output:** 1\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= tiles.length <= 7`\n\n- `tiles` consists of uppercase English letters.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Try to build the string with a backtracking DFS by considering what you can put in every position."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a backtracking to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def numTilePossibilities(self, tiles: str) -> int:\n    count = Counter(tiles)\n\n    def dfs(count: Dict[int, int]) -> int:\n      possibleSequences = 0\n\n      for k, v in count.items():\n        if v == 0:\n          continue\n        # Put c in the current position. We only care about the # of possible\n        # sequences of letters but don't care about the actual combination.\n        count[k] -= 1\n        possibleSequences += 1 + dfs(count)\n        count[k] += 1\n\n      return possibleSequences\n\n    return dfs(count)",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int numTilePossibilities(String tiles) {\n    int[] count = new int[26];\n\n    for (final char t : tiles.toCharArray())\n      ++count[t - 'A'];\n\n    return dfs(count);\n  }\n\n  private int dfs(int[] count) {\n    int possibleSequences = 0;\n\n    for (int i = 0; i < 26; ++i) {\n      if (count[i] == 0)\n        continue;\n      // Put c in the current position. We only care about the # of possible\n      // sequences of letters but don't care about the actual combination.\n      --count[i];\n      possibleSequences += 1 + dfs(count);\n      ++count[i];\n    }\n\n    return possibleSequences;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int numTilePossibilities(string tiles) {\n    vector<int> count(26);\n\n    for (const char t : tiles)\n      ++count[t - 'A'];\n\n    return dfs(count);\n  }\n\n private:\n  int dfs(vector<int>& count) {\n    int possibleSequences = 0;\n\n    for (int& c : count) {\n      if (c == 0)\n        continue;\n      // Put c in the current position. We only care about the # of possible\n      // sequences of letters but don't care about the actual combination.\n      --c;\n      possibleSequences += 1 + dfs(count);\n      ++c;\n    }\n\n    return possibleSequences;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

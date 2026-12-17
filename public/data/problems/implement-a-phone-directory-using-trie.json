@@ -1,0 +1,69 @@
+{
+  "id": 487,
+  "slug": "implement-a-phone-directory-using-trie",
+  "title": "Implement a Phone Directory using Trie",
+  "difficulty": "Medium",
+  "pattern": "tries",
+  "topics": [
+    "dataset",
+    "trie"
+  ],
+  "statementMd": "Implement a phone directory that supports adding names and phone numbers, and searching for a phone number given a name. Return 1 if the phone number exists for the given name, otherwise return 0.",
+  "constraintsMd": "- Phone numbers will be in the format XXX-XXX-XXXX\n- 1 ≤ length of name ≤ 20\n- 1 ≤ number of operations ≤ 10^4",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a tries to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, operations: list) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"operations\":[{\"name\":\"Alice\",\"type\":\"add\",\"number\":\"123-456-7890\"},{\"name\":\"Alice\",\"type\":\"search\"}]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"operations\":[{\"name\":\"Bob\",\"type\":\"add\",\"number\":\"987-654-3210\"},{\"name\":\"Charlie\",\"type\":\"search\"}]}",
+      "expectedStdout": "0"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"operations\":[{\"name\":\"Alice\",\"type\":\"add\",\"number\":\"123-456-7890\"},{\"name\":\"Bob\",\"type\":\"search\"}]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"operations\":[{\"name\":\"Alice\",\"type\":\"add\",\"number\":\"123-456-7890\"},{\"name\":\"Bob\",\"type\":\"add\",\"number\":\"987-654-3210\"},{\"name\":\"Bob\",\"type\":\"search\"}]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"operations\":[{\"name\":\"Alice\",\"type\":\"search\"}]}",
+      "expectedStdout": "0"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

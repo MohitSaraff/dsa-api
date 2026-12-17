@@ -1,0 +1,194 @@
+{
+  "id": 460,
+  "slug": "range-sum-query-using-segment-tree",
+  "title": "Range Sum Query using Segment Tree",
+  "difficulty": "Hard",
+  "pattern": "trees",
+  "topics": [
+    "dataset",
+    "trees"
+  ],
+  "statementMd": "Given an array of integers, implement a segment tree to efficiently answer range sum queries. You need to build a segment tree from the given array and then answer a single range sum query for a given range [L, R] (inclusive). Return the sum of elements in the given range.",
+  "constraintsMd": "- 0 ≤ L ≤ R < nums.length\n- -10^9 ≤ nums[i] ≤ 10^9\n- 1 ≤ nums.length ≤ 10^5",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a trees to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, L: int, R: int, nums: list) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"L\":0,\"R\":0,\"nums\":[5]}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"L\":1,\"R\":4,\"nums\":[1,2,3,4,5]}",
+      "expectedStdout": "14"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"L\":0,\"R\":2,\"nums\":[-1,0,1]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"L\":1,\"R\":1,\"nums\":[10,-20,30]}",
+      "expectedStdout": "-20"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"L\":0,\"R\":9,\"nums\":[1,2,3,4,5,6,7,8,9,10]}",
+      "expectedStdout": "55"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"L\":5,\"R\":5,\"nums\":[1000000000,-1000000000,0,1,2,3,4,5]}",
+      "expectedStdout": "3"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"L\":0,\"R\":19,\"nums\":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"L\":3,\"R\":6,\"nums\":[10,20,30,40,50,60,70]}",
+      "expectedStdout": "220"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"L\":0,\"R\":4,\"nums\":[1,-2,3,-4,5]}",
+      "expectedStdout": "3"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"L\":2,\"R\":3,\"nums\":[1000000000,-1000000000,1000000000,-1000000000]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"L\":0,\"R\":1,\"nums\":[-10,10]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"L\":1,\"R\":6,\"nums\":[1,1,1,1,1,1,1]}",
+      "expectedStdout": "6"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"L\":3,\"R\":7,\"nums\":[10,20,30,40,50,60,70,80]}",
+      "expectedStdout": "300"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"L\":0,\"R\":10,\"nums\":[5,5,5,5,5,5,5,5,5,5,5]}",
+      "expectedStdout": "55"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"L\":5,\"R\":8,\"nums\":[-5,-10,-15,-20,-25,5,10,15,20]}",
+      "expectedStdout": "50"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"L\":0,\"R\":14,\"nums\":[-1000000000,1000000000,-1000000000,1000000000,-1000000000,1000000000,-1000000000,1000000000,-1000000000,1000000000,-1000000000,1000000000,-1000000000,1000000000,0]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 16,
+      "stdin": "{\"L\":0,\"R\":5,\"nums\":[-1,-2,-3,-4,-5,-6]}",
+      "expectedStdout": "-21"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"L\":1,\"R\":3,\"nums\":[1000000000,1000000000,1000000000,1000000000,1000000000]}",
+      "expectedStdout": "3000000000"
+    },
+    {
+      "order": 18,
+      "stdin": "{\"L\":2,\"R\":7,\"nums\":[1,2,3,4,5,6,7,8,9]}",
+      "expectedStdout": "33"
+    },
+    {
+      "order": 19,
+      "stdin": "{\"L\":0,\"R\":4,\"nums\":[0,0,0,0,0]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 20,
+      "stdin": "{\"L\":3,\"R\":6,\"nums\":[-10,-10,-10,10,10,10,10]}",
+      "expectedStdout": "40"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"L\":1,\"R\":9,\"nums\":[1,2,3,4,5,6,7,8,9,10]}",
+      "expectedStdout": "54"
+    },
+    {
+      "order": 22,
+      "stdin": "{\"L\":0,\"R\":7,\"nums\":[1000000000,-1000000000,1000000000,-1000000000,1000000000,-1000000000,1000000000,-1000000000]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 23,
+      "stdin": "{\"L\":4,\"R\":9,\"nums\":[10,20,30,40,50,60,70,80,90,100]}",
+      "expectedStdout": "450"
+    },
+    {
+      "order": 24,
+      "stdin": "{\"L\":0,\"R\":1,\"nums\":[-1000000000,1000000000]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 25,
+      "stdin": "{\"L\":1,\"R\":2,\"nums\":[1,1,1]}",
+      "expectedStdout": "2"
+    },
+    {
+      "order": 26,
+      "stdin": "{\"L\":0,\"R\":4,\"nums\":[10,10,10,10,10]}",
+      "expectedStdout": "50"
+    },
+    {
+      "order": 27,
+      "stdin": "{\"L\":2,\"R\":4,\"nums\":[-5,-5,5,5,5]}",
+      "expectedStdout": "15"
+    },
+    {
+      "order": 28,
+      "stdin": "{\"L\":0,\"R\":0,\"nums\":[1000000000]}",
+      "expectedStdout": "1000000000"
+    },
+    {
+      "order": 29,
+      "stdin": "{\"L\":0,\"R\":6,\"nums\":[1,-1,1,-1,1,-1,1]}",
+      "expectedStdout": "1"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

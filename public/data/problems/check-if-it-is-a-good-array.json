@@ -1,0 +1,43 @@
+{
+  "id": 0,
+  "slug": "check-if-it-is-a-good-array",
+  "title": "Check If It Is a Good Array",
+  "difficulty": "Hard",
+  "pattern": "math-geometry",
+  "topics": [
+    "Array",
+    "Math",
+    "Number Theory"
+  ],
+  "statementMd": "Given an array `nums` of positive integers. Your task is to select some subset of `nums`, multiply each element by an integer and add all these numbers. The array is said to be **good **if you can obtain a sum of `1` from the array by any possible subset and multiplicand.\n\nReturn `True` if the array is **good **otherwise return `False`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** nums = [12,5,7,23]\n**Output:** true\n**Explanation:** Pick numbers 5 and 7.\n5*3 + 7*(-2) = 1\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** nums = [29,6,10]\n**Output:** true\n**Explanation:** Pick numbers 29, 6 and 10.\n29*1 + 6*(-3) + 10*(-1) = 1\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** nums = [3,6]\n**Output:** false\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= nums.length <= 10^5`\n\n- `1 <= nums[i] <= 10^9`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Eq.  ax+by=1 has solution x, y if gcd(a,b) = 1."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Can you generalize the formula?.  Check Bézout's lemma."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

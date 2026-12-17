@@ -1,0 +1,43 @@
+{
+  "id": 0,
+  "slug": "percentage-of-letter-in-string",
+  "title": "Percentage of Letter in String",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "String"
+  ],
+  "statementMd": "Given a string `s` and a character `letter`, return* the **percentage** of characters in *`s`* that equal *`letter`* **rounded down** to the nearest whole percent.*\n\n \n\n**Example 1:**\n\n```\n\n**Input:** s = \"foobar\", letter = \"o\"\n**Output:** 33\n**Explanation:**\nThe percentage of characters in s that equal the letter 'o' is 2 / 6 * 100% = 33% when rounded down, so we return 33.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** s = \"jjjj\", letter = \"k\"\n**Output:** 0\n**Explanation:**\nThe percentage of characters in s that equal the letter 'k' is 0%, so we return 0.\n```\n\n \n\n**Constraints:**\n\n- `1 <= s.length <= 100`\n\n- `s` consists of lowercase English letters.\n\n- `letter` is a lowercase English letter.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Can we count the number of occurrences of letter in s?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Recall that the percentage is calculated as (occurrences / total) * 100."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "sort-characters-by-frequency"
+  ],
+  "hasPythonJudge": false
+}

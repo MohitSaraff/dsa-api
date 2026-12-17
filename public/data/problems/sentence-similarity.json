@@ -1,0 +1,72 @@
+{
+  "id": 0,
+  "slug": "sentence-similarity",
+  "title": "Sentence Similarity",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "String"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Two words w1 and w2 are similar if and only if w1 == w2, (w1, w2) was a pair, or (w2, w1) was a pair."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def areSentencesSimilar(self, sentence1: List[str], sentence2: List[str], similarPairs: List[List[str]]) -> bool:\n    if len(sentence1) != len(sentence2):\n      return False\n\n    # map[key] := all similar words of key\n    map = defaultdict(set)\n\n    for a, b in similarPairs:\n      map[a].add(b)\n      map[b].add(a)\n\n    for word1, word2 in zip(sentence1, sentence2):\n      if word1 == word2:\n        continue\n      if word1 not in map:\n        return False\n      if word2 not in map[word1]:\n        return False\n\n    return True",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public boolean areSentencesSimilar(String[] sentence1, String[] sentence2,\n                                     List<List<String>> similarPairs) {\n    if (sentence1.length != sentence2.length)\n      return false;\n\n    // map[key] := all similar words of key\n    Map<String, Set<String>> map = new HashMap<>();\n\n    for (List<String> pair : similarPairs) {\n      map.putIfAbsent(pair.get(0), new HashSet<>());\n      map.putIfAbsent(pair.get(1), new HashSet<>());\n      map.get(pair.get(1)).add(pair.get(0));\n      map.get(pair.get(0)).add(pair.get(1));\n    }\n\n    for (int i = 0; i < sentence1.length; ++i) {\n      if (sentence1[i].equals(sentence2[i]))\n        continue;\n      if (!map.containsKey(sentence1[i]))\n        return false;\n      if (!map.get(sentence1[i]).contains(sentence2[i]))\n        return false;\n    }\n\n    return true;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  bool areSentencesSimilar(vector<string>& sentence1, vector<string>& sentence2,\n                           vector<vector<string>>& similarPairs) {\n    if (sentence1.size() != sentence2.size())\n      return false;\n\n    // map[key] := all similar words of key\n    unordered_map<string, unordered_set<string>> map;\n\n    for (const vector<string>& pair : similarPairs) {\n      map[pair[1]].insert(pair[0]);\n      map[pair[0]].insert(pair[1]);\n    }\n\n    for (int i = 0; i < sentence1.size(); ++i) {\n      if (sentence1[i] == sentence2[i])\n        continue;\n      if (!map.count(sentence1[i]))\n        return false;\n      if (!map[sentence1[i]].count(sentence2[i]))\n        return false;\n    }\n\n    return true;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "number-of-provinces",
+    "accounts-merge",
+    "sentence-similarity-ii"
+  ],
+  "hasPythonJudge": false
+}

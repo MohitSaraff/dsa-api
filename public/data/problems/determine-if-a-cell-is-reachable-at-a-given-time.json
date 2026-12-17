@@ -1,0 +1,43 @@
+{
+  "id": 0,
+  "slug": "determine-if-a-cell-is-reachable-at-a-given-time",
+  "title": "Determine if a Cell Is Reachable at a Given Time",
+  "difficulty": "Medium",
+  "pattern": "math-geometry",
+  "topics": [
+    "Math"
+  ],
+  "statementMd": "You are given four integers `sx`, `sy`, `fx`, `fy`, and a **non-negative** integer `t`.\n\nIn an infinite 2D grid, you start at the cell `(sx, sy)`. Each second, you **must** move to any of its adjacent cells.\n\nReturn `true` *if you can reach cell *`(fx, fy)` *after** exactly*** `t` ***seconds***, *or* `false` *otherwise*.\n\nA cell's **adjacent cells** are the 8 cells around it that share at least one corner with it. You can visit the same cell several times.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** sx = 2, sy = 4, fx = 7, fy = 7, t = 6\n**Output:** true\n**Explanation:** Starting at cell (2, 4), we can reach cell (7, 7) in exactly 6 seconds by going through the cells depicted in the picture above.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** sx = 3, sy = 1, fx = 7, fy = 3, t = 3\n**Output:** false\n**Explanation:** Starting at cell (3, 1), it takes at least 4 seconds to reach cell (7, 3) by going through the cells depicted in the picture above. Hence, we cannot reach cell (7, 3) at the third second.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= sx, sy, fx, fy <= 109`\n\n- `0 <= t <= 109`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Minimum time to reach the cell should be less than or equal to given time."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "The answer is true if `t` is greater or equal than the Chebyshev distance from `(sx, sy)` to `(fx, fy)`. However, there is one more edge case to be considered."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "The answer is false If `sx == fx` and `sy == fy`"
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "reaching-points"
+  ],
+  "hasPythonJudge": false
+}

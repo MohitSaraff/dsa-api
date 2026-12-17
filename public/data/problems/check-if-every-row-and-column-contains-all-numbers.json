@@ -1,0 +1,47 @@
+{
+  "id": 0,
+  "slug": "check-if-every-row-and-column-contains-all-numbers",
+  "title": "Check if Every Row and Column Contains All Numbers",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "Matrix"
+  ],
+  "statementMd": "An `n x n` matrix is **valid** if every row and every column contains **all** the integers from `1` to `n` (**inclusive**).\n\nGiven an `n x n` integer matrix `matrix`, return `true` *if the matrix is **valid**.* Otherwise, return `false`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** matrix = [[1,2,3],[3,1,2],[2,3,1]]\n**Output:** true\n**Explanation:** In this case, n = 3, and every row and column contains the numbers 1, 2, and 3.\nHence, we return true.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** matrix = [[1,1,1],[1,2,3],[1,2,3]]\n**Output:** false\n**Explanation:** In this case, n = 3, but the first row and the first column do not contain the numbers 2 or 3.\nHence, we return false.\n\n```\n\n \n\n**Constraints:**\n\n- `n == matrix.length == matrix[i].length`\n\n- `1 <= n <= 100`\n\n- `1 <= matrix[i][j] <= n`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Use for loops to check each row for every number from 1 to n. Similarly, do the same for each column."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "For each check, you can keep a set of the unique elements in the checked row/col. By the end of the check, the size of the set should be n."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "valid-sudoku",
+    "matrix-diagonal-sum",
+    "first-completely-painted-row-or-column"
+  ],
+  "hasPythonJudge": false
+}

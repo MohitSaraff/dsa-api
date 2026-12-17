@@ -1,0 +1,39 @@
+{
+  "id": 0,
+  "slug": "call-function-with-custom-context",
+  "title": "Call Function with Custom Context",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [],
+  "statementMd": "Enhance all functions to have the `callPolyfill` method. The method accepts an object `obj` as its first parameter and any number of additional arguments. The `obj` becomes the `this` context for the function. The additional arguments are passed to the function (that the `callPolyfill` method belongs on).\n\nFor example if you had the function:\n\n```\n\nfunction tax(price, taxRate) {\n  const totalCost = price * (1 + taxRate);\n  console.log(`The cost of ${this.item} is ${totalCost}`);\n}\n\n```\n\nCalling this function like `tax(10, 0.1)` will log `\"The cost of undefined is 11\"`. This is because the `this` context was not defined.\n\nHowever, calling the function like `tax.callPolyfill({item: \"salad\"}, 10, 0.1)` will log `\"The cost of salad is 11\"`. The `this` context was appropriately set, and the function logged an appropriate output.\n\nPlease solve this without using the built-in `Function.call` method.\n\n \n\n**Example 1:**\n\n```\n\n**Input:**\nfn = function add(b) {\n  return this.a + b;\n}\nargs = [{\"a\": 5}, 7]\n**Output:** 12\n**Explanation:**\nfn.callPolyfill({\"a\": 5}, 7); // 12\ncallPolyfill sets the \"this\" context to {\"a\": 5}. 7 is passed as an argument.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:**\nfn = function tax(price, taxRate) {\n return `The cost of the ${this.item} is ${price * taxRate}`;\n}\nargs = [{\"item\": \"burger\"}, 10, 1.1]\n**Output:** \"The cost of the burger is 11\"\n**Explanation:** callPolyfill sets the \"this\" context to {\"item\": \"burger\"}. 10 and 1.1 are passed as additional arguments.\n\n```\n\n \n\n**Constraints:**\n\n- `typeof args[0] == 'object' and args[0] != null`\n\n- `1 <= args.length <= 100`\n\n- `2 <= JSON.stringify(args[0]).length <= 105`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

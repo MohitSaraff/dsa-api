@@ -1,0 +1,44 @@
+{
+  "id": 0,
+  "slug": "smallest-divisible-digit-product-i",
+  "title": "Smallest Divisible Digit Product I",
+  "difficulty": "Easy",
+  "pattern": "math-geometry",
+  "topics": [
+    "Math",
+    "Enumeration"
+  ],
+  "statementMd": "You are given two integers `n` and `t`. Return the **smallest** number greater than or equal to `n` such that the **product of its digits** is divisible by `t`.\n\n \n\n**Example 1:**\n\n**Input:** n = 10, t = 2\n\n**Output:** 10\n\n**Explanation:**\n\nThe digit product of 10 is 0, which is divisible by 2, making it the smallest number greater than or equal to 10 that satisfies the condition.\n\n**Example 2:**\n\n**Input:** n = 15, t = 3\n\n**Output:** 16\n\n**Explanation:**\n\nThe digit product of 16 is 6, which is divisible by 3, making it the smallest number greater than or equal to 15 that satisfies the condition.\n\n \n\n**Constraints:**\n\n- `1 <= n <= 100`\n\n- `1 <= t <= 10`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "You have to check at most 10 numbers."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Apply a brute-force approach by checking each possible number."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "smallest-number-with-given-digit-product"
+  ],
+  "hasPythonJudge": false
+}

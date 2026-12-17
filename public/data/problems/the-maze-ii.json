@@ -1,0 +1,67 @@
+{
+  "id": 0,
+  "slug": "the-maze-ii",
+  "title": "The Maze II",
+  "difficulty": "Medium",
+  "pattern": "heap-priority-queue",
+  "topics": [
+    "Array",
+    "Depth-First Search",
+    "Breadth-First Search",
+    "Graph",
+    "Heap (Priority Queue)",
+    "Matrix",
+    "Shortest Path"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a heap priority queue to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int shortestDistance(int[][] maze, int[] start, int[] destination) {\n    final int m = maze.length;\n    final int n = maze[0].length;\n    final int[] dirs = {0, 1, 0, -1, 0};\n    Queue<int[]> q = new ArrayDeque<>(Arrays.asList(new int[] {start[0], start[1]}));\n    int[][] dist = new int[maze.length][maze[0].length];\n    Arrays.stream(dist).forEach(row -> Arrays.fill(row, Integer.MAX_VALUE));\n    dist[start[0]][start[1]] = 0;\n\n    while (!q.isEmpty()) {\n      final int i = q.peek()[0];\n      final int j = q.poll()[1];\n      for (int k = 0; k < 4; ++k) {\n        int x = i;\n        int y = j;\n        int steps = dist[i][j];\n        while (isValid(maze, x + dirs[k], y + dirs[k + 1])) {\n          x += dirs[k];\n          y += dirs[k + 1];\n          ++steps;\n        }\n        if (steps < dist[x][y]) {\n          dist[x][y] = steps;\n          q.offer(new int[] {x, y});\n        }\n      }\n    }\n\n    return dist[destination[0]][destination[1]] == Integer.MAX_VALUE\n        ? -1\n        : dist[destination[0]][destination[1]];\n  }\n\n  private boolean isValid(int[][] maze, int x, int y) {\n    return x >= 0 && x < maze.length && y >= 0 && y < maze[0].length && maze[x][y] == 0;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int shortestDistance(vector<vector<int>>& maze, vector<int>& start,\n                       vector<int>& destination) {\n    const int m = maze.size();\n    const int n = maze[0].size();\n    const vector<int> dirs{0, 1, 0, -1, 0};\n    queue<pair<int, int>> q{{{start[0], start[1]}}};\n    vector<vector<int>> dist(m, vector<int>(n, INT_MAX));\n    dist[start[0]][start[1]] = 0;\n\n    while (!q.empty()) {\n      const auto [i, j] = q.front();\n      q.pop();\n      for (int k = 0; k < 4; ++k) {\n        int x = i;\n        int y = j;\n        int steps = dist[i][j];\n        while (isValid(maze, x + dirs[k], y + dirs[k + 1])) {\n          x += dirs[k];\n          y += dirs[k + 1];\n          ++steps;\n        }\n        if (steps < dist[x][y]) {\n          dist[x][y] = steps;\n          if (x == destination[0] && y == destination[1])\n            continue;\n          q.emplace(x, y);\n        }\n      }\n    }\n\n    return dist[destination[0]][destination[1]] == INT_MAX\n               ? -1\n               : dist[destination[0]][destination[1]];\n  }\n\n private:\n  bool isValid(const vector<vector<int>>& maze, int x, int y) {\n    return x >= 0 && x < maze.size() && y >= 0 && y < maze[0].size() &&\n           maze[x][y] == 0;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "the-maze",
+    "the-maze-iii"
+  ],
+  "hasPythonJudge": false
+}

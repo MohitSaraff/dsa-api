@@ -1,0 +1,61 @@
+{
+  "id": 0,
+  "slug": "validate-ip-address",
+  "title": "Validate IP Address",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "String"
+  ],
+  "statementMd": "Given a string `queryIP`, return `\"IPv4\"` if IP is a valid IPv4 address, `\"IPv6\"` if IP is a valid IPv6 address or `\"Neither\"` if IP is not a correct IP of any type.\n\n**A valid IPv4** address is an IP in the form `\"x1.x2.x3.x4\"` where `0 <= xi <= 255` and `xi` **cannot contain** leading zeros. For example, `\"192.168.1.1\"` and `\"192.168.1.0\"` are valid IPv4 addresses while `\"192.168.01.1\"`, `\"192.168.1.00\"`, and `\"192.168@1.1\"` are invalid IPv4 addresses.\n\n**A valid IPv6** address is an IP in the form `\"x1:x2:x3:x4:x5:x6:x7:x8\"` where:\n\n- `1 <= xi.length <= 4`\n\n- `xi` is a **hexadecimal string** which may contain digits, lowercase English letter (`'a'` to `'f'`) and upper-case English letters (`'A'` to `'F'`).\n\n- Leading zeros are allowed in `xi`.\n\nFor example, \"`2001:0db8:85a3:0000:0000:8a2e:0370:7334\"` and \"`2001:db8:85a3:0:0:8A2E:0370:7334\"` are valid IPv6 addresses, while \"`2001:0db8:85a3::8A2E:037j:7334\"` and \"`02001:0db8:85a3:0000:0000:8a2e:0370:7334\"` are invalid IPv6 addresses.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** queryIP = \"172.16.254.1\"\n**Output:** \"IPv4\"\n**Explanation:** This is a valid IPv4 address, return \"IPv4\".\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** queryIP = \"2001:0db8:85a3:0:0:8A2E:0370:7334\"\n**Output:** \"IPv6\"\n**Explanation:** This is a valid IPv6 address, return \"IPv6\".\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** queryIP = \"256.256.256.256\"\n**Output:** \"Neither\"\n**Explanation:** This is neither a IPv4 address nor a IPv6 address.\n\n```\n\n \n\n**Constraints:**\n\n- `queryIP` consists only of English letters, digits and the characters `'.'` and `':'`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public String validIPAddress(String IP) {\n    if (IP.chars().filter(c -> c == '.').count() == 3) {\n      for (final String digit : IP.split(\"\\\\.\", -1))\n        if (!isIPv4(digit))\n          return \"Neither\";\n      return \"IPv4\";\n    }\n\n    if (IP.chars().filter(c -> c == ':').count() == 7) {\n      for (final String digit : IP.split(\"\\\\:\", -1))\n        if (!isIPv6(digit))\n          return \"Neither\";\n      return \"IPv6\";\n    }\n\n    return \"Neither\";\n  }\n\n  private static final String validIPv6Chars = \"0123456789abcdefABCDEF\";\n\n  private boolean isIPv4(final String digit) {\n    if (digit.isEmpty() || digit.length() > 3)\n      return false;\n    if (digit.length() > 1 && digit.charAt(0) == '0')\n      return false;\n\n    for (final char c : digit.toCharArray())\n      if (c < '0' || c > '9')\n        return false;\n\n    final int num = Integer.parseInt(digit);\n    return 0 <= num && num <= 255;\n  }\n\n  private boolean isIPv6(final String digit) {\n    if (digit.isEmpty() || digit.length() > 4)\n      return false;\n\n    for (final char c : digit.toCharArray())\n      if (!validIPv6Chars.contains(\"\" + c))\n        return false;\n\n    return true;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  string validIPAddress(string IP) {\n    string digit;\n    istringstream iss(IP);\n\n    if (count(begin(IP), end(IP), '.') == 3) {\n      for (int i = 0; i < 4; ++i)  // Make sure we have 4 parts\n        if (!getline(iss, digit, '.') || !isIPv4(digit))\n          return \"Neither\";\n      return \"IPv4\";\n    }\n\n    if (count(begin(IP), end(IP), ':') == 7) {\n      for (int i = 0; i < 8; ++i)  // Make sure we have 8 parts\n        if (!getline(iss, digit, ':') || !isIPv6(digit))\n          return \"Neither\";\n      return \"IPv6\";\n    }\n\n    return \"Neither\";\n  }\n\n private:\n  static inline string validIPv6Chars = \"0123456789abcdefABCDEF\";\n\n  bool isIPv4(const string& digit) {\n    if (digit.empty() || digit.length() > 3)\n      return false;\n    if (digit.length() > 1 && digit[0] == '0')\n      return false;\n\n    for (const char c : digit)\n      if (c < '0' || c > '9')\n        return false;\n\n    const int num = stoi(digit);\n    return 0 <= num && num <= 255;\n  }\n\n  bool isIPv6(const string& digit) {\n    if (digit.empty() || digit.length() > 4)\n      return false;\n\n    for (const char c : digit)\n      if (validIPv6Chars.find(c) == string::npos)\n        return false;\n\n    return true;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "ip-to-cidr",
+    "strong-password-checker-ii"
+  ],
+  "hasPythonJudge": false
+}

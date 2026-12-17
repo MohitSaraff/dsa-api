@@ -1,0 +1,77 @@
+{
+  "id": 0,
+  "slug": "subarrays-with-k-different-integers",
+  "title": "Subarrays with K Different Integers",
+  "difficulty": "Hard",
+  "pattern": "sliding-window",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "Sliding Window",
+    "Counting"
+  ],
+  "statementMd": "Given an integer array `nums` and an integer `k`, return *the number of **good subarrays** of *`nums`.\n\nA **good array** is an array where the number of different integers in that array is exactly `k`.\n\n- For example, `[1,2,3,1,2]` has `3` different integers: `1`, `2`, and `3`.\n\nA **subarray** is a **contiguous** part of an array.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** nums = [1,2,1,2,3], k = 2\n**Output:** 7\n**Explanation:** Subarrays formed with exactly 2 different integers: [1,2], [2,1], [1,2], [2,3], [1,2,1], [2,1,2], [1,2,1,2]\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** nums = [1,2,1,3,4], k = 3\n**Output:** 3\n**Explanation:** Subarrays formed with exactly 3 different integers: [1,2,1,3], [2,1,3], [1,3,4].\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= nums.length <= 2 * 104`\n\n- `1 <= nums[i], k <= nums.length`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Try generating all possible subarrays and check for the number of unique integers. Increment the count accordingly."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "How about using a map to store the count of integers?"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Think about the Sliding Window and 2-pointer approach."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def subarraysWithKDistinct(self, A: List[int], K: int) -> int:\n    def subarraysWithAtMostKDistinct(K: int) -> int:\n      ans = 0\n      count = Counter()\n\n      l = 0\n      for r, a in enumerate(A):\n        count[a] += 1\n        if count[a] == 1:\n          K -= 1\n        while K < 0:\n          count[A[l]] -= 1\n          if count[A[l]] == 0:\n            K += 1\n          l += 1\n        ans += r - l + 1  # A[l..r], A[l + 1..r], ..., A[r]\n\n      return ans\n\n    return subarraysWithAtMostKDistinct(K) - subarraysWithAtMostKDistinct(K - 1)",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int subarraysWithKDistinct(int[] A, int K) {\n    return subarraysWithAtMostKDistinct(A, K) - subarraysWithAtMostKDistinct(A, K - 1);\n  }\n\n  private int subarraysWithAtMostKDistinct(int[] A, int K) {\n    int ans = 0;\n    int[] count = new int[A.length + 1];\n\n    for (int l = 0, r = 0; r < A.length; ++r) {\n      if (++count[A[r]] == 1)\n        --K;\n      while (K == -1)\n        if (--count[A[l++]] == 0)\n          ++K;\n      ans += r - l + 1; // A[l..r], A[l + 1..r], ..., A[r]\n    }\n\n    return ans;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int subarraysWithKDistinct(vector<int>& A, int K) {\n    return subarrayWithAtMostKDistinct(A, K) -\n           subarrayWithAtMostKDistinct(A, K - 1);\n  }\n\n private:\n  int subarrayWithAtMostKDistinct(vector<int>& A, int K) {\n    int ans = 0;\n    vector<int> count(A.size() + 1);\n\n    for (int l = 0, r = 0; r < A.size(); ++r) {\n      if (++count[A[r]] == 1)\n        --K;\n      while (K == -1)\n        if (--count[A[l++]] == 0)\n          ++K;\n      ans += r - l + 1;  // A[l..r], A[l + 1..r], ..., A[r]\n    }\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "longest-substring-without-repeating-characters",
+    "longest-substring-with-at-most-two-distinct-characters",
+    "longest-substring-with-at-most-k-distinct-characters",
+    "count-vowel-substrings-of-a-string",
+    "number-of-unique-flavors-after-sharing-k-candies",
+    "k-divisible-elements-subarrays",
+    "count-complete-subarrays-in-an-array"
+  ],
+  "hasPythonJudge": false
+}

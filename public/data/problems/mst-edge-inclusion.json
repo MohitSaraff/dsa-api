@@ -1,0 +1,69 @@
+{
+  "id": 435,
+  "slug": "mst-edge-inclusion",
+  "title": "MST Edge Inclusion",
+  "difficulty": "Medium",
+  "pattern": "trees",
+  "topics": [
+    "dataset",
+    "trees"
+  ],
+  "statementMd": "Given a graph represented as a list of edges and the number of vertices, determine if a specific edge is guaranteed to be included in ANY Minimum Spanning Tree (MST) of the graph. Return 1 if the edge is always included, and 0 otherwise.",
+  "constraintsMd": "- The graph is undirected and connected.\n- 1 ≤ weight ≤ 1000\n- 0 ≤ u, v < num_vertices\n- 1 ≤ num_vertices ≤ 100",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a trees to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, edges: list, target_edge: dict, num_vertices: int) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"edges\":[{\"u\":0,\"v\":1,\"weight\":1},{\"u\":1,\"v\":2,\"weight\":2},{\"u\":2,\"v\":3,\"weight\":3},{\"u\":0,\"v\":3,\"weight\":4},{\"u\":0,\"v\":2,\"weight\":5}],\"target_edge\":{\"u\":0,\"v\":1},\"num_vertices\":4}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"edges\":[{\"u\":0,\"v\":1,\"weight\":1},{\"u\":1,\"v\":2,\"weight\":2},{\"u\":2,\"v\":3,\"weight\":1},{\"u\":0,\"v\":3,\"weight\":4}],\"target_edge\":{\"u\":1,\"v\":2},\"num_vertices\":4}",
+      "expectedStdout": "0"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"edges\":[{\"u\":0,\"v\":1,\"weight\":1},{\"u\":1,\"v\":2,\"weight\":2},{\"u\":2,\"v\":3,\"weight\":3},{\"u\":3,\"v\":4,\"weight\":4},{\"u\":0,\"v\":4,\"weight\":5},{\"u\":1,\"v\":4,\"weight\":6}],\"target_edge\":{\"u\":0,\"v\":1},\"num_vertices\":5}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"edges\":[{\"u\":0,\"v\":1,\"weight\":1},{\"u\":1,\"v\":2,\"weight\":1},{\"u\":0,\"v\":2,\"weight\":1}],\"target_edge\":{\"u\":0,\"v\":1},\"num_vertices\":3}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"edges\":[{\"u\":0,\"v\":1,\"weight\":1},{\"u\":1,\"v\":2,\"weight\":1},{\"u\":2,\"v\":3,\"weight\":1},{\"u\":3,\"v\":4,\"weight\":1},{\"u\":4,\"v\":5,\"weight\":1},{\"u\":0,\"v\":5,\"weight\":10}],\"target_edge\":{\"u\":0,\"v\":1},\"num_vertices\":6}",
+      "expectedStdout": "1"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

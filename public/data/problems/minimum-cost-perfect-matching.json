@@ -1,0 +1,194 @@
+{
+  "id": 219,
+  "slug": "minimum-cost-perfect-matching",
+  "title": "Minimum Cost Perfect Matching",
+  "difficulty": "Hard",
+  "pattern": "graphs",
+  "topics": [
+    "dataset",
+    "graphs"
+  ],
+  "statementMd": "Given a bipartite graph with N nodes on each side (left and right), and a cost matrix cost[i][j] representing the cost of matching the i-th node on the left with the j-th node on the right, determine if there exists a perfect matching with a total cost less than or equal to a given budget B. Return 1 if such a matching exists, otherwise return 0.",
+  "constraintsMd": "- 1 ≤ B ≤ 1000\n- 1 ≤ cost[i][j] ≤ 100 for all i, j\n- 1 ≤ N ≤ 10",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a graphs to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, B: int, N: int, cost: list) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"B\":10,\"N\":3,\"cost\":[[1,2,3],[4,5,6],[7,8,9]]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"B\":50,\"N\":5,\"cost\":[[10,20,30,40,50],[15,25,35,45,55],[20,30,40,50,60],[25,35,45,55,65],[30,40,50,60,70]]}",
+      "expectedStdout": "0"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"B\":1,\"N\":1,\"cost\":[[1]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"B\":1000,\"N\":10,\"cost\":[[1,2,3,4,5,6,7,8,9,10],[11,12,13,14,15,16,17,18,19,20],[21,22,23,24,25,26,27,28,29,30],[31,32,33,34,35,36,37,38,39,40],[41,42,43,44,45,46,47,48,49,50],[51,52,53,54,55,56,57,58,59,60],[61,62,63,64,65,66,67,68,69,70],[71,72,73,74,75,76,77,78,79,80],[81,82,83,84,85,86,87,88,89,90],[91,92,93,94,95,96,97,98,99,100]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"B\":5,\"N\":2,\"cost\":[[1,1],[1,1]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"B\":20,\"N\":4,\"cost\":[[5,5,5,5],[5,5,5,5],[5,5,5,5],[5,5,5,5]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"B\":100,\"N\":5,\"cost\":[[100,1,1,1,1],[1,100,1,1,1],[1,1,100,1,1],[1,1,1,100,1],[1,1,1,1,100]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"B\":10,\"N\":3,\"cost\":[[1,100,1],[1,1,100],[100,1,1]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"B\":500,\"N\":5,\"cost\":[[10,20,30,40,50],[15,25,35,45,55],[20,30,40,50,60],[25,35,45,55,65],[30,40,50,60,70]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"B\":8,\"N\":2,\"cost\":[[1,2],[3,4]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"B\":30,\"N\":3,\"cost\":[[5,5,5],[5,5,5],[5,5,5]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"B\":1,\"N\":2,\"cost\":[[1,1],[1,1]]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"B\":50,\"N\":4,\"cost\":[[1,2,3,4],[5,6,7,8],[9,10,11,12],[13,14,15,16]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"B\":20,\"N\":1,\"cost\":[[10]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"B\":15,\"N\":3,\"cost\":[[1,5,9],[2,6,10],[3,7,11]]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"B\":100,\"N\":4,\"cost\":[[50,1,1,1],[1,50,1,1],[1,1,50,1],[1,1,1,50]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 16,
+      "stdin": "{\"B\":999,\"N\":8,\"cost\":[[1,2,3,4,5,6,7,8],[9,10,11,12,13,14,15,16],[17,18,19,20,21,22,23,24],[25,26,27,28,29,30,31,32],[33,34,35,36,37,38,39,40],[41,42,43,44,45,46,47,48],[49,50,51,52,53,54,55,56],[57,58,59,60,61,62,63,64]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"B\":1,\"N\":4,\"cost\":[[1,100,100,100],[100,1,100,100],[100,100,1,100],[100,100,100,1]]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 18,
+      "stdin": "{\"B\":5,\"N\":2,\"cost\":[[1,100],[100,1]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 19,
+      "stdin": "{\"B\":8,\"N\":2,\"cost\":[[2,2],[2,2]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 20,
+      "stdin": "{\"B\":100,\"N\":5,\"cost\":[[1,1,1,1,1],[1,1,1,1,1],[1,1,1,1,1],[1,1,1,1,1],[1,1,1,1,1]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"B\":10,\"N\":1,\"cost\":[[5]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 22,
+      "stdin": "{\"B\":7,\"N\":3,\"cost\":[[1,2,3],[4,5,6],[7,8,9]]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 23,
+      "stdin": "{\"B\":4,\"N\":2,\"cost\":[[1,1],[1,1]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 24,
+      "stdin": "{\"B\":200,\"N\":4,\"cost\":[[10,20,30,40],[15,25,35,45],[20,30,40,50],[25,35,45,55]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 25,
+      "stdin": "{\"B\":600,\"N\":6,\"cost\":[[1,2,3,4,5,6],[7,8,9,10,11,12],[13,14,15,16,17,18],[19,20,21,22,23,24],[25,26,27,28,29,30],[31,32,33,34,35,36]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 26,
+      "stdin": "{\"B\":3,\"N\":2,\"cost\":[[1,1],[1,1]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 27,
+      "stdin": "{\"B\":900,\"N\":9,\"cost\":[[1,2,3,4,5,6,7,8,9],[10,11,12,13,14,15,16,17,18],[19,20,21,22,23,24,25,26,27],[28,29,30,31,32,33,34,35,36],[37,38,39,40,41,42,43,44,45],[46,47,48,49,50,51,52,53,54],[55,56,57,58,59,60,61,62,63],[64,65,66,67,68,69,70,71,72],[73,74,75,76,77,78,79,80,81]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 28,
+      "stdin": "{\"B\":12,\"N\":3,\"cost\":[[4,4,4],[4,4,4],[4,4,4]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 29,
+      "stdin": "{\"B\":24,\"N\":4,\"cost\":[[6,6,6,6],[6,6,6,6],[6,6,6,6],[6,6,6,6]]}",
+      "expectedStdout": "1"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

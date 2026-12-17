@@ -1,0 +1,46 @@
+{
+  "id": 983,
+  "slug": "check-if-there-is-a-valid-parentheses-string-path",
+  "title": "Check if There Is a Valid Parentheses String Path",
+  "difficulty": "Hard",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Dynamic Programming",
+    "Matrix"
+  ],
+  "statementMd": "A parentheses string is a **non-empty** string consisting only of `'('` and `')'`. It is **valid** if **any** of the following conditions is **true**:\n\n- It is `()`.\n\n- It can be written as `AB` (`A` concatenated with `B`), where `A` and `B` are valid parentheses strings.\n\n- It can be written as `(A)`, where `A` is a valid parentheses string.\n\nYou are given an `m x n` matrix of parentheses `grid`. A **valid parentheses string path** in the grid is a path satisfying **all** of the following conditions:\n\n- The path starts from the upper left cell `(0, 0)`.\n\n- The path ends at the bottom-right cell `(m - 1, n - 1)`.\n\n- The path only ever moves **down** or **right**.\n\n- The resulting parentheses string formed by the path is **valid**.\n\nReturn `true` *if there exists a **valid parentheses string path** in the grid.* Otherwise, return `false`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** grid = [[\"(\",\"(\",\"(\"],[\")\",\"(\",\")\"],[\"(\",\"(\",\")\"],[\"(\",\"(\",\")\"]]\n**Output:** true\n**Explanation:** The above diagram shows two possible paths that form valid parentheses strings.\nThe first path shown results in the valid parentheses string \"()(())\".\nThe second path shown results in the valid parentheses string \"((()))\".\nNote that there may be other valid parentheses string paths.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** grid = [[\")\",\")\"],[\"(\",\"(\"]]\n**Output:** false\n**Explanation:** The two possible paths form the parentheses strings \"))(\" and \")((\". Since neither of them are valid parentheses strings, we return false.\n\n```\n\n \n\n**Constraints:**\n\n- `m == grid.length`\n\n- `n == grid[i].length`\n\n- `1 <= m, n <= 100`\n\n- `grid[i][j]` is either `'('` or `')'`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "What observations can you make about the number of open brackets and close brackets for any prefix of a valid bracket sequence?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "The number of open brackets must always be greater than or equal to the number of close brackets."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Could you use dynamic programming?"
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "check-if-there-is-a-valid-path-in-a-grid",
+    "check-if-a-parentheses-string-can-be-valid"
+  ],
+  "hasPythonJudge": false
+}

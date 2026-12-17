@@ -1,0 +1,70 @@
+{
+  "id": 0,
+  "slug": "binary-prefix-divisible-by-5",
+  "title": "Binary Prefix Divisible By 5",
+  "difficulty": "Easy",
+  "pattern": "bit-manipulation",
+  "topics": [
+    "Array",
+    "Bit Manipulation"
+  ],
+  "statementMd": "You are given a binary array `nums` (**0-indexed**).\n\nWe define `xi` as the number whose binary representation is the subarray `nums[0..i]` (from most-significant-bit to least-significant-bit).\n\n- For example, if `nums = [1,0,1]`, then `x0 = 1`, `x1 = 2`, and `x2 = 5`.\n\nReturn *an array of booleans *`answer`* where *`answer[i]`* is *`true`* if *`xi`* is divisible by *`5`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** nums = [0,1,1]\n**Output:** [true,false,false]\n**Explanation:** The input numbers in binary are 0, 01, 011; which are 0, 1, and 3 in base-10.\nOnly the first number is divisible by 5, so answer[0] is true.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** nums = [1,1,1]\n**Output:** [false,false,false]\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= nums.length <= 105`\n\n- `nums[i]` is either `0` or `1`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "If X is the first i digits of the array as a binary number, then 2X + A[i] is the first i+1 digits."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a bit manipulation to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def prefixesDivBy5(self, A: List[int]) -> List[bool]:\n    ans = []\n    num = 0\n\n    for a in A:\n      num = (num * 2 + a) % 5\n      ans.append(num % 5 == 0)\n\n    return ans",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public List<Boolean> prefixesDivBy5(int[] A) {\n    List<Boolean> ans = new ArrayList<>();\n    int num = 0;\n\n    for (int a : A) {\n      num = (num * 2 + a) % 5;\n      ans.add(num % 5 == 0);\n    }\n\n    return ans;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  vector<bool> prefixesDivBy5(vector<int>& A) {\n    vector<bool> ans;\n    int num = 0;\n\n    for (int a : A) {\n      num = (num * 2 + a) % 5;\n      ans.push_back(num % 5 == 0);\n    }\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "average-value-of-even-numbers-that-are-divisible-by-three",
+    "find-the-maximum-divisibility-score"
+  ],
+  "hasPythonJudge": false
+}

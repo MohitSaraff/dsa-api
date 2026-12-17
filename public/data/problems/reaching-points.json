@@ -1,0 +1,70 @@
+{
+  "id": 0,
+  "slug": "reaching-points",
+  "title": "Reaching Points",
+  "difficulty": "Hard",
+  "pattern": "math-geometry",
+  "topics": [
+    "Math"
+  ],
+  "statementMd": "Given four integers `sx`, `sy`, `tx`, and `ty`, return `true`* if it is possible to convert the point *`(sx, sy)`* to the point *`(tx, ty)` *through some operations**, or *`false`* otherwise*.\n\nThe allowed operation on some point `(x, y)` is to convert it to either `(x, x + y)` or `(x + y, y)`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** sx = 1, sy = 1, tx = 3, ty = 5\n**Output:** true\n**Explanation:**\nOne series of moves that transforms the starting point to the target is:\n(1, 1) -> (1, 2)\n(1, 2) -> (3, 2)\n(3, 2) -> (3, 5)\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** sx = 1, sy = 1, tx = 2, ty = 2\n**Output:** false\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** sx = 1, sy = 1, tx = 1, ty = 1\n**Output:** true\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= sx, sy, tx, ty <= 109`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a math geometry to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def reachingPoints(self, sx: int, sy: int, tx: int, ty: int) -> bool:\n    while sx < tx and sy < ty:\n      tx, ty = tx % ty, ty % tx\n\n    return sx == tx and sy <= ty and (ty - sy) % tx == 0 or \\\n        sy == ty and sx <= tx and (tx - sx) % ty == 0",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public boolean reachingPoints(int sx, int sy, int tx, int ty) {\n    while (sx < tx && sy < ty)\n      if (tx > ty)\n        tx %= ty;\n      else\n        ty %= tx;\n\n    return sx == tx && sy <= ty && (ty - sy) % tx == 0 ||\n           sy == ty && sx <= tx && (tx - sx) % ty == 0;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  bool reachingPoints(int sx, int sy, int tx, int ty) {\n    while (sx < tx && sy < ty)\n      if (tx > ty)\n        tx %= ty;\n      else\n        ty %= tx;\n\n    return sx == tx && sy <= ty && (ty - sy) % sx == 0 ||\n           sy == ty && sx <= tx && (tx - sx) % sy == 0;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "number-of-ways-to-reach-a-position-after-exactly-k-steps",
+    "check-if-point-is-reachable",
+    "determine-if-a-cell-is-reachable-at-a-given-time"
+  ],
+  "hasPythonJudge": false
+}

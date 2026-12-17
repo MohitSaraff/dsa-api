@@ -1,0 +1,68 @@
+{
+  "id": 0,
+  "slug": "verifying-an-alien-dictionary",
+  "title": "Verifying an Alien Dictionary",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "String"
+  ],
+  "statementMd": "In an alien language, surprisingly, they also use English lowercase letters, but possibly in a different `order`. The `order` of the alphabet is some permutation of lowercase letters.\n\nGiven a sequence of `words` written in the alien language, and the `order` of the alphabet, return `true` if and only if the given `words` are sorted lexicographically in this alien language.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** words = [\"hello\",\"leetcode\"], order = \"hlabcdefgijkmnopqrstuvwxyz\"\n**Output:** true\n**Explanation: **As 'h' comes before 'l' in this language, then the sequence is sorted.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** words = [\"word\",\"world\",\"row\"], order = \"worldabcefghijkmnpqstuvxyz\"\n**Output:** false\n**Explanation: **As 'd' comes after 'l' in this language, then words[0] > words[1], hence the sequence is unsorted.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** words = [\"apple\",\"app\"], order = \"abcdefghijklmnopqrstuvwxyz\"\n**Output:** false\n**Explanation: **The first three characters \"app\" match, and the second string is shorter (in size.) According to lexicographical rules \"apple\" > \"app\", because 'l' > '&empty;', where '&empty;' is defined as the blank character which is less than any other character (More info).\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= words.length <= 100`\n\n- `1 <= words[i].length <= 20`\n\n- `order.length == 26`\n\n- All characters in `words[i]` and `order` are English lowercase letters.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def isAlienSorted(self, words: List[str], order: str) -> bool:\n    dict = {c: i for i, c in enumerate(order)}\n    words = [[dict[c] for c in word] for word in words]\n    return all(w1 <= w2 for w1, w2 in zip(words, words[1:]))",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public boolean isAlienSorted(String[] words, String order) {\n    char[] map = new char[26]; // Order = \"bca\" -> map = ['c', 'a', 'b']\n\n    for (int i = 0; i < 26; ++i)\n      map[order.charAt(i) - 'a'] = (char) (i + 'a');\n\n    for (int i = 0; i + 1 < words.length; ++i)\n      if (bigger(words[i], words[i + 1], map))\n        return false;\n\n    return true;\n  }\n\n  private boolean bigger(final String s1, final String s2, final char[] map) {\n    for (int i = 0; i < s1.length() && i < s2.length(); ++i)\n      if (s1.charAt(i) != s2.charAt(i))\n        return map[s1.charAt(i) - 'a'] > map[s2.charAt(i) - 'a'];\n    return s1.length() > s2.length();\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  bool isAlienSorted(vector<string>& words, const string& order) {\n    vector<char> map(26);  // Order = \"bca\" -> map = ['c', 'a', 'b']\n\n    for (int i = 0; i < 26; ++i)\n      map[order[i] - 'a'] = i + 'a';\n\n    for (string& word : words)\n      for (char& c : word)\n        c = map[c - 'a'];\n\n    return is_sorted(begin(words), end(words));\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

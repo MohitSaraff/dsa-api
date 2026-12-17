@@ -1,0 +1,69 @@
+{
+  "id": 0,
+  "slug": "friends-of-appropriate-ages",
+  "title": "Friends Of Appropriate Ages",
+  "difficulty": "Medium",
+  "pattern": "two-pointers",
+  "topics": [
+    "Array",
+    "Two Pointers",
+    "Binary Search",
+    "Sorting"
+  ],
+  "statementMd": "There are `n` persons on a social media website. You are given an integer array `ages` where `ages[i]` is the age of the `ith` person.\n\nA Person `x` will not send a friend request to a person `y` (`x != y`) if any of the following conditions is true:\n\n- `age[y] <= 0.5 * age[x] + 7`\n\n- `age[y] > age[x]`\n\n- `age[y] > 100 && age[x] < 100`\n\nOtherwise, `x` will send a friend request to `y`.\n\nNote that if `x` sends a request to `y`, `y` will not necessarily send a request to `x`. Also, a person will not send a friend request to themself.\n\nReturn *the total number of friend requests made*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** ages = [16,16]\n**Output:** 2\n**Explanation:** 2 people friend request each other.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** ages = [16,17,18]\n**Output:** 2\n**Explanation:** Friend requests are made 17 -> 16, 18 -> 17.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** ages = [20,30,100,110,120]\n**Output:** 3\n**Explanation:** Friend requests are made 110 -> 100, 120 -> 110, 120 -> 100.\n\n```\n\n \n\n**Constraints:**\n\n- `n == ages.length`\n\n- `1 <= n <= 2 * 104`\n\n- `1 <= ages[i] <= 120`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a two pointers to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def numFriendRequests(self, ages: List[int]) -> int:\n    ans = 0\n    count = [0] * 121\n\n    for age in ages:\n      count[age] += 1\n\n    for i in range(15, 121):\n      ans += count[i] * (count[i] - 1)\n\n    for i in range(15, 121):\n      for j in range(i // 2 + 8, i):\n        ans += count[i] * count[j]\n\n    return ans",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int numFriendRequests(int[] ages) {\n    int ans = 0;\n    int[] count = new int[121];\n\n    for (final int age : ages)\n      ++count[age];\n\n    for (int ageA = 1; ageA <= 120; ++ageA)\n      for (int ageB = 1; ageB <= 120; ++ageB) {\n        final int countA = count[ageA];\n        final int countB = count[ageB];\n        if (countA > 0 && countB > 0 && request(ageA, ageB))\n          if (ageA == ageB)\n            ans += countA * (countB - 1);\n          else\n            ans += countA * countB;\n      }\n\n    return ans;\n  }\n\n  private boolean request(int ageA, int ageB) {\n    return !(ageB <= 0.5 * ageA + 7 || ageB > ageA || ageB > 100 && ageA < 100);\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int numFriendRequests(vector<int>& ages) {\n    int ans = 0;\n    unordered_map<int, int> count;\n\n    for (const int age : ages)\n      ++count[age];\n\n    for (const auto& [ageA, countA] : count)\n      for (const auto& [ageB, countB] : count)\n        if (request(ageA, ageB))\n          if (ageA == ageB)\n            ans += countA * (countB - 1);\n          else\n            ans += countA * countB;\n\n    return ans;\n  }\n\n private:\n  bool request(int ageA, int ageB) {\n    return !(ageB <= 0.5 * ageA + 7 || ageB > ageA || ageB > 100 && ageA < 100);\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

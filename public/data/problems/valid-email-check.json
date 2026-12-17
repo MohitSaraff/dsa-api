@@ -1,0 +1,69 @@
+{
+  "id": 393,
+  "slug": "valid-email-check",
+  "title": "Valid Email Check",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "dataset",
+    "strings"
+  ],
+  "statementMd": "Given a string, determine if it is a valid simplified email address format. A valid email address in this problem follows these rules:\n1. It must contain exactly one '@' symbol.\n2. The part before the '@' (username) can contain alphanumeric characters, periods (.), underscores (_), and hyphens (-).\n3. The part after the '@' and before the last period (domain) can contain alphanumeric characters and hyphens (-).\n4. The part after the last period (extension) must contain only alphabetic characters and be between 2 and 3 characters long.\n\nReturn 1 if the input string is a valid email address according to these rules, and 0 otherwise.",
+  "constraintsMd": "- email consists of printable ASCII characters.\n- 1 ≤ email.length ≤ 100",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, email: str) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"email\":\"test@example.com\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"email\":\"user.name@sub.domain.com\"}",
+      "expectedStdout": "0"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"email\":\"user_name-123@example-domain.net\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"email\":\"very.common@example.museum\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"email\":\"firstname+lastname@example.com\"}",
+      "expectedStdout": "0"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

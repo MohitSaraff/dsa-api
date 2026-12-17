@@ -1,0 +1,42 @@
+{
+  "id": 0,
+  "slug": "maximum-score-after-splitting-a-string",
+  "title": "Maximum Score After Splitting a String",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "String",
+    "Prefix Sum"
+  ],
+  "statementMd": "Given a string `s` of zeros and ones, *return the maximum score after splitting the string into two **non-empty** substrings* (i.e. **left** substring and **right** substring).\n\nThe score after splitting a string is the number of **zeros** in the **left** substring plus the number of **ones** in the **right** substring.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** s = \"011101\"\n**Output:** 5\n**Explanation:**\nAll possible ways of splitting s into two non-empty substrings are:\nleft = \"0\" and right = \"11101\", score = 1 + 4 = 5\nleft = \"01\" and right = \"1101\", score = 1 + 3 = 4\nleft = \"011\" and right = \"101\", score = 1 + 2 = 3\nleft = \"0111\" and right = \"01\", score = 1 + 1 = 2\nleft = \"01110\" and right = \"1\", score = 2 + 1 = 3\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** s = \"00111\"\n**Output:** 5\n**Explanation:** When left = \"00\" and right = \"111\", we get the maximum score = 2 + 3 = 5\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** s = \"1111\"\n**Output:** 3\n\n```\n\n \n\n**Constraints:**\n\n- `2 <= s.length <= 500`\n\n- The string `s` consists of characters `'0'` and `'1'` only.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Precompute a prefix sum of ones ('1')."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Iterate from left to right counting the number of zeros ('0'), then use the precomputed prefix sum for counting ones ('1'). Update the answer."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

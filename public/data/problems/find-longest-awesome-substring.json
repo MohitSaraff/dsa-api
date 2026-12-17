@@ -1,0 +1,43 @@
+{
+  "id": 0,
+  "slug": "find-longest-awesome-substring",
+  "title": "Find Longest Awesome Substring",
+  "difficulty": "Hard",
+  "pattern": "bit-manipulation",
+  "topics": [
+    "Hash Table",
+    "String",
+    "Bit Manipulation"
+  ],
+  "statementMd": "You are given a string `s`. An **awesome** substring is a non-empty substring of `s` such that we can make any number of swaps in order to make it a palindrome.\n\nReturn *the length of the maximum length **awesome substring** of* `s`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** s = \"3242415\"\n**Output:** 5\n**Explanation:** \"24241\" is the longest awesome substring, we can form the palindrome \"24142\" with some swaps.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** s = \"12345678\"\n**Output:** 1\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** s = \"213123\"\n**Output:** 6\n**Explanation:** \"213123\" is the longest awesome substring, we can form the palindrome \"231132\" with some swaps.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= s.length <= 105`\n\n- `s` consists only of digits.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Given the character counts, under what conditions can a palindrome be formed ?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "From left to right, use bitwise xor-operation to compute for any prefix the number of times modulo 2 of each digit.  (mask ^= (1<<(s[i]-'0'))."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Expected complexity is O(n*A) where A is the alphabet (10)."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

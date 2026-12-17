@@ -1,0 +1,99 @@
+{
+  "id": 603,
+  "slug": "generate-parentheses",
+  "title": "Generate Parentheses",
+  "difficulty": "Medium",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "String",
+    "Dynamic Programming",
+    "Backtracking"
+  ],
+  "statementMd": "Given `n` pairs of parentheses, write a function to *generate all combinations of well-formed parentheses*.\n\n \n\n**Example 1:**\n\n```\n**Input:** n = 3\n**Output:** [\"((()))\",\"(()())\",\"(())()\",\"()(())\",\"()()()\"]\n\n```\n**Example 2:**\n\n```\n**Input:** n = 1\n**Output:** [\"()\"]\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= n <= 8`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a dynamic programming to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n  def generateParenthesis(self, n):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"words\":[\"apple\",\"banana\",\"apricot\",\"grape\"],\"prefix\":\"ap\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"words\":[\"car\",\"bus\",\"train\"],\"prefix\":\"bi\"}",
+      "expectedStdout": "0"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 3,
+      "stdin": "{\"words\":[\"test\",\"taste\",\"toast\"],\"prefix\":\"to\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 2,
+      "stdin": "{\"words\":[\"hello\",\"world\",\"hi\"],\"prefix\":\"he\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"words\":[\"sun\",\"moon\",\"star\"],\"prefix\":\"pluto\"}",
+      "expectedStdout": "0"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def generateParenthesis(self, n):\n    ans = []\n\n    def dfs(l: int, r: int, s: str) -> None:\n      if l == 0 and r == 0:\n        ans.append(s)\n      if l > 0:\n        dfs(l - 1, r, s + '(')\n      if l < r:\n        dfs(l, r - 1, s + ')')\n\n    dfs(n, n, '')\n    return ans",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public List<String> generateParenthesis(int n) {\n    List<String> ans = new ArrayList<>();\n\n    dfs(n, n, new StringBuilder(), ans);\n    return ans;\n  }\n\n  private void dfs(int l, int r, final StringBuilder sb, List<String> ans) {\n    if (l == 0 && r == 0) {\n      ans.add(sb.toString());\n      return;\n    }\n\n    if (l > 0) {\n      sb.append(\"(\");\n      dfs(l - 1, r, sb, ans);\n      sb.deleteCharAt(sb.length() - 1);\n    }\n    if (l < r) {\n      sb.append(\")\");\n      dfs(l, r - 1, sb, ans);\n      sb.deleteCharAt(sb.length() - 1);\n    }\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  vector<string> generateParenthesis(int n) {\n    vector<string> ans;\n\n    dfs(n, n, \"\", ans);\n    return ans;\n  }\n\n private:\n  void dfs(int l, int r, string&& path, vector<string>& ans) {\n    if (l == 0 && r == 0) {\n      ans.push_back(path);\n      return;\n    }\n\n    if (l > 0) {\n      path.push_back('(');\n      dfs(l - 1, r, move(path), ans);\n      path.pop_back();\n    }\n    if (l < r) {\n      path.push_back(')');\n      dfs(l, r - 1, move(path), ans);\n      path.pop_back();\n    }\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "letter-combinations-of-a-phone-number",
+    "valid-parentheses",
+    "check-if-a-parentheses-string-can-be-valid"
+  ],
+  "hasPythonJudge": false
+}

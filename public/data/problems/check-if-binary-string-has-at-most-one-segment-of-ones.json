@@ -1,0 +1,43 @@
+{
+  "id": 0,
+  "slug": "check-if-binary-string-has-at-most-one-segment-of-ones",
+  "title": "Check if Binary String Has at Most One Segment of Ones",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "String"
+  ],
+  "statementMd": "Given a binary string `s` **​​​​​without leading zeros**, return `true`​​​ *if *`s`* contains **at most one contiguous segment of ones***. Otherwise, return `false`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** s = \"1001\"\n**Output:** false\n**Explanation: **The ones do not form a contiguous segment.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** s = \"110\"\n**Output:** true\n```\n\n \n\n**Constraints:**\n\n- `1 <= s.length <= 100`\n\n- `s[i]`​​​​ is either `'0'` or `'1'`.\n\n- `s[0]` is `'1'`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "It's guaranteed to have at least one segment"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "The string size is small so you can count all segments of ones with no that have no adjacent ones."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "longer-contiguous-segments-of-ones-than-zeros"
+  ],
+  "hasPythonJudge": false
+}

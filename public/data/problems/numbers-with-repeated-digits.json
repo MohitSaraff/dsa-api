@@ -1,0 +1,96 @@
+{
+  "id": 785,
+  "slug": "numbers-with-repeated-digits",
+  "title": "Numbers With Repeated Digits",
+  "difficulty": "Hard",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Math",
+    "Dynamic Programming"
+  ],
+  "statementMd": "Given an integer `n`, return *the number of positive integers in the range *`[1, n]`* that have **at least one** repeated digit*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** n = 20\n**Output:** 1\n**Explanation:** The only positive number (<= 20) with at least 1 repeated digit is 11.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** n = 100\n**Output:** 10\n**Explanation:** The positive numbers (<= 100) with atleast 1 repeated digit are 11, 22, 33, 44, 55, 66, 77, 88, 99, and 100.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** n = 1000\n**Output:** 262\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= n <= 109`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "How many numbers with no duplicate digits?  How many numbers with K digits and no duplicates?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "How many numbers with same length as N?  How many numbers with same prefix as N?"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n  def numDupDigitsAtMostN(self, n: int) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"nums\":\"[5, 2, 8, 1, 9]\"}",
+      "expectedStdout": "[1, 2, 5, 8, 9]"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"nums\":\"[]\"}",
+      "expectedStdout": "[]"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"nums\":\"[1]\"}",
+      "expectedStdout": "[1]"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"nums\":\"[1, 1, 1, 1, 1]\"}",
+      "expectedStdout": "[1, 1, 1, 1, 1]"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"nums\":\"[2147483647, -2147483648]\"}",
+      "expectedStdout": "[-2147483648, 2147483647]"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def numDupDigitsAtMostN(self, n: int) -> int:\n    return n - self._countSpecialNumbers(n)\n\n  def _countSpecialNumbers(self, n: int) -> int:\n    s = str(n)\n    digitSize = int(log10(n)) + 1\n\n    # Dp(i, j, k) := # Of special integers that beto the interval\n    # [0, 10^i] with `usedMask` j, where k is 0/1 tight constraint\n    @functools.lru_cache(None)\n    def dp(digitSize: int, usedMask: int, isTight: bool) -> int:\n      if digitSize == 0:\n        return 1\n\n      ans = 0\n      maxDigit = ord(s[len(s) - digitSize]) - ord('0') if isTight else 9\n\n      for digit in range(maxDigit + 1):\n        # `digit` is used\n        if usedMask >> digit & 1:\n          continue\n        # Use `digit` now\n        nextIsTight = isTight and (digit == maxDigit)\n        if usedMask == 0 and digit == 0:  # don't count leading 0s as used\n          ans += dp(digitSize - 1, usedMask, nextIsTight)\n        else:\n          ans += dp(digitSize - 1, usedMask | 1 << digit, nextIsTight)\n\n      return ans\n\n    return dp(digitSize, 0, True) - 1  # - 0",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int numDupDigitsAtMostN(int n) {\n    return n - countSpecialNumbers(n);\n  }\n\n  // Same as 2376. Count Special Integers\n  private int countSpecialNumbers(int n) {\n    final int digitSize = (int) Math.log10(n) + 1;\n    // dp[i][j][k] := # of special integers that belong to the interval\n    // [0, 10^i] with `usedMask` j, where k is 0/1 tight constraint\n    dp = new Integer[digitSize + 1][1 << 10][2];\n    return count(String.valueOf(n), digitSize, 0, true) - 1; // - 0;\n  }\n\n  private Integer[][][] dp;\n\n  private int count(final String s, int digitSize, int usedMask, boolean isTight) {\n    if (digitSize == 0)\n      return 1;\n    if (dp[digitSize][usedMask][isTight ? 1 : 0] != null)\n      return dp[digitSize][usedMask][isTight ? 1 : 0];\n\n    int ans = 0;\n    final int maxDigit = isTight ? s.charAt(s.length() - digitSize) - '0' : 9;\n\n    for (int digit = 0; digit <= maxDigit; ++digit) {\n      // `digit` is used\n      if ((usedMask >> digit & 1) == 1)\n        continue;\n      // Use `digit` now\n      final boolean nextIsTight = isTight && (digit == maxDigit);\n      if (usedMask == 0 && digit == 0) // don't count leading 0s as used\n        ans += count(s, digitSize - 1, usedMask, nextIsTight);\n      else\n        ans += count(s, digitSize - 1, usedMask | 1 << digit, nextIsTight);\n    }\n\n    return dp[digitSize][usedMask][isTight ? 1 : 0] = ans;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int numDupDigitsAtMostN(int n) {\n    return n - countSpecialNumbers(n);\n  }\n\n private:\n  // Same as 2376. Count Special Integers\n  int countSpecialNumbers(int n) {\n    const int digitSize = log10(n) + 1;\n    // dp[i][j][k] := # of special integers that belong to the interval\n    // [0, 10^i] with `usedMask` j, where k is 0/1 tight constraint\n    dp.resize(digitSize + 1, vector<vector<int>>(1 << 10, vector<int>(2, -1)));\n    return count(to_string(n), digitSize, 0, true) - 1;  // - 0;\n  }\n\n  vector<vector<vector<int>>> dp;\n\n  int count(const string& s, int digitSize, int usedMask, bool isTight) {\n    if (digitSize == 0)\n      return 1;\n    if (dp[digitSize][usedMask][isTight] != -1)\n      return dp[digitSize][usedMask][isTight];\n\n    int ans = 0;\n    const int maxDigit = isTight ? s[s.length() - digitSize] - '0' : 9;\n\n    for (int digit = 0; digit <= maxDigit; ++digit) {\n      // `digit` is used\n      if (usedMask >> digit & 1)\n        continue;\n      // Use `digit` now\n      const bool nextIsTight = isTight && (digit == maxDigit);\n      if (usedMask == 0 && digit == 0)  // don't count leading 0s as used\n        ans += count(s, digitSize - 1, usedMask, nextIsTight);\n      else\n        ans += count(s, digitSize - 1, usedMask | 1 << digit, nextIsTight);\n    }\n\n    return dp[digitSize][usedMask][isTight] = ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "count-the-number-of-powerful-integers"
+  ],
+  "hasPythonJudge": false
+}

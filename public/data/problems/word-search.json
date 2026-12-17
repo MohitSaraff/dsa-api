@@ -1,0 +1,154 @@
+{
+  "id": 403,
+  "slug": "word-search",
+  "title": "Word Search",
+  "difficulty": "Medium",
+  "pattern": "backtracking",
+  "topics": [
+    "Array",
+    "String",
+    "Backtracking",
+    "Depth-First Search",
+    "Matrix"
+  ],
+  "statementMd": "Given an m x n grid of characters board and a string word, return 1 if word exists in the grid. The word can be constructed from letters of sequentially adjacent cells, where adjacent cells are horizontally or vertically neighboring. The same letter cell may not be used more than once.",
+  "constraintsMd": "- board[i][j] and word consist of only uppercase and lowercase English letters.\n- 1 <= word.length <= 15\n- 1 <= m, n <= 6\n- n == board[i].length\n- m == board.length",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a backtracking to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, word: str, board: list) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"word\":\"ABC\",\"board\":[[\"A\",\"B\",\"C\"],[\"D\",\"E\",\"F\"],[\"G\",\"H\",\"I\"]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"word\":\"HELLO\",\"board\":[[\"H\",\"E\",\"L\",\"L\",\"O\"],[\"I\",\"M\",\"P\",\"S\",\"U\"],[\"Y\",\"B\",\"C\",\"D\",\"F\"]]}",
+      "expectedStdout": "1"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"word\":\"Z\",\"board\":[[\"Z\"]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"word\":\"WORD\",\"board\":[[\"W\",\"O\",\"R\",\"D\"],[\"E\",\"V\",\"E\",\"R\"],[\"Y\",\"E\",\"A\",\"R\"],[\"S\",\"U\",\"N\",\"F\"]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"word\":\"NO\",\"board\":[[\"N\",\"O\"],[\"P\",\"Q\"],[\"R\",\"S\"]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"word\":\"XY\",\"board\":[[\"X\",\"Y\",\"Z\"],[\"A\",\"B\",\"C\"],[\"D\",\"E\",\"F\"]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"word\":\"AAAA\",\"board\":[[\"A\",\"A\",\"A\",\"A\"],[\"B\",\"B\",\"B\",\"B\"],[\"C\",\"C\",\"C\",\"C\"],[\"D\",\"D\",\"D\",\"D\"]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"word\":\"QWERTY\",\"board\":[[\"Q\",\"W\",\"E\",\"R\",\"T\",\"Y\"],[\"U\",\"I\",\"O\",\"P\",\"A\",\"S\"],[\"D\",\"F\",\"G\",\"H\",\"J\",\"K\"]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"word\":\"AB\",\"board\":[[\"A\",\"B\"],[\"C\",\"D\"],[\"E\",\"F\"]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"word\":\"ZZ\",\"board\":[[\"Z\",\"Z\"],[\"X\",\"Y\"],[\"W\",\"V\"]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"word\":\"EF\",\"board\":[[\"A\",\"B\",\"C\"],[\"D\",\"E\",\"F\"],[\"G\",\"H\",\"I\"]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"word\":\"HIJ\",\"board\":[[\"H\",\"I\",\"J\"],[\"K\",\"L\",\"M\"],[\"N\",\"O\",\"P\"]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"word\":\"CD\",\"board\":[[\"A\",\"B\",\"C\"],[\"D\",\"E\",\"F\"],[\"G\",\"H\",\"I\"]]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"word\":\"MN\",\"board\":[[\"M\",\"N\"],[\"O\",\"P\"],[\"Q\",\"R\"]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"word\":\"STU\",\"board\":[[\"S\",\"T\",\"U\"],[\"V\",\"W\",\"X\"],[\"Y\",\"Z\",\"A\"]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"word\":\"JKL\",\"board\":[[\"J\",\"K\",\"L\"],[\"M\",\"N\",\"O\"],[\"P\",\"Q\",\"R\"]]}",
+      "expectedStdout": "1"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def exist(self, board: List[List[str]], word: str) -> bool:\n    m = len(board)\n    n = len(board[0])\n\n    def dfs(i: int, j: int, s: int) -> bool:\n      if i < 0 or i == m or j < 0 or j == n:\n        return False\n      if board[i][j] != word[s] or board[i][j] == '*':\n        return False\n      if s == len(word) - 1:\n        return True\n\n      cache = board[i][j]\n      board[i][j] = '*'\n      isExist = \\\n          dfs(i + 1, j, s + 1) or \\\n          dfs(i - 1, j, s + 1) or \\\n          dfs(i, j + 1, s + 1) or \\\n          dfs(i, j - 1, s + 1)\n      board[i][j] = cache\n\n      return isExist\n\n    return any(dfs(i, j, 0) for i in range(m) for j in range(n))",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public boolean exist(char[][] board, String word) {\n    for (int i = 0; i < board.length; ++i)\n      for (int j = 0; j < board[0].length; ++j)\n        if (dfs(board, word, i, j, 0))\n          return true;\n    return false;\n  }\n\n  private boolean dfs(char[][] board, String word, int i, int j, int s) {\n    if (i < 0 || i == board.length || j < 0 || j == board[0].length)\n      return false;\n    if (board[i][j] != word.charAt(s) || board[i][j] == '*')\n      return false;\n    if (s == word.length() - 1)\n      return true;\n\n    final char cache = board[i][j];\n    board[i][j] = '*';\n    final boolean isExist = dfs(board, word, i + 1, j, s + 1) ||\n                            dfs(board, word, i - 1, j, s + 1) ||\n                            dfs(board, word, i, j + 1, s + 1) ||\n                            dfs(board, word, i, j - 1, s + 1);\n    board[i][j] = cache;\n\n    return isExist;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  bool exist(vector<vector<char>>& board, string word) {\n    for (int i = 0; i < board.size(); ++i)\n      for (int j = 0; j < board[0].size(); ++j)\n        if (dfs(board, word, i, j, 0))\n          return true;\n    return false;\n  }\n\n private:\n  bool dfs(vector<vector<char>>& board, const string& word, int i, int j,\n           int s) {\n    if (i < 0 || i == board.size() || j < 0 || j == board[0].size())\n      return false;\n    if (board[i][j] != word[s] || board[i][j] == '*')\n      return false;\n    if (s == word.length() - 1)\n      return true;\n\n    const char cache = board[i][j];\n    board[i][j] = '*';\n    const bool isExist = dfs(board, word, i + 1, j, s + 1) ||\n                         dfs(board, word, i - 1, j, s + 1) ||\n                         dfs(board, word, i, j + 1, s + 1) ||\n                         dfs(board, word, i, j - 1, s + 1);\n    board[i][j] = cache;\n\n    return isExist;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "word-search-ii"
+  ],
+  "hasPythonJudge": true
+}

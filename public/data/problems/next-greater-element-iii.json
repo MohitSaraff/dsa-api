@@ -1,0 +1,72 @@
+{
+  "id": 0,
+  "slug": "next-greater-element-iii",
+  "title": "Next Greater Element III",
+  "difficulty": "Medium",
+  "pattern": "two-pointers",
+  "topics": [
+    "Math",
+    "Two Pointers",
+    "String"
+  ],
+  "statementMd": "Given a positive integer `n`, find *the smallest integer which has exactly the same digits existing in the integer* `n` *and is greater in value than* `n`. If no such positive integer exists, return `-1`.\n\n**Note** that the returned integer should fit in **32-bit integer**, if there is a valid answer but it does not fit in **32-bit integer**, return `-1`.\n\n \n\n**Example 1:**\n\n```\n**Input:** n = 12\n**Output:** 21\n\n```\n**Example 2:**\n\n```\n**Input:** n = 21\n**Output:** -1\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= n <= 231 - 1`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a two pointers to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def nextGreaterElement(self, n: int) -> int:\n    def nextPermutation(s: List[chr]) -> str:\n      i = len(s) - 2\n      while i >= 0:\n        if s[i] < s[i + 1]:\n          break\n        i -= 1\n\n      if i >= 0:\n        for j in range(len(s) - 1, i, -1):\n          if s[j] > s[i]:\n            break\n        s[i], s[j] = s[j], s[i]\n\n      reverse(s, i + 1, len(s) - 1)\n      return ''.join(s)\n\n    def reverse(s: List[chr], l: int, r: int):\n      while l < r:\n        s[l], s[r] = s[r], s[l]\n        l += 1\n        r -= 1\n\n    s = nextPermutation(list(str(n)))\n    ans = int(s)\n    return -1 if ans > 2**31 - 1 or ans <= n else ans",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int nextGreaterElement(int n) {\n    final String s = nextPermutation(String.valueOf(n).toCharArray());\n    final long ans = Long.parseLong(s);\n    return ans > Integer.MAX_VALUE || ans <= (long) n ? -1 : (int) ans;\n  }\n\n  // Very simliar to 31. Next Permutation\n  private String nextPermutation(char[] s) {\n    final int n = s.length;\n\n    int i;\n    for (i = n - 2; i >= 0; --i)\n      if (s[i] < s[i + 1])\n        break;\n\n    if (i >= 0) {\n      for (int j = n - 1; j > i; --j)\n        if (s[j] > s[i]) {\n          swap(s, i, j);\n          break;\n        }\n    }\n\n    reverse(s, i + 1, n - 1);\n    return new String(s);\n  }\n\n  private void reverse(char[] s, int l, int r) {\n    while (l < r)\n      swap(s, l++, r--);\n  }\n\n  private void swap(char[] s, int i, int j) {\n    final char temp = s[i];\n    s[i] = s[j];\n    s[j] = temp;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int nextGreaterElement(int n) {\n    const string& s = nextPermutation(to_string(n));\n    const long ans = stol(s);\n    return ans > INT_MAX || ans <= n ? -1 : ans;\n  }\n\n private:\n  // Very simliar to 31. Next Permutation\n  string nextPermutation(string s) {\n    const int n = s.length();\n\n    int i;\n    for (i = n - 2; i >= 0; --i)\n      if (s[i] < s[i + 1])\n        break;\n\n    if (i >= 0) {\n      for (int j = n - 1; j > i; --j)\n        if (s[j] > s[i]) {\n          swap(s[i], s[j]);\n          break;\n        }\n    }\n\n    reverse(s, i + 1, n - 1);\n    return s;\n  }\n\n  void reverse(string& s, int l, int r) {\n    while (l < r)\n      swap(s[l++], s[r--]);\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "next-greater-element-i",
+    "next-greater-element-ii",
+    "next-palindrome-using-same-digits"
+  ],
+  "hasPythonJudge": false
+}

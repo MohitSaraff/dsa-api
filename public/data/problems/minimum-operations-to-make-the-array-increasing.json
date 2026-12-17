@@ -1,0 +1,48 @@
+{
+  "id": 0,
+  "slug": "minimum-operations-to-make-the-array-increasing",
+  "title": "Minimum Operations to Make the Array Increasing",
+  "difficulty": "Easy",
+  "pattern": "greedy",
+  "topics": [
+    "Array",
+    "Greedy"
+  ],
+  "statementMd": "You are given an integer array `nums` (**0-indexed**). In one operation, you can choose an element of the array and increment it by `1`.\n\n\r\n\r\n\r\n\n- For example, if `nums = [1,2,3]`, you can choose to increment `nums[1]` to make `nums = [1,**3**,3]`.\r\n\r\n\r\nReturn *the **minimum** number of operations needed to make* `nums` ***strictly** **increasing**.*\n\n\r\n\r\nAn array `nums` is **strictly increasing** if `nums[i] < nums[i+1]` for all `0 <= i < nums.length - 1`. An array of length `1` is trivially strictly increasing.\n\n\r\n\r\n \n\n\r\n**Example 1:**\n\n\r\n\r\n\n```\n\r\n**Input:** nums = [1,1,1]\r\n**Output:** 3\r\n**Explanation:** You can do the following operations:\r\n1) Increment nums[2], so nums becomes [1,1,**2**].\r\n2) Increment nums[1], so nums becomes [1,**2**,2].\r\n3) Increment nums[2], so nums becomes [1,2,**3**].\r\n\n```\n\r\n\r\n**Example 2:**\n\n\r\n\r\n\n```\n\r\n**Input:** nums = [1,5,2,4,1]\r\n**Output:** 14\r\n\n```\n\r\n\r\n**Example 3:**\n\n\r\n\r\n\n```\n\r\n**Input:** nums = [8]\r\n**Output:** 0\r\n\n```\n\r\n\r\n \n\n\r\n**Constraints:**\n\n\r\n\r\n\r\n\n- `1 <= nums.length <= 5000`\r\n\n- `1 <= nums[i] <= 104`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "nums[i+1] must be at least equal to nums[i] + 1."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Think greedily. You don't have to increase nums[i+1] beyond nums[i]+1."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Iterate on i and set nums[i] = max(nums[i-1]+1, nums[i]) ."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "minimum-increment-to-make-array-unique",
+    "make-array-non-decreasing-or-non-increasing",
+    "maximum-product-after-k-increments",
+    "minimum-replacements-to-sort-the-array",
+    "minimum-operations-to-make-columns-strictly-increasing"
+  ],
+  "hasPythonJudge": false
+}

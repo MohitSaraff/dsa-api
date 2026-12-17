@@ -1,0 +1,65 @@
+{
+  "id": 0,
+  "slug": "subtree-of-another-tree",
+  "title": "Subtree of Another Tree",
+  "difficulty": "Easy",
+  "pattern": "trees",
+  "topics": [
+    "Tree",
+    "Depth-First Search",
+    "String Matching",
+    "Binary Tree",
+    "Hash Function"
+  ],
+  "statementMd": "Given the roots of two binary trees `root` and `subRoot`, return `true` if there is a subtree of `root` with the same structure and node values of` subRoot` and `false` otherwise.\n\nA subtree of a binary tree `tree` is a tree that consists of a node in `tree` and all of this node's descendants. The tree `tree` could also be considered as a subtree of itself.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** root = [3,4,5,1,2], subRoot = [4,1,2]\n**Output:** true\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** root = [3,4,5,1,2,null,null,null,null,0], subRoot = [4,1,2]\n**Output:** false\n\n```\n\n \n\n**Constraints:**\n\n- The number of nodes in the `root` tree is in the range `[1, 2000]`.\n\n- The number of nodes in the `subRoot` tree is in the range `[1, 1000]`.\n\n- `-104 <= root.val <= 104`\n\n- `-104 <= subRoot.val <= 104`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Which approach is better here- recursive or iterative?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "If recursive approach is better, can you write recursive function with its parameters?"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Two trees **s** and **t** are said to be identical if their root values are same and their left and right subtrees are identical. Can you write this in form of recursive formulae?"
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public boolean isSubtree(TreeNode s, TreeNode t) {\n    if (s == null)\n      return false;\n    if (isSameTree(s, t))\n      return true;\n    return isSubtree(s.left, t) || isSubtree(s.right, t);\n  }\n\n  private boolean isSameTree(TreeNode p, TreeNode q) {\n    if (p == null || q == null)\n      return p == q;\n    return p.val == q.val && isSameTree(p.left, q.left) && isSameTree(p.right, q.right);\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  bool isSubtree(TreeNode* s, TreeNode* t) {\n    if (s == nullptr)\n      return false;\n    if (isSameTree(s, t))\n      return true;\n    return isSubtree(s->left, t) || isSubtree(s->right, t);\n  }\n\n private:\n  bool isSameTree(TreeNode* p, TreeNode* q) {\n    if (!p || !q)\n      return p == q;\n    return p->val == q->val &&\n           isSameTree(p->left, q->left) &&\n           isSameTree(p->right, q->right);\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "count-univalue-subtrees",
+    "most-frequent-subtree-sum"
+  ],
+  "hasPythonJudge": false
+}

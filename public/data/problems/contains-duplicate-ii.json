@@ -1,0 +1,71 @@
+{
+  "id": 0,
+  "slug": "contains-duplicate-ii",
+  "title": "Contains Duplicate II",
+  "difficulty": "Easy",
+  "pattern": "sliding-window",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "Sliding Window"
+  ],
+  "statementMd": "Given an integer array `nums` and an integer `k`, return `true` *if there are two **distinct indices** *`i`* and *`j`* in the array such that *`nums[i] == nums[j]`* and *`abs(i - j) <= k`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** nums = [1,2,3,1], k = 3\n**Output:** true\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** nums = [1,0,1,1], k = 1\n**Output:** true\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** nums = [1,2,3,1,2,3], k = 2\n**Output:** false\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= nums.length <= 105`\n\n- `-109 <= nums[i] <= 109`\n\n- `0 <= k <= 105`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a sliding window to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def containsNearbyDuplicate(self, nums: List[int], k: int) -> bool:\n    seen = set()\n\n    for i, num in enumerate(nums):\n      if i > k:\n        seen.remove(nums[i - k - 1])\n      if num in seen:\n        return True\n      seen.add(num)\n\n    return False",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public boolean containsNearbyDuplicate(int[] nums, int k) {\n    Set<Integer> seen = new HashSet<>();\n\n    for (int i = 0; i < nums.length; ++i) {\n      if (!seen.add(nums[i]))\n        return true;\n      if (i >= k)\n        seen.remove(nums[i - k]);\n    }\n\n    return false;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  bool containsNearbyDuplicate(vector<int>& nums, int k) {\n    unordered_set<int> seen;\n\n    for (int i = 0; i < nums.size(); ++i) {\n      if (!seen.insert(nums[i]).second)\n        return true;\n      if (i >= k)\n        seen.erase(nums[i - k]);\n    }\n\n    return false;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "contains-duplicate",
+    "contains-duplicate-iii"
+  ],
+  "hasPythonJudge": false
+}

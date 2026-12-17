@@ -1,0 +1,86 @@
+{
+  "id": 685,
+  "slug": "count-the-repetitions",
+  "title": "Count The Repetitions",
+  "difficulty": "Hard",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "String",
+    "Dynamic Programming"
+  ],
+  "statementMd": "We define `str = [s, n]` as the string `str` which consists of the string `s` concatenated `n` times.\n\n- For example, `str == [\"abc\", 3] ==\"abcabcabc\"`.\n\nWe define that string `s1` can be obtained from string `s2` if we can remove some characters from `s2` such that it becomes `s1`.\n\n- For example, `s1 = \"abc\"` can be obtained from `s2 = \"ab**dbe**c\"` based on our definition by removing the bolded underlined characters.\n\nYou are given two strings `s1` and `s2` and two integers `n1` and `n2`. You have the two strings `str1 = [s1, n1]` and `str2 = [s2, n2]`.\n\nReturn *the maximum integer *`m`* such that *`str = [str2, m]`* can be obtained from *`str1`.\n\n \n\n**Example 1:**\n\n```\n**Input:** s1 = \"acb\", n1 = 4, s2 = \"ab\", n2 = 2\n**Output:** 2\n\n```\n**Example 2:**\n\n```\n**Input:** s1 = \"acb\", n1 = 1, s2 = \"acb\", n2 = 1\n**Output:** 1\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= s1.length, s2.length <= 100`\n\n- `s1` and `s2` consist of lowercase English letters.\n\n- `1 <= n1, n2 <= 106`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a dynamic programming to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"a\":1,\"d\":2,\"n\":5}",
+      "expectedStdout": "35"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"a\":2,\"d\":3,\"n\":4}",
+      "expectedStdout": "30"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"a\":0,\"d\":1,\"n\":100}",
+      "expectedStdout": "4950"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"a\":-5,\"d\":2,\"n\":10}",
+      "expectedStdout": "45"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"a\":10,\"d\":0,\"n\":5}",
+      "expectedStdout": "50"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Record {\n  public int count;\n  public int nextIndex;\n  public Record(int count, int nextIndex) {\n    this.count = count;\n    this.nextIndex = nextIndex;\n  }\n};\n\nclass Solution {\n  public int getMaxRepetitions(String s1, int n1, String s2, int n2) {\n    List<Record> records = new ArrayList<>(); // [count(s1 matches s2[i:]), next index of s2[i:]]\n\n    for (int i = 0; i < s2.length(); ++i) {\n      int count = 0;\n      int nextIndex = i;\n      for (int j = 0; j < s1.length(); ++j)\n        if (s2.charAt(nextIndex) == s1.charAt(j))\n          if (++nextIndex == s2.length()) { // Have a match\n            ++count;\n            nextIndex = 0;\n          }\n      records.add(new Record(count, nextIndex));\n    }\n\n    int matches = 0; // S1 matches s2\n    int index = 0;\n\n    while (n1-- > 0) {\n      matches += records.get(index).count;\n      index = records.get(index).nextIndex;\n    }\n\n    return matches / n2; // S1 matches S2\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "struct Record {\n  int count;\n  int nextIndex;\n  Record(int count, int nextIndex) : count(count), nextIndex(nextIndex) {}\n};\n\nclass Solution {\n public:\n  int getMaxRepetitions(string s1, int n1, string s2, int n2) {\n    vector<Record> records;  // [count(s1 matches s2[i:]), next index of s2[i:]]\n\n    for (int i = 0; i < s2.length(); ++i) {\n      int count = 0;\n      int nextIndex = i;\n      for (int j = 0; j < s1.length(); ++j)\n        if (s2[nextIndex] == s1[j])\n          if (++nextIndex == s2.length()) {  // Have a match\n            ++count;\n            nextIndex = 0;\n          }\n      records.emplace_back(count, nextIndex);\n    }\n\n    int matches = 0;  // S1 matches s2\n    int index = 0;\n\n    while (n1--) {\n      matches += records[index].count;\n      index = records[index].nextIndex;\n    }\n\n    return matches / n2;  // S1 matches S2\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

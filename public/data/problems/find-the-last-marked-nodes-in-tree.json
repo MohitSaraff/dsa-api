@@ -1,0 +1,45 @@
+{
+  "id": 0,
+  "slug": "find-the-last-marked-nodes-in-tree",
+  "title": "Find the Last Marked Nodes in Tree",
+  "difficulty": "Hard",
+  "pattern": "trees",
+  "topics": [
+    "Tree",
+    "Depth-First Search"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "We need to calculate the height of tree when rooted at each node."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Find a diameter using two DFS."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "The farthest node from each node must be one of the endpoints of the diameter."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "minimum-time-to-visit-disappearing-nodes",
+    "time-taken-to-mark-all-nodes"
+  ],
+  "hasPythonJudge": false
+}

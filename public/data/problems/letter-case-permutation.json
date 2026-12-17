@@ -1,0 +1,63 @@
+{
+  "id": 0,
+  "slug": "letter-case-permutation",
+  "title": "Letter Case Permutation",
+  "difficulty": "Medium",
+  "pattern": "backtracking",
+  "topics": [
+    "String",
+    "Backtracking",
+    "Bit Manipulation"
+  ],
+  "statementMd": "Given a string `s`, you can transform every letter individually to be lowercase or uppercase to create another string.\n\nReturn *a list of all possible strings we could create*. Return the output in **any order**.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** s = \"a1b2\"\n**Output:** [\"a1b2\",\"a1B2\",\"A1b2\",\"A1B2\"]\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** s = \"3z4\"\n**Output:** [\"3z4\",\"3Z4\"]\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= s.length <= 12`\n\n- `s` consists of lowercase English letters, uppercase English letters, and digits.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a backtracking to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public List<String> letterCasePermutation(String S) {\n    List<String> ans = new ArrayList<>();\n\n    dfs(new StringBuilder(S), 0, ans);\n\n    return ans;\n  }\n\n  private void dfs(StringBuilder sb, int i, List<String> ans) {\n    if (i == sb.length()) {\n      ans.add(sb.toString());\n      return;\n    }\n    if (Character.isDigit(sb.charAt(i))) {\n      dfs(sb, i + 1, ans);\n      return;\n    }\n\n    sb.setCharAt(i, Character.toLowerCase(sb.charAt(i)));\n    dfs(sb, i + 1, ans);\n    sb.setCharAt(i, Character.toUpperCase(sb.charAt(i)));\n    dfs(sb, i + 1, ans);\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  vector<string> letterCasePermutation(string S) {\n    vector<string> ans;\n\n    dfs(S, 0, ans);\n\n    return ans;\n  }\n\n private:\n  void dfs(string& S, int i, vector<string>& ans) {\n    if (i == S.length()) {\n      ans.push_back(S);\n      return;\n    }\n    if (isdigit(S[i])) {\n      dfs(S, i + 1, ans);\n      return;\n    }\n\n    S[i] = tolower(S[i]);\n    dfs(S, i + 1, ans);\n    S[i] = toupper(S[i]);\n    dfs(S, i + 1, ans);\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "subsets",
+    "brace-expansion"
+  ],
+  "hasPythonJudge": false
+}

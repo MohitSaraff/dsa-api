@@ -1,0 +1,46 @@
+{
+  "id": 892,
+  "slug": "minimum-jumps-to-reach-home",
+  "title": "Minimum Jumps to Reach Home",
+  "difficulty": "Medium",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Dynamic Programming",
+    "Breadth-First Search"
+  ],
+  "statementMd": "A certain bug's home is on the x-axis at position `x`. Help them get there from position `0`.\n\nThe bug jumps according to the following rules:\n\n- It can jump exactly `a` positions **forward** (to the right).\n\n- It can jump exactly `b` positions **backward** (to the left).\n\n- It cannot jump backward twice in a row.\n\n- It cannot jump to any `forbidden` positions.\n\nThe bug may jump forward **beyond** its home, but it **cannot jump** to positions numbered with **negative** integers.\n\nGiven an array of integers `forbidden`, where `forbidden[i]` means that the bug cannot jump to the position `forbidden[i]`, and integers `a`, `b`, and `x`, return *the minimum number of jumps needed for the bug to reach its home*. If there is no possible sequence of jumps that lands the bug on position `x`, return `-1.`\n\n \n\n**Example 1:**\n\n```\n\n**Input:** forbidden = [14,4,18,1,15], a = 3, b = 15, x = 9\n**Output:** 3\n**Explanation:** 3 jumps forward (0 -> 3 -> 6 -> 9) will get the bug home.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** forbidden = [8,3,16,6,12,20], a = 15, b = 13, x = 11\n**Output:** -1\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** forbidden = [1,6,2,14,5,17,4], a = 16, b = 9, x = 7\n**Output:** 2\n**Explanation:** One jump forward (0 -> 16) then one jump backward (16 -> 7) will get the bug home.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= forbidden.length <= 1000`\n\n- `1 <= a, b, forbidden[i] <= 2000`\n\n- `0 <= x <= 2000`\n\n- All the elements in `forbidden` are distinct.\n\n- Position `x` is not forbidden.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Think of the line as a graph"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "to handle the no double back jumps condition you can handle it by holding the state of your previous jump"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "reachable-nodes-with-restrictions",
+    "maximum-number-of-jumps-to-reach-the-last-index"
+  ],
+  "hasPythonJudge": false
+}

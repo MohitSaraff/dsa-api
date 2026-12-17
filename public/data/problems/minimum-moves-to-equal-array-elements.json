@@ -1,0 +1,73 @@
+{
+  "id": 0,
+  "slug": "minimum-moves-to-equal-array-elements",
+  "title": "Minimum Moves to Equal Array Elements",
+  "difficulty": "Medium",
+  "pattern": "math-geometry",
+  "topics": [
+    "Array",
+    "Math"
+  ],
+  "statementMd": "Given an integer array `nums` of size `n`, return *the minimum number of moves required to make all array elements equal*.\n\nIn one move, you can increment `n - 1` elements of the array by `1`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** nums = [1,2,3]\n**Output:** 3\n**Explanation:** Only three moves are needed (remember each move increments two elements):\n[1,2,3]  =>  [2,3,3]  =>  [3,4,3]  =>  [4,4,4]\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** nums = [1,1,1]\n**Output:** 0\n\n```\n\n \n\n**Constraints:**\n\n- `n == nums.length`\n\n- `1 <= nums.length <= 105`\n\n- `-109 <= nums[i] <= 109`\n\n- The answer is guaranteed to fit in a **32-bit** integer.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a math geometry to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def minMoves(self, nums: List[int]) -> int:\n    mini = min(nums)\n    return sum(num - mini for num in nums)",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int minMoves(int[] nums) {\n    final int sum = Arrays.stream(nums).sum();\n    final int min = Arrays.stream(nums).min().getAsInt();\n    return sum - min * nums.length;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int minMoves(vector<int>& nums) {\n    const int min = *min_element(begin(nums), end(nums));\n    return accumulate(begin(nums), end(nums), 0,\n                      [&](int a, int b) { return a + (b - min); });\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "minimum-moves-to-equal-array-elements-ii",
+    "maximum-running-time-of-n-computers",
+    "pour-water-between-buckets-to-make-water-levels-equal",
+    "divide-players-into-teams-of-equal-skill",
+    "find-minimum-operations-to-make-all-elements-divisible-by-three"
+  ],
+  "hasPythonJudge": false
+}

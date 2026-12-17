@@ -1,0 +1,119 @@
+{
+  "id": 484,
+  "slug": "value-in-nested-list",
+  "title": "Value in Nested List",
+  "difficulty": "Easy",
+  "pattern": "trees",
+  "topics": [
+    "dataset",
+    "trees"
+  ],
+  "statementMd": "Given a nested list 'tree' representing a tree structure where each element is either an integer or another list, determine if a given target integer value exists within the nested list. Return 1 if the target value is found, and 0 otherwise.",
+  "constraintsMd": "- Elements in the 'tree' are either integers or lists.\n- The 'tree' is a valid nested list structure representing a tree.",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a trees to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, tree: list, target: int) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"tree\":[1,[2,[3]],4],\"target\":2}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"tree\":[1,[2,[3]],4],\"target\":5}",
+      "expectedStdout": "0"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"tree\":[1,[2,[3,[4,[5]]]],6],\"target\":5}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"tree\":[1,[2,[3,[4,[5]]]],6],\"target\":7}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"tree\":[1,2,3],\"target\":2}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"tree\":[1,2,3],\"target\":4}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"tree\":[[1,[2]],[3,[4]]],\"target\":1}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"tree\":[[1,[2]],[3,[4]]],\"target\":6}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"tree\":[0,[0,[0]]],\"target\":0}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"tree\":[10,[20,[30]],40],\"target\":10}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"tree\":[-1,[-2,[-3]],-4],\"target\":-2}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"tree\":[[1,[2,[3]]],[4,[5,[6]]],[7,[8,[9]]]],\"target\":5}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"tree\":[100,[200,[300]],400],\"target\":500}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"tree\":[[1,[2]],[3,[4]],[5,[6]]],\"target\":1}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"tree\":[1,[2,[3,[4,[5,[6,[7,[8,[9]]]]]]]]],\"target\":7}",
+      "expectedStdout": "1"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

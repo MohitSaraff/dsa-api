@@ -1,0 +1,75 @@
+{
+  "id": 0,
+  "slug": "reorganize-string",
+  "title": "Reorganize String",
+  "difficulty": "Medium",
+  "pattern": "heap-priority-queue",
+  "topics": [
+    "Hash Table",
+    "String",
+    "Greedy",
+    "Sorting",
+    "Heap (Priority Queue)",
+    "Counting"
+  ],
+  "statementMd": "Given a string `s`, rearrange the characters of `s` so that any two adjacent characters are not the same.\n\nReturn *any possible rearrangement of* `s` *or return* `\"\"` *if not possible*.\n\n \n\n**Example 1:**\n\n```\n**Input:** s = \"aab\"\n**Output:** \"aba\"\n\n```\n**Example 2:**\n\n```\n**Input:** s = \"aaab\"\n**Output:** \"\"\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= s.length <= 500`\n\n- `s` consists of lowercase English letters.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Alternate placing the most common letters."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a heap priority queue to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def reorganizeString(self, s: str) -> str:\n    count = Counter(s)\n    if max(count.values()) > (len(s) + 1) // 2:\n      return ''\n\n    ans = []\n    maxHeap = [(-freq, c) for c, freq in count.items()]\n    heapq.heapify(maxHeap)\n    prevFreq = 0\n    prevChar = '@'\n\n    while maxHeap:\n      # Get the most freq letter\n      freq, c = heapq.heappop(maxHeap)\n      ans.append(c)\n      # Add the previous letter back so that\n      # Any two adjacent characters are not the same\n      if prevFreq < 0:\n        heapq.heappush(maxHeap, (prevFreq, prevChar))\n      prevFreq = freq + 1\n      prevChar = c\n\n    return ''.join(ans)",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "public class Solution {\n  public String reorganizeString(String s) {\n    Map<Character, Integer> count = new HashMap<>();\n    int maxFreq = 0;\n\n    for (final char c : s.toCharArray()) {\n      count.merge(c, 1, Integer::sum);\n      maxFreq = Math.max(maxFreq, count.get(c));\n    }\n\n    if (maxFreq > (s.length() + 1) / 2)\n      return \"\";\n\n    StringBuilder sb = new StringBuilder();\n    // (freq, c)\n    Queue<Pair<Integer, Character>> maxHeap =\n        new PriorityQueue<>((a, b) -> b.getKey() - a.getKey());\n    int prevFreq = 0;\n    char prevChar = '@';\n\n    for (final char c : count.keySet())\n      maxHeap.offer(new Pair<>(count.get(c), c));\n\n    while (!maxHeap.isEmpty()) {\n      // Get the most freq letter\n      final int freq = maxHeap.peek().getKey();\n      final char c = maxHeap.poll().getValue();\n      sb.append(c);\n      // Add the previous letter back so that\n      // Any two adjacent characters are not the same\n      if (prevFreq > 0)\n        maxHeap.offer(new Pair<>(prevFreq, prevChar));\n      prevFreq = freq - 1;\n      prevChar = c;\n    }\n\n    return sb.toString();\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  string reorganizeString(string s) {\n    unordered_map<char, int> count;\n    int maxFreq = 0;\n\n    for (const char c : s)\n      maxFreq = max(maxFreq, ++count[c]);\n\n    if (maxFreq > (s.length() + 1) / 2)\n      return \"\";\n\n    string ans;\n    priority_queue<pair<int, char>> maxHeap;  // (freq, c)\n    int prevFreq = 0;\n    char prevChar = '@';\n\n    for (const auto& [c, freq] : count)\n      maxHeap.emplace(freq, c);\n\n    while (!maxHeap.empty()) {\n      // Get the most freq letter\n      const auto [freq, c] = maxHeap.top();\n      maxHeap.pop();\n      ans += c;\n      // Add the previous letter back so that\n      // Any two adjacent characters are not the same\n      if (prevFreq > 0)\n        maxHeap.emplace(prevFreq, prevChar);\n      prevFreq = freq - 1;\n      prevChar = c;\n    }\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "rearrange-string-k-distance-apart",
+    "task-scheduler",
+    "longest-happy-string"
+  ],
+  "hasPythonJudge": false
+}

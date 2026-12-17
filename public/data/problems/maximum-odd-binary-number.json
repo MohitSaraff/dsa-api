@@ -1,0 +1,43 @@
+{
+  "id": 0,
+  "slug": "maximum-odd-binary-number",
+  "title": "Maximum Odd Binary Number",
+  "difficulty": "Easy",
+  "pattern": "greedy",
+  "topics": [
+    "Math",
+    "String",
+    "Greedy"
+  ],
+  "statementMd": "You are given a **binary** string `s` that contains at least one `'1'`.\n\nYou have to **rearrange** the bits in such a way that the resulting binary number is the **maximum odd binary number** that can be created from this combination.\n\nReturn *a string representing the maximum odd binary number that can be created from the given combination.*\n\n**Note **that the resulting string **can** have leading zeros.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** s = \"010\"\n**Output:** \"001\"\n**Explanation:** Because there is just one '1', it must be in the last position. So the answer is \"001\".\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** s = \"0101\"\n**Output:** \"1001\"\n**Explanation: **One of the '1's must be in the last position. The maximum number that can be made with the remaining digits is \"100\". So the answer is \"1001\".\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= s.length <= 100`\n\n- `s` consists only of `'0'` and `'1'`.\n\n- `s` contains at least one `'1'`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "The binary representation of an odd number contains `'1'` in the least significant place."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a greedy to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

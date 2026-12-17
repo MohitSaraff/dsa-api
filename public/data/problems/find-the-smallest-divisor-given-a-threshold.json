@@ -1,0 +1,44 @@
+{
+  "id": 0,
+  "slug": "find-the-smallest-divisor-given-a-threshold",
+  "title": "Find the Smallest Divisor Given a Threshold",
+  "difficulty": "Medium",
+  "pattern": "binary-search",
+  "topics": [
+    "Array",
+    "Binary Search"
+  ],
+  "statementMd": "Given an array of integers `nums` and an integer `threshold`, we will choose a positive integer `divisor`, divide all the array by it, and sum the division's result. Find the **smallest** `divisor` such that the result mentioned above is less than or equal to `threshold`.\n\nEach result of the division is rounded to the nearest integer greater than or equal to that element. (For example: `7/3 = 3` and `10/2 = 5`).\n\nThe test cases are generated so that there will be an answer.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** nums = [1,2,5,9], threshold = 6\n**Output:** 5\n**Explanation:** We can get a sum to 17 (1+2+5+9) if the divisor is 1.\nIf the divisor is 4 we can get a sum of 7 (1+1+2+3) and if the divisor is 5 the sum will be 5 (1+1+1+2).\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** nums = [44,22,33,11,1], threshold = 5\n**Output:** 44\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= nums.length <= 5 * 104`\n\n- `1 <= nums[i] <= 106`\n\n- `nums.length <= threshold <= 106`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Examine every possible number for solution. Choose the largest of them."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Use binary search to reduce the time complexity."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "minimized-maximum-of-products-distributed-to-any-store"
+  ],
+  "hasPythonJudge": false
+}

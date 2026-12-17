@@ -1,0 +1,44 @@
+{
+  "id": 0,
+  "slug": "remove-vowels-from-a-string",
+  "title": "Remove Vowels from a String",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "String"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "How to erase vowels in a string?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Loop over the string and check every character, if it is a vowel ignore it otherwise add it to the answer."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "reverse-vowels-of-a-string",
+    "remove-digit-from-number-to-maximize-result"
+  ],
+  "hasPythonJudge": false
+}

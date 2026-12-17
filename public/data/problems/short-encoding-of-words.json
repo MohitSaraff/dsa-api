@@ -1,0 +1,69 @@
+{
+  "id": 0,
+  "slug": "short-encoding-of-words",
+  "title": "Short Encoding of Words",
+  "difficulty": "Medium",
+  "pattern": "tries",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "String",
+    "Trie"
+  ],
+  "statementMd": "A **valid encoding** of an array of `words` is any reference string `s` and array of indices `indices` such that:\n\n- `words.length == indices.length`\n\n- The reference string `s` ends with the `'#'` character.\n\n- For each index `indices[i]`, the **substring** of `s` starting from `indices[i]` and up to (but not including) the next `'#'` character is equal to `words[i]`.\n\nGiven an array of `words`, return *the **length of the shortest reference string** *`s`* possible of any **valid encoding** of *`words`*.*\n\n \n\n**Example 1:**\n\n```\n\n**Input:** words = [\"time\", \"me\", \"bell\"]\n**Output:** 10\n**Explanation:** A valid encoding would be s = `\"time#bell#\" and indices = [0, 2, 5`].\nwords[0] = \"time\", the substring of s starting from indices[0] = 0 to the next '#' is underlined in \"time#bell#\"\nwords[1] = \"me\", the substring of s starting from indices[1] = 2 to the next '#' is underlined in \"time#bell#\"\nwords[2] = \"bell\", the substring of s starting from indices[2] = 5 to the next '#' is underlined in \"time#bell#\"\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** words = [\"t\"]\n**Output:** 2\n**Explanation:** A valid encoding would be s = \"t#\" and indices = [0].\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= words.length <= 2000`\n\n- `1 <= words[i].length <= 7`\n\n- `words[i]` consists of only lowercase letters.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a tries to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass TrieNode:\n  def __init__(self):\n    self.children: Dict[str, TrieNode] = defaultdict(TrieNode)\n    self.depth = 0\n\n\nclass Solution:\n  def minimumLengthEncoding(self, words: List[str]) -> int:\n    root = TrieNode()\n    leaves = []\n\n    def insert(word: str) -> TrieNode:\n      node = root\n      for c in reversed(word):\n        if c not in node.children:\n          node.children[c] = TrieNode()\n        node = node.children[c]\n      node.depth = len(word)\n      return node\n\n    for word in set(words):\n      leaves.append(insert(word))\n\n    return sum(leaf.depth + 1 for leaf in leaves\n               if not len(leaf.children))",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class TrieNode {\n  public TrieNode[] children = new TrieNode[26];\n  public int depth = 0;\n}\n\nclass Solution {\n  public int minimumLengthEncoding(String[] words) {\n    int ans = 0;\n    TrieNode root = new TrieNode();\n    List<TrieNode> heads = new ArrayList<>();\n\n    for (final String word : new HashSet<>(Arrays.asList(words)))\n      heads.add(insert(root, word));\n\n    for (TrieNode head : heads)\n      if (Arrays.stream(head.children).allMatch(child -> child == null))\n        ans += head.depth + 1;\n\n    return ans;\n  }\n\n  private TrieNode insert(TrieNode root, final String word) {\n    TrieNode node = root;\n    for (final char c : new StringBuilder(word).reverse().toString().toCharArray()) {\n      final int i = c - 'a';\n      if (node.children[i] == null)\n        node.children[i] = new TrieNode();\n      node = node.children[i];\n    }\n    node.depth = word.length();\n    return node;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "struct TrieNode {\n  vector<shared_ptr<TrieNode>> children;\n  int depth = 0;\n  TrieNode() : children(26) {}\n};\n\nclass Solution {\n public:\n  int minimumLengthEncoding(vector<string>& words) {\n    int ans = 0;\n    shared_ptr<TrieNode> root = make_shared<TrieNode>();\n    vector<shared_ptr<TrieNode>> heads;\n\n    for (const string& word : unordered_set<string>(begin(words), end(words)))\n      heads.push_back(insert(root, word));\n\n    for (shared_ptr<TrieNode> head : heads)\n      if (all_of(begin(head->children), end(head->children),\n                 [](const auto& child) { return child == nullptr; }))\n        ans += head->depth + 1;\n\n    return ans;\n  }\n\n private:\n  shared_ptr<TrieNode> insert(shared_ptr<TrieNode> root, const string& word) {\n    shared_ptr<TrieNode> node = root;\n    for (const char c : string(rbegin(word), rend(word))) {\n      const int i = c - 'a';\n      if (node->children[i] == nullptr)\n        node->children[i] = make_shared<TrieNode>();\n      node = node->children[i];\n    }\n    node->depth = word.length();\n    return node;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,48 @@
+{
+  "id": 0,
+  "slug": "count-the-number-of-good-subsequences",
+  "title": "Count the Number of Good Subsequences",
+  "difficulty": "Medium",
+  "pattern": "math-geometry",
+  "topics": [
+    "Hash Table",
+    "Math",
+    "String",
+    "Combinatorics",
+    "Counting"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Use the frequency array of characters of the string."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "For 1 ≤ m ≤ s.length, count the number of subsequences of s where each character occurs exactly m times."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "For any n and k, you can calculate (n choose k) mod p in O(log p) using binary exponentiation."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "number-of-music-playlists",
+    "count-ways-to-build-rooms-in-an-ant-colony"
+  ],
+  "hasPythonJudge": false
+}

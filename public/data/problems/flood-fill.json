@@ -1,0 +1,71 @@
+{
+  "id": 0,
+  "slug": "flood-fill",
+  "title": "Flood Fill",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Depth-First Search",
+    "Breadth-First Search",
+    "Matrix"
+  ],
+  "statementMd": "You are given an image represented by an `m x n` grid of integers `image`, where `image[i][j]` represents the pixel value of the image. You are also given three integers `sr`, `sc`, and `color`. Your task is to perform a **flood fill** on the image starting from the pixel `image[sr][sc]`.\n\nTo perform a **flood fill**:\n\n- Begin with the starting pixel and change its color to `color`.\n\n- Perform the same process for each pixel that is **directly adjacent** (pixels that share a side with the original pixel, either horizontally or vertically) and shares the **same color** as the starting pixel.\n\n- Keep **repeating** this process by checking neighboring pixels of the *updated* pixels and modifying their color if it matches the original color of the starting pixel.\n\n- The process **stops** when there are **no more** adjacent pixels of the original color to update.\n\nReturn the **modified** image after performing the flood fill.\n\n \n\n**Example 1:**\n\n**Input:** image = [[1,1,1],[1,1,0],[1,0,1]], sr = 1, sc = 1, color = 2\n\n**Output:** [[2,2,2],[2,2,0],[2,0,1]]\n\n**Explanation:**\n\nFrom the center of the image with position `(sr, sc) = (1, 1)` (i.e., the red pixel), all pixels connected by a path of the same color as the starting pixel (i.e., the blue pixels) are colored with the new color.\n\nNote the bottom corner is **not** colored 2, because it is not horizontally or vertically connected to the starting pixel.\n\n**Example 2:**\n\n**Input:** image = [[0,0,0],[0,0,0]], sr = 0, sc = 0, color = 0\n\n**Output:** [[0,0,0],[0,0,0]]\n\n**Explanation:**\n\nThe starting pixel is already colored with 0, which is the same as the target color. Therefore, no changes are made to the image.\n\n \n\n**Constraints:**\n\n- `m == image.length`\n\n- `n == image[i].length`\n\n- `1 <= m, n <= 50`\n\n- `0 <= image[i][j], color < 216`\n\n- `0 <= sr < m`\n\n- `0 <= sc < n`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Write a recursive function that paints the pixel if it's the correct color, then recurses on neighboring pixels."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def floodFill(self, image: List[List[int]],\n                sr: int, sc: int, newColor: int) -> List[List[int]]:\n    startColor = image[sr][sc]\n    seen = set()\n\n    def dfs(i: int, j: int) -> None:\n      if i < 0 or i == len(image) or j < 0 or j == len(image[0]):\n        return\n      if image[i][j] != startColor or (i, j) in seen:\n        return\n\n      image[i][j] = newColor\n      seen.add((i, j))\n\n      dfs(i + 1, j)\n      dfs(i - 1, j)\n      dfs(i, j + 1)\n      dfs(i, j - 1)\n\n    dfs(sr, sc)\n    return image",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int[][] floodFill(int[][] image, int sr, int sc, int newColor) {\n    boolean[][] seen = new boolean[image.length][image[0].length];\n    dfs(image, sr, sc, seen, image[sr][sc], newColor);\n    return image;\n  }\n\n  private void dfs(int[][] image, int i, int j, boolean[][] seen, int startColor, int newColor) {\n    if (i < 0 || i == image.length || j < 0 || j == image[0].length)\n      return;\n    if (image[i][j] != startColor || seen[i][j])\n      return;\n\n    image[i][j] = newColor;\n    seen[i][j] = true;\n\n    dfs(image, i + 1, j, seen, startColor, newColor);\n    dfs(image, i - 1, j, seen, startColor, newColor);\n    dfs(image, i, j + 1, seen, startColor, newColor);\n    dfs(image, i, j - 1, seen, startColor, newColor);\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  vector<vector<int>> floodFill(vector<vector<int>>& image, int sr, int sc,\n                                int newColor) {\n    dfs(image, sr, sc,\n        vector<vector<bool>>(image.size(), vector<bool>(image[0].size())),\n        image[sr][sc], newColor);\n    return image;\n  }\n\n private:\n  void dfs(vector<vector<int>>& image, int i, int j,\n           vector<vector<bool>>&& seen, int startColor, int newColor) {\n    if (i < 0 || i == image.size() || j < 0 || j == image[0].size())\n      return;\n    if (image[i][j] != startColor || seen[i][j])\n      return;\n\n    image[i][j] = newColor;\n    seen[i][j] = true;\n\n    dfs(image, i + 1, j, move(seen), startColor, newColor);\n    dfs(image, i - 1, j, move(seen), startColor, newColor);\n    dfs(image, i, j + 1, move(seen), startColor, newColor);\n    dfs(image, i, j - 1, move(seen), startColor, newColor);\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "island-perimeter"
+  ],
+  "hasPythonJudge": false
+}

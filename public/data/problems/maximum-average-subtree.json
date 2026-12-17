@@ -1,0 +1,46 @@
+{
+  "id": 0,
+  "slug": "maximum-average-subtree",
+  "title": "Maximum Average Subtree",
+  "difficulty": "Medium",
+  "pattern": "trees",
+  "topics": [
+    "Tree",
+    "Depth-First Search",
+    "Binary Tree"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Can you find the sum of values and the number of nodes for every sub-tree ?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Can you find the sum of values and the number of nodes for a sub-tree given the sum of values and the number of nodes of it's left and right sub-trees ?"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Use depth first search to recursively find the solution for the children of a node then use their solutions to compute the current node's solution."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "count-nodes-equal-to-sum-of-descendants",
+    "count-nodes-equal-to-average-of-subtree"
+  ],
+  "hasPythonJudge": false
+}

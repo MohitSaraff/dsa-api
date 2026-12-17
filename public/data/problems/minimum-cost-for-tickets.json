@@ -1,0 +1,97 @@
+{
+  "id": 783,
+  "slug": "minimum-cost-for-tickets",
+  "title": "Minimum Cost For Tickets",
+  "difficulty": "Medium",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Dynamic Programming"
+  ],
+  "statementMd": "You have planned some train traveling one year in advance. The days of the year in which you will travel are given as an integer array `days`. Each day is an integer from `1` to `365`.\n\nTrain tickets are sold in **three different ways**:\n\n- a **1-day** pass is sold for `costs[0]` dollars,\n\n- a **7-day** pass is sold for `costs[1]` dollars, and\n\n- a **30-day** pass is sold for `costs[2]` dollars.\n\nThe passes allow that many days of consecutive travel.\n\n- For example, if we get a **7-day** pass on day `2`, then we can travel for `7` days: `2`, `3`, `4`, `5`, `6`, `7`, and `8`.\n\nReturn *the minimum number of dollars you need to travel every day in the given list of days*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** days = [1,4,6,7,8,20], costs = [2,7,15]\n**Output:** 11\n**Explanation:** For example, here is one way to buy passes that lets you travel your travel plan:\nOn day 1, you bought a 1-day pass for costs[0] = $2, which covered day 1.\nOn day 3, you bought a 7-day pass for costs[1] = $7, which covered days 3, 4, ..., 9.\nOn day 20, you bought a 1-day pass for costs[0] = $2, which covered day 20.\nIn total, you spent $11 and covered all the days of your travel.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** days = [1,2,3,4,5,6,7,8,9,10,30,31], costs = [2,7,15]\n**Output:** 17\n**Explanation:** For example, here is one way to buy passes that lets you travel your travel plan:\nOn day 1, you bought a 30-day pass for costs[2] = $15 which covered days 1, 2, ..., 30.\nOn day 31, you bought a 1-day pass for costs[0] = $2 which covered day 31.\nIn total, you spent $17 and covered all the days of your travel.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= days.length <= 365`\n\n- `1 <= days[i] <= 365`\n\n- `days` is in strictly increasing order.\n\n- `costs.length == 3`\n\n- `1 <= costs[i] <= 1000`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a dynamic programming to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n  def mincostTickets(self, days: List[int], costs: List[int]) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"nums\":[1,0,-1,0,-2,2],\"target\":0}",
+      "expectedStdout": "[[-2, -1, 1, 2], [-2, 0, 0, 2], [-1, 0, 0, 1]]"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"nums\":[1,1,1,1,1],\"target\":3}",
+      "expectedStdout": "[[1, 1, 1, 0]]"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"nums\":[-1,0,1,2,3],\"target\":0}",
+      "expectedStdout": "[[-1, 0, 1, 0], [-1, 0, 0, 1], [0, 0, 0, 0]]"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"nums\":[1,2,3,4,5],\"target\":10}",
+      "expectedStdout": "[[1, 2, 3, 4]]"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"nums\":[-5,-3,-1,0,3],\"target\":0}",
+      "expectedStdout": "[[-5, -3, 0, 3], [-5, -1, 0, 4], [-3, -1, 0, 5]]"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def mincostTickets(self, days: List[int], costs: List[int]) -> int:\n    ans = 0\n    last7 = deque()\n    last30 = deque()\n\n    for day in days:\n      while last7 and last7[0][0] + 7 <= day:\n        last7.popleft()\n      while last30 and last30[0][0] + 30 <= day:\n        last30.popleft()\n      last7.append([day, ans + costs[1]])\n      last30.append([day, ans + costs[2]])\n      ans = min(ans + costs[0], last7[0][1], last30[0][1])\n\n    return ans",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int mincostTickets(int[] days, int[] costs) {\n    int ans = 0;\n    Queue<int[]> last7 = new ArrayDeque<>(); // [day, cost]\n    Queue<int[]> last30 = new ArrayDeque<>();\n\n    for (int day : days) {\n      while (!last7.isEmpty() && last7.peek()[0] + 7 <= day)\n        last7.poll();\n      while (!last30.isEmpty() && last30.peek()[0] + 30 <= day)\n        last30.poll();\n      last7.offer(new int[] {day, ans + costs[1]});\n      last30.offer(new int[] {day, ans + costs[2]});\n      ans = Math.min(ans + costs[0], Math.min(last7.peek()[1], last30.peek()[1]));\n    }\n\n    return ans;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int mincostTickets(vector<int>& days, vector<int>& costs) {\n    int ans = 0;\n    queue<pair<int, int>> last7;\n    queue<pair<int, int>> last30;\n\n    for (int day : days) {\n      while (!last7.empty() && last7.front().first + 7 <= day)\n        last7.pop();\n      while (!last30.empty() && last30.front().first + 30 <= day)\n        last30.pop();\n      last7.emplace(day, ans + costs[1]);\n      last30.emplace(day, ans + costs[2]);\n      ans = min({ans + costs[0], last7.front().second, last30.front().second});\n    }\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "coin-change",
+    "most-expensive-item-that-can-not-be-bought"
+  ],
+  "hasPythonJudge": false
+}

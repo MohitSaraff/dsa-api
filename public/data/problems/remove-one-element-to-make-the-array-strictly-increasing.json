@@ -1,0 +1,44 @@
+{
+  "id": 0,
+  "slug": "remove-one-element-to-make-the-array-strictly-increasing",
+  "title": "Remove One Element to Make the Array Strictly Increasing",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array"
+  ],
+  "statementMd": "Given a **0-indexed** integer array `nums`, return `true` *if it can be made **strictly increasing** after removing **exactly one** element, or *`false`* otherwise. If the array is already strictly increasing, return *`true`.\n\nThe array `nums` is **strictly increasing** if `nums[i - 1] < nums[i]` for each index `(1 <= i < nums.length).`\n\n \n\n**Example 1:**\n\n```\n\n**Input:** nums = [1,2,10,5,7]\n**Output:** true\n**Explanation:** By removing 10 at index 2 from nums, it becomes [1,2,5,7].\n[1,2,5,7] is strictly increasing, so return true.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** nums = [2,3,1,2]\n**Output:** false\n**Explanation:**\n[3,1,2] is the result of removing the element at index 0.\n[2,1,2] is the result of removing the element at index 1.\n[2,3,2] is the result of removing the element at index 2.\n[2,3,1] is the result of removing the element at index 3.\nNo resulting array is strictly increasing, so return false.\n```\n\n**Example 3:**\n\n```\n\n**Input:** nums = [1,1,1]\n**Output:** false\n**Explanation:** The result of removing any element is [1,1].\n[1,1] is not strictly increasing, so return false.\n\n```\n\n \n\n**Constraints:**\n\n- `2 <= nums.length <= 1000`\n\n- `1 <= nums[i] <= 1000`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "For each index i in nums remove this index."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "If the array becomes sorted return true, otherwise revert to the original array and try different index."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "steps-to-make-array-non-decreasing",
+    "find-the-maximum-factor-score-of-array"
+  ],
+  "hasPythonJudge": false
+}

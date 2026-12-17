@@ -1,0 +1,78 @@
+{
+  "id": 0,
+  "slug": "majority-element",
+  "title": "Majority Element",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "Divide and Conquer",
+    "Sorting",
+    "Counting"
+  ],
+  "statementMd": "Given an array `nums` of size `n`, return *the majority element*.\n\nThe majority element is the element that appears more than `&lfloor;n / 2&rfloor;` times. You may assume that the majority element always exists in the array.\n\n \n\n**Example 1:**\n\n```\n**Input:** nums = [3,2,3]\n**Output:** 3\n\n```\n**Example 2:**\n\n```\n**Input:** nums = [2,2,1,1,1,2,2]\n**Output:** 2\n\n```\n\n \n\n**Constraints:**\n\n- `n == nums.length`\n\n- `1 <= n <= 5 * 104`\n\n- `-109 <= nums[i] <= 109`\n\n \n\n**Follow-up:** Could you solve the problem in linear time and in `O(1)` space?",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def majorityElement(self, nums: List[int]) -> int:\n    ans = None\n    count = 0\n\n    for num in nums:\n      if count == 0:\n        ans = num\n      count += (1 if num == ans else -1)\n\n    return ans",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int majorityElement(int[] nums) {\n    Integer ans = null;\n    int count = 0;\n\n    for (final int num : nums) {\n      if (count == 0)\n        ans = num;\n      count += num == ans ? 1 : -1;\n    }\n\n    return ans;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int majorityElement(vector<int>& nums) {\n    int ans;\n    int count = 0;\n\n    for (const int num : nums) {\n      if (count == 0)\n        ans = num;\n      count += num == ans ? 1 : -1;\n    }\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "majority-element-ii",
+    "check-if-a-number-is-majority-element-in-a-sorted-array",
+    "most-frequent-even-element",
+    "minimum-index-of-a-valid-split",
+    "minimum-operations-to-exceed-threshold-value-i",
+    "find-the-most-common-response",
+    "find-valid-pair-of-adjacent-digits-in-string"
+  ],
+  "hasPythonJudge": false
+}

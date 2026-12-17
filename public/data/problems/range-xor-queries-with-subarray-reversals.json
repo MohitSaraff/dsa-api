@@ -1,0 +1,43 @@
+{
+  "id": 0,
+  "slug": "range-xor-queries-with-subarray-reversals",
+  "title": "Range XOR Queries with Subarray Reversals",
+  "difficulty": "Hard",
+  "pattern": "trees",
+  "topics": [
+    "Array",
+    "Tree",
+    "Binary Tree"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Augment each AVL tree node with fields for subtree XOR, size, and a lazy reversal flag to efficiently update and query segments."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Use split and merge operations on the AVL tree to isolate subarrays for point updates, range XOR queries, and reversals in `O(log n)` time."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

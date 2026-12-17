@@ -1,0 +1,43 @@
+{
+  "id": 0,
+  "slug": "maximum-number-that-makes-result-of-bitwise-and-zero",
+  "title": "Maximum Number That Makes Result of Bitwise AND Zero",
+  "difficulty": "Medium",
+  "pattern": "greedy",
+  "topics": [
+    "String",
+    "Greedy",
+    "Sorting"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Examine the set bits of `n`."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "When performing bitwise AND operations sequentially down from `n`, the last set bit to turn to 0 identifies the highest set bit."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "If the index of the highest set bit is `x`, the answer is `2x - 1`."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

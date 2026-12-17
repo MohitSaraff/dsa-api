@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-16T19:28:21.373Z",
+  "totalProblems": 3907,
+  "totalVerifiedPythonJudges": 27,
+  "totalRoadmaps": 2,
+  "totalPatternDrills": 27,
+  "totalParsonsDrills": 1,
+  "files": {
+    "index": "/data/index.json",
+    "roadmaps": "/data/roadmaps.json",
+    "patternSprint": "/data/drills/pattern-sprint.json",
+    "parsons": "/data/drills/parsons.json"
+  }
+}

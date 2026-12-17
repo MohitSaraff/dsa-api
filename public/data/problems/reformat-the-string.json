@@ -1,0 +1,41 @@
+{
+  "id": 0,
+  "slug": "reformat-the-string",
+  "title": "Reformat The String",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "String"
+  ],
+  "statementMd": "You are given an alphanumeric string `s`. (**Alphanumeric string** is a string consisting of lowercase English letters and digits).\n\nYou have to find a permutation of the string where no letter is followed by another letter and no digit is followed by another digit. That is, no two adjacent characters have the same type.\n\nReturn *the reformatted string* or return **an empty string** if it is impossible to reformat the string.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** s = \"a0b1c2\"\n**Output:** \"0a1b2c\"\n**Explanation:** No two adjacent characters have the same type in \"0a1b2c\". \"a0b1c2\", \"0a1b2c\", \"0c2a1b\" are also valid permutations.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** s = \"leetcode\"\n**Output:** \"\"\n**Explanation:** \"leetcode\" has only characters so we cannot separate them by digits.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** s = \"1229857369\"\n**Output:** \"\"\n**Explanation:** \"1229857369\" has only digits so we cannot separate them by characters.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= s.length <= 500`\n\n- `s` consists of only lowercase English letters and/or digits.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Count the number of letters and digits in the string. if cntLetters - cntDigits has any of the values [-1, 0, 1] we have an answer, otherwise we don't have any answer."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Build the string anyway as you wish. Keep in mind that you need to start with the type that have more characters if cntLetters ≠ cntDigits."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

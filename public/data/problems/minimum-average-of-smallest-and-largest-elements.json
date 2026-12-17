@@ -1,0 +1,45 @@
+{
+  "id": 0,
+  "slug": "minimum-average-of-smallest-and-largest-elements",
+  "title": "Minimum Average of Smallest and Largest Elements",
+  "difficulty": "Easy",
+  "pattern": "two-pointers",
+  "topics": [
+    "Array",
+    "Two Pointers",
+    "Sorting"
+  ],
+  "statementMd": "You have an array of floating point numbers `averages` which is initially empty. You are given an array `nums` of `n` integers where `n` is even.\n\nYou repeat the following procedure `n / 2` times:\n\n- Remove the **smallest** element, `minElement`, and the **largest** element `maxElement`, from `nums`.\n\n- Add `(minElement + maxElement) / 2` to `averages`.\n\nReturn the **minimum** element in `averages`.\n\n \n\n**Example 1:**\n\n**Input:** nums = [7,8,3,4,15,13,4,1]\n\n**Output:** 5.5\n\n**Explanation:**\n\n\t\t\tstep\n\t\t\tnums\n\t\t\taverages\n\n\t\t\t0\n\t\t\t[7,8,3,4,15,13,4,1]\n\t\t\t[]\n\n\t\t\t1\n\t\t\t[7,8,3,4,13,4]\n\t\t\t[8]\n\n\t\t\t2\n\t\t\t[7,8,4,4]\n\t\t\t[8,8]\n\n\t\t\t3\n\t\t\t[7,4]\n\t\t\t[8,8,6]\n\n\t\t\t4\n\t\t\t[]\n\t\t\t[8,8,6,5.5]\n\nThe smallest element of averages, 5.5, is returned.\n\n**Example 2:**\n\n**Input:** nums = [1,9,8,3,10,5]\n\n**Output:** 5.5\n\n**Explanation:**\n\n\t\t\tstep\n\t\t\tnums\n\t\t\taverages\n\n\t\t\t0\n\t\t\t[1,9,8,3,10,5]\n\t\t\t[]\n\n\t\t\t1\n\t\t\t[9,8,3,5]\n\t\t\t[5.5]\n\n\t\t\t2\n\t\t\t[8,5]\n\t\t\t[5.5,6]\n\n\t\t\t3\n\t\t\t[]\n\t\t\t[5.5,6,6.5]\n\n**Example 3:**\n\n**Input:** nums = [1,2,3,7,8,9]\n\n**Output:** 5.0\n\n**Explanation:**\n\n\t\t\tstep\n\t\t\tnums\n\t\t\taverages\n\n\t\t\t0\n\t\t\t[1,2,3,7,8,9]\n\t\t\t[]\n\n\t\t\t1\n\t\t\t[2,3,7,8]\n\t\t\t[5]\n\n\t\t\t2\n\t\t\t[3,7]\n\t\t\t[5,5]\n\n\t\t\t3\n\t\t\t[]\n\t\t\t[5,5,5]\n\n \n\n**Constraints:**\n\n- `2 <= n == nums.length <= 50`\n\n- `n` is even.\n\n- `1 <= nums[i] <= 50`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "If `nums` is sorted, then the elements of `averages` are `(nums[i] + nums[n - i - 1]) / 2`  for all `i < n / 2`."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a two pointers to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "number-of-distinct-averages"
+  ],
+  "hasPythonJudge": false
+}

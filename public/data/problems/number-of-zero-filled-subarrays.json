@@ -1,0 +1,47 @@
+{
+  "id": 0,
+  "slug": "number-of-zero-filled-subarrays",
+  "title": "Number of Zero-Filled Subarrays",
+  "difficulty": "Medium",
+  "pattern": "math-geometry",
+  "topics": [
+    "Array",
+    "Math"
+  ],
+  "statementMd": "Given an integer array `nums`, return *the number of **subarrays** filled with *`0`.\n\nA **subarray** is a contiguous non-empty sequence of elements within an array.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** nums = [1,3,0,0,2,0,0,4]\n**Output:** 6\n**Explanation:**\nThere are 4 occurrences of [0] as a subarray.\nThere are 2 occurrences of [0,0] as a subarray.\nThere is no occurrence of a subarray with a size more than 2 filled with 0. Therefore, we return 6.\n```\n\n**Example 2:**\n\n```\n\n**Input:** nums = [0,0,0,2,0,0]\n**Output:** 9\n**Explanation:\n**There are 5 occurrences of [0] as a subarray.\nThere are 3 occurrences of [0,0] as a subarray.\nThere is 1 occurrence of [0,0,0] as a subarray.\nThere is no occurrence of a subarray with a size more than 3 filled with 0. Therefore, we return 9.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** nums = [2,10,2019]\n**Output:** 0\n**Explanation:** There is no subarray filled with 0. Therefore, we return 0.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= nums.length <= 105`\n\n- `-109 <= nums[i] <= 109`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "For each zero, you can calculate the number of zero-filled subarrays that end on that index, which is the number of consecutive zeros behind the current element + 1."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Maintain the number of consecutive zeros behind the current element, count the number of zero-filled subarrays that end on each index, sum it up to get the answer."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "arithmetic-slices",
+    "number-of-smooth-descent-periods-of-a-stock",
+    "length-of-the-longest-alphabetical-continuous-substring",
+    "find-consecutive-integers-from-a-data-stream"
+  ],
+  "hasPythonJudge": false
+}

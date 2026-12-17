@@ -1,0 +1,94 @@
+{
+  "id": 786,
+  "slug": "best-sightseeing-pair",
+  "title": "Best Sightseeing Pair",
+  "difficulty": "Medium",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Dynamic Programming"
+  ],
+  "statementMd": "You are given an integer array `values` where values[i] represents the value of the `ith` sightseeing spot. Two sightseeing spots `i` and `j` have a **distance** `j - i` between them.\n\nThe score of a pair (`i < j`) of sightseeing spots is `values[i] + values[j] + i - j`: the sum of the values of the sightseeing spots, minus the distance between them.\n\nReturn *the maximum score of a pair of sightseeing spots*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** values = [8,1,5,2,6]\n**Output:** 11\n**Explanation:** i = 0, j = 2, values[i] + values[j] + i - j = 8 + 5 + 0 - 2 = 11\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** values = [1,2]\n**Output:** 2\n\n```\n\n \n\n**Constraints:**\n\n- `2 <= values.length <= 5 * 104`\n\n- `1 <= values[i] <= 1000`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Can you tell the best sightseeing spot in one pass (ie. as you iterate over the input?)  What should we store or keep track of as we iterate to do this?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a dynamic programming to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n  def maxScoreSightseeingPair(self, A: List[int]) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"nums\":[1,2,3,4,5],\"target\":7}",
+      "expectedStdout": "[[2,5],[3,4]]"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"nums\":[10,20,30,40,50],\"target\":60}",
+      "expectedStdout": "[[10,50],[20,40]]"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"nums\":[-1,0,1],\"target\":0}",
+      "expectedStdout": "[[-1,1]]"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"nums\":[1,1,1,1,1],\"target\":2}",
+      "expectedStdout": "[[1,1]]"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"nums\":[-10,-5,0,5,10],\"target\":0}",
+      "expectedStdout": "[[-10,10],[-5,5]]"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def maxScoreSightseeingPair(self, A: List[int]) -> int:\n    ans = 0\n    bestPrev = 0\n\n    for a in A:\n      ans = max(ans, a + bestPrev)\n      bestPrev = max(bestPrev, a) - 1\n\n    return ans",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int maxScoreSightseeingPair(int[] A) {\n    int ans = 0;\n    int bestPrev = 0;\n\n    for (int a : A) {\n      ans = Math.max(ans, a + bestPrev);\n      bestPrev = Math.max(bestPrev, a) - 1;\n    }\n\n    return ans;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int maxScoreSightseeingPair(vector<int>& A) {\n    int ans = 0;\n    int bestPrev = 0;\n\n    for (int a : A) {\n      ans = max(ans, a + bestPrev);\n      bestPrev = max(bestPrev, a) - 1;\n    }\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

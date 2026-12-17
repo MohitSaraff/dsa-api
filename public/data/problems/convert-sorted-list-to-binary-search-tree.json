@@ -1,0 +1,73 @@
+{
+  "id": 0,
+  "slug": "convert-sorted-list-to-binary-search-tree",
+  "title": "Convert Sorted List to Binary Search Tree",
+  "difficulty": "Medium",
+  "pattern": "binary-search",
+  "topics": [
+    "Linked List",
+    "Divide and Conquer",
+    "Tree",
+    "Binary Search Tree",
+    "Binary Tree"
+  ],
+  "statementMd": "Given the `head` of a singly linked list where elements are sorted in **ascending order**, convert *it to a ****height-balanced*** *binary search tree*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** head = [-10,-3,0,5,9]\n**Output:** [0,-3,9,-10,null,5]\n**Explanation:** One possible answer is [0,-3,9,-10,null,5], which represents the shown height balanced BST.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** head = []\n**Output:** []\n\n```\n\n \n\n**Constraints:**\n\n- The number of nodes in `head` is in the range `[0, 2 * 104]`.\n\n- `-105 <= Node.val <= 105`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a binary search to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def sortedListToBST(self, head: ListNode) -> TreeNode:\n    def findMid(head: ListNode) -> ListNode:\n      prev = None\n      slow = head\n      fast = head\n\n      while fast and fast.next:\n        prev = slow\n        slow = slow.next\n        fast = fast.next.next\n      prev.next = None\n\n      return slow\n\n    if not head:\n      return None\n    if not head.next:\n      return TreeNode(head.val)\n\n    mid = findMid(head)\n    root = TreeNode(mid.val)\n    root.left = self.sortedListToBST(head)\n    root.right = self.sortedListToBST(mid.next)\n\n    return root",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public TreeNode sortedListToBST(ListNode head) {\n    if (head == null)\n      return null;\n    if (head.next == null)\n      return new TreeNode(head.val);\n\n    ListNode mid = findMid(head);\n    TreeNode root = new TreeNode(mid.val);\n    root.left = sortedListToBST(head);\n    root.right = sortedListToBST(mid.next);\n\n    return root;\n  }\n\n  private ListNode findMid(ListNode head) {\n    ListNode prev = null;\n    ListNode slow = head;\n    ListNode fast = head;\n\n    while (fast != null && fast.next != null) {\n      prev = slow;\n      slow = slow.next;\n      fast = fast.next.next;\n    }\n    prev.next = null;\n\n    return slow;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  TreeNode* sortedListToBST(ListNode* head) {\n    if (head == nullptr)\n      return nullptr;\n    if (!head->next)\n      return new TreeNode(head->val);\n\n    ListNode* mid = findMid(head);\n    TreeNode* root = new TreeNode(mid->val);\n    root->left = sortedListToBST(head);\n    root->right = sortedListToBST(mid->next);\n\n    return root;\n  }\n\n private:\n  ListNode* findMid(ListNode* head) {\n    ListNode* prev = nullptr;\n    ListNode* slow = head;\n    ListNode* fast = head;\n\n    while (fast && fast->next) {\n      prev = slow;\n      slow = slow->next;\n      fast = fast->next->next;\n    }\n    prev->next = nullptr;\n\n    return slow;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "convert-sorted-array-to-binary-search-tree",
+    "create-binary-tree-from-descriptions"
+  ],
+  "hasPythonJudge": false
+}

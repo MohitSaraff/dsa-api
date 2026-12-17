@@ -1,0 +1,46 @@
+{
+  "id": 0,
+  "slug": "using-a-robot-to-print-the-lexicographically-smallest-string",
+  "title": "Using a Robot to Print the Lexicographically Smallest String",
+  "difficulty": "Medium",
+  "pattern": "stack",
+  "topics": [
+    "Hash Table",
+    "String",
+    "Stack",
+    "Greedy"
+  ],
+  "statementMd": "You are given a string `s` and a robot that currently holds an empty string `t`. Apply one of the following operations until `s` and `t` **are both empty**:\n\n- Remove the **first** character of a string `s` and give it to the robot. The robot will append this character to the string `t`.\n\n- Remove the **last** character of a string `t` and give it to the robot. The robot will write this character on paper.\n\nReturn *the lexicographically smallest string that can be written on the paper.*\n\n \n\n**Example 1:**\n\n```\n\n**Input:** s = \"zza\"\n**Output:** \"azz\"\n**Explanation:** Let p denote the written string.\nInitially p=\"\", s=\"zza\", t=\"\".\nPerform first operation three times p=\"\", s=\"\", t=\"zza\".\nPerform second operation three times p=\"azz\", s=\"\", t=\"\".\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** s = \"bac\"\n**Output:** \"abc\"\n**Explanation:** Let p denote the written string.\nPerform first operation twice p=\"\", s=\"c\", t=\"ba\".\nPerform second operation twice p=\"ab\", s=\"c\", t=\"\".\nPerform first operation p=\"ab\", s=\"\", t=\"c\".\nPerform second operation p=\"abc\", s=\"\", t=\"\".\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** s = \"bdda\"\n**Output:** \"addb\"\n**Explanation:** Let p denote the written string.\nInitially p=\"\", s=\"bdda\", t=\"\".\nPerform first operation four times p=\"\", s=\"\", t=\"bdda\".\nPerform second operation four times p=\"addb\", s=\"\", t=\"\".\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= s.length <= 105`\n\n- `s` consists of only English lowercase letters.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "If there are some character “a” ’ s in the string, they can be written on paper before anything else."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Every character in the string before the last “a” should be written in reversed order."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "After the robot writes every “a” on paper, the same holds for other characters “b”, ”c”, …etc."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "find-permutation"
+  ],
+  "hasPythonJudge": false
+}

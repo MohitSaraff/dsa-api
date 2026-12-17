@@ -1,0 +1,72 @@
+{
+  "id": 0,
+  "slug": "palindrome-permutation-ii",
+  "title": "Palindrome Permutation II",
+  "difficulty": "Medium",
+  "pattern": "backtracking",
+  "topics": [
+    "Hash Table",
+    "String",
+    "Backtracking"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "If a palindromic permutation exists, we just need to generate the first half of the string."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "To generate all distinct permutations of a (half of) string, use a similar approach from: Permutations II or Next Permutation."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def generatePalindromes(self, s: str) -> List[str]:\n    # Get character occurrence\n    count = Counter(s)\n\n    # Count odd one\n    odd = sum(value & 1 for value in count.values())\n\n    # can't form any palindrome\n    if odd > 1:\n      return []\n\n    ans = []\n    candidates = []\n    mid = ''\n\n    # Get mid and candidates characters\n    for key, value in count.items():\n      if value & 1:\n        mid += key\n      for _ in range(value // 2):\n        candidates.append(key)\n\n    # Generate all unique palindromes from candidates\n    def dfs(used: List[bool], path: List[chr]) -> None:\n      if len(path) == len(candidates):\n        ans.append(''.join(path) + mid + ''.join(path[::-1]))\n        return\n\n      for i, candidate in enumerate(candidates):\n        if used[i]:\n          continue\n        if i > 0 and candidate == candidates[i - 1] and not used[i - 1]:\n          continue\n        used[i] = True\n        path.append(candidate)\n        dfs(used, path)\n        path.pop()\n        used[i] = False\n\n    # Backtracking to generate our ans (strings)\n    dfs([False] * len(candidates), [])\n    return ans",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public List<String> generatePalindromes(String s) {\n    int odd = 0;\n    Map<Character, Integer> count = new HashMap<>();\n\n    // Get character occurrence\n    for (final char c : s.toCharArray())\n      count.put(c, count.getOrDefault(c, 0) + 1);\n\n    // Count odd one\n    for (Map.Entry<Character, Integer> entry : count.entrySet())\n      if (entry.getValue() % 2 == 1)\n        ++odd;\n\n    // can't form any palindrome\n    if (odd > 1)\n      return new ArrayList<>();\n\n    List<String> ans = new ArrayList<>();\n    List<Character> candidates = new ArrayList<>();\n    StringBuilder mid = new StringBuilder();\n\n    // Get mid and candidates characters\n    for (Map.Entry<Character, Integer> entry : count.entrySet()) {\n      final char key = entry.getKey();\n      final int value = entry.getValue();\n      if (value % 2 == 1)\n        mid.append(key);\n      for (int i = 0; i < value / 2; ++i)\n        candidates.add(key);\n    }\n\n    // Backtracking to generate our ans (strings)\n    dfs(candidates, mid, new boolean[candidates.size()], new StringBuilder(), ans);\n    return ans;\n  }\n\n  // Generate all unique palindromes from candidates\n  private void dfs(List<Character> candidates, StringBuilder mid, boolean[] used, StringBuilder sb,\n                   List<String> ans) {\n    if (sb.length() == candidates.size()) {\n      ans.add(sb.toString() + mid + sb.reverse().toString());\n      sb.reverse();\n      return;\n    }\n\n    for (int i = 0; i < candidates.size(); ++i) {\n      if (used[i])\n        continue;\n      if (i > 0 && candidates.get(i) == candidates.get(i - 1) && !used[i - 1])\n        continue;\n      used[i] = true;\n      sb.append(candidates.get(i));\n      dfs(candidates, mid, used, sb, ans);\n      sb.deleteCharAt(sb.length() - 1);\n      used[i] = false;\n    }\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  vector<string> generatePalindromes(string s) {\n    int odd = 0;\n    unordered_map<char, int> count;\n\n    // Get character occurrence\n    for (const char c : s)\n      ++count[c];\n\n    // Count odd one\n    for (const auto& [_, value] : count)\n      if (value & 1)\n        ++odd;\n\n    // can't form any palindrome\n    if (odd > 1)\n      return {};\n\n    vector<string> ans;\n    vector<char> candidates;\n    string mid;\n\n    // Get mid and candidates characters\n    for (const auto& [key, value] : count) {\n      if (value & 1)\n        mid += key;\n      for (int i = 0; i < value / 2; ++i)\n        candidates.push_back(key);\n    }\n\n    // Backtracking to generate our ans (strings)\n    dfs(candidates, mid, vector<bool>(candidates.size()), \"\", ans);\n    return ans;\n  }\n\n private:\n  // Generate all unique palindromes from candidates\n  void dfs(const vector<char>& candidates, const string& mid,\n           vector<bool>&& used, string&& path, vector<string>& ans) {\n    if (path.length() == candidates.size()) {\n      string secondHalf = path;\n      reverse(begin(secondHalf), end(secondHalf));\n      ans.push_back(path + mid + secondHalf);\n      return;\n    }\n\n    for (int i = 0; i < candidates.size(); ++i) {\n      if (used[i])\n        continue;\n      if (i > 0 && candidates[i] == candidates[i - 1] && !used[i - 1])\n        continue;\n      used[i] = true;\n      path.push_back(candidates[i]);\n      dfs(candidates, mid, move(used), move(path), ans);\n      path.pop_back();\n      used[i] = false;\n    }\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "next-permutation",
+    "permutations-ii",
+    "palindrome-permutation"
+  ],
+  "hasPythonJudge": false
+}

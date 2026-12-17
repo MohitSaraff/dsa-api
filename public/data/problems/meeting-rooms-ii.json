@@ -1,0 +1,80 @@
+{
+  "id": 0,
+  "slug": "meeting-rooms-ii",
+  "title": "Meeting Rooms II",
+  "difficulty": "Medium",
+  "pattern": "two-pointers",
+  "topics": [
+    "Array",
+    "Two Pointers",
+    "Greedy",
+    "Sorting",
+    "Heap (Priority Queue)",
+    "Prefix Sum"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Think about how we would approach this problem in a very simplistic way. We will allocate rooms to meetings that occur earlier in the day v/s the ones that occur later on, right?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "If you've figured out that we have to **sort** the meetings by their start time, the next thing to think about is how do we do the allocation?\nThere are two scenarios possible here for any meeting. Either there is no meeting room available and a new one has to be allocated, or a meeting room has freed up and this meeting can take place there."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "An important thing to note is that we don't really care **which** room gets freed up while allocating a room for the current meeting. As long as a room is free, our job is done.\n\nWe already know the rooms we have allocated till now and we also know when are they due to get free because of the end times of the meetings going on in those rooms. We can simply check the room which is due to get vacated the earliest amongst all the allocated rooms."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def minMeetingRooms(self, intervals: List[List[int]]) -> int:\n    minHeap = []  # Store end times of each room\n\n    for start, end in sorted(intervals):\n      if minHeap and start >= minHeap[0]:\n        heapq.heappop(minHeap)\n      heapq.heappush(minHeap, end)\n\n    return len(minHeap)",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int minMeetingRooms(int[][] intervals) {\n    // Store end times of each room\n    Queue<Integer> minHeap = new PriorityQueue<>((a, b) -> a - b);\n\n    Arrays.sort(intervals, (a, b) -> (a[0] - b[0]));\n\n    for (int[] interval : intervals) {\n      if (!minHeap.isEmpty() && interval[0] >= minHeap.peek())\n        minHeap.poll(); // No overlap, we can reuse the same room\n      minHeap.offer(interval[1]);\n    }\n\n    return minHeap.size();\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int minMeetingRooms(vector<vector<int>>& intervals) {\n    // Store end times of each room\n    priority_queue<int, vector<int>, greater<>> minHeap;\n\n    sort(begin(intervals), end(intervals));\n\n    for (const vector<int>& interval : intervals) {\n      if (!minHeap.empty() && interval[0] >= minHeap.top())\n        minHeap.pop();  // No overlap, we can reuse the same room\n      minHeap.push(interval[1]);\n    }\n\n    return minHeap.size();\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "merge-intervals",
+    "meeting-rooms",
+    "minimum-number-of-arrows-to-burst-balloons",
+    "car-pooling",
+    "number-of-flowers-in-full-bloom",
+    "meeting-rooms-iii",
+    "total-cost-to-hire-k-workers",
+    "points-that-intersect-with-cars"
+  ],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,73 @@
+{
+  "id": 829,
+  "slug": "palindrome-partitioning-iii",
+  "title": "Palindrome Partitioning III",
+  "difficulty": "Hard",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "String",
+    "Dynamic Programming"
+  ],
+  "statementMd": "You are given a string `s` containing lowercase letters and an integer `k`. You need to :\n\n- First, change some characters of `s` to other lowercase English letters.\n\n- Then divide `s` into `k` non-empty disjoint substrings such that each substring is a palindrome.\n\nReturn *the minimal number of characters that you need to change to divide the string*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** s = \"abc\", k = 2\n**Output:** 1\n**Explanation:** You can split the string into \"ab\" and \"c\", and change 1 character in \"ab\" to make it palindrome.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** s = \"aabbc\", k = 3\n**Output:** 0\n**Explanation:** You can split the string into \"aa\", \"bb\" and \"c\", all of them are palindrome.\n```\n\n**Example 3:**\n\n```\n\n**Input:** s = \"leetcode\", k = 8\n**Output:** 0\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= k <= s.length <= 100`.\n\n- `s` only contains lowercase English letters.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "For each substring calculate the minimum number of steps to make it palindrome and store it in a table."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Create a dp(pos, cnt) which means the minimum number of characters changed for the suffix of s starting on pos splitting the suffix on cnt chunks."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"nums\":[1,3,5,4,7]}",
+      "expectedStdout": "3"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"nums\":[5,4,3,2,1]}",
+      "expectedStdout": "-1"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"nums\":[1,2,3,4,5]}",
+      "expectedStdout": "4"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"nums\":[5,5,5,5,5]}",
+      "expectedStdout": "-1"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"nums\":[]}",
+      "expectedStdout": "-1"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [
+    "palindrome-partitioning-iv",
+    "maximum-number-of-non-overlapping-palindrome-substrings",
+    "minimum-changes-to-make-k-semi-palindromes"
+  ],
+  "hasPythonJudge": false
+}

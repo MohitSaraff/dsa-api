@@ -1,0 +1,46 @@
+{
+  "id": 895,
+  "slug": "maximum-repeating-substring",
+  "title": "Maximum Repeating Substring",
+  "difficulty": "Easy",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "String",
+    "Dynamic Programming",
+    "String Matching"
+  ],
+  "statementMd": "For a string `sequence`, a string `word` is **`k`-repeating** if `word` concatenated `k` times is a substring of `sequence`. The `word`'s **maximum `k`-repeating value** is the highest value `k` where `word` is `k`-repeating in `sequence`. If `word` is not a substring of `sequence`, `word`'s maximum `k`-repeating value is `0`.\n\nGiven strings `sequence` and `word`, return *the **maximum `k`-repeating value** of `word` in `sequence`*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** sequence = \"ababc\", word = \"ab\"\n**Output:** 2\n**Explanation: **\"abab\" is a substring in \"ababc\".\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** sequence = \"ababc\", word = \"ba\"\n**Output:** 1\n**Explanation: **\"ba\" is a substring in \"ababc\". \"baba\" is not a substring in \"ababc\".\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** sequence = \"ababc\", word = \"ac\"\n**Output:** 0\n**Explanation: **\"ac\" is not a substring in \"ababc\".\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= sequence.length <= 100`\n\n- `1 <= word.length <= 100`\n\n- `sequence` and `word` contains only lowercase English letters.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "The constraints are low enough for a brute force approach."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Try every k value from 0 upwards until word is no longer k-repeating."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "detect-pattern-of-length-m-repeated-k-or-more-times",
+    "minimum-number-of-operations-to-make-word-k-periodic"
+  ],
+  "hasPythonJudge": false
+}

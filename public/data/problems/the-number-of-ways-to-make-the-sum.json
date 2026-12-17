@@ -1,0 +1,46 @@
+{
+  "id": 1124,
+  "slug": "the-number-of-ways-to-make-the-sum",
+  "title": "The Number of Ways to Make the Sum",
+  "difficulty": "Medium",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Dynamic Programming"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Consider using dynamic programming."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Define `dp[i][x]` as the number of ways to make the sum `x` using only the first `i` coins; and define `coin[i]` as the value of coin `i`."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "We can calculate `dp[i][x]` as the sum of `dp[i - 1][x]` and `dp[i][x - coin[i]]`."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "combination-sum",
+    "climbing-stairs",
+    "coin-change-ii"
+  ],
+  "hasPythonJudge": false
+}

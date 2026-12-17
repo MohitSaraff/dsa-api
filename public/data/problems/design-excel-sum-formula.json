@@ -1,0 +1,72 @@
+{
+  "id": 0,
+  "slug": "design-excel-sum-formula",
+  "title": "Design Excel Sum Formula",
+  "difficulty": "Hard",
+  "pattern": "graphs",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "String",
+    "Graph",
+    "Design",
+    "Topological Sort",
+    "Matrix"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a graphs to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Cell:\n  def __init__(self, val: int, posCount: Optional[Dict[Tuple[int, int], int]]):\n    self.val = val\n    self.posCount = posCount  # {pos, count}\n\n\nclass Excel:\n  def __init__(self, height: int, width: str):\n    self.sheet = [[Cell(0, None) for i in range(height)]\n                  for _ in range(ord(width) - ord('A') + 1)]\n\n  def set(self, row: int, column: str, val: int) -> None:\n    self.sheet[row - 1][ord(column) - ord('A')] = Cell(val, None)\n\n  def get(self, row: int, column: str) -> int:\n    cell = self.sheet[row - 1][ord(column) - ord('A')]\n    if cell.posCount:\n      return sum(self.get(*pos) * freq for pos, freq in cell.posCount.items())\n    return cell.val\n\n  def sum(self, row: int, column: str, numbers: List[str]) -> int:\n    self.sheet[row - 1][ord(column) - ord('A')].posCount = self._parse(numbers)\n    return self.get(row, column)\n\n  def _parse(self, numbers: List[str]):\n    count = Counter()\n    for n in numbers:\n      s, e = n.split(':')[0], n.split(':')[1] if ':' in n else n\n      for i in range(int(s[1:]), int(e[1:]) + 1):\n        for j in range(ord(s[0]) - ord('A'), ord(e[0]) - ord('A') + 1):\n          count[(i, chr(j + ord('A')))] += 1\n    return count",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Cell {\n  public int val = 0;\n  public Map<Integer, Integer> posCount = new HashMap<>(); // {pos, count}\n  public Cell(int val, Map<Integer, Integer> posCount) {\n    this.val = val;\n    this.posCount = posCount;\n  }\n}\n\nclass Excel {\n  public Excel(int height, char width) {\n    this.width = width;\n    this.sheet = new Cell[height][width];\n\n    for (int i = 0; i < height; ++i)\n      for (int j = 0; j < width; ++j)\n        sheet[i][j] = new Cell(0, null);\n  }\n\n  public void set(int row, char column, int val) {\n    sheet[row - 1][column - 'A'] = new Cell(val, null);\n  }\n\n  public int get(int row, char column) {\n    Cell cell = sheet[row - 1][column - 'A'];\n    if (cell.posCount == null)\n      return cell.val;\n\n    int val = 0;\n    for (Map.Entry<Integer, Integer> entry : cell.posCount.entrySet()) {\n      final int pos = entry.getKey();\n      final int count = entry.getValue();\n      val += get(pos / width + 1, (char) ((pos % width) + 'A')) * count;\n    }\n    return val;\n  }\n\n  public int sum(int row, char column, String[] numbers) {\n    sheet[row - 1][column - 'A'].posCount = parse(numbers);\n    return get(row, column);\n  }\n\n  private int width;\n  private Cell[][] sheet;\n\n  private Map<Integer, Integer> parse(String[] numbers) {\n    Map<Integer, Integer> count = new HashMap<>();\n\n    for (final String s : numbers) {\n      Pair<String, String> tokens = parse(s);\n      final int startRow = Integer.parseInt(tokens.getKey().substring(1));\n      final char startCol = tokens.getKey().charAt(0);\n      final int endRow = Integer.parseInt(tokens.getValue().substring(1));\n      final char endCol = tokens.getValue().charAt(0);\n      for (int i = startRow - 1; i < endRow; ++i)\n        for (int j = startCol - 'A'; j < endCol - 'A' + 1; ++j)\n          count.merge(i * width + j, 1, Integer::sum);\n    }\n\n    return count;\n  }\n\n  private Pair<String, String> parse(final String s) {\n    if (!s.contains(\":\"))\n      return new Pair<>(s, s);\n\n    String[] tokens = s.split(\":\");\n    return new Pair<>(tokens[0], tokens[1]);\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "struct Cell {\n  int val = 0;\n  unordered_map<int, int> posCount;  // {pos: count}\n};\n\nclass Excel {\n public:\n  Excel(int height, char width)\n      : width(width), sheet(height, vector<Cell>(width)) {}\n\n  void set(int row, char column, int val) {\n    getCell(row, column) = {val, {}};\n  }\n\n  int get(int row, char column) {\n    const Cell& cell = getCell(row, column);\n    if (cell.posCount.empty())\n      return cell.val;\n\n    int val = 0;\n    for (const auto& [pos, count] : cell.posCount)\n      val += get(pos / width + 1, pos % width + 'A') * count;\n    return val;\n  }\n\n  int sum(int row, char column, vector<string> numbers) {\n    getCell(row, column).posCount = parse(numbers);\n    return get(row, column);\n  }\n\n private:\n  int width;\n  vector<vector<Cell>> sheet;\n\n  Cell& getCell(int row, char column) {\n    return sheet[row - 1][column - 'A'];\n  }\n\n  unordered_map<int, int> parse(const vector<string>& numbers) {\n    unordered_map<int, int> count;\n    for (const string& s : numbers) {\n      const auto [startRow, startCol, endRow, endCol] = parse(s);\n      for (int i = startRow - 1; i < endRow; ++i)\n        for (int j = startCol - 'A'; j < endCol - 'A' + 1; ++j)\n          ++count[i * width + j];\n    }\n    return count;\n  }\n\n  tuple<int, char, int, char> parse(const string& s) {\n    if (s.find(':') == string::npos)\n      return {stoi(s.substr(1)), s[0], stoi(s.substr(1)), s[0]};\n\n    const int colonIndex = s.find_first_of(':');\n    const string& l = s.substr(0, colonIndex);\n    const string& r = s.substr(colonIndex + 1);\n    return {stoi(l.substr(1)), l[0], stoi(r.substr(1)), r[0]};\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

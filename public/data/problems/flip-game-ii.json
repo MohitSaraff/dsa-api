@@ -1,0 +1,102 @@
+{
+  "id": 653,
+  "slug": "flip-game-ii",
+  "title": "Flip Game II",
+  "difficulty": "Medium",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Math",
+    "Dynamic Programming",
+    "Backtracking",
+    "Memoization",
+    "Game Theory"
+  ],
+  "statementMd": "Given an array of integers, find all unique triplets in the array that sum up to zero. A triplet is a set of three numbers. The solution should return a list of all such triplets. If no such triplets exist, return an empty list. The input array will contain at least three elements and at most 1000 elements. Each element in the array will be between -1000 and 1000. The order of the triplets in the output does not matter.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a dynamic programming to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n  def canWin(self, currentState: str) -> bool:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"nums\":[1,-2,1,0,5]}",
+      "expectedStdout": "[[-2,1,1]]"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"nums\":[0,0,0]}",
+      "expectedStdout": "[[0,0,0]]"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"nums\":[-5,0,-5,3,1,-2,4,2,5,-1]}",
+      "expectedStdout": "[[-5,1,4],[-5,2,3],[-2,0,2],[-1,0,1]]"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"nums\":[10,20,10,-10,-20,15]}",
+      "expectedStdout": "[[-20,10,10]]"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"nums\":[1,2,3,4,5]}",
+      "expectedStdout": "[]"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  @functools.lru_cache(None)\n  def canWin(self, currentState: str) -> bool:\n    # If any of currentState[i:i + 2] == \"++\" and your friend can't win after\n    # Changing currentState[i:i + 2] to \"--\" (or \"-\"), then you can win\n    return any(True\n               for i, (a, b) in enumerate(zip(currentState, currentState[1:]))\n               if a == '+' and b == '+' and\n               not self.canWin(currentState[:i] + '-' + currentState[i + 2:]))",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public boolean canWin(String currentState) {\n    if (memo.containsKey(currentState))\n      memo.get(currentState);\n\n    // If any of currentState[i:i + 2] == \"++\" and your friend can't win after\n    // Changing currentState[i:i + 2] to \"--\" (or \"-\"), then you can win\n    for (int i = 0; i + 1 < currentState.length(); ++i)\n      if (currentState.charAt(i) == '+' && currentState.charAt(i + 1) == '+' &&\n          !canWin(currentState.substring(0, i) + \"-\" + currentState.substring(i + 2))) {\n        memo.put(currentState, true);\n        return true;\n      }\n\n    memo.put(currentState, false);\n    return false;\n  }\n\n  private Map<String, Boolean> memo = new HashMap<>();\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  bool canWin(string currentState) {\n    if (memo.count(currentState))\n      return memo[currentState];\n\n    // If any of currentState[i:i + 2] == \"++\" and your friend can't win after\n    // Changing currentState[i:i + 2] to \"--\" (or \"-\"), then you can win\n    for (int i = 0; i + 1 < currentState.length(); ++i)\n      if (currentState[i] == '+' && currentState[i + 1] == '+' &&\n          !canWin(currentState.substr(0, i) + '-' + currentState.substr(i + 2)))\n        return memo[currentState] = true;\n\n    return memo[currentState] = false;\n  }\n\n private:\n  unordered_map<string, bool> memo;\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "nim-game",
+    "flip-game",
+    "guess-number-higher-or-lower-ii",
+    "can-i-win"
+  ],
+  "hasPythonJudge": false
+}

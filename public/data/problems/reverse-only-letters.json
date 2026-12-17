@@ -1,0 +1,69 @@
+{
+  "id": 0,
+  "slug": "reverse-only-letters",
+  "title": "Reverse Only Letters",
+  "difficulty": "Easy",
+  "pattern": "two-pointers",
+  "topics": [
+    "Two Pointers",
+    "String"
+  ],
+  "statementMd": "Given a string `s`, reverse the string according to the following rules:\n\n- All the characters that are not English letters remain in the same position.\n\n- All the English letters (lowercase or uppercase) should be reversed.\n\nReturn `s`* after reversing it*.\n\n \n\n**Example 1:**\n\n```\n**Input:** s = \"ab-cd\"\n**Output:** \"dc-ba\"\n\n```\n**Example 2:**\n\n```\n**Input:** s = \"a-bC-dEf-ghIj\"\n**Output:** \"j-Ih-gfE-dCba\"\n\n```\n**Example 3:**\n\n```\n**Input:** s = \"Test1ng-Leet=code-Q!\"\n**Output:** \"Qedo1ct-eeLg=ntse-T!\"\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= s.length <= 100`\n\n- `s` consists of characters with ASCII values in the range `[33, 122]`.\n\n- `s` does not contain `'\\\"'` or `'\\\\'`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "This problem is exactly like reversing a normal string except that there are certain characters that we have to simply skip. That should be easy enough to do if you know how to reverse a string using the two-pointer approach."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a two pointers to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def reverseOnlyLetters(self, S: str) -> str:\n    S = list(S)\n    i = 0\n    j = len(S) - 1\n\n    while i < j:\n      while i < j and not S[i].isalpha():\n        i += 1\n      while i < j and not S[j].isalpha():\n        j -= 1\n      S[i], S[j] = S[j], S[i]\n      i += 1\n      j -= 1\n\n    return ''.join(S)",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public String reverseOnlyLetters(String S) {\n    StringBuilder sb = new StringBuilder(S);\n\n    for (int i = 0, j = S.length() - 1; i < j; ++i, --j) {\n      while (i < j && !Character.isLetter(S.charAt(i)))\n        ++i;\n      while (i < j && !Character.isLetter(S.charAt(j)))\n        --j;\n      sb.setCharAt(i, S.charAt(j));\n      sb.setCharAt(j, S.charAt(i));\n    }\n\n    return sb.toString();\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  string reverseOnlyLetters(string S) {\n    for (int i = 0, j = S.length() - 1; i < j; ++i, --j) {\n      while (i < j && !isalpha(S[i]))\n        ++i;\n      while (i < j && !isalpha(S[j]))\n        --j;\n      swap(S[i], S[j]);\n    }\n\n    return S;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "faulty-keyboard"
+  ],
+  "hasPythonJudge": false
+}

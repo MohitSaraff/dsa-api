@@ -1,0 +1,47 @@
+{
+  "id": 0,
+  "slug": "find-resultant-array-after-removing-anagrams",
+  "title": "Find Resultant Array After Removing Anagrams",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "String",
+    "Sorting"
+  ],
+  "statementMd": "You are given a **0-indexed** string array `words`, where `words[i]` consists of lowercase English letters.\n\nIn one operation, select any index `i` such that `0 < i < words.length` and `words[i - 1]` and `words[i]` are **anagrams**, and **delete** `words[i]` from `words`. Keep performing this operation as long as you can select an index that satisfies the conditions.\n\nReturn `words` *after performing all operations*. It can be shown that selecting the indices for each operation in **any** arbitrary order will lead to the same result.\n\nAn **Anagram** is a word or phrase formed by rearranging the letters of a different word or phrase using all the original letters exactly once. For example, `\"dacb\"` is an anagram of `\"abdc\"`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** words = [\"abba\",\"baba\",\"bbaa\",\"cd\",\"cd\"]\n**Output:** [\"abba\",\"cd\"]\n**Explanation:**\nOne of the ways we can obtain the resultant array is by using the following operations:\n- Since words[2] = \"bbaa\" and words[1] = \"baba\" are anagrams, we choose index 2 and delete words[2].\n  Now words = [\"abba\",\"baba\",\"cd\",\"cd\"].\n- Since words[1] = \"baba\" and words[0] = \"abba\" are anagrams, we choose index 1 and delete words[1].\n  Now words = [\"abba\",\"cd\",\"cd\"].\n- Since words[2] = \"cd\" and words[1] = \"cd\" are anagrams, we choose index 2 and delete words[2].\n  Now words = [\"abba\",\"cd\"].\nWe can no longer perform any operations, so [\"abba\",\"cd\"] is the final answer.\n```\n\n**Example 2:**\n\n```\n\n**Input:** words = [\"a\",\"b\",\"c\",\"d\",\"e\"]\n**Output:** [\"a\",\"b\",\"c\",\"d\",\"e\"]\n**Explanation:**\nNo two adjacent strings in words are anagrams of each other, so no operations are performed.\n```\n\n \n\n**Constraints:**\n\n- `1 <= words.length <= 100`\n\n- `1 <= words[i].length <= 10`\n\n- `words[i]` consists of lowercase English letters.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Instead of removing each repeating anagram, try to find all the strings in words which will not be present in the final answer."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "For every index i, find the largest index j < i such that words[j] will be present in the final answer."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Check if words[i] and words[j] are anagrams. If they are, then it can be confirmed that words[i] will not be present in the final answer."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "group-anagrams",
+    "valid-anagram"
+  ],
+  "hasPythonJudge": false
+}

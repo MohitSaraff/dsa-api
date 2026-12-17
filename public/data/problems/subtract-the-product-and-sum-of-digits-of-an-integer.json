@@ -1,0 +1,41 @@
+{
+  "id": 0,
+  "slug": "subtract-the-product-and-sum-of-digits-of-an-integer",
+  "title": "Subtract the Product and Sum of Digits of an Integer",
+  "difficulty": "Easy",
+  "pattern": "math-geometry",
+  "topics": [
+    "Math"
+  ],
+  "statementMd": "Given an integer number `n`, return the difference between the product of its digits and the sum of its digits.\n \n\n**Example 1:**\n\n```\n\n**Input:** n = 234\n**Output:** 15\n**Explanation:**\nProduct of digits = 2 * 3 * 4 = 24\nSum of digits = 2 + 3 + 4 = 9\nResult = 24 - 9 = 15\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** n = 4421\n**Output:** 21\n**Explanation:\n**Product of digits = 4 * 4 * 2 * 1 = 32\nSum of digits = 4 + 4 + 2 + 1 = 11\nResult = 32 - 11 = 21\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= n <= 10^5`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "How to compute all digits of the number ?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Use modulus operator (%) to compute the last digit."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Generalise modulus operator idea to compute all digits."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

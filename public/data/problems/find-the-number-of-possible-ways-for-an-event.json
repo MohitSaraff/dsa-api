@@ -1,0 +1,45 @@
+{
+  "id": 1157,
+  "slug": "find-the-number-of-possible-ways-for-an-event",
+  "title": "Find the Number of Possible Ways for an Event",
+  "difficulty": "Hard",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Math",
+    "Dynamic Programming",
+    "Combinatorics"
+  ],
+  "statementMd": "You are given three integers `n`, `x`, and `y`.\n\nAn event is being held for `n` performers. When a performer arrives, they are **assigned** to one of the `x` stages. All performers assigned to the **same** stage will perform together as a band, though some stages *might* remain **empty**.\n\nAfter all performances are completed, the jury will **award** each band a score in the range `[1, y]`.\n\nReturn the **total** number of possible ways the event can take place.\n\nSince the answer may be very large, return it **modulo** `109 + 7`.\n\n**Note** that two events are considered to have been held **differently** if **either** of the following conditions is satisfied:\n\n- **Any** performer is *assigned* a different stage.\n\n- **Any** band is *awarded* a different score.\n\n \n\n**Example 1:**\n\n**Input:** n = 1, x = 2, y = 3\n\n**Output:** 6\n\n**Explanation:**\n\n- There are 2 ways to assign a stage to the performer.\n\n- The jury can award a score of either 1, 2, or 3 to the only band.\n\n**Example 2:**\n\n**Input:** n = 5, x = 2, y = 1\n\n**Output:** 32\n\n**Explanation:**\n\n- Each performer will be assigned either stage 1 or stage 2.\n\n- All bands will be awarded a score of 1.\n\n**Example 3:**\n\n**Input:** n = 3, x = 3, y = 4\n\n**Output:** 684\n\n \n\n**Constraints:**\n\n- `1 <= n, x, y <= 1000`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Fix the number of stages."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Assign the Performers to the stages."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Use inclusion-exclusion to ensure that no stage has 0 performers."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "kth-smallest-amount-with-single-denomination-combination"
+  ],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,69 @@
+{
+  "id": 47,
+  "slug": "longest-subarray-with-limited-difference",
+  "title": "Longest Subarray with Limited Difference",
+  "difficulty": "Medium",
+  "pattern": "sliding-window",
+  "topics": [
+    "arrays",
+    "dataset"
+  ],
+  "statementMd": "Given an array of integers `nums` and an integer `limit`, find the length of the longest contiguous subarray such that the absolute difference between any two elements in this subarray is less than or equal to `limit`. Return the length of the longest subarray. Return 0 if no such subarray exists.",
+  "constraintsMd": "- 0 <= limit <= 10^9\n- 1 <= nums[i] <= 10^9\n- 1 <= nums.length <= 10^5",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a sliding window to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, nums: list, limit: int) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"nums\":[8,2,4,7],\"limit\":4}",
+      "expectedStdout": "2"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"nums\":[10,1,2,4,7,2],\"limit\":5}",
+      "expectedStdout": "4"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"nums\":[4,2,2,2,4,4,2,2],\"limit\":0}",
+      "expectedStdout": "3"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"nums\":[1,5,6,7,8,10,6],\"limit\":4}",
+      "expectedStdout": "3"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"nums\":[1,2,3],\"limit\":0}",
+      "expectedStdout": "0"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,69 @@
+{
+  "id": 0,
+  "slug": "groups-of-special-equivalent-strings",
+  "title": "Groups of Special-Equivalent Strings",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "String",
+    "Sorting"
+  ],
+  "statementMd": "You are given an array of strings of the same length `words`.\n\nIn one **move**, you can swap any two even indexed characters or any two odd indexed characters of a string `words[i]`.\n\nTwo strings `words[i]` and `words[j]` are **special-equivalent** if after any number of moves, `words[i] == words[j]`.\n\n- For example, `words[i] = \"zzxy\"` and `words[j] = \"xyzz\"` are **special-equivalent** because we may make the moves `\"zzxy\" -> \"xzzy\" -> \"xyzz\"`.\n\nA **group of special-equivalent strings** from `words` is a non-empty subset of words such that:\n\n- Every pair of strings in the group are special equivalent, and\n\n- The group is the largest size possible (i.e., there is not a string `words[i]` not in the group such that `words[i]` is special-equivalent to every string in the group).\n\nReturn *the number of **groups of special-equivalent strings** from *`words`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** words = [\"abcd\",\"cdab\",\"cbad\",\"xyzz\",\"zzxy\",\"zzyx\"]\n**Output:** 3\n**Explanation:**\nOne group is [\"abcd\", \"cdab\", \"cbad\"], since they are all pairwise special equivalent, and none of the other strings is all pairwise special equivalent to these.\nThe other two groups are [\"xyzz\", \"zzxy\"] and [\"zzyx\"].\nNote that in particular, \"zzxy\" is not special equivalent to \"zzyx\".\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** words = [\"abc\",\"acb\",\"bac\",\"bca\",\"cab\",\"cba\"]\n**Output:** 3\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= words.length <= 1000`\n\n- `1 <= words[i].length <= 20`\n\n- `words[i]` consist of lowercase English letters.\n\n- All the strings are of the same length.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def numSpecialEquivGroups(self, A: List[str]) -> int:\n    return len({''.join(sorted(s[::2])) + ''.join(sorted(s[1::2])) for s in A})",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int numSpecialEquivGroups(String[] A) {\n    Set<String> set = new HashSet<>();\n\n    for (final String s : A) {\n      String even = \"\";\n      String odd = \"\";\n      for (int i = 0; i < s.length(); ++i)\n        if (i % 2 == 0)\n          even += s.charAt(i);\n        else\n          odd += s.charAt(i);\n      char[] evenCharArray = even.toCharArray();\n      char[] oddCharArray = odd.toCharArray();\n      Arrays.sort(evenCharArray);\n      Arrays.sort(oddCharArray);\n      set.add(new String(evenCharArray) + new String(oddCharArray));\n    }\n\n    return set.size();\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int numSpecialEquivGroups(vector<string>& A) {\n    unordered_set<string> set;\n\n    for (const string& s : A) {\n      string even;\n      string odd;\n      for (int i = 0; i < s.length(); ++i)\n        if (i % 2 == 0)\n          even += s[i];\n        else\n          odd += s[i];\n      sort(begin(even), end(even));\n      sort(begin(odd), end(odd));\n      set.insert(even + odd);\n    }\n\n    return set.size();\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

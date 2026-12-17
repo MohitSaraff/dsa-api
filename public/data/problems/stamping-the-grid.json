@@ -1,0 +1,48 @@
+{
+  "id": 0,
+  "slug": "stamping-the-grid",
+  "title": "Stamping the Grid",
+  "difficulty": "Hard",
+  "pattern": "greedy",
+  "topics": [
+    "Array",
+    "Greedy",
+    "Matrix",
+    "Prefix Sum"
+  ],
+  "statementMd": "You are given an `m x n` binary matrix `grid` where each cell is either `0` (empty) or `1` (occupied).\n\nYou are then given stamps of size `stampHeight x stampWidth`. We want to fit the stamps such that they follow the given **restrictions** and **requirements**:\n\n- Cover all the **empty** cells.\n\n- Do not cover any of the **occupied** cells.\n\n- We can put as **many** stamps as we want.\n\n- Stamps can **overlap** with each other.\n\n- Stamps are not allowed to be **rotated**.\n\n- Stamps must stay completely **inside** the grid.\n\nReturn `true` *if it is possible to fit the stamps while following the given restrictions and requirements. Otherwise, return* `false`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** grid = [[1,0,0,0],[1,0,0,0],[1,0,0,0],[1,0,0,0],[1,0,0,0]], stampHeight = 4, stampWidth = 3\n**Output:** true\n**Explanation:** We have two overlapping stamps (labeled 1 and 2 in the image) that are able to cover all the empty cells.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** grid = [[1,0,0,0],[0,1,0,0],[0,0,1,0],[0,0,0,1]], stampHeight = 2, stampWidth = 2\n**Output:** false\n**Explanation:** There is no way to fit the stamps onto all the empty cells without the stamps going outside the grid.\n\n```\n\n \n\n**Constraints:**\n\n- `m == grid.length`\n\n- `n == grid[r].length`\n\n- `1 <= m, n <= 105`\n\n- `1 <= m * n <= 2 * 105`\n\n- `grid[r][c]` is either `0` or `1`.\n\n- `1 <= stampHeight, stampWidth <= 105`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "We can check if every empty cell is a part of a consecutive row of empty cells that has a width of at least stampWidth as well as a consecutive column of empty cells that has a height of at least stampHeight."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "We can prove that this condition is sufficient and necessary to fit the stamps while following the given restrictions and requirements."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "For each row, find every consecutive row of empty cells, and mark all the cells where the consecutive row is at least stampWidth wide. Do the same for the columns with stampHeight. Then, you can check if every cell is marked twice."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "maximal-square",
+    "bomb-enemy",
+    "matrix-block-sum"
+  ],
+  "hasPythonJudge": false
+}

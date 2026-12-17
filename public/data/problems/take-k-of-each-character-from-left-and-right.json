@@ -1,0 +1,47 @@
+{
+  "id": 0,
+  "slug": "take-k-of-each-character-from-left-and-right",
+  "title": "Take K of Each Character From Left and Right",
+  "difficulty": "Medium",
+  "pattern": "sliding-window",
+  "topics": [
+    "Hash Table",
+    "String",
+    "Sliding Window"
+  ],
+  "statementMd": "You are given a string `s` consisting of the characters `'a'`, `'b'`, and `'c'` and a non-negative integer `k`. Each minute, you may take either the **leftmost** character of `s`, or the **rightmost** character of `s`.\n\nReturn* the **minimum** number of minutes needed for you to take **at least** *`k`* of each character, or return *`-1`* if it is not possible to take *`k`* of each character.*\n\n \n\n**Example 1:**\n\n```\n\n**Input:** s = \"aabaaaacaabc\", k = 2\n**Output:** 8\n**Explanation:**\nTake three characters from the left of s. You now have two 'a' characters, and one 'b' character.\nTake five characters from the right of s. You now have four 'a' characters, two 'b' characters, and two 'c' characters.\nA total of 3 + 5 = 8 minutes is needed.\nIt can be proven that 8 is the minimum number of minutes needed.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** s = \"a\", k = 1\n**Output:** -1\n**Explanation:** It is not possible to take one 'b' or 'c' so return -1.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= s.length <= 105`\n\n- `s` consists of only the letters `'a'`, `'b'`, and `'c'`.\n\n- `0 <= k <= s.length`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Start by counting the frequency of each character and checking if it is possible."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "If you take x characters from the left side, what is the minimum number of characters you need to take from the right side? Find this for all values of x in the range 0 ≤ x ≤ s.length."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Use a two-pointers approach to avoid computing the same information multiple times."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "merge-sorted-array",
+    "reorder-list",
+    "defuse-the-bomb"
+  ],
+  "hasPythonJudge": false
+}

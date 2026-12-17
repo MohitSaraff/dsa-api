@@ -1,0 +1,43 @@
+{
+  "id": 0,
+  "slug": "maximum-of-minimum-values-in-all-subarrays",
+  "title": "Maximum of Minimum Values in All Subarrays",
+  "difficulty": "Medium",
+  "pattern": "stack",
+  "topics": [
+    "Array",
+    "Stack",
+    "Monotonic Stack"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Imagine the array is empty, and each element is coming to its index one by one, starting with the smallest element."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "For each coming element nums[i], calculate L and R, the indices of the first smallest elements on the left and the right respectively."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "The answer of the queries from 1 to R-L+1 will be at least this element."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

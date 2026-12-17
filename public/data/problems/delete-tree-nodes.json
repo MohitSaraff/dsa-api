@@ -1,0 +1,44 @@
+{
+  "id": 0,
+  "slug": "delete-tree-nodes",
+  "title": "Delete Tree Nodes",
+  "difficulty": "Medium",
+  "pattern": "trees",
+  "topics": [
+    "Array",
+    "Tree",
+    "Depth-First Search",
+    "Breadth-First Search"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Traverse the tree using depth first search."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Find for every node the sum of values of its sub-tree."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Traverse the tree again from the root and return once you reach a node with zero sum of values in its sub-tree."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

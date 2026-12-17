@@ -1,0 +1,45 @@
+{
+  "id": 1161,
+  "slug": "total-characters-in-string-after-transformations-i",
+  "title": "Total Characters in String After Transformations I",
+  "difficulty": "Medium",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Hash Table",
+    "Math",
+    "String",
+    "Dynamic Programming",
+    "Counting"
+  ],
+  "statementMd": "You are given a string `s` and an integer `t`, representing the number of **transformations** to perform. In one **transformation**, every character in `s` is replaced according to the following rules:\n\n- If the character is `'z'`, replace it with the string `\"ab\"`.\n\n- Otherwise, replace it with the **next** character in the alphabet. For example, `'a'` is replaced with `'b'`, `'b'` is replaced with `'c'`, and so on.\n\nReturn the **length** of the resulting string after **exactly** `t` transformations.\n\nSince the answer may be very large, return it **modulo** `109 + 7`.\n\n \n\n**Example 1:**\n\n**Input:** s = \"abcyy\", t = 2\n\n**Output:** 7\n\n**Explanation:**\n\n- **First Transformation (t = 1)**:\n\n- `'a'` becomes `'b'`\n\n- `'b'` becomes `'c'`\n\n- `'c'` becomes `'d'`\n\n- `'y'` becomes `'z'`\n\n- `'y'` becomes `'z'`\n\n- String after the first transformation: `\"bcdzz\"`\n\n- **Second Transformation (t = 2)**:\n\n- `'b'` becomes `'c'`\n\n- `'c'` becomes `'d'`\n\n- `'d'` becomes `'e'`\n\n- `'z'` becomes `\"ab\"`\n\n- `'z'` becomes `\"ab\"`\n\n- String after the second transformation: `\"cdeabab\"`\n\n- **Final Length of the string**: The string is `\"cdeabab\"`, which has 7 characters.\n\n**Example 2:**\n\n**Input:** s = \"azbk\", t = 1\n\n**Output:** 5\n\n**Explanation:**\n\n- **First Transformation (t = 1)**:\n\n- `'a'` becomes `'b'`\n\n- `'z'` becomes `\"ab\"`\n\n- `'b'` becomes `'c'`\n\n- `'k'` becomes `'l'`\n\n- String after the first transformation: `\"babcl\"`\n\n- **Final Length of the string**: The string is `\"babcl\"`, which has 5 characters.\n\n \n\n**Constraints:**\n\n- `1 <= s.length <= 105`\n\n- `s` consists only of lowercase English letters.\n\n- `1 <= t <= 105`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Maintain the frequency of each character."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a dynamic programming to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

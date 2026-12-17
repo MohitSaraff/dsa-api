@@ -1,0 +1,45 @@
+{
+  "id": 0,
+  "slug": "minimum-remove-to-make-valid-parentheses",
+  "title": "Minimum Remove to Make Valid Parentheses",
+  "difficulty": "Medium",
+  "pattern": "stack",
+  "topics": [
+    "String",
+    "Stack"
+  ],
+  "statementMd": "Given a string s of `'('` , `')'` and lowercase English characters.\n\nYour task is to remove the minimum number of parentheses ( `'('` or `')'`, in any positions ) so that the resulting *parentheses string* is valid and return **any** valid string.\n\nFormally, a *parentheses string* is valid if and only if:\n\n- It is the empty string, contains only lowercase characters, or\n\n- It can be written as `AB` (`A` concatenated with `B`), where `A` and `B` are valid strings, or\n\n- It can be written as `(A)`, where `A` is a valid string.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** s = \"lee(t(c)o)de)\"\n**Output:** \"lee(t(c)o)de\"\n**Explanation:** \"lee(t(co)de)\" , \"lee(t(c)ode)\" would also be accepted.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** s = \"a)b(c)d\"\n**Output:** \"ab(c)d\"\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** s = \"))((\"\n**Output:** \"\"\n**Explanation:** An empty string is also valid.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= s.length <= 105`\n\n- `s[i]` is either `'('` , `')'`, or lowercase English letter.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Each prefix of a balanced parentheses has a number of open parentheses greater or equal than closed parentheses, similar idea with each suffix."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Check the array from left to right, remove characters that do not meet the property mentioned above, same idea in backward way."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "minimum-number-of-swaps-to-make-the-string-balanced",
+    "check-if-a-parentheses-string-can-be-valid"
+  ],
+  "hasPythonJudge": false
+}

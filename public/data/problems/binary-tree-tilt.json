@@ -1,0 +1,70 @@
+{
+  "id": 0,
+  "slug": "binary-tree-tilt",
+  "title": "Binary Tree Tilt",
+  "difficulty": "Easy",
+  "pattern": "trees",
+  "topics": [
+    "Tree",
+    "Depth-First Search",
+    "Binary Tree"
+  ],
+  "statementMd": "Given the `root` of a binary tree, return *the sum of every tree node's **tilt**.*\n\nThe **tilt** of a tree node is the **absolute difference** between the sum of all left subtree node **values** and all right subtree node **values**. If a node does not have a left child, then the sum of the left subtree node **values** is treated as `0`. The rule is similar if the node does not have a right child.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** root = [1,2,3]\n**Output:** 1\n**Explanation:**\nTilt of node 2 : |0-0| = 0 (no children)\nTilt of node 3 : |0-0| = 0 (no children)\nTilt of node 1 : |2-3| = 1 (left subtree is just left child, so sum is 2; right subtree is just right child, so sum is 3)\nSum of every tilt : 0 + 0 + 1 = 1\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** root = [4,2,9,3,5,null,7]\n**Output:** 15\n**Explanation:**\nTilt of node 3 : |0-0| = 0 (no children)\nTilt of node 5 : |0-0| = 0 (no children)\nTilt of node 7 : |0-0| = 0 (no children)\nTilt of node 2 : |3-5| = 2 (left subtree is just left child, so sum is 3; right subtree is just right child, so sum is 5)\nTilt of node 9 : |0-7| = 7 (no left child, so sum is 0; right subtree is just right child, so sum is 7)\nTilt of node 4 : |(3+5+2)-(9+7)| = |10-16| = 6 (left subtree values are 3, 5, and 2, which sums to 10; right subtree values are 9 and 7, which sums to 16)\nSum of every tilt : 0 + 0 + 0 + 2 + 7 + 6 = 15\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** root = [21,7,14,1,1,2,2,3,3]\n**Output:** 9\n\n```\n\n \n\n**Constraints:**\n\n- The number of nodes in the tree is in the range `[0, 104]`.\n\n- `-1000 <= Node.val <= 1000`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Don't think too much, this is an easy problem. Take some small tree as an example."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Can a parent node use the values of its child nodes? How will you implement it?"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "May be recursion and tree traversal can help you in implementing."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def findTilt(self, root: Optional[TreeNode]) -> int:\n    ans = 0\n\n    def summ(root: Optional[TreeNode]) -> None:\n      nonlocal ans\n      if not root:\n        return 0\n\n      l = summ(root.left)\n      r = summ(root.right)\n      ans += abs(l - r)\n      return root.val + l + r\n\n    summ(root)\n    return ans",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int findTilt(TreeNode root) {\n    sum(root);\n    return ans;\n  }\n\n  private int ans = 0;\n\n  private int sum(TreeNode root) {\n    if (root == null)\n      return 0;\n\n    final int l = sum(root.left);\n    final int r = sum(root.right);\n    ans += Math.abs(l - r);\n    return root.val + l + r;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int findTilt(TreeNode* root) {\n    int ans = 0;\n    sum(root, ans);\n    return ans;\n  }\n\n private:\n  int sum(TreeNode* root, int& ans) {\n    if (root == nullptr)\n      return 0;\n\n    const int l = sum(root->left, ans);\n    const int r = sum(root->right, ans);\n    ans += abs(l - r);\n    return root->val + l + r;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "find-all-the-lonely-nodes"
+  ],
+  "hasPythonJudge": false
+}

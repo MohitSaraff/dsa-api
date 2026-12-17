@@ -1,0 +1,71 @@
+{
+  "id": 0,
+  "slug": "distant-barcodes",
+  "title": "Distant Barcodes",
+  "difficulty": "Medium",
+  "pattern": "heap-priority-queue",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "Greedy",
+    "Sorting",
+    "Heap (Priority Queue)",
+    "Counting"
+  ],
+  "statementMd": "In a warehouse, there is a row of barcodes, where the `ith` barcode is `barcodes[i]`.\n\nRearrange the barcodes so that no two adjacent barcodes are equal. You may return any answer, and it is guaranteed an answer exists.\n\n \n\n**Example 1:**\n\n```\n**Input:** barcodes = [1,1,1,2,2,2]\n**Output:** [2,1,2,1,2,1]\n\n```\n**Example 2:**\n\n```\n**Input:** barcodes = [1,1,1,1,2,2,3,3]\n**Output:** [1,3,1,3,1,2,1,2]\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= barcodes.length <= 10000`\n\n- `1 <= barcodes[i] <= 10000`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "We want to always choose the most common or second most common element to write next.  What data structure allows us to query this effectively?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a heap priority queue to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def rearrangeBarcodes(self, barcodes: List[int]) -> List[int]:\n    ans = [0] * len(barcodes)\n    count = Counter(barcodes)\n    i = 0  # ans' index\n    maxNum = max(count, key=count.get)\n\n    def fillAns(num: int) -> None:\n      nonlocal i\n      while count[num]:\n        ans[i] = num\n        i = i + 2 if i + 2 < len(barcodes) else 1\n        count[num] -= 1\n\n    fillAns(maxNum)\n    for num in count.keys():\n      fillAns(num)\n\n    return ans",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int[] rearrangeBarcodes(int[] barcodes) {\n    int[] ans = new int[barcodes.length];\n    int[] count = new int[10001];\n    int maxCount = 0;\n    int maxNum = 0;\n\n    for (final int b : barcodes)\n      ++count[b];\n\n    for (int i = 1; i < 10001; ++i)\n      if (count[i] > maxCount) {\n        maxCount = count[i];\n        maxNum = i;\n      }\n\n    fillAns(ans, count, maxNum, barcodes.length);\n    for (int num = 1; num < 10001; ++num)\n      fillAns(ans, count, num, barcodes.length);\n\n    return ans;\n  }\n\n  private int i = 0; // ans' index\n\n  private void fillAns(int[] ans, int[] count, int num, int n) {\n    while (count[num]-- > 0) {\n      ans[i] = num;\n      i = i + 2 < n ? i + 2 : 1;\n    }\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  vector<int> rearrangeBarcodes(vector<int>& barcodes) {\n    vector<int> ans(barcodes.size());\n    vector<int> count(10001);\n    int i = 0;  // ans' index\n\n    for (const int b : barcodes)\n      ++count[b];\n\n    const auto maxIt = max_element(begin(count), end(count));\n    const int maxNum = maxIt - begin(count);\n\n    auto fillAns = [&](int num) {\n      while (count[num]-- > 0) {\n        ans[i] = num;\n        i = i + 2 < barcodes.size() ? i + 2 : 1;\n      }\n    };\n\n    fillAns(maxNum);\n    for (int num = 1; num < 10001; ++num)\n      fillAns(num);\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,194 @@
+{
+  "id": 80,
+  "slug": "minimum-risk-path-in-a-grid",
+  "title": "Minimum Risk Path in a Grid",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "arrays",
+    "dataset"
+  ],
+  "statementMd": "You are given a square grid of size N x N where each cell (i, j) has a risk factor associated with it. The risk factor is a non-negative integer. You start at the top-left cell (0, 0) and want to reach the bottom-right cell (N-1, N-1). You can only move right or down. The risk of a path is the sum of the risk factors of all the cells in the path. Find if there exists a path from the start to the end with a risk less than or equal to a given threshold T. Return 1 if such a path exists, and 0 otherwise.",
+  "constraintsMd": "- 0 ≤ T ≤ 10000\n- 0 ≤ grid[i][j] ≤ 100\n- 1 ≤ N ≤ 100",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, grid: list, threshold: int) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"grid\":[[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]],\"threshold\":0}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"grid\":[[100,100],[100,100]],\"threshold\":400}",
+      "expectedStdout": "1"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"grid\":[[1,2,3],[4,5,6],[7,8,9]],\"threshold\":20}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"grid\":[[0,0,0],[0,100,0],[0,0,0]],\"threshold\":100}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"grid\":[[10,20,30],[40,50,60],[70,80,90]],\"threshold\":300}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"grid\":[[5,5,5],[5,5,5],[5,5,5]],\"threshold\":30}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"grid\":[[0,100,0],[0,0,0],[0,0,0]],\"threshold\":100}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"grid\":[[1,1,1,1,1],[1,1,1,1,1],[1,1,1,1,1],[1,1,1,1,1],[1,1,1,1,1]],\"threshold\":15}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"grid\":[[1,2],[3,4]],\"threshold\":8}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"grid\":[[0,0,0,0,0],[0,100,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0]],\"threshold\":100}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"grid\":[[50,50],[50,50]],\"threshold\":200}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"grid\":[[10,20,30,40],[50,60,70,80],[90,100,10,20],[30,40,50,60]],\"threshold\":500}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"grid\":[[0,1,0],[1,0,1],[0,1,0]],\"threshold\":3}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"grid\":[[5,10,15],[20,25,30],[35,40,45]],\"threshold\":100}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"grid\":[[100,0,0],[0,100,0],[0,0,100]],\"threshold\":200}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"grid\":[[2,4,6,8],[10,12,14,16],[18,20,22,24],[26,28,30,32]],\"threshold\":150}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 16,
+      "stdin": "{\"grid\":[[0,0,0],[0,0,0],[0,0,0]],\"threshold\":0}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"grid\":[[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1]],\"threshold\":12}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 18,
+      "stdin": "{\"grid\":[[10,20],[30,40]],\"threshold\":100}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 19,
+      "stdin": "{\"grid\":[[5,10,15,20],[25,30,35,40],[45,50,55,60],[65,70,75,80]],\"threshold\":250}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 20,
+      "stdin": "{\"grid\":[[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0]],\"threshold\":0}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"grid\":[[2,4,6],[8,10,12],[14,16,18]],\"threshold\":60}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 22,
+      "stdin": "{\"grid\":[[100,0,0,0],[0,100,0,0],[0,0,100,0],[0,0,0,100]],\"threshold\":300}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 23,
+      "stdin": "{\"grid\":[[20,30,40,50,60],[70,80,90,100,10],[20,30,40,50,60],[70,80,90,100,10],[20,30,40,50,60]],\"threshold\":500}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 24,
+      "stdin": "{\"grid\":[[3,1,2],[4,5,6],[7,8,9]],\"threshold\":30}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 25,
+      "stdin": "{\"grid\":[[10,10,10],[10,10,10],[10,10,10]],\"threshold\":25}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 26,
+      "stdin": "{\"grid\":[[0,0,0,0],[0,100,0,0],[0,0,0,0],[0,0,0,0]],\"threshold\":100}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 27,
+      "stdin": "{\"grid\":[[50,50,50],[50,50,50],[50,50,50]],\"threshold\":450}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 28,
+      "stdin": "{\"grid\":[[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1]],\"threshold\":16}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 29,
+      "stdin": "{\"grid\":[[0,1,0,0],[0,0,1,0],[0,0,0,1],[0,0,0,0]],\"threshold\":3}",
+      "expectedStdout": "1"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

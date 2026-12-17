@@ -1,0 +1,48 @@
+{
+  "id": 0,
+  "slug": "most-frequent-even-element",
+  "title": "Most Frequent Even Element",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "Counting"
+  ],
+  "statementMd": "Given an integer array `nums`, return *the most frequent even element*.\n\nIf there is a tie, return the **smallest** one. If there is no such element, return `-1`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** nums = [0,1,2,2,4,4,1]\n**Output:** 2\n**Explanation:**\nThe even elements are 0, 2, and 4. Of these, 2 and 4 appear the most.\nWe return the smallest one, which is 2.\n```\n\n**Example 2:**\n\n```\n\n**Input:** nums = [4,4,4,9,2,4]\n**Output:** 4\n**Explanation:** 4 is the even element appears the most.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** nums = [29,47,21,41,13,37,25,7]\n**Output:** -1\n**Explanation:** There is no even element.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= nums.length <= 2000`\n\n- `0 <= nums[i] <= 105`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Could you count the frequency of each even element in the array?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Would a hashmap help?"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "majority-element",
+    "majority-element-ii",
+    "top-k-frequent-elements",
+    "sort-characters-by-frequency"
+  ],
+  "hasPythonJudge": false
+}

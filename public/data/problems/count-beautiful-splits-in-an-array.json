@@ -1,0 +1,42 @@
+{
+  "id": 1172,
+  "slug": "count-beautiful-splits-in-an-array",
+  "title": "Count Beautiful Splits in an Array",
+  "difficulty": "Medium",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Dynamic Programming"
+  ],
+  "statementMd": "You are given an array `nums`.\n\nA split of an array `nums` is **beautiful** if:\n\n- The array `nums` is split into three subarrays: `nums1`, `nums2`, and `nums3`, such that `nums` can be formed by concatenating `nums1`, `nums2`, and `nums3` in that order.\n\n- The subarray `nums1` is a prefix of `nums2` **OR** `nums2` is a prefix of `nums3`.\n\nReturn the **number of ways** you can make this split.\n\n \n\n**Example 1:**\n\n**Input:** nums = [1,1,2,1]\n\n**Output:** 2\n\n**Explanation:**\n\nThe beautiful splits are:\n\n- A split with `nums1 = [1]`, `nums2 = [1,2]`, `nums3 = [1]`.\n\n- A split with `nums1 = [1]`, `nums2 = [1]`, `nums3 = [2,1]`.\n\n**Example 2:**\n\n**Input:** nums = [1,2,3,4]\n\n**Output:** 0\n\n**Explanation:**\n\nThere are 0 beautiful splits.\n\n \n\n**Constraints:**\n\n- `1 <= nums.length <= 5000`\n\n- `0 <= nums[i] <= 50`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Use 2D dynamic programming to find the maximum matching prefix."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a dynamic programming to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

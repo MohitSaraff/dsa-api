@@ -1,0 +1,63 @@
+{
+  "id": 796,
+  "slug": "longest-repeating-substring",
+  "title": "Longest Repeating Substring",
+  "difficulty": "Medium",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "String",
+    "Binary Search",
+    "Dynamic Programming",
+    "Rolling Hash",
+    "Suffix Array",
+    "Hash Function"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Generate all substrings in O(N^2) time with hashing."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose those hashing of strings with the largest length."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int longestRepeatingSubstring(String S) {\n    final int n = S.length();\n    int ans = 0;\n    // dp[i][j] := # of repeating chars of S[0..i) and S[0..j)\n    int[][] dp = new int[n + 1][n + 1];\n\n    for (int i = 1; i <= n; ++i)\n      for (int j = i + 1; j <= n; ++j)\n        if (S.charAt(i - 1) == S.charAt(j - 1)) {\n          dp[i][j] = 1 + dp[i - 1][j - 1];\n          ans = Math.max(ans, dp[i][j]);\n        }\n\n    return ans;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int longestRepeatingSubstring(string S) {\n    const int n = S.length();\n    int ans = 0;\n    // dp[i][j] := # of repeating chars of S[0..i) and S[0..j)\n    vector<vector<int>> dp(n + 1, vector<int>(n + 1));\n\n    for (int i = 1; i <= n; ++i)\n      for (int j = i + 1; j <= n; ++j)\n        if (S[i - 1] == S[j - 1]) {\n          dp[i][j] = 1 + dp[i - 1][j - 1];\n          ans = max(ans, dp[i][j]);\n        }\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

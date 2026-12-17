@@ -1,0 +1,44 @@
+{
+  "id": 0,
+  "slug": "find-the-pivot-integer",
+  "title": "Find the Pivot Integer",
+  "difficulty": "Easy",
+  "pattern": "math-geometry",
+  "topics": [
+    "Math",
+    "Prefix Sum"
+  ],
+  "statementMd": "Given a positive integer `n`, find the **pivot integer** `x` such that:\n\n- The sum of all elements between `1` and `x` inclusively equals the sum of all elements between `x` and `n` inclusively.\n\nReturn *the pivot integer *`x`. If no such integer exists, return `-1`. It is guaranteed that there will be at most one pivot index for the given input.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** n = 8\n**Output:** 6\n**Explanation:** 6 is the pivot integer since: 1 + 2 + 3 + 4 + 5 + 6 = 6 + 7 + 8 = 21.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** n = 1\n**Output:** 1\n**Explanation:** 1 is the pivot integer since: 1 = 1.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** n = 4\n**Output:** -1\n**Explanation:** It can be proved that no such integer exist.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= n <= 1000`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Can you use brute force to check every number from 1 to n if any of them is the pivot integer?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "If you know the sum of [1: pivot], how can you efficiently calculate the sum of the other parts?"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "bulb-switcher"
+  ],
+  "hasPythonJudge": false
+}

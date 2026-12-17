@@ -1,0 +1,69 @@
+{
+  "id": 0,
+  "slug": "find-and-replace-in-string",
+  "title": "Find And Replace in String",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "String",
+    "Sorting"
+  ],
+  "statementMd": "You are given a **0-indexed** string `s` that you must perform `k` replacement operations on. The replacement operations are given as three **0-indexed** parallel arrays, `indices`, `sources`, and `targets`, all of length `k`.\n\nTo complete the `ith` replacement operation:\n\n- Check if the **substring** `sources[i]` occurs at index `indices[i]` in the **original string** `s`.\n\n- If it does not occur, **do nothing**.\n\n- Otherwise if it does occur, **replace** that substring with `targets[i]`.\n\nFor example, if `s = \"abcd\"`, `indices[i] = 0`, `sources[i] = \"ab\"`, and `targets[i] = \"eee\"`, then the result of this replacement will be `\"eeecd\"`.\n\nAll replacement operations must occur **simultaneously**, meaning the replacement operations should not affect the indexing of each other. The testcases will be generated such that the replacements will **not overlap**.\n\n- For example, a testcase with `s = \"abc\"`, `indices = [0, 1]`, and `sources = [\"ab\",\"bc\"]` will not be generated because the `\"ab\"` and `\"bc\"` replacements overlap.\n\nReturn *the **resulting string** after performing all replacement operations on *`s`.\n\nA **substring** is a contiguous sequence of characters in a string.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** s = \"abcd\", indices = [0, 2], sources = [\"a\", \"cd\"], targets = [\"eee\", \"ffff\"]\n**Output:** \"eeebffff\"\n**Explanation:**\n\"a\" occurs at index 0 in s, so we replace it with \"eee\".\n\"cd\" occurs at index 2 in s, so we replace it with \"ffff\".\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** s = \"abcd\", indices = [0, 2], sources = [\"ab\",\"ec\"], targets = [\"eee\",\"ffff\"]\n**Output:** \"eeecd\"\n**Explanation:**\n\"ab\" occurs at index 0 in s, so we replace it with \"eee\".\n\"ec\" does not occur at index 2 in s, so we do nothing.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= s.length <= 1000`\n\n- `k == indices.length == sources.length == targets.length`\n\n- `1 <= k <= 100`\n\n- `0 <= indexes[i] < s.length`\n\n- `1 <= sources[i].length, targets[i].length <= 50`\n\n- `s` consists of only lowercase English letters.\n\n- `sources[i]` and `targets[i]` consist of only lowercase English letters.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def findReplaceString(self, s: str, indexes: List[int],\n                        sources: List[str], targets: List[str]) -> str:\n    for index, source, target in sorted(zip(indexes, sources, targets), reverse=True):\n      if s[index:index + len(source)] == source:\n        s = s[:index] + target + s[index + len(source):]\n    return s",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public String findReplaceString(String s, int[] indices, String[] sources, String[] targets) {\n    List<Pair<Integer, Integer>> sortedIndices = new ArrayList<>();\n\n    for (int i = 0; i < indices.length; ++i)\n      sortedIndices.add(new Pair<>(indices[i], i));\n\n    Collections.sort(sortedIndices, (a, b) -> b.getKey() - a.getKey());\n\n    for (Pair<Integer, Integer> sortedIndex : sortedIndices) {\n      final int index = sortedIndex.getKey();\n      final int i = sortedIndex.getValue();\n      final String source = sources[i];\n      final String target = targets[i];\n      if (s.substring(index, index + source.length()).equals(source))\n        s = s.substring(0, index) + target + s.substring(index + source.length());\n    }\n\n    return s;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  string findReplaceString(string s, vector<int>& indices,\n                           vector<string>& sources, vector<string>& targets) {\n    vector<pair<int, int>> sortedIndices;\n\n    for (int i = 0; i < indices.size(); ++i)\n      sortedIndices.emplace_back(indices[i], i);\n\n    sort(rbegin(sortedIndices), rend(sortedIndices));\n\n    for (const auto& [index, i] : sortedIndices) {\n      const string& source = sources[i];\n      const string& target = targets[i];\n      if (s.substr(index, source.length()) == source)\n        s = s.substr(0, index) + target + s.substr(index + source.length());\n    }\n\n    return s;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

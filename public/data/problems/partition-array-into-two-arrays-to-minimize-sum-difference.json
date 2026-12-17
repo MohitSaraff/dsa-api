@@ -1,0 +1,57 @@
+{
+  "id": 955,
+  "slug": "partition-array-into-two-arrays-to-minimize-sum-difference",
+  "title": "Partition Array Into Two Arrays to Minimize Sum Difference",
+  "difficulty": "Hard",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Two Pointers",
+    "Binary Search",
+    "Dynamic Programming",
+    "Bit Manipulation",
+    "Ordered Set",
+    "Bitmask"
+  ],
+  "statementMd": "You are given an integer array `nums` of `2 * n` integers. You need to partition `nums` into **two** arrays of length `n` to **minimize the absolute difference** of the **sums** of the arrays. To partition `nums`, put each element of `nums` into **one** of the two arrays.\n\nReturn *the **minimum** possible absolute difference*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** nums = [3,9,7,3]\n**Output:** 2\n**Explanation:** One optimal partition is: [3,9] and [7,3].\nThe absolute difference between the sums of the arrays is abs((3 + 9) - (7 + 3)) = 2.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** nums = [-36,36]\n**Output:** 72\n**Explanation:** One optimal partition is: [-36] and [36].\nThe absolute difference between the sums of the arrays is abs((-36) - (36)) = 72.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** nums = [2,-1,0,4,-2,-9]\n**Output:** 0\n**Explanation:** One optimal partition is: [2,4,-9] and [-1,0,-2].\nThe absolute difference between the sums of the arrays is abs((2 + 4 + -9) - (-1 + 0 + -2)) = 0.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= n <= 15`\n\n- `nums.length == 2 * n`\n\n- `-107 <= nums[i] <= 107`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "The target sum for the two partitions is sum(nums) / 2."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Could you reduce the time complexity if you arbitrarily divide nums into two halves (two arrays)? Meet-in-the-Middle?"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "For both halves, pre-calculate a 2D array where the kth index will store all possible sum values if only k elements from this half are added."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "partition-equal-subset-sum",
+    "split-array-with-same-average",
+    "tallest-billboard",
+    "last-stone-weight-ii",
+    "fair-distribution-of-cookies",
+    "closest-subsequence-sum",
+    "number-of-ways-to-split-array",
+    "minimum-sum-of-squared-difference",
+    "split-with-minimum-sum"
+  ],
+  "hasPythonJudge": false
+}

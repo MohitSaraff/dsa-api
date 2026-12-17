@@ -1,0 +1,71 @@
+{
+  "id": 0,
+  "slug": "sum-of-square-numbers",
+  "title": "Sum of Square Numbers",
+  "difficulty": "Medium",
+  "pattern": "two-pointers",
+  "topics": [
+    "Math",
+    "Two Pointers",
+    "Binary Search"
+  ],
+  "statementMd": "Given a non-negative integer `c`, decide whether there're two integers `a` and `b` such that `a2 + b2 = c`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** c = 5\n**Output:** true\n**Explanation:** 1 * 1 + 2 * 2 = 5\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** c = 3\n**Output:** false\n\n```\n\n \n\n**Constraints:**\n\n- `0 <= c <= 231 - 1`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a two pointers to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def judgeSquareSum(self, c: int) -> bool:\n    l = 0\n    r = int(sqrt(c))\n\n    while l <= r:\n      summ = l * l + r * r\n      if summ == c:\n        return True\n      if summ < c:\n        l += 1\n      else:\n        r -= 1\n\n    return False",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public boolean judgeSquareSum(int c) {\n    int l = 0;\n    int r = (int) Math.sqrt(c);\n\n    while (l <= r) {\n      final int sum = l * l + r * r;\n      if (sum == c)\n        return true;\n      if (sum < c)\n        ++l;\n      else\n        --r;\n    }\n\n    return false;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  bool judgeSquareSum(int c) {\n    unsigned l = 0;\n    unsigned r = sqrt(c);\n\n    while (l <= r) {\n      const unsigned sum = l * l + r * r;\n      if (sum == c)\n        return true;\n      if (sum < c)\n        ++l;\n      else\n        --r;\n    }\n\n    return false;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "valid-perfect-square",
+    "sum-of-squares-of-special-elements"
+  ],
+  "hasPythonJudge": false
+}

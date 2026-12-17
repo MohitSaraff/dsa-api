@@ -1,0 +1,75 @@
+{
+  "id": 807,
+  "slug": "longest-common-subsequence",
+  "title": "Longest Common Subsequence",
+  "difficulty": "Medium",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "String",
+    "Dynamic Programming"
+  ],
+  "statementMd": "Given two strings `text1` and `text2`, return *the length of their longest **common subsequence**. *If there is no **common subsequence**, return `0`.\n\nA **subsequence** of a string is a new string generated from the original string with some characters (can be none) deleted without changing the relative order of the remaining characters.\n\n- For example, `\"ace\"` is a subsequence of `\"abcde\"`.\n\nA **common subsequence** of two strings is a subsequence that is common to both strings.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** text1 = \"abcde\", text2 = \"ace\"\n**Output:** 3\n**Explanation:** The longest common subsequence is \"ace\" and its length is 3.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** text1 = \"abc\", text2 = \"abc\"\n**Output:** 3\n**Explanation:** The longest common subsequence is \"abc\" and its length is 3.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** text1 = \"abc\", text2 = \"def\"\n**Output:** 0\n**Explanation:** There is no such common subsequence, so the result is 0.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= text1.length, text2.length <= 1000`\n\n- `text1` and `text2` consist of only lowercase English characters.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Try dynamic programming. \r\nDP[i][j] represents the longest common subsequence of text1[0 ... i] & text2[0 ... j]."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "DP[i][j] = DP[i - 1][j - 1] + 1 , if text1[i] == text2[j]\r\nDP[i][j] = max(DP[i - 1][j], DP[i][j - 1]) , otherwise"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"root\":{\"val\":5,\"left\":{\"val\":3,\"left\":null,\"right\":null},\"right\":{\"val\":6,\"left\":null,\"right\":null}},\"target\":5}",
+      "expectedStdout": "{\"val\":5,\"left\":{\"val\":3,\"left\":null,\"right\":null},\"right\":null}"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"root\":{\"val\":5,\"left\":{\"val\":3,\"left\":null,\"right\":null},\"right\":{\"val\":6,\"left\":null,\"right\":null}},\"target\":6}",
+      "expectedStdout": "{\"val\":5,\"left\":{\"val\":3,\"left\":null,\"right\":null},\"right\":null}"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"root\":{\"val\":5,\"left\":{\"val\":3,\"left\":null,\"right\":null},\"right\":{\"val\":6,\"left\":null,\"right\":null}},\"target\":7}",
+      "expectedStdout": "{\"val\":5,\"left\":{\"val\":3,\"left\":null,\"right\":null},\"right\":{\"val\":6,\"left\":null,\"right\":null}}"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"root\":{\"val\":5,\"left\":{\"val\":3,\"left\":null,\"right\":null},\"right\":{\"val\":6,\"left\":null,\"right\":null}},\"target\":-1}",
+      "expectedStdout": "{\"val\":5,\"left\":{\"val\":3,\"left\":null,\"right\":null},\"right\":{\"val\":6,\"left\":null,\"right\":null}}"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"root\":{\"val\":5,\"left\":{\"val\":3,\"left\":null,\"right\":null},\"right\":{\"val\":6,\"left\":null,\"right\":null}},\"target\":10}",
+      "expectedStdout": "{\"val\":5,\"left\":{\"val\":3,\"left\":null,\"right\":null},\"right\":null}"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [
+    "longest-palindromic-subsequence",
+    "delete-operation-for-two-strings",
+    "shortest-common-supersequence",
+    "maximize-number-of-subsequences-in-a-string",
+    "subsequence-with-the-minimum-score"
+  ],
+  "hasPythonJudge": false
+}

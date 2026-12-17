@@ -1,0 +1,41 @@
+{
+  "id": 0,
+  "slug": "defanging-an-ip-address",
+  "title": "Defanging an IP Address",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "String"
+  ],
+  "statementMd": "Given a valid (IPv4) IP `address`, return a defanged version of that IP address.\n\n\r\n\r\nA *defanged IP address* replaces every period `\".\"` with `\"[.]\"`.\n\n\r\n\r\n \n\n\r\n**Example 1:**\n\n\r\n\n```\n**Input:** address = \"1.1.1.1\"\r\n**Output:** \"1[.]1[.]1[.]1\"\r\n\n```\n**Example 2:**\n\n\r\n\n```\n**Input:** address = \"255.100.50.0\"\r\n**Output:** \"255[.]100[.]50[.]0\"\r\n\n```\n\r\n \n\n\r\n**Constraints:**\n\n\r\n\r\n\r\n\n- The given `address` is a valid IPv4 address.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

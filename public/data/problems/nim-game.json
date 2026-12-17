@@ -1,0 +1,70 @@
+{
+  "id": 0,
+  "slug": "nim-game",
+  "title": "Nim Game",
+  "difficulty": "Easy",
+  "pattern": "math-geometry",
+  "topics": [
+    "Math",
+    "Brainteaser",
+    "Game Theory"
+  ],
+  "statementMd": "You are playing the following Nim Game with your friend:\n\n- Initially, there is a heap of stones on the table.\n\n- You and your friend will alternate taking turns, and **you go first**.\n\n- On each turn, the person whose turn it is will remove 1 to 3 stones from the heap.\n\n- The one who removes the last stone is the winner.\n\nGiven `n`, the number of stones in the heap, return `true`* if you can win the game assuming both you and your friend play optimally, otherwise return *`false`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** n = 4\n**Output:** false\n**Explanation:** These are the possible outcomes:\n1. You remove 1 stone. Your friend removes 3 stones, including the last stone. Your friend wins.\n2. You remove 2 stones. Your friend removes 2 stones, including the last stone. Your friend wins.\n3. You remove 3 stones. Your friend removes the last stone. Your friend wins.\nIn all outcomes, your friend wins.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** n = 1\n**Output:** true\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** n = 2\n**Output:** true\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= n <= 231 - 1`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "If there are 5 stones in the heap, could you figure out a way to remove the stones such that you will always be the winner?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a math geometry to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def canWinNim(self, n: int) -> bool:\n    return n % 4 != 0",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public boolean canWinNim(int n) {\n    return n % 4 != 0;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  bool canWinNim(int n) {\n    return n % 4 != 0;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "flip-game-ii"
+  ],
+  "hasPythonJudge": false
+}

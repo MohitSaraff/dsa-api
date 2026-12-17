@@ -1,0 +1,11 @@
+{
+  "name": "dsa-static-json-api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:data": "node scripts/build-dataset.mjs",
+    "verify:data": "node scripts/verify-dataset.mjs",
+    "dev": "node scripts/dev-server.mjs"
+  }
+}

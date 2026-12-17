@@ -1,0 +1,194 @@
+{
+  "id": 86,
+  "slug": "path-with-target-weight",
+  "title": "Path with Target Weight",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "arrays",
+    "dataset"
+  ],
+  "statementMd": "Given a 2D grid of integers representing weights, and a target weight, determine if there exists a path from the top-left cell (0, 0) to the bottom-right cell (m-1, n-1) such that the sum of weights along the path is greater than or equal to the target weight. You can only move down or right. Return 1 if such a path exists, and 0 otherwise.",
+  "constraintsMd": "- -10000 <= target <= 10000\n- -100 <= grid[i][j] <= 100\n- 1 <= m, n <= 50, where m is the number of rows and n is the number of columns in the grid.",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, grid: list, target: int) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"grid\":[[-100,-100],[-100,-100]],\"target\":-399}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"grid\":[[100,100],[100,100]],\"target\":301}",
+      "expectedStdout": "0"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"grid\":[[0,0],[0,0]],\"target\":0}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"grid\":[[1,2,3],[4,5,6]],\"target\":12}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"grid\":[[10,10,10,10],[10,10,10,10],[10,10,10,10],[10,10,10,10]],\"target\":30}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"grid\":[[-1,-2],[-3,-4]],\"target\":-9}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"grid\":[[5,5,5,5,5],[5,5,5,5,5],[5,5,5,5,5],[5,5,5,5,5],[5,5,5,5,5]],\"target\":23}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"grid\":[[1],[2],[3],[4],[5],[6],[7],[8],[9],[10],[11],[12],[13],[14],[15],[16],[17],[18],[19],[20]],\"target\":105}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"grid\":[[-50,50],[50,-50]],\"target\":0}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"grid\":[[1,1,1],[1,1,1],[1,1,1]],\"target\":7}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"grid\":[[-10,-10,-10],[-10,-10,-10],[-10,-10,-10]],\"target\":-25}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"grid\":[[100,100],[100,100]],\"target\":399}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"grid\":[[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]],\"target\":1}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"grid\":[[-1,-1,-1],[-1,-1,-1],[-1,-1,-1]],\"target\":-6}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"grid\":[[50,-50,50],[-50,50,-50],[50,-50,50]],\"target\":50}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"grid\":[[10,20,30],[40,50,60],[70,80,90]],\"target\":200}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 16,
+      "stdin": "{\"grid\":[[-1,1,-1],[1,-1,1],[-1,1,-1]],\"target\":-2}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"grid\":[[50,0,-50],[0,50,0],[-50,0,50]],\"target\":50}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 18,
+      "stdin": "{\"grid\":[[-5,-5],[-5,-5],[-5,-5],[-5,-5],[-5,-5]],\"target\":-15}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 19,
+      "stdin": "{\"grid\":[[1,2],[3,4],[5,6],[7,8],[9,10]],\"target\":30}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 20,
+      "stdin": "{\"grid\":[[0,0,0],[0,0,0],[0,0,0]],\"target\":0}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"grid\":[[-100,100,-100],[100,-100,100],[-100,100,-100]],\"target\":0}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 22,
+      "stdin": "{\"grid\":[[10,20,30],[40,50,60],[70,80,90],[100,110,120]],\"target\":350}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 23,
+      "stdin": "{\"grid\":[[-10,-20],[-30,-40],[-50,-60],[-70,-80],[-90,-100]],\"target\":-200}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 24,
+      "stdin": "{\"grid\":[[-50,50,-50],[50,-50,50],[-50,50,-50]],\"target\":-100}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 25,
+      "stdin": "{\"grid\":[[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1]],\"target\":10}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 26,
+      "stdin": "{\"grid\":[[100,100],[100,100],[100,100],[100,100]],\"target\":400}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 27,
+      "stdin": "{\"grid\":[[-10,-20,-30],[-40,-50,-60],[-70,-80,-90]],\"target\":-200}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 28,
+      "stdin": "{\"grid\":[[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0]],\"target\":1}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 29,
+      "stdin": "{\"grid\":[[50,0,-50,0],[0,50,0,-50],[-50,0,50,0],[0,-50,0,50]],\"target\":50}",
+      "expectedStdout": "1"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

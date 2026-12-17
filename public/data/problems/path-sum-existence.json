@@ -1,0 +1,194 @@
+{
+  "id": 456,
+  "slug": "path-sum-existence",
+  "title": "Path Sum Existence",
+  "difficulty": "Easy",
+  "pattern": "trees",
+  "topics": [
+    "dataset",
+    "trees"
+  ],
+  "statementMd": "Given a binary tree where each node contains an integer value, determine if there exists a root-to-leaf path such that the sum of all the node values along the path equals a given target sum. Return 1 if such a path exists, and 0 otherwise.",
+  "constraintsMd": "- -1000 <= targetSum <= 1000\n- -1000 <= Node.val <= 1000\n- The number of nodes in the tree is in the range [0, 5000].",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a trees to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, root: dict  # node dict; use TreeNode.from_dict() / ListNode.from_list(), targetSum: int) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"root\":{\"val\":0,\"left\":null,\"right\":null},\"targetSum\":0}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"root\":{\"val\":-10,\"left\":null,\"right\":{\"val\":10,\"left\":null,\"right\":null}},\"targetSum\":0}",
+      "expectedStdout": "1"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"root\":{\"val\":5,\"left\":{\"val\":4,\"left\":{\"val\":11,\"left\":{\"val\":7,\"left\":null,\"right\":null},\"right\":{\"val\":2,\"left\":null,\"right\":null}},\"right\":null},\"right\":{\"val\":8,\"left\":{\"val\":13,\"left\":null,\"right\":null},\"right\":{\"val\":4,\"left\":null,\"right\":{\"val\":1,\"left\":null,\"right\":null}}}},\"targetSum\":26}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"root\":null,\"targetSum\":10}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"root\":{\"val\":1,\"left\":{\"val\":2,\"left\":null,\"right\":null},\"right\":{\"val\":3,\"left\":null,\"right\":null}},\"targetSum\":4}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"root\":{\"val\":-5,\"left\":{\"val\":-3,\"left\":null,\"right\":null},\"right\":{\"val\":-2,\"left\":null,\"right\":null}},\"targetSum\":-10}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"root\":{\"val\":1000,\"left\":{\"val\":-1000,\"left\":null,\"right\":null},\"right\":null},\"targetSum\":0}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"root\":{\"val\":10,\"left\":{\"val\":10,\"left\":{\"val\":10,\"left\":null,\"right\":null},\"right\":null},\"right\":null},\"targetSum\":30}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"root\":{\"val\":0,\"left\":{\"val\":0,\"left\":null,\"right\":null},\"right\":null},\"targetSum\":0}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"root\":{\"val\":100,\"left\":null,\"right\":null},\"targetSum\":100}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"root\":{\"val\":10,\"left\":{\"val\":-10,\"left\":null,\"right\":null},\"right\":null},\"targetSum\":0}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"root\":{\"val\":-5,\"left\":{\"val\":-5,\"left\":null,\"right\":null},\"right\":{\"val\":10,\"left\":null,\"right\":null}},\"targetSum\":0}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"root\":{\"val\":10,\"left\":{\"val\":5,\"left\":{\"val\":5,\"left\":null,\"right\":null},\"right\":null},\"right\":null},\"targetSum\":20}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"root\":{\"val\":-1000,\"left\":{\"val\":1000,\"left\":null,\"right\":null},\"right\":null},\"targetSum\":0}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"root\":{\"val\":5,\"left\":{\"val\":-5,\"left\":null,\"right\":null},\"right\":{\"val\":-5,\"left\":null,\"right\":null}},\"targetSum\":-5}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"root\":{\"val\":1,\"left\":{\"val\":2,\"left\":{\"val\":3,\"left\":null,\"right\":null},\"right\":null},\"right\":null},\"targetSum\":6}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 16,
+      "stdin": "{\"root\":{\"val\":1000,\"left\":null,\"right\":null},\"targetSum\":1000}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"root\":{\"val\":-1000,\"left\":null,\"right\":null},\"targetSum\":-1000}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 18,
+      "stdin": "{\"root\":{\"val\":1,\"left\":{\"val\":2,\"left\":{\"val\":3,\"left\":{\"val\":4,\"left\":null,\"right\":null},\"right\":null},\"right\":null},\"right\":null},\"targetSum\":10}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 19,
+      "stdin": "{\"root\":{\"val\":10,\"left\":{\"val\":5,\"left\":null,\"right\":null},\"right\":{\"val\":5,\"left\":null,\"right\":null}},\"targetSum\":15}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 20,
+      "stdin": "{\"root\":{\"val\":0,\"left\":{\"val\":0,\"left\":{\"val\":0,\"left\":null,\"right\":null},\"right\":null},\"right\":null},\"targetSum\":0}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"root\":null,\"targetSum\":-1000}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 22,
+      "stdin": "{\"root\":{\"val\":-10,\"left\":{\"val\":-10,\"left\":null,\"right\":null},\"right\":{\"val\":20,\"left\":null,\"right\":null}},\"targetSum\":0}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 23,
+      "stdin": "{\"root\":{\"val\":500,\"left\":{\"val\":-250,\"left\":null,\"right\":null},\"right\":{\"val\":-250,\"left\":null,\"right\":null}},\"targetSum\":0}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 24,
+      "stdin": "{\"root\":{\"val\":0,\"left\":{\"val\":-1000,\"left\":null,\"right\":null},\"right\":null},\"targetSum\":-1000}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 25,
+      "stdin": "{\"root\":{\"val\":1000,\"left\":{\"val\":0,\"left\":null,\"right\":null},\"right\":null},\"targetSum\":1000}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 26,
+      "stdin": "{\"root\":null,\"targetSum\":0}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 27,
+      "stdin": "{\"root\":{\"val\":5,\"left\":{\"val\":4,\"left\":null,\"right\":null},\"right\":{\"val\":8,\"left\":null,\"right\":null}},\"targetSum\":9}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 28,
+      "stdin": "{\"root\":{\"val\":-500,\"left\":{\"val\":250,\"left\":null,\"right\":null},\"right\":{\"val\":250,\"left\":null,\"right\":null}},\"targetSum\":0}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 29,
+      "stdin": "{\"root\":{\"val\":0,\"left\":{\"val\":0,\"left\":null,\"right\":null},\"right\":{\"val\":0,\"left\":null,\"right\":null}},\"targetSum\":0}",
+      "expectedStdout": "1"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

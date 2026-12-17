@@ -1,0 +1,46 @@
+{
+  "id": 0,
+  "slug": "partition-array-according-to-given-pivot",
+  "title": "Partition Array According to Given Pivot",
+  "difficulty": "Medium",
+  "pattern": "two-pointers",
+  "topics": [
+    "Array",
+    "Two Pointers",
+    "Simulation"
+  ],
+  "statementMd": "You are given a **0-indexed** integer array `nums` and an integer `pivot`. Rearrange `nums` such that the following conditions are satisfied:\n\n- Every element less than `pivot` appears **before** every element greater than `pivot`.\n\n- Every element equal to `pivot` appears **in between** the elements less than and greater than `pivot`.\n\n- The **relative order** of the elements less than `pivot` and the elements greater than `pivot` is maintained.\n\n- More formally, consider every `pi`, `pj` where `pi` is the new position of the `ith` element and `pj` is the new position of the `jth` element. If `i < j` and **both** elements are smaller (*or larger*) than `pivot`, then `pi < pj`.\n\nReturn `nums`* after the rearrangement.*\n\n \n\n**Example 1:**\n\n```\n\n**Input:** nums = [9,12,5,10,14,3,10], pivot = 10\n**Output:** [9,5,3,10,10,12,14]\n**Explanation:**\nThe elements 9, 5, and 3 are less than the pivot so they are on the left side of the array.\nThe elements 12 and 14 are greater than the pivot so they are on the right side of the array.\nThe relative ordering of the elements less than and greater than pivot is also maintained. [9, 5, 3] and [12, 14] are the respective orderings.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** nums = [-3,4,3,2], pivot = 2\n**Output:** [-3,2,4,3]\n**Explanation:**\nThe element -3 is less than the pivot so it is on the left side of the array.\nThe elements 4 and 3 are greater than the pivot so they are on the right side of the array.\nThe relative ordering of the elements less than and greater than pivot is also maintained. [-3] and [4, 3] are the respective orderings.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= nums.length <= 105`\n\n- `-106 <= nums[i] <= 106`\n\n- `pivot` equals to an element of `nums`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Could you put the elements smaller than the pivot and greater than the pivot in a separate list as in the sequence that they occur?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "With the separate lists generated, could you then generate the result?"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "partition-list",
+    "rearrange-array-elements-by-sign"
+  ],
+  "hasPythonJudge": false
+}

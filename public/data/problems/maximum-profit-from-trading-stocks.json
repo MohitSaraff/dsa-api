@@ -1,0 +1,47 @@
+{
+  "id": 985,
+  "slug": "maximum-profit-from-trading-stocks",
+  "title": "Maximum Profit From Trading Stocks",
+  "difficulty": "Medium",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Dynamic Programming"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Think of the 0-1 Knapsack Problem."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "For the ith stock, the weight is present[i], and the value is future[i] - present[i]."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "best-time-to-buy-and-sell-stock",
+    "best-time-to-buy-and-sell-stock-ii",
+    "best-time-to-buy-and-sell-stock-iii",
+    "best-time-to-buy-and-sell-stock-iv"
+  ],
+  "hasPythonJudge": false
+}

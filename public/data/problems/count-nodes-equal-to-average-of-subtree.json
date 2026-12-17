@@ -1,0 +1,47 @@
+{
+  "id": 0,
+  "slug": "count-nodes-equal-to-average-of-subtree",
+  "title": "Count Nodes Equal to Average of Subtree",
+  "difficulty": "Medium",
+  "pattern": "trees",
+  "topics": [
+    "Tree",
+    "Depth-First Search",
+    "Binary Tree"
+  ],
+  "statementMd": "Given the `root` of a binary tree, return *the number of nodes where the value of the node is equal to the **average** of the values in its **subtree***.\n\n**Note:**\n\n- The **average** of `n` elements is the **sum** of the `n` elements divided by `n` and **rounded down** to the nearest integer.\n\n- A **subtree** of `root` is a tree consisting of `root` and all of its descendants.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** root = [4,8,5,0,1,null,6]\n**Output:** 5\n**Explanation:**\nFor the node with value 4: The average of its subtree is (4 + 8 + 5 + 0 + 1 + 6) / 6 = 24 / 6 = 4.\nFor the node with value 5: The average of its subtree is (5 + 6) / 2 = 11 / 2 = 5.\nFor the node with value 0: The average of its subtree is 0 / 1 = 0.\nFor the node with value 1: The average of its subtree is 1 / 1 = 1.\nFor the node with value 6: The average of its subtree is 6 / 1 = 6.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** root = [1]\n**Output:** 1\n**Explanation:** For the node with value 1: The average of its subtree is 1 / 1 = 1.\n\n```\n\n \n\n**Constraints:**\n\n- The number of nodes in the tree is in the range `[1, 1000]`.\n\n- `0 <= Node.val <= 1000`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "What information do we need to calculate the average? We need the sum of the values and the number of values."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Create a recursive function that returns the size of a node’s subtree, and the sum of the values of its subtree."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "maximum-average-subtree",
+    "insufficient-nodes-in-root-to-leaf-paths",
+    "count-nodes-equal-to-sum-of-descendants"
+  ],
+  "hasPythonJudge": false
+}

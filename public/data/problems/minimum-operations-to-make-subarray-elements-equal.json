@@ -1,0 +1,48 @@
+{
+  "id": 0,
+  "slug": "minimum-operations-to-make-subarray-elements-equal",
+  "title": "Minimum Operations to Make Subarray Elements Equal",
+  "difficulty": "Medium",
+  "pattern": "sliding-window",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "Math",
+    "Sliding Window",
+    "Heap (Priority Queue)"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "It can be proven that for each subarray of size `k`, one optimal common value is the median."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Use 2 multisets to maintain the median dynamically."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Calculate the sums of the 2 multisets dynamically to accelerate the answer calculation."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "find-median-from-data-stream",
+    "minimum-moves-to-equal-array-elements-ii"
+  ],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,42 @@
+{
+  "id": 0,
+  "slug": "minimum-equal-sum-of-two-arrays-after-replacing-zeros",
+  "title": "Minimum Equal Sum of Two Arrays After Replacing Zeros",
+  "difficulty": "Medium",
+  "pattern": "greedy",
+  "topics": [
+    "Array",
+    "Greedy"
+  ],
+  "statementMd": "You are given two arrays `nums1` and `nums2` consisting of positive integers.\n\nYou have to replace **all** the `0`'s in both arrays with **strictly** positive integers such that the sum of elements of both arrays becomes **equal**.\n\nReturn *the **minimum** equal sum you can obtain, or *`-1`* if it is impossible*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** nums1 = [3,2,0,1,0], nums2 = [6,5,0]\n**Output:** 12\n**Explanation:** We can replace 0's in the following way:\n- Replace the two 0's in nums1 with the values 2 and 4. The resulting array is nums1 = [3,2,2,1,4].\n- Replace the 0 in nums2 with the value 1. The resulting array is nums2 = [6,5,1].\nBoth arrays have an equal sum of 12. It can be shown that it is the minimum sum we can obtain.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** nums1 = [2,0,2,0], nums2 = [1,4]\n**Output:** -1\n**Explanation:** It is impossible to make the sum of both arrays equal.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= nums1.length, nums2.length <= 105`\n\n- `0 <= nums1[i], nums2[i] <= 106`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Consider we replace all the 0’s with 1’s on both arrays, the answer will be `-1` if there was no `0` in the array with the smaller sum of elements."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Otherwise, how can you update the value of exactly one of these `1`’s to make the sum of the two arrays equal?"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

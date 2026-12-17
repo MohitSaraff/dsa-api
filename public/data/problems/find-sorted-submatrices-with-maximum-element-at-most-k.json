@@ -1,0 +1,46 @@
+{
+  "id": 0,
+  "slug": "find-sorted-submatrices-with-maximum-element-at-most-k",
+  "title": "Find Sorted Submatrices With Maximum Element at Most K",
+  "difficulty": "Hard",
+  "pattern": "stack",
+  "topics": [
+    "Array",
+    "Stack",
+    "Matrix",
+    "Monotonic Stack"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Use monotonic stack."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Store for each element `grid[i][j]`, the longest increasing subarray of `grid[i]` ending at index `j`."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "maximal-rectangle"
+  ],
+  "hasPythonJudge": false
+}

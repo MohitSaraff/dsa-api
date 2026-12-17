@@ -1,0 +1,46 @@
+{
+  "id": 0,
+  "slug": "find-the-level-of-tree-with-minimum-sum",
+  "title": "Find the Level of Tree with Minimum Sum",
+  "difficulty": "Medium",
+  "pattern": "trees",
+  "topics": [
+    "Tree",
+    "Depth-First Search",
+    "Breadth-First Search",
+    "Binary Tree"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Run a DFS on the tree and update an array sum where sum[i] is the sum for level i."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "The answer is the first minimum element of sum."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "kth-largest-sum-in-a-binary-tree"
+  ],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,84 @@
+{
+  "id": 331,
+  "slug": "merge-k-sorted-arrays",
+  "title": "Merge K Sorted Arrays",
+  "difficulty": "Hard",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "dataset",
+    "sorting"
+  ],
+  "statementMd": "# Merging Sorted Arrays\nGiven k sorted arrays, merge them into one sorted array.",
+  "constraintsMd": "- -10^4 <= element <= 10^4\n- The total number of elements across all arrays will not exceed 10000.\n- Each array is sorted in ascending order.\n- 1 <= k <= 1000",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, arrays: list) -> list:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"arrays\":[[1,3,5],[2,4,6],[7,8,9]]}",
+      "expectedStdout": "[1,2,3,4,5,6,7,8,9]"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"arrays\":[[-10,-8,-6],[-5,-4,-3],[-2,-1,0]]}",
+      "expectedStdout": "[-10,-8,-6,-5,-4,-3,-2,-1,0]"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"arrays\":[[1],[2],[3],[4],[5],[6],[7],[8],[9],[10]]}",
+      "expectedStdout": "[1,2,3,4,5,6,7,8,9,10]"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"arrays\":[[],[],[],[],[]]}",
+      "expectedStdout": "[]"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"arrays\":[[1,1,1],[1,1,1],[1,1,1]]}",
+      "expectedStdout": "[1,1,1,1,1,1,1,1,1]"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"arrays\":[[-10000,-9999],[-9998,-9997],[-9996,-9995]]}",
+      "expectedStdout": "[-10000,-9999,-9998,-9997,-9996,-9995]"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"arrays\":[[10000,10000],[10000,10000],[10000,10000]]}",
+      "expectedStdout": "[10000,10000,10000,10000,10000,10000]"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"arrays\":[[5,10,15],[3,6,9],[1,2,4],[7,8,11],[12,13,14]]}",
+      "expectedStdout": "[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

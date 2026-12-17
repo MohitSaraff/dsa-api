@@ -1,0 +1,68 @@
+{
+  "id": 0,
+  "slug": "word-subsets",
+  "title": "Word Subsets",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "String"
+  ],
+  "statementMd": "You are given two string arrays `words1` and `words2`.\n\nA string `b` is a **subset** of string `a` if every letter in `b` occurs in `a` including multiplicity.\n\n- For example, `\"wrr\"` is a subset of `\"warrior\"` but is not a subset of `\"world\"`.\n\nA string `a` from `words1` is **universal** if for every string `b` in `words2`, `b` is a subset of `a`.\n\nReturn an array of all the **universal** strings in `words1`. You may return the answer in **any order**.\n\n \n\n**Example 1:**\n\n**Input:** words1 = [\"amazon\",\"apple\",\"facebook\",\"google\",\"leetcode\"], words2 = [\"e\",\"o\"]\n\n**Output:** [\"facebook\",\"google\",\"leetcode\"]\n\n**Example 2:**\n\n**Input:** words1 = [\"amazon\",\"apple\",\"facebook\",\"google\",\"leetcode\"], words2 = [\"lc\",\"eo\"]\n\n**Output:** [\"leetcode\"]\n\n**Example 3:**\n\n**Input:** words1 = [\"acaac\",\"cccbb\",\"aacbb\",\"caacc\",\"bcbbb\"], words2 = [\"c\",\"cc\",\"b\"]\n\n**Output:** [\"cccbb\"]\n\n \n\n**Constraints:**\n\n- `1 <= words1.length, words2.length <= 104`\n\n- `1 <= words1[i].length, words2[i].length <= 10`\n\n- `words1[i]` and `words2[i]` consist only of lowercase English letters.\n\n- All the strings of `words1` are **unique**.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def wordSubsets(self, A: List[str], B: List[str]) -> List[str]:\n    count = Counter()\n\n    for b in B:\n      count = count | Counter(b)\n\n    return [a for a in A if Counter(a) & count == count]",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public List<String> wordSubsets(String[] A, String[] B) {\n    List<String> ans = new ArrayList<>();\n    int[] countB = new int[26];\n\n    for (final String b : B) {\n      int[] temp = counter(b);\n      for (int i = 0; i < 26; ++i)\n        countB[i] = Math.max(countB[i], temp[i]);\n    }\n\n    for (final String a : A)\n      if (isUniversal(counter(a), countB))\n        ans.add(a);\n\n    return ans;\n  }\n\n  private int[] counter(final String s) {\n    int[] count = new int[26];\n    for (char c : s.toCharArray())\n      ++count[c - 'a'];\n    return count;\n  }\n\n  private boolean isUniversal(int[] countA, int[] countB) {\n    for (int i = 0; i < 26; ++i)\n      if (countA[i] < countB[i])\n        return false;\n    return true;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  vector<string> wordSubsets(vector<string>& A, vector<string>& B) {\n    vector<string> ans;\n    vector<int> countB(26);\n\n    for (const string& b : B) {\n      vector<int> temp = counter(b);\n      for (int i = 0; i < 26; ++i)\n        countB[i] = max(countB[i], temp[i]);\n    }\n\n    for (const string& a : A)\n      if (isUniversal(counter(a), countB))\n        ans.push_back(a);\n\n    return ans;\n  }\n\n private:\n  vector<int> counter(const string& s) {\n    vector<int> count(26);\n    for (char c : s)\n      ++count[c - 'a'];\n    return count;\n  }\n\n  bool isUniversal(vector<int> countA, vector<int>& countB) {\n    for (int i = 0; i < 26; ++i)\n      if (countA[i] < countB[i])\n        return false;\n    return true;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

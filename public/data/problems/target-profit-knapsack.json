@@ -1,0 +1,69 @@
+{
+  "id": 198,
+  "slug": "target-profit-knapsack",
+  "title": "Target Profit Knapsack",
+  "difficulty": "Medium",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "dataset",
+    "dp general"
+  ],
+  "statementMd": "Given a set of items, where each item has a weight and a profit, and a maximum weight capacity and a target profit. Determine if it is possible to select a subset of items such that the total weight is less than or equal to the capacity AND the total profit is exactly equal to the target profit. Return 1 if possible, and 0 otherwise.",
+  "constraintsMd": "- 1 ≤ target_profit ≤ 10000\n- 1 ≤ capacity ≤ 500\n- 1 ≤ item.profit ≤ 100 for each item in items\n- 1 ≤ item.weight ≤ 100 for each item in items\n- 1 ≤ items.length ≤ 100",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a dynamic programming to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, items: list, capacity: int, target_profit: int) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"items\":[{\"profit\":60,\"weight\":10},{\"profit\":100,\"weight\":20},{\"profit\":120,\"weight\":30}],\"capacity\":50,\"target_profit\":220}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"items\":[{\"profit\":60,\"weight\":10},{\"profit\":100,\"weight\":20}],\"capacity\":10,\"target_profit\":100}",
+      "expectedStdout": "0"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"items\":[{\"profit\":5,\"weight\":5},{\"profit\":5,\"weight\":5}],\"capacity\":10,\"target_profit\":10}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"items\":[{\"profit\":5,\"weight\":5},{\"profit\":5,\"weight\":5}],\"capacity\":9,\"target_profit\":10}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"items\":[{\"profit\":100,\"weight\":100}],\"capacity\":50,\"target_profit\":100}",
+      "expectedStdout": "0"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

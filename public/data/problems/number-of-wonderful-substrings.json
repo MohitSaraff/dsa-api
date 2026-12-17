@@ -1,0 +1,44 @@
+{
+  "id": 0,
+  "slug": "number-of-wonderful-substrings",
+  "title": "Number of Wonderful Substrings",
+  "difficulty": "Medium",
+  "pattern": "bit-manipulation",
+  "topics": [
+    "Hash Table",
+    "String",
+    "Bit Manipulation",
+    "Prefix Sum"
+  ],
+  "statementMd": "A **wonderful** string is a string where **at most one** letter appears an **odd** number of times.\n\n\r\n\r\n\r\n\n- For example, `\"ccjjc\"` and `\"abab\"` are wonderful, but `\"ab\"` is not.\r\n\r\n\r\nGiven a string `word` that consists of the first ten lowercase English letters (`'a'` through `'j'`), return *the **number of wonderful non-empty substrings** in *`word`*. If the same substring appears multiple times in *`word`*, then count **each occurrence** separately.*\n\n\r\n\r\nA **substring** is a contiguous sequence of characters in a string.\n\n\r\n\r\n \n\n\r\n**Example 1:**\n\n\r\n\r\n\n```\n\r\n**Input:** word = \"aba\"\r\n**Output:** 4\r\n**Explanation:** The four wonderful substrings are underlined below:\r\n- \"**a**ba\" -> \"a\"\r\n- \"a**b**a\" -> \"b\"\r\n- \"ab**a**\" -> \"a\"\r\n- \"**aba**\" -> \"aba\"\r\n\n```\n\r\n\r\n**Example 2:**\n\n\r\n\r\n\n```\n\r\n**Input:** word = \"aabb\"\r\n**Output:** 9\r\n**Explanation:** The nine wonderful substrings are underlined below:\r\n- \"**a**abb\" -> \"a\"\r\n- \"**aa**bb\" -> \"aa\"\r\n- \"**aab**b\" -> \"aab\"\r\n- \"**aabb**\" -> \"aabb\"\r\n- \"a**a**bb\" -> \"a\"\r\n- \"a**abb**\" -> \"abb\"\r\n- \"aa**b**b\" -> \"b\"\r\n- \"aa**bb**\" -> \"bb\"\r\n- \"aab**b**\" -> \"b\"\r\n\n```\n\r\n\r\n**Example 3:**\n\n\r\n\r\n\n```\n\r\n**Input:** word = \"he\"\r\n**Output:** 2\r\n**Explanation:** The two wonderful substrings are underlined below:\r\n- \"**h**e\" -> \"h\"\r\n- \"h**e**\" -> \"e\"\r\n\n```\n\r\n\r\n \n\n\r\n**Constraints:**\n\n\r\n\r\n\r\n\n- `1 <= word.length <= 105`\r\n\n- `word` consists of lowercase English letters from `'a'` to `'j'`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "For each prefix of the string, check which characters are of even frequency and which are not and represent it by a bitmask."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Find the other prefixes whose masks differs from the current prefix mask by at most one bit."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,72 @@
+{
+  "id": 0,
+  "slug": "brace-expansion",
+  "title": "Brace Expansion",
+  "difficulty": "Medium",
+  "pattern": "backtracking",
+  "topics": [
+    "String",
+    "Backtracking",
+    "Breadth-First Search"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "All generated strings are of the same size. How can we generate all of these strings?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Do a backtracking on which each level of it has to choose one single (e.g. 'a') character or any character of the given parenthesized group (e.g. \"{a,b,c}\")"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def expand(self, s: str) -> List[str]:\n    ans = []\n\n    def dfs(i: int, path: List[str]) -> None:\n      if i == len(s):\n        ans.append(''.join(path))\n        return\n      if s[i] == '{':\n        nextRightBraceIndex = s.find('}', i)\n        for c in s[i + 1:nextRightBraceIndex].split(','):\n          path.append(c)\n          dfs(nextRightBraceIndex + 1, path)\n          path.pop()\n      else:  # s[i] != '{'\n        path.append(s[i])\n        dfs(i + 1, path)\n        path.pop()\n\n    dfs(0, [])\n    return sorted(ans)",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public String[] expand(String s) {\n    List<String> ans = new ArrayList<>();\n\n    dfs(s, 0, new StringBuilder(), ans);\n    Collections.sort(ans);\n    return ans.toArray(new String[0]);\n  }\n\n  private void dfs(final String s, int i, StringBuilder sb, List<String> ans) {\n    if (i == s.length()) {\n      ans.add(sb.toString());\n      return;\n    }\n    if (s.charAt(i) == '{') {\n      final int nextRightBraceIndex = s.indexOf(\"}\", i);\n      for (final String c : s.substring(i + 1, nextRightBraceIndex).split(\",\")) {\n        sb.append(c);\n        dfs(s, nextRightBraceIndex + 1, sb, ans);\n        sb.deleteCharAt(sb.length() - 1);\n      }\n    } else { // s[i] != '{'\n      sb.append(s.charAt(i));\n      dfs(s, i + 1, sb, ans);\n      sb.deleteCharAt(sb.length() - 1);\n    }\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  vector<string> expand(string s) {\n    vector<string> ans;\n    string path;\n    dfs(s, 0, path, ans);\n    return ans;\n  }\n\n private:\n  void dfs(const string& s, int i, string& path, vector<string>& ans) {\n    if (i == s.length()) {\n      ans.push_back(path);\n      return;\n    }\n    if (s[i] == '{') {\n      const int nextRightBraceIndex = s.find_first_of('}', i);\n      for (const char c :\n           split(s.substr(i + 1, nextRightBraceIndex - i - 1), ',')) {\n        path.push_back(c);\n        dfs(s, nextRightBraceIndex + 1, path, ans);\n        path.pop_back();\n      }\n    } else {  // s[i] != '{'\n      path.push_back(s[i]);\n      dfs(s, i + 1, path, ans);\n      path.pop_back();\n    }\n  }\n\n  vector<char> split(const string& s, char delimiter) {\n    vector<char> splitted;\n    for (const char c : s)\n      if (c != delimiter)\n        splitted.push_back(c);\n    return splitted;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "decode-string",
+    "letter-case-permutation",
+    "brace-expansion-ii"
+  ],
+  "hasPythonJudge": false
+}

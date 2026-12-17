@@ -1,0 +1,80 @@
+{
+  "id": 513,
+  "slug": "the-mysterious-temple-of-anagrams-1785628802",
+  "title": "The Mysterious Temple of Anagrams",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [],
+  "statementMd": "In the heart of a mystical forest lies the Mysterious Temple of Anagrams. The temple has `n` stone pedestals, each with a word engraved on it. The words are related to an ancient language and can be transformed into each other by rearranging their letters. The high priest of the temple wants to find the minimum number of pedestals that need to be removed so that the remaining words are anagrams of each other. Given a list of `n` words, find the size of the largest subset of words that are anagrams of each other. The length of each word is at most `100` characters and `n` is at most `1000`. **Example**: If the input is `[\"listen\", \"silent\", \"enlist\", \"inlets\"]`, the output should be `4` because all the words are anagrams of each other. If the input is `[\"hello\", \"world\", \"hell\", \"owl\"]`, the output should be `1` because there are no pairs of anagrams.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, words: List[str]) -> int:\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"order\":3,\"node_keys\":[5,10],\"value_to_insert\":7}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"order\":3,\"node_keys\":[5,10],\"value_to_insert\":15}",
+      "expectedStdout": "1"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"order\":4,\"node_keys\":[1,2,3],\"value_to_insert\":4}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"order\":4,\"node_keys\":[1,2],\"value_to_insert\":3}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"order\":5,\"node_keys\":[10,20,30,40],\"value_to_insert\":50}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"order\":5,\"node_keys\":[10,20,30],\"value_to_insert\":25}",
+      "expectedStdout": "0"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Optimal Solution",
+      "language": "python",
+      "code": "class Solution:\n    def solve(self, words: List[str]) -> int:\n        anagrams = {}\n        for word in words:\n            sorted_word = ''.join(sorted(word))\n            if sorted_word in anagrams:\n                anagrams[sorted_word] += 1\n            else:\n                anagrams[sorted_word] = 1\n        return max(anagrams.values()) if anagrams else 0",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

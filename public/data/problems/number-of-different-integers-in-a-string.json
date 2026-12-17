@@ -1,0 +1,44 @@
+{
+  "id": 0,
+  "slug": "number-of-different-integers-in-a-string",
+  "title": "Number of Different Integers in a String",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Hash Table",
+    "String"
+  ],
+  "statementMd": "You are given a string `word` that consists of digits and lowercase English letters.\n\nYou will replace every non-digit character with a space. For example, `\"a123bc34d8ef34\"` will become `\" 123  34 8  34\"`. Notice that you are left with some integers that are separated by at least one space: `\"123\"`, `\"34\"`, `\"8\"`, and `\"34\"`.\n\nReturn *the number of **different** integers after performing the replacement operations on *`word`.\n\nTwo integers are considered different if their decimal representations **without any leading zeros** are different.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** word = \"a123bc34d8ef34\"\n**Output:** 3\n**Explanation: **The three different integers are \"123\", \"34\", and \"8\". Notice that \"34\" is only counted once.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** word = \"leet1234code234\"\n**Output:** 2\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** word = \"a1b01c001\"\n**Output:** 1\n**Explanation: **The three integers \"1\", \"01\", and \"001\" all represent the same integer because\nthe leading zeros are ignored when comparing their decimal values.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= word.length <= 1000`\n\n- `word` consists of digits and lowercase English letters.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Try to split the string so that each integer is in a different string."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Try to remove each integer's leading zeroes and compare the strings to find how many of them are unique."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "longest-subarray-with-maximum-bitwise-and"
+  ],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,95 @@
+{
+  "id": 710,
+  "slug": "find-the-derangement-of-an-array",
+  "title": "Find the Derangement of An Array",
+  "difficulty": "Medium",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Math",
+    "Dynamic Programming",
+    "Combinatorics"
+  ],
+  "statementMd": "Given two non-negative integers represented as strings, write a function to multiply these two numbers and return the result as a string. The input strings will not have any leading zeros, except for the case where the input string itself is '0'. You can assume that the input strings are valid and will not be empty. Your function should handle cases where the input strings are very large and may exceed the maximum limit of an integer in your programming language. **Example Use Cases:** * Multiplying '123' and '456' should return '56088'. * Multiplying '0' and '123' should return '0'.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a dynamic programming to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n  def findDerangement(self, n: int) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"num1\":\"123\",\"num2\":\"456\"}",
+      "expectedStdout": "56088"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"num1\":\"0\",\"num2\":\"123\"}",
+      "expectedStdout": "0"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"num1\":\"999\",\"num2\":\"999\"}",
+      "expectedStdout": "998001"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"num1\":\"123456789\",\"num2\":\"987654321\"}",
+      "expectedStdout": "121932631112635269"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"num1\":\"1000\",\"num2\":\"1000\"}",
+      "expectedStdout": "1000000"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def findDerangement(self, n: int) -> int:\n    kMod = 1_000_000_007\n\n    @functools.lru_cache(None)\n    def dp(i: int) -> int:\n      if i == 0:\n        return 1\n      if i == 1:\n        return 0\n      return (i - 1) * (dp(i - 1) + dp(i - 2)) % kMod\n\n    return dp(n)",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int findDerangement(int n) {\n    dp = new Long[n + 1];\n    return (int) find(n);\n  }\n\n  private static final int kMod = 1_000_000_007;\n  private Long[] dp;\n\n  private long find(int i) {\n    if (i == 0)\n      return 1;\n    if (i == 1)\n      return 0;\n    if (dp[i] != null)\n      return dp[i];\n    return dp[i] = (i - 1) * (find(i - 1) + find(i - 2)) % kMod;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int findDerangement(int n) {\n    dp.resize(n + 1);\n    return find(n);\n  }\n\n private:\n  constexpr static int kMod = 1'000'000'007;\n  vector<int> dp;\n\n  int find(int i) {\n    if (i == 0)\n      return 1;\n    if (i == 1)\n      return 0;\n    if (dp[i])\n      return dp[i];\n    return dp[i] = (i - 1L) * (find(i - 1) + find(i - 2)) % kMod;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

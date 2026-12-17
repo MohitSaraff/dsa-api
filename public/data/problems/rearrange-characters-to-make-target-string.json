@@ -1,0 +1,46 @@
+{
+  "id": 0,
+  "slug": "rearrange-characters-to-make-target-string",
+  "title": "Rearrange Characters to Make Target String",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Hash Table",
+    "String",
+    "Counting"
+  ],
+  "statementMd": "You are given two **0-indexed** strings `s` and `target`. You can take some letters from `s` and rearrange them to form new strings.\n\nReturn* the **maximum** number of copies of *`target`* that can be formed by taking letters from *`s`* and rearranging them.*\n\n \n\n**Example 1:**\n\n```\n\n**Input:** s = \"ilovecodingonleetcode\", target = \"code\"\n**Output:** 2\n**Explanation:**\nFor the first copy of \"code\", take the letters at indices 4, 5, 6, and 7.\nFor the second copy of \"code\", take the letters at indices 17, 18, 19, and 20.\nThe strings that are formed are \"ecod\" and \"code\" which can both be rearranged into \"code\".\nWe can make at most two copies of \"code\", so we return 2.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** s = \"abcba\", target = \"abc\"\n**Output:** 1\n**Explanation:**\nWe can make one copy of \"abc\" by taking the letters at indices 0, 1, and 2.\nWe can make at most one copy of \"abc\", so we return 1.\nNote that while there is an extra 'a' and 'b' at indices 3 and 4, we cannot reuse the letter 'c' at index 2, so we cannot make a second copy of \"abc\".\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** s = \"abbaccaddaeea\", target = \"aaaaa\"\n**Output:** 1\n**Explanation:**\nWe can make one copy of \"aaaaa\" by taking the letters at indices 0, 3, 6, 9, and 12.\nWe can make at most one copy of \"aaaaa\", so we return 1.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= s.length <= 100`\n\n- `1 <= target.length <= 10`\n\n- `s` and `target` consist of lowercase English letters.\n\n \n\n**Note:** This question is the same as  1189: Maximum Number of Balloons.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Count the frequency of each character in s and target."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Consider each letter one at a time. If there are x occurrences of a letter in s and y occurrences of the same letter in target, how many copies of this letter can we make?"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "We can make floor(x / y) copies of the letter."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "find-words-that-can-be-formed-by-characters",
+    "maximum-number-of-occurrences-of-a-substring"
+  ],
+  "hasPythonJudge": false
+}

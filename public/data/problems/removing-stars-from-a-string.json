@@ -1,0 +1,46 @@
+{
+  "id": 0,
+  "slug": "removing-stars-from-a-string",
+  "title": "Removing Stars From a String",
+  "difficulty": "Medium",
+  "pattern": "stack",
+  "topics": [
+    "String",
+    "Stack",
+    "Simulation"
+  ],
+  "statementMd": "You are given a string `s`, which contains stars `*`.\n\nIn one operation, you can:\n\n- Choose a star in `s`.\n\n- Remove the closest **non-star** character to its **left**, as well as remove the star itself.\n\nReturn *the string after **all** stars have been removed*.\n\n**Note:**\n\n- The input will be generated such that the operation is always possible.\n\n- It can be shown that the resulting string will always be unique.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** s = \"leet**cod*e\"\n**Output:** \"lecoe\"\n**Explanation:** Performing the removals from left to right:\n- The closest character to the 1st star is 't' in \"lee**t****cod*e\". s becomes \"lee*cod*e\".\n- The closest character to the 2nd star is 'e' in \"le**e***cod*e\". s becomes \"lecod*e\".\n- The closest character to the 3rd star is 'd' in \"leco**d***e\". s becomes \"lecoe\".\nThere are no more stars, so we return \"lecoe\".\n```\n\n**Example 2:**\n\n```\n\n**Input:** s = \"erase*****\"\n**Output:** \"\"\n**Explanation:** The entire string is removed, so we return an empty string.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= s.length <= 105`\n\n- `s` consists of lowercase English letters and stars `*`.\n\n- The operation above can be performed on `s`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "What data structure could we use to efficiently perform these removals?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Use a stack to store the characters. Pop one character off the stack at each star. Otherwise, we push the character onto the stack."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "backspace-string-compare",
+    "remove-all-adjacent-duplicates-in-string"
+  ],
+  "hasPythonJudge": false
+}

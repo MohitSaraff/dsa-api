@@ -1,0 +1,69 @@
+{
+  "id": 0,
+  "slug": "recover-binary-search-tree",
+  "title": "Recover Binary Search Tree",
+  "difficulty": "Medium",
+  "pattern": "binary-search",
+  "topics": [
+    "Tree",
+    "Depth-First Search",
+    "Binary Search Tree",
+    "Binary Tree"
+  ],
+  "statementMd": "You are given the `root` of a binary search tree (BST), where the values of **exactly** two nodes of the tree were swapped by mistake. *Recover the tree without changing its structure*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** root = [1,3,null,null,2]\n**Output:** [3,1,null,null,2]\n**Explanation:** 3 cannot be a left child of 1 because 3 > 1. Swapping 1 and 3 makes the BST valid.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** root = [3,1,4,null,null,2]\n**Output:** [2,1,4,null,null,3]\n**Explanation:** 2 cannot be in the right subtree of 3 because 2 < 3. Swapping 2 and 3 makes the BST valid.\n\n```\n\n \n\n**Constraints:**\n\n- The number of nodes in the tree is in the range `[2, 1000]`.\n\n- `-231 <= Node.val <= 231 - 1`\n\n \n\n**Follow up:** A solution using `O(n)` space is pretty straight-forward. Could you devise a constant `O(1)` space solution?",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a binary search to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def recoverTree(self, root: Optional[TreeNode]) -> None:\n    def swap(x: Optional[TreeNode], y: Optional[TreeNode]) -> None:\n      temp = x.val\n      x.val = y.val\n      y.val = temp\n\n    def inorder(root: Optional[TreeNode]) -> None:\n      if not root:\n        return\n\n      inorder(root.left)\n\n      if self.pred and root.val < self.pred.val:\n        self.y = root\n        if not self.x:\n          self.x = self.pred\n        else:\n          return\n      self.pred = root\n\n      inorder(root.right)\n\n    inorder(root)\n    swap(self.x, self.y)\n\n  pred = None\n  x = None  # 1st wrong node\n  y = None  # 2nd wrong node",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public void recoverTree(TreeNode root) {\n    inorder(root);\n    swap(x, y);\n  }\n\n  private TreeNode pred = null;\n  private TreeNode x = null;\n  private TreeNode y = null;\n\n  private void inorder(TreeNode root) {\n    if (root == null)\n      return;\n\n    inorder(root.left);\n\n    if (pred != null && root.val < pred.val) {\n      y = root;\n      if (x == null)\n        x = pred;\n      else\n        return;\n    }\n    pred = root;\n\n    inorder(root.right);\n  }\n\n  private void swap(TreeNode x, TreeNode y) {\n    final int temp = x.val;\n    x.val = y.val;\n    y.val = temp;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  void recoverTree(TreeNode* root) {\n    inorder(root);\n    swap(x, y);\n  }\n\n private:\n  TreeNode* pred = nullptr;\n  TreeNode* x = nullptr;  // 1st wrong node\n  TreeNode* y = nullptr;  // 2nd wrond node\n\n  void inorder(TreeNode* root) {\n    if (root == nullptr)\n      return;\n\n    inorder(root->left);\n\n    if (pred && root->val < pred->val) {\n      y = root;\n      if (x == nullptr)\n        x = pred;\n      else\n        return;\n    }\n    pred = root;\n\n    inorder(root->right);\n  }\n\n  void swap(TreeNode* x, TreeNode* y) {\n    const int temp = x->val;\n    x->val = y->val;\n    y->val = temp;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

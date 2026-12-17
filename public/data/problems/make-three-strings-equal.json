@@ -1,0 +1,43 @@
+{
+  "id": 0,
+  "slug": "make-three-strings-equal",
+  "title": "Make Three Strings Equal",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "String"
+  ],
+  "statementMd": "You are given three strings: `s1`, `s2`, and `s3`. In one operation you can choose one of these strings and delete its **rightmost** character. Note that you **cannot** completely empty a string.\n\nReturn the *minimum number of operations* required to make the strings equal*. *If it is impossible to make them equal, return `-1`.\n\n \n\n**Example 1:**\n\n**Input: **s1 = \"abc\", s2 = \"abb\", s3 = \"ab\"\n\n**Output: **2\n\n**Explanation: **Deleting the rightmost character from both `s1` and `s2` will result in three equal strings.\n\n**Example 2:**\n\n**Input: **s1 = \"dac\", s2 = \"bac\", s3 = \"cac\"\n\n**Output: **-1\n\n**Explanation:** Since the first letters of `s1` and `s2` differ, they cannot be made equal.\n\n \n\n**Constraints:**\n\n- `1 <= s1.length, s2.length, s3.length <= 100`\n\n- `s1`, `s2` and `s3` consist only of lowercase English letters.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Calculate the length of the longest common prefix of the `3` strings."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "delete-operation-for-two-strings"
+  ],
+  "hasPythonJudge": false
+}

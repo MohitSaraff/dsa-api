@@ -1,0 +1,44 @@
+{
+  "id": 0,
+  "slug": "count-the-number-of-arrays-with-k-matching-adjacent-elements",
+  "title": "Count the Number of Arrays with K Matching Adjacent Elements",
+  "difficulty": "Hard",
+  "pattern": "math-geometry",
+  "topics": [
+    "Math",
+    "Combinatorics"
+  ],
+  "statementMd": "You are given three integers `n`, `m`, `k`. A **good array** `arr` of size `n` is defined as follows:\n\n- Each element in `arr` is in the **inclusive** range `[1, m]`.\n\n- *Exactly* `k` indices `i` (where `1 <= i < n`) satisfy the condition `arr[i - 1] == arr[i]`.\n\nReturn the number of **good arrays** that can be formed.\n\nSince the answer may be very large, return it **modulo **`109 + 7`.\n\n \n\n**Example 1:**\n\n**Input:** n = 3, m = 2, k = 1\n\n**Output:** 4\n\n**Explanation:**\n\n- There are 4 good arrays. They are `[1, 1, 2]`, `[1, 2, 2]`, `[2, 1, 1]` and `[2, 2, 1]`.\n\n- Hence, the answer is 4.\n\n**Example 2:**\n\n**Input:** n = 4, m = 2, k = 2\n\n**Output:** 6\n\n**Explanation:**\n\n- The good arrays are `[1, 1, 1, 2]`, `[1, 1, 2, 2]`, `[1, 2, 2, 2]`, `[2, 1, 1, 1]`, `[2, 2, 1, 1]` and `[2, 2, 2, 1]`.\n\n- Hence, the answer is 6.\n\n**Example 3:**\n\n**Input:** n = 5, m = 2, k = 0\n\n**Output:** 2\n\n**Explanation:**\n\n- The good arrays are `[1, 2, 1, 2, 1]` and `[2, 1, 2, 1, 2]`. Hence, the answer is 2.\n\n \n\n**Constraints:**\n\n- `1 <= n <= 105`\n\n- `1 <= m <= 105`\n\n- `0 <= k <= n - 1`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "The first position `arr[0]` has `m` choices."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "For each of the remaining `n - 1` indices, `0 < i < n`, select `k` positions from left to right and set `arr[i] = arr[i - 1]`."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "For all other indices, `set arr[i] != arr[i - 1]` with (`m - 1`) choices for each of the `n - 1 - k` positions."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "count-good-numbers"
+  ],
+  "hasPythonJudge": false
+}

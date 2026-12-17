@@ -1,0 +1,47 @@
+{
+  "id": 968,
+  "slug": "number-of-ways-to-divide-a-long-corridor",
+  "title": "Number of Ways to Divide a Long Corridor",
+  "difficulty": "Hard",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Math",
+    "String",
+    "Dynamic Programming"
+  ],
+  "statementMd": "Along a long library corridor, there is a line of seats and decorative plants. You are given a **0-indexed** string `corridor` of length `n` consisting of letters `'S'` and `'P'` where each `'S'` represents a seat and each `'P'` represents a plant.\n\nOne room divider has **already** been installed to the left of index `0`, and **another** to the right of index `n - 1`. Additional room dividers can be installed. For each position between indices `i - 1` and `i` (`1 <= i <= n - 1`), at most one divider can be installed.\n\nDivide the corridor into non-overlapping sections, where each section has **exactly two seats** with any number of plants. There may be multiple ways to perform the division. Two ways are **different** if there is a position with a room divider installed in the first way but not in the second way.\n\nReturn *the number of ways to divide the corridor*. Since the answer may be very large, return it **modulo** `109 + 7`. If there is no way, return `0`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** corridor = \"SSPPSPS\"\n**Output:** 3\n**Explanation:** There are 3 different ways to divide the corridor.\nThe black bars in the above image indicate the two room dividers already installed.\nNote that in each of the ways, **each** section has exactly **two** seats.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** corridor = \"PPSPSP\"\n**Output:** 1\n**Explanation:** There is only 1 way to divide the corridor, by not installing any additional dividers.\nInstalling any would create some section that does not have exactly two seats.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** corridor = \"S\"\n**Output:** 0\n**Explanation:** There is no way to divide the corridor because there will always be a section that does not have exactly two seats.\n\n```\n\n \n\n**Constraints:**\n\n- `n == corridor.length`\n\n- `1 <= n <= 105`\n\n- `corridor[i]` is either `'S'` or `'P'`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Divide the corridor into segments. Each segment has two seats, starts precisely with one seat, and ends precisely with the other seat."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "How many dividers can you install between two adjacent segments? You must install precisely one. Otherwise, you would have created a section with not exactly two seats."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "If there are k plants between two adjacent segments, there are k + 1 positions (ways) you could install the divider you must install."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "decode-ways-ii",
+    "minimum-cost-to-cut-a-stick",
+    "ways-to-split-array-into-three-subarrays"
+  ],
+  "hasPythonJudge": false
+}

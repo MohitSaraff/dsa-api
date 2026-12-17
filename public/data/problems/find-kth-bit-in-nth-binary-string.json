@@ -1,0 +1,43 @@
+{
+  "id": 872,
+  "slug": "find-kth-bit-in-nth-binary-string",
+  "title": "Find Kth Bit in Nth Binary String",
+  "difficulty": "Medium",
+  "pattern": "backtracking",
+  "topics": [
+    "String",
+    "Recursion",
+    "Simulation"
+  ],
+  "statementMd": "Given two positive integers `n` and `k`, the binary string `Sn` is formed as follows:\n\n- `S1 = \"0\"`\n\n- `Si = Si - 1 + \"1\" + reverse(invert(Si - 1))` for `i > 1`\n\nWhere `+` denotes the concatenation operation, `reverse(x)` returns the reversed string `x`, and `invert(x)` inverts all the bits in `x` (`0` changes to `1` and `1` changes to `0`).\n\nFor example, the first four strings in the above sequence are:\n\n- `S1 = \"0\"`\n\n- `S2 = \"0**1**1\"`\n\n- `S3 = \"011**1**001\"`\n\n- `S4 = \"0111001**1**0110001\"`\n\nReturn *the* `kth` *bit* *in* `Sn`. It is guaranteed that `k` is valid for the given `n`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** n = 3, k = 1\n**Output:** \"0\"\n**Explanation:** S3 is \"**0**111001\".\nThe 1st bit is \"0\".\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** n = 4, k = 11\n**Output:** \"1\"\n**Explanation:** S4 is \"0111001101**1**0001\".\nThe 11th bit is \"1\".\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= n <= 20`\n\n- `1 <= k <= 2n - 1`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Since n is small, we can simply simulate the process of constructing S1 to Sn."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a backtracking to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,76 @@
+{
+  "id": 0,
+  "slug": "count-primes",
+  "title": "Count Primes",
+  "difficulty": "Medium",
+  "pattern": "math-geometry",
+  "topics": [
+    "Array",
+    "Math",
+    "Enumeration",
+    "Number Theory"
+  ],
+  "statementMd": "Given an integer `n`, return *the number of prime numbers that are strictly less than* `n`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** n = 10\n**Output:** 4\n**Explanation:** There are 4 prime numbers less than 10, they are 2, 3, 5, 7.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** n = 0\n**Output:** 0\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** n = 1\n**Output:** 0\n\n```\n\n \n\n**Constraints:**\n\n- `0 <= n <= 5 * 106`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Checking all the integers in the range [1, n - 1] is not efficient. Think about a better approach."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Since most of the numbers are not primes, we need a fast approach to exclude the non-prime integers."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Use Sieve of Eratosthenes."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def countPrimes(self, n: int) -> int:\n    if n <= 2:\n      return 0\n\n    isPrime = [False] * 2 + [True] * (n - 2)\n\n    for i in range(2, int(n**0.5) + 1):\n      if isPrime[i]:\n        for j in range(i * i, n, i):\n          isPrime[j] = False\n\n    return sum(isPrime)",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int countPrimes(int n) {\n    if (n <= 2)\n      return 0;\n\n    int ans = 0;\n    boolean[] prime = new boolean[n];\n    Arrays.fill(prime, 2, n, true);\n\n    for (int i = 0; i < Math.sqrt(n); ++i)\n      if (prime[i])\n        for (int j = i * i; j < n; j += i)\n          prime[j] = false;\n\n    for (final boolean p : prime)\n      if (p)\n        ++ans;\n\n    return ans;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int countPrimes(int n) {\n    if (n <= 2)\n      return false;\n\n    vector<bool> prime(n, true);\n    prime[0] = false;\n    prime[1] = false;\n\n    for (int i = 0; i < sqrt(n); ++i)\n      if (prime[i])\n        for (int j = i * i; j < n; j += i)\n          prime[j] = false;\n\n    return count(begin(prime), end(prime), true);\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "ugly-number",
+    "ugly-number-ii",
+    "perfect-squares",
+    "number-of-common-factors",
+    "prime-pairs-with-target-sum",
+    "find-the-count-of-numbers-which-are-not-special"
+  ],
+  "hasPythonJudge": false
+}

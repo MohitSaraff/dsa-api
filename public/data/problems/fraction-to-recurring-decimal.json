@@ -1,0 +1,68 @@
+{
+  "id": 0,
+  "slug": "fraction-to-recurring-decimal",
+  "title": "Fraction to Recurring Decimal",
+  "difficulty": "Medium",
+  "pattern": "math-geometry",
+  "topics": [
+    "Hash Table",
+    "Math",
+    "String"
+  ],
+  "statementMd": "Given two integers representing the `numerator` and `denominator` of a fraction, return *the fraction in string format*.\n\nIf the fractional part is repeating, enclose the repeating part in parentheses.\n\nIf multiple answers are possible, return **any of them**.\n\nIt is **guaranteed** that the length of the answer string is less than `104` for all the given inputs.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** numerator = 1, denominator = 2\n**Output:** \"0.5\"\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** numerator = 2, denominator = 1\n**Output:** \"2\"\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** numerator = 4, denominator = 333\n**Output:** \"0.(012)\"\n\n```\n\n \n\n**Constraints:**\n\n- `-231 <= numerator, denominator <= 231 - 1`\n\n- `denominator != 0`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "No scary math, just apply elementary math knowledge. Still remember how to perform a *long division*?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Try a long division on 4/9, the repeating part is obvious. Now try 4/333. Do you see a pattern?"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Notice that once the remainder starts repeating, so does the divided result."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def fractionToDecimal(self, numerator: int, denominator: int) -> str:\n    if numerator == 0:\n      return '0'\n\n    ans = ''\n\n    if (numerator < 0) ^ (denominator < 0):\n      ans += '-'\n\n    numerator = abs(numerator)\n    denominator = abs(denominator)\n    ans += str(numerator // denominator)\n\n    if numerator % denominator == 0:\n      return ans\n\n    ans += '.'\n    dict = {}\n\n    remainder = numerator % denominator\n    while remainder:\n      if remainder in dict:\n        ans = ans[:dict[remainder]] + '(' + ans[dict[remainder]:] + ')'\n        break\n      dict[remainder] = len(ans)\n      remainder *= 10\n      ans += str(remainder // denominator)\n      remainder %= denominator\n\n    return ans",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public String fractionToDecimal(int numerator, int denominator) {\n    if (numerator == 0)\n      return \"0\";\n\n    StringBuilder sb = new StringBuilder();\n\n    if (numerator < 0 ^ denominator < 0)\n      sb.append(\"-\");\n\n    long n = Math.abs((long) numerator);\n    long d = Math.abs((long) denominator);\n    sb.append(n / d);\n\n    if (n % d == 0)\n      return sb.toString();\n\n    sb.append(\".\");\n    Map<Long, Integer> seen = new HashMap<>();\n\n    for (long r = n % d; r > 0; r %= d) {\n      if (seen.containsKey(r)) {\n        sb.insert(seen.get(r), \"(\");\n        sb.append(\")\");\n        break;\n      }\n      seen.put(r, sb.length());\n      r *= 10;\n      sb.append(r / d);\n    }\n\n    return sb.toString();\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  string fractionToDecimal(int numerator, int denominator) {\n    if (numerator == 0)\n      return \"0\";\n\n    string ans;\n\n    if (numerator < 0 ^ denominator < 0)\n      ans += \"-\";\n\n    long n = labs(numerator);\n    long d = labs(denominator);\n    ans += to_string(n / d);\n\n    if (n % d == 0)\n      return ans;\n\n    ans += '.';\n    unordered_map<int, int> seen;\n\n    for (long r = n % d; r; r %= d) {\n      if (seen.count(r)) {\n        ans.insert(seen[r], 1, '(');\n        ans += ')';\n        break;\n      }\n      seen[r] = ans.size();\n      r *= 10;\n      ans += to_string(r / d);\n    }\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

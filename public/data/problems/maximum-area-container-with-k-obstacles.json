@@ -1,0 +1,69 @@
+{
+  "id": 51,
+  "slug": "maximum-area-container-with-k-obstacles",
+  "title": "Maximum Area Container with K Obstacles",
+  "difficulty": "Hard",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "arrays",
+    "dataset"
+  ],
+  "statementMd": "Given n non-negative integers representing an elevation map where the width of each bar is 1, and an integer k representing the maximum number of obstacles allowed, find the maximum amount of water a container can contain, considering the obstacles present within the container. An obstacle is defined as a vertical bar with a height greater than or equal to the water level at that point. Return 1 if a valid container is found, otherwise return 0.",
+  "constraintsMd": "- 0 <= k <= 10^5\n- 0 <= heights[i] <= 10^4\n- 2 <= heights.length <= 10^5",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, k: int, heights: list) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"k\":0,\"heights\":[1,8,6,2,5,4,8,3,7]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"k\":0,\"heights\":[1,1]}",
+      "expectedStdout": "0"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"k\":0,\"heights\":[4,3,2,1,4]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"k\":1,\"heights\":[1,5,4,3]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"k\":10,\"heights\":[1,2,3,4,5]}",
+      "expectedStdout": "1"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

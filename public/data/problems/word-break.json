@@ -1,0 +1,101 @@
+{
+  "id": 631,
+  "slug": "word-break",
+  "title": "Word Break",
+  "difficulty": "Medium",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "String",
+    "Dynamic Programming",
+    "Trie",
+    "Memoization"
+  ],
+  "statementMd": "Given a string `s` and a dictionary of strings `wordDict`, return `true` if `s` can be segmented into a space-separated sequence of one or more dictionary words.\n\n**Note** that the same word in the dictionary may be reused multiple times in the segmentation.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** s = \"leetcode\", wordDict = [\"leet\",\"code\"]\n**Output:** true\n**Explanation:** Return true because \"leetcode\" can be segmented as \"leet code\".\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** s = \"applepenapple\", wordDict = [\"apple\",\"pen\"]\n**Output:** true\n**Explanation:** Return true because \"applepenapple\" can be segmented as \"apple pen apple\".\nNote that you are allowed to reuse a dictionary word.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** s = \"catsandog\", wordDict = [\"cats\",\"dog\",\"sand\",\"and\",\"cat\"]\n**Output:** false\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= s.length <= 300`\n\n- `1 <= wordDict.length <= 1000`\n\n- `1 <= wordDict[i].length <= 20`\n\n- `s` and `wordDict[i]` consist of only lowercase English letters.\n\n- All the strings of `wordDict` are **unique**.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a dynamic programming to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n  def wordBreak(self, s: str, wordDict: List[str]) -> bool:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"head\":{\"value\":1,\"next\":{\"value\":2,\"next\":{\"value\":3,\"next\":null}}}}",
+      "expectedStdout": "{\"value\":1,\"next\":{\"value\":2,\"next\":{\"value\":3,\"next\":null}}}"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"head\":{\"value\":1,\"next\":{\"value\":2,\"next\":{\"value\":3,\"next\":{\"value\":1,\"next\":null}}}}}",
+      "expectedStdout": "{\"value\":1,\"next\":{\"value\":2,\"next\":{\"value\":3,\"next\":null}}}"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"head\":{\"value\":1,\"next\":{\"value\":2,\"next\":{\"value\":3,\"next\":{\"value\":4,\"next\":{\"value\":2,\"next\":null}}}}}}",
+      "expectedStdout": "{\"value\":1,\"next\":{\"value\":2,\"next\":{\"value\":3,\"next\":{\"value\":4,\"next\":null}}}}"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"head\":{\"value\":1,\"next\":{\"value\":2,\"next\":{\"value\":3,\"next\":{\"value\":1,\"next\":{\"value\":2,\"next\":null}}}}}}",
+      "expectedStdout": "{\"value\":1,\"next\":{\"value\":2,\"next\":{\"value\":3,\"next\":null}}}"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"head\":{\"value\":1,\"next\":null}}",
+      "expectedStdout": "{\"value\":1,\"next\":null}"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def wordBreak(self, s: str, wordDict: List[str]) -> bool:\n    wordSet = set(wordDict)\n\n    @functools.lru_cache(None)\n    def wordBreak(s: str) -> bool:\n      if s in wordSet:\n        return True\n      return any(s[:i] in wordSet and wordBreak(s[i:]) for i in range(len(s)))\n\n    return wordBreak(s)",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public boolean wordBreak(String s, List<String> wordDict) {\n    return wordBreak(s, new HashSet<>(wordDict), new HashMap<>());\n  }\n\n  private boolean wordBreak(final String s, Set<String> wordSet, Map<String, Boolean> memo) {\n    if (memo.containsKey(s))\n      return memo.get(s);\n    if (wordSet.contains(s)) {\n      memo.put(s, true);\n      return true;\n    }\n\n    // 1 <= prefix.length() < s.length()\n    for (int i = 1; i < s.length(); ++i) {\n      final String prefix = s.substring(0, i);\n      final String suffix = s.substring(i);\n      if (wordSet.contains(prefix) && wordBreak(suffix, wordSet, memo)) {\n        memo.put(s, true);\n        return true;\n      }\n    }\n\n    memo.put(s, false);\n    return false;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  bool wordBreak(string s, vector<string>& wordDict) {\n    return wordBreak(s, {begin(wordDict), end(wordDict)}, {});\n  }\n\n private:\n  bool wordBreak(const string& s, const unordered_set<string>&& wordSet,\n                 unordered_map<string, bool>&& memo) {\n    if (wordSet.count(s))\n      return true;\n    if (memo.count(s))\n      return memo[s];\n\n    // 1 <= prefix.length() < s.length()\n    for (int i = 1; i < s.length(); ++i) {\n      const string& prefix = s.substr(0, i);\n      const string& suffix = s.substr(i);\n      if (wordSet.count(prefix) && wordBreak(suffix, move(wordSet), move(memo)))\n        return memo[s] = true;\n    }\n\n    return memo[s] = false;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "word-break-ii",
+    "extra-characters-in-a-string"
+  ],
+  "hasPythonJudge": false
+}

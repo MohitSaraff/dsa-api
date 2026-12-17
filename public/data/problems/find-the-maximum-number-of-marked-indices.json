@@ -1,0 +1,47 @@
+{
+  "id": 0,
+  "slug": "find-the-maximum-number-of-marked-indices",
+  "title": "Find the Maximum Number of Marked Indices",
+  "difficulty": "Medium",
+  "pattern": "two-pointers",
+  "topics": [
+    "Array",
+    "Two Pointers",
+    "Binary Search",
+    "Greedy",
+    "Sorting"
+  ],
+  "statementMd": "You are given a **0-indexed** integer array `nums`.\n\nInitially, all of the indices are unmarked. You are allowed to make this operation any number of times:\n\n- Pick two **different unmarked** indices `i` and `j` such that `2 * nums[i] <= nums[j]`, then mark `i` and `j`.\n\nReturn *the maximum possible number of marked indices in `nums` using the above operation any number of times*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** nums = [3,5,2,4]\n**Output:** 2\n**Explanation: **In the first operation: pick i = 2 and j = 1, the operation is allowed because 2 * nums[2] <= nums[1]. Then mark index 2 and 1.\nIt can be shown that there's no other valid operation so the answer is 2.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** nums = [9,2,5,4]\n**Output:** 4\n**Explanation: **In the first operation: pick i = 3 and j = 0, the operation is allowed because 2 * nums[3] <= nums[0]. Then mark index 3 and 0.\nIn the second operation: pick i = 1 and j = 2, the operation is allowed because 2 * nums[1] <= nums[2]. Then mark index 1 and 2.\nSince there is no other operation, the answer is 4.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** nums = [7,6,8]\n**Output:** 0\n**Explanation: **There is no valid operation to do, so the answer is 0.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= nums.length <= 105`\n\n- `1 <= nums[i] <= 109`\n\n \n\n.spoilerbutton {display:block; border:dashed; padding: 0px 0px; margin:10px 0px; font-size:150%; font-weight: bold; color:#000000; background-color:cyan; outline:0;\n}\n.spoiler {overflow:hidden;}\n.spoiler > div {-webkit-transition: all 0s ease;-moz-transition: margin 0s ease;-o-transition: all 0s ease;transition: margin 0s ease;}\n.spoilerbutton[value=\"Show Message\"] + .spoiler > div {margin-top:-500%;}\n.spoilerbutton[value=\"Hide Message\"] + .spoiler {padding:5px;}",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Think about how to check that performing k operations is possible."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "To perform k operations, it’s optimal to use the smallest k elements and the largest k elements and think about how to match them."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "It’s optimal to match the ith smallest number with the k-i + 1 largest number."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "minimum-array-length-after-pair-removals"
+  ],
+  "hasPythonJudge": false
+}

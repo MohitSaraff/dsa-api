@@ -1,0 +1,69 @@
+{
+  "id": 0,
+  "slug": "reach-a-number",
+  "title": "Reach a Number",
+  "difficulty": "Medium",
+  "pattern": "binary-search",
+  "topics": [
+    "Math",
+    "Binary Search"
+  ],
+  "statementMd": "You are standing at position `0` on an infinite number line. There is a destination at position `target`.\n\nYou can make some number of moves `numMoves` so that:\n\n- On each move, you can either go left or right.\n\n- During the `ith` move (starting from `i == 1` to `i == numMoves`), you take `i` steps in the chosen direction.\n\nGiven the integer `target`, return *the **minimum** number of moves required (i.e., the minimum *`numMoves`*) to reach the destination*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** target = 2\n**Output:** 3\n**Explanation:**\nOn the 1st move, we step from 0 to 1 (1 step).\nOn the 2nd move, we step from 1 to -1 (2 steps).\nOn the 3rd move, we step from -1 to 2 (3 steps).\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** target = 3\n**Output:** 2\n**Explanation:**\nOn the 1st move, we step from 0 to 1 (1 step).\nOn the 2nd move, we step from 1 to 3 (2 steps).\n\n```\n\n \n\n**Constraints:**\n\n- `-109 <= target <= 109`\n\n- `target != 0`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a binary search to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def reachNumber(self, target: int) -> int:\n    ans = 0\n    pos = 0\n    target = abs(target)\n\n    while pos < target:\n      ans += 1\n      pos += ans\n\n    while (pos - target) & 1:\n      ans += 1\n      pos += ans\n\n    return ans",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int reachNumber(int target) {\n    final int newTarget = Math.abs(target);\n    int ans = 0;\n    int pos = 0;\n\n    while (pos < newTarget)\n      pos += ++ans;\n    while ((pos - newTarget) % 2 == 1)\n      pos += ++ans;\n\n    return ans;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int reachNumber(int target) {\n    const int newTarget = abs(target);\n    int ans = 0;\n    int pos = 0;\n\n    while (pos < newTarget)\n      pos += ++ans;\n    while ((pos - newTarget) & 1)\n      pos += ++ans;\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "number-of-ways-to-reach-a-position-after-exactly-k-steps"
+  ],
+  "hasPythonJudge": false
+}

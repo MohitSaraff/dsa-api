@@ -1,0 +1,48 @@
+{
+  "id": 0,
+  "slug": "rearrange-array-elements-by-sign",
+  "title": "Rearrange Array Elements by Sign",
+  "difficulty": "Medium",
+  "pattern": "two-pointers",
+  "topics": [
+    "Array",
+    "Two Pointers",
+    "Simulation"
+  ],
+  "statementMd": "You are given a **0-indexed** integer array `nums` of **even** length consisting of an **equal** number of positive and negative integers.\n\nYou should return the array of nums such that the the array follows the given conditions:\n\n- Every **consecutive pair** of integers have **opposite signs**.\n\n- For all integers with the same sign, the **order** in which they were present in `nums` is **preserved**.\n\n- The rearranged array begins with a positive integer.\n\nReturn *the modified array after rearranging the elements to satisfy the aforementioned conditions*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** nums = [3,1,-2,-5,2,-4]\n**Output:** [3,-2,1,-5,2,-4]\n**Explanation:**\nThe positive integers in nums are [3,1,2]. The negative integers are [-2,-5,-4].\nThe only possible way to rearrange them such that they satisfy all conditions is [3,-2,1,-5,2,-4].\nOther ways such as [1,-2,2,-5,3,-4], [3,1,2,-2,-5,-4], [-2,3,-5,1,-4,2] are incorrect because they do not satisfy one or more conditions.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** nums = [-1,1]\n**Output:** [1,-1]\n**Explanation:**\n1 is the only positive integer and -1 the only negative integer in nums.\nSo nums is rearranged to [1,-1].\n\n```\n\n \n\n**Constraints:**\n\n- `2 <= nums.length <= 2 * 105`\n\n- `nums.length` is **even**\n\n- `1 <= |nums[i]| <= 105`\n\n- `nums` consists of **equal** number of positive and negative integers.\n\n \n\nIt is not required to do the modifications in-place.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Divide the array into two parts- one comprising of only positive integers and the other of negative integers."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Merge the two parts to get the resultant array."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "wiggle-subsequence",
+    "sort-array-by-parity-ii",
+    "partition-array-according-to-given-pivot",
+    "largest-number-after-digit-swaps-by-parity"
+  ],
+  "hasPythonJudge": false
+}

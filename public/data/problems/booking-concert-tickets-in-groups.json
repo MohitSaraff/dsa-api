@@ -1,0 +1,47 @@
+{
+  "id": 0,
+  "slug": "booking-concert-tickets-in-groups",
+  "title": "Booking Concert Tickets in Groups",
+  "difficulty": "Hard",
+  "pattern": "binary-search",
+  "topics": [
+    "Binary Search",
+    "Design",
+    "Binary Indexed Tree",
+    "Segment Tree"
+  ],
+  "statementMd": "A concert hall has `n` rows numbered from `0` to `n - 1`, each with `m` seats, numbered from `0` to `m - 1`. You need to design a ticketing system that can allocate seats in the following cases:\n\n- If a group of `k` spectators can sit **together** in a row.\n\n- If **every** member of a group of `k` spectators can get a seat. They may or **may not** sit together.\n\nNote that the spectators are very picky. Hence:\n\n- They will book seats only if each member of their group can get a seat with row number **less than or equal** to `maxRow`. `maxRow` can **vary** from group to group.\n\n- In case there are multiple rows to choose from, the row with the **smallest** number is chosen. If there are multiple seats to choose in the same row, the seat with the **smallest** number is chosen.\n\nImplement the `BookMyShow` class:\n\n- `BookMyShow(int n, int m)` Initializes the object with `n` as number of rows and `m` as number of seats per row.\n\n- `int[] gather(int k, int maxRow)` Returns an array of length `2` denoting the row and seat number (respectively) of the **first seat** being allocated to the `k` members of the group, who must sit **together**. In other words, it returns the smallest possible `r` and `c` such that all `[c, c + k - 1]` seats are valid and empty in row `r`, and `r <= maxRow`. Returns `[]` in case it is **not possible** to allocate seats to the group.\n\n- `boolean scatter(int k, int maxRow)` Returns `true` if all `k` members of the group can be allocated seats in rows `0` to `maxRow`, who may or **may not** sit together. If the seats can be allocated, it allocates `k` seats to the group with the **smallest** row numbers, and the smallest possible seat numbers in each row. Otherwise, returns `false`.\n\n \n\n**Example 1:**\n\n```\n\n**Input**\n[\"BookMyShow\", \"gather\", \"gather\", \"scatter\", \"scatter\"]\n[[2, 5], [4, 0], [2, 0], [5, 1], [5, 1]]\n**Output**\n[null, [0, 0], [], true, false]\n\n**Explanation**\nBookMyShow bms = new BookMyShow(2, 5); // There are 2 rows with 5 seats each\nbms.gather(4, 0); // return [0, 0]\n                  // The group books seats [0, 3] of row 0.\nbms.gather(2, 0); // return []\n                  // There is only 1 seat left in row 0,\n                  // so it is not possible to book 2 consecutive seats.\nbms.scatter(5, 1); // return True\n                   // The group books seat 4 of row 0 and seats [0, 3] of row 1.\nbms.scatter(5, 1); // return False\n                   // There is only one seat left in the hall.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= n <= 5 * 104`\n\n- `1 <= m, k <= 109`\n\n- `0 <= maxRow <= n - 1`\n\n- At most `5 * 104` calls **in total** will be made to `gather` and `scatter`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Since seats are allocated by smallest row and then by smallest seat numbers, how can we keep a record of the smallest seat number vacant in each row?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "How can range max query help us to check if contiguous seats can be allocated in a range?"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Similarly, can range sum query help us to check if enough seats are available in a range?"
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "cinema-seat-allocation",
+    "longest-increasing-subsequence-ii"
+  ],
+  "hasPythonJudge": false
+}

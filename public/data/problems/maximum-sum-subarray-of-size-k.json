@@ -1,0 +1,69 @@
+{
+  "id": 71,
+  "slug": "maximum-sum-subarray-of-size-k",
+  "title": "Maximum Sum Subarray of Size K",
+  "difficulty": "Easy",
+  "pattern": "sliding-window",
+  "topics": [
+    "arrays",
+    "dataset"
+  ],
+  "statementMd": "Given an array of integers nums and a positive integer k, find the maximum sum of any contiguous subarray of size k.",
+  "constraintsMd": "- 1 <= k <= nums.length\n- 1 <= nums[i] <= 10^4\n- 1 <= nums.length <= 10^5",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a sliding window to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, k: int, nums: list) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"k\":4,\"nums\":[1,4,2,10,2,3,1,0,20]}",
+      "expectedStdout": "24"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"k\":2,\"nums\":[100,200,300,400]}",
+      "expectedStdout": "700"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"k\":3,\"nums\":[4,2,1,7,8,1,2,8,1,0]}",
+      "expectedStdout": "16"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"k\":1,\"nums\":[1,2,3,4,5]}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"k\":5,\"nums\":[5,4,3,2,1]}",
+      "expectedStdout": "15"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,46 @@
+{
+  "id": 0,
+  "slug": "minimize-connected-groups-by-inserting-interval",
+  "title": "Minimize Connected Groups by Inserting Interval",
+  "difficulty": "Medium",
+  "pattern": "sliding-window",
+  "topics": [
+    "Array",
+    "Binary Search",
+    "Sliding Window",
+    "Sorting"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Sort the intervals."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Merge all the mergeable intervals."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "For each interval, binary search the latest interval that it can be merged with by adding exactly one interval."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "merge-intervals"
+  ],
+  "hasPythonJudge": false
+}

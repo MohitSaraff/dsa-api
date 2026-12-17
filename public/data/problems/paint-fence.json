@@ -1,0 +1,98 @@
+{
+  "id": 651,
+  "slug": "paint-fence",
+  "title": "Paint Fence",
+  "difficulty": "Medium",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Dynamic Programming"
+  ],
+  "statementMd": "Given an array of integers, find the smallest positive integer that is missing from the array. The array may contain duplicate values, negative numbers, and zero. The function should return the smallest positive integer that is not present in the array. If the array is empty or contains only non-positive integers, the function should return 1. If the array contains all positive integers from 1 to n, where n is the length of the array, the function should return n + 1.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a dynamic programming to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n  def numWays(self, n: int, k: int) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"nums\":[1,2,0]}",
+      "expectedStdout": "3"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"nums\":[3,4,-1,1]}",
+      "expectedStdout": "2"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"nums\":[-1,-2,-3,-4]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"nums\":[7,8,9,11,12]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"nums\":[]}",
+      "expectedStdout": "1"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def numWays(self, n: int, k: int) -> int:\n    if n == 0:\n      return 0\n    if n == 1:\n      return k\n    if n == 2:\n      return k * k\n\n    # dp[i] := # Of ways to pan posts with k colors\n    dp = [0] * (n + 1)\n    dp[0] = 0\n    dp[1] = k\n    dp[2] = k * k\n\n    for i in range(3, n + 1):\n      dp[i] = (dp[i - 1] + dp[i - 2]) * (k - 1)\n\n    return dp[n]",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int numWays(int n, int k) {\n    if (n == 0)\n      return 0;\n    if (n == 1)\n      return k;\n    if (n == 2)\n      return k * k;\n\n    // dp[i] := # of ways to paint n posts with k colors\n    int[] dp = new int[n + 1];\n    dp[0] = 0;\n    dp[1] = k;\n    dp[2] = k * k;\n\n    for (int i = 3; i <= n; ++i)\n      dp[i] = (dp[i - 1] + dp[i - 2]) * (k - 1);\n\n    return dp[n];\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int numWays(int n, int k) {\n    if (n == 0)\n      return 0;\n    if (n == 1)\n      return k;\n    if (n == 2)\n      return k * k;\n\n    // dp[i] := # of ways to paint n posts with k colors\n    vector<int> dp(n + 1);\n    dp[0] = 0;\n    dp[1] = k;\n    dp[2] = k * k;\n\n    for (int i = 3; i <= n; ++i)\n      dp[i] = (dp[i - 1] + dp[i - 2]) * (k - 1);\n\n    return dp[n];\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "house-robber",
+    "house-robber-ii",
+    "paint-house",
+    "paint-house-ii"
+  ],
+  "hasPythonJudge": false
+}

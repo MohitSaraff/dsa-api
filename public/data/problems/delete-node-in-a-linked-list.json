@@ -1,0 +1,70 @@
+{
+  "id": 0,
+  "slug": "delete-node-in-a-linked-list",
+  "title": "Delete Node in a Linked List",
+  "difficulty": "Medium",
+  "pattern": "linked-list",
+  "topics": [
+    "Linked List"
+  ],
+  "statementMd": "There is a singly-linked list `head` and we want to delete a node `node` in it.\n\nYou are given the node to be deleted `node`. You will **not be given access** to the first node of `head`.\n\nAll the values of the linked list are **unique**, and it is guaranteed that the given node `node` is not the last node in the linked list.\n\nDelete the given node. Note that by deleting the node, we do not mean removing it from memory. We mean:\n\n- The value of the given node should not exist in the linked list.\n\n- The number of nodes in the linked list should decrease by one.\n\n- All the values before `node` should be in the same order.\n\n- All the values after `node` should be in the same order.\n\n**Custom testing:**\n\n- For the input, you should provide the entire linked list `head` and the node to be given `node`. `node` should not be the last node of the list and should be an actual node in the list.\n\n- We will build the linked list and pass the node to your function.\n\n- The output will be the entire list after calling your function.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** head = [4,5,1,9], node = 5\n**Output:** [4,1,9]\n**Explanation: **You are given the second node with value 5, the linked list should become 4 -> 1 -> 9 after calling your function.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** head = [4,5,1,9], node = 1\n**Output:** [4,5,9]\n**Explanation: **You are given the third node with value 1, the linked list should become 4 -> 5 -> 9 after calling your function.\n\n```\n\n \n\n**Constraints:**\n\n- The number of the nodes in the given list is in the range `[2, 1000]`.\n\n- `-1000 <= Node.val <= 1000`\n\n- The value of each node in the list is **unique**.\n\n- The `node` to be deleted is **in the list** and is **not a tail** node.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a linked list to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def deleteNode(self, node):\n    node.val = node.next.val\n    node.next = node.next.next",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public void deleteNode(ListNode node) {\n    node.val = node.next.val;\n    node.next = node.next.next;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  void deleteNode(ListNode* node) {\n    node->val = node->next->val;\n    node->next = node->next->next;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "remove-linked-list-elements",
+    "remove-nodes-from-linked-list",
+    "delete-nodes-from-linked-list-present-in-array"
+  ],
+  "hasPythonJudge": false
+}

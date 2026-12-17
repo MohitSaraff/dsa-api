@@ -1,0 +1,73 @@
+{
+  "id": 0,
+  "slug": "number-of-atoms",
+  "title": "Number of Atoms",
+  "difficulty": "Hard",
+  "pattern": "stack",
+  "topics": [
+    "Hash Table",
+    "String",
+    "Stack",
+    "Sorting"
+  ],
+  "statementMd": "Given a string `formula` representing a chemical formula, return *the count of each atom*.\n\nThe atomic element always starts with an uppercase character, then zero or more lowercase letters, representing the name.\n\nOne or more digits representing that element's count may follow if the count is greater than `1`. If the count is `1`, no digits will follow.\n\n- For example, `\"H2O\"` and `\"H2O2\"` are possible, but `\"H1O2\"` is impossible.\n\nTwo formulas are concatenated together to produce another formula.\n\n- For example, `\"H2O2He3Mg4\"` is also a formula.\n\nA formula placed in parentheses, and a count (optionally added) is also a formula.\n\n- For example, `\"(H2O2)\"` and `\"(H2O2)3\"` are formulas.\n\nReturn the count of all elements as a string in the following form: the first name (in sorted order), followed by its count (if that count is more than `1`), followed by the second name (in sorted order), followed by its count (if that count is more than `1`), and so on.\n\nThe test cases are generated so that all the values in the output fit in a **32-bit** integer.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** formula = \"H2O\"\n**Output:** \"H2O\"\n**Explanation:** The count of elements are {'H': 2, 'O': 1}.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** formula = \"Mg(OH)2\"\n**Output:** \"H2MgO2\"\n**Explanation:** The count of elements are {'H': 2, 'Mg': 1, 'O': 2}.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** formula = \"K4(ON(SO3)2)2\"\n**Output:** \"K4N2O14S4\"\n**Explanation:** The count of elements are {'K': 4, 'N': 2, 'O': 14, 'S': 4}.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= formula.length <= 1000`\n\n- `formula` consists of English letters, digits, `'('`, and `')'`.\n\n- `formula` is always valid.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "To parse formula[i:], when we see a `'('`, we will parse recursively whatever is inside the brackets (up to the correct closing ending bracket) and add it to our count, multiplying by the following multiplicity if there is one.\r\n\r\nOtherwise, we should see an uppercase character: we will parse the rest of the letters to get the name, and add that (plus the multiplicity if there is one.)"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a stack to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def countOfAtoms(self, formula: str) -> str:\n    def parse() -> dict:\n      ans = defaultdict(int)\n\n      nonlocal i\n      while i < n:\n        if formula[i] == '(':\n          i += 1\n          for elem, freq in parse().items():\n            ans[elem] += freq\n        elif formula[i] == ')':\n          i += 1\n          numStart = i\n          while i < n and formula[i].isdigit():\n            i += 1\n          factor = int(formula[numStart:i])\n          for elem, freq in ans.items():\n            ans[elem] *= factor\n          return ans\n        elif formula[i].isupper():\n          elemStart = i\n          i += 1\n          while i < n and formula[i].islower():\n            i += 1\n          elem = formula[elemStart:i]\n          numStart = i\n          while i < n and formula[i].isdigit():\n            i += 1\n          num = 1 if i == numStart else int(\n              formula[numStart:i])\n          ans[elem] += num\n\n      return ans\n\n    n = len(formula)\n\n    ans = \"\"\n    i = 0\n    count = parse()\n\n    for elem in sorted(count.keys()):\n      ans += elem\n      if count[elem] > 1:\n        ans += str(count[elem])\n\n    return ans",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public String countOfAtoms(String s) {\n    StringBuilder sb = new StringBuilder();\n    Map<String, Integer> count = parse(s);\n\n    for (final String elem : count.keySet())\n      sb.append(elem + (count.get(elem) == 1 ? \"\" : String.valueOf(count.get(elem))));\n\n    return sb.toString();\n  }\n\n  private int i = 0;\n\n  private Map<String, Integer> parse(String s) {\n    Map<String, Integer> count = new TreeMap<>();\n\n    while (i < s.length())\n      if (s.charAt(i) == '(') {\n        ++i; // Skip '('\n        for (Map.Entry<String, Integer> entry : parse(s).entrySet()) {\n          final String elem = entry.getKey();\n          final int freq = entry.getValue();\n          count.put(elem, count.getOrDefault(elem, 0) + freq);\n        }\n      } else if (s.charAt(i) == ')') {\n        ++i; // Skip ')'\n        final int num = getNum(s);\n        for (final String elem : count.keySet()) {\n          final int freq = count.get(elem);\n          count.put(elem, freq * num);\n        }\n        return count; // Returns back to previous scope\n      } else {\n        final String elem = getElem(s);\n        final int num = getNum(s);\n        count.put(elem, count.getOrDefault(elem, 0) + num);\n      }\n\n    return count;\n  }\n\n  private String getElem(final String s) {\n    final int elemStart = i++; // s[elemStart] is uppercased\n    while (i < s.length() && Character.isLowerCase(s.charAt(i)))\n      ++i;\n    return s.substring(elemStart, i);\n  }\n\n  private int getNum(final String s) {\n    final int numStart = i;\n    while (i < s.length() && Character.isDigit(s.charAt(i)))\n      ++i;\n    final String numString = s.substring(numStart, i);\n    return numString.isEmpty() ? 1 : Integer.parseInt(numString);\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  string countOfAtoms(string formula) {\n    string ans;\n    int i = 0;\n\n    for (const auto& [elem, freq] : parse(formula, i)) {\n      ans += elem;\n      if (freq > 1)\n        ans += to_string(freq);\n    }\n\n    return ans;\n  }\n\n private:\n  map<string, int> parse(const string& s, int& i) {\n    map<string, int> count;\n\n    while (i < s.length())\n      if (s[i] == '(') {\n        for (const auto& [elem, freq] : parse(s, ++i))\n          count[elem] += freq;\n      } else if (s[i] == ')') {\n        const int num = getNum(s, ++i);\n        for (auto&& [_, freq] : count)\n          freq *= num;\n        return count;  // Returns back to previous scope\n      } else {         // s[i] must be uppercased\n        const string& elem = getElem(s, i);\n        const int num = getNum(s, i);\n        count[elem] += num;\n      }\n\n    return count;\n  }\n\n  string getElem(const string& s, int& i) {\n    const int elemStart = i++;  // s[elemStart] is uppercased\n    while (i < s.length() && islower(s[i]))\n      ++i;\n    return s.substr(elemStart, i - elemStart);\n  }\n\n  int getNum(const string& s, int& i) {\n    const int numStart = i;\n    while (i < s.length() && isdigit(s[i]))\n      ++i;\n    const string& numString = s.substr(numStart, i - numStart);\n    return numString.empty() ? 1 : stoi(numString);\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "decode-string",
+    "encode-string-with-shortest-length",
+    "parse-lisp-expression"
+  ],
+  "hasPythonJudge": false
+}

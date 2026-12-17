@@ -1,0 +1,46 @@
+{
+  "id": 901,
+  "slug": "maximum-height-by-stacking-cuboids",
+  "title": "Maximum Height by Stacking Cuboids",
+  "difficulty": "Hard",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Dynamic Programming",
+    "Sorting"
+  ],
+  "statementMd": "Given `n` `cuboids` where the dimensions of the `ith` cuboid is `cuboids[i] = [widthi, lengthi, heighti]` (**0-indexed**). Choose a **subset** of `cuboids` and place them on each other.\n\nYou can place cuboid `i` on cuboid `j` if `widthi <= widthj` and `lengthi <= lengthj` and `heighti <= heightj`. You can rearrange any cuboid's dimensions by rotating it to put it on another cuboid.\n\nReturn *the **maximum height** of the stacked* `cuboids`.\n\n \n\n**Example 1:**\n\n****\n\n```\n\n**Input:** cuboids = [[50,45,20],[95,37,53],[45,23,12]]\n**Output:** 190\n**Explanation:**\nCuboid 1 is placed on the bottom with the 53x37 side facing down with height 95.\nCuboid 0 is placed next with the 45x20 side facing down with height 50.\nCuboid 2 is placed next with the 23x12 side facing down with height 45.\nThe total height is 95 + 50 + 45 = 190.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** cuboids = [[38,25,45],[76,35,3]]\n**Output:** 76\n**Explanation:**\nYou can't place any of the cuboids on the other.\nWe choose cuboid 1 and rotate it so that the 35x3 side is facing down and its height is 76.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** cuboids = [[7,11,17],[7,17,11],[11,7,17],[11,17,7],[17,7,11],[17,11,7]]\n**Output:** 102\n**Explanation:**\nAfter rearranging the cuboids, you can see that all cuboids have the same dimension.\nYou can place the 11x7 side down on all cuboids so their heights are 17.\nThe maximum height of stacked cuboids is 6 * 17 = 102.\n\n```\n\n \n\n**Constraints:**\n\n- `n == cuboids.length`\n\n- `1 <= n <= 100`\n\n- `1 <= widthi, lengthi, heighti <= 100`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Does the dynamic programming sound like the right algorithm after sorting?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Let's say box1 can be placed on top of box2. No matter what orientation box2 is in, we can rotate box1 so that it can be placed on top. Why don't we orient everything such that height is the biggest?"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "the-number-of-weak-characters-in-the-game",
+    "maximum-number-of-groups-entering-a-competition"
+  ],
+  "hasPythonJudge": false
+}

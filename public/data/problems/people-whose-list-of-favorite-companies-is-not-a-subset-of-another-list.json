@@ -1,0 +1,43 @@
+{
+  "id": 0,
+  "slug": "people-whose-list-of-favorite-companies-is-not-a-subset-of-another-list",
+  "title": "People Whose List of Favorite Companies Is Not a Subset of Another List",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "String"
+  ],
+  "statementMd": "Given the array `favoriteCompanies` where `favoriteCompanies[i]` is the list of favorites companies for the `ith` person (**indexed from 0**).\n\n*Return the indices of people whose list of favorite companies is not a **subset** of any other list of favorites companies*. You must return the indices in increasing order.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** favoriteCompanies = [[\"leetcode\",\"google\",\"facebook\"],[\"google\",\"microsoft\"],[\"google\",\"facebook\"],[\"google\"],[\"amazon\"]]\n**Output:** [0,1,4]\n**Explanation:**\nPerson with index=2 has favoriteCompanies[2]=[\"google\",\"facebook\"] which is a subset of favoriteCompanies[0]=[\"leetcode\",\"google\",\"facebook\"] corresponding to the person with index 0.\nPerson with index=3 has favoriteCompanies[3]=[\"google\"] which is a subset of favoriteCompanies[0]=[\"leetcode\",\"google\",\"facebook\"] and favoriteCompanies[1]=[\"google\",\"microsoft\"].\nOther lists of favorite companies are not a subset of another list, therefore, the answer is [0,1,4].\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** favoriteCompanies = [[\"leetcode\",\"google\",\"facebook\"],[\"leetcode\",\"amazon\"],[\"facebook\",\"google\"]]\n**Output:** [0,1]\n**Explanation:** In this case favoriteCompanies[2]=[\"facebook\",\"google\"] is a subset of favoriteCompanies[0]=[\"leetcode\",\"google\",\"facebook\"], therefore, the answer is [0,1].\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** favoriteCompanies = [[\"leetcode\"],[\"google\"],[\"facebook\"],[\"amazon\"]]\n**Output:** [0,1,2,3]\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= favoriteCompanies.length <= 100`\n\n- `1 <= favoriteCompanies[i].length <= 500`\n\n- `1 <= favoriteCompanies[i][j].length <= 20`\n\n- All strings in `favoriteCompanies[i]` are **distinct**.\n\n- All lists of favorite companies are **distinct**, that is, If we sort alphabetically each list then `favoriteCompanies[i] != favoriteCompanies[j].`\n\n- All strings consist of lowercase English letters only.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Use hashing to convert company names in numbers and then for each list check if this is a subset of any other list."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "In order to check if a list is a subset of another list, use two pointers technique to get a linear solution for this task. The total complexity will be O(n^2 * m) where n is the number of lists and m is the maximum number of elements in a list."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

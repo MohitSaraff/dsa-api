@@ -1,0 +1,69 @@
+{
+  "id": 0,
+  "slug": "most-common-word",
+  "title": "Most Common Word",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "String",
+    "Counting"
+  ],
+  "statementMd": "Given a string `paragraph` and a string array of the banned words `banned`, return *the most frequent word that is not banned*. It is **guaranteed** there is **at least one word** that is not banned, and that the answer is **unique**.\n\nThe words in `paragraph` are **case-insensitive** and the answer should be returned in **lowercase**.\n\n**Note** that words can not contain punctuation symbols.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** paragraph = \"Bob hit a ball, the hit BALL flew far after it was hit.\", banned = [\"hit\"]\n**Output:** \"ball\"\n**Explanation:**\n\"hit\" occurs 3 times, but it is a banned word.\n\"ball\" occurs twice (and no other word does), so it is the most frequent non-banned word in the paragraph.\nNote that words in the paragraph are not case sensitive,\nthat punctuation is ignored (even if adjacent to words, such as \"ball,\"),\nand that \"hit\" isn't the answer even though it occurs more because it is banned.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** paragraph = \"a.\", banned = []\n**Output:** \"a\"\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= paragraph.length <= 1000`\n\n- paragraph consists of English letters, space `' '`, or one of the symbols: `\"!?',;.\"`.\n\n- `0 <= banned.length <= 100`\n\n- `1 <= banned[i].length <= 10`\n\n- `banned[i]` consists of only lowercase English letters.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def mostCommonWord(self, paragraph: str, banned: List[str]) -> str:\n    banned = set(banned)\n    words = re.findall(r'\\w+', paragraph.lower())\n    return Counter(word for word in words if word not in banned).most_common(1)[0][0]",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public String mostCommonWord(String paragraph, String[] banned) {\n    Pair<String, Integer> ans = new Pair<>(\"\", 0);\n    Set<String> bannedSet = new HashSet<>(Arrays.asList(banned));\n    Map<String, Integer> count = new HashMap<>();\n    String[] words = paragraph.replaceAll(\"\\\\W+\", \" \").toLowerCase().split(\"\\\\s+\");\n\n    for (final String word : words)\n      if (!bannedSet.contains(word)) {\n        count.put(word, count.getOrDefault(word, 0) + 1);\n        if (count.get(word) > ans.getValue())\n          ans = new Pair<>(word, count.get(word));\n      }\n\n    return ans.getKey();\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  string mostCommonWord(string paragraph, vector<string>& banned) {\n    string ans;\n    int maxCount = 0;\n    unordered_map<string, int> count;\n    unordered_set<string> bannedSet{begin(banned), end(banned)};\n\n    // Make paragraph to lowercase and empty punctuations\n    for (char& c : paragraph)\n      c = isalpha(c) ? tolower(c) : ' ';\n\n    istringstream iss(paragraph);\n\n    for (string word; iss >> word;)\n      if (!bannedSet.count(word))\n        ++count[word];\n\n    for (const auto& [word, freq] : count)\n      if (freq > maxCount) {\n        maxCount = freq;\n        ans = word;\n      }\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,45 @@
+{
+  "id": 0,
+  "slug": "number-of-spaces-cleaning-robot-cleaned",
+  "title": "Number of Spaces Cleaning Robot Cleaned",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Matrix",
+    "Simulation"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Simulate how the robot moves and keep track of how many spaces it has cleaned so far."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "When can we stop the simulation?"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "When the robot reaches a space that it has already cleaned and is facing the same direction as before, we can stop the simulation."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "robot-room-cleaner"
+  ],
+  "hasPythonJudge": false
+}

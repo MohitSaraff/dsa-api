@@ -1,0 +1,43 @@
+{
+  "id": 0,
+  "slug": "split-a-string-into-the-max-number-of-unique-substrings",
+  "title": "Split a String Into the Max Number of Unique Substrings",
+  "difficulty": "Medium",
+  "pattern": "backtracking",
+  "topics": [
+    "Hash Table",
+    "String",
+    "Backtracking"
+  ],
+  "statementMd": "Given a string `s`, return *the maximum number of unique substrings that the given string can be split into*.\n\nYou can split string `s` into any list of **non-empty substrings**, where the concatenation of the substrings forms the original string. However, you must split the substrings such that all of them are **unique**.\n\nA **substring** is a contiguous sequence of characters within a string.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** s = \"ababccc\"\n**Output:** 5\n**Explanation**: One way to split maximally is ['a', 'b', 'ab', 'c', 'cc']. Splitting like ['a', 'b', 'a', 'b', 'c', 'cc'] is not valid as you have 'a' and 'b' multiple times.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** s = \"aba\"\n**Output:** 2\n**Explanation**: One way to split maximally is ['a', 'ba'].\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** s = \"aa\"\n**Output:** 1\n**Explanation**: It is impossible to split the string any further.\n\n```\n\n \n\n**Constraints:**\n\n-\n\t`1 <= s.length <= 16`\n\n-\n\t`s` contains only lower case English letters.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Use a set to keep track of which substrings have been used already"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Try each possible substring at every position and backtrack if a complete split is not possible"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

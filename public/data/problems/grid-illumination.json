@@ -1,0 +1,69 @@
+{
+  "id": 0,
+  "slug": "grid-illumination",
+  "title": "Grid Illumination",
+  "difficulty": "Hard",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Hash Table"
+  ],
+  "statementMd": "There is a 2D `grid` of size `n x n` where each cell of this grid has a lamp that is initially **turned off**.\n\nYou are given a 2D array of lamp positions `lamps`, where `lamps[i] = [rowi, coli]` indicates that the lamp at `grid[rowi][coli]` is **turned on**. Even if the same lamp is listed more than once, it is turned on.\n\nWhen a lamp is turned on, it **illuminates its cell** and **all other cells** in the same **row, column, or diagonal**.\n\nYou are also given another 2D array `queries`, where `queries[j] = [rowj, colj]`. For the `jth` query, determine whether `grid[rowj][colj]` is illuminated or not. After answering the `jth` query, **turn off** the lamp at `grid[rowj][colj]` and its **8 adjacent lamps** if they exist. A lamp is adjacent if its cell shares either a side or corner with `grid[rowj][colj]`.\n\nReturn *an array of integers *`ans`*,** where *`ans[j]`* should be *`1`* if the cell in the *`jth`* query was illuminated, or *`0`* if the lamp was not.*\n\n \n\n**Example 1:**\n\n```\n\n**Input:** n = 5, lamps = [[0,0],[4,4]], queries = [[1,1],[1,0]]\n**Output:** [1,0]\n**Explanation:** We have the initial grid with all lamps turned off. In the above picture we see the grid after turning on the lamp at grid[0][0] then turning on the lamp at grid[4][4].\nThe 0th query asks if the lamp at grid[1][1] is illuminated or not (the blue square). It is illuminated, so set ans[0] = 1. Then, we turn off all lamps in the red square.\n\nThe 1st query asks if the lamp at grid[1][0] is illuminated or not (the blue square). It is not illuminated, so set ans[1] = 0. Then, we turn off all lamps in the red rectangle.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** n = 5, lamps = [[0,0],[4,4]], queries = [[1,1],[1,1]]\n**Output:** [1,1]\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** n = 5, lamps = [[0,0],[0,4]], queries = [[0,4],[0,1],[1,4]]\n**Output:** [1,1,0]\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= n <= 109`\n\n- `0 <= lamps.length <= 20000`\n\n- `0 <= queries.length <= 20000`\n\n- `lamps[i].length == 2`\n\n- `0 <= rowi, coli < n`\n\n- `queries[j].length == 2`\n\n- `0 <= rowj, colj < n`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def gridIllumination(self, N: int, lamps: List[List[int]], queries: List[List[int]]) -> List[int]:\n    ans = []\n    rows = Counter()\n    cols = Counter()\n    diag1 = Counter()\n    diag2 = Counter()\n    lampsSet = set()\n\n    for i, j in lamps:\n      if (i, j) not in lampsSet:\n        lampsSet.add((i, j))\n        rows[i] += 1\n        cols[j] += 1\n        diag1[i + j] += 1\n        diag2[i - j] += 1\n\n    for i, j in queries:\n      if rows[i] or cols[j] or diag1[i + j] or diag2[i - j]:\n        ans.append(1)\n        for y in range(max(0, i - 1), min(N, i + 2)):\n          for x in range(max(0, j - 1), min(N, j + 2)):\n            if (y, x) in lampsSet:\n              lampsSet.remove((y, x))\n              rows[y] -= 1\n              cols[x] -= 1\n              diag1[y + x] -= 1\n              diag2[y - x] -= 1\n      else:\n        ans.append(0)\n\n    return ans",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int[] gridIllumination(int N, int[][] lamps, int[][] queries) {\n    List<Integer> ans = new ArrayList<>();\n    Map<Integer, Integer> rows = new HashMap<>();\n    Map<Integer, Integer> cols = new HashMap<>();\n    Map<Integer, Integer> diag1 = new HashMap<>();\n    Map<Integer, Integer> diag2 = new HashMap<>();\n    Set<Long> lampsSet = new HashSet<>();\n\n    for (int[] lamp : lamps) {\n      int i = lamp[0];\n      int j = lamp[1];\n      if (lampsSet.add(hash(i, j))) {\n        rows.put(i, rows.getOrDefault(i, 0) + 1);\n        cols.put(j, cols.getOrDefault(j, 0) + 1);\n        diag1.put(i + j, diag1.getOrDefault(i + j, 0) + 1);\n        diag2.put(i - j, diag2.getOrDefault(i - j, 0) + 1);\n      }\n    }\n\n    for (int[] q : queries) {\n      int i = q[0];\n      int j = q[1];\n      if (rows.getOrDefault(i, 0) > 0 || cols.getOrDefault(j, 0) > 0 ||\n          diag1.getOrDefault(i + j, 0) > 0 || diag2.getOrDefault(i - j, 0) > 0) {\n        ans.add(1);\n        for (int y = Math.max(0, i - 1); y < Math.min(N, i + 2); ++y)\n          for (int x = Math.max(0, j - 1); x < Math.min(N, j + 2); ++x)\n            if (lampsSet.remove(hash(y, x))) {\n              rows.put(y, rows.getOrDefault(y, 0) - 1);\n              cols.put(x, cols.getOrDefault(x, 0) - 1);\n              diag1.put(y + x, diag1.getOrDefault(y + x, 0) - 1);\n              diag2.put(y - x, diag2.getOrDefault(y - x, 0) - 1);\n            }\n      } else\n        ans.add(0);\n    }\n\n    return ans.stream().mapToInt(Integer::intValue).toArray();\n  }\n\n  private long hash(int i, int j) {\n    return ((long) i << 32) + j;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  vector<int> gridIllumination(int N, vector<vector<int>>& lamps,\n                               vector<vector<int>>& queries) {\n    vector<int> ans;\n    unordered_map<int, int> rows;\n    unordered_map<int, int> cols;\n    unordered_map<int, int> diag1;\n    unordered_map<int, int> diag2;\n    unordered_set<pair<int, int>, pairHash> lampsSet;\n\n    for (vector<int>& lamp : lamps) {\n      int i = lamp[0];\n      int j = lamp[1];\n      if (lampsSet.insert({i, j}).second) {\n        ++rows[i];\n        ++cols[j];\n        ++diag1[i + j];\n        ++diag2[i - j];\n      }\n    }\n\n    for (const vector<int>& q : queries) {\n      int i = q[0];\n      int j = q[1];\n      if (rows[i] || cols[j] || diag1[i + j] || diag2[i - j]) {\n        ans.push_back(1);\n        for (int y = max(0, i - 1); y < min(N, i + 2); ++y)\n          for (int x = max(0, j - 1); x < min(N, j + 2); ++x)\n            if (lampsSet.erase({y, x})) {\n              --rows[y];\n              --cols[x];\n              --diag1[y + x];\n              --diag2[y - x];\n            }\n      } else\n        ans.push_back(0);\n    }\n\n    return ans;\n  }\n\n private:\n  struct pairHash {\n    size_t operator()(const pair<int, int>& p) const {\n      return p.first ^ p.second;\n    }\n  };\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "n-queens"
+  ],
+  "hasPythonJudge": false
+}

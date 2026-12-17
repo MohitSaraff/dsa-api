@@ -1,0 +1,48 @@
+{
+  "id": 0,
+  "slug": "number-of-equal-count-substrings",
+  "title": "Number of Equal Count Substrings",
+  "difficulty": "Medium",
+  "pattern": "sliding-window",
+  "topics": [
+    "Hash Table",
+    "String",
+    "Sliding Window",
+    "Counting"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "The brute force solution is to check every substring, which would TLE. How can we improve this solution?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "In an equal count substring, the first character appears count times, the second character appears count times, and so on."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "The length of an equal count substring is the number of unique characters multiplied by count."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "longest-substring-without-repeating-characters",
+    "longest-substring-with-at-least-k-repeating-characters",
+    "unique-substrings-with-equal-digit-frequency"
+  ],
+  "hasPythonJudge": false
+}

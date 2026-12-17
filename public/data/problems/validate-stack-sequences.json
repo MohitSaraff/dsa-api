@@ -1,0 +1,68 @@
+{
+  "id": 0,
+  "slug": "validate-stack-sequences",
+  "title": "Validate Stack Sequences",
+  "difficulty": "Medium",
+  "pattern": "stack",
+  "topics": [
+    "Array",
+    "Stack",
+    "Simulation"
+  ],
+  "statementMd": "Given two integer arrays `pushed` and `popped` each with distinct values, return `true`* if this could have been the result of a sequence of push and pop operations on an initially empty stack, or *`false`* otherwise.*\n\n \n\n**Example 1:**\n\n```\n\n**Input:** pushed = [1,2,3,4,5], popped = [4,5,3,2,1]\n**Output:** true\n**Explanation:** We might do the following sequence:\npush(1), push(2), push(3), push(4),\npop() -> 4,\npush(5),\npop() -> 5, pop() -> 3, pop() -> 2, pop() -> 1\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** pushed = [1,2,3,4,5], popped = [4,3,5,1,2]\n**Output:** false\n**Explanation:** 1 cannot be popped before 2.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= pushed.length <= 1000`\n\n- `0 <= pushed[i] <= 1000`\n\n- All the elements of `pushed` are **unique**.\n\n- `popped.length == pushed.length`\n\n- `popped` is a permutation of `pushed`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a stack to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def validateStackSequences(self, pushed: List[int], popped: List[int]) -> bool:\n    stack = []\n    i = 0  # popped's index\n\n    for x in pushed:\n      stack.append(x)\n      while stack and stack[-1] == popped[i]:\n        stack.pop()\n        i += 1\n\n    return not stack",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public boolean validateStackSequences(int[] pushed, int[] popped) {\n    Deque<Integer> stack = new ArrayDeque<>();\n    int i = 0; // popped's index\n\n    for (final int x : pushed) {\n      stack.push(x);\n      while (!stack.isEmpty() && stack.peek() == popped[i]) {\n        stack.pop();\n        ++i;\n      }\n    }\n\n    return stack.isEmpty();\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  bool validateStackSequences(vector<int>& pushed, vector<int>& popped) {\n    stack<int> stack;\n    int i = 0;  // popped's index\n\n    for (const int x : pushed) {\n      stack.push(x);\n      while (!stack.empty() && stack.top() == popped[i]) {\n        stack.pop();\n        ++i;\n      }\n    }\n\n    return stack.empty();\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

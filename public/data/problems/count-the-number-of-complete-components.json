@@ -1,0 +1,46 @@
+{
+  "id": 0,
+  "slug": "count-the-number-of-complete-components",
+  "title": "Count the Number of Complete Components",
+  "difficulty": "Medium",
+  "pattern": "graphs",
+  "topics": [
+    "Depth-First Search",
+    "Breadth-First Search",
+    "Union Find",
+    "Graph"
+  ],
+  "statementMd": "You are given an integer `n`. There is an **undirected** graph with `n` vertices, numbered from `0` to `n - 1`. You are given a 2D integer array `edges` where `edges[i] = [ai, bi]` denotes that there exists an **undirected** edge connecting vertices `ai` and `bi`.\n\nReturn *the number of **complete connected components** of the graph*.\n\nA **connected component** is a subgraph of a graph in which there exists a path between any two vertices, and no vertex of the subgraph shares an edge with a vertex outside of the subgraph.\n\nA connected component is said to be **complete** if there exists an edge between every pair of its vertices.\n\n \n\n**Example 1:**\n\n****\n\n```\n\n**Input:** n = 6, edges = [[0,1],[0,2],[1,2],[3,4]]\n**Output:** 3\n**Explanation:** From the picture above, one can see that all of the components of this graph are complete.\n\n```\n\n**Example 2:**\n\n****\n\n```\n\n**Input:** n = 6, edges = [[0,1],[0,2],[1,2],[3,4],[3,5]]\n**Output:** 1\n**Explanation:** The component containing vertices 0, 1, and 2 is complete since there is an edge between every pair of two vertices. On the other hand, the component containing vertices 3, 4, and 5 is not complete since there is no edge between vertices 4 and 5. Thus, the number of complete components in this graph is 1.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= n <= 50`\n\n- `0 <= edges.length <= n * (n - 1) / 2`\n\n- `edges[i].length == 2`\n\n- `0 <= ai, bi <= n - 1`\n\n- `ai != bi`\n\n- There are no repeated edges.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Find the connected components of an undirected graph using depth-first search (DFS) or breadth-first search (BFS)."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "For each connected component, count the number of nodes and edges in the component."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "A connected component is complete if and only if the number of edges in the component is equal to m*(m-1)/2, where m is the number of nodes in the component."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "number-of-connected-components-in-an-undirected-graph"
+  ],
+  "hasPythonJudge": false
+}

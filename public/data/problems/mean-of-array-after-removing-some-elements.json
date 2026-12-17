@@ -1,0 +1,42 @@
+{
+  "id": 0,
+  "slug": "mean-of-array-after-removing-some-elements",
+  "title": "Mean of Array After Removing Some Elements",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Sorting"
+  ],
+  "statementMd": "Given an integer array `arr`, return *the mean of the remaining integers after removing the smallest `5%` and the largest `5%` of the elements.*\n\nAnswers within `10-5` of the **actual answer** will be considered accepted.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** arr = [1,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,3]\n**Output:** 2.00000\n**Explanation:** After erasing the minimum and the maximum values of this array, all elements are equal to 2, so the mean is 2.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** arr = [6,2,7,5,1,2,0,3,10,2,5,0,5,5,0,8,7,6,8,0]\n**Output:** 4.00000\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** arr = [6,0,7,0,7,5,7,8,3,4,0,7,8,1,6,8,1,1,2,4,8,1,9,5,4,3,8,5,10,8,6,6,1,0,6,10,8,2,3,4]\n**Output:** 4.77778\n\n```\n\n \n\n**Constraints:**\n\n- `20 <= arr.length <= 1000`\n\n- `arr.length`** ****is a multiple** of `20`.\n\n- `0 <= arr[i] <= 105`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Sort the given array."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Remove the first and last 5% of the sorted array."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

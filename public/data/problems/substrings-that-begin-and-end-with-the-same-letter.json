@@ -1,0 +1,50 @@
+{
+  "id": 0,
+  "slug": "substrings-that-begin-and-end-with-the-same-letter",
+  "title": "Substrings That Begin and End With the Same Letter",
+  "difficulty": "Medium",
+  "pattern": "math-geometry",
+  "topics": [
+    "Hash Table",
+    "Math",
+    "String",
+    "Counting",
+    "Prefix Sum"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "In the string \"abacad\", the letter \"a\" appears 3 times. How many substrings begin with the first \"a\" and end with any \"a\"?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "There are 3 substrings (\"a\", \"aba\", and \"abaca\"). How many substrings begin with the second \"a\" and end with any \"a\"? How about the third?"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "2 substrings begin with the second \"a\" (\"a\", and \"aca\") and 1 substring begins with the third \"a\" (\"a\")."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "number-of-good-pairs",
+    "sum-of-beauty-of-all-substrings",
+    "count-pairs-in-two-arrays",
+    "unique-substrings-with-equal-digit-frequency"
+  ],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,98 @@
+{
+  "id": 693,
+  "slug": "target-sum",
+  "title": "Target Sum",
+  "difficulty": "Medium",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Dynamic Programming",
+    "Backtracking"
+  ],
+  "statementMd": "You are given an integer array `nums` and an integer `target`.\n\nYou want to build an **expression** out of nums by adding one of the symbols `'+'` and `'-'` before each integer in nums and then concatenate all the integers.\n\n- For example, if `nums = [2, 1]`, you can add a `'+'` before `2` and a `'-'` before `1` and concatenate them to build the expression `\"+2-1\"`.\n\nReturn the number of different **expressions** that you can build, which evaluates to `target`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** nums = [1,1,1,1,1], target = 3\n**Output:** 5\n**Explanation:** There are 5 ways to assign symbols to make the sum of nums be target 3.\n-1 + 1 + 1 + 1 + 1 = 3\n+1 - 1 + 1 + 1 + 1 = 3\n+1 + 1 - 1 + 1 + 1 = 3\n+1 + 1 + 1 - 1 + 1 = 3\n+1 + 1 + 1 + 1 - 1 = 3\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** nums = [1], target = 1\n**Output:** 1\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= nums.length <= 20`\n\n- `0 <= nums[i] <= 1000`\n\n- `0 <= sum(nums[i]) <= 1000`\n\n- `-1000 <= target <= 1000`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a dynamic programming to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n  def findTargetSumWays(self, nums: List[int], target: int) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"maze\":[[0,0,1],[0,0,0],[1,1,0]],\"start\":[0,0],\"end\":[2,2]}",
+      "expectedStdout": "7"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"maze\":[[0,1,0],[0,0,0],[1,1,0]],\"start\":[0,0],\"end\":[2,2]}",
+      "expectedStdout": "-1"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"maze\":[[0,0,0],[0,1,0],[0,0,0]],\"start\":[0,0],\"end\":[2,2]}",
+      "expectedStdout": "-1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"maze\":[[0,0,0],[0,0,0],[0,0,0]],\"start\":[0,0],\"end\":[2,2]}",
+      "expectedStdout": "2"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"maze\":[[1,1,1],[1,1,1],[1,1,1]],\"start\":[0,0],\"end\":[2,2]}",
+      "expectedStdout": "-1"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def findTargetSumWays(self, nums: List[int], target: int) -> int:\n    summ = sum(nums)\n    if summ < abs(target) or (summ + target) & 1:\n      return 0\n\n    def knapsack(target: int) -> int:\n      # dp[i] := # Of ways to sum to i by nums so far\n      dp = [1] + [0] * summ\n\n      for num in nums:\n        for j in range(summ, num - 1, -1):\n          dp[j] += dp[j - num]\n\n      return dp[target]\n\n    return knapsack((summ + target) // 2)",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int findTargetSumWays(int[] nums, int target) {\n    final int sum = Arrays.stream(nums).sum();\n    if (sum < Math.abs(target) || (sum + target) % 2 == 1)\n      return 0;\n    return knapsack(nums, (sum + target) / 2);\n  }\n\n  private int knapsack(int[] nums, int target) {\n    final int n = nums.length;\n    // dp[i][j] := # of ways to sum to j by nums[0..i)\n    int[][] dp = new int[n + 1][target + 1];\n    dp[0][0] = 1;\n\n    for (int i = 1; i <= n; ++i) {\n      final int num = nums[i - 1];\n      for (int j = 0; j <= target; ++j)\n        if (j < num)\n          dp[i][j] = dp[i - 1][j];\n        else\n          dp[i][j] = dp[i - 1][j] + dp[i - 1][j - num];\n    }\n\n    return dp[n][target];\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int findTargetSumWays(vector<int>& nums, int target) {\n    const int sum = accumulate(begin(nums), end(nums), 0);\n    if (sum < abs(target) || (sum + target) & 1)\n      return 0;\n    return knapsack(nums, (sum + target) / 2);\n  }\n\n private:\n  int knapsack(const vector<int>& nums, int target) {\n    const int n = nums.size();\n    // dp[i][j] := # of ways to sum to j by nums[0..i)\n    vector<vector<int>> dp(n + 1, vector<int>(target + 1));\n    dp[0][0] = 1;\n\n    for (int i = 1; i <= n; ++i) {\n      const int num = nums[i - 1];\n      for (int j = 0; j <= target; ++j)\n        if (j < num)\n          dp[i][j] = dp[i - 1][j];\n        else\n          dp[i][j] = dp[i - 1][j] + dp[i - 1][j - num];\n    }\n\n    return dp[n][target];\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "expression-add-operators",
+    "ways-to-express-an-integer-as-sum-of-powers"
+  ],
+  "hasPythonJudge": false
+}

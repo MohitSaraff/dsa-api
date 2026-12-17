@@ -1,0 +1,69 @@
+{
+  "id": 206,
+  "slug": "constrained-shortest-path",
+  "title": "Constrained Shortest Path",
+  "difficulty": "Hard",
+  "pattern": "graphs",
+  "topics": [
+    "dataset",
+    "graphs"
+  ],
+  "statementMd": "You are given a weighted directed graph represented by a list of edges, where each edge is a tuple (u, v, w) representing a directed edge from node u to node v with weight w. You are also given a set of forbidden paths represented by a list of tuples (x, y). A forbidden path (x, y) means you cannot directly traverse from node x to node y. Given a start node 'start' and an end node 'end', find the length of the shortest path from 'start' to 'end' that does not contain any forbidden paths. If no such path exists, return -1. Nodes are represented by integers from 0 to n-1.",
+  "constraintsMd": "- 0 ≤ number of forbidden paths ≤ n * (n - 1)\n- 0 ≤ start, end < n\n- 0 ≤ edge weight ≤ 100\n- 0 ≤ number of edges ≤ n * (n - 1)\n- 1 ≤ n ≤ 100",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a graphs to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, n: int, end: int, edges: list, start: int, forbidden: list) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"n\":1}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"n\":16}",
+      "expectedStdout": "1"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"n\":3}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"n\":0}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"n\":5}",
+      "expectedStdout": "0"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

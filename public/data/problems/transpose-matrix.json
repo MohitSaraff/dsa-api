@@ -1,0 +1,68 @@
+{
+  "id": 0,
+  "slug": "transpose-matrix",
+  "title": "Transpose Matrix",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Matrix",
+    "Simulation"
+  ],
+  "statementMd": "Given a 2D integer array `matrix`, return *the **transpose** of* `matrix`.\n\nThe **transpose** of a matrix is the matrix flipped over its main diagonal, switching the matrix's row and column indices.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** matrix = [[1,2,3],[4,5,6],[7,8,9]]\n**Output:** [[1,4,7],[2,5,8],[3,6,9]]\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** matrix = [[1,2,3],[4,5,6]]\n**Output:** [[1,4],[2,5],[3,6]]\n\n```\n\n \n\n**Constraints:**\n\n- `m == matrix.length`\n\n- `n == matrix[i].length`\n\n- `1 <= m, n <= 1000`\n\n- `1 <= m * n <= 105`\n\n- `-109 <= matrix[i][j] <= 109`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "We don't need any special algorithms to do this. You just need to know what the transpose of a matrix looks like. Rows become columns and vice versa!"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def transpose(self, A: List[List[int]]) -> List[List[int]]:\n    ans = [[0] * len(A) for _ in range(len(A[0]))]\n\n    for i in range(len(A)):\n      for j in range(len(A[0])):\n        ans[j][i] = A[i][j]\n\n    return ans",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int[][] transpose(int[][] A) {\n    int[][] ans = new int[A[0].length][A.length];\n\n    for (int i = 0; i < A.length; ++i)\n      for (int j = 0; j < A[0].length; ++j)\n        ans[j][i] = A[i][j];\n\n    return ans;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  vector<vector<int>> transpose(vector<vector<int>>& A) {\n    vector<vector<int>> ans(A[0].size(), vector<int>(A.size()));\n\n    for (int i = 0; i < A.size(); ++i)\n      for (int j = 0; j < A[0].size(); ++j)\n        ans[j][i] = A[i][j];\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

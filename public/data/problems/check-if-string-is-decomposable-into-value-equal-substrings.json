@@ -1,0 +1,41 @@
+{
+  "id": 0,
+  "slug": "check-if-string-is-decomposable-into-value-equal-substrings",
+  "title": "Check if String Is Decomposable Into Value-Equal Substrings",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "String"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Keep looking for 3-equals, if you find a 3-equal, keep going. If you don't find a 3-equal, check if it is a 2-equal."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Make sure that it is the only 2-equal."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "If it is neither a 3-equal nor a 2-equal, then it is impossible."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

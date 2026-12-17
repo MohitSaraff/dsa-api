@@ -1,0 +1,43 @@
+{
+  "id": 0,
+  "slug": "find-the-k-th-lucky-number",
+  "title": "Find The K-th Lucky Number",
+  "difficulty": "Medium",
+  "pattern": "bit-manipulation",
+  "topics": [
+    "Math",
+    "String",
+    "Bit Manipulation"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "The number of lucky numbers with **exactly** `n` digits is equal to `2n`."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "We can obtain how many digits the `kth` lucky number has."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Imagine we know that `kth` lucky number has `c` digits. Then calculate how many numbers with `c` digits exist before the `kth` lucky number."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

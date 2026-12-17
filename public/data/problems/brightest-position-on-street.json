@@ -1,0 +1,47 @@
+{
+  "id": 0,
+  "slug": "brightest-position-on-street",
+  "title": "Brightest Position on Street",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Sorting",
+    "Prefix Sum",
+    "Ordered Set"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Convert lights into an array of ranges representing the range where each street light can light up and sort the start and end points of the ranges."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Do we need to traverse all possible positions on the street?"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "No, we don't, we only need to go to the start and end points of the ranges for each streetlight."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "minimum-number-of-food-buckets-to-feed-the-hamsters",
+    "count-positions-on-street-with-required-brightness"
+  ],
+  "hasPythonJudge": false
+}

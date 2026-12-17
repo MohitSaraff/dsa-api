@@ -1,0 +1,47 @@
+{
+  "id": 0,
+  "slug": "find-consecutive-integers-from-a-data-stream",
+  "title": "Find Consecutive Integers from a Data Stream",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Hash Table",
+    "Design",
+    "Queue",
+    "Counting",
+    "Data Stream"
+  ],
+  "statementMd": "For a stream of integers, implement a data structure that checks if the last `k` integers parsed in the stream are **equal** to `value`.\n\nImplement the **DataStream** class:\n\n- `DataStream(int value, int k)` Initializes the object with an empty integer stream and the two integers `value` and `k`.\n\n- `boolean consec(int num)` Adds `num` to the stream of integers. Returns `true` if the last `k` integers are equal to `value`, and `false` otherwise. If there are less than `k` integers, the condition does not hold true, so returns `false`.\n\n \n\n**Example 1:**\n\n```\n\n**Input**\n[\"DataStream\", \"consec\", \"consec\", \"consec\", \"consec\"]\n[[4, 3], [4], [4], [4], [3]]\n**Output**\n[null, false, false, true, false]\n\n**Explanation**\nDataStream dataStream = new DataStream(4, 3); //value = 4, k = 3\ndataStream.consec(4); // Only 1 integer is parsed, so returns False.\ndataStream.consec(4); // Only 2 integers are parsed.\n                      // Since 2 is less than k, returns False.\ndataStream.consec(4); // The 3 integers parsed are all equal to value, so returns True.\ndataStream.consec(3); // The last k integers parsed in the stream are [4,4,3].\n                      // Since 3 is not equal to value, it returns False.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= value, num <= 109`\n\n- `1 <= k <= 105`\n\n- At most `105` calls will be made to `consec`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Keep track of the last integer which is not equal to `value`."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Use a queue-type data structure to store the last `k` integers."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "number-of-zero-filled-subarrays"
+  ],
+  "hasPythonJudge": false
+}

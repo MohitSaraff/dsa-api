@@ -1,0 +1,94 @@
+{
+  "id": 660,
+  "slug": "largest-bst-subtree",
+  "title": "Largest BST Subtree",
+  "difficulty": "Medium",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Dynamic Programming",
+    "Tree",
+    "Depth-First Search",
+    "Binary Search Tree",
+    "Binary Tree"
+  ],
+  "statementMd": "Given an array of integers `arr` and an integer `si`, find the maximum value of all subarrays of size `si`. A subarray is a contiguous subset of the array. Return a list of these maximum values in the order they appear. For example, given the array `[1, 2, 3, 4, 5]` and `si = 3`, the maximum values of all subarrays of size `3` are `[3, 4, 5]` because the subarrays are `[1, 2, 3]`, `[2, 3, 4]`, and `[3, 4, 5]`, and their maximum values are `3`, `4`, and `5` respectively.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "You can recursively use algorithm similar to 98. Validate Binary Search Tree at each node of the tree, which will result in O(nlogn) time complexity."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a dynamic programming to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"arr\":[1,2,3,4,5],\"si\":3}",
+      "expectedStdout": "[3,4,5]"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"arr\":[10,20,30,40,50],\"si\":2}",
+      "expectedStdout": "[20,30,40,50]"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"arr\":[5,4,3,2,1],\"si\":1}",
+      "expectedStdout": "[5,4,3,2,1]"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"arr\":[1,1,1,1,1],\"si\":5}",
+      "expectedStdout": "[1]"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"arr\":[-1,-2,-3,-4,-5],\"si\":3}",
+      "expectedStdout": "[-1,-2,-3]"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"arr\":[1,2,3,4,5,6,7,8,9,10],\"si\":4}",
+      "expectedStdout": "[4,5,6,7,8,9,10]"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class T {\n  public int min;  // Min value in the subtree\n  public int max;  // Max value in the subtree\n  public int size; // Total size of the subtree\n\n  public T(int min, int max, int size) {\n    this.min = min;\n    this.max = max;\n    this.size = size;\n  }\n}\n\nclass Solution {\n  public int largestBSTSubtree(TreeNode root) {\n    return dfs(root).size;\n  }\n\n  private T dfs(TreeNode root) {\n    if (root == null)\n      return new T(Integer.MAX_VALUE, Integer.MIN_VALUE, 0);\n\n    T l = dfs(root.left);\n    T r = dfs(root.right);\n\n    if (l.max < root.val && root.val < r.min)\n      return new T(Math.min(l.min, root.val), Math.max(r.max, root.val), 1 + l.size + r.size);\n\n    // Mark as invalid one, but still record the size of children\n    // Returns (-INF, INF) because any node won't > INT and < -INF\n    return new T(Integer.MIN_VALUE, Integer.MAX_VALUE, Math.max(l.size, r.size));\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "struct T {\n  int min;   // Min value in the subtree\n  int max;   // Max value in the subtree\n  int size;  // Total size of the subtree\n};\n\nclass Solution {\n public:\n  int largestBSTSubtree(TreeNode* root) {\n    return dfs(root).size;\n  }\n\n private:\n  T dfs(TreeNode* root) {\n    if (root == nullptr)\n      return {INT_MAX, INT_MIN, 0};\n\n    T l = dfs(root->left);\n    T r = dfs(root->right);\n\n    if (l.max < root->val && root->val < r.min)\n      return {min(l.min, root->val), max(r.max, root->val),\n              1 + l.size + r.size};\n\n    // Mark as invalid one, but still record the size of children\n    // Returns (-INF, INF) because any node won't > INT and < -INF\n    return {INT_MIN, INT_MAX, max(l.size, r.size)};\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

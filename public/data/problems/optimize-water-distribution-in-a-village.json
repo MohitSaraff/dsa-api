@@ -1,0 +1,44 @@
+{
+  "id": 0,
+  "slug": "optimize-water-distribution-in-a-village",
+  "title": "Optimize Water Distribution in a Village",
+  "difficulty": "Hard",
+  "pattern": "trees",
+  "topics": [
+    "Union Find",
+    "Graph",
+    "Heap (Priority Queue)",
+    "Minimum Spanning Tree"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "What if we model this problem as a graph problem?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "A house is a node and a pipe is a weighted edge."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "How to represent building wells in the graph model?"
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

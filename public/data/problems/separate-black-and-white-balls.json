@@ -1,0 +1,43 @@
+{
+  "id": 0,
+  "slug": "separate-black-and-white-balls",
+  "title": "Separate Black and White Balls",
+  "difficulty": "Medium",
+  "pattern": "two-pointers",
+  "topics": [
+    "Two Pointers",
+    "String",
+    "Greedy"
+  ],
+  "statementMd": "There are `n` balls on a table, each ball has a color black or white.\n\nYou are given a **0-indexed** binary string `s` of length `n`, where `1` and `0` represent black and white balls, respectively.\n\nIn each step, you can choose two adjacent balls and swap them.\n\nReturn *the **minimum** number of steps to group all the black balls to the right and all the white balls to the left*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** s = \"101\"\n**Output:** 1\n**Explanation:** We can group all the black balls to the right in the following way:\n- Swap s[0] and s[1], s = \"011\".\nInitially, 1s are not grouped together, requiring at least 1 step to group them to the right.\n```\n\n**Example 2:**\n\n```\n\n**Input:** s = \"100\"\n**Output:** 2\n**Explanation:** We can group all the black balls to the right in the following way:\n- Swap s[0] and s[1], s = \"010\".\n- Swap s[1] and s[2], s = \"001\".\nIt can be proven that the minimum number of steps needed is 2.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** s = \"0111\"\n**Output:** 0\n**Explanation:** All the black balls are already grouped to the right.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= n == s.length <= 105`\n\n- `s[i]` is either `'0'` or `'1'`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Every `1` in the string `s` should be swapped with every `0` on its right side."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Iterate right to left and count the number of `0` that have already occurred, whenever you iterate on `1` add that counter to the answer."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

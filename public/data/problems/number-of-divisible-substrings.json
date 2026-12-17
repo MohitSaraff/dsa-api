@@ -1,0 +1,46 @@
+{
+  "id": 0,
+  "slug": "number-of-divisible-substrings",
+  "title": "Number of Divisible Substrings",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Hash Table",
+    "String",
+    "Counting",
+    "Prefix Sum"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Iterate over all substrings in `O(n * n)`."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "For each substring, try to calculate the sum of the mapped values in `O(1)`."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "To do the above, use a partial sum array."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "count-substrings-divisible-by-last-digit"
+  ],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,44 @@
+{
+  "id": 0,
+  "slug": "minimum-number-of-frogs-croaking",
+  "title": "Minimum Number of Frogs Croaking",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "String",
+    "Counting"
+  ],
+  "statementMd": "You are given the string `croakOfFrogs`, which represents a combination of the string `\"croak\"` from different frogs, that is, multiple frogs can croak at the same time, so multiple `\"croak\"` are mixed.\n\n*Return the minimum number of *different* frogs to finish all the croaks in the given string.*\n\nA valid `\"croak\"` means a frog is printing five letters `'c'`, `'r'`, `'o'`, `'a'`, and `'k'` **sequentially**. The frogs have to print all five letters to finish a croak. If the given string is not a combination of a valid `\"croak\"` return `-1`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** croakOfFrogs = \"croakcroak\"\n**Output:** 1\n**Explanation:** One frog yelling \"croak**\"** twice.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** croakOfFrogs = \"crcoakroak\"\n**Output:** 2\n**Explanation:** The minimum number of frogs is two.\nThe first frog could yell \"**cr**c**oak**roak\".\nThe second frog could yell later \"cr**c**oak**roak**\".\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** croakOfFrogs = \"croakcrook\"\n**Output:** -1\n**Explanation:** The given string is an invalid combination of \"croak**\"** from different frogs.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= croakOfFrogs.length <= 105`\n\n- `croakOfFrogs` is either `'c'`, `'r'`, `'o'`, `'a'`, or `'k'`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "keep the frequency of all characters from \"croak\" using a hashmap."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "For each character in the given string, greedily match it to a possible \"croak\"."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "divide-intervals-into-minimum-number-of-groups"
+  ],
+  "hasPythonJudge": false
+}

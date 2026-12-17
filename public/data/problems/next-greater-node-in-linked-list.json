@@ -1,0 +1,69 @@
+{
+  "id": 0,
+  "slug": "next-greater-node-in-linked-list",
+  "title": "Next Greater Node In Linked List",
+  "difficulty": "Medium",
+  "pattern": "stack",
+  "topics": [
+    "Array",
+    "Linked List",
+    "Stack",
+    "Monotonic Stack"
+  ],
+  "statementMd": "You are given the `head` of a linked list with `n` nodes.\n\nFor each node in the list, find the value of the **next greater node**. That is, for each node, find the value of the first node that is next to it and has a **strictly larger** value than it.\n\nReturn an integer array `answer` where `answer[i]` is the value of the next greater node of the `ith` node (**1-indexed**). If the `ith` node does not have a next greater node, set `answer[i] = 0`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** head = [2,1,5]\n**Output:** [5,5,0]\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** head = [2,7,4,3,5]\n**Output:** [7,0,5,5,0]\n\n```\n\n \n\n**Constraints:**\n\n- The number of nodes in the list is `n`.\n\n- `1 <= n <= 104`\n\n- `1 <= Node.val <= 109`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "We can use a stack that stores nodes in monotone decreasing order of value.  When we see a node_j with a larger value, every node_i in the stack has next_larger(node_i) = node_j ."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a stack to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def nextLargerNodes(self, head: ListNode) -> List[int]:\n    ans = []\n    stack = []\n\n    while head:\n      while stack and head.val > ans[stack[-1]]:\n        index = stack.pop()\n        ans[index] = head.val\n      stack.append(len(ans))\n      ans.append(head.val)\n      head = head.next\n\n    for i in stack:\n      ans[i] = 0\n\n    return ans",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int[] nextLargerNodes(ListNode head) {\n    List<Integer> ans = new ArrayList<>();\n    Deque<Integer> stack = new ArrayDeque<>();\n\n    for (; head != null; head = head.next) {\n      while (!stack.isEmpty() && head.val > ans.get(stack.peek())) {\n        int index = stack.pop();\n        ans.set(index, head.val);\n      }\n      stack.push(ans.size());\n      ans.add(head.val);\n    }\n\n    while (!stack.isEmpty())\n      ans.set(stack.pop(), 0);\n\n    return ans.stream().mapToInt(Integer::intValue).toArray();\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  vector<int> nextLargerNodes(ListNode* head) {\n    vector<int> ans;\n    stack<int> stack;\n\n    for (; head; head = head->next) {\n      while (!stack.empty() && head->val > ans[stack.top()]) {\n        int index = stack.top();\n        stack.pop();\n        ans[index] = head->val;\n      }\n      stack.push(ans.size());\n      ans.push_back(head->val);\n    }\n\n    for (; !stack.empty(); stack.pop())\n      ans[stack.top()] = 0;\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

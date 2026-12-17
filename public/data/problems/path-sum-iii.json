@@ -1,0 +1,73 @@
+{
+  "id": 0,
+  "slug": "path-sum-iii",
+  "title": "Path Sum III",
+  "difficulty": "Medium",
+  "pattern": "trees",
+  "topics": [
+    "Tree",
+    "Depth-First Search",
+    "Binary Tree"
+  ],
+  "statementMd": "Given the `root` of a binary tree and an integer `targetSum`, return *the number of paths where the sum of the values along the path equals* `targetSum`.\n\nThe path does not need to start or end at the root or a leaf, but it must go downwards (i.e., traveling only from parent nodes to child nodes).\n\n \n\n**Example 1:**\n\n```\n\n**Input:** root = [10,5,-3,3,2,null,11,3,-2,null,1], targetSum = 8\n**Output:** 3\n**Explanation:** The paths that sum to 8 are shown.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** root = [5,4,8,11,null,13,4,7,2,null,null,5,1], targetSum = 22\n**Output:** 3\n\n```\n\n \n\n**Constraints:**\n\n- The number of nodes in the tree is in the range `[0, 1000]`.\n\n- `-109 <= Node.val <= 109`\n\n- `-1000 <= targetSum <= 1000`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a trees to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def pathSum(self, root: TreeNode, summ: int) -> int:\n    if not root:\n      return 0\n\n    def dfs(root: TreeNode, summ: int) -> int:\n      if not root:\n        return 0\n      return (summ == root.val) + \\\n          dfs(root.left, summ - root.val) + \\\n          dfs(root.right, summ - root.val)\n\n    return dfs(root, summ) + \\\n        self.pathSum(root.left, summ) + \\\n        self.pathSum(root.right, summ)",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int pathSum(TreeNode root, int sum) {\n    if (root == null)\n      return 0;\n    return dfs(root, sum) + pathSum(root.left, sum) + pathSum(root.right, sum);\n  }\n\n  private int dfs(TreeNode root, int sum) {\n    if (root == null)\n      return 0;\n    return (sum == root.val ? 1 : 0) +\n        dfs(root.left, sum - root.val) +\n        dfs(root.right, sum - root.val);\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int pathSum(TreeNode* root, int sum) {\n    if (root == nullptr)\n      return 0;\n    return dfs(root, sum) +\n           pathSum(root->left, sum) +\n           pathSum(root->right, sum);\n  }\n\n private:\n  int dfs(TreeNode* root, int sum) {\n    if (root == nullptr)\n      return 0;\n    return (sum == root->val) +\n           dfs(root->left, sum - root->val) +\n           dfs(root->right, sum - root->val);\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "path-sum",
+    "path-sum-ii",
+    "path-sum-iv",
+    "longest-univalue-path"
+  ],
+  "hasPythonJudge": false
+}

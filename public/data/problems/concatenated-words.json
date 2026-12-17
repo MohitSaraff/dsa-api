@@ -1,0 +1,99 @@
+{
+  "id": 688,
+  "slug": "concatenated-words",
+  "title": "Concatenated Words",
+  "difficulty": "Hard",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "String",
+    "Dynamic Programming",
+    "Depth-First Search",
+    "Trie"
+  ],
+  "statementMd": "Given an array of strings `words` (**without duplicates**), return *all the **concatenated words** in the given list of* `words`.\n\nA **concatenated word** is defined as a string that is comprised entirely of at least two shorter words (not necessarily distinct) in the given array.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** words = [\"cat\",\"cats\",\"catsdogcats\",\"dog\",\"dogcatsdog\",\"hippopotamuses\",\"rat\",\"ratcatdogcat\"]\n**Output:** [\"catsdogcats\",\"dogcatsdog\",\"ratcatdogcat\"]\n**Explanation:** \"catsdogcats\" can be concatenated by \"cats\", \"dog\" and \"cats\";\n\"dogcatsdog\" can be concatenated by \"dog\", \"cats\" and \"dog\";\n\"ratcatdogcat\" can be concatenated by \"rat\", \"cat\", \"dog\" and \"cat\".\n```\n\n**Example 2:**\n\n```\n\n**Input:** words = [\"cat\",\"dog\",\"catdog\"]\n**Output:** [\"catdog\"]\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= words.length <= 104`\n\n- `1 <= words[i].length <= 30`\n\n- `words[i]` consists of only lowercase English letters.\n\n- All the strings of `words` are **unique**.\n\n- `1 <= sum(words[i].length) <= 105`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a dynamic programming to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n  def findAllConcatenatedWordsInADict(self, words: List[str]) -> List[str]:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"arr\":[1,2,3,4,5]}",
+      "expectedStdout": "[5,1,4,2,3]"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"arr\":[10,20,30,40,50]}",
+      "expectedStdout": "[50,10,40,20,30]"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"arr\":[1]}",
+      "expectedStdout": "[1]"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"arr\":[1,1,1,1,1]}",
+      "expectedStdout": "[1,1,1,1,1]"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"arr\":[-5,-4,-3,-2,-1]}",
+      "expectedStdout": "[-1,-5,-2,-4,-3]"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def findAllConcatenatedWordsInADict(self, words: List[str]) -> List[str]:\n    wordSet = set(words)\n\n    @functools.lru_cache(None)\n    def isConcat(word: str) -> bool:\n      for i in range(1, len(word)):\n        prefix = word[:i]\n        suffix = word[i:]\n        if prefix in wordSet and (suffix in wordSet or isConcat(suffix)):\n          return True\n\n      return False\n\n    return [word for word in words if isConcat(word)]",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public List<String> findAllConcatenatedWordsInADict(String[] words) {\n    List<String> ans = new ArrayList<>();\n    Set<String> wordSet = new HashSet<>(Arrays.asList(words));\n    Map<String, Boolean> memo = new HashMap<>();\n\n    for (final String word : words)\n      if (wordBreak(word, wordSet, memo))\n        ans.add(word);\n\n    return ans;\n  }\n\n  private boolean wordBreak(final String word, Set<String> wordSet, Map<String, Boolean> memo) {\n    if (memo.containsKey(word))\n      return memo.get(word);\n\n    for (int i = 1; i < word.length(); ++i) {\n      final String prefix = word.substring(0, i);\n      final String suffix = word.substring(i);\n      if (wordSet.contains(prefix) &&\n          (wordSet.contains(suffix) || wordBreak(suffix, wordSet, memo))) {\n        memo.put(word, true);\n        return true;\n      }\n    }\n\n    memo.put(word, false);\n    return false;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  vector<string> findAllConcatenatedWordsInADict(vector<string>& words) {\n    vector<string> ans;\n    unordered_set<string> wordSet{begin(words), end(words)};\n    unordered_map<string, bool> memo;\n\n    for (const string& word : words)\n      if (isConcat(word, wordSet, memo))\n        ans.push_back(word);\n\n    return ans;\n  }\n\n private:\n  bool isConcat(const string& s, const unordered_set<string>& wordSet,\n                unordered_map<string, bool>& memo) {\n    if (memo.count(s))\n      return memo[s];\n\n    for (int i = 1; i < s.length(); ++i) {\n      const string prefix = s.substr(0, i);\n      const string suffix = s.substr(i);\n      if (wordSet.count(prefix) &&\n          (wordSet.count(suffix) || isConcat(suffix, wordSet, memo)))\n        return memo[s] = true;\n    }\n\n    return memo[s] = false;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "word-break-ii"
+  ],
+  "hasPythonJudge": false
+}

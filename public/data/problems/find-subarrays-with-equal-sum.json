@@ -1,0 +1,46 @@
+{
+  "id": 0,
+  "slug": "find-subarrays-with-equal-sum",
+  "title": "Find Subarrays With Equal Sum",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Hash Table"
+  ],
+  "statementMd": "Given a **0-indexed** integer array `nums`, determine whether there exist **two** subarrays of length `2` with **equal** sum. Note that the two subarrays must begin at **different** indices.\n\nReturn `true`* if these subarrays exist, and *`false`* otherwise.*\n\nA **subarray** is a contiguous non-empty sequence of elements within an array.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** nums = [4,2,4]\n**Output:** true\n**Explanation:** The subarrays with elements [4,2] and [2,4] have the same sum of 6.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** nums = [1,2,3,4,5]\n**Output:** false\n**Explanation:** No two subarrays of size 2 have the same sum.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** nums = [0,0,0]\n**Output:** true\n**Explanation:** The subarrays [nums[0],nums[1]] and [nums[1],nums[2]] have the same sum of 0.\nNote that even though the subarrays have the same content, the two subarrays are considered different because they are in different positions in the original array.\n\n```\n\n \n\n**Constraints:**\n\n- `2 <= nums.length <= 1000`\n\n- `-109 <= nums[i] <= 109`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Use a counter to keep track of the subarray sums."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Use a hashset to check if any two sums are equal."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "two-sum",
+    "partition-equal-subset-sum",
+    "find-two-non-overlapping-sub-arrays-each-with-target-sum"
+  ],
+  "hasPythonJudge": false
+}

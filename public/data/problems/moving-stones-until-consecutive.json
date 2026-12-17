@@ -1,0 +1,67 @@
+{
+  "id": 0,
+  "slug": "moving-stones-until-consecutive",
+  "title": "Moving Stones Until Consecutive",
+  "difficulty": "Medium",
+  "pattern": "math-geometry",
+  "topics": [
+    "Math",
+    "Brainteaser"
+  ],
+  "statementMd": "There are three stones in different positions on the X-axis. You are given three integers `a`, `b`, and `c`, the positions of the stones.\n\nIn one move, you pick up a stone at an endpoint (i.e., either the lowest or highest position stone), and move it to an unoccupied position between those endpoints. Formally, let's say the stones are currently at positions `x`, `y`, and `z` with `x < y < z`. You pick up the stone at either position `x` or position `z`, and move that stone to an integer position `k`, with `x < k < z` and `k != y`.\n\nThe game ends when you cannot make any more moves (i.e., the stones are in three consecutive positions).\n\nReturn *an integer array *`answer`* of length *`2`* where*:\n\n- `answer[0]` *is the minimum number of moves you can play, and*\n\n- `answer[1]` *is the maximum number of moves you can play*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** a = 1, b = 2, c = 5\n**Output:** [1,2]\n**Explanation:** Move the stone from 5 to 3, or move the stone from 5 to 4 to 3.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** a = 4, b = 3, c = 2\n**Output:** [0,0]\n**Explanation:** We cannot make any moves.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** a = 3, b = 5, c = 1\n**Output:** [1,2]\n**Explanation:** Move the stone from 1 to 4; or move the stone from 1 to 2 to 4.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= a, b, c <= 100`\n\n- `a`, `b`, and `c` have different values.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "For the minimum:  We can always do it in at most 2 moves, by moving one stone next to another, then the third stone next to the other two.  When can we do it in 1 move?  0 moves?\r\n\r\nFor the maximum:  Every move, the maximum position minus the minimum position must decrease by at least 1."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a math geometry to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def numMovesStones(self, a: int, b: int, c: int) -> List[int]:\n    nums = sorted([a, b, c])\n\n    if nums[2] - nums[0] == 2:\n      return [0, 0]\n    return [1 if min(nums[1] - nums[0], nums[2] - nums[1]) <= 2 else 2,\n            nums[2] - nums[0] - 2]",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int[] numMovesStones(int a, int b, int c) {\n    int[] nums = new int[] {a, b, c};\n\n    Arrays.sort(nums);\n\n    if (nums[2] - nums[0] == 2)\n      return new int[] {0, 0};\n    return new int[] {Math.min(nums[1] - nums[0], nums[2] - nums[1]) <= 2 ? 1 : 2,\n                      nums[2] - nums[0] - 2};\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  vector<int> numMovesStones(int a, int b, int c) {\n    vector<int> nums = {a, b, c};\n\n    sort(begin(nums), end(nums));\n\n    if (nums[2] - nums[0] == 2)\n      return {0, 0};\n    return {min(nums[1] - nums[0], nums[2] - nums[1]) <= 2 ? 1 : 2,\n            nums[2] - nums[0] - 2};\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

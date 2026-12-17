@@ -1,0 +1,70 @@
+{
+  "id": 0,
+  "slug": "remove-duplicates-from-sorted-list-ii",
+  "title": "Remove Duplicates from Sorted List II",
+  "difficulty": "Medium",
+  "pattern": "two-pointers",
+  "topics": [
+    "Linked List",
+    "Two Pointers"
+  ],
+  "statementMd": "Given the `head` of a sorted linked list, *delete all nodes that have duplicate numbers, leaving only distinct numbers from the original list*. Return *the linked list **sorted** as well*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** head = [1,2,3,3,4,4,5]\n**Output:** [1,2,5]\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** head = [1,1,1,2,3]\n**Output:** [2,3]\n\n```\n\n \n\n**Constraints:**\n\n- The number of nodes in the list is in the range `[0, 300]`.\n\n- `-100 <= Node.val <= 100`\n\n- The list is guaranteed to be **sorted** in ascending order.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a two pointers to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def deleteDuplicates(self, head: ListNode) -> ListNode:\n    dummy = ListNode(0, head)\n    prev = dummy\n\n    while head:\n      while head.next and head.val == head.next.val:\n        head = head.next\n      if prev.next == head:\n        prev = prev.next\n      else:\n        prev.next = head.next\n      head = head.next\n\n    return dummy.next",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public ListNode deleteDuplicates(ListNode head) {\n    ListNode dummy = new ListNode(0, head);\n    ListNode prev = dummy;\n\n    while (head != null) {\n      while (head.next != null && head.val == head.next.val)\n        head = head.next;\n      if (prev.next == head)\n        prev = prev.next;\n      else\n        prev.next = head.next;\n      head = head.next;\n    }\n\n    return dummy.next;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  ListNode* deleteDuplicates(ListNode* head) {\n    ListNode dummy(0, head);\n    ListNode* prev = &dummy;\n\n    while (head) {\n      while (head->next && head->val == head->next->val)\n        head = head->next;\n      if (prev->next == head)\n        prev = prev->next;\n      else\n        prev->next = head->next;\n      head = head->next;\n    }\n\n    return dummy.next;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "remove-duplicates-from-sorted-list",
+    "remove-duplicates-from-an-unsorted-linked-list"
+  ],
+  "hasPythonJudge": false
+}

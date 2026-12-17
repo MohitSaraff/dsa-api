@@ -1,0 +1,107 @@
+{
+  "id": 676,
+  "slug": "split-array-largest-sum",
+  "title": "Split Array Largest Sum",
+  "difficulty": "Hard",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Binary Search",
+    "Dynamic Programming",
+    "Greedy",
+    "Prefix Sum"
+  ],
+  "statementMd": "Given an integer array `nums` and an integer `k`, split `nums` into `k` non-empty subarrays such that the largest sum of any subarray is **minimized**.\n\nReturn *the minimized largest sum of the split*.\n\nA **subarray** is a contiguous part of the array.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** nums = [7,2,5,10,8], k = 2\n**Output:** 18\n**Explanation:** There are four ways to split nums into two subarrays.\nThe best way is to split it into [7,2,5] and [10,8], where the largest sum among the two subarrays is only 18.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** nums = [1,2,3,4,5], k = 2\n**Output:** 9\n**Explanation:** There are four ways to split nums into two subarrays.\nThe best way is to split it into [1,2,3] and [4,5], where the largest sum among the two subarrays is only 9.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= nums.length <= 1000`\n\n- `0 <= nums[i] <= 106`\n\n- `1 <= k <= min(50, nums.length)`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a dynamic programming to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n  def splitArray(self, nums: List[int], m: int) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"root\":{\"value\":1,\"left\":{\"value\":2,\"left\":{\"value\":4},\"right\":{\"value\":5}},\"right\":{\"value\":3,\"left\":{\"value\":6},\"right\":{\"value\":7}}}}",
+      "expectedStdout": "[4,2,6,3]"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"root\":{\"value\":1,\"left\":{\"value\":2},\"right\":{\"value\":3}}}",
+      "expectedStdout": "[2,1,3]"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"root\":{\"value\":1,\"left\":{\"value\":2,\"left\":{\"value\":4,\"left\":{\"value\":8}}},\"right\":{\"value\":3,\"right\":{\"value\":5,\"right\":{\"value\":7}}}}}",
+      "expectedStdout": "[8,4,2,1,3,5,7]"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"root\":{\"value\":1,\"left\":{\"value\":2,\"right\":{\"value\":3}}}}",
+      "expectedStdout": "[2,1,3]"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"root\":{\"value\":1,\"right\":{\"value\":2,\"right\":{\"value\":3}}}}",
+      "expectedStdout": "[1,2,3]"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def splitArray(self, nums: List[int], m: int) -> int:\n    n = len(nums)\n    prefix = [0] + list(itertools.accumulate(nums))\n\n    # Dp(i, k) := min of largest sum to split first i nums into k groups\n    @functools.lru_cache(None)\n    def dp(i: int, k: int) -> int:\n      if k == 1:\n        return prefix[i]\n\n      ans = math.inf\n\n      # Try all possible partitions\n      for j in range(k - 1, i):\n        ans = min(ans, max(dp(j, k - 1), prefix[i] - prefix[j]))\n\n      return ans\n\n    return dp(n, m)",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int splitArray(int[] nums, int m) {\n    final int n = nums.length;\n    // dp[i][k] := min of largest sum to split first i nums into k groups\n    dp = new int[n + 1][m + 1];\n    prefix = new int[n + 1];\n\n    Arrays.stream(dp).forEach(A -> Arrays.fill(A, Integer.MAX_VALUE));\n\n    for (int i = 0; i < n; ++i)\n      prefix[i + 1] = nums[i] + prefix[i];\n\n    return splitArray(nums, n, m);\n  }\n\n  private int[][] dp;\n  private int[] prefix;\n\n  private int splitArray(int[] nums, int i, int k) {\n    if (k == 1)\n      return prefix[i];\n    if (dp[i][k] < Integer.MAX_VALUE)\n      return dp[i][k];\n\n    // Try all possible partitions\n    for (int j = k - 1; j < i; ++j)\n      dp[i][k] = Math.min(dp[i][k], Math.max(splitArray(nums, j, k - 1), prefix[i] - prefix[j]));\n\n    return dp[i][k];\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int splitArray(vector<int>& nums, int m) {\n    const int n = nums.size();\n    // dp[i][k] := min of largest sum to split first i nums into k groups\n    dp.resize(n + 1, vector<int>(m + 1, INT_MAX));\n    prefix.resize(n + 1);\n\n    partial_sum(begin(nums), end(nums), begin(prefix) + 1);\n    return splitArray(nums, n, m);\n  }\n\n private:\n  vector<vector<int>> dp;\n  vector<int> prefix;\n\n  int splitArray(const vector<int>& nums, int i, int k) {\n    if (k == 1)\n      return prefix[i];\n    if (dp[i][k] < INT_MAX)\n      return dp[i][k];\n\n    // Try all possible partitions\n    for (int j = k - 1; j < i; ++j)\n      dp[i][k] =\n          min(dp[i][k], max(splitArray(nums, j, k - 1), prefix[i] - prefix[j]));\n\n    return dp[i][k];\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "capacity-to-ship-packages-within-d-days",
+    "divide-chocolate",
+    "fair-distribution-of-cookies",
+    "subsequence-of-size-k-with-the-largest-even-sum",
+    "maximum-total-beauty-of-the-gardens",
+    "number-of-ways-to-split-array",
+    "minimum-cost-to-split-an-array",
+    "distribute-elements-into-two-arrays-i",
+    "distribute-elements-into-two-arrays-ii"
+  ],
+  "hasPythonJudge": false
+}

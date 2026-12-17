@@ -1,0 +1,43 @@
+{
+  "id": 0,
+  "slug": "count-substrings-with-k-frequency-characters-i",
+  "title": "Count Substrings With K-Frequency Characters I",
+  "difficulty": "Medium",
+  "pattern": "sliding-window",
+  "topics": [
+    "Hash Table",
+    "String",
+    "Sliding Window"
+  ],
+  "statementMd": "Given a string `s` and an integer `k`, return the total number of substrings of `s` where **at least one** character appears **at least** `k` times.\n\n \n\n**Example 1:**\n\n**Input:** s = \"abacb\", k = 2\n\n**Output:** 4\n\n**Explanation:**\n\nThe valid substrings are:\n\n- `\"aba\"` (character `'a'` appears 2 times).\n\n- `\"abac\"` (character `'a'` appears 2 times).\n\n- `\"abacb\"` (character `'a'` appears 2 times).\n\n- `\"bacb\"` (character `'b'` appears 2 times).\n\n**Example 2:**\n\n**Input:** s = \"abcde\", k = 1\n\n**Output:** 15\n\n**Explanation:**\n\nAll substrings are valid because every character appears at least once.\n\n \n\n**Constraints:**\n\n- `1 <= s.length <= 3000`\n\n- `1 <= k <= s.length`\n\n- `s` consists only of lowercase English letters.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Fix the `left` index of the substring."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "For the fixed `left` index, find the first `right` index for which substring `s[left..right]` satisfies the condition."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Every substring that starts at `left` and ends after `right` satisfies the condition."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

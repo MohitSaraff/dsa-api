@@ -1,0 +1,44 @@
+{
+  "id": 0,
+  "slug": "minimize-maximum-pair-sum-in-array",
+  "title": "Minimize Maximum Pair Sum in Array",
+  "difficulty": "Medium",
+  "pattern": "two-pointers",
+  "topics": [
+    "Array",
+    "Two Pointers",
+    "Greedy",
+    "Sorting"
+  ],
+  "statementMd": "The **pair sum** of a pair `(a,b)` is equal to `a + b`. The **maximum pair sum** is the largest **pair sum** in a list of pairs.\n\n\r\n\r\n\r\n\n- For example, if we have pairs `(1,5)`, `(2,3)`, and `(4,4)`, the **maximum pair sum** would be `max(1+5, 2+3, 4+4) = max(6, 5, 8) = 8`.\r\n\r\n\r\nGiven an array `nums` of **even** length `n`, pair up the elements of `nums` into `n / 2` pairs such that:\n\n\r\n\r\n\r\n\n- Each element of `nums` is in **exactly one** pair, and\r\n\n- The **maximum pair sum **is **minimized**.\r\n\r\n\r\nReturn *the minimized **maximum pair sum** after optimally pairing up the elements*.\n\n\r\n\r\n \n\n\r\n**Example 1:**\n\n\r\n\r\n\n```\n\r\n**Input:** nums = [3,5,2,3]\r\n**Output:** 7\r\n**Explanation:** The elements can be paired up into pairs (3,3) and (5,2).\r\nThe maximum pair sum is max(3+3, 5+2) = max(6, 7) = 7.\r\n\n```\n\r\n\r\n**Example 2:**\n\n\r\n\r\n\n```\n\r\n**Input:** nums = [3,5,4,2,4,6]\r\n**Output:** 8\r\n**Explanation:** The elements can be paired up into pairs (3,5), (4,4), and (6,2).\r\nThe maximum pair sum is max(3+5, 4+4, 6+2) = max(8, 8, 8) = 8.\r\n\n```\n\r\n\r\n \n\n\r\n**Constraints:**\n\n\r\n\r\n\r\n\n- `n == nums.length`\r\n\n- `2 <= n <= 105`\r\n\n- `n` is **even**.\r\n\n- `1 <= nums[i] <= 105`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Would sorting help find the optimal order?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Given a specific element, how would you minimize its specific pairwise sum?"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

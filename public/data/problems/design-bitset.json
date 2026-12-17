@@ -1,0 +1,46 @@
+{
+  "id": 0,
+  "slug": "design-bitset",
+  "title": "Design Bitset",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "String",
+    "Design"
+  ],
+  "statementMd": "A **Bitset** is a data structure that compactly stores bits.\n\nImplement the `Bitset` class:\n\n- `Bitset(int size)` Initializes the Bitset with `size` bits, all of which are `0`.\n\n- `void fix(int idx)` Updates the value of the bit at the index `idx` to `1`. If the value was already `1`, no change occurs.\n\n- `void unfix(int idx)` Updates the value of the bit at the index `idx` to `0`. If the value was already `0`, no change occurs.\n\n- `void flip()` Flips the values of each bit in the Bitset. In other words, all bits with value `0` will now have value `1` and vice versa.\n\n- `boolean all()` Checks if the value of **each** bit in the Bitset is `1`. Returns `true` if it satisfies the condition, `false` otherwise.\n\n- `boolean one()` Checks if there is **at least one** bit in the Bitset with value `1`. Returns `true` if it satisfies the condition, `false` otherwise.\n\n- `int count()` Returns the **total number** of bits in the Bitset which have value `1`.\n\n- `String toString()` Returns the current composition of the Bitset. Note that in the resultant string, the character at the `ith` index should coincide with the value at the `ith` bit of the Bitset.\n\n \n\n**Example 1:**\n\n```\n\n**Input**\n[\"Bitset\", \"fix\", \"fix\", \"flip\", \"all\", \"unfix\", \"flip\", \"one\", \"unfix\", \"count\", \"toString\"]\n[[5], [3], [1], [], [], [0], [], [], [0], [], []]\n**Output**\n[null, null, null, null, false, null, null, true, null, 2, \"01010\"]\n\n**Explanation**\nBitset bs = new Bitset(5); // bitset = \"00000\".\nbs.fix(3);     // the value at idx = 3 is updated to 1, so bitset = \"00010\".\nbs.fix(1);     // the value at idx = 1 is updated to 1, so bitset = \"01010\".\nbs.flip();     // the value of each bit is flipped, so bitset = \"10101\".\nbs.all();      // return False, as not all values of the bitset are 1.\nbs.unfix(0);   // the value at idx = 0 is updated to 0, so bitset = \"00101\".\nbs.flip();     // the value of each bit is flipped, so bitset = \"11010\".\nbs.one();      // return True, as there is at least 1 index with value 1.\nbs.unfix(0);   // the value at idx = 0 is updated to 0, so bitset = \"01010\".\nbs.count();    // return 2, as there are 2 bits with value 1.\nbs.toString(); // return \"01010\", which is the composition of bitset.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= size <= 105`\n\n- `0 <= idx <= size - 1`\n\n- At most `105` calls will be made **in total** to `fix`, `unfix`, `flip`, `all`, `one`, `count`, and `toString`.\n\n- At least one call will be made to `all`, `one`, `count`, or `toString`.\n\n- At most `5` calls will be made to `toString`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Note that flipping a bit twice does nothing."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "In order to determine the value of a bit, consider how you can efficiently count the number of flips made on the bit since its latest update."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "design-underground-system"
+  ],
+  "hasPythonJudge": false
+}

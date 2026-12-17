@@ -1,0 +1,71 @@
+{
+  "id": 0,
+  "slug": "search-in-a-sorted-array-of-unknown-size",
+  "title": "Search in a Sorted Array of Unknown Size",
+  "difficulty": "Medium",
+  "pattern": "binary-search",
+  "topics": [
+    "Array",
+    "Binary Search",
+    "Interactive"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a binary search to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\n# \"\"\"\n# This is ArrayReader's API interface.\n# You should not implement it, or speculate about its implementation\n# \"\"\"\n# Class ArrayReader:\n#   def get(self, index: int) -> int:\n\nclass Solution:\n  def search(self, reader: 'ArrayReader', target: int) -> int:\n    l = 0\n    r = 10**4\n\n    while l < r:\n      m = (l + r) // 2\n      if reader.get(m) < target:\n        l = m + 1\n      else:\n        r = m\n\n    return l if reader.get(l) == target else -1",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "/**\n * // This is ArrayReader's API interface.\n * // You should not implement it, or speculate about its implementation\n * interface ArrayReader {\n *   public int get(int index) {}\n * }\n */\n\nclass Solution {\n  public int search(ArrayReader reader, int target) {\n    int l = 0;\n    int r = (int) 1e4;\n\n    while (l < r) {\n      final int m = (l + r) / 2;\n      if (reader.get(m) < target)\n        l = m + 1;\n      else\n        r = m;\n    }\n\n    return reader.get(l) == target ? l : -1;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "/**\n * // This is the ArrayReader's API interface.\n * // You should not implement it, or speculate about its implementation\n * class ArrayReader {\n *  public:\n *   int get(int index);\n * };\n */\n\nclass Solution {\n public:\n  int search(const ArrayReader& reader, int target) {\n    int l = 0;\n    int r = 1e4;\n\n    while (l < r) {\n      const int m = (l + r) / 2;\n      if (reader.get(m) < target)\n        l = m + 1;\n      else\n        r = m;\n    }\n\n    return reader.get(l) == target ? l : -1;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "binary-search",
+    "find-the-index-of-the-large-integer"
+  ],
+  "hasPythonJudge": false
+}

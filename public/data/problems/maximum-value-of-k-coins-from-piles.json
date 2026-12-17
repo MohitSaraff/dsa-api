@@ -1,0 +1,46 @@
+{
+  "id": 977,
+  "slug": "maximum-value-of-k-coins-from-piles",
+  "title": "Maximum Value of K Coins From Piles",
+  "difficulty": "Hard",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Dynamic Programming",
+    "Prefix Sum"
+  ],
+  "statementMd": "There are `n` **piles** of coins on a table. Each pile consists of a **positive number** of coins of assorted denominations.\n\nIn one move, you can choose any coin on **top** of any pile, remove it, and add it to your wallet.\n\nGiven a list `piles`, where `piles[i]` is a list of integers denoting the composition of the `ith` pile from **top to bottom**, and a positive integer `k`, return *the **maximum total value** of coins you can have in your wallet if you choose **exactly*** `k` *coins optimally*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** piles = [[1,100,3],[7,8,9]], k = 2\n**Output:** 101\n**Explanation:**\nThe above diagram shows the different ways we can choose k coins.\nThe maximum total we can obtain is 101.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** piles = [[100],[100],[100],[100],[100],[100],[1,1,1,1,1,1,700]], k = 7\n**Output:** 706\n**Explanation:\n**The maximum total can be obtained if we choose all coins from the last pile.\n\n```\n\n \n\n**Constraints:**\n\n- `n == piles.length`\n\n- `1 <= n <= 1000`\n\n- `1 <= piles[i][j] <= 105`\n\n- `1 <= k <= sum(piles[i].length) <= 2000`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "For each pile i, what will be the total value of coins we can collect if we choose the first j coins?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "How can we use dynamic programming to combine the results from different piles to find the most optimal answer?"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "coin-change",
+    "coin-change-ii"
+  ],
+  "hasPythonJudge": false
+}

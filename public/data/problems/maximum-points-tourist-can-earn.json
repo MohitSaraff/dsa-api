@@ -1,0 +1,43 @@
+{
+  "id": 1159,
+  "slug": "maximum-points-tourist-can-earn",
+  "title": "Maximum Points Tourist Can Earn",
+  "difficulty": "Medium",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Dynamic Programming",
+    "Matrix"
+  ],
+  "statementMd": "You are given two integers, `n` and `k`, along with two 2D integer arrays, `stayScore` and `travelScore`.\n\nA tourist is visiting a country with `n` cities, where each city is **directly** connected to every other city. The tourist's journey consists of **exactly** `k` **0-indexed** days, and they can choose **any** city as their starting point.\n\nEach day, the tourist has two choices:\n\n- **Stay in the current city**: If the tourist stays in their current city `curr` during day `i`, they will earn `stayScore[i][curr]` points.\n\n- **Move to another city**: If the tourist moves from their current city `curr` to city `dest`, they will earn `travelScore[curr][dest]` points.\n\nReturn the **maximum** possible points the tourist can earn.\n\n \n\n**Example 1:**\n\n**Input:** n = 2, k = 1, stayScore = [[2,3]], travelScore = [[0,2],[1,0]]\n\n**Output:** 3\n\n**Explanation:**\n\nThe tourist earns the maximum number of points by starting in city 1 and staying in that city.\n\n**Example 2:**\n\n**Input:** n = 3, k = 2, stayScore = [[3,4,2],[2,1,2]], travelScore = [[0,2,1],[2,0,4],[3,2,0]]\n\n**Output:** 8\n\n**Explanation:**\n\nThe tourist earns the maximum number of points by starting in city 1, staying in that city on day 0, and traveling to city 2 on day 1.\n\n \n\n**Constraints:**\n\n- `1 <= n <= 200`\n\n- `1 <= k <= 200`\n\n- `n == travelScore.length == travelScore[i].length == stayScore[i].length`\n\n- `k == stayScore.length`\n\n- `1 <= stayScore[i][j] <= 100`\n\n- `0 <= travelScore[i][j] <= 100`\n\n- `travelScore[i][i] == 0`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Use DP."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "`dp[i][j]` is the maximum score that you can achieve in your last `i` actions by starting from city `j`."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

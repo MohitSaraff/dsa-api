@@ -1,0 +1,46 @@
+{
+  "id": 0,
+  "slug": "minimum-cost-to-move-chips-to-the-same-position",
+  "title": "Minimum Cost to Move Chips to The Same Position",
+  "difficulty": "Easy",
+  "pattern": "greedy",
+  "topics": [
+    "Array",
+    "Math",
+    "Greedy"
+  ],
+  "statementMd": "We have `n` chips, where the position of the `ith` chip is `position[i]`.\n\nWe need to move all the chips to **the same position**. In one step, we can change the position of the `ith` chip from `position[i]` to:\n\n- `position[i] + 2` or `position[i] - 2` with `cost = 0`.\n\n- `position[i] + 1` or `position[i] - 1` with `cost = 1`.\n\nReturn *the minimum cost* needed to move all the chips to the same position.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** position = [1,2,3]\n**Output:** 1\n**Explanation:** First step: Move the chip at position 3 to position 1 with cost = 0.\nSecond step: Move the chip at position 2 to position 1 with cost = 1.\nTotal cost is 1.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** position = [2,2,2,3,3]\n**Output:** 2\n**Explanation:** We can move the two chips at position  3 to position 2. Each move has cost = 1. The total cost = 2.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** position = [1,1000000000]\n**Output:** 1\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= position.length <= 100`\n\n- `1 <= position[i] <= 10^9`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "The first move keeps the parity of the element as it is."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "The second move changes the parity of the element."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Since the first move is free, if all the numbers have the same parity, the answer would be zero."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "minimum-number-of-operations-to-move-all-balls-to-each-box",
+    "split-with-minimum-sum"
+  ],
+  "hasPythonJudge": false
+}

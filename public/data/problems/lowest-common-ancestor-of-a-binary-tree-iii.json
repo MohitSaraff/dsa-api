@@ -1,0 +1,49 @@
+{
+  "id": 0,
+  "slug": "lowest-common-ancestor-of-a-binary-tree-iii",
+  "title": "Lowest Common Ancestor of a Binary Tree III",
+  "difficulty": "Medium",
+  "pattern": "two-pointers",
+  "topics": [
+    "Hash Table",
+    "Two Pointers",
+    "Tree",
+    "Binary Tree"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Store the path from p to the root."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Traverse the path from q to the root, the first common point of the two paths is the LCA."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "lowest-common-ancestor-of-a-binary-search-tree",
+    "lowest-common-ancestor-of-a-binary-tree",
+    "lowest-common-ancestor-of-a-binary-tree-ii",
+    "lowest-common-ancestor-of-a-binary-tree-iv"
+  ],
+  "hasPythonJudge": false
+}

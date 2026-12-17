@@ -1,0 +1,39 @@
+{
+  "id": 0,
+  "slug": "is-object-empty",
+  "title": "Is Object Empty",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [],
+  "statementMd": "Given an object or an array, return if it is empty.\n\n- An empty object contains no key-value pairs.\n\n- An empty array contains no elements.\n\nYou may assume the object or array is the output of `JSON.parse`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** obj = {\"x\": 5, \"y\": 42}\n**Output:** false\n**Explanation:** The object has 2 key-value pairs so it is not empty.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** obj = {}\n**Output:** true\n**Explanation:** The object doesn't have any key-value pairs so it is empty.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** obj = [null, false, 0]\n**Output:** false\n**Explanation:** The array has 3 elements so it is not empty.\n\n```\n\n \n\n**Constraints:**\n\n- `obj` is a valid JSON object or array\n\n- `2 <= JSON.stringify(obj).length <= 105`\n\n \n\n**Can you solve it in O(1) time?**",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

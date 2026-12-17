@@ -1,0 +1,48 @@
+{
+  "id": 0,
+  "slug": "count-anagrams",
+  "title": "Count Anagrams",
+  "difficulty": "Hard",
+  "pattern": "math-geometry",
+  "topics": [
+    "Hash Table",
+    "Math",
+    "String",
+    "Combinatorics",
+    "Counting"
+  ],
+  "statementMd": "You are given a string `s` containing one or more words. Every consecutive pair of words is separated by a single space `' '`.\n\nA string `t` is an **anagram** of string `s` if the `ith` word of `t` is a **permutation** of the `ith` word of `s`.\n\n- For example, `\"acb dfe\"` is an anagram of `\"abc def\"`, but `\"def cab\"` and `\"adc bef\"` are not.\n\nReturn *the number of **distinct anagrams** of *`s`. Since the answer may be very large, return it **modulo** `109 + 7`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** s = \"too hot\"\n**Output:** 18\n**Explanation:** Some of the anagrams of the given string are \"too hot\", \"oot hot\", \"oto toh\", \"too toh\", and \"too oht\".\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** s = \"aa\"\n**Output:** 1\n**Explanation:** There is only one anagram possible for the given string.\n```\n\n \n\n**Constraints:**\n\n- `1 <= s.length <= 105`\n\n- `s` consists of lowercase English letters and spaces `' '`.\n\n- There is single space between consecutive words.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "For each word, can you count the number of permutations possible if all characters are distinct?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "How to reduce overcounting when letters are repeated?"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "The product of the counts of distinct permutations of all words will give the final answer."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "group-anagrams",
+    "count-ways-to-build-rooms-in-an-ant-colony"
+  ],
+  "hasPythonJudge": false
+}

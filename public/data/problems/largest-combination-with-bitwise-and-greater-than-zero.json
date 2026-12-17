@@ -1,0 +1,46 @@
+{
+  "id": 0,
+  "slug": "largest-combination-with-bitwise-and-greater-than-zero",
+  "title": "Largest Combination With Bitwise AND Greater Than Zero",
+  "difficulty": "Medium",
+  "pattern": "bit-manipulation",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "Bit Manipulation",
+    "Counting"
+  ],
+  "statementMd": "The **bitwise AND** of an array `nums` is the bitwise AND of all integers in `nums`.\n\n- For example, for `nums = [1, 5, 3]`, the bitwise AND is equal to `1 & 5 & 3 = 1`.\n\n- Also, for `nums = [7]`, the bitwise AND is `7`.\n\nYou are given an array of positive integers `candidates`. Compute the **bitwise AND** for all possible **combinations** of elements in the `candidates` array.\n\nReturn *the size of the **largest** combination of *`candidates`* with a bitwise AND **greater** than *`0`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** candidates = [16,17,71,62,12,24,14]\n**Output:** 4\n**Explanation:** The combination [16,17,62,24] has a bitwise AND of 16 & 17 & 62 & 24 = 16 > 0.\nThe size of the combination is 4.\nIt can be shown that no combination with a size greater than 4 has a bitwise AND greater than 0.\nNote that more than one combination may have the largest size.\nFor example, the combination [62,12,24,14] has a bitwise AND of 62 & 12 & 24 & 14 = 8 > 0.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** candidates = [8,8]\n**Output:** 2\n**Explanation:** The largest combination [8,8] has a bitwise AND of 8 & 8 = 8 > 0.\nThe size of the combination is 2, so we return 2.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= candidates.length <= 105`\n\n- `1 <= candidates[i] <= 107`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "For the bitwise AND to be greater than zero, at least one bit should be 1 for every number in the combination."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "The candidates are 24 bits long, so for every bit position, we can calculate the size of the largest combination such that the bitwise AND will have a 1 at that bit position."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "count-number-of-maximum-bitwise-or-subsets"
+  ],
+  "hasPythonJudge": false
+}

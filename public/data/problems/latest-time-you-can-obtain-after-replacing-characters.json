@@ -1,0 +1,44 @@
+{
+  "id": 0,
+  "slug": "latest-time-you-can-obtain-after-replacing-characters",
+  "title": "Latest Time You Can Obtain After Replacing Characters",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "String",
+    "Enumeration"
+  ],
+  "statementMd": "You are given a string `s` representing a 12-hour format time where some of the digits (possibly none) are replaced with a `\"?\"`.\n\n12-hour times are formatted as `\"HH:MM\"`, where `HH` is between `00` and `11`, and `MM` is between `00` and `59`. The earliest 12-hour time is `00:00`, and the latest is `11:59`.\n\nYou have to replace **all** the `\"?\"` characters in `s` with digits such that the time we obtain by the resulting string is a **valid** 12-hour format time and is the **latest** possible.\n\nReturn *the resulting string*.\n\n \n\n**Example 1:**\n\n**Input:** s = \"1?:?4\"\n\n**Output:** \"11:54\"\n\n**Explanation:** The latest 12-hour format time we can achieve by replacing `\"?\"` characters is `\"11:54\"`.\n\n**Example 2:**\n\n**Input:** s = \"0?:5?\"\n\n**Output:** \"09:59\"\n\n**Explanation:** The latest 12-hour format time we can achieve by replacing `\"?\"` characters is `\"09:59\"`.\n\n \n\n**Constraints:**\n\n- `s.length == 5`\n\n- `s[2]` is equal to the character `\":\"`.\n\n- All characters except `s[2]` are digits or `\"?\"` characters.\n\n- The input is generated such that there is **at least** one time between `\"00:00\"` and `\"11:59\"` that you can obtain after replacing the `\"?\"` characters.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Try using a brute force approach."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Iterate over all possible times that can be generated from the string and find the latest one."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "latest-time-by-replacing-hidden-digits"
+  ],
+  "hasPythonJudge": false
+}

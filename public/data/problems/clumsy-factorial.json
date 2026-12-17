@@ -1,0 +1,68 @@
+{
+  "id": 0,
+  "slug": "clumsy-factorial",
+  "title": "Clumsy Factorial",
+  "difficulty": "Medium",
+  "pattern": "stack",
+  "topics": [
+    "Math",
+    "Stack",
+    "Simulation"
+  ],
+  "statementMd": "The **factorial** of a positive integer `n` is the product of all positive integers less than or equal to `n`.\n\n- For example, `factorial(10) = 10 * 9 * 8 * 7 * 6 * 5 * 4 * 3 * 2 * 1`.\n\nWe make a **clumsy factorial** using the integers in decreasing order by swapping out the multiply operations for a fixed rotation of operations with multiply `'*'`, divide `'/'`, add `'+'`, and subtract `'-'` in this order.\n\n- For example, `clumsy(10) = 10 * 9 / 8 + 7 - 6 * 5 / 4 + 3 - 2 * 1`.\n\nHowever, these operations are still applied using the usual order of operations of arithmetic. We do all multiplication and division steps before any addition or subtraction steps, and multiplication and division steps are processed left to right.\n\nAdditionally, the division that we use is floor division such that `10 * 9 / 8 = 90 / 8 = 11`.\n\nGiven an integer `n`, return *the clumsy factorial of *`n`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** n = 4\n**Output:** 7\n**Explanation:** 7 = 4 * 3 / 2 + 1\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** n = 10\n**Output:** 12\n**Explanation:** 12 = 10 * 9 / 8 + 7 - 6 * 5 / 4 + 3 - 2 * 1\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= n <= 104`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a stack to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def clumsy(self, N: int) -> int:\n    if N == 1:\n      return 1\n    if N == 2:\n      return 2\n    if N == 3:\n      return 6\n    if N == 4:\n      return 7\n    if N % 4 == 1:\n      return N + 2\n    if N % 4 == 2:\n      return N + 2\n    if N % 4 == 3:\n      return N - 1\n    return N + 1",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int clumsy(int N) {\n    if (N == 1)\n      return 1;\n    if (N == 2)\n      return 2;\n    if (N == 3)\n      return 6;\n    if (N == 4)\n      return 7;\n    if (N % 4 == 1)\n      return N + 2;\n    if (N % 4 == 2)\n      return N + 2;\n    if (N % 4 == 3)\n      return N - 1;\n    return N + 1;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int clumsy(int N) {\n    if (N == 1)\n      return 1;\n    if (N == 2)\n      return 2;\n    if (N == 3)\n      return 6;\n    if (N == 4)\n      return 7;\n    if (N % 4 == 1)\n      return N + 2;\n    if (N % 4 == 2)\n      return N + 2;\n    if (N % 4 == 3)\n      return N - 1;\n    return N + 1;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,45 @@
+{
+  "id": 0,
+  "slug": "check-if-a-string-contains-all-binary-codes-of-size-k",
+  "title": "Check If a String Contains All Binary Codes of Size K",
+  "difficulty": "Medium",
+  "pattern": "bit-manipulation",
+  "topics": [
+    "Hash Table",
+    "String",
+    "Bit Manipulation",
+    "Rolling Hash",
+    "Hash Function"
+  ],
+  "statementMd": "Given a binary string `s` and an integer `k`, return `true` *if every binary code of length* `k` *is a substring of* `s`. Otherwise, return `false`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** s = \"00110110\", k = 2\n**Output:** true\n**Explanation:** The binary codes of length 2 are \"00\", \"01\", \"10\" and \"11\". They can be all found as substrings at indices 0, 1, 3 and 2 respectively.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** s = \"0110\", k = 1\n**Output:** true\n**Explanation:** The binary codes of length 1 are \"0\" and \"1\", it is clear that both exist as a substring.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** s = \"0110\", k = 2\n**Output:** false\n**Explanation:** The binary code \"00\" is of length 2 and does not exist in the array.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= s.length <= 5 * 105`\n\n- `s[i]` is either `'0'` or `'1'`.\n\n- `1 <= k <= 20`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "We need only to check all sub-strings of length k."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "The number of distinct sub-strings should be exactly 2^k."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

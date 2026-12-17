@@ -1,0 +1,73 @@
+{
+  "id": 0,
+  "slug": "range-sum-query-immutable",
+  "title": "Range Sum Query - Immutable",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Design",
+    "Prefix Sum"
+  ],
+  "statementMd": "Given an integer array `nums`, handle multiple queries of the following type:\n\n- Calculate the **sum** of the elements of `nums` between indices `left` and `right` **inclusive** where `left <= right`.\n\nImplement the `NumArray` class:\n\n- `NumArray(int[] nums)` Initializes the object with the integer array `nums`.\n\n- `int sumRange(int left, int right)` Returns the **sum** of the elements of `nums` between indices `left` and `right` **inclusive** (i.e. `nums[left] + nums[left + 1] + ... + nums[right]`).\n\n \n\n**Example 1:**\n\n```\n\n**Input**\n[\"NumArray\", \"sumRange\", \"sumRange\", \"sumRange\"]\n[[[-2, 0, 3, -5, 2, -1]], [0, 2], [2, 5], [0, 5]]\n**Output**\n[null, 1, -1, -3]\n\n**Explanation**\nNumArray numArray = new NumArray([-2, 0, 3, -5, 2, -1]);\nnumArray.sumRange(0, 2); // return (-2) + 0 + 3 = 1\nnumArray.sumRange(2, 5); // return 3 + (-5) + 2 + (-1) = -1\nnumArray.sumRange(0, 5); // return (-2) + 0 + 3 + (-5) + 2 + (-1) = -3\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= nums.length <= 104`\n\n- `-105 <= nums[i] <= 105`\n\n- `0 <= left <= right < nums.length`\n\n- At most `104` calls will be made to `sumRange`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass NumArray:\n  def __init__(self, nums: List[int]):\n    self.prefix = [0] + list(itertools.accumulate(nums))\n\n  def sumRange(self, left: int, right: int) -> int:\n    return self.prefix[right + 1] - self.prefix[left]",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class NumArray {\n  public NumArray(int[] nums) {\n    prefix = new int[nums.length + 1];\n    for (int i = 0; i < nums.length; ++i)\n      prefix[i + 1] = nums[i] + prefix[i];\n  }\n\n  public int sumRange(int left, int right) {\n    return prefix[right + 1] - prefix[left];\n  }\n\n  private int[] prefix;\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class NumArray {\n public:\n  NumArray(vector<int>& nums) : prefix(nums.size() + 1) {\n    partial_sum(begin(nums), end(nums), begin(prefix) + 1);\n  }\n\n  int sumRange(int left, int right) {\n    return prefix[right + 1] - prefix[left];\n  }\n\n private:\n  vector<int> prefix;\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "range-sum-query-2d-immutable",
+    "range-sum-query-mutable",
+    "maximum-size-subarray-sum-equals-k",
+    "sum-of-variable-length-subarrays"
+  ],
+  "hasPythonJudge": false
+}

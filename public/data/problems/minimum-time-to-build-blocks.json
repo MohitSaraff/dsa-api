@@ -1,0 +1,46 @@
+{
+  "id": 0,
+  "slug": "minimum-time-to-build-blocks",
+  "title": "Minimum Time to Build Blocks",
+  "difficulty": "Hard",
+  "pattern": "heap-priority-queue",
+  "topics": [
+    "Array",
+    "Math",
+    "Greedy",
+    "Heap (Priority Queue)"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "A greedy approach will not work as the examples show."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Try all possible moves using DP."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "For the DP state, dp[i][j] is the minimum time cost to build the first i blocks using j workers."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "find-time-required-to-eliminate-bacterial-strains"
+  ],
+  "hasPythonJudge": false
+}

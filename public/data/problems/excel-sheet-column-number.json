@@ -1,0 +1,70 @@
+{
+  "id": 0,
+  "slug": "excel-sheet-column-number",
+  "title": "Excel Sheet Column Number",
+  "difficulty": "Easy",
+  "pattern": "math-geometry",
+  "topics": [
+    "Math",
+    "String"
+  ],
+  "statementMd": "Given a string `columnTitle` that represents the column title as appears in an Excel sheet, return *its corresponding column number*.\n\nFor example:\n\n```\n\nA -> 1\nB -> 2\nC -> 3\n...\nZ -> 26\nAA -> 27\nAB -> 28\n...\n\n```\n\n \n\n**Example 1:**\n\n```\n\n**Input:** columnTitle = \"A\"\n**Output:** 1\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** columnTitle = \"AB\"\n**Output:** 28\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** columnTitle = \"ZY\"\n**Output:** 701\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= columnTitle.length <= 7`\n\n- `columnTitle` consists only of uppercase English letters.\n\n- `columnTitle` is in the range `[\"A\", \"FXSHRXW\"]`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a math geometry to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def titleToNumber(self, s: str) -> int:\n    ans = 0\n\n    for c in s:\n      ans = ans * 26 + ord(c) - ord('@')\n\n    return ans",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int titleToNumber(String s) {\n    int ans = 0;\n\n    for (final char c : s.toCharArray())\n      ans = ans * 26 + c - '@';\n\n    return ans;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int titleToNumber(string s) {\n    return accumulate(begin(s), end(s), 0,\n                      [](int a, int b) { return a * 26 + (b - 'A' + 1); });\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "excel-sheet-column-title",
+    "cells-in-a-range-on-an-excel-sheet"
+  ],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,194 @@
+{
+  "id": 213,
+  "slug": "limited-turns-path-in-grid",
+  "title": "Limited Turns Path in Grid",
+  "difficulty": "Medium",
+  "pattern": "graphs",
+  "topics": [
+    "dataset",
+    "graphs"
+  ],
+  "statementMd": "Given a 2D grid representing a maze where 0 represents an open cell and 1 represents an obstacle, determine if it's possible to reach a target cell from a starting cell using Breadth-First Search (BFS) with a constraint on the maximum number of turns allowed. A turn is defined as changing direction from horizontal to vertical or vice versa. Starting direction can be considered as no turn. Moving in the same direction does not count as a turn.",
+  "constraintsMd": "- 0 <= max_turns <= 10\n- start and end are valid coordinates within the grid.\n- grid[i][j] is 0 or 1.\n- 1 <= m, n <= 100\n- grid is a m x n binary matrix.",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a graphs to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, end: list, grid: list, start: list, max_turns: int) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"end\":[4,4],\"grid\":[[0,0,0,0,0],[0,1,1,1,0],[0,0,0,0,0],[0,1,1,1,0],[0,0,0,0,0]],\"start\":[0,0],\"max_turns\":2}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"end\":[2,2],\"grid\":[[0,1,0],[1,0,1],[0,1,0]],\"start\":[0,0],\"max_turns\":0}",
+      "expectedStdout": "0"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"end\":[2,2],\"grid\":[[0,0,0],[0,0,0],[0,0,0]],\"start\":[0,0],\"max_turns\":10}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"end\":[1,1],\"grid\":[[0,1],[1,0]],\"start\":[0,0],\"max_turns\":1}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"end\":[5,5],\"grid\":[[0,0,0,0,0,0],[0,1,1,1,1,0],[0,0,0,0,0,0],[0,1,1,1,1,0],[0,0,0,0,0,0],[0,0,0,0,0,0]],\"start\":[0,0],\"max_turns\":3}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"end\":[0,0],\"grid\":[[0,0,0],[0,0,0],[0,0,0]],\"start\":[2,2],\"max_turns\":2}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"end\":[3,3],\"grid\":[[0,1,0,0],[1,0,1,0],[0,1,0,1],[0,0,1,0]],\"start\":[0,0],\"max_turns\":4}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"end\":[1,1],\"grid\":[[0,0],[0,0]],\"start\":[0,0],\"max_turns\":0}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"end\":[1,1],\"grid\":[[0,1],[1,0]],\"start\":[1,0],\"max_turns\":1}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"end\":[0,0],\"grid\":[[0,0,0],[0,0,0],[0,0,0]],\"start\":[0,2],\"max_turns\":2}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"end\":[2,2],\"grid\":[[0,1,0],[0,0,0],[0,1,0]],\"start\":[0,0],\"max_turns\":2}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"end\":[3,3],\"grid\":[[0,0,0,0],[0,1,1,0],[0,1,1,0],[0,0,0,0]],\"start\":[0,0],\"max_turns\":3}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"end\":[2,0],\"grid\":[[0,0,0],[1,1,1],[0,0,0]],\"start\":[0,2],\"max_turns\":1}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"end\":[2,2],\"grid\":[[0,0,0],[1,0,1],[0,1,0]],\"start\":[0,0],\"max_turns\":1}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"end\":[1,1],\"grid\":[[0,0],[0,0]],\"start\":[1,0],\"max_turns\":0}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"end\":[4,4],\"grid\":[[0,0,0,0,0],[0,1,0,1,0],[0,0,0,0,0],[0,1,0,1,0],[0,0,0,0,0]],\"start\":[0,0],\"max_turns\":4}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 16,
+      "stdin": "{\"end\":[3,3],\"grid\":[[0,0,0,0],[1,1,1,1],[0,0,0,0],[0,0,0,0]],\"start\":[0,0],\"max_turns\":0}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"end\":[4,4],\"grid\":[[0,1,0,1,0],[0,0,0,0,0],[0,1,0,1,0],[0,0,0,0,0],[0,1,0,1,0]],\"start\":[0,0],\"max_turns\":5}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 18,
+      "stdin": "{\"end\":[1,1],\"grid\":[[0,1],[1,0]],\"start\":[0,1],\"max_turns\":1}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 19,
+      "stdin": "{\"end\":[2,2],\"grid\":[[0,1,0],[0,0,0],[0,1,0]],\"start\":[2,0],\"max_turns\":2}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 20,
+      "stdin": "{\"end\":[2,2],\"grid\":[[0,0,0],[0,0,0],[0,0,0]],\"start\":[2,2],\"max_turns\":0}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"end\":[3,3],\"grid\":[[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]],\"start\":[0,3],\"max_turns\":3}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 22,
+      "stdin": "{\"end\":[1,0],\"grid\":[[0,0],[0,0]],\"start\":[1,0],\"max_turns\":1}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 23,
+      "stdin": "{\"end\":[2,2],\"grid\":[[0,0,0],[1,0,1],[0,1,0]],\"start\":[0,0],\"max_turns\":3}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 24,
+      "stdin": "{\"end\":[1,1],\"grid\":[[0,1],[0,0]],\"start\":[0,0],\"max_turns\":1}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 25,
+      "stdin": "{\"end\":[2,2],\"grid\":[[0,1,0],[0,1,0],[0,0,0]],\"start\":[0,0],\"max_turns\":2}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 26,
+      "stdin": "{\"end\":[3,3],\"grid\":[[0,0,0,0],[0,1,0,0],[0,0,0,0],[0,0,0,0]],\"start\":[0,0],\"max_turns\":3}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 27,
+      "stdin": "{\"end\":[1,0],\"grid\":[[0,0],[1,0]],\"start\":[0,0],\"max_turns\":0}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 28,
+      "stdin": "{\"end\":[2,2],\"grid\":[[0,0,0],[0,0,0],[0,0,0]],\"start\":[2,0],\"max_turns\":1}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 29,
+      "stdin": "{\"end\":[0,0],\"grid\":[[0,1,0],[0,1,0],[0,0,0]],\"start\":[2,2],\"max_turns\":2}",
+      "expectedStdout": "1"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

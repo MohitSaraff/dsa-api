@@ -1,0 +1,71 @@
+{
+  "id": 0,
+  "slug": "largest-time-for-given-digits",
+  "title": "Largest Time for Given Digits",
+  "difficulty": "Medium",
+  "pattern": "backtracking",
+  "topics": [
+    "Array",
+    "String",
+    "Backtracking",
+    "Enumeration"
+  ],
+  "statementMd": "Given an array `arr` of 4 digits, find the latest 24-hour time that can be made using each digit **exactly once**.\n\n24-hour times are formatted as `\"HH:MM\"`, where `HH` is between `00` and `23`, and `MM` is between `00` and `59`. The earliest 24-hour time is `00:00`, and the latest is `23:59`.\n\nReturn *the latest 24-hour time in `\"HH:MM\"` format*. If no valid time can be made, return an empty string.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** arr = [1,2,3,4]\n**Output:** \"23:41\"\n**Explanation:** The valid 24-hour times are \"12:34\", \"12:43\", \"13:24\", \"13:42\", \"14:23\", \"14:32\", \"21:34\", \"21:43\", \"23:14\", and \"23:41\". Of these times, \"23:41\" is the latest.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** arr = [5,5,5,5]\n**Output:** \"\"\n**Explanation:** There are no valid 24-hour times as \"55:55\" is not valid.\n\n```\n\n \n\n**Constraints:**\n\n- `arr.length == 4`\n\n- `0 <= arr[i] <= 9`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a backtracking to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def largestTimeFromDigits(self, A: List[int]) -> str:\n    for time in itertools.permutations(sorted(A, reverse=True)):\n      if time[:2] < (2, 4) and time[2] < 6:\n        return '%d%d:%d%d' % time\n\n    return ''",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public String largestTimeFromDigits(int[] A) {\n    String ans = \"\";\n\n    for (int i = 0; i < 4; ++i)\n      for (int j = 0; j < 4; ++j)\n        for (int k = 0; k < 4; ++k) {\n          if (i == j || i == k || j == k)\n            continue;\n          String hours = \"\" + A[i] + A[j];\n          String minutes = \"\" + A[k] + A[6 - i - j - k];\n          String time = hours + ':' + minutes;\n          if (hours.compareTo(\"24\") < 0 && minutes.compareTo(\"60\") < 0 && ans.compareTo(time) < 0)\n            ans = time;\n        }\n\n    return ans;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  string largestTimeFromDigits(vector<int>& A) {\n    string ans;\n\n    for (int i = 0; i < 4; ++i)\n      for (int j = 0; j < 4; ++j)\n        for (int k = 0; k < 4; ++k) {\n          if (i == j || i == k || j == k)\n            continue;\n          string hours = to_string(A[i]) + to_string(A[j]);\n          string minutes = to_string(A[k]) + to_string(A[6 - i - j - k]);\n          if (hours < \"24\" && minutes < \"60\")\n            ans = max(ans, hours + ':' + minutes);\n        }\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "number-of-valid-clock-times"
+  ],
+  "hasPythonJudge": false
+}

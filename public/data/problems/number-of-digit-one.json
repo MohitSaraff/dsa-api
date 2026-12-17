@@ -1,0 +1,103 @@
+{
+  "id": 642,
+  "slug": "number-of-digit-one",
+  "title": "Number of Digit One",
+  "difficulty": "Hard",
+  "pattern": "backtracking",
+  "topics": [
+    "Math",
+    "Dynamic Programming",
+    "Recursion"
+  ],
+  "statementMd": "Given an integer `n`, count *the total number of digit *`1`* appearing in all non-negative integers less than or equal to* `n`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** n = 13\n**Output:** 6\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** n = 0\n**Output:** 0\n\n```\n\n \n\n**Constraints:**\n\n- `0 <= n <= 109`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Beware of overflow."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a backtracking to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n  def countDigitOne(self, n: int) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"graph\":{\"A\":[\"B\",\"C\"],\"B\":[\"A\",\"D\"],\"C\":[\"A\",\"D\"],\"D\":[\"B\",\"C\"]}}",
+      "expectedStdout": "false"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"graph\":{\"A\":[\"B\"],\"B\":[\"A\",\"C\"],\"C\":[\"B\",\"A\"]}}",
+      "expectedStdout": "true"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"graph\":{\"A\":[\"B\",\"C\"],\"B\":[\"A\",\"D\",\"E\"],\"C\":[\"A\",\"F\"],\"D\":[\"B\"],\"E\":[\"B\",\"F\"],\"F\":[\"C\",\"E\"]}}",
+      "expectedStdout": "true"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"graph\":{\"A\":[]}}",
+      "expectedStdout": "false"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"graph\":{\"A\":[\"B\"],\"B\":[\"A\"]}}",
+      "expectedStdout": "true"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"graph\":{}}",
+      "expectedStdout": "false"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def countDigitOne(self, n: int) -> int:\n    ans = 0\n\n    pow10 = 1\n    while pow10 <= n:\n      divisor = pow10 * 10\n      quotient = n // divisor\n      remainder = n % divisor\n      if quotient > 0:\n        ans += quotient * pow10\n      if remainder >= pow10:\n        ans += min(remainder - pow10 + 1, pow10)\n      pow10 *= 10\n\n    return ans",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int countDigitOne(int n) {\n    int ans = 0;\n\n    for (long pow10 = 1; pow10 <= n; pow10 *= 10) {\n      final long divisor = pow10 * 10;\n      final int quotient = (int) (n / divisor);\n      final int remainder = (int) (n % divisor);\n      if (quotient > 0)\n        ans += quotient * pow10;\n      if (remainder >= pow10)\n        ans += Math.min(remainder - pow10 + 1, pow10);\n    }\n\n    return ans;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int countDigitOne(int n) {\n    int ans = 0;\n\n    for (long pow10 = 1; pow10 <= n; pow10 *= 10) {\n      const long divisor = pow10 * 10;\n      const int quotient = n / divisor;\n      const int remainder = n % divisor;\n      if (quotient > 0)\n        ans += quotient * pow10;\n      if (remainder >= pow10)\n        ans += min(remainder - pow10 + 1, pow10);\n    }\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "factorial-trailing-zeroes",
+    "digit-count-in-range"
+  ],
+  "hasPythonJudge": false
+}

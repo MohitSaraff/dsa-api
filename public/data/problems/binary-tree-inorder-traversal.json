@@ -1,0 +1,79 @@
+{
+  "id": 0,
+  "slug": "binary-tree-inorder-traversal",
+  "title": "Binary Tree Inorder Traversal",
+  "difficulty": "Easy",
+  "pattern": "stack",
+  "topics": [
+    "Stack",
+    "Tree",
+    "Depth-First Search",
+    "Binary Tree"
+  ],
+  "statementMd": "Given the `root` of a binary tree, return *the inorder traversal of its nodes' values*.\n\n \n\n**Example 1:**\n\n**Input:** root = [1,null,2,3]\n\n**Output:** [1,3,2]\n\n**Explanation:**\n\n**Example 2:**\n\n**Input:** root = [1,2,3,4,5,null,8,null,null,6,7,9]\n\n**Output:** [4,2,6,5,7,1,3,9,8]\n\n**Explanation:**\n\n**Example 3:**\n\n**Input:** root = []\n\n**Output:** []\n\n**Example 4:**\n\n**Input:** root = [1]\n\n**Output:** [1]\n\n \n\n**Constraints:**\n\n- The number of nodes in the tree is in the range `[0, 100]`.\n\n- `-100 <= Node.val <= 100`\n\n \n\n**Follow up:** Recursive solution is trivial, could you do it iteratively?",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a stack to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def inorderTraversal(self, root: Optional[TreeNode]) -> List[int]:\n    ans = []\n    stack = []\n\n    while root or stack:\n      while root:\n        stack.append(root)\n        root = root.left\n      root = stack.pop()\n      ans.append(root.val)\n      root = root.right\n\n    return ans",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public List<Integer> inorderTraversal(TreeNode root) {\n    List<Integer> ans = new ArrayList<>();\n    Deque<TreeNode> stack = new ArrayDeque<>();\n\n    while (root != null || !stack.isEmpty()) {\n      while (root != null) {\n        stack.push(root);\n        root = root.left;\n      }\n      root = stack.pop();\n      ans.add(root.val);\n      root = root.right;\n    }\n\n    return ans;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  vector<int> inorderTraversal(TreeNode* root) {\n    vector<int> ans;\n    stack<TreeNode*> stack;\n\n    while (root || !stack.empty()) {\n      while (root) {\n        stack.push(root);\n        root = root->left;\n      }\n      root = stack.top(), stack.pop();\n      ans.push_back(root->val);\n      root = root->right;\n    }\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "validate-binary-search-tree",
+    "binary-tree-preorder-traversal",
+    "binary-tree-postorder-traversal",
+    "binary-search-tree-iterator",
+    "kth-smallest-element-in-a-bst",
+    "closest-binary-search-tree-value-ii",
+    "inorder-successor-in-bst",
+    "convert-binary-search-tree-to-sorted-doubly-linked-list",
+    "minimum-distance-between-bst-nodes"
+  ],
+  "hasPythonJudge": false
+}

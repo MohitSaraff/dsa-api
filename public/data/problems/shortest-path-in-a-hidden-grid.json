@@ -1,0 +1,48 @@
+{
+  "id": 0,
+  "slug": "shortest-path-in-a-hidden-grid",
+  "title": "Shortest Path in a Hidden Grid",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Depth-First Search",
+    "Breadth-First Search",
+    "Matrix",
+    "Interactive"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "The grid is at a maximum 500 x 500, so it is clever to assume that the robot's initial cell is grid[501][501]"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Run a DFS from the robot's position to make sure that you can reach the target, otherwise you should return -1."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Now that you are sure you can reach the target, run BFS to find the shortest path."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "robot-room-cleaner",
+    "minimum-path-cost-in-a-hidden-grid"
+  ],
+  "hasPythonJudge": false
+}

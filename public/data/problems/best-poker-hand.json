@@ -1,0 +1,45 @@
+{
+  "id": 0,
+  "slug": "best-poker-hand",
+  "title": "Best Poker Hand",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "Counting"
+  ],
+  "statementMd": "You are given an integer array `ranks` and a character array `suits`. You have `5` cards where the `ith` card has a rank of `ranks[i]` and a suit of `suits[i]`.\n\nThe following are the types of **poker hands** you can make from best to worst:\n\n- `\"Flush\"`: Five cards of the same suit.\n\n- `\"Three of a Kind\"`: Three cards of the same rank.\n\n- `\"Pair\"`: Two cards of the same rank.\n\n- `\"High Card\"`: Any single card.\n\nReturn *a string representing the **best** type of **poker hand** you can make with the given cards.*\n\n**Note** that the return values are **case-sensitive**.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** ranks = [13,2,3,1,9], suits = [\"a\",\"a\",\"a\",\"a\",\"a\"]\n**Output:** \"Flush\"\n**Explanation:** The hand with all the cards consists of 5 cards with the same suit, so we have a \"Flush\".\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** ranks = [4,4,2,4,4], suits = [\"d\",\"a\",\"a\",\"b\",\"c\"]\n**Output:** \"Three of a Kind\"\n**Explanation:** The hand with the first, second, and fourth card consists of 3 cards with the same rank, so we have a \"Three of a Kind\".\nNote that we could also make a \"Pair\" hand but \"Three of a Kind\" is a better hand.\nAlso note that other cards could be used to make the \"Three of a Kind\" hand.\n```\n\n**Example 3:**\n\n```\n\n**Input:** ranks = [10,10,2,12,9], suits = [\"a\",\"b\",\"c\",\"a\",\"d\"]\n**Output:** \"Pair\"\n**Explanation:** The hand with the first and second card consists of 2 cards with the same rank, so we have a \"Pair\".\nNote that we cannot make a \"Flush\" or a \"Three of a Kind\".\n\n```\n\n \n\n**Constraints:**\n\n- `ranks.length == suits.length == 5`\n\n- `1 <= ranks[i] <= 13`\n\n- `'a' <= suits[i] <= 'd'`\n\n- No two cards have the same rank and suit.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Sequentially check the conditions 1 through 4, and return the outcome corresponding to the first met condition."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "categorize-box-according-to-criteria"
+  ],
+  "hasPythonJudge": false
+}

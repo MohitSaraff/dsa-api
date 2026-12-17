@@ -1,0 +1,96 @@
+{
+  "id": 755,
+  "slug": "new-21-game",
+  "title": "New 21 Game",
+  "difficulty": "Medium",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Math",
+    "Dynamic Programming",
+    "Sliding Window",
+    "Probability and Statistics"
+  ],
+  "statementMd": "Alice plays the following game, loosely based on the card game **\"21\"**.\n\nAlice starts with `0` points and draws numbers while she has less than `k` points. During each draw, she gains an integer number of points randomly from the range `[1, maxPts]`, where `maxPts` is an integer. Each draw is independent and the outcomes have equal probabilities.\n\nAlice stops drawing numbers when she gets `k` **or more points**.\n\nReturn the probability that Alice has `n` or fewer points.\n\nAnswers within `10-5` of the actual answer are considered accepted.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** n = 10, k = 1, maxPts = 10\n**Output:** 1.00000\n**Explanation:** Alice gets a single card, then stops.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** n = 6, k = 1, maxPts = 10\n**Output:** 0.60000\n**Explanation:** Alice gets a single card, then stops.\nIn 6 out of 10 possibilities, she is at or below 6 points.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** n = 21, k = 17, maxPts = 10\n**Output:** 0.73278\n\n```\n\n \n\n**Constraints:**\n\n- `0 <= k <= n <= 104`\n\n- `1 <= maxPts <= 104`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a dynamic programming to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n  def new21Game(self, n: int, k: int, maxPts: int) -> float:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"nums\":[3,34,4,12,5,2],\"target\":9}",
+      "expectedStdout": "true"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"nums\":[1,2,3,4,5],\"target\":10}",
+      "expectedStdout": "false"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"nums\":[0,0,0,0,0],\"target\":0}",
+      "expectedStdout": "true"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"nums\":[10,20,30,40,50],\"target\":100}",
+      "expectedStdout": "false"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"nums\":[1,1,1,1,1],\"target\":5}",
+      "expectedStdout": "true"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def new21Game(self, n: int, k: int, maxPts: int) -> float:\n    # When the game ends, the point is in [k..k - 1 + maxPts]\n    #   P = 1, if n >= k - 1 + maxPts\n    #   P = 0, if n < k (note the constraints already have k <= n)\n    if k == 0 or n >= k - 1 + maxPts:\n      return 1.0\n\n    ans = 0.0\n    dp = [1.0] + [0] * n  # dp[i] := prob to have i points\n    windowSum = dp[0]  # P(i - 1) + P(i - 2) + ... + P(i - maxPts)\n\n    for i in range(1, n + 1):\n      # The prob to get point i is\n      # P(i) = [P(i - 1) + P(i - 2) + ... + P(i - maxPts)] / maxPts\n      dp[i] = windowSum / maxPts\n      if i < k:\n        windowSum += dp[i]\n      else:  # The game ends\n        ans += dp[i]\n      if i - maxPts >= 0:\n        windowSum -= dp[i - maxPts]\n\n    return ans",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public double new21Game(int n, int k, int maxPts) {\n    // When the game ends, the point is in [k..k - 1 + maxPts]\n    //   P = 1, if n >= k - 1 + maxPts\n    //   P = 0, if n < k (note the constraints already have k <= n)\n    if (k == 0 || n >= k - 1 + maxPts)\n      return 1.0;\n\n    double ans = 0.0;\n    double[] dp = new double[n + 1]; // dp[i] := prob to have i points\n    dp[0] = 1.0;\n    double windowSum = dp[0]; // P(i - 1) + P(i - 2) + ... + P(i - maxPts)\n\n    for (int i = 1; i <= n; ++i) {\n      // The prob to get point i is\n      // P(i) = [P(i - 1) + P(i - 2) + ... + P(i - maxPts)] / maxPts\n      dp[i] = windowSum / maxPts;\n      if (i < k)\n        windowSum += dp[i];\n      else // The game ends\n        ans += dp[i];\n      if (i - maxPts >= 0)\n        windowSum -= dp[i - maxPts];\n    }\n\n    return ans;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  double new21Game(int n, int k, int maxPts) {\n    // When the game ends, the point is in [k..k - 1 + maxPts]\n    //   P = 1, if n >= k - 1 + maxPts\n    //   P = 0, if n < k (note the constraints already have k <= n)\n    if (k == 0 || n >= k - 1 + maxPts)\n      return 1.0;\n\n    double ans = 0.0;\n    vector<double> dp(n + 1);  // dp[i] := prob to have i points\n    dp[0] = 1.0;\n    double windowSum = dp[0];  // P(i - 1) + P(i - 2) + ... + P(i - maxPts)\n\n    for (int i = 1; i <= n; ++i) {\n      // The prob to get point i is\n      // P(i) = [P(i - 1) + P(i - 2) + ... + P(i - maxPts)] / maxPts\n      dp[i] = windowSum / maxPts;\n      if (i < k)\n        windowSum += dp[i];\n      else  // The game ends\n        ans += dp[i];\n      if (i - maxPts >= 0)\n        windowSum -= dp[i - maxPts];\n    }\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,71 @@
+{
+  "id": 0,
+  "slug": "find-permutation",
+  "title": "Find Permutation",
+  "difficulty": "Medium",
+  "pattern": "stack",
+  "topics": [
+    "Array",
+    "String",
+    "Stack",
+    "Greedy"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a stack to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def findPermutation(self, s: str) -> List[int]:\n    ans = []\n    stack = []\n\n    for i, c in enumerate(s):\n      stack.append(i + 1)\n      if c == 'I':\n        while stack:  # Consume all decreasings\n          ans.append(stack.pop())\n    stack.append(len(s) + 1)\n\n    while stack:\n      ans.append(stack.pop())\n\n    return ans",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int[] findPermutation(String s) {\n    int[] ans = new int[s.length() + 1];\n    int ansIndex = 0;\n    Deque<Integer> stack = new ArrayDeque<>();\n\n    for (int i = 0; i < s.length(); ++i) {\n      stack.push(i + 1);\n      if (s.charAt(i) == 'I')\n        while (!stack.isEmpty())\n          ans[ansIndex++] = stack.pop();\n    }\n    stack.push(s.length() + 1);\n\n    while (!stack.isEmpty())\n      ans[ansIndex++] = stack.pop();\n\n    return ans;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  vector<int> findPermutation(string s) {\n    vector<int> ans;\n    stack<int> stack;\n\n    for (int i = 0; i < s.length(); ++i) {\n      stack.push(i + 1);\n      if (s[i] == 'I')\n        while (!stack.empty())\n          ans.push_back(stack.top()), stack.pop();\n    }\n    stack.push(s.length() + 1);\n\n    while (!stack.empty())\n      ans.push_back(stack.top()), stack.pop();\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "using-a-robot-to-print-the-lexicographically-smallest-string"
+  ],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,44 @@
+{
+  "id": 898,
+  "slug": "longest-palindromic-subsequence-ii",
+  "title": "Longest Palindromic Subsequence II",
+  "difficulty": "Medium",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "String",
+    "Dynamic Programming"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "As with any good dp problem that uses palindromes, try building the palindrome from the edges"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "The prime point is to check that no two adjacent characters are equal, so save the past character while building the palindrome."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "longest-palindromic-subsequence"
+  ],
+  "hasPythonJudge": false
+}

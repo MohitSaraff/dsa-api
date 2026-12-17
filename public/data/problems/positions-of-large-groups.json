@@ -1,0 +1,68 @@
+{
+  "id": 0,
+  "slug": "positions-of-large-groups",
+  "title": "Positions of Large Groups",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "String"
+  ],
+  "statementMd": "In a string `s` of lowercase letters, these letters form consecutive groups of the same character.\n\nFor example, a string like `s = \"abbxxxxzyy\"` has the groups `\"a\"`, `\"bb\"`, `\"xxxx\"`, `\"z\"`, and `\"yy\"`.\n\nA group is identified by an interval `[start, end]`, where `start` and `end` denote the start and end indices (inclusive) of the group. In the above example, `\"xxxx\"` has the interval `[3,6]`.\n\nA group is considered **large** if it has 3 or more characters.\n\nReturn *the intervals of every **large** group sorted in **increasing order by start index***.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** s = \"abbxxxxzzy\"\n**Output:** [[3,6]]\n**Explanation:** `\"xxxx\" is the only `large group with start index 3 and end index 6.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** s = \"abc\"\n**Output:** []\n**Explanation:** We have groups \"a\", \"b\", and \"c\", none of which are large groups.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** s = \"abcdddeeeeaabbbcd\"\n**Output:** [[3,5],[6,9],[12,14]]\n**Explanation:** The large groups are \"ddd\", \"eeee\", and \"bbb\".\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= s.length <= 1000`\n\n- `s` contains lowercase English letters only.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def largeGroupPositions(self, S: str) -> List[List[int]]:\n    n = len(S)\n    ans = []\n    i = 0\n    j = 0\n\n    while i < n:\n      while j < n and S[j] == S[i]:\n        j += 1\n      if j - i >= 3:\n        ans.append([i, j - 1])\n      i = j\n\n    return ans",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public List<List<Integer>> largeGroupPositions(String S) {\n    final int n = S.length();\n    List<List<Integer>> ans = new ArrayList<>();\n\n    for (int i = 0, j = 0; i < n; i = j) {\n      while (j < n && S.charAt(j) == S.charAt(i))\n        ++j;\n      if (j - i >= 3)\n        ans.add(Arrays.asList(i, j - 1));\n    }\n\n    return ans;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  vector<vector<int>> largeGroupPositions(string S) {\n    const int n = S.length();\n    vector<vector<int>> ans;\n\n    for (int i = 0, j = 0; i < n; i = j) {\n      while (j < n && S[j] == S[i])\n        ++j;\n      if (j - i >= 3)\n        ans.push_back({i, j - 1});\n    }\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "divide-a-string-into-groups-of-size-k"
+  ],
+  "hasPythonJudge": false
+}

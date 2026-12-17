@@ -1,0 +1,159 @@
+{
+  "id": 404,
+  "slug": "word-search-existence",
+  "title": "Word Search Existence",
+  "difficulty": "Medium",
+  "pattern": "backtracking",
+  "topics": [
+    "dataset",
+    "strings"
+  ],
+  "statementMd": "Given an m x n grid of characters board and a string word, determine if the word exists in the grid. The word can be constructed from letters of sequentially adjacent cells, where adjacent cells are horizontally or vertically neighboring. The same letter cell may not be used more than once.\n\n   ## Constraints\n   - board[i][j] and word consist of only uppercase and lowercase English letters.\n   - 1 <= word.length <= 15\n   - 1 <= m, n <= 6\n   - n == board[i].length\n   - m == board.length",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a backtracking to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n       def solve(self, word: str, board: list) -> bool:\n           # Write your code here\n           pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"board\":[[\"A\",\"B\",\"C\",\"E\"],[\"S\",\"F\",\"C\",\"S\"],[\"A\",\"D\",\"E\",\"E\"]],\"word\":\"ABCCED\"}",
+      "expectedStdout": "true"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"board\":[[\"A\"]],\"word\":\"A\"}",
+      "expectedStdout": "true"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"board\":[[\"A\",\"B\"],[\"C\",\"D\"]],\"word\":\"ABCD\"}",
+      "expectedStdout": "false"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"board\":[[\"A\",\"B\",\"C\"],[\"D\",\"E\",\"F\"],[\"G\",\"H\",\"I\"]],\"word\":\"IEFG\"}",
+      "expectedStdout": "false"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"board\":[[\"a\",\"b\",\"c\"],[\"d\",\"e\",\"f\"],[\"g\",\"h\",\"i\"]],\"word\":\"iefg\"}",
+      "expectedStdout": "false"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"board\":[[\"A\",\"A\",\"A\",\"A\"],[\"A\",\"A\",\"A\",\"A\"],[\"A\",\"A\",\"A\",\"A\"]],\"word\":\"AAAA\"}",
+      "expectedStdout": "true"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"board\":[[\"A\",\"B\",\"C\",\"D\",\"E\",\"F\"],[\"G\",\"H\",\"I\",\"J\",\"K\",\"L\"]],\"word\":\"ABCDEF\"}",
+      "expectedStdout": "true"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"board\":[[\"X\",\"X\",\"X\",\"X\",\"X\",\"X\"],[\"X\",\"X\",\"X\",\"X\",\"X\",\"X\"]],\"word\":\"XXXXXX\"}",
+      "expectedStdout": "true"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"board\":[[\"Z\"],[\"Z\"],[\"Z\"]],\"word\":\"ZZZ\"}",
+      "expectedStdout": "true"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"board\":[[\"P\",\"Q\",\"R\"],[\"S\",\"T\",\"U\"],[\"V\",\"W\",\"X\"]],\"word\":\"PQT\"}",
+      "expectedStdout": "true"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"board\":[[\"M\",\"N\",\"O\"],[\"P\",\"Q\",\"R\"],[\"S\",\"T\",\"U\"],[\"V\",\"W\",\"X\"],[\"Y\",\"Z\",\"A\"]],\"word\":\"MNOP\"}",
+      "expectedStdout": "false"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"board\":[[\"J\",\"K\",\"L\"],[\"M\",\"N\",\"O\"],[\"P\",\"Q\",\"R\"]],\"word\":\"JML\"}",
+      "expectedStdout": "false"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"board\":[[\"E\",\"E\",\"E\",\"E\",\"E\",\"E\"],[\"E\",\"E\",\"E\",\"E\",\"E\",\"E\"]],\"word\":\"EEEEEE\"}",
+      "expectedStdout": "true"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"board\":[[\"C\",\"C\",\"C\",\"C\"],[\"C\",\"C\",\"C\",\"C\"],[\"C\",\"C\",\"C\",\"C\"],[\"C\",\"C\",\"C\",\"C\"],[\"C\",\"C\",\"C\",\"C\"],[\"C\",\"C\",\"C\",\"C\"]],\"word\":\"CCCCC\"}",
+      "expectedStdout": "true"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"board\":[[\"B\",\"B\",\"B\"],[\"B\",\"B\",\"B\"],[\"B\",\"B\",\"B\"]],\"word\":\"BBB\"}",
+      "expectedStdout": "true"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"board\":[[\"F\",\"G\",\"H\",\"I\",\"J\",\"K\"],[\"L\",\"M\",\"N\",\"O\",\"P\",\"Q\"]],\"word\":\"FGHIJ\"}",
+      "expectedStdout": "true"
+    },
+    {
+      "order": 16,
+      "stdin": "{\"board\":[[\"T\",\"E\",\"A\",\"R\",\"S\"],[\"E\",\"V\",\"E\",\"N\",\"I\"],[\"R\",\"A\",\"I\",\"N\",\"Y\"]],\"word\":\"TEARS\"}",
+      "expectedStdout": "true"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"board\":[[\"D\",\"O\",\"G\"],[\"C\",\"A\",\"T\"],[\"B\",\"I\",\"R\",\"D\"]],\"word\":\"CAT\"}",
+      "expectedStdout": "true"
+    },
+    {
+      "order": 18,
+      "stdin": "{\"board\":[[\"L\",\"E\",\"A\",\"F\"],[\"E\",\"E\",\"L\",\"S\"],[\"A\",\"R\",\"T\",\"S\"]],\"word\":\"ART\"}",
+      "expectedStdout": "true"
+    },
+    {
+      "order": 19,
+      "stdin": "{\"board\":[[\"X\",\"X\",\"X\"],[\"X\",\"O\",\"X\"],[\"X\",\"X\",\"X\"]],\"word\":\"O\"}",
+      "expectedStdout": "true"
+    },
+    {
+      "order": 20,
+      "stdin": "{\"board\":[[\"Z\",\"Z\",\"Z\"],[\"Z\",\"Z\",\"Z\"],[\"Z\",\"Z\",\"Z\"]],\"word\":\"ZZZZ\"}",
+      "expectedStdout": "true"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"board\":[[\"P\",\"L\",\"A\",\"N\",\"E\"],[\"L\",\"A\",\"K\",\"E\"],[\"A\",\"I\",\"R\",\"P\"]],\"word\":\"LAKE\"}",
+      "expectedStdout": "true"
+    },
+    {
+      "order": 22,
+      "stdin": "{\"board\":[[\"C\",\"A\",\"T\",\"S\"],[\"D\",\"O\",\"G\",\"S\"],[\"B\",\"I\",\"R\",\"D\"],[\"F\",\"I\",\"S\",\"H\"]],\"word\":\"CATSDOGS\"}",
+      "expectedStdout": "false"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

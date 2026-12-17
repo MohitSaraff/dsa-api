@@ -1,0 +1,77 @@
+{
+  "id": 0,
+  "slug": "lowest-common-ancestor-of-a-binary-tree",
+  "title": "Lowest Common Ancestor of a Binary Tree",
+  "difficulty": "Medium",
+  "pattern": "trees",
+  "topics": [
+    "Tree",
+    "Depth-First Search",
+    "Binary Tree"
+  ],
+  "statementMd": "Given a binary tree, find the lowest common ancestor (LCA) of two given nodes in the tree.\n\nAccording to the definition of LCA on Wikipedia: &ldquo;The lowest common ancestor is defined between two nodes `p` and `q` as the lowest node in `T` that has both `p` and `q` as descendants (where we allow **a node to be a descendant of itself**).&rdquo;\n\n \n\n**Example 1:**\n\n```\n\n**Input:** root = [3,5,1,6,2,0,8,null,null,7,4], p = 5, q = 1\n**Output:** 3\n**Explanation:** The LCA of nodes 5 and 1 is 3.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** root = [3,5,1,6,2,0,8,null,null,7,4], p = 5, q = 4\n**Output:** 5\n**Explanation:** The LCA of nodes 5 and 4 is 5, since a node can be a descendant of itself according to the LCA definition.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** root = [1,2], p = 1, q = 2\n**Output:** 1\n\n```\n\n \n\n**Constraints:**\n\n- The number of nodes in the tree is in the range `[2, 105]`.\n\n- `-109 <= Node.val <= 109`\n\n- All `Node.val` are **unique**.\n\n- `p != q`\n\n- `p` and `q` will exist in the tree.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a trees to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def lowestCommonAncestor(self, root: 'TreeNode', p: 'TreeNode', q: 'TreeNode') -> 'TreeNode':\n    if not root or root == p or root == q:\n      return root\n\n    l = self.lowestCommonAncestor(root.left, p, q)\n    r = self.lowestCommonAncestor(root.right, p, q)\n\n    if l and r:\n      return root\n    return l or r",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public TreeNode lowestCommonAncestor(TreeNode root, TreeNode p, TreeNode q) {\n    if (root == null || root == p || root == q)\n      return root;\n\n    TreeNode l = lowestCommonAncestor(root.left, p, q);\n    TreeNode r = lowestCommonAncestor(root.right, p, q);\n\n    if (l != null && r != null)\n      return root;\n    return l == null ? r : l;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  TreeNode* lowestCommonAncestor(TreeNode* root, TreeNode* p, TreeNode* q) {\n    if (root == nullptr || root == p || root == q)\n      return root;\n\n    TreeNode* l = lowestCommonAncestor(root->left, p, q);\n    TreeNode* r = lowestCommonAncestor(root->right, p, q);\n\n    if (l && r)\n      return root;\n    return l ? l : r;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "lowest-common-ancestor-of-a-binary-search-tree",
+    "smallest-common-region",
+    "find-players-with-zero-or-one-losses",
+    "lowest-common-ancestor-of-a-binary-tree-ii",
+    "lowest-common-ancestor-of-a-binary-tree-iii",
+    "lowest-common-ancestor-of-a-binary-tree-iv",
+    "step-by-step-directions-from-a-binary-tree-node-to-another",
+    "cycle-length-queries-in-a-tree"
+  ],
+  "hasPythonJudge": false
+}

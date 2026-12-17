@@ -1,0 +1,194 @@
+{
+  "id": 389,
+  "slug": "substring-pattern-matching",
+  "title": "Substring Pattern Matching",
+  "difficulty": "Medium",
+  "pattern": "sliding-window",
+  "topics": [
+    "dataset",
+    "strings"
+  ],
+  "statementMd": "Given a string `text` and a string `pattern`, determine if the `pattern` occurs in the `text` such that the characters in the `pattern` are in the same order in the `text`, but not necessarily consecutively. Return 1 if the pattern is a subsequence of the text, and 0 otherwise.",
+  "constraintsMd": "- text and pattern consist of lowercase English letters.\n- 1 <= pattern.length <= 10^5\n- 1 <= text.length <= 10^5",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a sliding window to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, text: str, pattern: str) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"text\":\"abcdefghijklmnopqrstuvwxyz\",\"pattern\":\"ace\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"text\":\"bbbbbbbbbbbbbbbbbbbb\",\"pattern\":\"b\"}",
+      "expectedStdout": "1"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"text\":\"ababababababababab\",\"pattern\":\"abab\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"text\":\"hello\",\"pattern\":\"world\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"text\":\"aaaaaaaaaaaaaaaaaaaa\",\"pattern\":\"aaaaaa\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"text\":\"abcdefghijklmnopqrstuvwxyz\",\"pattern\":\"zyx\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"text\":\"abcdefghijklmnopqrstuvwxyz\",\"pattern\":\"abcdefghijklmnopqrstuvwxyz\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"text\":\"abcabcabcabcabcabcab\",\"pattern\":\"abcabc\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"text\":\"aabbccddeeff\",\"pattern\":\"ace\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"text\":\"abcdefghij\",\"pattern\":\"acef\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"text\":\"aaaaaaaaaaa\",\"pattern\":\"aaa\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"text\":\"abababababa\",\"pattern\":\"ababab\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"text\":\"zxzxzxzxzxz\",\"pattern\":\"z\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"text\":\"qwertyuiop\",\"pattern\":\"qwer\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"text\":\"mmmmmmmmmmm\",\"pattern\":\"mmmmmmmm\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"text\":\"abcdefghij\",\"pattern\":\"jihgfedcba\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 16,
+      "stdin": "{\"text\":\"xyz\",\"pattern\":\"yx\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"text\":\"aaaaaa\",\"pattern\":\"a\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 18,
+      "stdin": "{\"text\":\"abcdefghij\",\"pattern\":\"bdh\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 19,
+      "stdin": "{\"text\":\"kkkkkkkkk\",\"pattern\":\"kkk\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 20,
+      "stdin": "{\"text\":\"pqpqpqpq\",\"pattern\":\"pp\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"text\":\"stuvwx\",\"pattern\":\"svx\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 22,
+      "stdin": "{\"text\":\"nnnnnnnnn\",\"pattern\":\"nnnnn\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 23,
+      "stdin": "{\"text\":\"abcdefghij\",\"pattern\":\"abcdefghijk\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 24,
+      "stdin": "{\"text\":\"abcdefghij\",\"pattern\":\"aeiou\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 25,
+      "stdin": "{\"text\":\"abcdefghijklmnopqrstuvwxyz\",\"pattern\":\"bcd\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 26,
+      "stdin": "{\"text\":\"aaaaaaaaaaaaaaaaaaaa\",\"pattern\":\"aa\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 27,
+      "stdin": "{\"text\":\"ababababababababab\",\"pattern\":\"ab\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 28,
+      "stdin": "{\"text\":\"zxzxzxzxzxz\",\"pattern\":\"zxz\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 29,
+      "stdin": "{\"text\":\"mmmmmmmmmmm\",\"pattern\":\"mmm\"}",
+      "expectedStdout": "1"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

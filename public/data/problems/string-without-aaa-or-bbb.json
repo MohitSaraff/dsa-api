@@ -1,0 +1,51 @@
+{
+  "id": 0,
+  "slug": "string-without-aaa-or-bbb",
+  "title": "String Without AAA or BBB",
+  "difficulty": "Medium",
+  "pattern": "greedy",
+  "topics": [
+    "String",
+    "Greedy"
+  ],
+  "statementMd": "Given two integers `a` and `b`, return **any** string `s` such that:\n\n- `s` has length `a + b` and contains exactly `a` `'a'` letters, and exactly `b` `'b'` letters,\n\n- The substring `'aaa'` does not occur in `s`, and\n\n- The substring `'bbb'` does not occur in `s`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** a = 1, b = 2\n**Output:** \"abb\"\n**Explanation:** \"abb\", \"bab\" and \"bba\" are all correct answers.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** a = 4, b = 1\n**Output:** \"aabaa\"\n\n```\n\n \n\n**Constraints:**\n\n- `0 <= a, b <= 100`\n\n- It is guaranteed such an `s` exists for the given `a` and `b`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a greedy to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  string strWithout3a3b(int A, int B, char a = 'a', char b = 'b') {\n    if (A < B)\n      return strWithout3a3b(B, A, b, a);\n    if (B == 0)\n      return string(min(A, 2), a);\n\n    const int useA = min(A, 2);\n    const int useB = (A - useA >= B) ? 1 : 0;\n    return string(useA, a) + string(useB, b) +\n           strWithout3a3b(A - useA, B - useB, a, b);\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

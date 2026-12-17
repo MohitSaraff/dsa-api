@@ -1,0 +1,55 @@
+{
+  "id": 0,
+  "slug": "stone-game-vi",
+  "title": "Stone Game VI",
+  "difficulty": "Medium",
+  "pattern": "heap-priority-queue",
+  "topics": [
+    "Array",
+    "Math",
+    "Greedy",
+    "Sorting",
+    "Heap (Priority Queue)",
+    "Game Theory"
+  ],
+  "statementMd": "Alice and Bob take turns playing a game, with Alice starting first.\n\nThere are `n` stones in a pile. On each player's turn, they can **remove** a stone from the pile and receive points based on the stone's value. Alice and Bob may **value the stones differently**.\n\nYou are given two integer arrays of length `n`, `aliceValues` and `bobValues`. Each `aliceValues[i]` and `bobValues[i]` represents how Alice and Bob, respectively, value the `ith` stone.\n\nThe winner is the person with the most points after all the stones are chosen. If both players have the same amount of points, the game results in a draw. Both players will play **optimally**. Both players know the other's values.\n\nDetermine the result of the game, and:\n\n- If Alice wins, return `1`.\n\n- If Bob wins, return `-1`.\n\n- If the game results in a draw, return `0`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** aliceValues = [1,3], bobValues = [2,1]\n**Output:** 1\n**Explanation:**\nIf Alice takes stone 1 (0-indexed) first, Alice will receive 3 points.\nBob can only choose stone 0, and will only receive 2 points.\nAlice wins.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** aliceValues = [1,2], bobValues = [3,1]\n**Output:** 0\n**Explanation:**\nIf Alice takes stone 0, and Bob takes stone 1, they will both have 1 point.\nDraw.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** aliceValues = [2,4,3], bobValues = [1,6,7]\n**Output:** -1\n**Explanation:**\nRegardless of how Alice plays, Bob will be able to have more points than Alice.\nFor example, if Alice takes stone 1, Bob can take stone 2, and Alice takes stone 0, Alice will have 6 points to Bob's 7.\nBob wins.\n\n```\n\n \n\n**Constraints:**\n\n- `n == aliceValues.length == bobValues.length`\n\n- `1 <= n <= 105`\n\n- `1 <= aliceValues[i], bobValues[i] <= 100`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "When one takes the stone, they not only get the points, but they take them away from the other player too."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Greedily choose the stone with the maximum aliceValues[i] + bobValues[i]."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "stone-game",
+    "stone-game-ii",
+    "stone-game-iii",
+    "stone-game-iv",
+    "stone-game-v",
+    "stone-game-vii",
+    "stone-game-viii",
+    "stone-game-ix"
+  ],
+  "hasPythonJudge": false
+}

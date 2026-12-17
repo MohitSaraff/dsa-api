@@ -1,0 +1,39 @@
+{
+  "id": 0,
+  "slug": "allow-one-function-call",
+  "title": "Allow One Function Call",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [],
+  "statementMd": "Given a function `fn`, return a new function that is identical to the original function except that it ensures `fn` is called at most once.\n\n- The first time the returned function is called, it should return the same result as `fn`.\n\n- Every subsequent time it is called, it should return `undefined`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** fn = (a,b,c) => (a + b + c), calls = [[1,2,3],[2,3,6]]\n**Output:** [{\"calls\":1,\"value\":6}]\n**Explanation:**\nconst onceFn = once(fn);\nonceFn(1, 2, 3); // 6\nonceFn(2, 3, 6); // undefined, fn was not called\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** fn = (a,b,c) => (a * b * c), calls = [[5,7,4],[2,3,6],[4,6,8]]\n**Output:** [{\"calls\":1,\"value\":140}]\n**Explanation:**\nconst onceFn = once(fn);\nonceFn(5, 7, 4); // 140\nonceFn(2, 3, 6); // undefined, fn was not called\nonceFn(4, 6, 8); // undefined, fn was not called\n\n```\n\n \n\n**Constraints:**\n\n- `calls` is a valid JSON array\n\n- `1 <= calls.length <= 10`\n\n- `1 <= calls[i].length <= 100`\n\n- `2 <= JSON.stringify(calls).length <= 1000`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

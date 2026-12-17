@@ -1,0 +1,41 @@
+{
+  "id": 0,
+  "slug": "find-the-maximum-achievable-number",
+  "title": "Find the Maximum Achievable Number",
+  "difficulty": "Easy",
+  "pattern": "math-geometry",
+  "topics": [
+    "Math"
+  ],
+  "statementMd": "Given two integers, `num` and `t`. A **number **`x`** **is** achievable** if it can become equal to `num` after applying the following operation **at most** `t` times:\n\n- Increase or decrease `x` by `1`, and *simultaneously* increase or decrease `num` by `1`.\n\nReturn the **maximum **possible value of `x`.\n\n \n\n**Example 1:**\n\n**Input:** num = 4, t = 1\n\n**Output:** 6\n\n**Explanation:**\n\nApply the following operation once to make the maximum achievable number equal to `num`:\n\n- Decrease the maximum achievable number by 1, and increase `num` by 1.\n\n**Example 2:**\n\n**Input:** num = 3, t = 2\n\n**Output:** 7\n\n**Explanation:**\n\nApply the following operation twice to make the maximum achievable number equal to `num`:\n\n- Decrease the maximum achievable number by 1, and increase `num` by 1.\n\n \n\n**Constraints:**\n\n- `1 <= num, t <= 50`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Let x be the answer, it’s always optimal to decrease x in each operation and increase nums."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a math geometry to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

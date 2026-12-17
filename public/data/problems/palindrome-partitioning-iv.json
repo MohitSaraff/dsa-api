@@ -1,0 +1,47 @@
+{
+  "id": 908,
+  "slug": "palindrome-partitioning-iv",
+  "title": "Palindrome Partitioning IV",
+  "difficulty": "Hard",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "String",
+    "Dynamic Programming"
+  ],
+  "statementMd": "Given a string `s`, return `true` *if it is possible to split the string* `s` *into three **non-empty** palindromic substrings. Otherwise, return *`false`.​​​​​\n\nA string is said to be palindrome if it the same string when reversed.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** s = \"abcbdd\"\n**Output:** true\n**Explanation: **\"abcbdd\" = \"a\" + \"bcb\" + \"dd\", and all three substrings are palindromes.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** s = \"bcbddxy\"\n**Output:** false\n**Explanation: **s cannot be split into 3 palindromes.\n\n```\n\n \n\n**Constraints:**\n\n- `3 <= s.length <= 2000`\n\n- `s`​​​​​​ consists only of lowercase English letters.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Preprocess checking palindromes in O(1)"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Note that one string is a prefix and another one is a suffix you can try brute forcing the rest"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "palindrome-partitioning",
+    "palindrome-partitioning-ii",
+    "palindrome-partitioning-iii",
+    "maximum-number-of-non-overlapping-palindrome-substrings"
+  ],
+  "hasPythonJudge": false
+}

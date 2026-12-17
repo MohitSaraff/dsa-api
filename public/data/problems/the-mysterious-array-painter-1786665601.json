@@ -1,0 +1,220 @@
+{
+  "id": 520,
+  "slug": "the-mysterious-array-painter-1786665601",
+  "title": "The Mysterious Array Painter",
+  "difficulty": "Hard",
+  "pattern": "arrays-hashing",
+  "topics": [],
+  "statementMd": "In the land of Azura, there exists a magical array of length `n` where each element represents a color. The colors are represented by integers from `1` to `k`. The Mysterious Array Painter has the ability to change the color of an element in the array. However, the painter can only change the color of an element if the element to its immediate left and right have the same color. The painter wants to change the color of all elements in the array to a single color `c`. Given the initial array `arr`, the number of colors `k`, and the target color `c`, find the minimum number of operations required to change all elements to the target color. **Constraints:** `1 <= n <= 1000`, `1 <= k <= 1000`, `1 <= c <= k`. **Example:** If `arr = [1, 2, 2, 1]`, `k = 2`, and `c = 2`, the minimum number of operations is `2` because the painter can change the color of the first and last elements to `2` in two operations.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, arr: List[int], k: int, c: int) -> int:\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 1,
+      "stdin": "{\"arr\":[1,2,2,1],\"k\":2,\"c\":2}",
+      "expectedStdout": "Infinity"
+    },
+    {
+      "order": 2,
+      "stdin": "{\"arr\":[1,1,1,1],\"k\":2,\"c\":2}",
+      "expectedStdout": "Infinity"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"arr\":[2,2,2,2],\"k\":2,\"c\":1}",
+      "expectedStdout": "Infinity"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 4,
+      "stdin": "{\"arr\":[1,2,3,4],\"k\":4,\"c\":1}",
+      "expectedStdout": "Infinity"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"arr\":[1,1,1,1],\"k\":1,\"c\":1}",
+      "expectedStdout": "Infinity"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"arr\":[2,1,1,2],\"k\":2,\"c\":1}",
+      "expectedStdout": "Infinity"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"arr\":[1,2,1,2],\"k\":2,\"c\":1}",
+      "expectedStdout": "Infinity"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"arr\":[2,2,1,1],\"k\":2,\"c\":2}",
+      "expectedStdout": "Infinity"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"arr\":[1,1,2,2],\"k\":2,\"c\":1}",
+      "expectedStdout": "Infinity"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"arr\":[1,1,1,1,1,1,1,1,1,1],\"k\":2,\"c\":2}",
+      "expectedStdout": "Infinity"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"arr\":[1,2,3,4,5,6,7,8,9,10],\"k\":10,\"c\":5}",
+      "expectedStdout": "Infinity"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"arr\":[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],\"k\":2,\"c\":2}",
+      "expectedStdout": "Infinity"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"arr\":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20],\"k\":20,\"c\":10}",
+      "expectedStdout": "Infinity"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"arr\":[2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2],\"k\":2,\"c\":1}",
+      "expectedStdout": "Infinity"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"arr\":[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],\"k\":2,\"c\":2}",
+      "expectedStdout": "Infinity"
+    },
+    {
+      "order": 16,
+      "stdin": "{\"arr\":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30],\"k\":30,\"c\":15}",
+      "expectedStdout": "Infinity"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"arr\":[1],\"k\":1,\"c\":1}",
+      "expectedStdout": "Infinity"
+    },
+    {
+      "order": 18,
+      "stdin": "{\"arr\":[1,1],\"k\":1,\"c\":1}",
+      "expectedStdout": "Infinity"
+    },
+    {
+      "order": 19,
+      "stdin": "{\"arr\":[1,2],\"k\":2,\"c\":1}",
+      "expectedStdout": "Infinity"
+    },
+    {
+      "order": 20,
+      "stdin": "{\"arr\":[1,2,3],\"k\":3,\"c\":2}",
+      "expectedStdout": "Infinity"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"arr\":[1,1,1],\"k\":1,\"c\":1}",
+      "expectedStdout": "Infinity"
+    },
+    {
+      "order": 22,
+      "stdin": "{\"arr\":[2,1,2],\"k\":2,\"c\":2}",
+      "expectedStdout": "Infinity"
+    },
+    {
+      "order": 23,
+      "stdin": "{\"arr\":[1,2,1],\"k\":2,\"c\":1}",
+      "expectedStdout": "Infinity"
+    },
+    {
+      "order": 24,
+      "stdin": "{\"arr\":[1,2,3,4,5],\"k\":5,\"c\":3}",
+      "expectedStdout": "Infinity"
+    },
+    {
+      "order": 25,
+      "stdin": "{\"arr\":[1,1,1,1,1],\"k\":1,\"c\":1}",
+      "expectedStdout": "Infinity"
+    },
+    {
+      "order": 27,
+      "stdin": "{\"arr\":[1,2,3,4,5,6,7,8,9],\"k\":9,\"c\":5}",
+      "expectedStdout": "Infinity"
+    },
+    {
+      "order": 28,
+      "stdin": "{\"arr\":[1,1,1,1,1,1,1,1,1],\"k\":1,\"c\":1}",
+      "expectedStdout": "Infinity"
+    },
+    {
+      "order": 29,
+      "stdin": "{\"arr\":[2,1,1,2,1,1,2],\"k\":2,\"c\":1}",
+      "expectedStdout": "Infinity"
+    },
+    {
+      "order": 30,
+      "stdin": "{\"arr\":[1,2,1,2,1,2,1],\"k\":2,\"c\":2}",
+      "expectedStdout": "Infinity"
+    },
+    {
+      "order": 31,
+      "stdin": "{\"arr\":[1,2,3,4,5,6,7,8],\"k\":8,\"c\":4}",
+      "expectedStdout": "Infinity"
+    },
+    {
+      "order": 32,
+      "stdin": "{\"arr\":[1,1,1,1,1,1,1,1],\"k\":1,\"c\":1}",
+      "expectedStdout": "Infinity"
+    },
+    {
+      "order": 34,
+      "stdin": "{\"arr\":[1,2,3,4,5,6,7],\"k\":7,\"c\":4}",
+      "expectedStdout": "Infinity"
+    },
+    {
+      "order": 35,
+      "stdin": "{\"arr\":[1,1,1,1,1,1,1],\"k\":1,\"c\":1}",
+      "expectedStdout": "Infinity"
+    },
+    {
+      "order": 36,
+      "stdin": "{\"arr\":[2,1,1,2,1,1,2,1,1,2],\"k\":2,\"c\":1}",
+      "expectedStdout": "Infinity"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Optimal Solution",
+      "language": "python",
+      "code": "class Solution:\n    def solve(self, arr: List[int], k: int, c: int) -> int:\n        n = len(arr)\n        dp = [[float('inf')] * (k + 1) for _ in range(n + 1)]\n        dp[0][0] = 0\n        for i in range(1, n + 1):\n            for j in range(1, k + 1):\n                if arr[i - 1] == j:\n                    dp[i][j] = dp[i - 1][j]\n                else:\n                    dp[i][j] = min(dp[i - 1][j] + 1, dp[i - 1][arr[i - 1]] + 1)\n        return dp[n][c]",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": true
+}

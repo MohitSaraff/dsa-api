@@ -1,0 +1,50 @@
+{
+  "id": 1033,
+  "slug": "disconnect-path-in-a-binary-matrix-by-at-most-one-flip",
+  "title": "Disconnect Path in a Binary Matrix by at Most One Flip",
+  "difficulty": "Medium",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Dynamic Programming",
+    "Depth-First Search",
+    "Breadth-First Search",
+    "Matrix"
+  ],
+  "statementMd": "You are given a **0-indexed** `m x n` **binary** matrix `grid`. You can move from a cell `(row, col)` to any of the cells `(row + 1, col)` or `(row, col + 1)` that has the value `1`. The matrix is **disconnected** if there is no path from `(0, 0)` to `(m - 1, n - 1)`.\n\nYou can flip the value of **at most one** (possibly none) cell. You **cannot flip** the cells `(0, 0)` and `(m - 1, n - 1)`.\n\nReturn `true` *if it is possible to make the matrix disconnect or *`false`* otherwise*.\n\n**Note** that flipping a cell changes its value from `0` to `1` or from `1` to `0`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** grid = [[1,1,1],[1,0,0],[1,1,1]]\n**Output:** true\n**Explanation:** We can change the cell shown in the diagram above. There is no path from (0, 0) to (2, 2) in the resulting grid.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** grid = [[1,1,1],[1,0,1],[1,1,1]]\n**Output:** false\n**Explanation:** It is not possible to change at most one cell such that there is not path from (0, 0) to (2, 2).\n\n```\n\n \n\n**Constraints:**\n\n- `m == grid.length`\n\n- `n == grid[i].length`\n\n- `1 <= m, n <= 1000`\n\n- `1 <= m * n <= 105`\n\n- `grid[i][j]` is either `0` or `1`.\n\n- `grid[0][0] == grid[m - 1][n - 1] == 1`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "We can consider the grid a graph with edges between adjacent cells."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "If you can find two non-intersecting paths from (0, 0) to (m - 1, n - 1) then the answer is false. Otherwise, it is always true."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "number-of-submatrices-that-sum-to-target",
+    "minimum-cost-to-make-at-least-one-valid-path-in-a-grid",
+    "minimum-number-of-days-to-disconnect-island",
+    "minimum-weighted-subgraph-with-the-required-paths"
+  ],
+  "hasPythonJudge": false
+}

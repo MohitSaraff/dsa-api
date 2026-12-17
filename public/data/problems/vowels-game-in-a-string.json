@@ -1,0 +1,44 @@
+{
+  "id": 0,
+  "slug": "vowels-game-in-a-string",
+  "title": "Vowels Game in a String",
+  "difficulty": "Medium",
+  "pattern": "math-geometry",
+  "topics": [
+    "Math",
+    "String",
+    "Brainteaser",
+    "Game Theory"
+  ],
+  "statementMd": "Alice and Bob are playing a game on a string.\n\nYou are given a string `s`, Alice and Bob will take turns playing the following game where Alice starts **first**:\n\n- On Alice's turn, she has to remove any **non-empty** substring from `s` that contains an **odd** number of vowels.\n\n- On Bob's turn, he has to remove any **non-empty** substring from `s` that contains an **even** number of vowels.\n\nThe first player who cannot make a move on their turn loses the game. We assume that both Alice and Bob play **optimally**.\n\nReturn `true` if Alice wins the game, and `false` otherwise.\n\nThe English vowels are: `a`, `e`, `i`, `o`, and `u`.\n\n \n\n**Example 1:**\n\n**Input:** s = \"leetcoder\"\n\n**Output:** true\n\n**Explanation:**\n\nAlice can win the game as follows:\n\n- Alice plays first, she can delete the underlined substring in `s = \"**leetco**der\"` which contains 3 vowels. The resulting string is `s = \"der\"`.\n\n- Bob plays second, he can delete the underlined substring in `s = \"**d**er\"` which contains 0 vowels. The resulting string is `s = \"er\"`.\n\n- Alice plays third, she can delete the whole string `s = \"**er**\"` which contains 1 vowel.\n\n- Bob plays fourth, since the string is empty, there is no valid play for Bob. So Alice wins the game.\n\n**Example 2:**\n\n**Input:** s = \"bbcd\"\n\n**Output:** false\n\n**Explanation:**\n\nThere is no valid play for Alice in her first turn, so Alice loses the game.\n\n \n\n**Constraints:**\n\n- `1 <= s.length <= 105`\n\n- `s` consists only of lowercase English letters.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "If there are no vowels in the initial string, then Bob wins."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "If the number of vowels in the initial string is odd, then Alice can remove the whole string on her first turn and win."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "What if the number of vowels in the initial string is even? What’s the optimal play for Alice’s first turn?"
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

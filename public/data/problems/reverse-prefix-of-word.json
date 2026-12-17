@@ -1,0 +1,43 @@
+{
+  "id": 0,
+  "slug": "reverse-prefix-of-word",
+  "title": "Reverse Prefix of Word",
+  "difficulty": "Easy",
+  "pattern": "two-pointers",
+  "topics": [
+    "Two Pointers",
+    "String",
+    "Stack"
+  ],
+  "statementMd": "Given a **0-indexed** string `word` and a character `ch`, **reverse** the segment of `word` that starts at index `0` and ends at the index of the **first occurrence** of `ch` (**inclusive**). If the character `ch` does not exist in `word`, do nothing.\n\n- For example, if `word = \"abcdefd\"` and `ch = \"d\"`, then you should **reverse** the segment that starts at `0` and ends at `3` (**inclusive**). The resulting string will be `\"dcbaefd\"`.\n\nReturn *the resulting string*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** word = \"abcdefd\", ch = \"d\"\n**Output:** \"dcbaefd\"\n**Explanation:** The first occurrence of \"d\" is at index 3.\nReverse the part of word from 0 to 3 (inclusive), the resulting string is \"dcbaefd\".\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** word = \"xyxzxe\", ch = \"z\"\n**Output:** \"zxyxxe\"\n**Explanation:** The first and only occurrence of \"z\" is at index 3.\nReverse the part of word from 0 to 3 (inclusive), the resulting string is \"zxyxxe\".\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** word = \"abcd\", ch = \"z\"\n**Output:** \"abcd\"\n**Explanation:** \"z\" does not exist in word.\nYou should not do any reverse operation, the resulting string is \"abcd\".\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= word.length <= 250`\n\n- `word` consists of lowercase English letters.\n\n- `ch` is a lowercase English letter.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Find the first index where ch appears."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Find a way to reverse a substring of word."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

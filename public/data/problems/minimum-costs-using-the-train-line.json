@@ -1,0 +1,45 @@
+{
+  "id": 1000,
+  "slug": "minimum-costs-using-the-train-line",
+  "title": "Minimum Costs Using the Train Line",
+  "difficulty": "Hard",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Dynamic Programming"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Notice and evaluate the different ways there are to move from one stop to the next."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "From the express route at a previous stop, we can use either the express route or the regular route to the next stop without paying expressCost."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "From the regular route at a previous stop, we can either use the express route after paying expressCost or use the regular route without paying expressCost."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "bus-routes",
+    "distance-between-bus-stops"
+  ],
+  "hasPythonJudge": false
+}

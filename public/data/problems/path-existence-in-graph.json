@@ -1,0 +1,194 @@
+{
+  "id": 228,
+  "slug": "path-existence-in-graph",
+  "title": "Path Existence in Graph",
+  "difficulty": "Medium",
+  "pattern": "graphs",
+  "topics": [
+    "dataset",
+    "graphs"
+  ],
+  "statementMd": "Given an undirected graph represented by an adjacency list, determine if a path exists between two specified nodes. Return 1 if a path exists, otherwise return 0.",
+  "constraintsMd": "- The number of nodes in the graph is between 1 and 100.\n- Node indices are non-negative integers.\n- The graph is undirected.\n- The graph is represented as an adjacency list where keys are node indices (integers) and values are lists of their neighbors (integers).",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a graphs to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, graph: dict, end_node: int, start_node: int) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"graph\":{\"0\":[1],\"1\":[0,2],\"2\":[1]},\"end_node\":2,\"start_node\":0}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"graph\":{\"0\":[1,2,3],\"1\":[0,2],\"2\":[0,1,3],\"3\":[0,2]},\"end_node\":3,\"start_node\":0}",
+      "expectedStdout": "1"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"graph\":{\"0\":[1],\"1\":[0],\"2\":[3],\"3\":[2],\"4\":[5],\"5\":[4]},\"end_node\":5,\"start_node\":0}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"graph\":{\"0\":[1],\"1\":[0],\"2\":[3],\"3\":[2],\"4\":[5],\"5\":[4]},\"end_node\":3,\"start_node\":0}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"graph\":{\"0\":[1,2],\"1\":[0,2],\"2\":[0,1]},\"end_node\":2,\"start_node\":0}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"graph\":{\"0\":[1],\"1\":[0]},\"end_node\":1,\"start_node\":0}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"graph\":{\"0\":[1,2],\"1\":[0,2],\"2\":[0,1],\"3\":[4],\"4\":[3]},\"end_node\":4,\"start_node\":0}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"graph\":{\"0\":[1],\"1\":[0],\"2\":[3],\"3\":[2],\"4\":[5],\"5\":[4],\"6\":[7],\"7\":[6]},\"end_node\":7,\"start_node\":0}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"graph\":{\"0\":[1],\"1\":[0,2],\"2\":[1,3],\"3\":[2]},\"end_node\":3,\"start_node\":0}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"graph\":{\"0\":[1,2],\"1\":[0,2],\"2\":[0,1,3,4],\"3\":[2],\"4\":[2]},\"end_node\":4,\"start_node\":0}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"graph\":{\"0\":[1],\"1\":[0,2],\"2\":[1,3,4],\"3\":[2],\"4\":[2]},\"end_node\":4,\"start_node\":0}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"graph\":{\"0\":[1],\"1\":[0,2],\"2\":[1,3],\"3\":[2,4],\"4\":[3]},\"end_node\":4,\"start_node\":0}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"graph\":{\"0\":[1,2,3],\"1\":[0,2,3],\"2\":[0,1,3],\"3\":[0,1,2]},\"end_node\":3,\"start_node\":0}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"graph\":{\"0\":[1,2],\"1\":[0],\"2\":[0,3],\"3\":[2]},\"end_node\":3,\"start_node\":1}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"graph\":{\"0\":[1,2],\"1\":[0,2],\"2\":[0,1,3],\"3\":[2,4],\"4\":[3]},\"end_node\":4,\"start_node\":0}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"graph\":{\"0\":[1],\"1\":[0,2],\"2\":[1],\"3\":[4],\"4\":[3]},\"end_node\":3,\"start_node\":0}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 16,
+      "stdin": "{\"graph\":{\"0\":[1],\"1\":[0]},\"end_node\":0,\"start_node\":1}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"graph\":{\"0\":[1,2],\"1\":[0,2],\"2\":[0,1]},\"end_node\":1,\"start_node\":2}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 18,
+      "stdin": "{\"graph\":{\"0\":[1],\"1\":[0],\"2\":[3],\"3\":[2]},\"end_node\":2,\"start_node\":1}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 19,
+      "stdin": "{\"graph\":{\"0\":[1,2],\"1\":[0],\"2\":[0]},\"end_node\":1,\"start_node\":2}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 20,
+      "stdin": "{\"graph\":{\"0\":[1,2],\"1\":[0,2],\"2\":[0,1]},\"end_node\":0,\"start_node\":1}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"graph\":{\"0\":[1,2,3],\"1\":[0,2],\"2\":[0,1,3],\"3\":[0,2]},\"end_node\":3,\"start_node\":1}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 22,
+      "stdin": "{\"graph\":{\"0\":[1],\"1\":[0],\"2\":[3],\"3\":[2,4],\"4\":[3]},\"end_node\":4,\"start_node\":0}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 23,
+      "stdin": "{\"graph\":{\"0\":[1,2],\"1\":[0,2,3],\"2\":[0,1,3],\"3\":[1,2,4],\"4\":[3]},\"end_node\":4,\"start_node\":0}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 24,
+      "stdin": "{\"graph\":{\"0\":[1],\"1\":[0],\"2\":[3],\"3\":[2],\"4\":[5],\"5\":[4,6],\"6\":[5]},\"end_node\":6,\"start_node\":0}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 25,
+      "stdin": "{\"graph\":{\"0\":[1],\"1\":[0,2],\"2\":[1,3],\"3\":[2,4],\"4\":[3,5],\"5\":[4]},\"end_node\":5,\"start_node\":0}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 26,
+      "stdin": "{\"graph\":{\"0\":[1,2],\"1\":[0,2,3],\"2\":[0,1,3],\"3\":[1,2,4,5],\"4\":[3],\"5\":[3]},\"end_node\":5,\"start_node\":0}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 27,
+      "stdin": "{\"graph\":{\"0\":[1],\"1\":[0,2],\"2\":[1,3,4],\"3\":[2],\"4\":[2,5],\"5\":[4]},\"end_node\":5,\"start_node\":0}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 28,
+      "stdin": "{\"graph\":{\"0\":[1],\"1\":[0],\"2\":[3],\"3\":[2],\"4\":[5],\"5\":[4],\"6\":[7],\"7\":[6,8],\"8\":[7]},\"end_node\":8,\"start_node\":0}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 29,
+      "stdin": "{\"graph\":{\"0\":[1,2],\"1\":[0,2],\"2\":[0,1,3,4],\"3\":[2],\"4\":[2,5],\"5\":[4]},\"end_node\":5,\"start_node\":0}",
+      "expectedStdout": "1"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

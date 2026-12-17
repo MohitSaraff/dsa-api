@@ -1,0 +1,48 @@
+{
+  "id": 0,
+  "slug": "design-most-recently-used-queue",
+  "title": "Design Most Recently Used Queue",
+  "difficulty": "Medium",
+  "pattern": "stack",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "Stack",
+    "Design",
+    "Binary Indexed Tree",
+    "Ordered Set"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "You can store the data in an array and apply each fetch by moving the ith element to the end of the array (i.e, O(n) per operation)."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "A better way is to use the square root decomposition technique."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "You can build chunks of size sqrt(n). For each fetch operation, You can search for the chunk which has the ith element and update it (i.e., O(sqrt(n)) per operation), and move this element to an empty chunk at the end."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "lru-cache"
+  ],
+  "hasPythonJudge": false
+}

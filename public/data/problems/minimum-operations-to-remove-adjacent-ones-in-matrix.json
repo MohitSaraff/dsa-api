@@ -1,0 +1,48 @@
+{
+  "id": 0,
+  "slug": "minimum-operations-to-remove-adjacent-ones-in-matrix",
+  "title": "Minimum Operations to Remove Adjacent Ones in Matrix",
+  "difficulty": "Hard",
+  "pattern": "graphs",
+  "topics": [
+    "Array",
+    "Graph",
+    "Matrix"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Consider each cell containing a 1 as a vertex whose neighbors are the cells 4-directionally connected to it. The grid then becomes a bipartite graph."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "You want to find the smallest set of vertices such that every edge in the graph has an endpoint in this set. If you remove every vertex in this set from the graph, then all the 1’s will be disconnected. Are there any well-known algorithms for finding this set?"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "This set of vertices is called a minimum vertex cover. You can find the size of a minimum vertex cover by finding the size of a maximum matching (Konig’s theorem)."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "set-matrix-zeroes",
+    "01-matrix",
+    "minimum-number-of-flips-to-convert-binary-matrix-to-zero-matrix",
+    "remove-all-ones-with-row-and-column-flips"
+  ],
+  "hasPythonJudge": false
+}

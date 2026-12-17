@@ -1,0 +1,205 @@
+{
+  "id": 522,
+  "slug": "the-fruit-salad-1786924801",
+  "title": "The Fruit Salad",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [],
+  "statementMd": "In a fruit salad, we have a sequence of fruits of different types. We want to find the maximum number of fruits we can put in a bowl such that we have at most `k` different types of fruits. We can start from any position in the sequence and put fruits in the bowl one by one. We can stop at any position. **Example 1**: If we have the sequence `[apple, banana, apple, orange, banana, apple]` and `k = 2`, we can put `[apple, banana, apple, banana]` in the bowl which has `4` fruits and `2` different types. **Example 2**: If we have the sequence `[apple, banana, orange, mango, apple]` and `k = 1`, we can put `[apple, apple]` in the bowl which has `2` fruits and `1` different type. **Constraints**: `1 <= n <= 1000`, `1 <= k <= 100`, where `n` is the number of fruits in the sequence.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "from typing import List\nclass Solution:\n    def solve(self, fruits: List[str], k: int) -> int:\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 1,
+      "stdin": "{\"fruits\":[\"apple\"],\"k\":1}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 2,
+      "stdin": "{\"fruits\":[\"apple\",\"banana\"],\"k\":1}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"fruits\":[\"apple\",\"banana\",\"orange\"],\"k\":2}",
+      "expectedStdout": "2"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 4,
+      "stdin": "{\"fruits\":[\"apple\",\"apple\",\"apple\"],\"k\":1}",
+      "expectedStdout": "3"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"fruits\":[\"apple\",\"banana\",\"apple\",\"banana\"],\"k\":2}",
+      "expectedStdout": "4"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"fruits\":[\"apple\",\"banana\",\"orange\",\"mango\"],\"k\":1}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"fruits\":[\"apple\",\"banana\",\"orange\",\"mango\"],\"k\":2}",
+      "expectedStdout": "2"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"fruits\":[\"apple\",\"banana\",\"orange\",\"mango\"],\"k\":3}",
+      "expectedStdout": "3"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"fruits\":[\"apple\",\"banana\",\"orange\",\"mango\"],\"k\":4}",
+      "expectedStdout": "4"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"fruits\":[\"apple\",\"apple\",\"apple\",\"apple\",\"apple\"],\"k\":1}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"fruits\":[\"apple\",\"banana\",\"apple\",\"banana\",\"apple\"],\"k\":2}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"fruits\":[\"apple\",\"banana\",\"orange\",\"mango\",\"apple\"],\"k\":1}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"fruits\":[\"apple\",\"banana\",\"orange\",\"mango\",\"apple\"],\"k\":2}",
+      "expectedStdout": "2"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"fruits\":[\"apple\",\"banana\",\"orange\",\"mango\",\"apple\"],\"k\":3}",
+      "expectedStdout": "3"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"fruits\":[\"apple\",\"banana\",\"orange\",\"mango\",\"apple\"],\"k\":4}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 16,
+      "stdin": "{\"fruits\":[\"apple\",\"banana\",\"orange\",\"mango\",\"apple\",\"banana\"],\"k\":2}",
+      "expectedStdout": "2"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"fruits\":[\"apple\",\"banana\",\"orange\",\"mango\",\"apple\",\"banana\"],\"k\":3}",
+      "expectedStdout": "3"
+    },
+    {
+      "order": 18,
+      "stdin": "{\"fruits\":[\"apple\",\"banana\",\"orange\",\"mango\",\"apple\",\"banana\"],\"k\":4}",
+      "expectedStdout": "6"
+    },
+    {
+      "order": 19,
+      "stdin": "{\"fruits\":[\"apple\",\"banana\",\"orange\",\"mango\",\"apple\",\"banana\",\"orange\"],\"k\":3}",
+      "expectedStdout": "3"
+    },
+    {
+      "order": 20,
+      "stdin": "{\"fruits\":[\"apple\",\"banana\",\"orange\",\"mango\",\"apple\",\"banana\",\"orange\"],\"k\":4}",
+      "expectedStdout": "7"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"fruits\":[\"apple\",\"banana\",\"orange\",\"mango\",\"apple\",\"banana\",\"orange\",\"mango\"],\"k\":4}",
+      "expectedStdout": "8"
+    },
+    {
+      "order": 22,
+      "stdin": "{\"fruits\":[\"apple\",\"banana\",\"orange\",\"mango\",\"apple\",\"banana\",\"orange\",\"mango\",\"apple\"],\"k\":1}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 23,
+      "stdin": "{\"fruits\":[\"apple\",\"banana\",\"orange\",\"mango\",\"apple\",\"banana\",\"orange\",\"mango\",\"apple\"],\"k\":2}",
+      "expectedStdout": "2"
+    },
+    {
+      "order": 24,
+      "stdin": "{\"fruits\":[\"apple\",\"banana\",\"orange\",\"mango\",\"apple\",\"banana\",\"orange\",\"mango\",\"apple\"],\"k\":3}",
+      "expectedStdout": "3"
+    },
+    {
+      "order": 25,
+      "stdin": "{\"fruits\":[\"apple\",\"banana\",\"orange\",\"mango\",\"apple\",\"banana\",\"orange\",\"mango\",\"apple\"],\"k\":4}",
+      "expectedStdout": "9"
+    },
+    {
+      "order": 26,
+      "stdin": "{\"fruits\":[\"apple\",\"banana\",\"orange\",\"mango\",\"apple\",\"banana\",\"orange\",\"mango\",\"apple\",\"banana\"],\"k\":2}",
+      "expectedStdout": "2"
+    },
+    {
+      "order": 27,
+      "stdin": "{\"fruits\":[\"apple\",\"banana\",\"orange\",\"mango\",\"apple\",\"banana\",\"orange\",\"mango\",\"apple\",\"banana\"],\"k\":3}",
+      "expectedStdout": "3"
+    },
+    {
+      "order": 28,
+      "stdin": "{\"fruits\":[\"apple\",\"banana\",\"orange\",\"mango\",\"apple\",\"banana\",\"orange\",\"mango\",\"apple\",\"banana\"],\"k\":4}",
+      "expectedStdout": "10"
+    },
+    {
+      "order": 29,
+      "stdin": "{\"fruits\":[\"apple\",\"apple\",\"apple\",\"apple\",\"apple\",\"apple\",\"apple\",\"apple\",\"apple\",\"apple\"],\"k\":1}",
+      "expectedStdout": "10"
+    },
+    {
+      "order": 30,
+      "stdin": "{\"fruits\":[\"banana\",\"banana\",\"banana\",\"banana\",\"banana\",\"banana\",\"banana\",\"banana\",\"banana\",\"banana\"],\"k\":1}",
+      "expectedStdout": "10"
+    },
+    {
+      "order": 31,
+      "stdin": "{\"fruits\":[\"apple\",\"apple\",\"apple\",\"apple\",\"apple\",\"apple\",\"apple\",\"apple\",\"apple\",\"apple\"],\"k\":10}",
+      "expectedStdout": "10"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Optimal Solution",
+      "language": "python",
+      "code": "from typing import List\nclass Solution:\n    def solve(self, fruits: List[str], k: int) -> int:\n        max_length = 0\n        for i in range(len(fruits)):\n            fruit_count = {}\n            for j in range(i, len(fruits)):\n                fruit_count[fruits[j]] = fruit_count.get(fruits[j], 0) + 1\n                if len(fruit_count) <= k:\n                    max_length = max(max_length, j - i + 1)\n                else:\n                    break\n        return max_length",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": true
+}

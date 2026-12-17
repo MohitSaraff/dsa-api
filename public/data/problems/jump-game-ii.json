@@ -1,0 +1,103 @@
+{
+  "id": 609,
+  "slug": "jump-game-ii",
+  "title": "Jump Game II",
+  "difficulty": "Medium",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Dynamic Programming",
+    "Greedy"
+  ],
+  "statementMd": "You are given a **0-indexed** array of integers `nums` of length `n`. You are initially positioned at `nums[0]`.\n\nEach element `nums[i]` represents the maximum length of a forward jump from index `i`. In other words, if you are at `nums[i]`, you can jump to any `nums[i + j]` where:\n\n- `0 <= j <= nums[i]` and\n\n- `i + j < n`\n\nReturn *the minimum number of jumps to reach *`nums[n - 1]`. The test cases are generated such that you can reach `nums[n - 1]`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** nums = [2,3,1,1,4]\n**Output:** 2\n**Explanation:** The minimum number of jumps to reach the last index is 2. Jump 1 step from index 0 to 1, then 3 steps to the last index.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** nums = [2,3,0,1,4]\n**Output:** 2\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= nums.length <= 104`\n\n- `0 <= nums[i] <= 1000`\n\n- It's guaranteed that you can reach `nums[n - 1]`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a dynamic programming to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n  def jump(self, nums: List[int]) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"words\":[\"apple\",\"app\",\"apricot\",\"banana\"],\"prefix\":\"app\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"words\":[\"apple\",\"app\",\"apricot\",\"banana\"],\"prefix\":\"ban\"}",
+      "expectedStdout": "1"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"words\":[\"apple\",\"app\",\"apricot\",\"banana\"],\"prefix\":\"appl\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"words\":[\"apple\",\"app\",\"apricot\",\"banana\"],\"prefix\":\"apz\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"words\":[\"apple\",\"app\",\"apricot\",\"banana\"],\"prefix\":\"orange\"}",
+      "expectedStdout": "0"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def jump(self, nums: List[int]) -> int:\n    ans = 0\n    end = 0\n    farthest = 0\n\n    # Implicit BFS\n    for i in range(len(nums) - 1):\n      farthest = max(farthest, i + nums[i])\n      if farthest >= len(nums) - 1:\n        ans += 1\n        break\n      if i == end:      # Visited all the items on the current level\n        ans += 1        # Increment the level\n        end = farthest  # Make the queue size for the next level\n\n    return ans",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int jump(int[] nums) {\n    int ans = 0;\n    int end = 0;\n    int farthest = 0;\n\n    // Implicit BFS\n    for (int i = 0; i < nums.length - 1; ++i) {\n      farthest = Math.max(farthest, i + nums[i]);\n      if (farthest >= nums.length - 1) {\n        ++ans;\n        break;\n      }\n      if (i == end) {   // Visited all the items on the current level\n        ++ans;          // Increment the level\n        end = farthest; // Make the queue size for the next level\n      }\n    }\n\n    return ans;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int jump(vector<int>& nums) {\n    int ans = 0;\n    int end = 0;\n    int farthest = 0;\n\n    // Implicit BFS\n    for (int i = 0; i < nums.size() - 1; ++i) {\n      farthest = max(farthest, i + nums[i]);\n      if (farthest >= nums.size() - 1) {\n        ++ans;\n        break;\n      }\n      if (i == end) {    // Visited all the items on the current level\n        ++ans;           // Increment the level\n        end = farthest;  // Make the queue size for the next level\n      }\n    }\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "jump-game",
+    "jump-game-iii",
+    "jump-game-vii",
+    "jump-game-viii",
+    "minimum-number-of-visited-cells-in-a-grid",
+    "maximum-number-of-jumps-to-reach-the-last-index",
+    "visit-array-positions-to-maximize-score"
+  ],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,42 @@
+{
+  "id": 0,
+  "slug": "immutability-helper",
+  "title": "Immutability Helper",
+  "difficulty": "Hard",
+  "pattern": "arrays-hashing",
+  "topics": [],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Javascript has the concept of Proxy. That concept is critical to this problem."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "You you need to keep track of which values in the JSON were overwritten with new values."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Somehow, keep a tree structure that exists parallel to the original object. This will keep track of all the edits."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "infinite-method-object",
+    "make-object-immutable"
+  ],
+  "hasPythonJudge": false
+}

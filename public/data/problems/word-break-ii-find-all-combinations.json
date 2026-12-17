@@ -1,0 +1,194 @@
+{
+  "id": 402,
+  "slug": "word-break-ii-find-all-combinations",
+  "title": "Word Break II - Find All Combinations",
+  "difficulty": "Medium",
+  "pattern": "backtracking",
+  "topics": [
+    "dataset",
+    "strings"
+  ],
+  "statementMd": "Given a string s and a dictionary of strings wordDict, return 1 if s can be segmented into a space-separated sequence of one or more dictionary words. If it can, return the number of possible segmentations. Words in the dictionary can be reused.",
+  "constraintsMd": "- All the strings of wordDict are unique.\n- s and wordDict[i] consist of only lowercase English letters.\n- 1 <= wordDict[i].length <= 10\n- 1 <= wordDict.length <= 1000\n- 1 <= s.length <= 20",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a backtracking to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, s: str, wordDict: list) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"s\":\"applepen\",\"wordDict\":[\"apple\",\"pen\",\"applepen\"]}",
+      "expectedStdout": "2"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"s\":\"cats\",\"wordDict\":[\"cat\",\"cats\"]}",
+      "expectedStdout": "1"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"s\":\"a\",\"wordDict\":[\"a\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"s\":\"ab\",\"wordDict\":[\"a\",\"b\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"s\":\"abcdef\",\"wordDict\":[\"a\",\"b\",\"c\",\"d\",\"e\",\"f\",\"ab\",\"cd\",\"ef\"]}",
+      "expectedStdout": "8"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"s\":\"aaaaaa\",\"wordDict\":[\"a\",\"aa\",\"aaa\"]}",
+      "expectedStdout": "24"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"s\":\"ababab\",\"wordDict\":[\"a\",\"b\",\"ab\",\"ba\"]}",
+      "expectedStdout": "13"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"s\":\"abcdefghij\",\"wordDict\":[\"a\",\"b\",\"c\",\"d\",\"e\",\"f\",\"g\",\"h\",\"i\",\"j\",\"ab\",\"cd\",\"ef\",\"gh\",\"ij\"]}",
+      "expectedStdout": "32"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"s\":\"abcde\",\"wordDict\":[\"a\",\"b\",\"c\",\"d\",\"e\",\"ab\",\"bc\",\"cd\",\"de\"]}",
+      "expectedStdout": "8"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"s\":\"xyz\",\"wordDict\":[\"x\",\"y\",\"z\",\"xy\",\"yz\",\"xyz\"]}",
+      "expectedStdout": "4"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"s\":\"hello\",\"wordDict\":[\"h\",\"he\",\"hel\",\"hell\",\"hello\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"s\":\"world\",\"wordDict\":[\"w\",\"wo\",\"wor\",\"worl\",\"world\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"s\":\"abcdefg\",\"wordDict\":[\"a\",\"b\",\"c\",\"d\",\"e\",\"f\",\"g\",\"ab\",\"cd\",\"ef\",\"fg\"]}",
+      "expectedStdout": "12"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"s\":\"jklmnop\",\"wordDict\":[\"j\",\"k\",\"l\",\"m\",\"n\",\"o\",\"p\",\"jk\",\"kl\",\"lm\",\"mn\",\"no\",\"op\"]}",
+      "expectedStdout": "21"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"s\":\"abcdefgh\",\"wordDict\":[\"a\",\"b\",\"c\",\"d\",\"e\",\"f\",\"g\",\"h\",\"ab\",\"bc\",\"cd\",\"de\",\"ef\",\"fg\",\"gh\"]}",
+      "expectedStdout": "34"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"s\":\"tuvwxyz\",\"wordDict\":[\"t\",\"u\",\"v\",\"w\",\"x\",\"y\",\"z\",\"tu\",\"uv\",\"vw\",\"wx\",\"xy\",\"yz\",\"tuv\",\"uvw\",\"vwx\",\"wxy\",\"xyz\"]}",
+      "expectedStdout": "44"
+    },
+    {
+      "order": 16,
+      "stdin": "{\"s\":\"aaaa\",\"wordDict\":[\"a\",\"aa\",\"aaa\",\"aaaa\"]}",
+      "expectedStdout": "8"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"s\":\"abba\",\"wordDict\":[\"a\",\"b\",\"ab\",\"ba\",\"bb\"]}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 18,
+      "stdin": "{\"s\":\"abcdefgh\",\"wordDict\":[\"a\",\"b\",\"c\",\"d\",\"e\",\"f\",\"g\",\"h\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 19,
+      "stdin": "{\"s\":\"xyzxyz\",\"wordDict\":[\"x\",\"y\",\"z\",\"xy\",\"yz\",\"xyz\"]}",
+      "expectedStdout": "16"
+    },
+    {
+      "order": 20,
+      "stdin": "{\"s\":\"hellohello\",\"wordDict\":[\"h\",\"he\",\"hel\",\"hell\",\"hello\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"s\":\"worldworld\",\"wordDict\":[\"w\",\"wo\",\"wor\",\"worl\",\"world\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 22,
+      "stdin": "{\"s\":\"abcdefghijklmnop\",\"wordDict\":[\"a\",\"b\",\"c\",\"d\",\"e\",\"f\",\"g\",\"h\",\"i\",\"j\",\"k\",\"l\",\"m\",\"n\",\"o\",\"p\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 23,
+      "stdin": "{\"s\":\"aaaaaa\",\"wordDict\":[\"a\",\"aa\",\"aaa\",\"aaaa\",\"aaaaa\",\"aaaaaa\"]}",
+      "expectedStdout": "32"
+    },
+    {
+      "order": 24,
+      "stdin": "{\"s\":\"abcd\",\"wordDict\":[\"a\",\"b\",\"c\",\"d\",\"ab\",\"cd\"]}",
+      "expectedStdout": "4"
+    },
+    {
+      "order": 25,
+      "stdin": "{\"s\":\"efgh\",\"wordDict\":[\"e\",\"f\",\"g\",\"h\",\"ef\",\"gh\"]}",
+      "expectedStdout": "4"
+    },
+    {
+      "order": 26,
+      "stdin": "{\"s\":\"ijklmn\",\"wordDict\":[\"i\",\"j\",\"k\",\"l\",\"m\",\"n\",\"ij\",\"jk\",\"kl\",\"lm\",\"mn\"]}",
+      "expectedStdout": "13"
+    },
+    {
+      "order": 27,
+      "stdin": "{\"s\":\"opqr\",\"wordDict\":[\"o\",\"p\",\"q\",\"r\",\"op\",\"qr\"]}",
+      "expectedStdout": "4"
+    },
+    {
+      "order": 28,
+      "stdin": "{\"s\":\"stuv\",\"wordDict\":[\"s\",\"t\",\"u\",\"v\",\"st\",\"uv\"]}",
+      "expectedStdout": "4"
+    },
+    {
+      "order": 29,
+      "stdin": "{\"s\":\"wxyz\",\"wordDict\":[\"w\",\"x\",\"y\",\"z\",\"wx\",\"yz\"]}",
+      "expectedStdout": "4"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

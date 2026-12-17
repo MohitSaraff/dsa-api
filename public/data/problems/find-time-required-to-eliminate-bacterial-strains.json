@@ -1,0 +1,46 @@
+{
+  "id": 0,
+  "slug": "find-time-required-to-eliminate-bacterial-strains",
+  "title": "Find Time Required to Eliminate Bacterial Strains",
+  "difficulty": "Hard",
+  "pattern": "heap-priority-queue",
+  "topics": [
+    "Array",
+    "Math",
+    "Greedy",
+    "Heap (Priority Queue)"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Use binary search."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "First perform all the divisions, then assign the bacteria greedily."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "minimum-time-to-build-blocks"
+  ],
+  "hasPythonJudge": false
+}

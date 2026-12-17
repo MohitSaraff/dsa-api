@@ -1,0 +1,70 @@
+{
+  "id": 0,
+  "slug": "sqrtx",
+  "title": "Sqrt(x)",
+  "difficulty": "Easy",
+  "pattern": "binary-search",
+  "topics": [
+    "Math",
+    "Binary Search"
+  ],
+  "statementMd": "Given a non-negative integer `x`, return *the square root of *`x`* rounded down to the nearest integer*. The returned integer should be **non-negative** as well.\n\nYou **must not use** any built-in exponent function or operator.\n\n- For example, do not use `pow(x, 0.5)` in c++ or `x ** 0.5` in python.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** x = 4\n**Output:** 2\n**Explanation:** The square root of 4 is 2, so we return 2.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** x = 8\n**Output:** 2\n**Explanation:** The square root of 8 is 2.82842..., and since we round it down to the nearest integer, 2 is returned.\n\n```\n\n \n\n**Constraints:**\n\n- `0 <= x <= 231 - 1`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Try exploring all integers. (Credits: @annujoshi)"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Use the sorted property of integers to reduced the search space. (Credits: @annujoshi)"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def mySqrt(self, x: int) -> int:\n    l = 1\n    r = x + 1\n\n    while l < r:\n      m = (l + r) // 2\n      if m * m > x:\n        r = m\n      else:\n        l = m + 1\n\n    # L: smallest number s.t. l * l > x\n    return l - 1",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int mySqrt(long x) {\n    long l = 1;\n    long r = x + 1;\n\n    while (l < r) {\n      final long m = (l + r) / 2;\n      if (m > x / m)\n        r = m;\n      else\n        l = m + 1;\n    }\n\n    // L: smallest number s.t. l * l > x\n    return (int) l - 1;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int mySqrt(int x) {\n    unsigned l = 1;\n    unsigned r = x + 1u;\n\n    while (l < r) {\n      const unsigned m = (l + r) / 2;\n      if (m > x / m)\n        r = m;\n      else\n        l = m + 1;\n    }\n\n    // L: smallest number s.t. l * l > x\n    return l - 1;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "powx-n",
+    "valid-perfect-square"
+  ],
+  "hasPythonJudge": false
+}

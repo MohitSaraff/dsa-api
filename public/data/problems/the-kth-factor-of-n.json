@@ -1,0 +1,42 @@
+{
+  "id": 0,
+  "slug": "the-kth-factor-of-n",
+  "title": "The kth Factor of n",
+  "difficulty": "Medium",
+  "pattern": "math-geometry",
+  "topics": [
+    "Math",
+    "Number Theory"
+  ],
+  "statementMd": "You are given two positive integers `n` and `k`. A factor of an integer `n` is defined as an integer `i` where `n % i == 0`.\n\nConsider a list of all factors of `n` sorted in **ascending order**, return *the *`kth`* factor* in this list or return `-1` if `n` has less than `k` factors.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** n = 12, k = 3\n**Output:** 3\n**Explanation:** Factors list is [1, 2, 3, 4, 6, 12], the 3rd factor is 3.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** n = 7, k = 2\n**Output:** 7\n**Explanation:** Factors list is [1, 7], the 2nd factor is 7.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** n = 4, k = 4\n**Output:** -1\n**Explanation:** Factors list is [1, 2, 4], there is only 3 factors. We should return -1.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= k <= n <= 1000`\n\n \n\n**Follow up:**\n\nCould you solve this problem in less than O(n) complexity?",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "The factors of n will be always in the range [1, n]."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Keep a list of all factors sorted.  Loop i from 1 to n and add i if n % i == 0. Return the kth factor if it exist in this list."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

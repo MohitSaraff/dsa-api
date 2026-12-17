@@ -1,0 +1,69 @@
+{
+  "id": 249,
+  "slug": "shortest-path-with-obstacle-elimination",
+  "title": "Shortest Path with Obstacle Elimination",
+  "difficulty": "Hard",
+  "pattern": "graphs",
+  "topics": [
+    "dataset",
+    "graphs"
+  ],
+  "statementMd": "You are given an m x n integer matrix grid where each cell is either 0 (empty) or 1 (obstacle). You can move up, down, left, or right from an empty cell to another empty cell in one step.\n\nReturn the minimum number of steps to walk from the upper left corner (0, 0) to the lower right corner (m-1, n-1) given that you can eliminate at most k obstacles. If it is not possible to find such walk return -1.",
+  "constraintsMd": "- grid[0][0] == grid[m - 1][n - 1] == 0\n- grid[i][j] is either 0 or 1.\n- 1 <= k <= m * n\n- 1 <= m, n <= 40\n- n == grid[i].length\n- m == grid.length",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a graphs to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, k: int, grid: list) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"k\":1,\"grid\":[[0,0,0],[1,1,0],[0,0,0],[0,1,1],[0,0,0]]}",
+      "expectedStdout": "6"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"k\":1,\"grid\":[[0,1,0],[0,1,0],[0,1,0]]}",
+      "expectedStdout": "-1"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"k\":0,\"grid\":[[0,0,0],[1,1,0],[0,0,0],[0,1,1],[0,0,0]]}",
+      "expectedStdout": "10"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"k\":1,\"grid\":[[0,1,1],[1,1,1],[1,0,0]]}",
+      "expectedStdout": "-1"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"k\":2,\"grid\":[[0,0,1,0,1,1,0,0,1,0],[1,0,0,0,0,1,0,0,0,1],[0,0,1,1,0,0,0,1,0,0],[0,1,0,0,0,1,1,0,1,0],[0,0,0,1,1,0,0,1,0,0],[1,0,0,1,0,0,1,0,0,0],[0,0,0,0,1,1,0,0,0,0],[0,0,1,1,0,0,0,1,0,0],[0,0,0,0,0,0,1,0,1,0],[0,0,0,0,0,0,0,0,0,0]]}",
+      "expectedStdout": "18"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

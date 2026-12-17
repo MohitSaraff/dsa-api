@@ -1,0 +1,44 @@
+{
+  "id": 0,
+  "slug": "apply-operations-to-make-string-empty",
+  "title": "Apply Operations to Make String Empty",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "Sorting",
+    "Counting"
+  ],
+  "statementMd": "You are given a string `s`.\n\nConsider performing the following operation until `s` becomes **empty**:\n\n- For **every** alphabet character from `'a'` to `'z'`, remove the **first** occurrence of that character in `s` (if it exists).\n\nFor example, let initially `s = \"aabcbbca\"`. We do the following operations:\n\n- Remove the underlined characters `s = \"**a**a**bc**bbca\"`. The resulting string is `s = \"abbca\"`.\n\n- Remove the underlined characters `s = \"**ab**b**c**a\"`. The resulting string is `s = \"ba\"`.\n\n- Remove the underlined characters `s = \"**ba**\"`. The resulting string is `s = \"\"`.\n\nReturn *the value of the string *`s`* right **before** applying the **last** operation*. In the example above, answer is `\"ba\"`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** s = \"aabcbbca\"\n**Output:** \"ba\"\n**Explanation:** Explained in the statement.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** s = \"abcd\"\n**Output:** \"abcd\"\n**Explanation:** We do the following operation:\n- Remove the underlined characters s = \"**abcd**\". The resulting string is s = \"\".\nThe string just before the last operation is \"abcd\".\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= s.length <= 5 * 105`\n\n- `s` consists only of lowercase English letters.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Before the last operation, only the most frequent characters in the original string will remain."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Keep only the last occurence of each of the most frequent characters."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

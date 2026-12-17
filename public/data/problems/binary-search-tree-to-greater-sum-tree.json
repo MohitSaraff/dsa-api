@@ -1,0 +1,53 @@
+{
+  "id": 0,
+  "slug": "binary-search-tree-to-greater-sum-tree",
+  "title": "Binary Search Tree to Greater Sum Tree",
+  "difficulty": "Medium",
+  "pattern": "binary-search",
+  "topics": [
+    "Tree",
+    "Depth-First Search",
+    "Binary Search Tree",
+    "Binary Tree"
+  ],
+  "statementMd": "Given the `root` of a Binary Search Tree (BST), convert it to a Greater Tree such that every key of the original BST is changed to the original key plus the sum of all keys greater than the original key in BST.\n\nAs a reminder, a *binary search tree* is a tree that satisfies these constraints:\n\n- The left subtree of a node contains only nodes with keys **less than** the node's key.\n\n- The right subtree of a node contains only nodes with keys **greater than** the node's key.\n\n- Both the left and right subtrees must also be binary search trees.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** root = [4,1,6,0,2,5,7,null,null,null,3,null,null,null,8]\n**Output:** [30,36,21,36,35,26,15,null,null,null,33,null,null,null,8]\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** root = [0,null,1]\n**Output:** [1,null,1]\n\n```\n\n \n\n**Constraints:**\n\n- The number of nodes in the tree is in the range `[1, 100]`.\n\n- `0 <= Node.val <= 100`\n\n- All the values in the tree are **unique**.\n\n \n\n**Note:** This question is the same as 538: https://leetcode.com/problems/convert-bst-to-greater-tree/",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "What traversal method organizes all nodes in sorted order?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a binary search to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  TreeNode* bstToGst(TreeNode* root) {\n    int prefix = 0;\n\n    function<void(TreeNode*)> reversedInorder = [&](TreeNode* root) {\n      if (root == nullptr)\n        return;\n\n      reversedInorder(root->right);\n\n      root->val += prefix;\n      prefix = root->val;\n\n      reversedInorder(root->left);\n    };\n\n    reversedInorder(root);\n    return root;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

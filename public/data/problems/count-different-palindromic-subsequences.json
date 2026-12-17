@@ -1,0 +1,97 @@
+{
+  "id": 729,
+  "slug": "count-different-palindromic-subsequences",
+  "title": "Count Different Palindromic Subsequences",
+  "difficulty": "Hard",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "String",
+    "Dynamic Programming"
+  ],
+  "statementMd": "Given a string s, return *the number of different non-empty palindromic subsequences in* `s`. Since the answer may be very large, return it **modulo** `109 + 7`.\n\nA subsequence of a string is obtained by deleting zero or more characters from the string.\n\nA sequence is palindromic if it is equal to the sequence reversed.\n\nTwo sequences `a1, a2, ...` and `b1, b2, ...` are different if there is some `i` for which `ai != bi`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** s = \"bccb\"\n**Output:** 6\n**Explanation:** The 6 different non-empty palindromic subsequences are 'b', 'c', 'bb', 'cc', 'bcb', 'bccb'.\nNote that 'bcb' is counted only once, even though it occurs twice.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** s = \"abcdabcdabcdabcdabcdabcdabcdabcddcbadcbadcbadcbadcbadcbadcbadcba\"\n**Output:** 104860361\n**Explanation:** There are 3104860382 different non-empty palindromic subsequences, which is 104860361 modulo 109 + 7.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= s.length <= 1000`\n\n- `s[i]` is either `'a'`, `'b'`, `'c'`, or `'d'`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Let dp(i, j) be the answer for the string T = S[i:j+1] including the empty sequence. The answer is the number of unique characters in T, plus palindromes of the form \"a_a\", \"b_b\", \"c_c\", and \"d_d\", where \"_\" represents zero or more characters."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a dynamic programming to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n  def countPalindromicSubsequences(self, s: str) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"s1\":\"abcdef\",\"s2\":\"zbcdfg\"}",
+      "expectedStdout": "4"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"s1\":\"abc\",\"s2\":\"def\"}",
+      "expectedStdout": "0"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"s1\":\"\",\"s2\":\"hello\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"s1\":\"a\",\"s2\":\"a\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"s1\":\"abcdefghijklmnopqrstuvwxyz\",\"s2\":\"abcdefghijklmnopqrstuvwxyz\"}",
+      "expectedStdout": "26"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def countPalindromicSubsequences(self, s: str) -> int:\n    def count(l: int, r: int) -> int:\n      if l > r:\n        return 0\n      if l == r:\n        return 1\n      key = l * len(s) + r\n      if key in memo:\n        return memo[key]\n\n      if s[l] == s[r]:\n        lo = l + 1\n        hi = r - 1\n        while lo <= hi and s[lo] != s[l]:\n          lo += 1\n        while lo <= hi and s[hi] != s[l]:\n          hi -= 1\n        if lo > hi:\n          ans = count(l + 1, r - 1) * 2 + 2\n        elif lo == hi:\n          ans = count(l + 1, r - 1) * 2 + 1\n        else:\n          ans = count(l + 1, r - 1) * 2 - count(lo + 1, hi - 1)\n      else:\n        ans = count(l, r - 1) + count(l + 1, r) - count(l + 1, r - 1)\n\n      memo[key] = (ans + kMod) % kMod\n      return memo[key]\n\n    kMod = 1_000_000_007\n    memo = {}\n\n    return count(0, len(s) - 1)",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int countPalindromicSubsequences(String s) {\n    final int kMod = 1_000_000_007;\n    final int n = s.length();\n\n    // dp[i][j] := # of different non-empty palindromic subseqs in s[i..j]\n    int[][] dp = new int[n][n];\n\n    for (int i = 0; i < n; ++i)\n      dp[i][i] = 1;\n\n    for (int d = 1; d < n; ++d)\n      for (int i = 0; i + d < n; ++i) {\n        final int j = i + d;\n        if (s.charAt(i) == s.charAt(j)) {\n          int lo = i + 1;\n          int hi = j - 1;\n          while (lo <= hi && s.charAt(lo) != s.charAt(i))\n            ++lo;\n          while (lo <= hi && s.charAt(hi) != s.charAt(i))\n            --hi;\n          if (lo > hi)\n            dp[i][j] = dp[i + 1][j - 1] * 2 + 2;\n          else if (lo == hi)\n            dp[i][j] = dp[i + 1][j - 1] * 2 + 1;\n          else\n            dp[i][j] = dp[i + 1][j - 1] * 2 - dp[lo + 1][hi - 1];\n        } else {\n          dp[i][j] = dp[i][j - 1] + dp[i + 1][j] - dp[i + 1][j - 1];\n        }\n        dp[i][j] = (int) ((dp[i][j] + kMod) % kMod);\n      }\n\n    return dp[0][n - 1];\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int countPalindromicSubsequences(string s) {\n    constexpr int kMod = 1'000'000'007;\n    const int n = s.length();\n\n    // dp[i][j] := # of different non-empty palindromic subseqs in s[i..j]\n    vector<vector<int>> dp(n, vector<int>(n));\n\n    for (int i = 0; i < n; ++i)\n      dp[i][i] = 1;\n\n    for (int d = 1; d < n; ++d)\n      for (int i = 0; i + d < n; ++i) {\n        const int j = i + d;\n        if (s[i] == s[j]) {\n          int lo = i + 1;\n          int hi = j - 1;\n          while (lo <= hi && s[lo] != s[i])\n            ++lo;\n          while (lo <= hi && s[hi] != s[i])\n            --hi;\n          if (lo > hi)\n            dp[i][j] = dp[i + 1][j - 1] * 2 + 2;\n          else if (lo == hi)\n            dp[i][j] = dp[i + 1][j - 1] * 2 + 1;\n          else\n            dp[i][j] = dp[i + 1][j - 1] * 2 - dp[lo + 1][hi - 1];\n        } else {\n          dp[i][j] = dp[i][j - 1] + dp[i + 1][j] - dp[i + 1][j - 1];\n        }\n        dp[i][j] = (dp[i][j] + kMod) % kMod;\n      }\n\n    return dp[0][n - 1];\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "longest-palindromic-subsequence",
+    "count-palindromic-subsequences"
+  ],
+  "hasPythonJudge": false
+}

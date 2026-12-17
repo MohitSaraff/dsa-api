@@ -1,0 +1,98 @@
+{
+  "id": 610,
+  "slug": "powx-n",
+  "title": "Pow(x, n)",
+  "difficulty": "Medium",
+  "pattern": "backtracking",
+  "topics": [
+    "Math",
+    "Recursion"
+  ],
+  "statementMd": "Implement pow(x, n), which calculates `x` raised to the power `n` (i.e., `xn`).\n\n \n\n**Example 1:**\n\n```\n\n**Input:** x = 2.00000, n = 10\n**Output:** 1024.00000\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** x = 2.10000, n = 3\n**Output:** 9.26100\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** x = 2.00000, n = -2\n**Output:** 0.25000\n**Explanation:** 2-2 = 1/22 = 1/4 = 0.25\n\n```\n\n \n\n**Constraints:**\n\n- `-100.0 < x < 100.0`\n\n- `-231 <= n <= 231-1`\n\n- `n` is an integer.\n\n- Either `x` is not zero or `n > 0`.\n\n- `-104 <= xn <= 104`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a backtracking to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n  def myPow(self, x: float, n: int) -> float:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"words\":[\"apple\",\"app\",\"apricot\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"words\":[\"cat\",\"dog\",\"bird\"]}",
+      "expectedStdout": "0"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"words\":[\"a\",\"aa\",\"aaa\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"words\":[\"abc\",\"abcd\",\"abcde\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"words\":[\"banana\",\"ban\",\"band\"]}",
+      "expectedStdout": "1"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def myPow(self, x: float, n: int) -> float:\n    if n == 0:\n      return 1\n    if n < 0:\n      return 1 / self.myPow(x, -n)\n    if n & 1:\n      return x * self.myPow(x, n - 1)\n    return self.myPow(x * x, n // 2)",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public double myPow(double x, long n) {\n    if (n == 0)\n      return 1;\n    if (n < 0)\n      return 1 / myPow(x, -n);\n    if (n % 2 == 1)\n      return x * myPow(x, n - 1);\n    return myPow(x * x, n / 2);\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  double myPow(double x, long n) {\n    if (n == 0)\n      return 1;\n    if (n < 0)\n      return 1 / myPow(x, -n);\n    if (n & 1)\n      return x * myPow(x, n - 1);\n    return myPow(x * x, n / 2);\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "sqrtx",
+    "super-pow",
+    "count-collisions-of-monkeys-on-a-polygon"
+  ],
+  "hasPythonJudge": false
+}

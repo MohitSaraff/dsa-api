@@ -1,0 +1,223 @@
+{
+  "id": 375,
+  "slug": "ransom-note",
+  "title": "Ransom Note",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Hash Table",
+    "String",
+    "Counting"
+  ],
+  "statementMd": "Given two strings ransomNote and magazine, return 1 if ransomNote can be constructed by using the letters from magazine and return 0 otherwise. Each letter in magazine can only be used once in ransomNote.",
+  "constraintsMd": "- ransomNote and magazine consist of lowercase English letters.\n- 1 <= ransomNote.length, magazine.length <= 10^5",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, magazine: str, ransomNote: str) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"magazine\":\"a\",\"ransomNote\":\"a\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"magazine\":\"abcdefghijklmnopqrstuvwxyz\",\"ransomNote\":\"abcdefghijklmnopqrstuvwxyz\"}",
+      "expectedStdout": "1"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"magazine\":\"abc\",\"ransomNote\":\"bca\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"magazine\":\"aaaa\",\"ransomNote\":\"aaa\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"magazine\":\"abcdef\",\"ransomNote\":\"fedcba\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"magazine\":\"zzzzzz\",\"ransomNote\":\"zzzzz\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"magazine\":\"abcdefghij\",\"ransomNote\":\"hgfedcba\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"magazine\":\"ababababab\",\"ransomNote\":\"abababababab\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"magazine\":\"x\",\"ransomNote\":\"y\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"magazine\":\"aaaaaa\",\"ransomNote\":\"aaaaa\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"magazine\":\"bbbbbb\",\"ransomNote\":\"bbbbbbbb\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"magazine\":\"abcdefghij\",\"ransomNote\":\"abcdefghijk\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"magazine\":\"zyxwvutsrqponmlkjihgfedcba\",\"ransomNote\":\"zyxwvutsrqponmlkjihgfedc\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"magazine\":\"aaaa\",\"ransomNote\":\"aa\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"magazine\":\"abcdefghij\",\"ransomNote\":\"abcdefghijabcd\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"magazine\":\"ababababab\",\"ransomNote\":\"babababa\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 16,
+      "stdin": "{\"magazine\":\"abcde\",\"ransomNote\":\"abc\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"magazine\":\"aaaa\",\"ransomNote\":\"a\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 18,
+      "stdin": "{\"magazine\":\"abcdefghijklmnopqrstuvwxyz\",\"ransomNote\":\"zyxwvutsrqponmlkjihgfedcba\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 19,
+      "stdin": "{\"magazine\":\"bc\",\"ransomNote\":\"b\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 20,
+      "stdin": "{\"magazine\":\"abababab\",\"ransomNote\":\"ababab\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"magazine\":\"jihgfedcba\",\"ransomNote\":\"hgfedcba\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 22,
+      "stdin": "{\"magazine\":\"abcdefghij\",\"ransomNote\":\"ji\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 23,
+      "stdin": "{\"magazine\":\"aaaaaaaaaa\",\"ransomNote\":\"aaaaaaaaaaaa\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 24,
+      "stdin": "{\"magazine\":\"aaabbbccc\",\"ransomNote\":\"abc\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 25,
+      "stdin": "{\"magazine\":\"abcdefgh\",\"ransomNote\":\"hgfedcb\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 26,
+      "stdin": "{\"magazine\":\"mmmmmmmmmmmmmmmmmmmmmmmm\",\"ransomNote\":\"mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 27,
+      "stdin": "{\"magazine\":\"abababababababababababababab\",\"ransomNote\":\"ababababababababababababababababababababab\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 28,
+      "stdin": "{\"magazine\":\"aabbccddeeffgghh\",\"ransomNote\":\"abcdefabcdef\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 29,
+      "stdin": "{\"magazine\":\"aaaaaaaaaaaaaaaabbbbbbbbbbbbbbb\",\"ransomNote\":\"aaaaaaaaaaaaaaaab\"}",
+      "expectedStdout": "1"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def canConstruct(self, ransomNote: str, magazine: str) -> bool:\n    count1 = Counter(ransomNote)\n    count2 = Counter(magazine)\n    return all(count1[c] <= count2[c] for c in string.ascii_lowercase)",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public boolean canConstruct(String ransomNote, String magazine) {\n    int[] count = new int[128];\n\n    for (final char c : magazine.toCharArray())\n      ++count[c];\n\n    for (final char c : ransomNote.toCharArray())\n      if (--count[c] < 0)\n        return false;\n\n    return true;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  bool canConstruct(string ransomNote, string magazine) {\n    vector<int> count(128);\n\n    for (const char c : magazine)\n      ++count[c];\n\n    for (const char c : ransomNote)\n      if (--count[c] < 0)\n        return false;\n\n    return true;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "stickers-to-spell-word",
+    "find-words-that-can-be-formed-by-characters"
+  ],
+  "hasPythonJudge": false
+}

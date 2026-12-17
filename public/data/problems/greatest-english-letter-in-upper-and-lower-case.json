@@ -1,0 +1,46 @@
+{
+  "id": 0,
+  "slug": "greatest-english-letter-in-upper-and-lower-case",
+  "title": "Greatest English Letter in Upper and Lower Case",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Hash Table",
+    "String",
+    "Enumeration"
+  ],
+  "statementMd": "Given a string of English letters `s`, return *the **greatest **English letter which occurs as **both** a lowercase and uppercase letter in* `s`. The returned letter should be in **uppercase**. If no such letter exists, return *an empty string*.\n\nAn English letter `b` is **greater** than another letter `a` if `b` appears **after** `a` in the English alphabet.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** s = \"l**Ee**TcOd**E**\"\n**Output:** \"E\"\n**Explanation:**\nThe letter 'E' is the only letter to appear in both lower and upper case.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** s = \"a**rR**AzFif\"\n**Output:** \"R\"\n**Explanation:**\nThe letter 'R' is the greatest letter to appear in both lower and upper case.\nNote that 'A' and 'F' also appear in both lower and upper case, but 'R' is greater than 'F' or 'A'.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** s = \"AbCdEfGhIjK\"\n**Output:** \"\"\n**Explanation:**\nThere is no letter that appears in both lower and upper case.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= s.length <= 1000`\n\n- `s` consists of lowercase and uppercase English letters.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Consider iterating through the string and storing each unique character that occurs in a set."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "From Z to A, check whether both the uppercase and lowercase version occur in the set."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "count-the-number-of-special-characters-ii",
+    "count-the-number-of-special-characters-i"
+  ],
+  "hasPythonJudge": false
+}

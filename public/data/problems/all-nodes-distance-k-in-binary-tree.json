@@ -1,0 +1,64 @@
+{
+  "id": 0,
+  "slug": "all-nodes-distance-k-in-binary-tree",
+  "title": "All Nodes Distance K in Binary Tree",
+  "difficulty": "Medium",
+  "pattern": "trees",
+  "topics": [
+    "Hash Table",
+    "Tree",
+    "Depth-First Search",
+    "Breadth-First Search",
+    "Binary Tree"
+  ],
+  "statementMd": "Given the `root` of a binary tree, the value of a target node `target`, and an integer `k`, return *an array of the values of all nodes that have a distance *`k`* from the target node.*\n\nYou can return the answer in **any order**.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** root = [3,5,1,6,2,0,8,null,null,7,4], target = 5, k = 2\n**Output:** [7,4,1]\nExplanation: The nodes that are a distance 2 from the target node (with value 5) have values 7, 4, and 1.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** root = [1], target = 1, k = 3\n**Output:** []\n\n```\n\n \n\n**Constraints:**\n\n- The number of nodes in the tree is in the range `[1, 500]`.\n\n- `0 <= Node.val <= 500`\n\n- All the values `Node.val` are **unique**.\n\n- `target` is the value of one of the nodes in the tree.\n\n- `0 <= k <= 1000`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a trees to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public List<Integer> distanceK(TreeNode root, TreeNode target, int K) {\n    List<Integer> ans = new ArrayList<>();\n    Map<TreeNode, Integer> nodeToDist = new HashMap<>(); // {node: distance to target}\n\n    getDists(root, target, nodeToDist);\n    dfs(root, K, 0, nodeToDist, ans);\n\n    return ans;\n  }\n\n  private void getDists(TreeNode root, TreeNode target, Map<TreeNode, Integer> nodeToDist) {\n    if (root == null)\n      return;\n    if (root == target) {\n      nodeToDist.put(root, 0);\n      return;\n    }\n\n    getDists(root.left, target, nodeToDist);\n    if (nodeToDist.containsKey(root.left)) {\n      // The target is in the left subtree\n      nodeToDist.put(root, nodeToDist.get(root.left) + 1);\n      return;\n    }\n\n    getDists(root.right, target, nodeToDist);\n    if (nodeToDist.containsKey(root.right))\n      // The target is in the right subtree\n      nodeToDist.put(root, nodeToDist.get(root.right) + 1);\n  }\n\n  private void dfs(TreeNode root, int K, int dist, Map<TreeNode, Integer> nodeToDist,\n                   List<Integer> ans) {\n    if (root == null)\n      return;\n    if (nodeToDist.containsKey(root))\n      dist = nodeToDist.get(root);\n    if (dist == K)\n      ans.add(root.val);\n\n    dfs(root.left, K, dist + 1, nodeToDist, ans);\n    dfs(root.right, K, dist + 1, nodeToDist, ans);\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  vector<int> distanceK(TreeNode* root, TreeNode* target, int K) {\n    vector<int> ans;\n    unordered_map<TreeNode*, int> nodeToDist;  // {node: distance to target}\n\n    getDists(root, target, nodeToDist);\n    dfs(root, K, 0, nodeToDist, ans);\n    return ans;\n  }\n\n private:\n  void getDists(TreeNode* root, TreeNode* target,\n                unordered_map<TreeNode*, int>& nodeToDist) {\n    if (root == nullptr)\n      return;\n    if (root == target) {\n      nodeToDist[root] = 0;\n      return;\n    }\n\n    getDists(root->left, target, nodeToDist);\n    if (nodeToDist.count(root->left)) {\n      // The target is in the left subtree\n      nodeToDist[root] = nodeToDist[root->left] + 1;\n      return;\n    }\n\n    getDists(root->right, target, nodeToDist);\n    if (nodeToDist.count(root->right))\n      // The target is in the right subtree\n      nodeToDist[root] = nodeToDist[root->right] + 1;\n  }\n\n  void dfs(TreeNode* root, int K, int dist,\n           unordered_map<TreeNode*, int>& nodeToDist, vector<int>& ans) {\n    if (root == nullptr)\n      return;\n    if (nodeToDist.count(root))\n      dist = nodeToDist[root];\n    if (dist == K)\n      ans.push_back(root->val);\n\n    dfs(root->left, K, dist + 1, nodeToDist, ans);\n    dfs(root->right, K, dist + 1, nodeToDist, ans);\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "amount-of-time-for-binary-tree-to-be-infected"
+  ],
+  "hasPythonJudge": false
+}

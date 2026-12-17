@@ -1,0 +1,42 @@
+{
+  "id": 0,
+  "slug": "split-two-strings-to-make-palindrome",
+  "title": "Split Two Strings to Make Palindrome",
+  "difficulty": "Medium",
+  "pattern": "two-pointers",
+  "topics": [
+    "Two Pointers",
+    "String"
+  ],
+  "statementMd": "You are given two strings `a` and `b` of the same length. Choose an index and split both strings **at the same index**, splitting `a` into two strings: `aprefix` and `asuffix` where `a = aprefix + asuffix`, and splitting `b` into two strings: `bprefix` and `bsuffix` where `b = bprefix + bsuffix`. Check if `aprefix + bsuffix` or `bprefix + asuffix` forms a palindrome.\n\nWhen you split a string `s` into `sprefix` and `ssuffix`, either `ssuffix` or `sprefix` is allowed to be empty. For example, if `s = \"abc\"`, then `\"\" + \"abc\"`, `\"a\" + \"bc\"`, `\"ab\" + \"c\"` , and `\"abc\" + \"\"` are valid splits.\n\nReturn `true`* if it is possible to form** a palindrome string, otherwise return *`false`.\n\n**Notice** that `x + y` denotes the concatenation of strings `x` and `y`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** a = \"x\", b = \"y\"\n**Output:** true\n**Explaination:** If either a or b are palindromes the answer is true since you can split in the following way:\naprefix = \"\", asuffix = \"x\"\nbprefix = \"\", bsuffix = \"y\"\nThen, aprefix + bsuffix = \"\" + \"y\" = \"y\", which is a palindrome.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** a = \"xbdef\", b = \"xecab\"\n**Output:** false\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** a = \"ulacfd\", b = \"jizalu\"\n**Output:** true\n**Explaination:** Split them at index 3:\naprefix = \"ula\", asuffix = \"cfd\"\nbprefix = \"jiz\", bsuffix = \"alu\"\nThen, aprefix + bsuffix = \"ula\" + \"alu\" = \"ulaalu\", which is a palindrome.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= a.length, b.length <= 105`\n\n- `a.length == b.length`\n\n- `a` and `b` consist of lowercase English letters",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Try finding the largest prefix from a that matches a suffix in b"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Try string matching"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

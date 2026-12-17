@@ -1,0 +1,63 @@
+{
+  "id": 0,
+  "slug": "most-stones-removed-with-same-row-or-column",
+  "title": "Most Stones Removed with Same Row or Column",
+  "difficulty": "Medium",
+  "pattern": "graphs",
+  "topics": [
+    "Hash Table",
+    "Depth-First Search",
+    "Union Find",
+    "Graph"
+  ],
+  "statementMd": "On a 2D plane, we place `n` stones at some integer coordinate points. Each coordinate point may have at most one stone.\n\nA stone can be removed if it shares either **the same row or the same column** as another stone that has not been removed.\n\nGiven an array `stones` of length `n` where `stones[i] = [xi, yi]` represents the location of the `ith` stone, return *the largest possible number of stones that can be removed*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** stones = [[0,0],[0,1],[1,0],[1,2],[2,1],[2,2]]\n**Output:** 5\n**Explanation:** One way to remove 5 stones is as follows:\n1. Remove stone [2,2] because it shares the same row as [2,1].\n2. Remove stone [2,1] because it shares the same column as [0,1].\n3. Remove stone [1,2] because it shares the same row as [1,0].\n4. Remove stone [1,0] because it shares the same column as [0,0].\n5. Remove stone [0,1] because it shares the same row as [0,0].\nStone [0,0] cannot be removed since it does not share a row/column with another stone still on the plane.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** stones = [[0,0],[0,2],[1,1],[2,0],[2,2]]\n**Output:** 3\n**Explanation:** One way to make 3 moves is as follows:\n1. Remove stone [2,2] because it shares the same row as [2,0].\n2. Remove stone [2,0] because it shares the same column as [0,0].\n3. Remove stone [0,2] because it shares the same row as [0,0].\nStones [0,0] and [1,1] cannot be removed since they do not share a row/column with another stone still on the plane.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** stones = [[0,0]]\n**Output:** 0\n**Explanation:** [0,0] is the only stone on the plane, so you cannot remove it.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= stones.length <= 1000`\n\n- `0 <= xi, yi <= 104`\n\n- No two stones are at the same coordinate point.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a graphs to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int removeStones(int[][] stones) {\n    int numOfIslands = 0;\n    List<Integer>[] graph = new List[stones.length];\n    Set<Integer> seen = new HashSet<>();\n\n    for (int i = 0; i < graph.length; ++i)\n      graph[i] = new ArrayList<>();\n\n    for (int i = 0; i < stones.length; ++i)\n      for (int j = i + 1; j < stones.length; ++j)\n        if (stones[i][0] == stones[j][0] || stones[i][1] == stones[j][1]) {\n          graph[i].add(j);\n          graph[j].add(i);\n        }\n\n    for (int i = 0; i < stones.length; ++i)\n      if (seen.add(i)) {\n        dfs(graph, i, seen);\n        ++numOfIslands;\n      }\n\n    return stones.length - numOfIslands;\n  }\n\n  private void dfs(List<Integer>[] graph, int u, Set<Integer> seen) {\n    for (final int v : graph[u])\n      if (seen.add(v))\n        dfs(graph, v, seen);\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int removeStones(vector<vector<int>>& stones) {\n    int numOfIslands = 0;\n    vector<vector<int>> graph(stones.size());\n    unordered_set<int> seen;\n\n    for (int i = 0; i < stones.size(); ++i)\n      for (int j = i + 1; j < stones.size(); ++j)\n        if (stones[i][0] == stones[j][0] || stones[i][1] == stones[j][1]) {\n          graph[i].push_back(j);\n          graph[j].push_back(i);\n        }\n\n    for (int i = 0; i < stones.size(); ++i)\n      if (seen.insert(i).second) {\n        dfs(graph, i, seen);\n        ++numOfIslands;\n      }\n\n    return stones.size() - numOfIslands;\n  }\n\n private:\n  void dfs(const vector<vector<int>>& graph, int u, unordered_set<int>& seen) {\n    for (const int v : graph[u])\n      if (seen.insert(v).second)\n        dfs(graph, v, seen);\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "minimum-moves-to-get-a-peaceful-board"
+  ],
+  "hasPythonJudge": false
+}

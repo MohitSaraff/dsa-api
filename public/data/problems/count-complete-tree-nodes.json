@@ -1,0 +1,71 @@
+{
+  "id": 0,
+  "slug": "count-complete-tree-nodes",
+  "title": "Count Complete Tree Nodes",
+  "difficulty": "Easy",
+  "pattern": "binary-search",
+  "topics": [
+    "Binary Search",
+    "Bit Manipulation",
+    "Tree",
+    "Binary Tree"
+  ],
+  "statementMd": "Given the `root` of a **complete** binary tree, return the number of the nodes in the tree.\n\nAccording to **Wikipedia**, every level, except possibly the last, is completely filled in a complete binary tree, and all nodes in the last level are as far left as possible. It can have between `1` and `2h` nodes inclusive at the last level `h`.\n\nDesign an algorithm that runs in less than `O(n)` time complexity.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** root = [1,2,3,4,5,6]\n**Output:** 6\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** root = []\n**Output:** 0\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** root = [1]\n**Output:** 1\n\n```\n\n \n\n**Constraints:**\n\n- The number of nodes in the tree is in the range `[0, 5 * 104]`.\n\n- `0 <= Node.val <= 5 * 104`\n\n- The tree is guaranteed to be **complete**.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a binary search to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def countNodes(self, root: Optional[TreeNode]) -> int:\n    if not root:\n      return 0\n    return 1 + self.countNodes(root.left) + self.countNodes(root.right)",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int countNodes(TreeNode root) {\n    if (root == null)\n      return 0;\n    return 1 + countNodes(root.left) + countNodes(root.right);\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int countNodes(TreeNode* root) {\n    if (root == nullptr)\n      return 0;\n    return 1 + countNodes(root->left) + countNodes(root->right);\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "closest-binary-search-tree-value"
+  ],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,68 @@
+{
+  "id": 0,
+  "slug": "flip-game",
+  "title": "Flip Game",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "String"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def generatePossibleNextMoves(self, currentState: str) -> List[str]:\n    return [currentState[:i] + '--' + currentState[i + 2:]\n            for i, (a, b) in enumerate(zip(currentState, currentState[1:]))\n            if a == '+' and b == '+']",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public List<String> generatePossibleNextMoves(String currentState) {\n    List<String> ans = new ArrayList<>();\n\n    for (int i = 0; i + 1 < currentState.length(); ++i)\n      if (currentState.charAt(i) == '+' && currentState.charAt(i + 1) == '+') {\n        StringBuilder sb = new StringBuilder(currentState);\n        sb.setCharAt(i, '-');\n        sb.setCharAt(i + 1, '-');\n        ans.add(sb.toString());\n      }\n\n    return ans;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  vector<string> generatePossibleNextMoves(string currentState) {\n    vector<string> ans;\n\n    for (int i = 0; i + 1 < currentState.length(); ++i)\n      if (currentState[i] == '+' && currentState[i + 1] == '+')\n        ans.push_back(currentState.substr(0, i) + \"--\" +\n                      currentState.substr(i + 2));\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "flip-game-ii"
+  ],
+  "hasPythonJudge": false
+}

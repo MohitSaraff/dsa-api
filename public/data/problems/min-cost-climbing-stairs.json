@@ -1,0 +1,97 @@
+{
+  "id": 733,
+  "slug": "min-cost-climbing-stairs",
+  "title": "Min Cost Climbing Stairs",
+  "difficulty": "Easy",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Dynamic Programming"
+  ],
+  "statementMd": "You are given an integer array `cost` where `cost[i]` is the cost of `ith` step on a staircase. Once you pay the cost, you can either climb one or two steps.\n\nYou can either start from the step with index `0`, or the step with index `1`.\n\nReturn *the minimum cost to reach the top of the floor*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** cost = [10,15,20]\n**Output:** 15\n**Explanation:** You will start at index 1.\n- Pay 15 and climb two steps to reach the top.\nThe total cost is 15.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** cost = [1,100,1,1,1,100,1,1,100,1]\n**Output:** 6\n**Explanation:** You will start at index 0.\n- Pay 1 and climb two steps to reach index 2.\n- Pay 1 and climb two steps to reach index 4.\n- Pay 1 and climb two steps to reach index 6.\n- Pay 1 and climb one step to reach index 7.\n- Pay 1 and climb two steps to reach index 9.\n- Pay 1 and climb one step to reach the top.\nThe total cost is 6.\n\n```\n\n \n\n**Constraints:**\n\n- `2 <= cost.length <= 1000`\n\n- `0 <= cost[i] <= 999`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Build an array dp where dp[i] is the minimum cost to climb to the top starting from the ith staircase."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Assuming we have n staircase labeled from 0 to n - 1 and assuming the top is n, then dp[n] = 0, marking that if you are at the top, the cost is 0."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Now, looping from n - 1 to 0, the dp[i] = cost[i] + min(dp[i + 1], dp[i + 2]). The answer will be the minimum of dp[0] and dp[1]"
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n  def minCostClimbingStairs(self, cost: List[int]) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"graph\":{\"A\":[\"B\",\"C\"],\"B\":[\"D\"],\"C\":[\"D\"],\"D\":[]}}",
+      "expectedStdout": "[\"A\",\"C\",\"B\",\"D\"]"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"graph\":{\"A\":[\"B\"],\"B\":[\"C\"],\"C\":[]}}",
+      "expectedStdout": "[\"A\",\"B\",\"C\"]"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"graph\":{\"A\":[\"B\",\"C\"],\"B\":[\"D\"],\"C\":[\"B\"],\"D\":[]}}",
+      "expectedStdout": "[\"A\",\"C\",\"B\",\"D\"]"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"graph\":{\"A\":[\"B\"],\"B\":[\"A\"]}}",
+      "expectedStdout": "[]"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"graph\":{\"A\":[],\"B\":[\"A\"],\"C\":[\"B\"]}}",
+      "expectedStdout": "[\"C\",\"B\",\"A\"]"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def minCostClimbingStairs(self, cost: List[int]) -> int:\n    cost.append(0)\n\n    for i in range(2, len(cost)):\n      cost[i] += min(cost[i - 1], cost[i - 2])\n\n    return cost[-1]",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int minCostClimbingStairs(int[] cost) {\n    final int n = cost.length;\n\n    for (int i = 2; i < n; ++i)\n      cost[i] += Math.min(cost[i - 1], cost[i - 2]);\n\n    return Math.min(cost[n - 1], cost[n - 2]);\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int minCostClimbingStairs(vector<int>& cost) {\n    const int n = cost.size();\n\n    for (int i = 2; i < n; ++i)\n      cost[i] += min(cost[i - 1], cost[i - 2]);\n\n    return min(cost[n - 1], cost[n - 2]);\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "climbing-stairs",
+    "find-number-of-ways-to-reach-the-k-th-stair"
+  ],
+  "hasPythonJudge": false
+}

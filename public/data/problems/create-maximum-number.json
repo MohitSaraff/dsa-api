@@ -1,0 +1,57 @@
+{
+  "id": 0,
+  "slug": "create-maximum-number",
+  "title": "Create Maximum Number",
+  "difficulty": "Hard",
+  "pattern": "two-pointers",
+  "topics": [
+    "Array",
+    "Two Pointers",
+    "Stack",
+    "Greedy",
+    "Monotonic Stack"
+  ],
+  "statementMd": "You are given two integer arrays `nums1` and `nums2` of lengths `m` and `n` respectively. `nums1` and `nums2` represent the digits of two numbers. You are also given an integer `k`.\n\nCreate the maximum number of length `k <= m + n` from digits of the two numbers. The relative order of the digits from the same array must be preserved.\n\nReturn an array of the `k` digits representing the answer.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** nums1 = [3,4,6,5], nums2 = [9,1,2,5,8,3], k = 5\n**Output:** [9,8,6,5,3]\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** nums1 = [6,7], nums2 = [6,0,4], k = 5\n**Output:** [6,7,6,0,4]\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** nums1 = [3,9], nums2 = [8,9], k = 3\n**Output:** [9,8,9]\n\n```\n\n \n\n**Constraints:**\n\n- `m == nums1.length`\n\n- `n == nums2.length`\n\n- `1 <= m, n <= 500`\n\n- `0 <= nums1[i], nums2[i] <= 9`\n\n- `1 <= k <= m + n`\n\n- `nums1` and `nums2` do not have leading zeros.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a two pointers to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  vector<int> maxNumber(vector<int>& nums1, vector<int>& nums2, int k) {\n    vector<int> ans;\n\n    for (int k1 = 0; k1 <= k; ++k1) {\n      const int k2 = k - k1;\n      if (k1 > nums1.size() || k2 > nums2.size())\n        continue;\n      ans = max(ans, maxNumber(maxNumber(nums1, k1), maxNumber(nums2, k2)));\n    }\n\n    return ans;\n  }\n\n private:\n  vector<int> maxNumber(const vector<int>& nums, int k) {\n    if (k == 0)\n      return {};\n\n    vector<int> ans;\n    int toPop = nums.size() - k;\n\n    for (const int num : nums) {\n      while (!ans.empty() && ans.back() < num && toPop-- > 0)\n        ans.pop_back();\n      ans.push_back(num);\n    }\n\n    return {begin(ans), begin(ans) + k};\n  }\n\n private:\n  vector<int> maxNumber(const vector<int>& nums1, const vector<int>& nums2) {\n    vector<int> ans;\n\n    auto s1 = cbegin(nums1);\n    auto s2 = cbegin(nums2);\n\n    while (s1 != cend(nums1) || s2 != cend(nums2))\n      if (lexicographical_compare(s1, cend(nums1), s2, cend(nums2)))\n        ans.push_back(*s2++);\n      else\n        ans.push_back(*s1++);\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "remove-k-digits",
+    "maximum-swap"
+  ],
+  "hasPythonJudge": false
+}

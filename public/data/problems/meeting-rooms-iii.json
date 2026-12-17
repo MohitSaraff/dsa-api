@@ -1,0 +1,51 @@
+{
+  "id": 0,
+  "slug": "meeting-rooms-iii",
+  "title": "Meeting Rooms III",
+  "difficulty": "Hard",
+  "pattern": "heap-priority-queue",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "Sorting",
+    "Heap (Priority Queue)",
+    "Simulation"
+  ],
+  "statementMd": "You are given an integer `n`. There are `n` rooms numbered from `0` to `n - 1`.\n\nYou are given a 2D integer array `meetings` where `meetings[i] = [starti, endi]` means that a meeting will be held during the **half-closed** time interval `[starti, endi)`. All the values of `starti` are **unique**.\n\nMeetings are allocated to rooms in the following manner:\n\n- Each meeting will take place in the unused room with the **lowest** number.\n\n- If there are no available rooms, the meeting will be delayed until a room becomes free. The delayed meeting should have the **same** duration as the original meeting.\n\n- When a room becomes unused, meetings that have an earlier original **start** time should be given the room.\n\nReturn* the **number** of the room that held the most meetings. *If there are multiple rooms, return* the room with the **lowest** number.*\n\nA **half-closed interval** `[a, b)` is the interval between `a` and `b` **including** `a` and **not including** `b`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** n = 2, meetings = [[0,10],[1,5],[2,7],[3,4]]\n**Output:** 0\n**Explanation:**\n- At time 0, both rooms are not being used. The first meeting starts in room 0.\n- At time 1, only room 1 is not being used. The second meeting starts in room 1.\n- At time 2, both rooms are being used. The third meeting is delayed.\n- At time 3, both rooms are being used. The fourth meeting is delayed.\n- At time 5, the meeting in room 1 finishes. The third meeting starts in room 1 for the time period [5,10).\n- At time 10, the meetings in both rooms finish. The fourth meeting starts in room 0 for the time period [10,11).\nBoth rooms 0 and 1 held 2 meetings, so we return 0.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** n = 3, meetings = [[1,20],[2,10],[3,5],[4,9],[6,8]]\n**Output:** 1\n**Explanation:**\n- At time 1, all three rooms are not being used. The first meeting starts in room 0.\n- At time 2, rooms 1 and 2 are not being used. The second meeting starts in room 1.\n- At time 3, only room 2 is not being used. The third meeting starts in room 2.\n- At time 4, all three rooms are being used. The fourth meeting is delayed.\n- At time 5, the meeting in room 2 finishes. The fourth meeting starts in room 2 for the time period [5,10).\n- At time 6, all three rooms are being used. The fifth meeting is delayed.\n- At time 10, the meetings in rooms 1 and 2 finish. The fifth meeting starts in room 1 for the time period [10,12).\nRoom 0 held 1 meeting while rooms 1 and 2 each held 2 meetings, so we return 1.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= n <= 100`\n\n- `1 <= meetings.length <= 105`\n\n- `meetings[i].length == 2`\n\n- `0 <= starti < endi <= 5 * 105`\n\n- All the values of `starti` are **unique**.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Sort meetings based on start times."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Use two min heaps, the first one keeps track of the numbers of all the rooms that are free. The second heap keeps track of the end times of all the meetings that are happening and the room that they are in."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Keep track of the number of times each room is used in an array."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "meeting-rooms",
+    "meeting-rooms-ii",
+    "maximum-number-of-events-that-can-be-attended",
+    "find-servers-that-handled-most-number-of-requests",
+    "maximum-number-of-events-that-can-be-attended-ii"
+  ],
+  "hasPythonJudge": false
+}

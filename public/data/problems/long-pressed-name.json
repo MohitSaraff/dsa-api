@@ -1,0 +1,69 @@
+{
+  "id": 0,
+  "slug": "long-pressed-name",
+  "title": "Long Pressed Name",
+  "difficulty": "Easy",
+  "pattern": "two-pointers",
+  "topics": [
+    "Two Pointers",
+    "String"
+  ],
+  "statementMd": "Your friend is typing his `name` into a keyboard. Sometimes, when typing a character `c`, the key might get *long pressed*, and the character will be typed 1 or more times.\n\nYou examine the `typed` characters of the keyboard. Return `True` if it is possible that it was your friends name, with some characters (possibly none) being long pressed.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** name = \"alex\", typed = \"aaleex\"\n**Output:** true\n**Explanation: **'a' and 'e' in 'alex' were long pressed.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** name = \"saeed\", typed = \"ssaaedd\"\n**Output:** false\n**Explanation: **'e' must have been pressed twice, but it was not in the typed output.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= name.length, typed.length <= 1000`\n\n- `name` and `typed` consist of only lowercase English letters.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a two pointers to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def isLongPressedName(self, name: str, typed: str) -> bool:\n    i = 0\n\n    for j, t in enumerate(typed):\n      if i < len(name) and name[i] == t:\n        i += 1\n      elif j == 0 or t != typed[j - 1]:\n        return False\n\n    return i == len(name)",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public boolean isLongPressedName(String name, String typed) {\n    int i = 0;\n\n    for (int j = 0; j < typed.length(); ++j)\n      if (i < name.length() && name.charAt(i) == typed.charAt(j))\n        ++i;\n      else if (j == 0 || typed.charAt(j) != typed.charAt(j - 1))\n        return false;\n\n    return i == name.length();\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  bool isLongPressedName(string name, string typed) {\n    int i = 0;\n\n    for (int j = 0; j < typed.length(); ++j)\n      if (i < name.length() && name[i] == typed[j])\n        ++i;\n      else if (j == 0 || typed[j] != typed[j - 1])\n        return false;\n\n    return i == name.length();\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "maximum-matching-of-players-with-trainers"
+  ],
+  "hasPythonJudge": false
+}

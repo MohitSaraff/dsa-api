@@ -1,0 +1,66 @@
+{
+  "id": 0,
+  "slug": "number-of-segments-in-a-string",
+  "title": "Number of Segments in a String",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "String"
+  ],
+  "statementMd": "Given a string `s`, return *the number of segments in the string*.\n\nA **segment** is defined to be a contiguous sequence of **non-space characters**.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** s = \"Hello, my name is John\"\n**Output:** 5\n**Explanation:** The five segments are [\"Hello,\", \"my\", \"name\", \"is\", \"John\"]\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** s = \"Hello\"\n**Output:** 1\n\n```\n\n \n\n**Constraints:**\n\n- `0 <= s.length <= 300`\n\n- `s` consists of lowercase and uppercase English letters, digits, or one of the following characters `\"!@#$%^&*()_+-=',.:\"`.\n\n- The only space character in `s` is `' '`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def countSegments(self, s: str) -> int:\n    return len(s.split())",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int countSegments(String s) {\n    int ans = 0;\n\n    for (int i = 0; i < s.length(); ++i)\n      if (s.charAt(i) != ' ' && (i == 0 || s.charAt(i - 1) == ' '))\n        ++ans;\n\n    return ans;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int countSegments(string s) {\n    int ans = 0;\n\n    for (int i = 0; i < s.length(); ++i)\n      if (s[i] != ' ' && (i == 0 || s[i - 1] == ' '))\n        ++ans;\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

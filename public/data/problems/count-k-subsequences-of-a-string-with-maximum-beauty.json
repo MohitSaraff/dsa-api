@@ -1,0 +1,47 @@
+{
+  "id": 0,
+  "slug": "count-k-subsequences-of-a-string-with-maximum-beauty",
+  "title": "Count K-Subsequences of a String With Maximum Beauty",
+  "difficulty": "Hard",
+  "pattern": "greedy",
+  "topics": [
+    "Hash Table",
+    "Math",
+    "String",
+    "Greedy",
+    "Combinatorics"
+  ],
+  "statementMd": "You are given a string `s` and an integer `k`.\n\nA **k-subsequence** is a **subsequence** of `s`, having length `k`, and all its characters are **unique**, **i.e**., every character occurs once.\n\nLet `f(c)` denote the number of times the character `c` occurs in `s`.\n\nThe **beauty** of a **k-subsequence** is the **sum** of `f(c)` for every character `c` in the k-subsequence.\n\nFor example, consider `s = \"abbbdd\"` and `k = 2`:\n\n- `f('a') = 1`, `f('b') = 3`, `f('d') = 2`\n\n- Some k-subsequences of `s` are:\n\n- `\"**ab**bbdd\"` -> `\"ab\"` having a beauty of `f('a') + f('b') = 4`\n\n- `\"**a**bbb**d**d\"` -> `\"ad\"` having a beauty of `f('a') + f('d') = 3`\n\n- `\"a**b**bb**d**d\"` -> `\"bd\"` having a beauty of `f('b') + f('d') = 5`\n\nReturn *an integer denoting the number of k-subsequences **whose **beauty** is the **maximum** among all **k-subsequences***. Since the answer may be too large, return it modulo `109 + 7`.\n\nA subsequence of a string is a new string formed from the original string by deleting some (possibly none) of the characters without disturbing the relative positions of the remaining characters.\n\n**Notes**\n\n- `f(c)` is the number of times a character `c` occurs in `s`, not a k-subsequence.\n\n- Two k-subsequences are considered different if one is formed by an index that is not present in the other. So, two k-subsequences may form the same string.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** s = \"bcca\", k = 2\n**Output:** 4\n**Explanation:** From s we have f('a') = 1, f('b') = 1, and f('c') = 2.\nThe k-subsequences of s are:\n**bc**ca having a beauty of f('b') + f('c') = 3\n**b**c**c**a having a beauty of f('b') + f('c') = 3\n**b**cc**a** having a beauty of f('b') + f('a') = 2\nb**c**c**a**** **having a beauty of f('c') + f('a') = 3\nbc**ca** having a beauty of f('c') + f('a') = 3\nThere are 4 k-subsequences that have the maximum beauty, 3.\nHence, the answer is 4.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** s = \"abbcd\", k = 4\n**Output:** 2\n**Explanation:** From s we have f('a') = 1, f('b') = 2, f('c') = 1, and f('d') = 1.\nThe k-subsequences of s are:\n**ab**b**cd** having a beauty of f('a') + f('b') + f('c') + f('d') = 5\n**a**b**bcd** having a beauty of f('a') + f('b') + f('c') + f('d') = 5\nThere are 2 k-subsequences that have the maximum beauty, 5.\nHence, the answer is 2.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= s.length <= 2 * 105`\n\n- `1 <= k <= s.length`\n\n- `s` consists only of lowercase English letters.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Since every character appears once in a k-subsequence, we can solve the following problem first: Find the total number of ways to select `k` characters such that the sum of their frequencies is maximum."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "An obvious case to eliminate is if `k` is greater than the number of distinct characters in `s`, then the answer is `0`."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "We are now interested in the top frequencies among the characters. Using a map data structure, let `cnt[x]` denote the number of characters that have a frequency of `x`."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "distinct-subsequences-ii"
+  ],
+  "hasPythonJudge": false
+}

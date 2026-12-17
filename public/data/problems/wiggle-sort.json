@@ -1,0 +1,72 @@
+{
+  "id": 0,
+  "slug": "wiggle-sort",
+  "title": "Wiggle Sort",
+  "difficulty": "Medium",
+  "pattern": "greedy",
+  "topics": [
+    "Array",
+    "Greedy",
+    "Sorting"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a greedy to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def wiggleSort(self, nums: List[int]) -> None:\n    # 1. if i is even, then nums[i] <= nums[i - 1]\n    # 2. if i is odd, then nums[i] >= nums[i - 1]\n    for i in range(1, len(nums)):\n      if not (i & 1) and nums[i] > nums[i - 1] or \\\n              (i & 1) and nums[i] < nums[i - 1]:\n        nums[i], nums[i - 1] = nums[i - 1], nums[i]",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public void wiggleSort(int[] nums) {\n    // 1. if i is even, then nums[i] <= nums[i - 1]\n    // 2. if i is odd, then nums[i] >= nums[i - 1]\n    for (int i = 1; i < nums.length; ++i)\n      if ((i % 2 == 0 && nums[i] > nums[i - 1]) || (i % 2 == 1 && nums[i] < nums[i - 1]))\n        swap(nums, i, i - 1);\n  }\n\n  private void swap(int[] nums, int i, int j) {\n    final int temp = nums[i];\n    nums[i] = nums[j];\n    nums[j] = temp;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  void wiggleSort(vector<int>& nums) {\n    // 1. if i is even, then nums[i] <= nums[i - 1]\n    // 2. if i is odd, then nums[i] >= nums[i - 1]\n    for (int i = 1; i < nums.size(); ++i)\n      if ((!(i & 1) && nums[i] > nums[i - 1]) ||\n          ((i & 1) && nums[i] < nums[i - 1]))\n        swap(nums[i], nums[i - 1]);\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "sort-colors",
+    "wiggle-sort-ii",
+    "array-with-elements-not-equal-to-average-of-neighbors"
+  ],
+  "hasPythonJudge": false
+}

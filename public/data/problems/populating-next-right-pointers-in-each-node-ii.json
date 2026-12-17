@@ -1,0 +1,72 @@
+{
+  "id": 0,
+  "slug": "populating-next-right-pointers-in-each-node-ii",
+  "title": "Populating Next Right Pointers in Each Node II",
+  "difficulty": "Medium",
+  "pattern": "linked-list",
+  "topics": [
+    "Linked List",
+    "Tree",
+    "Depth-First Search",
+    "Breadth-First Search",
+    "Binary Tree"
+  ],
+  "statementMd": "Given a binary tree\n\n```\n\nstruct Node {\n  int val;\n  Node *left;\n  Node *right;\n  Node *next;\n}\n\n```\n\nPopulate each next pointer to point to its next right node. If there is no next right node, the next pointer should be set to `NULL`.\n\nInitially, all next pointers are set to `NULL`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** root = [1,2,3,4,5,null,7]\n**Output:** [1,#,2,3,#,4,5,7,#]\n**Explanation: **Given the above binary tree (Figure A), your function should populate each next pointer to point to its next right node, just like in Figure B. The serialized output is in level order as connected by the next pointers, with '#' signifying the end of each level.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** root = []\n**Output:** []\n\n```\n\n \n\n**Constraints:**\n\n- The number of nodes in the tree is in the range `[0, 6000]`.\n\n- `-100 <= Node.val <= 100`\n\n \n\n**Follow-up:**\n\n- You may only use constant extra space.\n\n- The recursive approach is fine. You may assume implicit stack space does not count as extra space for this problem.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a linked list to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def connect(self, root: 'Node') -> 'Node':\n    node = root  # The node just above current needling\n\n    while node:\n      dummy = Node(0)  # Dummy node before needling\n      # Needle children of node\n      needle = dummy\n      while node:\n        if node.left:  # Needle left child\n          needle.next = node.left\n          needle = needle.next\n        if node.right:  # Needle right child\n          needle.next = node.right\n          needle = needle.next\n        node = node.next\n      node = dummy.next  # Move node to the next level\n\n    return root",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public Node connect(Node root) {\n    Node node = root; // The node just above current needling\n\n    while (node != null) {\n      Node dummy = new Node(); // Dummy node before needling\n      // Needle children of node\n      for (Node needle = dummy; node != null; node = node.next) {\n        if (node.left != null) { // Needle left child\n          needle.next = node.left;\n          needle = needle.next;\n        }\n        if (node.right != null) { // Needle right child\n          needle.next = node.right;\n          needle = needle.next;\n        }\n      }\n      node = dummy.next; // Move node to the next level\n    }\n\n    return root;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  Node* connect(Node* root) {\n    Node* node = root;  // The node just above current needling\n\n    while (node) {\n      Node dummy(0);  // Dummy node before needling\n      // Needle children of node\n      for (Node* needle = &dummy; node; node = node->next) {\n        if (node->left) {  // Needle left child\n          needle->next = node->left;\n          needle = needle->next;\n        }\n        if (node->right) {  // Needle right child\n          needle->next = node->right;\n          needle = needle->next;\n        }\n      }\n      node = dummy.next;  // Move node to the next level\n    }\n\n    return root;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "populating-next-right-pointers-in-each-node"
+  ],
+  "hasPythonJudge": false
+}

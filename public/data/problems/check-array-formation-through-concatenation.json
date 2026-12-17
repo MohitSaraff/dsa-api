@@ -1,0 +1,42 @@
+{
+  "id": 0,
+  "slug": "check-array-formation-through-concatenation",
+  "title": "Check Array Formation Through Concatenation",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Hash Table"
+  ],
+  "statementMd": "You are given an array of **distinct** integers `arr` and an array of integer arrays `pieces`, where the integers in `pieces` are **distinct**. Your goal is to form `arr` by concatenating the arrays in `pieces` **in any order**. However, you are **not** allowed to reorder the integers in each array `pieces[i]`.\n\nReturn `true` *if it is possible **to form the array *`arr`* from *`pieces`. Otherwise, return `false`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** arr = [15,88], pieces = [[88],[15]]\n**Output:** true\n**Explanation:** Concatenate [15] then [88]\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** arr = [49,18,16], pieces = [[16,18,49]]\n**Output:** false\n**Explanation:** Even though the numbers match, we cannot reorder pieces[0].\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** arr = [91,4,64,78], pieces = [[78],[4,64],[91]]\n**Output:** true\n**Explanation:** Concatenate [91] then [4,64] then [78]\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= pieces.length <= arr.length <= 100`\n\n- `sum(pieces[i].length) == arr.length`\n\n- `1 <= pieces[i].length <= arr.length`\n\n- `1 <= arr[i], pieces[i][j] <= 100`\n\n- The integers in `arr` are **distinct**.\n\n- The integers in `pieces` are **distinct** (i.e., If we flatten pieces in a 1D array, all the integers in this array are distinct).",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Note that the distinct part means that every position in the array belongs to only one piece"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Note that you can get the piece every position belongs to naively"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

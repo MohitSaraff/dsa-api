@@ -1,0 +1,194 @@
+{
+  "id": 289,
+  "slug": "largest-prime-factor",
+  "title": "Largest Prime Factor",
+  "difficulty": "Medium",
+  "pattern": "math-geometry",
+  "topics": [
+    "dataset",
+    "math"
+  ],
+  "statementMd": "Given a positive integer n, find the largest prime factor of n. If n is prime, return n.",
+  "constraintsMd": "- 1 ≤ n ≤ 10^12",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a math geometry to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, n: int) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"n\":2}",
+      "expectedStdout": "2"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"n\":1000000000000}",
+      "expectedStdout": "5"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"n\":17}",
+      "expectedStdout": "17"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"n\":4}",
+      "expectedStdout": "2"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"n\":1009}",
+      "expectedStdout": "1009"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"n\":999999999997}",
+      "expectedStdout": "181587071"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"n\":1000003}",
+      "expectedStdout": "1000003"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"n\":2147483647}",
+      "expectedStdout": "2147483647"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"n\":25}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"n\":100000}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"n\":7}",
+      "expectedStdout": "7"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"n\":1000000007}",
+      "expectedStdout": "1000000007"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"n\":999999}",
+      "expectedStdout": "37"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"n\":100000000009}",
+      "expectedStdout": "10477"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"n\":13}",
+      "expectedStdout": "13"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"n\":999999999999}",
+      "expectedStdout": "9901"
+    },
+    {
+      "order": 16,
+      "stdin": "{\"n\":998999}",
+      "expectedStdout": "5581"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"n\":3000000001}",
+      "expectedStdout": "395309"
+    },
+    {
+      "order": 18,
+      "stdin": "{\"n\":37}",
+      "expectedStdout": "37"
+    },
+    {
+      "order": 19,
+      "stdin": "{\"n\":999}",
+      "expectedStdout": "37"
+    },
+    {
+      "order": 20,
+      "stdin": "{\"n\":100000000003}",
+      "expectedStdout": "100000000003"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"n\":23}",
+      "expectedStdout": "23"
+    },
+    {
+      "order": 22,
+      "stdin": "{\"n\":9999999}",
+      "expectedStdout": "4649"
+    },
+    {
+      "order": 23,
+      "stdin": "{\"n\":30000000007}",
+      "expectedStdout": "810810811"
+    },
+    {
+      "order": 24,
+      "stdin": "{\"n\":1234567890123}",
+      "expectedStdout": "116216501"
+    },
+    {
+      "order": 25,
+      "stdin": "{\"n\":987654321}",
+      "expectedStdout": "379721"
+    },
+    {
+      "order": 26,
+      "stdin": "{\"n\":1000000000007}",
+      "expectedStdout": "28969553"
+    },
+    {
+      "order": 27,
+      "stdin": "{\"n\":999999999991}",
+      "expectedStdout": "1000003"
+    },
+    {
+      "order": 28,
+      "stdin": "{\"n\":876543210987654300}",
+      "expectedStdout": "27489046037183"
+    },
+    {
+      "order": 29,
+      "stdin": "{\"n\":54321}",
+      "expectedStdout": "953"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

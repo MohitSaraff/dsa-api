@@ -1,0 +1,74 @@
+{
+  "id": 0,
+  "slug": "word-abbreviation",
+  "title": "Word Abbreviation",
+  "difficulty": "Hard",
+  "pattern": "tries",
+  "topics": [
+    "Array",
+    "String",
+    "Greedy",
+    "Trie",
+    "Sorting"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a tries to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def wordsAbbreviation(self, words: List[str]) -> List[str]:\n    n = len(words)\n\n    def getAbbrev(s: str, prefixIndex: int) -> str:\n      n = len(s)\n      num = n - (prefixIndex + 1) - 1\n      numLength = 1 if num < 10 else (2 if num < 100 else 3)\n      abbrevLength = (prefixIndex + 1) + numLength + 1\n      if abbrevLength >= n:\n        return s\n      return s[:prefixIndex + 1] + str(num) + s[-1]\n\n    ans = [getAbbrev(word, 0) for word in words]\n    # prefix[i] := ans[i] takes words[i][0..prefix[i]]\n    prefix = [0] * n\n\n    for i in range(n):\n      while True:\n        dupeIndices = []\n        for j in range(i + 1, n):\n          if ans[i] == ans[j]:\n            dupeIndices.append(j)\n        if not dupeIndices:\n          break\n        dupeIndices.append(i)\n        for index in dupeIndices:\n          prefix[index] += 1\n          ans[index] = getAbbrev(words[index], prefix[index])\n\n    return ans",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public List<String> wordsAbbreviation(List<String> words) {\n    final int n = words.size();\n    List<String> ans = new ArrayList<>();\n    // prefix[i] := ans[i] takes words[i][0..prefix[i]]\n    int[] prefix = new int[n];\n\n    for (int i = 0; i < n; ++i)\n      ans.add(getAbbrev(words.get(i), 0));\n\n    for (int i = 0; i < n; ++i)\n      while (true) {\n        List<Integer> dupeIndices = new ArrayList<>();\n        for (int j = i + 1; j < n; ++j)\n          if (ans.get(i).equals(ans.get(j)))\n            dupeIndices.add(j);\n        if (dupeIndices.isEmpty())\n          break;\n        dupeIndices.add(i);\n        for (final int dupeIndex : dupeIndices)\n          ans.set(dupeIndex, getAbbrev(words.get(dupeIndex), ++prefix[dupeIndex]));\n      }\n\n    return ans;\n  }\n\n  private String getAbbrev(final String s, int prefixIndex) {\n    final int n = s.length();\n    final int num = n - (prefixIndex + 1) - 1;\n    final int numLength = num < 10 ? 1 : num < 100 ? 2 : 3;\n    final int abbrevLength = (prefixIndex + 1) + numLength + 1;\n    if (abbrevLength >= n)\n      return s;\n    return s.substring(0, prefixIndex + 1) + num + s.charAt(n - 1);\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  vector<string> wordsAbbreviation(vector<string>& words) {\n    const int n = words.size();\n    vector<string> ans;\n    // prefix[i] := ans[i] takes words[i][0..prefix[i]]\n    vector<int> prefix(n);\n\n    for (const string& word : words)\n      ans.push_back(getAbbrev(word, 0));\n\n    for (int i = 0; i < n; ++i) {\n      while (true) {\n        vector<int> dupeIndices;\n        for (int j = i + 1; j < n; ++j)\n          if (ans[i] == ans[j])\n            dupeIndices.push_back(j);\n        if (dupeIndices.empty())\n          break;\n        dupeIndices.push_back(i);\n        for (const int index : dupeIndices)\n          ans[index] = getAbbrev(words[index], ++prefix[index]);\n      }\n    }\n\n    return ans;\n  }\n\n private:\n  string getAbbrev(const string& s, int prefixIndex) {\n    const int n = s.length();\n    const int num = n - (prefixIndex + 1) - 1;\n    const int numLength = num < 10 ? 1 : num < 100 ? 2 : 3;\n    const int abbrevLength = (prefixIndex + 1) + numLength + 1;\n    if (abbrevLength >= n)\n      return s;\n    return s.substr(0, prefixIndex + 1) + to_string(num) + s.back();\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "valid-word-abbreviation",
+    "minimum-unique-word-abbreviation",
+    "check-if-a-string-is-an-acronym-of-words"
+  ],
+  "hasPythonJudge": false
+}

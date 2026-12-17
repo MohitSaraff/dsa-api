@@ -1,0 +1,96 @@
+{
+  "id": 674,
+  "slug": "integer-replacement",
+  "title": "Integer Replacement",
+  "difficulty": "Medium",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Dynamic Programming",
+    "Greedy",
+    "Bit Manipulation",
+    "Memoization"
+  ],
+  "statementMd": "Given a positive integer `n`, you can apply one of the following operations:\n\n- If `n` is even, replace `n` with `n / 2`.\n\n- If `n` is odd, replace `n` with either `n + 1` or `n - 1`.\n\nReturn *the minimum number of operations needed for* `n` *to become* `1`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** n = 8\n**Output:** 3\n**Explanation:** 8 -> 4 -> 2 -> 1\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** n = 7\n**Output:** 4\n**Explanation: **7 -> 8 -> 4 -> 2 -> 1\nor 7 -> 6 -> 3 -> 2 -> 1\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** n = 4\n**Output:** 2\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= n <= 231 - 1`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a dynamic programming to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n  def integerReplacement(self, n: int) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"numbers\":[2,3,4],\"target\":16}",
+      "expectedStdout": "[4,2,2]"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"numbers\":[5,6,7],\"target\":100}",
+      "expectedStdout": "[2,2,2]"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"numbers\":[1,1,1],\"target\":1}",
+      "expectedStdout": "[1,1,1]"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"numbers\":[10,20,30],\"target\":1000}",
+      "expectedStdout": "[3,3,3]"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"numbers\":[2,4,8],\"target\":256}",
+      "expectedStdout": "[8,4,3]"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def integerReplacement(self, n: int) -> int:\n    ans = 0\n\n    while n > 1:\n      if (n & 1) == 0:\n        n >>= 1\n      elif n == 3 or ((n >> 1) & 1) == 0:\n        n -= 1\n      else:\n        n += 1\n      ans += 1\n\n    return ans",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int integerReplacement(long n) {\n    int ans = 0;\n\n    for (; n > 1; ++ans)\n      if ((n & 1) == 0) // Ends w/ 0\n        n >>= 1;\n      else if (n == 3 || ((n >> 1) & 1) == 0) // N = 3 or ends w/ 01\n        --n;\n      else // Ends w/ 11\n        ++n;\n\n    return ans;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int integerReplacement(long n) {\n    int ans = 0;\n\n    for (; n > 1; ++ans)\n      if ((n & 1) == 0)  // Ends w/ 0\n        n >>= 1;\n      else if (n == 3 || ((n >> 1) & 1) == 0)  // N = 3 or ends w/ 01\n        --n;\n      else  // Ends w/ 11\n        ++n;\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

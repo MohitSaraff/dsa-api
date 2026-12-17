@@ -1,0 +1,44 @@
+{
+  "id": 0,
+  "slug": "find-the-sum-of-encrypted-integers",
+  "title": "Find the Sum of Encrypted Integers",
+  "difficulty": "Easy",
+  "pattern": "math-geometry",
+  "topics": [
+    "Array",
+    "Math"
+  ],
+  "statementMd": "You are given an integer array `nums` containing **positive** integers. We define a function `encrypt` such that `encrypt(x)` replaces **every** digit in `x` with the **largest** digit in `x`. For example, `encrypt(523) = 555` and `encrypt(213) = 333`.\n\nReturn *the **sum **of encrypted elements*.\n\n \n\n**Example 1:**\n\n**Input: **nums = [1,2,3]\n\n**Output: **6\n\n**Explanation:** The encrypted elements are `[1,2,3]`. The sum of encrypted elements is `1 + 2 + 3 == 6`.\n\n**Example 2:**\n\n**Input: **nums = [10,21,31]\n\n**Output: **66\n\n**Explanation:** The encrypted elements are `[11,22,33]`. The sum of encrypted elements is `11 + 22 + 33 == 66`.\n\n \n\n**Constraints:**\n\n- `1 <= nums.length <= 50`\n\n- `1 <= nums[i] <= 1000`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Encrypted numbers are of the form `11…1 * maxDigit`."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a math geometry to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "encrypt-and-decrypt-strings"
+  ],
+  "hasPythonJudge": false
+}

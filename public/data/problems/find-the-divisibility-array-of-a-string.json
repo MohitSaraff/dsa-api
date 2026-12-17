@@ -1,0 +1,46 @@
+{
+  "id": 0,
+  "slug": "find-the-divisibility-array-of-a-string",
+  "title": "Find the Divisibility Array of a String",
+  "difficulty": "Medium",
+  "pattern": "math-geometry",
+  "topics": [
+    "Array",
+    "Math",
+    "String"
+  ],
+  "statementMd": "You are given a **0-indexed** string `word` of length `n` consisting of digits, and a positive integer `m`.\n\nThe **divisibility array** `div` of `word` is an integer array of length `n` such that:\n\n- `div[i] = 1` if the **numeric value** of `word[0,...,i]` is divisible by `m`, or\n\n- `div[i] = 0` otherwise.\n\nReturn* the divisibility array of** *`word`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** word = \"998244353\", m = 3\n**Output:** [1,1,0,0,0,1,1,0,0]\n**Explanation:** There are only 4 prefixes that are divisible by 3: \"9\", \"99\", \"998244\", and \"9982443\".\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** word = \"1010\", m = 10\n**Output:** [0,1,0,1]\n**Explanation:** There are only 2 prefixes that are divisible by 10: \"10\", and \"1010\".\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= n <= 105`\n\n- `word.length == n`\n\n- `word` consists of digits from `0` to `9`\n\n- `1 <= m <= 109`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "We can check if the numeric value of the prefix of the given string is divisible by m by computing the remainder of the numeric value of the prefix when divided by m."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "The remainder of the numeric value of a prefix ending at index i can be computed from the remainder of the prefix ending at index i-1."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "subarray-sums-divisible-by-k",
+    "make-sum-divisible-by-p"
+  ],
+  "hasPythonJudge": false
+}

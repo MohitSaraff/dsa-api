@@ -1,0 +1,51 @@
+{
+  "id": 0,
+  "slug": "maximum-sum-of-distinct-subarrays-with-length-k",
+  "title": "Maximum Sum of Distinct Subarrays With Length K",
+  "difficulty": "Medium",
+  "pattern": "sliding-window",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "Sliding Window"
+  ],
+  "statementMd": "You are given an integer array `nums` and an integer `k`. Find the maximum subarray sum of all the subarrays of `nums` that meet the following conditions:\n\n- The length of the subarray is `k`, and\n\n- All the elements of the subarray are **distinct**.\n\nReturn *the maximum subarray sum of all the subarrays that meet the conditions**.* If no subarray meets the conditions, return `0`.\n\n*A **subarray** is a contiguous non-empty sequence of elements within an array.*\n\n \n\n**Example 1:**\n\n```\n\n**Input:** nums = [1,5,4,2,9,9,9], k = 3\n**Output:** 15\n**Explanation:** The subarrays of nums with length 3 are:\n- [1,5,4] which meets the requirements and has a sum of 10.\n- [5,4,2] which meets the requirements and has a sum of 11.\n- [4,2,9] which meets the requirements and has a sum of 15.\n- [2,9,9] which does not meet the requirements because the element 9 is repeated.\n- [9,9,9] which does not meet the requirements because the element 9 is repeated.\nWe return 15 because it is the maximum subarray sum of all the subarrays that meet the conditions\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** nums = [4,4,4], k = 3\n**Output:** 0\n**Explanation:** The subarrays of nums with length 3 are:\n- [4,4,4] which does not meet the requirements because the element 4 is repeated.\nWe return 0 because no subarrays meet the conditions.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= k <= nums.length <= 105`\n\n- `1 <= nums[i] <= 105`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Which elements change when moving from the subarray of size k that ends at index i to the subarray of size k that ends at index i + 1?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Only two elements change, the element at i + 1 is added into the subarray, and the element at i - k + 1 gets removed from the subarray."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Iterate through each subarray of size k and keep track of the sum of the subarray and the frequency of each element."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "max-consecutive-ones-iii",
+    "longest-nice-subarray",
+    "optimal-partition-of-string",
+    "count-the-number-of-good-subarrays",
+    "maximum-good-subarray-sum",
+    "find-the-power-of-k-size-subarrays-i",
+    "find-the-power-of-k-size-subarrays-ii"
+  ],
+  "hasPythonJudge": false
+}

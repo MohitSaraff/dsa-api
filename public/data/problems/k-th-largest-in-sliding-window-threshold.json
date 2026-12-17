@@ -1,0 +1,69 @@
+{
+  "id": 296,
+  "slug": "k-th-largest-in-sliding-window-threshold",
+  "title": "K-th Largest in Sliding Window Threshold",
+  "difficulty": "Medium",
+  "pattern": "sliding-window",
+  "topics": [
+    "dataset",
+    "sliding window"
+  ],
+  "statementMd": "Given a stream of integers `nums` and a window size `k`, and a threshold `threshold`.  Imagine a sliding window of size `k` moving from the beginning to the end of the stream. For each step as the window slides, determine the k-th largest element within the current window. Your task is to return 1 if at any point during this sliding window process, the k-th largest element is greater than or equal to the given `threshold`. Otherwise, if the k-th largest element is always less than the `threshold` for all windows, return 0.  If the window size `k` is larger than the number of elements seen so far, consider the window to be all elements seen so far, and find the k-th largest among them (if possible, otherwise consider the smallest element as the k-th largest if fewer than k elements are available).",
+  "constraintsMd": "- -10^9 ≤ threshold ≤ 10^9\n- -10^9 ≤ nums[i] ≤ 10^9\n- 1 ≤ k ≤ nums.length\n- 1 ≤ nums.length ≤ 10^5",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a sliding window to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, k: int, nums: list, threshold: int) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"k\":5,\"nums\":[10,9,8,7,6,5,4],\"threshold\":8}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"k\":3,\"nums\":[3,2,1,5,6,4],\"threshold\":3}",
+      "expectedStdout": "1"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"k\":3,\"nums\":[1,2,3,4,5,6],\"threshold\":4}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"k\":3,\"nums\":[1,2],\"threshold\":3}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"k\":4,\"nums\":[7,6,5,4,3,2,1],\"threshold\":5}",
+      "expectedStdout": "1"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

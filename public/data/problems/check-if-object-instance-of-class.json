@@ -1,0 +1,39 @@
+{
+  "id": 0,
+  "slug": "check-if-object-instance-of-class",
+  "title": "Check if Object Instance of Class",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [],
+  "statementMd": "Write a function that checks if a given value is an instance of a given class or superclass. For this problem, an object is considered an instance of a given class if that object has access to that class's methods.\n\nThere are no constraints on the data types that can be passed to the function. For example, the value or the class could be `undefined`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** func = () => checkIfInstanceOf(new Date(), Date)\n**Output:** true\n**Explanation: **The object returned by the Date constructor is, by definition, an instance of Date.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** func = () => { class Animal {}; class Dog extends Animal {}; return checkIfInstanceOf(new Dog(), Animal); }\n**Output:** true\n**Explanation:**\nclass Animal {};\nclass Dog extends Animal {};\ncheckIfInstanceOf(new Dog(), Animal); // true\n\nDog is a subclass of Animal. Therefore, a Dog object is an instance of both Dog and Animal.\n```\n\n**Example 3:**\n\n```\n\n**Input:** func = () => checkIfInstanceOf(Date, Date)\n**Output:** false\n**Explanation: **A date constructor cannot logically be an instance of itself.\n\n```\n\n**Example 4:**\n\n```\n\n**Input:** func = () => checkIfInstanceOf(5, Number)\n**Output:** true\n**Explanation: **5 is a Number. Note that the \"instanceof\" keyword would return false. However, it is still considered an instance of Number because it accesses the Number methods. For example \"toFixed()\".\n\n```",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "In Javascript, inheritance is achieved with the prototype chain."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "You can get the prototype of an object with the Object.getPrototypeOf(obj) function. Alternatively, you can code obj['__proto__']."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "You can compare an object's __proto__ with classFunction.prototype."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

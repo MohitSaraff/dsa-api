@@ -1,0 +1,43 @@
+{
+  "id": 0,
+  "slug": "find-most-frequent-vowel-and-consonant",
+  "title": "Find Most Frequent Vowel and Consonant",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Hash Table",
+    "String",
+    "Counting"
+  ],
+  "statementMd": "You are given a string `s` consisting of lowercase English letters (`'a'` to `'z'`).\n\nYour task is to:\n\n- Find the vowel (one of `'a'`, `'e'`, `'i'`, `'o'`, or `'u'`) with the **maximum** frequency.\n\n- Find the consonant (all other letters excluding vowels) with the **maximum** frequency.\n\nReturn the sum of the two frequencies.\n\n**Note**: If multiple vowels or consonants have the same maximum frequency, you may choose any one of them. If there are no vowels or no consonants in the string, consider their frequency as 0.\n\nThe **frequency** of a letter `x` is the number of times it occurs in the string.\n \n\n**Example 1:**\n\n**Input:** s = \"successes\"\n\n**Output:** 6\n\n**Explanation:**\n\n- The vowels are: `'u'` (frequency 1), `'e'` (frequency 2). The maximum frequency is 2.\n\n- The consonants are: `'s'` (frequency 4), `'c'` (frequency 2). The maximum frequency is 4.\n\n- The output is `2 + 4 = 6`.\n\n**Example 2:**\n\n**Input:** s = \"aeiaeia\"\n\n**Output:** 3\n\n**Explanation:**\n\n- The vowels are: `'a'` (frequency 3), `'e'` ( frequency 2), `'i'` (frequency 2). The maximum frequency is 3.\n\n- There are no consonants in `s`. Hence, maximum consonant frequency = 0.\n\n- The output is `3 + 0 = 3`.\n\n \n\n**Constraints:**\n\n- `1 <= s.length <= 100`\n\n- `s` consists of lowercase English letters only.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Use a hashmap"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Simulate as described"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

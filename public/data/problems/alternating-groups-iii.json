@@ -1,0 +1,42 @@
+{
+  "id": 0,
+  "slug": "alternating-groups-iii",
+  "title": "Alternating Groups III",
+  "difficulty": "Hard",
+  "pattern": "trees",
+  "topics": [
+    "Array",
+    "Binary Indexed Tree"
+  ],
+  "statementMd": "There are some red and blue tiles arranged circularly. You are given an array of integers `colors` and a 2D integers array `queries`.\n\nThe color of tile `i` is represented by `colors[i]`:\n\n- `colors[i] == 0` means that tile `i` is **red**.\n\n- `colors[i] == 1` means that tile `i` is **blue**.\n\nAn **alternating** group is a contiguous subset of tiles in the circle with **alternating** colors (each tile in the group except the first and last one has a different color from its **adjacent** tiles in the group).\n\nYou have to process queries of two types:\n\n- `queries[i] = [1, sizei]`, determine the count of **alternating** groups with size `sizei`.\n\n- `queries[i] = [2, indexi, colori]`, change `colors[indexi]` to `colori`.\n\nReturn an array `answer` containing the results of the queries of the first type *in order*.\n\n**Note** that since `colors` represents a **circle**, the **first** and the **last** tiles are considered to be next to each other.\n\n \n\n**Example 1:**\n\n**Input:** colors = [0,1,1,0,1], queries = [[2,1,0],[1,4]]\n\n**Output:** [2]\n\n**Explanation:**\n\n****\n\nFirst query:\n\nChange `colors[1]` to 0.\n\nSecond query:\n\nCount of the alternating groups with size 4:\n\n**Example 2:**\n\n**Input:** colors = [0,0,1,0,1,1], queries = [[1,3],[2,3,0],[1,5]]\n\n**Output:** [2,0]\n\n**Explanation:**\n\nFirst query:\n\nCount of the alternating groups with size 3:\n\nSecond query: `colors` will not change.\n\nThird query: There is no alternating group with size 5.\n\n \n\n**Constraints:**\n\n- `4 <= colors.length <= 5 * 104`\n\n- `0 <= colors[i] <= 1`\n\n- `1 <= queries.length <= 5 * 104`\n\n- `queries[i][0] == 1` or `queries[i][0] == 2`\n\n- For all `i` that:\n\n- `queries[i][0] == 1`: `queries[i].length == 2`, `3 <= queries[i][1] <= colors.length - 1`\n\n- `queries[i][0] == 2`: `queries[i].length == 3`, `0 <= queries[i][1] <= colors.length - 1`, `0 <= queries[i][2] <= 1`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Try using a segment tree to store the maximal alternating groups."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Store the sizes of these maximal alternating groups in another data structure."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Find the count of the alternating groups of size `k` with having the count of maximal alternating groups with size greater than or equal to `k` and the sum of their sizes."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

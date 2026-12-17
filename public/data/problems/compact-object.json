@@ -1,0 +1,39 @@
+{
+  "id": 0,
+  "slug": "compact-object",
+  "title": "Compact Object",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [],
+  "statementMd": "Given an object or array `obj`, return a **compact object**.\n\nA **compact object** is the same as the original object, except with keys containing **falsy** values removed. This operation applies to the object and any nested objects. Arrays are considered objects where the indices are keys. A value is considered **falsy** when `Boolean(value)` returns `false`.\n\nYou may assume the `obj` is the output of `JSON.parse`. In other words, it is valid JSON.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** obj = [null, 0, false, 1]\n**Output:** [1]\n**Explanation:** All falsy values have been removed from the array.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** obj = {\"a\": null, \"b\": [false, 1]}\n**Output:** {\"b\": [1]}\n**Explanation:** obj[\"a\"] and obj[\"b\"][0] had falsy values and were removed.\n```\n\n**Example 3:**\n\n```\n\n**Input:** obj = [null, 0, 5, [0], [false, 16]]\n**Output:** [5, [], [16]]\n**Explanation:** obj[0], obj[1], obj[3][0], and obj[4][0] were falsy and removed.\n\n```\n\n \n\n**Constraints:**\n\n- `obj` is a valid JSON object\n\n- `2 <= JSON.stringify(obj).length <= 106`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

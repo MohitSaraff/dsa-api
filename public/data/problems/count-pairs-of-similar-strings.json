@@ -1,0 +1,49 @@
+{
+  "id": 0,
+  "slug": "count-pairs-of-similar-strings",
+  "title": "Count Pairs Of Similar Strings",
+  "difficulty": "Easy",
+  "pattern": "bit-manipulation",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "String",
+    "Bit Manipulation",
+    "Counting"
+  ],
+  "statementMd": "You are given a **0-indexed** string array `words`.\n\nTwo strings are **similar** if they consist of the same characters.\n\n- For example, `\"abca\"` and `\"cba\"` are similar since both consist of characters `'a'`, `'b'`, and `'c'`.\n\n- However, `\"abacba\"` and `\"bcfd\"` are not similar since they do not consist of the same characters.\n\nReturn *the number of pairs *`(i, j)`* such that *`0 <= i < j <= word.length - 1`* and the two strings *`words[i]`* and *`words[j]`* are similar*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** words = [\"aba\",\"aabb\",\"abcd\",\"bac\",\"aabc\"]\n**Output:** 2\n**Explanation:** There are 2 pairs that satisfy the conditions:\n- i = 0 and j = 1 : both words[0] and words[1] only consist of characters 'a' and 'b'.\n- i = 3 and j = 4 : both words[3] and words[4] only consist of characters 'a', 'b', and 'c'.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** words = [\"aabb\",\"ab\",\"ba\"]\n**Output:** 3\n**Explanation:** There are 3 pairs that satisfy the conditions:\n- i = 0 and j = 1 : both words[0] and words[1] only consist of characters 'a' and 'b'.\n- i = 0 and j = 2 : both words[0] and words[2] only consist of characters 'a' and 'b'.\n- i = 1 and j = 2 : both words[1] and words[2] only consist of characters 'a' and 'b'.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** words = [\"nba\",\"cba\",\"dba\"]\n**Output:** 0\n**Explanation:** Since there does not exist any pair that satisfies the conditions, we return 0.\n```\n\n \n\n**Constraints:**\n\n- `1 <= words.length <= 100`\n\n- `1 <= words[i].length <= 100`\n\n- `words[i]` consist of only lowercase English letters.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "How can you check if two strings are similar?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Use a hashSet to store the character of each string."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "sort-characters-by-frequency",
+    "count-the-number-of-consistent-strings",
+    "number-of-good-paths"
+  ],
+  "hasPythonJudge": false
+}

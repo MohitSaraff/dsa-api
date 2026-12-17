@@ -1,0 +1,42 @@
+{
+  "id": 0,
+  "slug": "maximum-product-of-two-digits",
+  "title": "Maximum Product of Two Digits",
+  "difficulty": "Easy",
+  "pattern": "math-geometry",
+  "topics": [
+    "Math",
+    "Sorting"
+  ],
+  "statementMd": "You are given a positive integer `n`.\n\nReturn the **maximum** product of any two digits in `n`.\n\n**Note:** You may use the **same** digit twice if it appears more than once in `n`.\n\n \n\n**Example 1:**\n\n**Input:** n = 31\n\n**Output:** 3\n\n**Explanation:**\n\n- The digits of `n` are `[3, 1]`.\n\n- The possible products of any two digits are: `3 * 1 = 3`.\n\n- The maximum product is 3.\n\n**Example 2:**\n\n**Input:** n = 22\n\n**Output:** 4\n\n**Explanation:**\n\n- The digits of `n` are `[2, 2]`.\n\n- The possible products of any two digits are: `2 * 2 = 4`.\n\n- The maximum product is 4.\n\n**Example 3:**\n\n**Input:** n = 124\n\n**Output:** 8\n\n**Explanation:**\n\n- The digits of `n` are `[1, 2, 4]`.\n\n- The possible products of any two digits are: `1 * 2 = 2`, `1 * 4 = 4`, `2 * 4 = 8`.\n\n- The maximum product is 8.\n\n \n\n**Constraints:**\n\n- `10 <= n <= 109`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Use brute force"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a math geometry to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,75 @@
+{
+  "id": 0,
+  "slug": "shortest-subarray-with-sum-at-least-k",
+  "title": "Shortest Subarray with Sum at Least K",
+  "difficulty": "Hard",
+  "pattern": "sliding-window",
+  "topics": [
+    "Array",
+    "Binary Search",
+    "Queue",
+    "Sliding Window",
+    "Heap (Priority Queue)",
+    "Prefix Sum",
+    "Monotonic Queue"
+  ],
+  "statementMd": "Given an integer array `nums` and an integer `k`, return *the length of the shortest non-empty **subarray** of *`nums`* with a sum of at least *`k`. If there is no such **subarray**, return `-1`.\n\nA **subarray** is a **contiguous** part of an array.\n\n \n\n**Example 1:**\n\n```\n**Input:** nums = [1], k = 1\n**Output:** 1\n\n```\n**Example 2:**\n\n```\n**Input:** nums = [1,2], k = 4\n**Output:** -1\n\n```\n**Example 3:**\n\n```\n**Input:** nums = [2,-1,2], k = 3\n**Output:** 3\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= nums.length <= 105`\n\n- `-105 <= nums[i] <= 105`\n\n- `1 <= k <= 109`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a sliding window to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def shortestSubarray(self, A: List[int], K: int) -> int:\n    n = len(A)\n    ans = n + 1\n    q = deque()\n    prefix = [0] + list(itertools.accumulate(A))\n\n    for i in range(n + 1):\n      while q and prefix[i] - prefix[q[0]] >= K:\n        ans = min(ans, i - q.popleft())\n      while q and prefix[i] <= prefix[q[-1]]:\n        q.pop()\n      q.append(i)\n\n    return ans if ans <= n else -1",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int shortestSubarray(int[] A, int K) {\n    final int n = A.length;\n    int ans = n + 1;\n    Deque<Integer> q = new ArrayDeque<>();\n    long[] prefix = new long[n + 1];\n\n    for (int i = 0; i < n; ++i)\n      prefix[i + 1] = (long) A[i] + prefix[i];\n\n    for (int i = 0; i < n + 1; ++i) {\n      while (!q.isEmpty() && prefix[i] - prefix[q.getFirst()] >= K)\n        ans = Math.min(ans, i - q.pollFirst());\n      while (!q.isEmpty() && prefix[i] <= prefix[q.getLast()])\n        q.pollLast();\n      q.addLast(i);\n    }\n\n    return ans <= n ? ans : -1;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int shortestSubarray(vector<int>& A, int K) {\n    const int n = A.size();\n    int ans = n + 1;\n    deque<int> q;\n    vector<long> prefix(n + 1);\n\n    for (int i = 0; i < n; ++i)\n      prefix[i + 1] = prefix[i] + A[i];\n\n    for (int i = 0; i < n + 1; ++i) {\n      while (!q.empty() && prefix[i] - prefix[q.front()] >= K)\n        ans = min(ans, i - q.front()), q.pop_front();\n      while (!q.empty() && prefix[i] <= prefix[q.back()])\n        q.pop_back();\n      q.push_back(i);\n    }\n\n    return ans <= n ? ans : -1;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "shortest-subarray-with-or-at-least-k-ii",
+    "shortest-subarray-with-or-at-least-k-i"
+  ],
+  "hasPythonJudge": false
+}

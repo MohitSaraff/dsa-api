@@ -1,0 +1,72 @@
+{
+  "id": 0,
+  "slug": "backspace-string-compare",
+  "title": "Backspace String Compare",
+  "difficulty": "Easy",
+  "pattern": "two-pointers",
+  "topics": [
+    "Two Pointers",
+    "String",
+    "Stack",
+    "Simulation"
+  ],
+  "statementMd": "Given two strings `s` and `t`, return `true` *if they are equal when both are typed into empty text editors*. `'#'` means a backspace character.\n\nNote that after backspacing an empty text, the text will continue empty.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** s = \"ab#c\", t = \"ad#c\"\n**Output:** true\n**Explanation:** Both s and t become \"ac\".\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** s = \"ab##\", t = \"c#d#\"\n**Output:** true\n**Explanation:** Both s and t become \"\".\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** s = \"a#c\", t = \"b\"\n**Output:** false\n**Explanation:** s becomes \"c\" while t becomes \"b\".\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= s.length, t.length <= 200`\n\n- `s` and `t` only contain lowercase letters and `'#'` characters.\n\n \n\n**Follow up:** Can you solve it in `O(n)` time and `O(1)` space?",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a two pointers to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution {\n public:\n  bool backspaceCompare(string S, string T) {\n    int i = S.length() - 1;  // S's index\n    int j = T.length() - 1;  // T's index\n\n    while (true) {\n      // Delete chars of S if needed\n      int back = 0;\n      while (i >= 0 && (S[i] == '#' || back > 0)) {\n        back += S[i] == '#' ? 1 : -1;\n        --i;\n      }\n      // Delete chars of T if needed\n      back = 0;\n      while (j >= 0 && (T[j] == '#' || back > 0)) {\n        back += T[j] == '#' ? 1 : -1;\n        --j;\n      }\n      if (i >= 0 && j >= 0 && S[i] == T[j]) {\n        --i;\n        --j;\n      } else {\n        break;\n      }\n    }\n\n    return i == -1 && j == -1;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public boolean backspaceCompare(String S, String T) {\n    return backspace(S).equals(backspace(T));\n  }\n\n  private String backspace(final String s) {\n    StringBuilder sb = new StringBuilder();\n\n    for (final char c : s.toCharArray())\n      if (c != '#')\n        sb.append(c);\n      else if (sb.length() != 0)\n        sb.deleteCharAt(sb.length() - 1);\n\n    return sb.toString();\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  bool backspaceCompare(string S, string T) {\n    return backspace(S) == backspace(T);\n  }\n\n private:\n  string backspace(const string& s) {\n    string stack;\n\n    for (const char c : s)\n      if (c != '#')\n        stack.push_back(c);\n      else if (!stack.empty())\n        stack.pop_back();\n\n    return stack;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "crawler-log-folder",
+    "removing-stars-from-a-string"
+  ],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,41 @@
+{
+  "id": 0,
+  "slug": "tree-node",
+  "title": "Tree Node",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Database"
+  ],
+  "statementMd": "Table: `Tree`\n\n```\n\n+-------------+------+\n| Column Name | Type |\n+-------------+------+\n| id          | int  |\n| p_id        | int  |\n+-------------+------+\nid is the column with unique values for this table.\nEach row of this table contains information about the id of a node and the id of its parent node in a tree.\nThe given structure is always a valid tree.\n\n```\n\n \n\nEach node in the tree can be one of three types:\n\n- **\"Leaf\"**: if the node is a leaf node.\n\n- **\"Root\"**: if the node is the root of the tree.\n\n- **\"Inner\"**: If the node is neither a leaf node nor a root node.\n\nWrite a solution to report the type of each node in the tree.\n\nReturn the result table in **any order**.\n\nThe result format is in the following example.\n\n \n\n**Example 1:**\n\n```\n\n**Input:**\nTree table:\n+----+------+\n| id | p_id |\n+----+------+\n| 1  | null |\n| 2  | 1    |\n| 3  | 1    |\n| 4  | 2    |\n| 5  | 2    |\n+----+------+\n**Output:**\n+----+-------+\n| id | type  |\n+----+-------+\n| 1  | Root  |\n| 2  | Inner |\n| 3  | Leaf  |\n| 4  | Leaf  |\n| 5  | Leaf  |\n+----+-------+\n**Explanation:**\nNode 1 is the root node because its parent node is null and it has child nodes 2 and 3.\nNode 2 is an inner node because it has parent node 1 and child node 4 and 5.\nNodes 3, 4, and 5 are leaf nodes because they have parent nodes and they do not have child nodes.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:**\nTree table:\n+----+------+\n| id | p_id |\n+----+------+\n| 1  | null |\n+----+------+\n**Output:**\n+----+-------+\n| id | type  |\n+----+-------+\n| 1  | Root  |\n+----+-------+\n**Explanation:** If there is only one node on the tree, you only need to output its root attributes.\n\n```\n\n \n\n**Note:** This question is the same as  3054: Binary Tree Nodes.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "You can judge the node type by querying whether the node's id shows up in p_id column and whether the node's p_id is null."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

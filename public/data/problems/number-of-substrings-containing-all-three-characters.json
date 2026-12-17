@@ -1,0 +1,46 @@
+{
+  "id": 0,
+  "slug": "number-of-substrings-containing-all-three-characters",
+  "title": "Number of Substrings Containing All Three Characters",
+  "difficulty": "Medium",
+  "pattern": "sliding-window",
+  "topics": [
+    "Hash Table",
+    "String",
+    "Sliding Window"
+  ],
+  "statementMd": "Given a string `s` consisting only of characters *a*, *b* and *c*.\n\nReturn the number of substrings containing **at least** one occurrence of all these characters *a*, *b* and *c*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** s = \"abcabc\"\n**Output:** 10\n**Explanation:** The substrings containing at least one occurrence of the characters *a*, *b* and *c are \"*abc*\", \"*abca*\", \"*abcab*\", \"*abcabc*\", \"*bca*\", \"*bcab*\", \"*bcabc*\", \"*cab*\", \"*cabc*\" *and* \"*abc*\" *(**again**)*. *\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** s = \"aaacb\"\n**Output:** 3\n**Explanation:** The substrings containing at least one occurrence of the characters *a*, *b* and *c are \"*aaacb*\", \"*aacb*\" *and* \"*acb*\".** *\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** s = \"abc\"\n**Output:** 1\n\n```\n\n \n\n**Constraints:**\n\n- `3 <= s.length <= 5 x 10^4`\n\n- `s` only consists of *a*, *b* or *c *characters.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "For each position we simply need to find the first occurrence of a/b/c on or after this position."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "So we can pre-compute three link-list of indices of each a, b, and c."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "vowels-of-all-substrings",
+    "count-complete-substrings"
+  ],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,194 @@
+{
+  "id": 494,
+  "slug": "prefix-search-in-trie",
+  "title": "Prefix Search in Trie",
+  "difficulty": "Medium",
+  "pattern": "tries",
+  "topics": [
+    "dataset",
+    "trie"
+  ],
+  "statementMd": "Implement a function that searches for a prefix in a Trie. Given a list of words to insert into the Trie and a prefix string, return 1 if the prefix exists in the Trie, and 0 otherwise.",
+  "constraintsMd": "- words[i] and prefix consist of lowercase English letters.\n- 1 <= prefix.length <= 50\n- 1 <= words[i].length <= 50\n- 1 <= words.length <= 100",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a tries to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, words: list, prefix: str) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"words\":[\"apple\",\"app\",\"apricot\"],\"prefix\":\"ap\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"words\":[\"banana\",\"banter\",\"band\"],\"prefix\":\"ban\"}",
+      "expectedStdout": "1"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"words\":[\"hello\",\"world\",\"hell\"],\"prefix\":\"hell\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"words\":[\"a\",\"b\",\"c\"],\"prefix\":\"a\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"words\":[\"xyz\",\"xy\",\"x\"],\"prefix\":\"xy\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"words\":[\"abc\",\"abcd\",\"ab\"],\"prefix\":\"abc\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"words\":[\"aa\",\"ab\",\"ac\"],\"prefix\":\"a\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"words\":[\"test\",\"testing\",\"tes\"],\"prefix\":\"tes\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"words\":[\"single\"],\"prefix\":\"single\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"words\":[\"apple\",\"app\",\"apricot\",\"banana\"],\"prefix\":\"apricot\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"words\":[\"a\",\"aa\",\"aaa\"],\"prefix\":\"aaa\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"words\":[\"hello\",\"world\"],\"prefix\":\"good\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"words\":[\"xyz\",\"xy\",\"x\"],\"prefix\":\"x\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"words\":[\"abc\",\"abcd\",\"ab\"],\"prefix\":\"ab\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"words\":[\"test\",\"testing\",\"tes\"],\"prefix\":\"test\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"words\":[\"one\",\"two\",\"three\"],\"prefix\":\"four\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 16,
+      "stdin": "{\"words\":[\"apple\",\"application\",\"apricot\"],\"prefix\":\"appl\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"words\":[\"xyz\",\"xy\",\"x\"],\"prefix\":\"y\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 18,
+      "stdin": "{\"words\":[\"single\",\"solo\",\"singer\"],\"prefix\":\"s\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 19,
+      "stdin": "{\"words\":[\"hello\",\"world\",\"hell\"],\"prefix\":\"he\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 20,
+      "stdin": "{\"words\":[\"a\",\"b\",\"c\"],\"prefix\":\"d\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"words\":[\"abc\",\"abcd\",\"ab\"],\"prefix\":\"abcde\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 22,
+      "stdin": "{\"words\":[\"test\",\"testing\",\"tes\"],\"prefix\":\"te\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 23,
+      "stdin": "{\"words\":[\"one\",\"two\",\"three\"],\"prefix\":\"tw\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 24,
+      "stdin": "{\"words\":[\"car\",\"cart\",\"carton\"],\"prefix\":\"car\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 25,
+      "stdin": "{\"words\":[\"dog\",\"donkey\",\"dolphin\"],\"prefix\":\"do\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 26,
+      "stdin": "{\"words\":[\"elephant\",\"eagle\",\"earth\"],\"prefix\":\"e\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 27,
+      "stdin": "{\"words\":[\"fish\",\"fox\",\"frog\"],\"prefix\":\"f\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 28,
+      "stdin": "{\"words\":[\"goat\",\"giraffe\",\"gorilla\"],\"prefix\":\"go\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 29,
+      "stdin": "{\"words\":[\"hat\",\"horse\",\"house\"],\"prefix\":\"ho\"}",
+      "expectedStdout": "1"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

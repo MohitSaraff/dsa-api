@@ -1,0 +1,71 @@
+{
+  "id": 0,
+  "slug": "loud-and-rich",
+  "title": "Loud and Rich",
+  "difficulty": "Medium",
+  "pattern": "graphs",
+  "topics": [
+    "Array",
+    "Depth-First Search",
+    "Graph",
+    "Topological Sort"
+  ],
+  "statementMd": "There is a group of `n` people labeled from `0` to `n - 1` where each person has a different amount of money and a different level of quietness.\n\nYou are given an array `richer` where `richer[i] = [ai, bi]` indicates that `ai` has more money than `bi` and an integer array `quiet` where `quiet[i]` is the quietness of the `ith` person. All the given data in richer are **logically correct** (i.e., the data will not lead you to a situation where `x` is richer than `y` and `y` is richer than `x` at the same time).\n\nReturn *an integer array *`answer`* where *`answer[x] = y`* if *`y`* is the least quiet person (that is, the person *`y`* with the smallest value of *`quiet[y]`*) among all people who definitely have equal to or more money than the person *`x`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** richer = [[1,0],[2,1],[3,1],[3,7],[4,3],[5,3],[6,3]], quiet = [3,2,5,4,6,1,7,0]\n**Output:** [5,5,2,5,4,5,6,7]\n**Explanation:**\nanswer[0] = 5.\nPerson 5 has more money than 3, which has more money than 1, which has more money than 0.\nThe only person who is quieter (has lower quiet[x]) is person 7, but it is not clear if they have more money than person 0.\nanswer[7] = 7.\nAmong all people that definitely have equal to or more money than person 7 (which could be persons 3, 4, 5, 6, or 7), the person who is the quietest (has lower quiet[x]) is person 7.\nThe other answers can be filled out with similar reasoning.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** richer = [], quiet = [0]\n**Output:** [0]\n\n```\n\n \n\n**Constraints:**\n\n- `n == quiet.length`\n\n- `1 <= n <= 500`\n\n- `0 <= quiet[i] < n`\n\n- All the values of `quiet` are **unique**.\n\n- `0 <= richer.length <= n * (n - 1) / 2`\n\n- `0 <= ai, bi < n`\n\n- `ai != bi`\n\n- All the pairs of `richer` are **unique**.\n\n- The observations in `richer` are all logically consistent.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a graphs to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def loudAndRich(self, richer: List[List[int]], quiet: List[int]) -> List[int]:\n    graph = [[] for _ in range(len(quiet))]\n\n    for u, v in richer:\n      graph[v].append(u)\n\n    @functools.lru_cache(None)\n    def dfs(u: int) -> int:\n      ans = u\n\n      for v in graph[u]:\n        res = dfs(v)\n        if quiet[res] < quiet[ans]:\n          ans = res\n\n      return ans\n\n    return map(dfs, range(len(graph)))",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int[] loudAndRich(int[][] richer, int[] quiet) {\n    int[] ans = new int[quiet.length];\n    List<Integer>[] graph = new List[quiet.length];\n\n    Arrays.fill(ans, -1);\n\n    for (int i = 0; i < graph.length; ++i)\n      graph[i] = new ArrayList<>();\n\n    for (int[] e : richer)\n      graph[e[1]].add(e[0]);\n\n    for (int i = 0; i < graph.length; ++i)\n      dfs(graph, i, quiet, ans);\n\n    return ans;\n  }\n\n  private int dfs(List<Integer>[] graph, int u, int[] quiet, int[] ans) {\n    if (ans[u] != -1)\n      return ans[u];\n\n    ans[u] = u;\n\n    for (final int v : graph[u]) {\n      final int res = dfs(graph, v, quiet, ans);\n      if (quiet[res] < quiet[ans[u]])\n        ans[u] = res;\n    }\n\n    return ans[u];\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  vector<int> loudAndRich(vector<vector<int>>& richer, vector<int>& quiet) {\n    vector<int> ans(quiet.size(), -1);\n    vector<vector<int>> graph(quiet.size());\n\n    for (const vector<int>& e : richer)\n      graph[e[1]].push_back(e[0]);\n\n    for (int i = 0; i < graph.size(); ++i)\n      dfs(graph, i, quiet, ans);\n\n    return ans;\n  }\n\n private:\n  int dfs(const vector<vector<int>>& graph, int u, const vector<int>& quiet,\n          vector<int>& ans) {\n    if (ans[u] != -1)\n      return ans[u];\n\n    ans[u] = u;\n\n    for (const int v : graph[u]) {\n      const int res = dfs(graph, v, quiet, ans);\n      if (quiet[res] < quiet[ans[u]])\n        ans[u] = res;\n    }\n\n    return ans[u];\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "build-a-matrix-with-conditions"
+  ],
+  "hasPythonJudge": false
+}

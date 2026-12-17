@@ -1,0 +1,72 @@
+{
+  "id": 0,
+  "slug": "binary-tree-longest-consecutive-sequence",
+  "title": "Binary Tree Longest Consecutive Sequence",
+  "difficulty": "Medium",
+  "pattern": "trees",
+  "topics": [
+    "Tree",
+    "Depth-First Search",
+    "Binary Tree"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a trees to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def longestConsecutive(self, root: Optional[TreeNode]) -> int:\n    if not root:\n      return 0\n\n    def dfs(root: Optional[TreeNode], target: int, length: int, maxLength: int) -> int:\n      if not root:\n        return maxLength\n      if root.val == target:\n        length += 1\n        maxLength = max(maxLength, length)\n      else:\n        length = 1\n      return max(dfs(root.left, root.val + 1, length, maxLength),\n                 dfs(root.right, root.val + 1, length, maxLength))\n\n    return dfs(root, root.val, 0, 0)",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int longestConsecutive(TreeNode root) {\n    if (root == null)\n      return 0;\n    return dfs(root, -1, 0, 1);\n  }\n\n  private int dfs(TreeNode root, int target, int length, int max) {\n    if (root == null)\n      return max;\n    if (root.val == target)\n      max = Math.max(max, ++length);\n    else\n      length = 1;\n    return Math.max(dfs(root.left, root.val + 1, length, max),\n                    dfs(root.right, root.val + 1, length, max));\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int longestConsecutive(TreeNode* root) {\n    if (root == nullptr)\n      return 0;\n    return dfs(root, root->val, 0, 0);\n  }\n\n private:\n  int dfs(TreeNode* root, int target, int length, int maxLength) {\n    if (root == nullptr)\n      return maxLength;\n    if (root->val == target)\n      maxLength = max(maxLength, ++length);\n    else\n      length = 1;\n    return max(dfs(root->left, root->val + 1, length, maxLength),\n               dfs(root->right, root->val + 1, length, maxLength));\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "longest-consecutive-sequence",
+    "binary-tree-longest-consecutive-sequence-ii",
+    "check-if-an-array-is-consecutive"
+  ],
+  "hasPythonJudge": false
+}

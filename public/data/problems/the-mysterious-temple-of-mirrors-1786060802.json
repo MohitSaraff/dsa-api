@@ -1,0 +1,210 @@
+{
+  "id": 516,
+  "slug": "the-mysterious-temple-of-mirrors-1786060802",
+  "title": "The Mysterious Temple of Mirrors",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [],
+  "statementMd": "In the heart of a dense jungle lies the mysterious Temple of Mirrors. The temple has `n` rooms, each with a mirror. The mirrors are arranged in a straight line, and each mirror can either reflect light to the left or to the right. The temple's high priest has placed `n` torches, one in each room. Each torch can be lit or unlit. If a torch is lit and a mirror reflects light to the left, all the rooms to the left of the mirror will have their torches lit. Similarly, if a torch is lit and a mirror reflects light to the right, all the rooms to the right of the mirror will have their torches lit. The high priest wants to light all the torches in the temple using the minimum number of mirrors. You are given a list of `n` integers, `mirrors`, where `mirrors[i]` is the direction of the mirror in the `i-th` room (0 for left, 1 for right). Find the minimum number of mirrors required to light all the torches.\n   ### Example\n   * Input: `mirrors = [1, 0, 1, 0, 1]`\n   * Output: `2`\n   * Explanation: We can place a mirror in the first room to light the first two rooms. Then, we can place another mirror in the fourth room to light the last two rooms.\n   ### Constraints\n   * `1 <= n <= 1000`\n   * `mirrors[i]` is either `0` or `1`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, mirrors: List[int]) -> int:\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 1,
+      "stdin": "{\"mirrors\":[1]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 2,
+      "stdin": "{\"mirrors\":[0]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"mirrors\":[1,0]}",
+      "expectedStdout": "2"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 4,
+      "stdin": "{\"mirrors\":[0,1]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"mirrors\":[1,0,1]}",
+      "expectedStdout": "2"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"mirrors\":[0,1,0]}",
+      "expectedStdout": "2"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"mirrors\":[1,1,1]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"mirrors\":[0,0,0]}",
+      "expectedStdout": "3"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"mirrors\":[1,0,1,0]}",
+      "expectedStdout": "2"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"mirrors\":[0,1,0,1]}",
+      "expectedStdout": "2"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"mirrors\":[1,1,1,1]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"mirrors\":[0,0,0,0]}",
+      "expectedStdout": "4"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"mirrors\":[1,0,1,0,1]}",
+      "expectedStdout": "2"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"mirrors\":[0,1,0,1,0]}",
+      "expectedStdout": "2"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"mirrors\":[1,1,1,1,1]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 16,
+      "stdin": "{\"mirrors\":[0,0,0,0,0]}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"mirrors\":[1,0,1,0,1,0]}",
+      "expectedStdout": "2"
+    },
+    {
+      "order": 18,
+      "stdin": "{\"mirrors\":[0,1,0,1,0,1]}",
+      "expectedStdout": "2"
+    },
+    {
+      "order": 19,
+      "stdin": "{\"mirrors\":[1,1,1,1,1,1]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 20,
+      "stdin": "{\"mirrors\":[0,0,0,0,0,0]}",
+      "expectedStdout": "6"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"mirrors\":[1,0,1,0,1,0,1]}",
+      "expectedStdout": "2"
+    },
+    {
+      "order": 22,
+      "stdin": "{\"mirrors\":[0,1,0,1,0,1,0]}",
+      "expectedStdout": "2"
+    },
+    {
+      "order": 23,
+      "stdin": "{\"mirrors\":[1,1,1,1,1,1,1]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 24,
+      "stdin": "{\"mirrors\":[0,0,0,0,0,0,0]}",
+      "expectedStdout": "7"
+    },
+    {
+      "order": 25,
+      "stdin": "{\"mirrors\":[1,0,1,0,1,0,1,0]}",
+      "expectedStdout": "2"
+    },
+    {
+      "order": 26,
+      "stdin": "{\"mirrors\":[0,1,0,1,0,1,0,1]}",
+      "expectedStdout": "2"
+    },
+    {
+      "order": 27,
+      "stdin": "{\"mirrors\":[1,1,1,1,1,1,1,1]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 28,
+      "stdin": "{\"mirrors\":[0,0,0,0,0,0,0,0]}",
+      "expectedStdout": "8"
+    },
+    {
+      "order": 29,
+      "stdin": "{\"mirrors\":[1,0,1,0,1,0,1,0,1]}",
+      "expectedStdout": "2"
+    },
+    {
+      "order": 30,
+      "stdin": "{\"mirrors\":[0,1,0,1,0,1,0,1,0]}",
+      "expectedStdout": "2"
+    },
+    {
+      "order": 31,
+      "stdin": "{\"mirrors\":[1,1,1,1,1,1,1,1,1]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 32,
+      "stdin": "{\"mirrors\":[0,0,0,0,0,0,0,0,0]}",
+      "expectedStdout": "9"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Optimal Solution",
+      "language": "python",
+      "code": "class Solution:\n    def solve(self, mirrors: List[int]) -> int:\n        n = len(mirrors)\n        dp = [float('inf')] * n\n        dp[0] = 1\n        for i in range(1, n):\n            if mirrors[i] == 1:\n                dp[i] = dp[i-1]\n            else:\n                dp[i] = min(dp[i-1] + 1, dp[i])\n                for j in range(i):\n                    if mirrors[j] == 1:\n                        dp[i] = min(dp[j] + 1, dp[i])\n        return dp[-1]",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": true
+}

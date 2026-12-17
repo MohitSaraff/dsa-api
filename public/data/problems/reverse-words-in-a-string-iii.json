@@ -1,0 +1,61 @@
+{
+  "id": 0,
+  "slug": "reverse-words-in-a-string-iii",
+  "title": "Reverse Words in a String III",
+  "difficulty": "Easy",
+  "pattern": "two-pointers",
+  "topics": [
+    "Two Pointers",
+    "String"
+  ],
+  "statementMd": "Given a string `s`, reverse the order of characters in each word within a sentence while still preserving whitespace and initial word order.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** s = \"Let's take LeetCode contest\"\n**Output:** \"s'teL ekat edoCteeL tsetnoc\"\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** s = \"Mr Ding\"\n**Output:** \"rM gniD\"\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= s.length <= 5 * 104`\n\n- `s` contains printable **ASCII** characters.\n\n- `s` does not contain any leading or trailing spaces.\n\n- There is **at least one** word in `s`.\n\n- All the words in `s` are separated by a single space.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a two pointers to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public String reverseWords(String s) {\n    StringBuilder sb = new StringBuilder(s);\n    int i = 0;\n    int j = 0;\n\n    while (i < sb.length()) {\n      while (i < j || i < sb.length() && sb.charAt(i) == ' ')\n        ++i;\n      while (j < i || j < sb.length() && sb.charAt(j) != ' ')\n        ++j;\n      reverse(sb, i, j - 1);\n    }\n\n    return sb.toString();\n  }\n\n  private void reverse(StringBuilder sb, int l, int r) {\n    while (l < r) {\n      final char temp = sb.charAt(l);\n      sb.setCharAt(l++, sb.charAt(r));\n      sb.setCharAt(r--, temp);\n    }\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  string reverseWords(string s) {\n    int i = 0;\n    int j = 0;\n\n    while (i < s.length()) {\n      while (i < j || i < s.length() && s[i] == ' ')\n        ++i;\n      while (j < i || j < s.length() && s[j] != ' ')\n        ++j;\n      reverse(begin(s) + i, begin(s) + j);\n    }\n\n    return s;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "reverse-string-ii"
+  ],
+  "hasPythonJudge": false
+}

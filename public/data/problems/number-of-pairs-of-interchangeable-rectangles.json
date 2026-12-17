@@ -1,0 +1,49 @@
+{
+  "id": 0,
+  "slug": "number-of-pairs-of-interchangeable-rectangles",
+  "title": "Number of Pairs of Interchangeable Rectangles",
+  "difficulty": "Medium",
+  "pattern": "math-geometry",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "Math",
+    "Counting",
+    "Number Theory"
+  ],
+  "statementMd": "You are given `n` rectangles represented by a **0-indexed** 2D integer array `rectangles`, where `rectangles[i] = [widthi, heighti]` denotes the width and height of the `ith` rectangle.\n\nTwo rectangles `i` and `j` (`i < j`) are considered **interchangeable** if they have the **same** width-to-height ratio. More formally, two rectangles are **interchangeable** if `widthi/heighti == widthj/heightj` (using decimal division, not integer division).\n\nReturn *the **number** of pairs of **interchangeable** rectangles in *`rectangles`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** rectangles = [[4,8],[3,6],[10,20],[15,30]]\n**Output:** 6\n**Explanation:** The following are the interchangeable pairs of rectangles by index (0-indexed):\n- Rectangle 0 with rectangle 1: 4/8 == 3/6.\n- Rectangle 0 with rectangle 2: 4/8 == 10/20.\n- Rectangle 0 with rectangle 3: 4/8 == 15/30.\n- Rectangle 1 with rectangle 2: 3/6 == 10/20.\n- Rectangle 1 with rectangle 3: 3/6 == 15/30.\n- Rectangle 2 with rectangle 3: 10/20 == 15/30.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** rectangles = [[4,5],[7,8]]\n**Output:** 0\n**Explanation:** There are no interchangeable pairs of rectangles.\n\n```\n\n \n\n**Constraints:**\n\n- `n == rectangles.length`\n\n- `1 <= n <= 105`\n\n- `rectangles[i].length == 2`\n\n- `1 <= widthi, heighti <= 105`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Store the rectangle height and width ratio in a hashmap."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Traverse the ratios, and for each ratio, use the frequency of the ratio to add to the total pair count."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "number-of-good-pairs",
+    "count-nice-pairs-in-an-array",
+    "replace-non-coprime-numbers-in-array"
+  ],
+  "hasPythonJudge": false
+}

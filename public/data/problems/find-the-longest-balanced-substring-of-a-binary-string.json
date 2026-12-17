@@ -1,0 +1,41 @@
+{
+  "id": 0,
+  "slug": "find-the-longest-balanced-substring-of-a-binary-string",
+  "title": "Find the Longest Balanced Substring of a Binary String",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "String"
+  ],
+  "statementMd": "You are given a binary string `s` consisting only of zeroes and ones.\n\nA substring of `s` is considered balanced if** all zeroes are before ones** and the number of zeroes is equal to the number of ones inside the substring. Notice that the empty substring is considered a balanced substring.\n\nReturn *the length of the longest balanced substring of *`s`.\n\nA **substring** is a contiguous sequence of characters within a string.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** s = \"01000111\"\n**Output:** 6\n**Explanation:** The longest balanced substring is \"000111\", which has length 6.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** s = \"00111\"\n**Output:** 4\n**Explanation:** The longest balanced substring is \"0011\", which has length 4. \n\n```\n\n**Example 3:**\n\n```\n\n**Input:** s = \"111\"\n**Output:** 0\n**Explanation:** There is no balanced substring except the empty substring, so the answer is 0.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= s.length <= 50`\n\n- `'0' <= s[i] <= '1'`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Consider iterating over each subarray and checking if it’s balanced or not."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Among all balanced subarrays, the answer is the longest one of them."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

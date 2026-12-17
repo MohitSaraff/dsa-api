@@ -1,0 +1,47 @@
+{
+  "id": 967,
+  "slug": "choose-numbers-from-two-arrays-in-range",
+  "title": "Choose Numbers From Two Arrays in Range",
+  "difficulty": "Hard",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Dynamic Programming"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "If you know the possible sums you can get for a range [l, r], how can you use this information to calculate the possible sums you can get for a range [l, r + 1]?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "For the range [l, r], if it is possible to choose elements such that the sum of elements you picked from nums1 is x and the sum of elements you picked from nums2 is y, then (x + nums1[r + 1], y) and (x, y + nums2[r + 1]) are possible sums you can get in the range [l, r + 1]."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "How can we save the possible sums obtainable at a given index so that we can reuse this information later?"
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "intersection-of-two-arrays",
+    "intersection-of-two-arrays-ii",
+    "minimum-xor-sum-of-two-arrays",
+    "minimize-product-sum-of-two-arrays"
+  ],
+  "hasPythonJudge": false
+}

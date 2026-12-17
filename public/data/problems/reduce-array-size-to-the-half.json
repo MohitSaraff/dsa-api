@@ -1,0 +1,45 @@
+{
+  "id": 0,
+  "slug": "reduce-array-size-to-the-half",
+  "title": "Reduce Array Size to The Half",
+  "difficulty": "Medium",
+  "pattern": "heap-priority-queue",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "Greedy",
+    "Sorting",
+    "Heap (Priority Queue)"
+  ],
+  "statementMd": "You are given an integer array `arr`. You can choose a set of integers and remove all the occurrences of these integers in the array.\n\nReturn *the minimum size of the set so that **at least** half of the integers of the array are removed*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** arr = [3,3,3,3,5,5,5,2,2,7]\n**Output:** 2\n**Explanation:** Choosing {3,7} will make the new array [5,5,5,2,2] which has size 5 (i.e equal to half of the size of the old array).\nPossible sets of size 2 are {3,5},{3,2},{5,2}.\nChoosing set {2,7} is not possible as it will make the new array [3,3,3,3,5,5,5] which has a size greater than half of the size of the old array.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** arr = [7,7,7,7,7,7]\n**Output:** 1\n**Explanation:** The only possible set you can choose is {7}. This will make the new array empty.\n\n```\n\n \n\n**Constraints:**\n\n- `2 <= arr.length <= 105`\n\n- `arr.length` is even.\n\n- `1 <= arr[i] <= 105`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Count the frequency of each integer in the array."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Start with an empty set, add to the set the integer with the maximum frequency."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Keep Adding the integer with the max frequency until you remove at least half of the integers."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

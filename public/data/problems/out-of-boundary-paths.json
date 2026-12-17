@@ -1,0 +1,101 @@
+{
+  "id": 706,
+  "slug": "out-of-boundary-paths",
+  "title": "Out of Boundary Paths",
+  "difficulty": "Medium",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Dynamic Programming"
+  ],
+  "statementMd": "There is an `m x n` grid with a ball. The ball is initially at the position `[startRow, startColumn]`. You are allowed to move the ball to one of the four adjacent cells in the grid (possibly out of the grid crossing the grid boundary). You can apply **at most** `maxMove` moves to the ball.\n\nGiven the five integers `m`, `n`, `maxMove`, `startRow`, `startColumn`, return the number of paths to move the ball out of the grid boundary. Since the answer can be very large, return it **modulo** `109 + 7`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** m = 2, n = 2, maxMove = 2, startRow = 0, startColumn = 0\n**Output:** 6\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** m = 1, n = 3, maxMove = 3, startRow = 0, startColumn = 1\n**Output:** 12\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= m, n <= 50`\n\n- `0 <= maxMove <= 50`\n\n- `0 <= startRow < m`\n\n- `0 <= startColumn < n`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Is traversing every path feasible? There are many possible paths for a small matrix. Try to optimize it."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Can we use some space to store the number of paths and update them after every move?"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "One obvious thing: the ball will go out of the boundary only by crossing it. Also, there is only one possible way the ball can go out of the boundary from the boundary cell except for corner cells. From the corner cell, the ball can go out in two different ways.\r\n\r\nCan you use this thing to solve the problem?"
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n public:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"arr\":[1,2,3,4,5]}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"arr\":[-1,-2,-3,-4,-5]}",
+      "expectedStdout": "-1"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"arr\":[]}",
+      "expectedStdout": "null"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"arr\":[10,20,30,40,50,60]}",
+      "expectedStdout": "60"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"arr\":[5,5,5,5,5]}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"arr\":[-10,0,10]}",
+      "expectedStdout": "10"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution {\n public:\n  int findPaths(int m, int n, int maxMove, int startRow, int startColumn) {\n    constexpr int kMod = 1'000'000'007;\n    const vector<int> dirs{0, 1, 0, -1, 0};\n    int ans = 0;\n    // dp[i][j] := # of paths to move the ball (i, j) out of bound\n    vector<vector<int>> dp(m, vector<int>(n));\n    dp[startRow][startColumn] = 1;\n\n    while (maxMove--) {\n      vector<vector<int>> newDp(m, vector<int>(n));\n      for (int r = 0; r < m; ++r)\n        for (int c = 0; c < n; ++c)\n          if (dp[r][c] > 0)\n            for (int k = 0; k < 4; ++k) {\n              const int x = r + dirs[k];\n              const int y = c + dirs[k + 1];\n              if (x < 0 || x == m || y < 0 || y == n)\n                ans = (ans + dp[r][c]) % kMod;\n              else\n                newDp[x][y] = (newDp[x][y] + dp[r][c]) % kMod;\n            }\n      dp = move(newDp);\n    }\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int findPaths(int m, int n, int maxMove, int startRow, int startColumn) {\n    this.m = m;\n    this.n = n;\n    // dp[k][i][j] := # of paths to move the ball (i, j) out of bound w/ k moves\n    dp = new Integer[maxMove + 1][m][n];\n    return findPaths(maxMove, startRow, startColumn);\n  }\n\n  private static final int kMod = 1_000_000_007;\n  private int m;\n  private int n;\n  private Integer[][][] dp;\n\n  private int findPaths(int k, int i, int j) {\n    if (i < 0 || i == m || j < 0 || j == n)\n      return 1;\n    if (k == 0)\n      return 0;\n    if (dp[k][i][j] != null)\n      return dp[k][i][j];\n    return dp[k][i][j] = ((findPaths(k - 1, i + 1, j) + findPaths(k - 1, i - 1, j)) % kMod +\n                          (findPaths(k - 1, i, j + 1) + findPaths(k - 1, i, j - 1)) % kMod) %\n                         kMod;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int findPaths(int m, int n, int maxMove, int startRow, int startColumn) {\n    this->m = m;\n    this->n = n;\n    // dp[k][i][j] := # of paths to move the ball (i, j) out of bound w/ k moves\n    dp.resize(maxMove + 1, vector<vector<int>>(m, vector<int>(n, -1)));\n    return findPaths(maxMove, startRow, startColumn);\n  }\n\n private:\n  constexpr static int kMod = 1'000'000'007;\n  int m;\n  int n;\n  vector<vector<vector<int>>> dp;\n\n  int findPaths(int k, int i, int j) {\n    if (i < 0 || i == m || j < 0 || j == n)\n      return 1;\n    if (k == 0)\n      return 0;\n    if (dp[k][i][j] != -1)\n      return dp[k][i][j];\n    return dp[k][i][j] =\n      ((findPaths(k - 1, i + 1, j) + findPaths(k - 1, i - 1, j)) % kMod +\n       (findPaths(k - 1, i, j + 1) + findPaths(k - 1, i, j - 1)) % kMod) %\n        kMod;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "knight-probability-in-chessboard",
+    "execution-of-all-suffix-instructions-staying-in-a-grid"
+  ],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,47 @@
+{
+  "id": 0,
+  "slug": "implement-trie-ii-prefix-tree",
+  "title": "Implement Trie II (Prefix Tree)",
+  "difficulty": "Medium",
+  "pattern": "tries",
+  "topics": [
+    "Hash Table",
+    "String",
+    "Design",
+    "Trie"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Try to solve the first version first and reuse your code."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "To implement the delete function, you should delete the trie nodes of the word if they are not shared with other words."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "You should keep for each trie node a counter of how many words share this node."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "implement-trie-prefix-tree",
+    "encrypt-and-decrypt-strings"
+  ],
+  "hasPythonJudge": false
+}

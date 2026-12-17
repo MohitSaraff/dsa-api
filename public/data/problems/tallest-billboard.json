@@ -1,0 +1,96 @@
+{
+  "id": 777,
+  "slug": "tallest-billboard",
+  "title": "Tallest Billboard",
+  "difficulty": "Hard",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Dynamic Programming"
+  ],
+  "statementMd": "You are installing a billboard and want it to have the largest height. The billboard will have two steel supports, one on each side. Each steel support must be an equal height.\n\nYou are given a collection of `rods` that can be welded together. For example, if you have rods of lengths `1`, `2`, and `3`, you can weld them together to make a support of length `6`.\n\nReturn *the largest possible height of your billboard installation*. If you cannot support the billboard, return `0`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** rods = [1,2,3,6]\n**Output:** 6\n**Explanation:** We have two disjoint subsets {1,2,3} and {6}, which have the same sum = 6.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** rods = [1,2,3,4,5,6]\n**Output:** 10\n**Explanation:** We have two disjoint subsets {2,3,5} and {4,6}, which have the same sum = 10.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** rods = [1,2]\n**Output:** 0\n**Explanation:** The billboard cannot be supported, so we return 0.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= rods.length <= 20`\n\n- `1 <= rods[i] <= 1000`\n\n- `sum(rods[i]) <= 5000`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a dynamic programming to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n public:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"nums\":[1,2,3,4,5]}",
+      "expectedStdout": "15"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"nums\":[5,4,3,2,1]}",
+      "expectedStdout": "0"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"nums\":[]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"nums\":[1]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"nums\":[1,1,1,1,1]}",
+      "expectedStdout": "5"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution {\n public:\n  int tallestBillboard(vector<int>& rods) {\n    const int sum = accumulate(begin(rods), end(rods), 0);\n    // dp[i] := max min-height of using rods so far to pile two piles that have\n    // Height difference i\n    vector<int> dp(sum + 1, -1);\n    dp[0] = 0;\n\n    for (const int h : rods) {\n      vector<int> prev(dp);\n      for (int i = 0; i <= sum - h; ++i) {\n        if (prev[i] < 0)\n          continue;\n        // don't use this rod\n        dp[i] = max(dp[i], prev[i]);\n        // Put on the taller pile\n        dp[i + h] = max(dp[i + h], prev[i]);\n        // Put on the shorter pile\n        dp[abs(i - h)] = max(dp[abs(i - h)], prev[i] + min(i, h));\n      }\n    }\n\n    return dp[0];\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int tallestBillboard(int[] rods) {\n    final int n = rods.length;\n    final int sum = Arrays.stream(rods).sum();\n    // dp[i][j] := max min-height of using rods[0..i) to pile two piles that\n    // Have height difference j\n    int[][] dp = new int[n + 1][sum + 1];\n    Arrays.stream(dp).forEach(row -> Arrays.fill(row, -1));\n    dp[0][0] = 0;\n\n    for (int i = 1; i <= n; ++i) {\n      final int h = rods[i - 1];\n      for (int j = 0; j <= sum - h; ++j) {\n        if (dp[i - 1][j] < 0)\n          continue;\n        // don't use rods[i - 1]\n        dp[i][j] = Math.max(dp[i][j], dp[i - 1][j]);\n        // Put on the taller pile\n        dp[i][j + h] = Math.max(dp[i][j + h], dp[i - 1][j]);\n        // Put on the shorter pile\n        dp[i][Math.abs(j - h)] = Math.max(dp[i][Math.abs(j - h)], dp[i - 1][j] + Math.min(j, h));\n      }\n    }\n\n    return dp[n][0];\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int tallestBillboard(vector<int>& rods) {\n    const int n = rods.size();\n    const int sum = accumulate(begin(rods), end(rods), 0);\n    // dp[i][j] := max min-height of using rods[0..i) to pile two piles that\n    // Have height difference j\n    vector<vector<int>> dp(n + 1, vector<int>(sum + 1, -1));\n    dp[0][0] = 0;\n\n    for (int i = 1; i <= n; ++i) {\n      const int h = rods[i - 1];\n      for (int j = 0; j <= sum - h; ++j) {\n        if (dp[i - 1][j] < 0)\n          continue;\n        // don't use rods[i - 1]\n        dp[i][j] = max(dp[i][j], dp[i - 1][j]);\n        // Put on the taller pile\n        dp[i][j + h] = max(dp[i][j + h], dp[i - 1][j]);\n        // Put on the shorter pile\n        dp[i][abs(j - h)] = max(dp[i][abs(j - h)], dp[i - 1][j] + min(j, h));\n      }\n    }\n\n    return dp[n][0];\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "partition-array-into-two-arrays-to-minimize-sum-difference"
+  ],
+  "hasPythonJudge": false
+}

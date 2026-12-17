@@ -1,0 +1,47 @@
+{
+  "id": 0,
+  "slug": "shortest-path-to-get-food",
+  "title": "Shortest Path to Get Food",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Breadth-First Search",
+    "Matrix"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Run BFS starting from the '*' position."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Keep the current number of the steps as a state in the queue."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "The first time you reach a food, return the number of steps as the answer."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "01-matrix",
+    "shortest-path-in-a-grid-with-obstacles-elimination",
+    "amount-of-time-for-binary-tree-to-be-infected"
+  ],
+  "hasPythonJudge": false
+}

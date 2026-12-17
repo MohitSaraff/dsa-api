@@ -1,0 +1,72 @@
+{
+  "id": 0,
+  "slug": "best-meeting-point",
+  "title": "Best Meeting Point",
+  "difficulty": "Hard",
+  "pattern": "math-geometry",
+  "topics": [
+    "Array",
+    "Math",
+    "Sorting",
+    "Matrix"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Try to solve it in one dimension first. How can this solution apply to the two dimension case?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a math geometry to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def minTotalDistance(self, grid: List[List[int]]) -> int:\n    m = len(grid)\n    n = len(grid[0])\n    # I indices s.t. grid[i][j] == 1\n    I = [i for i in range(m) for j in range(n) if grid[i][j]]\n    # J indices s.t. grid[i][j] == 1\n    J = [j for j in range(n) for i in range(m) if grid[i][j]]\n\n    def minTotalDistance(grid: List[int]) -> int:\n      summ = 0\n      i = 0\n      j = len(grid) - 1\n\n      while i < j:\n        summ += grid[j] - grid[i]\n        i += 1\n        j -= 1\n\n      return summ\n\n    # Sum(i - median(I)) + sum(j - median(J))\n    return minTotalDistance(I) + minTotalDistance(J)",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int minTotalDistance(int[][] grid) {\n    final int m = grid.length;\n    final int n = grid[0].length;\n    List<Integer> I = new ArrayList<>(); // I indices s.t. grid[i][j] == 1\n    List<Integer> J = new ArrayList<>(); // J indices s.t. grid[i][j] == 1\n\n    for (int i = 0; i < m; ++i)\n      for (int j = 0; j < n; ++j)\n        if (grid[i][j] == 1)\n          I.add(i);\n\n    for (int j = 0; j < n; ++j)\n      for (int i = 0; i < m; ++i)\n        if (grid[i][j] == 1)\n          J.add(j);\n\n    // Sum(i - median(I)) + sum(j - median(J))\n    return minTotalDistance(I) + minTotalDistance(J);\n  }\n\n  private int minTotalDistance(List<Integer> grid) {\n    int sum = 0;\n    int i = 0;\n    int j = grid.size() - 1;\n\n    while (i < j)\n      sum += grid.get(j--) - grid.get(i++);\n\n    return sum;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int minTotalDistance(vector<vector<int>>& grid) {\n    const int m = grid.size();\n    const int n = grid[0].size();\n    vector<int> I;  // I indices s.t. grid[i][j] == 1\n    vector<int> J;  // J indices s.t. grid[i][j] == 1\n\n    for (int i = 0; i < m; ++i)\n      for (int j = 0; j < n; ++j)\n        if (grid[i][j])\n          I.push_back(i);\n\n    for (int j = 0; j < n; ++j)\n      for (int i = 0; i < m; ++i)\n        if (grid[i][j])\n          J.push_back(j);\n\n    // Sum(i - median(I)) + sum(j - median(J))\n    return minTotalDistance(I) + minTotalDistance(J);\n  }\n\n private:\n  int minTotalDistance(const vector<int>& grid) {\n    int sum = 0;\n    int i = 0;\n    int j = grid.size() - 1;\n\n    while (i < j)\n      sum += grid[j--] - grid[i++];\n\n    return sum;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "shortest-distance-from-all-buildings",
+    "minimum-moves-to-equal-array-elements-ii"
+  ],
+  "hasPythonJudge": false
+}

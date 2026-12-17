@@ -1,0 +1,194 @@
+{
+  "id": 180,
+  "slug": "knapsack",
+  "title": "Knapsack",
+  "difficulty": "Medium",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "dataset",
+    "dp general"
+  ],
+  "statementMd": "Given weights and values of n items, put these items in a knapsack of capacity W to get the maximum total value in the knapsack. You cannot break an item, either pick the complete item, or don’t pick it (0-1 property). Return 1 if maximum value is greater than or equal to half the sum of all values, otherwise return 0.",
+  "constraintsMd": "- 1 <= values[i] <= 1000\n- 1 <= weights[i] <= 1000\n- 1 <= W <= 1000\n- 1 <= n <= 100",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a dynamic programming to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, W: int, values: list, weights: list) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"W\":10,\"values\":[1,1,1],\"weights\":[1,1,1]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"W\":1000,\"values\":[1000,1000,1000],\"weights\":[1,1,1]}",
+      "expectedStdout": "1"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"W\":50,\"values\":[60,100,120],\"weights\":[10,20,30]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"W\":5,\"values\":[10,20,30],\"weights\":[1,2,3]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"W\":20,\"values\":[5,10,15],\"weights\":[5,10,15]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"W\":100,\"values\":[50,50,50,50],\"weights\":[25,25,25,25]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"W\":15,\"values\":[20,30,40],\"weights\":[5,10,15]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"W\":8,\"values\":[10,20,30,40],\"weights\":[2,4,6,8]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"W\":1,\"values\":[1,2,3],\"weights\":[1,1,1]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"W\":1000,\"values\":[1,2,3,4,5,6,7,8,9,10],\"weights\":[10,20,30,40,50,60,70,80,90,100]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"W\":500,\"values\":[100,200,300,400,500],\"weights\":[100,200,300,400,500]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"W\":200,\"values\":[50,50,50,50,50],\"weights\":[50,50,50,50,50]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"W\":10,\"values\":[5,5,5,5,5],\"weights\":[1,1,1,1,1]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"W\":50,\"values\":[10,20,30,40,50,60,70,80,90,100],\"weights\":[5,5,5,5,5,5,5,5,5,5]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"W\":300,\"values\":[100,100,100,100,100,100],\"weights\":[50,50,50,50,50,50]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"W\":25,\"values\":[10,20,30,40],\"weights\":[5,5,5,5]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 16,
+      "stdin": "{\"W\":999,\"values\":[1,2,3,4,5],\"weights\":[1,2,3,4,5]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"W\":13,\"values\":[10,20,30,40,50],\"weights\":[10,10,10,10,10]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 18,
+      "stdin": "{\"W\":7,\"values\":[100,200,300,400],\"weights\":[1,2,3,4]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 19,
+      "stdin": "{\"W\":42,\"values\":[50,100,150,200,250],\"weights\":[5,10,15,20,25]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 20,
+      "stdin": "{\"W\":98,\"values\":[1,1,1,1,1,1,1,1],\"weights\":[10,20,30,40,50,60,70,80]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"W\":21,\"values\":[5,10,15,20,25,30],\"weights\":[1,2,3,4,5,6]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 22,
+      "stdin": "{\"W\":65,\"values\":[20,40,60,80,100],\"weights\":[5,10,15,20,25]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 23,
+      "stdin": "{\"W\":31,\"values\":[10,20,30,40,50,60,70,80,90],\"weights\":[1,2,3,4,5,6,7,8,9]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 24,
+      "stdin": "{\"W\":900,\"values\":[100,200,300,400,500,600,700,800,900,1000],\"weights\":[100,200,300,400,500,600,700,800,900,1000]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 25,
+      "stdin": "{\"W\":19,\"values\":[5,10,15,20],\"weights\":[1,2,3,4]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 26,
+      "stdin": "{\"W\":46,\"values\":[20,40,60,80],\"weights\":[5,10,15,20]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 27,
+      "stdin": "{\"W\":11,\"values\":[10,20,30,40,50],\"weights\":[1,2,3,4,5]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 28,
+      "stdin": "{\"W\":75,\"values\":[100,200,300,400,500],\"weights\":[50,50,50,50,50]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 29,
+      "stdin": "{\"W\":28,\"values\":[10,20,30,40,50],\"weights\":[5,5,5,5,5]}",
+      "expectedStdout": "1"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

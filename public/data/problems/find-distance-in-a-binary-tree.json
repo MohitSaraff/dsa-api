@@ -1,0 +1,47 @@
+{
+  "id": 0,
+  "slug": "find-distance-in-a-binary-tree",
+  "title": "Find Distance in a Binary Tree",
+  "difficulty": "Medium",
+  "pattern": "trees",
+  "topics": [
+    "Hash Table",
+    "Tree",
+    "Depth-First Search",
+    "Breadth-First Search",
+    "Binary Tree"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Get the LCA of p and q."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "The answer is the sum of distances between p-LCA and q-LCA"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "step-by-step-directions-from-a-binary-tree-node-to-another"
+  ],
+  "hasPythonJudge": false
+}

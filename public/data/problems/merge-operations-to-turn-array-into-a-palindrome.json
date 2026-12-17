@@ -1,0 +1,43 @@
+{
+  "id": 0,
+  "slug": "merge-operations-to-turn-array-into-a-palindrome",
+  "title": "Merge Operations to Turn Array Into a Palindrome",
+  "difficulty": "Medium",
+  "pattern": "two-pointers",
+  "topics": [
+    "Array",
+    "Two Pointers",
+    "Greedy"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Can you find how many operations are needed to make the first element of the array equal to the last element?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Notice that you can use the same idea of the previous hint to make the second element equal to the second last one."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Use the same idea until all elements of the array are used."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

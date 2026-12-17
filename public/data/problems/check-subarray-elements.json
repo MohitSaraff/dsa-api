@@ -1,0 +1,194 @@
+{
+  "id": 10,
+  "slug": "check-subarray-elements",
+  "title": "Check Subarray Elements",
+  "difficulty": "Easy",
+  "pattern": "sliding-window",
+  "topics": [
+    "arrays",
+    "dataset"
+  ],
+  "statementMd": "Given two arrays of integers, arr1 and arr2, determine if all elements of arr1 are present in arr2 with at least the same frequency. Return 1 if true, otherwise return 0.",
+  "constraintsMd": "- -10^9 ≤ arr1[i], arr2[i] ≤ 10^9\n- 1 ≤ arr1.length, arr2.length ≤ 10^5",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a sliding window to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, arr1: list, arr2: list) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"arr1\":[1,2,2],\"arr2\":[1,2,2,3]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"arr1\":[1,2,3],\"arr2\":[1,2]}",
+      "expectedStdout": "0"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"arr1\":[5],\"arr2\":[5]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"arr1\":[5],\"arr2\":[6]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"arr1\":[1,1,1],\"arr2\":[1,1,1,1]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"arr1\":[1,1,1,1],\"arr2\":[1,1,1]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"arr1\":[-1,-2,-2],\"arr2\":[-2,-1,-2,0]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"arr1\":[-1,-2,-2],\"arr2\":[-1,-2]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"arr1\":[0,0,0],\"arr2\":[0,0,0]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"arr1\":[0,0,0],\"arr2\":[0,0,0,0]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"arr1\":[1000000000,-1000000000],\"arr2\":[-1000000000,1000000000]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"arr1\":[1000000000,1000000000],\"arr2\":[1000000000]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"arr1\":[3,2,1],\"arr2\":[1,2,3]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"arr1\":[2,3,4],\"arr2\":[4,3,2,1]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"arr1\":[7,8,9],\"arr2\":[7,8,10]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"arr1\":[4,4,5,5],\"arr2\":[4,4,5,5]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 16,
+      "stdin": "{\"arr1\":[4,4,5,5],\"arr2\":[4,5,5,5]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"arr1\":[10,20,30,40],\"arr2\":[40,30,20,10,50]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 18,
+      "stdin": "{\"arr1\":[1,2,2,3,3,3],\"arr2\":[1,2,2,3,3,3]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 19,
+      "stdin": "{\"arr1\":[1,2,2,3,3,3],\"arr2\":[1,2,3,3,3]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 20,
+      "stdin": "{\"arr1\":[-5,-5,-5,-4],\"arr2\":[-5,-5,-5,-4,-3]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"arr1\":[-5,-5,-5,-4],\"arr2\":[-5,-5,-4]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 22,
+      "stdin": "{\"arr1\":[9,8,7,6,5],\"arr2\":[5,6,7,8,9]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 23,
+      "stdin": "{\"arr1\":[9,8,7,6,5],\"arr2\":[5,6,7,8]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 24,
+      "stdin": "{\"arr1\":[42,42,42,42,42],\"arr2\":[42,42,42,42,42,42]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 25,
+      "stdin": "{\"arr1\":[11,12,13,14,15],\"arr2\":[15,14,13,12,11]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 26,
+      "stdin": "{\"arr1\":[1,3,5,7,9,11],\"arr2\":[11,9,7,5,3,1,13]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 27,
+      "stdin": "{\"arr1\":[2,2,2,3,3,4],\"arr2\":[2,2,3,3,4,4]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 28,
+      "stdin": "{\"arr1\":[8,6,7,5,3,0,9],\"arr2\":[9,0,3,5,7,6,8]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 29,
+      "stdin": "{\"arr1\":[17,18,19,20],\"arr2\":[17,18,19,20,17,18]}",
+      "expectedStdout": "1"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

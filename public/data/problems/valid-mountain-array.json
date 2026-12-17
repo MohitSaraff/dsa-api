@@ -1,0 +1,69 @@
+{
+  "id": 0,
+  "slug": "valid-mountain-array",
+  "title": "Valid Mountain Array",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array"
+  ],
+  "statementMd": "Given an array of integers `arr`, return *`true` if and only if it is a valid mountain array*.\n\nRecall that arr is a mountain array if and only if:\n\n- `arr.length >= 3`\n\n- There exists some `i` with `0 < i < arr.length - 1` such that:\n\n- `arr[0] < arr[1] < ... < arr[i - 1] < arr[i] `\n\n- `arr[i] > arr[i + 1] > ... > arr[arr.length - 1]`\n\n \n\n**Example 1:**\n\n```\n**Input:** arr = [2,1]\n**Output:** false\n\n```\n**Example 2:**\n\n```\n**Input:** arr = [3,5,5]\n**Output:** false\n\n```\n**Example 3:**\n\n```\n**Input:** arr = [0,3,2,1]\n**Output:** true\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= arr.length <= 104`\n\n- `0 <= arr[i] <= 104`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "It's very easy to keep track of a monotonically increasing or decreasing ordering of elements. You just need to be able to determine the start of the valley in the mountain and from that point onwards, it should be a valley i.e. no mini-hills after that. Use this information in regards to the values in the array and you will be able to come up with a straightforward solution."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def validMountainArray(self, A: List[int]) -> bool:\n    if len(A) < 3:\n      return False\n\n    l = 0\n    r = len(A) - 1\n\n    while l + 1 < len(A) and A[l] < A[l + 1]:\n      l += 1\n    while r > 0 and A[r] < A[r - 1]:\n      r -= 1\n\n    return l > 0 and r < len(A) - 1 and l == r",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public boolean validMountainArray(int[] A) {\n    if (A.length < 3)\n      return false;\n\n    int l = 0;\n    int r = A.length - 1;\n\n    while (l + 1 < A.length && A[l] < A[l + 1])\n      ++l;\n    while (r > 0 && A[r] < A[r - 1])\n      --r;\n\n    return l > 0 && r < A.length - 1 && l == r;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  bool validMountainArray(vector<int>& A) {\n    if (A.size() < 3)\n      return false;\n\n    int l = 0;\n    int r = A.size() - 1;\n\n    while (l + 1 < A.size() && A[l] < A[l + 1])\n      ++l;\n    while (r > 0 && A[r] < A[r - 1])\n      --r;\n\n    return l > 0 && r < A.size() - 1 && l == r;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "minimum-number-of-removals-to-make-mountain-array",
+    "beautiful-towers-i"
+  ],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,43 @@
+{
+  "id": 0,
+  "slug": "number-of-black-blocks",
+  "title": "Number of Black Blocks",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "Enumeration"
+  ],
+  "statementMd": "You are given two integers `m` and `n` representing the dimensions of a **0-indexed** `m x n` grid.\n\nYou are also given a **0-indexed** 2D integer matrix `coordinates`, where `coordinates[i] = [x, y]` indicates that the cell with coordinates `[x, y]` is colored **black**. All cells in the grid that do not appear in `coordinates` are **white**.\n\nA block is defined as a `2 x 2` submatrix of the grid. More formally, a block with cell `[x, y]` as its top-left corner where `0 <= x < m - 1` and `0 <= y < n - 1` contains the coordinates `[x, y]`, `[x + 1, y]`, `[x, y + 1]`, and `[x + 1, y + 1]`.\n\nReturn *a **0-indexed** integer array* `arr` *of size* `5` *such that* `arr[i]` *is the number of blocks that contains exactly* `i` ***black** cells*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** m = 3, n = 3, coordinates = [[0,0]]\n**Output:** [3,1,0,0,0]\n**Explanation:** The grid looks like this:\n\nThere is only 1 block with one black cell, and it is the block starting with cell [0,0].\nThe other 3 blocks start with cells [0,1], [1,0] and [1,1]. They all have zero black cells.\nThus, we return [3,1,0,0,0].\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** m = 3, n = 3, coordinates = [[0,0],[1,1],[0,2]]\n**Output:** [0,2,2,0,0]\n**Explanation:** The grid looks like this:\n\nThere are 2 blocks with two black cells (the ones starting with cell coordinates [0,0] and [0,1]).\nThe other 2 blocks have starting cell coordinates of [1,0] and [1,1]. They both have 1 black cell.\nTherefore, we return [0,2,2,0,0].\n\n```\n\n \n\n**Constraints:**\n\n- `2 <= m <= 105`\n\n- `2 <= n <= 105`\n\n- `0 <= coordinates.length <= 104`\n\n- `coordinates[i].length == 2`\n\n- `0 <= coordinates[i][0] < m`\n\n- `0 <= coordinates[i][1] < n`\n\n- It is guaranteed that `coordinates` contains pairwise distinct coordinates.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "The number of blocks is too much but the number of black cells is less than that."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "It means the number of blocks with at least one black cell is O(|coordinates|). let’s just hold them."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Iterate through the coordinates and update the block counts accordingly. For each coordinate, determine which block(s) it belongs to and increment the count of black cells for those block(s)."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

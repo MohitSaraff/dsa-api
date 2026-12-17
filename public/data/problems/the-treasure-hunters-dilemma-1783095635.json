@@ -1,0 +1,80 @@
+{
+  "id": 500,
+  "slug": "the-treasure-hunters-dilemma-1783095635",
+  "title": "The Treasure Hunter's Dilemma",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [],
+  "statementMd": "A treasure hunter is given a map with various locations marked. Each location has a treasure value and a danger level associated with it. The treasure hunter can only visit a limited number of locations due to the danger level. Given a list of locations with their treasure values and danger levels, determine the maximum treasure that can be collected without exceeding the danger threshold. The locations are represented as a list of tuples, where each tuple contains the treasure value and the danger level. The danger threshold is given as a separate parameter. **Example:** For locations `[(10, 2), (20, 3), (30, 1)]` and a danger threshold of `4`, the maximum treasure that can be collected is `40` by visiting the locations with treasure values `10` and `30`. **Constraints:** - The number of locations is between `1` and `100`. - The treasure value of each location is between `1` and `1000`. - The danger level of each location is between `1` and `10`. - The danger threshold is between `1` and `20`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, locations: list[list[int]], threshold: int) -> int:\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"locations\":[[10,2],[20,3],[30,1]],\"threshold\":4}",
+      "expectedStdout": "40"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"locations\":[[15,5],[25,4],[10,3]],\"threshold\":7}",
+      "expectedStdout": "35"
+    },
+    {
+      "order": 2,
+      "stdin": "{\"locations\":[[100,10]],\"threshold\":5}",
+      "expectedStdout": "0"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 3,
+      "stdin": "{\"locations\":[[5,1],[5,1],[5,1],[5,1]],\"threshold\":3}",
+      "expectedStdout": "15"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"locations\":[[50,5],[60,6],[70,7]],\"threshold\":10}",
+      "expectedStdout": "50"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"locations\":[[1,1]],\"threshold\":20}",
+      "expectedStdout": "1"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Optimal Solution",
+      "language": "python",
+      "code": "class Solution:\n    def solve(self, locations: list[list[int]], threshold: int) -> int:\n        dp = [0] * (threshold + 1)\n        for treasure, danger in locations:\n            for w in range(threshold, danger - 1, -1):\n                dp[w] = max(dp[w], dp[w - danger] + treasure)\n        return max(dp)",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

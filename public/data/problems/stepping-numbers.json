@@ -1,0 +1,45 @@
+{
+  "id": 0,
+  "slug": "stepping-numbers",
+  "title": "Stepping Numbers",
+  "difficulty": "Medium",
+  "pattern": "backtracking",
+  "topics": [
+    "Math",
+    "Backtracking",
+    "Breadth-First Search"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Try to generate the numbers using recursion."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "In one step in the recursion, add a valid digit to the right of the current number."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Save the number if it's in the range between low and high."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "count-stepping-numbers-in-range"
+  ],
+  "hasPythonJudge": false
+}

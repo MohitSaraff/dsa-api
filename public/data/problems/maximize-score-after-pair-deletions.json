@@ -1,0 +1,42 @@
+{
+  "id": 0,
+  "slug": "maximize-score-after-pair-deletions",
+  "title": "Maximize Score After Pair Deletions",
+  "difficulty": "Medium",
+  "pattern": "greedy",
+  "topics": [
+    "Array",
+    "Greedy"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "The number of operations is `floor((n - 1) / 2)`, so the number of remaining elements is `n - 2 * floor((n - 1) / 2)`."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "There will be either 1 or 2 elements remaining."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "If there is 1 element remaining, let it be the minimum element."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

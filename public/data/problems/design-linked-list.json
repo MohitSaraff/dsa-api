@@ -1,0 +1,69 @@
+{
+  "id": 0,
+  "slug": "design-linked-list",
+  "title": "Design Linked List",
+  "difficulty": "Medium",
+  "pattern": "linked-list",
+  "topics": [
+    "Linked List",
+    "Design"
+  ],
+  "statementMd": "Design your implementation of the linked list. You can choose to use a singly or doubly linked list.\n\nA node in a singly linked list should have two attributes: `val` and `next`. `val` is the value of the current node, and `next` is a pointer/reference to the next node.\n\nIf you want to use the doubly linked list, you will need one more attribute `prev` to indicate the previous node in the linked list. Assume all nodes in the linked list are **0-indexed**.\n\nImplement the `MyLinkedList` class:\n\n- `MyLinkedList()` Initializes the `MyLinkedList` object.\n\n- `int get(int index)` Get the value of the `indexth` node in the linked list. If the index is invalid, return `-1`.\n\n- `void addAtHead(int val)` Add a node of value `val` before the first element of the linked list. After the insertion, the new node will be the first node of the linked list.\n\n- `void addAtTail(int val)` Append a node of value `val` as the last element of the linked list.\n\n- `void addAtIndex(int index, int val)` Add a node of value `val` before the `indexth` node in the linked list. If `index` equals the length of the linked list, the node will be appended to the end of the linked list. If `index` is greater than the length, the node **will not be inserted**.\n\n- `void deleteAtIndex(int index)` Delete the `indexth` node in the linked list, if the index is valid.\n\n \n\n**Example 1:**\n\n```\n\n**Input**\n[\"MyLinkedList\", \"addAtHead\", \"addAtTail\", \"addAtIndex\", \"get\", \"deleteAtIndex\", \"get\"]\n[[], [1], [3], [1, 2], [1], [1], [1]]\n**Output**\n[null, null, null, null, 2, null, 3]\n\n**Explanation**\nMyLinkedList myLinkedList = new MyLinkedList();\nmyLinkedList.addAtHead(1);\nmyLinkedList.addAtTail(3);\nmyLinkedList.addAtIndex(1, 2);    // linked list becomes 1->2->3\nmyLinkedList.get(1);              // return 2\nmyLinkedList.deleteAtIndex(1);    // now the linked list is 1->3\nmyLinkedList.get(1);              // return 3\n\n```\n\n \n\n**Constraints:**\n\n- `0 <= index, val <= 1000`\n\n- Please do not use the built-in LinkedList library.\n\n- At most `2000` calls will be made to `get`, `addAtHead`, `addAtTail`, `addAtIndex` and `deleteAtIndex`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a linked list to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass ListNode:\n  def __init__(self, x):\n    self.val = x\n    self.next = None\n\n\nclass MyLinkedList:\n  def __init__(self):\n    self.length = 0\n    self.dummy = ListNode(0)\n\n  def get(self, index: int) -> int:\n    if index < 0 or index >= self.length:\n      return -1\n    curr = self.dummy.next\n    for _ in range(index):\n      curr = curr.next\n    return curr.val\n\n  def addAtHead(self, val: int) -> None:\n    curr = self.dummy.next\n    self.dummy.next = ListNode(val)\n    self.dummy.next.next = curr\n    self.length += 1\n\n  def addAtTail(self, val: int) -> None:\n    curr = self.dummy\n    while curr.next:\n      curr = curr.next\n    curr.next = ListNode(val)\n    self.length += 1\n\n  def addAtIndex(self, index: int, val: int) -> None:\n    if index > self.length:\n      return\n    curr = self.dummy\n    for _ in range(index):\n      curr = curr.next\n    temp = curr.next\n    curr.next = ListNode(val)\n    curr.next.next = temp\n    self.length += 1\n\n  def deleteAtIndex(self, index: int) -> None:\n    if index < 0 or index >= self.length:\n      return\n    curr = self.dummy\n    for _ in range(index):\n      curr = curr.next\n    temp = curr.next\n    curr.next = temp.next\n    self.length -= 1",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class MyLinkedList {\n  private class ListNode {\n    int val;\n    ListNode next;\n    public ListNode(int val) {\n      this.val = val;\n      this.next = null;\n    }\n  }\n\n  public int get(int index) {\n    if (index < 0 || index >= length)\n      return -1;\n    ListNode curr = dummy.next;\n    for (int i = 0; i < index; ++i)\n      curr = curr.next;\n    return curr.val;\n  }\n\n  public void addAtHead(int val) {\n    ListNode head = dummy.next;\n    ListNode node = new ListNode(val);\n    node.next = head;\n    dummy.next = node;\n    ++length;\n  }\n\n  public void addAtTail(int val) {\n    ListNode curr = dummy;\n    while (curr.next != null)\n      curr = curr.next;\n    curr.next = new ListNode(val);\n    ++length;\n  }\n\n  public void addAtIndex(int index, int val) {\n    if (index > length)\n      return;\n    ListNode curr = dummy;\n    for (int i = 0; i < index; ++i)\n      curr = curr.next;\n    ListNode cache = curr.next;\n    ListNode node = new ListNode(val);\n    node.next = cache;\n    curr.next = node;\n    ++length;\n  }\n\n  public void deleteAtIndex(int index) {\n    if (index < 0 || index >= length)\n      return;\n    ListNode curr = dummy;\n    for (int i = 0; i < index; ++i)\n      curr = curr.next;\n    ListNode cache = curr.next;\n    curr.next = cache.next;\n    --length;\n  }\n\n  int length = 0;\n  ListNode dummy = new ListNode(0);\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class MyLinkedList {\n  struct ListNode {\n    int val;\n    ListNode* next;\n    ListNode(int x) : val(x), next(nullptr) {}\n  };\n\n public:\n  int get(int index) {\n    if (index < 0 || index >= length)\n      return -1;\n    ListNode* curr = dummy.next;\n    for (int i = 0; i < index; ++i)\n      curr = curr->next;\n    return curr->val;\n  }\n\n  void addAtHead(int val) {\n    ListNode* head = dummy.next;\n    ListNode* node = new ListNode(val);\n    node->next = head;\n    dummy.next = node;\n    ++length;\n  }\n\n  void addAtTail(int val) {\n    ListNode* curr = &dummy;\n    while (curr->next)\n      curr = curr->next;\n    curr->next = new ListNode(val);\n    ++length;\n  }\n\n  void addAtIndex(int index, int val) {\n    if (index > length)\n      return;\n    ListNode* curr = &dummy;\n    for (int i = 0; i < index; ++i)\n      curr = curr->next;\n    ListNode* cache = curr->next;\n    ListNode* node = new ListNode(val);\n    node->next = cache;\n    curr->next = node;\n    ++length;\n  }\n\n  void deleteAtIndex(int index) {\n    if (index < 0 || index >= length)\n      return;\n    ListNode* curr = &dummy;\n    for (int i = 0; i < index; ++i)\n      curr = curr->next;\n    ListNode* cache = curr->next;\n    curr->next = cache->next;\n    --length;\n    delete cache;\n  }\n\n private:\n  int length = 0;\n  ListNode dummy = ListNode(0);\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "design-skiplist"
+  ],
+  "hasPythonJudge": false
+}

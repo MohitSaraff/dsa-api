@@ -1,0 +1,44 @@
+{
+  "id": 0,
+  "slug": "kth-missing-positive-number",
+  "title": "Kth Missing Positive Number",
+  "difficulty": "Easy",
+  "pattern": "binary-search",
+  "topics": [
+    "Array",
+    "Binary Search"
+  ],
+  "statementMd": "Given an array `arr` of positive integers sorted in a **strictly increasing order**, and an integer `k`.\n\nReturn *the* `kth` ***positive** integer that is **missing** from this array.*\n\n \n\n**Example 1:**\n\n```\n\n**Input:** arr = [2,3,4,7,11], k = 5\n**Output:** 9\n**Explanation: **The missing positive integers are [1,5,6,8,9,10,12,13,...]. The 5th missing positive integer is 9.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** arr = [1,2,3,4], k = 2\n**Output:** 6\n**Explanation: **The missing positive integers are [5,6,7,...]. The 2nd missing positive integer is 6.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= arr.length <= 1000`\n\n- `1 <= arr[i] <= 1000`\n\n- `1 <= k <= 1000`\n\n- `arr[i] < arr[j]` for `1 <= i < j <= arr.length`\n\n \n\n**Follow up:**\n\nCould you solve this problem in less than O(n) complexity?",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Keep track of how many positive numbers are missing as you scan the array."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a binary search to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "append-k-integers-with-minimal-sum"
+  ],
+  "hasPythonJudge": false
+}

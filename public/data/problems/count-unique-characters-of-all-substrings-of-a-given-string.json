@@ -1,0 +1,97 @@
+{
+  "id": 753,
+  "slug": "count-unique-characters-of-all-substrings-of-a-given-string",
+  "title": "Count Unique Characters of All Substrings of a Given String",
+  "difficulty": "Hard",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Hash Table",
+    "String",
+    "Dynamic Programming"
+  ],
+  "statementMd": "Let's define a function `countUniqueChars(s)` that returns the number of unique characters in `s`.\n\n- For example, calling `countUniqueChars(s)` if `s = \"LEETCODE\"` then `\"L\"`, `\"T\"`, `\"C\"`, `\"O\"`, `\"D\"` are the unique characters since they appear only once in `s`, therefore `countUniqueChars(s) = 5`.\n\nGiven a string `s`, return the sum of `countUniqueChars(t)` where `t` is a substring of `s`. The test cases are generated such that the answer fits in a 32-bit integer.\n\nNotice that some substrings can be repeated so in this case you have to count the repeated ones too.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** s = \"ABC\"\n**Output:** 10\n**Explanation: **All possible substrings are: \"A\",\"B\",\"C\",\"AB\",\"BC\" and \"ABC\".\nEvery substring is composed with only unique letters.\nSum of lengths of all substring is 1 + 1 + 1 + 2 + 2 + 3 = 10\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** s = \"ABA\"\n**Output:** 8\n**Explanation: **The same as example 1, except `countUniqueChars`(\"ABA\") = 1.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** s = \"LEETCODE\"\n**Output:** 92\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= s.length <= 105`\n\n- `s` consists of uppercase English letters only.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a dynamic programming to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n  def uniqueLetterString(self, s: str) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"s1\":\"abcde\",\"s2\":\"cdeab\"}",
+      "expectedStdout": "true"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"s1\":\"hello\",\"s2\":\"ohell\"}",
+      "expectedStdout": "true"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"s1\":\"\",\"s2\":\"\"}",
+      "expectedStdout": "true"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"s1\":\"a\",\"s2\":\"b\"}",
+      "expectedStdout": "false"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"s1\":\"abcde\",\"s2\":\"abcdf\"}",
+      "expectedStdout": "false"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def uniqueLetterString(self, s: str) -> int:\n    ans = 0\n    count = 0\n    lastCount = [0] * 26\n    lastSeen = [-1] * 26\n\n    for i, c in enumerate(s):\n      c = ord(c) - ord('A')\n      currentCount = i - lastSeen[c]\n      count = count - lastCount[c] + currentCount\n      lastCount[c] = currentCount\n      lastSeen[c] = i\n      ans += count\n\n    return ans",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int uniqueLetterString(String s) {\n    int ans = 0;\n    int count = 0;\n    int[] lastCount = new int[26];\n    int[] lastSeen = new int[26];\n    Arrays.fill(lastSeen, -1);\n\n    for (int i = 0; i < s.length(); ++i) {\n      final int c = s.charAt(i) - 'A';\n      final int currentCount = i - lastSeen[c];\n      count = count - lastCount[c] + currentCount;\n      lastCount[c] = currentCount;\n      lastSeen[c] = i;\n      ans += count;\n    }\n\n    return ans;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int uniqueLetterString(string s) {\n    int ans = 0;\n    int count = 0;\n    vector<int> lastCount(26);\n    vector<int> lastSeen(26, -1);\n\n    for (int i = 0; i < s.length(); ++i) {\n      const int c = s[i] - 'A';\n      const int currentCount = i - lastSeen[c];\n      count = count - lastCount[c] + currentCount;\n      lastCount[c] = currentCount;\n      lastSeen[c] = i;\n      ans += count;\n    }\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "total-appeal-of-a-string"
+  ],
+  "hasPythonJudge": false
+}

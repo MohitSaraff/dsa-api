@@ -1,0 +1,42 @@
+{
+  "id": 0,
+  "slug": "decode-the-message",
+  "title": "Decode the Message",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Hash Table",
+    "String"
+  ],
+  "statementMd": "You are given the strings `key` and `message`, which represent a cipher key and a secret message, respectively. The steps to decode `message` are as follows:\n\n- Use the **first** appearance of all 26 lowercase English letters in `key` as the **order** of the substitution table.\n\n- Align the substitution table with the regular English alphabet.\n\n- Each letter in `message` is then **substituted** using the table.\n\n- Spaces `' '` are transformed to themselves.\n\n- For example, given `key = \"**hap**p**y** **bo**y\"` (actual key would have **at least one** instance of each letter in the alphabet), we have the partial substitution table of (`'h' -> 'a'`, `'a' -> 'b'`, `'p' -> 'c'`, `'y' -> 'd'`, `'b' -> 'e'`, `'o' -> 'f'`).\n\nReturn *the decoded message*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** key = \"the quick brown fox jumps over the lazy dog\", message = \"vkbs bs t suepuv\"\n**Output:** \"this is a secret\"\n**Explanation:** The diagram above shows the substitution table.\nIt is obtained by taking the first appearance of each letter in \"**the** **quick** **brown** **f**o**x** **j**u**mps** o**v**er the **lazy** **d**o**g**\".\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** key = \"eljuxhpwnyrdgtqkviszcfmabo\", message = \"zwx hnfx lqantp mnoeius ycgk vcnjrdb\"\n**Output:** \"the five boxing wizards jump quickly\"\n**Explanation:** The diagram above shows the substitution table.\nIt is obtained by taking the first appearance of each letter in \"**eljuxhpwnyrdgtqkviszcfmabo**\".\n\n```\n\n \n\n**Constraints:**\n\n- `26 <= key.length <= 2000`\n\n- `key` consists of lowercase English letters and `' '`.\n\n- `key` contains every letter in the English alphabet (`'a'` to `'z'`) **at least once**.\n\n- `1 <= message.length <= 2000`\n\n- `message` consists of lowercase English letters and `' '`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Iterate through the characters in the key to construct a mapping to the English alphabet."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Make sure to check that the current character is not already in the mapping (only the first appearance is considered)."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Map the characters in the message according to the constructed mapping."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

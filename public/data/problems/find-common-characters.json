@@ -1,0 +1,70 @@
+{
+  "id": 0,
+  "slug": "find-common-characters",
+  "title": "Find Common Characters",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "String"
+  ],
+  "statementMd": "Given a string array `words`, return *an array of all characters that show up in all strings within the *`words`* (including duplicates)*. You may return the answer in **any order**.\n\n \n\n**Example 1:**\n\n```\n**Input:** words = [\"bella\",\"label\",\"roller\"]\n**Output:** [\"e\",\"l\",\"l\"]\n\n```\n**Example 2:**\n\n```\n**Input:** words = [\"cool\",\"lock\",\"cook\"]\n**Output:** [\"c\",\"o\"]\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= words.length <= 100`\n\n- `1 <= words[i].length <= 100`\n\n- `words[i]` consists of lowercase English letters.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def commonChars(self, A: List[str]) -> List[str]:\n    ans = []\n    commonCount = [math.inf] * 26\n\n    for a in A:\n      count = [0] * 26\n      for c in a:\n        count[ord(c) - ord('a')] += 1\n      for i in range(26):\n        commonCount[i] = min(commonCount[i], count[i])\n\n    for c in string.ascii_lowercase:\n      for j in range(commonCount[ord(c) - ord('a')]):\n        ans.append(c)\n\n    return ans",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public List<String> commonChars(String[] A) {\n    List<String> ans = new ArrayList<>();\n    int[] commonCount = new int[26];\n    Arrays.fill(commonCount, Integer.MAX_VALUE);\n\n    for (String a : A) {\n      int[] count = new int[26];\n      for (char c : a.toCharArray())\n        ++count[c - 'a'];\n      for (int i = 0; i < 26; ++i)\n        commonCount[i] = Math.min(commonCount[i], count[i]);\n    }\n\n    for (char c = 'a'; c <= 'z'; ++c)\n      for (int i = 0; i < commonCount[c - 'a']; ++i)\n        ans.add(String.valueOf(c));\n\n    return ans;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  vector<string> commonChars(vector<string>& A) {\n    vector<string> ans;\n    vector<int> commonCount(26, INT_MAX);\n\n    for (const string& a : A) {\n      vector<int> count(26);\n      for (char c : a)\n        ++count[c - 'a'];\n      for (int i = 0; i < 26; ++i)\n        commonCount[i] = min(commonCount[i], count[i]);\n    }\n\n    for (char c = 'a'; c <= 'z'; ++c)\n      for (int i = 0; i < commonCount[c - 'a']; ++i)\n        ans.push_back(string(1, c));\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "intersection-of-two-arrays-ii"
+  ],
+  "hasPythonJudge": false
+}

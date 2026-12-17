@@ -1,0 +1,67 @@
+{
+  "id": 0,
+  "slug": "grumpy-bookstore-owner",
+  "title": "Grumpy Bookstore Owner",
+  "difficulty": "Medium",
+  "pattern": "sliding-window",
+  "topics": [
+    "Array",
+    "Sliding Window"
+  ],
+  "statementMd": "There is a bookstore owner that has a store open for `n` minutes. You are given an integer array `customers` of length `n` where `customers[i]` is the number of the customers that enter the store at the start of the `ith` minute and all those customers leave after the end of that minute.\n\nDuring certain minutes, the bookstore owner is grumpy. You are given a binary array grumpy where `grumpy[i]` is `1` if the bookstore owner is grumpy during the `ith` minute, and is `0` otherwise.\n\nWhen the bookstore owner is grumpy, the customers entering during that minute are not **satisfied**. Otherwise, they are satisfied.\n\nThe bookstore owner knows a secret technique to remain **not grumpy** for `minutes` consecutive minutes, but this technique can only be used **once**.\n\nReturn the **maximum** number of customers that can be *satisfied* throughout the day.\n\n \n\n**Example 1:**\n\n**Input:** customers = [1,0,1,2,1,1,7,5], grumpy = [0,1,0,1,0,1,0,1], minutes = 3\n\n**Output:** 16\n\n**Explanation:**\n\nThe bookstore owner keeps themselves not grumpy for the last 3 minutes.\n\nThe maximum number of customers that can be satisfied = 1 + 1 + 1 + 1 + 7 + 5 = 16.\n\n**Example 2:**\n\n**Input:** customers = [1], grumpy = [0], minutes = 1\n\n**Output:** 1\n\n \n\n**Constraints:**\n\n- `n == customers.length == grumpy.length`\n\n- `1 <= minutes <= n <= 2 * 104`\n\n- `0 <= customers[i] <= 1000`\n\n- `grumpy[i]` is either `0` or `1`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Say the store owner uses their power in minute 1 to X and we have some answer A.  If they instead use their power from minute 2 to X+1, we only have to use data from minutes 1, 2, X and X+1 to update our answer A."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a sliding window to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def maxSatisfied(self, customers: List[int], grumpy: List[int], X: int) -> int:\n    satisfied = sum(c for i, c in enumerate(customers) if grumpy[i] == 0)\n    madeSatisfied = 0\n    windowSatisfied = 0\n\n    for i, customer in enumerate(customers):\n      if grumpy[i] == 1:\n        windowSatisfied += customer\n      if i >= X and grumpy[i - X] == 1:\n        windowSatisfied -= customers[i - X]\n      madeSatisfied = max(madeSatisfied, windowSatisfied)\n\n    return satisfied + madeSatisfied",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int maxSatisfied(int[] customers, int[] grumpy, int X) {\n    int satisfied = 0;\n    int madeSatisfied = 0;\n    int windowSatisfied = 0;\n\n    for (int i = 0; i < customers.length; ++i) {\n      if (grumpy[i] == 0)\n        satisfied += customers[i];\n      else\n        windowSatisfied += customers[i];\n      if (i >= X && grumpy[i - X] == 1)\n        windowSatisfied -= customers[i - X];\n      madeSatisfied = Math.max(madeSatisfied, windowSatisfied);\n    }\n\n    return satisfied + madeSatisfied;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int maxSatisfied(vector<int>& customers, vector<int>& grumpy, int X) {\n    int satisfied = 0;\n    int madeSatisfied = 0;\n    int windowSatisfied = 0;\n\n    for (int i = 0; i < customers.size(); ++i) {\n      if (grumpy[i] == 0)\n        satisfied += customers[i];\n      else\n        windowSatisfied += customers[i];\n      if (i >= X && grumpy[i - X] == 1)\n        windowSatisfied -= customers[i - X];\n      madeSatisfied = max(madeSatisfied, windowSatisfied);\n    }\n\n    return satisfied + madeSatisfied;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

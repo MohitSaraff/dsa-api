@@ -1,0 +1,41 @@
+{
+  "id": 0,
+  "slug": "goal-parser-interpretation",
+  "title": "Goal Parser Interpretation",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "String"
+  ],
+  "statementMd": "You own a **Goal Parser** that can interpret a string `command`. The `command` consists of an alphabet of `\"G\"`, `\"()\"` and/or `\"(al)\"` in some order. The Goal Parser will interpret `\"G\"` as the string `\"G\"`, `\"()\"` as the string `\"o\"`, and `\"(al)\"` as the string `\"al\"`. The interpreted strings are then concatenated in the original order.\n\nGiven the string `command`, return *the **Goal Parser**'s interpretation of *`command`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** command = \"G()(al)\"\n**Output:** \"Goal\"\n**Explanation:** The Goal Parser interprets the command as follows:\nG -> G\n() -> o\n(al) -> al\nThe final concatenated result is \"Goal\".\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** command = \"G()()()()(al)\"\n**Output:** \"Gooooal\"\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** command = \"(al)G(al)()()G\"\n**Output:** \"alGalooG\"\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= command.length <= 100`\n\n- `command` consists of `\"G\"`, `\"()\"`, and/or `\"(al)\"` in some order.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "You need to check at most 2 characters to determine which character comes next."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

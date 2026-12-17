@@ -1,0 +1,71 @@
+{
+  "id": 861,
+  "slug": "allocate-mailboxes",
+  "title": "Allocate Mailboxes",
+  "difficulty": "Hard",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Math",
+    "Dynamic Programming",
+    "Sorting"
+  ],
+  "statementMd": "Given the array `houses` where `houses[i]` is the location of the `ith` house along a street and an integer `k`, allocate `k` mailboxes in the street.\n\nReturn *the **minimum** total distance between each house and its nearest mailbox*.\n\nThe test cases are generated so that the answer fits in a 32-bit integer.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** houses = [1,4,8,10,20], k = 3\n**Output:** 5\n**Explanation:** Allocate mailboxes in position 3, 9 and 20.\nMinimum total distance from each houses to nearest mailboxes is |3-1| + |4-3| + |9-8| + |10-9| + |20-20| = 5\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** houses = [2,3,5,12,18], k = 2\n**Output:** 9\n**Explanation:** Allocate mailboxes in position 3 and 14.\nMinimum total distance from each houses to nearest mailboxes is |2-3| + |3-3| + |5-3| + |12-14| + |18-14| = 9.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= k <= houses.length <= 100`\n\n- `1 <= houses[i] <= 104`\n\n- All the integers of `houses` are **unique**.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "If k =1, the minimum distance is obtained allocating the mailbox in the median of the array houses."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Generalize this idea, using dynamic programming allocating k mailboxes."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"nums\":[1,2,3,4,5,6]}",
+      "expectedStdout": "[1,3,2,4,5,6]"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"nums\":[10,20,30,40,50,60]}",
+      "expectedStdout": "[10,30,20,40,50,60]"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"nums\":[1,1,1,1,1,1]}",
+      "expectedStdout": "[1,1,1,1,1,1]"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"nums\":[100,200,300,400,500,600]}",
+      "expectedStdout": "[100,300,200,400,500,600]"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"nums\":[-10,-20,-30,-40,-50,-60]}",
+      "expectedStdout": "[-10,-30,-20,-40,-50,-60]"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

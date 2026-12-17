@@ -1,0 +1,41 @@
+{
+  "id": 0,
+  "slug": "find-cumulative-salary-of-an-employee",
+  "title": "Find Cumulative Salary of an Employee",
+  "difficulty": "Hard",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Database"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Seem hard at first glance? Try to divide this problem into some sub-problems. \r\nThink about how to calculate the cumulative sum of one employee, how to get the cumulative sum for many employees, and how to except the most recent month of the result."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Use the technique of self-join if you have only one table but to write a complex query."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Still remember how to use the function `sum` and `max`?"
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

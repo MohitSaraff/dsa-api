@@ -1,0 +1,47 @@
+{
+  "id": 0,
+  "slug": "count-pairs-in-two-arrays",
+  "title": "Count Pairs in Two Arrays",
+  "difficulty": "Medium",
+  "pattern": "two-pointers",
+  "topics": [
+    "Array",
+    "Two Pointers",
+    "Binary Search",
+    "Sorting"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "We can write it as nums1[i] - nums2[i] > nums2[j] - nums1[j] instead of nums1[i] + nums1[j] > nums2[i] + nums2[j]."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Store nums1[idx] - nums2[idx] in a data structure."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Store nums2[idx] - nums1[idx] in a different data structure."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "max-value-of-equation",
+    "substrings-that-begin-and-end-with-the-same-letter"
+  ],
+  "hasPythonJudge": false
+}

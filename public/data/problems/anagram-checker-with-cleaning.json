@@ -1,0 +1,119 @@
+{
+  "id": 357,
+  "slug": "anagram-checker-with-cleaning",
+  "title": "Anagram Checker with Cleaning",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "dataset",
+    "strings"
+  ],
+  "statementMd": "Given two strings, determine if they are anagrams of each other after cleaning. Cleaning involves removing all non-alphanumeric characters and converting the strings to lowercase. Return 1 if the cleaned strings are anagrams, and 0 otherwise.",
+  "constraintsMd": "- Strings can contain any ASCII characters.\n- 1 ≤ length of str1, str2 ≤ 10^5",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, str1: str, str2: str) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"str1\":\"Astronomer\",\"str2\":\"Moon starer\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"str1\":\"Hello123\",\"str2\":\"123hello\"}",
+      "expectedStdout": "1"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"str1\":\"a\",\"str2\":\"A\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"str1\":\"ab\",\"str2\":\"ba\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"str1\":\"abcde\",\"str2\":\"edcba\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"str1\":\"123\",\"str2\":\"321\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"str1\":\"!@#$%\",\"str2\":\"%$#@!\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"str1\":\"abcdefghijklmnopqrstuvwxyz\",\"str2\":\"zyxwvutsrqponmlkjihgfedcba\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"str1\":\" FooBar \",\"str2\":\"barfoo\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"str1\":\"abc123\",\"str2\":\"123CBA\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"str1\":\"aBc\",\"str2\":\"cba\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"str1\":\"123abc\",\"str2\":\"cba321\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"str1\":\"Hello World!\",\"str2\":\"dlroW olleH\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"str1\":\"12345\",\"str2\":\"54321\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"str1\":\"abcdefghijklmnopqrstuvwxyz0123456789\",\"str2\":\"9876543210zyxwvutsrqponmlkjihgfedcba\"}",
+      "expectedStdout": "1"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

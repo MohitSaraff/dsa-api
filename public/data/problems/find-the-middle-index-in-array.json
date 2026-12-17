@@ -1,0 +1,48 @@
+{
+  "id": 0,
+  "slug": "find-the-middle-index-in-array",
+  "title": "Find the Middle Index in Array",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Prefix Sum"
+  ],
+  "statementMd": "Given a **0-indexed** integer array `nums`, find the **leftmost** `middleIndex` (i.e., the smallest amongst all the possible ones).\n\nA `middleIndex` is an index where `nums[0] + nums[1] + ... + nums[middleIndex-1] == nums[middleIndex+1] + nums[middleIndex+2] + ... + nums[nums.length-1]`.\n\nIf `middleIndex == 0`, the left side sum is considered to be `0`. Similarly, if `middleIndex == nums.length - 1`, the right side sum is considered to be `0`.\n\nReturn *the **leftmost** *`middleIndex`* that satisfies the condition, or *`-1`* if there is no such index*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** nums = [2,3,-1,8,4]\n**Output:** 3\n**Explanation:** The sum of the numbers before index 3 is: 2 + 3 + -1 = 4\nThe sum of the numbers after index 3 is: 4 = 4\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** nums = [1,-1,4]\n**Output:** 2\n**Explanation:** The sum of the numbers before index 2 is: 1 + -1 = 0\nThe sum of the numbers after index 2 is: 0\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** nums = [2,5]\n**Output:** -1\n**Explanation:** There is no valid middleIndex.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= nums.length <= 100`\n\n- `-1000 <= nums[i] <= 1000`\n\n \n\n**Note:** This question is the same as 724: https://leetcode.com/problems/find-pivot-index/",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Could we go from left to right and check to see if an index is a middle index?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Do we need to sum every number to the left and right of an index each time?"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Use a prefix sum array where prefix[i] = nums[0] + nums[1] + ... + nums[i]."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "find-pivot-index",
+    "partition-array-into-three-parts-with-equal-sum",
+    "number-of-ways-to-split-array",
+    "maximum-sum-score-of-array",
+    "left-and-right-sum-differences"
+  ],
+  "hasPythonJudge": false
+}

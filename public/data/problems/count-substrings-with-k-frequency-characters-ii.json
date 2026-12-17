@@ -1,0 +1,43 @@
+{
+  "id": 0,
+  "slug": "count-substrings-with-k-frequency-characters-ii",
+  "title": "Count Substrings With K-Frequency Characters II",
+  "difficulty": "Hard",
+  "pattern": "sliding-window",
+  "topics": [
+    "Hash Table",
+    "String",
+    "Sliding Window"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "If substring `[i, j]` is valid, then for all `k >= j, [i, k]` is valid too."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "For each `i`, find `j` with a sliding window or binary search."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

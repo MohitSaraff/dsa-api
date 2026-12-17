@@ -1,0 +1,62 @@
+{
+  "id": 0,
+  "slug": "inorder-successor-in-bst-ii",
+  "title": "Inorder Successor in BST II",
+  "difficulty": "Medium",
+  "pattern": "binary-search",
+  "topics": [
+    "Tree",
+    "Binary Search Tree",
+    "Binary Tree"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a binary search to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public Node inorderSuccessor(Node node) {\n    // The successor is somewhere upper in the tree\n    if (node.right == null) {\n      while (node.parent != null && node.parent.left != node)\n        node = node.parent;\n      return node.parent;\n    }\n\n    // The successor is somewhere lower in the right subtree\n    node = node.right;\n    while (node.left != null)\n      node = node.left;\n    return node;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  Node* inorderSuccessor(Node* node) {\n    // The successor is somewhere lower in the right subtree\n    if (node->right) {\n      node = node->right;\n      while (node->left)\n        node = node->left;\n      return node;\n    }\n\n    // The successor is somewhere upper in the tree\n    while (node->parent && node->parent->left != node)\n      node = node->parent;\n    return node->parent;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "inorder-successor-in-bst"
+  ],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,194 @@
+{
+  "id": 139,
+  "slug": "rotated-sorted-array-with-duplicates-minimum-index",
+  "title": "Rotated Sorted Array with Duplicates - Minimum Index",
+  "difficulty": "Medium",
+  "pattern": "binary-search",
+  "topics": [
+    "binary search",
+    "dataset"
+  ],
+  "statementMd": "Given a rotated sorted array `nums` with possible duplicate elements and a target integer `target`, find the minimum index at which the `target` value appears in `nums`. If the `target` is not found in `nums`, return -1. The array `nums` was initially sorted in ascending order and then rotated at an unknown pivot index.",
+  "constraintsMd": "- -10^4 ≤ target ≤ 10^4\n- -10^4 ≤ nums[i] ≤ 10^4\n- 1 ≤ nums.length ≤ 5000",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a binary search to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, nums: list, target: int) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"nums\":[4,5,6,7,0,1,2],\"target\":0}",
+      "expectedStdout": "4"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"nums\":[10,10,10,10,10],\"target\":10}",
+      "expectedStdout": "0"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"nums\":[1,1,1,1,1,1,1,1],\"target\":2}",
+      "expectedStdout": "-1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"nums\":[-5,-4,-3,-2,-1,0,1,2,3,4,5],\"target\":-3}",
+      "expectedStdout": "2"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"nums\":[3,4,5,6,7,8,9,1,2],\"target\":1}",
+      "expectedStdout": "7"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"nums\":[7,8,9,1,2,3,4,5,6],\"target\":9}",
+      "expectedStdout": "2"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"nums\":[-10,-9,-8,-7,-6,-5,-4,-3,-2,-1,0],\"target\":-5}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"nums\":[9,9,9,9,1,2,3,4,5,6,7,8,9],\"target\":1}",
+      "expectedStdout": "4"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"nums\":[2,5,6,0,0,1,2],\"target\":1}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"nums\":[2,2,2,3,4,2,2],\"target\":3}",
+      "expectedStdout": "3"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"nums\":[-10,-5,0,5,10],\"target\":-10}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"nums\":[1,2,3,4,5],\"target\":6}",
+      "expectedStdout": "-1"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"nums\":[-5,-4,-3,-2,-1,0,1,2,3,4,5,6],\"target\":0}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"nums\":[10,-10,0,10,-10],\"target\":10}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"nums\":[0,0,0,0,0,0,0],\"target\":0}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"nums\":[5000,1,2,3,4,5],\"target\":5000}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 16,
+      "stdin": "{\"nums\":[1,2,3,4,5,6,7,8,9,10,1],\"target\":1}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"nums\":[10,9,8,7,6,5,4,3,2,1,10],\"target\":5}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 18,
+      "stdin": "{\"nums\":[-1,-2,-3,-4,-5,-6,-7,-8,-9,-10,-1],\"target\":-5}",
+      "expectedStdout": "4"
+    },
+    {
+      "order": 19,
+      "stdin": "{\"nums\":[0,0,0,0,1,1,1,1,0,0,0],\"target\":1}",
+      "expectedStdout": "4"
+    },
+    {
+      "order": 20,
+      "stdin": "{\"nums\":[5,5,5,5,5,5,5,5,5,5,5],\"target\":5}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"nums\":[-10,0,10,-10,0,10,-10,0,10,-10,0],\"target\":0}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 22,
+      "stdin": "{\"nums\":[1,1,1,1,1,2,2,2,2,2,2],\"target\":2}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 23,
+      "stdin": "{\"nums\":[1000,2000,3000,4000,5000,1000,2000,3000,4000,5000,1000],\"target\":2000}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 24,
+      "stdin": "{\"nums\":[1,2,3,4,5,6,7,8,9,10],\"target\":5}",
+      "expectedStdout": "4"
+    },
+    {
+      "order": 25,
+      "stdin": "{\"nums\":[-1,0,1,2,3,4,5,6,7,8,9],\"target\":-1}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 26,
+      "stdin": "{\"nums\":[10,9,8,7,6,5,4,3,2,1],\"target\":5}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 27,
+      "stdin": "{\"nums\":[0,0,0,0,0,0,1,1,1,1],\"target\":0}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 28,
+      "stdin": "{\"nums\":[5,4,3,2,1,0,-1,-2,-3,-4],\"target\":0}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 29,
+      "stdin": "{\"nums\":[1,2,3,4,5,0,0,0,0,0],\"target\":1}",
+      "expectedStdout": "0"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

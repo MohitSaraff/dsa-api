@@ -1,0 +1,72 @@
+{
+  "id": 0,
+  "slug": "strobogrammatic-number",
+  "title": "Strobogrammatic Number",
+  "difficulty": "Easy",
+  "pattern": "two-pointers",
+  "topics": [
+    "Hash Table",
+    "Two Pointers",
+    "String"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a two pointers to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def isStrobogrammatic(self, num: str) -> bool:\n    rotated = ['0', '1', 'x', 'x', 'x',\n               'x', '9', 'x', '8', '6']\n    l = 0\n    r = len(num) - 1\n\n    while l <= r:\n      if num[l] != rotated[ord(num[r]) - ord('0')]:\n        return False\n      l += 1\n      r -= 1\n\n    return True",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public boolean isStrobogrammatic(String num) {\n    final char[] rotated = {'0', '1', 'n', 'n', 'n', 'n', '9', 'n', '8', '6'};\n    int l = 0;\n    int r = num.length() - 1;\n\n    while (l <= r)\n      if (num.charAt(l++) != rotated[num.charAt(r--) - '0'])\n        return false;\n\n    return true;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  bool isStrobogrammatic(string num) {\n    const vector<char> rotated{'0', '1', 'x', 'x', 'x',\n                               'x', '9', 'x', '8', '6'};\n    int l = 0;\n    int r = num.length() - 1;\n\n    while (l <= r)\n      if (num[l++] != rotated[num[r--] - '0'])\n        return false;\n\n    return true;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "strobogrammatic-number-ii",
+    "strobogrammatic-number-iii",
+    "confusing-number"
+  ],
+  "hasPythonJudge": false
+}

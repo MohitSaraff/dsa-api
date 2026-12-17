@@ -1,0 +1,41 @@
+{
+  "id": 0,
+  "slug": "dna-pattern-recognition",
+  "title": "DNA Pattern Recognition ",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Database"
+  ],
+  "statementMd": "Table: `Samples`\n\n```\n\n+----------------+---------+\n| Column Name    | Type    |\n+----------------+---------+\n| sample_id      | int     |\n| dna_sequence   | varchar |\n| species        | varchar |\n+----------------+---------+\nsample_id is the unique key for this table.\nEach row contains a DNA sequence represented as a string of characters (A, T, G, C) and the species it was collected from.\n\n```\n\nBiologists are studying basic patterns in DNA sequences. Write a solution to identify `sample_id` with the following patterns:\n\n- Sequences that **start** with **ATG** (a common **start codon**)\n\n- Sequences that **end** with either **TAA**, **TAG**, or **TGA** (**stop codons**)\n\n- Sequences containing the motif **ATAT** (a simple repeated pattern)\n\n- Sequences that have **at least** `3` **consecutive** **G** (like **GGG** or **GGGG**)\n\nReturn *the result table ordered by **sample_id in **ascending** order*.\n\nThe result format is in the following example.\n\n \n\n**Example:**\n\n**Input:**\n\nSamples table:\n\n```\n\n+-----------+------------------+-----------+\n| sample_id | dna_sequence     | species   |\n+-----------+------------------+-----------+\n| 1         | ATGCTAGCTAGCTAA  | Human     |\n| 2         | GGGTCAATCATC     | Human     |\n| 3         | ATATATCGTAGCTA   | Human     |\n| 4         | ATGGGGTCATCATAA  | Mouse     |\n| 5         | TCAGTCAGTCAG     | Mouse     |\n| 6         | ATATCGCGCTAG     | Zebrafish |\n| 7         | CGTATGCGTCGTA    | Zebrafish |\n+-----------+------------------+-----------+\n\n```\n\n**Output:**\n\n```\n\n+-----------+------------------+-------------+-------------+------------+------------+------------+\n| sample_id | dna_sequence     | species     | has_start   | has_stop   | has_atat   | has_ggg    |\n+-----------+------------------+-------------+-------------+------------+------------+------------+\n| 1         | ATGCTAGCTAGCTAA  | Human       | 1           | 1          | 0          | 0          |\n| 2         | GGGTCAATCATC     | Human       | 0           | 0          | 0          | 1          |\n| 3         | ATATATCGTAGCTA   | Human       | 0           | 0          | 1          | 0          |\n| 4         | ATGGGGTCATCATAA  | Mouse       | 1           | 1          | 0          | 1          |\n| 5         | TCAGTCAGTCAG     | Mouse       | 0           | 0          | 0          | 0          |\n| 6         | ATATCGCGCTAG     | Zebrafish   | 0           | 1          | 1          | 0          |\n| 7         | CGTATGCGTCGTA    | Zebrafish   | 0           | 0          | 0          | 0          |\n+-----------+------------------+-------------+-------------+------------+------------+------------+\n\n```\n\n**Explanation:**\n\n- Sample 1 (ATGCTAGCTAGCTAA):\n\n- Starts with ATG (has_start = 1)\n\n- Ends with TAA (has_stop = 1)\n\n- Does not contain ATAT (has_atat = 0)\n\n- Does not contain at least 3 consecutive 'G's (has_ggg = 0)\n\n- Sample 2 (GGGTCAATCATC):\n\n- Does not start with ATG (has_start = 0)\n\n- Does not end with TAA, TAG, or TGA (has_stop = 0)\n\n- Does not contain ATAT (has_atat = 0)\n\n- Contains GGG (has_ggg = 1)\n\n- Sample 3 (ATATATCGTAGCTA):\n\n- Does not start with ATG (has_start = 0)\n\n- Does not end with TAA, TAG, or TGA (has_stop = 0)\n\n- Contains ATAT (has_atat = 1)\n\n- Does not contain at least 3 consecutive 'G's (has_ggg = 0)\n\n- Sample 4 (ATGGGGTCATCATAA):\n\n- Starts with ATG (has_start = 1)\n\n- Ends with TAA (has_stop = 1)\n\n- Does not contain ATAT (has_atat = 0)\n\n- Contains GGGG (has_ggg = 1)\n\n- Sample 5 (TCAGTCAGTCAG):\n\n- Does not match any patterns (all fields = 0)\n\n- Sample 6 (ATATCGCGCTAG):\n\n- Does not start with ATG (has_start = 0)\n\n- Ends with TAG (has_stop = 1)\n\n- Starts with ATAT (has_atat = 1)\n\n- Does not contain at least 3 consecutive 'G's (has_ggg = 0)\n\n- Sample 7 (CGTATGCGTCGTA):\n\n- Does not start with ATG (has_start = 0)\n\n- Does not end with TAA, \"TAG\", or \"TGA\" (has_stop = 0)\n\n- Does not contain ATAT (has_atat = 0)\n\n- Does not contain at least 3 consecutive 'G's (has_ggg = 0)\n\n**Note:**\n\n- The result is ordered by sample_id in ascending order\n\n- For each pattern, 1 indicates the pattern is present and 0 indicates it is not present",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,97 @@
+{
+  "id": 684,
+  "slug": "optimal-account-balancing",
+  "title": "Optimal Account Balancing",
+  "difficulty": "Hard",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Dynamic Programming",
+    "Backtracking",
+    "Bit Manipulation",
+    "Bitmask"
+  ],
+  "statementMd": "## Min Stack Implementation\nYou are tasked with implementing a stack of integers that supports standard stack operations (`push`, `pop`) and an additional operation (`getMin`) to efficiently retrieve the minimum element from the stack.\n\n### Problem Statement\n\nGiven a sequence of stack operations provided as input, implement the stack and the `getMin` function. The program should execute these operations and output the result of each `getMin` operation.\n\n### Input Format\n\nThe input will consist of a series of lines.\n* The first line contains an integer `n`, representing the number of operations to follow.\n* Each subsequent line represents a stack operation and is formatted as follows:\n  * `push x`: Push the integer `x` onto the stack.\n  * `pop`: Remove the top element from the stack.\n  * `getMin`: Return the minimum element from the stack.",
+  "constraintsMd": "* The stack will not be empty when a `pop` or `getMin` operation is performed.\n* The input integers can be positive, negative, or zero.\n* The program should handle at least 100 operations.\n* The number of operations `n` will be provided on the first line of input.",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a dynamic programming to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n  def minTransfers(self, transactions: List[List[int]]) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"stack\":[5,3,8,4,2]}",
+      "expectedStdout": "2"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"stack\":[10,20,30,40,50]}",
+      "expectedStdout": "10"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"stack\":[-1,-2,-3,-4,-5]}",
+      "expectedStdout": "-5"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"stack\":[1]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"stack\":[]}",
+      "expectedStdout": "null"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def minTransfers(self, transactions: List[List[int]]) -> int:\n    balance = [0] * 21\n\n    for u, v, amount in transactions:\n      balance[u] -= amount\n      balance[v] += amount\n\n    debt = [b for b in balance if b]\n\n    def dfs(s: int) -> int:\n      while s < len(debt) and not debt[s]:\n        s += 1\n      if s == len(debt):\n        return 0\n\n      ans = math.inf\n\n      for i in range(s + 1, len(debt)):\n        if debt[i] * debt[s] < 0:\n          debt[i] += debt[s]  # debt[s] is settled\n          ans = min(ans, 1 + dfs(s + 1))\n          debt[i] -= debt[s]  # Backtrack\n\n      return ans\n\n    return dfs(0)",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int minTransfers(int[][] transactions) {\n    int[] balance = new int[21];\n    List<Integer> debt = new ArrayList<>();\n\n    for (int[] t : transactions) {\n      final int from = t[0];\n      final int to = t[1];\n      final int amount = t[2];\n      balance[from] -= amount;\n      balance[to] += amount;\n    }\n\n    for (final int b : balance)\n      if (b != 0)\n        debt.add(b);\n\n    return dfs(debt, 0);\n  }\n\n  private int dfs(List<Integer> debt, int s) {\n    while (s < debt.size() && debt.get(s) == 0)\n      ++s;\n    if (s == debt.size())\n      return 0;\n\n    int ans = Integer.MAX_VALUE;\n\n    for (int i = s + 1; i < debt.size(); ++i)\n      if (debt.get(i) * debt.get(s) < 0) {\n        debt.set(i, debt.get(i) + debt.get(s)); // Debt.get(s) is settled\n        ans = Math.min(ans, 1 + dfs(debt, s + 1));\n        debt.set(i, debt.get(i) - debt.get(s)); // Backtrack\n      }\n\n    return ans;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int minTransfers(vector<vector<int>>& transactions) {\n    vector<int> balance(21);\n    vector<int> debt;\n\n    for (const vector<int>& t : transactions) {\n      const int from = t[0];\n      const int to = t[1];\n      const int amount = t[2];\n      balance[from] -= amount;\n      balance[to] += amount;\n    }\n\n    for (const int b : balance)\n      if (b > 0)\n        debt.push_back(b);\n\n    return dfs(debt, 0);\n  }\n\n private:\n  int dfs(vector<int>& debt, int s) {\n    while (s < debt.size() && !debt[s])\n      ++s;\n    if (s == debt.size())\n      return 0;\n\n    int ans = INT_MAX;\n\n    for (int i = s + 1; i < debt.size(); ++i)\n      if (debt[i] * debt[s] < 0) {\n        debt[i] += debt[s];  // debt[s] is settled\n        ans = min(ans, 1 + dfs(debt, s + 1));\n        debt[i] -= debt[s];  // Backtrack\n      }\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

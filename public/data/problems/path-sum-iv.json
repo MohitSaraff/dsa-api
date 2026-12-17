@@ -1,0 +1,75 @@
+{
+  "id": 0,
+  "slug": "path-sum-iv",
+  "title": "Path Sum IV",
+  "difficulty": "Medium",
+  "pattern": "trees",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "Tree",
+    "Depth-First Search",
+    "Binary Tree"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a trees to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def pathSum(self, nums: List[int]) -> int:\n    ans = 0\n    tree = [[-1] * 8 for _ in range(4)]\n\n    for num in nums:\n      d = num // 100 - 1\n      p = (num % 100) // 10 - 1\n      v = num % 10\n      tree[d][p] = v\n\n    def dfs(i: int, j: int, path: int) -> None:\n      nonlocal ans\n      if tree[i][j] == -1:\n        return\n      if i == 3 or max(tree[i + 1][j * 2], tree[i + 1][j * 2 + 1]) == -1:\n        ans += path + tree[i][j]\n        return\n\n      dfs(i + 1, j * 2, path + tree[i][j])\n      dfs(i + 1, j * 2 + 1, path + tree[i][j])\n\n    dfs(0, 0, 0)\n    return ans",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int pathSum(int[] nums) {\n    int[][] tree = new int[4][8];\n    Arrays.stream(tree).forEach(A -> Arrays.fill(A, -1));\n\n    for (final int num : nums) {\n      final int d = num / 100 - 1;\n      final int p = (num % 100) / 10 - 1;\n      final int v = num % 10;\n      tree[d][p] = v;\n    }\n\n    dfs(tree, 0, 0, 0);\n    return ans;\n  }\n\n  private int ans = 0;\n\n  private void dfs(int[][] tree, int i, int j, int path) {\n    if (tree[i][j] == -1)\n      return;\n    if (i == 3 || Math.max(tree[i + 1][j * 2], tree[i + 1][j * 2 + 1]) == -1) {\n      ans += path + tree[i][j];\n      return;\n    }\n\n    dfs(tree, i + 1, j * 2, path + tree[i][j]);\n    dfs(tree, i + 1, j * 2 + 1, path + tree[i][j]);\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int pathSum(vector<int>& nums) {\n    int ans = 0;\n    vector<vector<int>> tree(4, vector<int>(8, -1));\n\n    for (const int num : nums) {\n      const int d = num / 100 - 1;\n      const int p = (num % 100) / 10 - 1;\n      const int v = num % 10;\n      tree[d][p] = v;\n    }\n\n    dfs(tree, 0, 0, 0, ans);\n    return ans;\n  }\n\n private:\n  void dfs(const vector<vector<int>>& tree, int i, int j, int path, int& ans) {\n    if (tree[i][j] == -1)\n      return;\n    if (i == 3 || max(tree[i + 1][j * 2], tree[i + 1][j * 2 + 1]) == -1) {\n      ans += path + tree[i][j];\n      return;\n    }\n\n    dfs(tree, i + 1, j * 2, path + tree[i][j], ans);\n    dfs(tree, i + 1, j * 2 + 1, path + tree[i][j], ans);\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "path-sum",
+    "path-sum-ii",
+    "binary-tree-maximum-path-sum",
+    "path-sum-iii"
+  ],
+  "hasPythonJudge": false
+}

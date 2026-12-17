@@ -1,0 +1,97 @@
+{
+  "id": 763,
+  "slug": "super-egg-drop",
+  "title": "Super Egg Drop",
+  "difficulty": "Hard",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Math",
+    "Binary Search",
+    "Dynamic Programming"
+  ],
+  "statementMd": "You are given `k` identical eggs and you have access to a building with `n` floors labeled from `1` to `n`.\n\nYou know that there exists a floor `f` where `0 <= f <= n` such that any egg dropped at a floor **higher** than `f` will **break**, and any egg dropped **at or below** floor `f` will **not break**.\n\nEach move, you may take an unbroken egg and drop it from any floor `x` (where `1 <= x <= n`). If the egg breaks, you can no longer use it. However, if the egg does not break, you may **reuse** it in future moves.\n\nReturn *the **minimum number of moves** that you need to determine **with certainty** what the value of *`f` is.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** k = 1, n = 2\n**Output:** 2\n**Explanation: **\nDrop the egg from floor 1. If it breaks, we know that f = 0.\nOtherwise, drop the egg from floor 2. If it breaks, we know that f = 1.\nIf it does not break, then we know f = 2.\nHence, we need at minimum 2 moves to determine with certainty what the value of f is.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** k = 2, n = 6\n**Output:** 3\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** k = 3, n = 14\n**Output:** 4\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= k <= 100`\n\n- `1 <= n <= 104`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a dynamic programming to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n public:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"arr\":[1,2,3,4,5]}",
+      "expectedStdout": "true"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"arr\":[5,4,3,2,1]}",
+      "expectedStdout": "false"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"arr\":[1,1,1,1,1]}",
+      "expectedStdout": "true"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"arr\":[]}",
+      "expectedStdout": "true"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"arr\":[1]}",
+      "expectedStdout": "true"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution {\n public:\n  int superEggDrop(int k, int n) {\n    // dp[k][n] := min # of moves to know f with k eggs and n floors\n    dp.resize(k + 1, vector<int>(n + 1, -1));\n    return drop(k, n);\n  }\n\n private:\n  vector<vector<int>> dp;\n\n  int drop(int k, int n) {\n    if (k == 0)  // No eggs -> done\n      return 0;\n    if (k == 1)  // One egg -> drop from 1-th floor to n-th floor\n      return n;\n    if (n == 0)  // No floor -> done\n      return 0;\n    if (n == 1)  // One floor -> drop from that floor\n      return 1;\n    if (dp[k][n] != -1)\n      return dp[k][n];\n\n    //   broken[i] := drop(k - 1, i - 1) is increasing w/ i\n    // unbroken[i] := drop(k,     n - i) is decreasing w/ i\n    // dp[k][n] := 1 + min(max(broken[i], unbroken[i])), 1 <= i <= n\n    // Find the first index i s.t broken[i] >= unbroken[i],\n    // Which minimizes max(broken[i], unbroken[i])\n\n    int l = 1;\n    int r = n + 1;\n\n    while (l < r) {\n      const int m = (l + r) / 2;\n      const int broken = drop(k - 1, m - 1);\n      const int unbroken = drop(k, n - m);\n      if (broken >= unbroken)\n        r = m;\n      else\n        l = m + 1;\n    }\n\n    return dp[k][n] = 1 + drop(k - 1, l - 1);\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int superEggDrop(int k, int n) {\n    // dp[k][n] := min # of moves to know f with k eggs and n floors\n    dp = new int[k + 1][n + 1];\n    Arrays.stream(dp).forEach(row -> Arrays.fill(row, -1));\n    return drop(k, n);\n  }\n\n  private int[][] dp;\n\n  private int drop(int k, int n) {\n    if (k == 0) // No eggs -> done\n      return 0;\n    if (k == 1) // One egg -> drop from 1-th floor to n-th floor\n      return n;\n    if (n == 0) // No floor -> done\n      return 0;\n    if (n == 1) // One floor -> drop from that floor\n      return 1;\n    if (dp[k][n] != -1)\n      return dp[k][n];\n\n    dp[k][n] = Integer.MAX_VALUE;\n\n    for (int i = 1; i <= n; ++i) {\n      final int broken = drop(k - 1, i - 1);\n      final int unbroken = drop(k, n - i);\n      dp[k][n] = Math.min(dp[k][n], 1 + Math.max(broken, unbroken));\n    }\n\n    return dp[k][n];\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int superEggDrop(int k, int n) {\n    // dp[k][n] := min # of moves to know f with k eggs and n floors\n    dp.resize(k + 1, vector<int>(n + 1, -1));\n    return drop(k, n);\n  }\n\n private:\n  vector<vector<int>> dp;\n\n  int drop(int k, int n) {\n    if (k == 0)  // No eggs -> done\n      return 0;\n    if (k == 1)  // One egg -> drop from 1-th floor to n-th floor\n      return n;\n    if (n == 0)  // No floor -> done\n      return 0;\n    if (n == 1)  // One floor -> drop from that floor\n      return 1;\n    if (dp[k][n] != -1)\n      return dp[k][n];\n\n    dp[k][n] = INT_MAX;\n\n    for (int i = 1; i <= n; ++i) {\n      const int broken = drop(k - 1, i - 1);\n      const int unbroken = drop(k, n - i);\n      dp[k][n] = min(dp[k][n], 1 + max(broken, unbroken));\n    }\n\n    return dp[k][n];\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "egg-drop-with-2-eggs-and-n-floors"
+  ],
+  "hasPythonJudge": false
+}

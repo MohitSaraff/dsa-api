@@ -1,0 +1,41 @@
+{
+  "id": 0,
+  "slug": "counter-ii",
+  "title": "Counter II",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [],
+  "statementMd": "Write a function `createCounter`. It should accept an initial integer `init`. It should return an object with three functions.\n\nThe three functions are:\n\n- `increment()` increases the current value by 1 and then returns it.\n\n- `decrement()` reduces the current value by 1 and then returns it.\n\n- `reset()` sets the current value to `init` and then returns it.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** init = 5, calls = [\"increment\",\"reset\",\"decrement\"]\n**Output:** [6,5,4]\n**Explanation:**\nconst counter = createCounter(5);\ncounter.increment(); // 6\ncounter.reset(); // 5\ncounter.decrement(); // 4\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** init = 0, calls = [\"increment\",\"increment\",\"decrement\",\"reset\",\"reset\"]\n**Output:** [1,2,1,0,0]\n**Explanation:**\nconst counter = createCounter(0);\ncounter.increment(); // 1\ncounter.increment(); // 2\ncounter.decrement(); // 1\ncounter.reset(); // 0\ncounter.reset(); // 0\n\n```\n\n \n\n**Constraints:**\n\n- `-1000 <= init <= 1000`\n\n- `0 <= calls.length <= 1000`\n\n- `calls[i]` is one of \"increment\", \"decrement\" and \"reset\"",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "You can return an object with methods."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Initialize a variable for currentCount. Inside these methods, add the appropriate logic which mutates currentCount."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "counter"
+  ],
+  "hasPythonJudge": false
+}

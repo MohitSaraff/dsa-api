@@ -1,0 +1,43 @@
+{
+  "id": 0,
+  "slug": "tiling-a-rectangle-with-the-fewest-squares",
+  "title": "Tiling a Rectangle with the Fewest Squares",
+  "difficulty": "Hard",
+  "pattern": "backtracking",
+  "topics": [
+    "Backtracking"
+  ],
+  "statementMd": "Given a rectangle of size `n` x `m`, return *the minimum number of integer-sided squares that tile the rectangle*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** n = 2, m = 3\n**Output:** 3\n**Explanation:** `3` squares are necessary to cover the rectangle.\n`2` (squares of `1x1`)\n`1` (square of `2x2`)\n```\n\n**Example 2:**\n\n```\n\n**Input:** n = 5, m = 8\n**Output:** 5\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** n = 11, m = 13\n**Output:** 6\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= n, m <= 13`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Can you use backtracking to solve this problem ?."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Suppose you've placed a bunch of squares. Where is the natural spot to place the next square ?."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "The maximum number of squares to be placed will be ≤ max(n,m)."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "selling-pieces-of-wood"
+  ],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,42 @@
+{
+  "id": 0,
+  "slug": "count-houses-in-a-circular-street",
+  "title": "Count Houses in a Circular Street",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Interactive"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Close the door of k houses moving in one direction."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Open the door of the current house."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Move in one direction and count until you reach the house with the open door."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

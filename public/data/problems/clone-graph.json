@@ -1,0 +1,73 @@
+{
+  "id": 0,
+  "slug": "clone-graph",
+  "title": "Clone Graph",
+  "difficulty": "Medium",
+  "pattern": "graphs",
+  "topics": [
+    "Hash Table",
+    "Depth-First Search",
+    "Breadth-First Search",
+    "Graph"
+  ],
+  "statementMd": "Given a reference of a node in a **connected** undirected graph.\n\nReturn a **deep copy** (clone) of the graph.\n\nEach node in the graph contains a value (`int`) and a list (`List[Node]`) of its neighbors.\n\n```\n\nclass Node {\n    public int val;\n    public List<Node> neighbors;\n}\n\n```\n\n \n\n**Test case format:**\n\nFor simplicity, each node's value is the same as the node's index (1-indexed). For example, the first node with `val == 1`, the second node with `val == 2`, and so on. The graph is represented in the test case using an adjacency list.\n\n**An adjacency list** is a collection of unordered **lists** used to represent a finite graph. Each list describes the set of neighbors of a node in the graph.\n\nThe given node will always be the first node with `val = 1`. You must return the **copy of the given node** as a reference to the cloned graph.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** adjList = [[2,4],[1,3],[2,4],[1,3]]\n**Output:** [[2,4],[1,3],[2,4],[1,3]]\n**Explanation:** There are 4 nodes in the graph.\n1st node (val = 1)'s neighbors are 2nd node (val = 2) and 4th node (val = 4).\n2nd node (val = 2)'s neighbors are 1st node (val = 1) and 3rd node (val = 3).\n3rd node (val = 3)'s neighbors are 2nd node (val = 2) and 4th node (val = 4).\n4th node (val = 4)'s neighbors are 1st node (val = 1) and 3rd node (val = 3).\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** adjList = [[]]\n**Output:** [[]]\n**Explanation:** Note that the input contains one empty list. The graph consists of only one node with val = 1 and it does not have any neighbors.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** adjList = []\n**Output:** []\n**Explanation:** This an empty graph, it does not have any nodes.\n\n```\n\n \n\n**Constraints:**\n\n- The number of nodes in the graph is in the range `[0, 100]`.\n\n- `1 <= Node.val <= 100`\n\n- `Node.val` is unique for each node.\n\n- There are no repeated edges and no self-loops in the graph.\n\n- The Graph is connected and all nodes can be visited starting from the given node.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a graphs to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def cloneGraph(self, node: 'Node') -> 'Node':\n    if not node:\n      return None\n\n    q = deque([node])\n    map = {node: Node(node.val)}\n\n    while q:\n      u = q.popleft()\n      for v in u.neighbors:\n        if v not in map:\n          map[v] = Node(v.val)\n          q.append(v)\n        map[u].neighbors.append(map[v])\n\n    return map[node]",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public Node cloneGraph(Node node) {\n    if (node == null)\n      return null;\n\n    Queue<Node> q = new ArrayDeque<>(Arrays.asList(node));\n    Map<Node, Node> map = new HashMap<>();\n    map.put(node, new Node(node.val));\n\n    while (!q.isEmpty()) {\n      Node u = q.poll();\n      for (Node v : u.neighbors) {\n        if (!map.containsKey(v)) {\n          map.put(v, new Node(v.val));\n          q.offer(v);\n        }\n        map.get(u).neighbors.add(map.get(v));\n      }\n    }\n\n    return map.get(node);\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  Node* cloneGraph(Node* node) {\n    if (node == nullptr)\n      return nullptr;\n\n    queue<Node*> q{{node}};\n    unordered_map<Node*, Node*> map{{node, new Node(node->val)}};\n\n    while (!q.empty()) {\n      Node* u = q.front();\n      q.pop();\n      for (Node* v : u->neighbors) {\n        if (!map.count(v)) {\n          map[v] = new Node(v->val);\n          q.push(v);\n        }\n        map[u]->neighbors.push_back(map[v]);\n      }\n    }\n\n    return map[node];\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "copy-list-with-random-pointer",
+    "clone-binary-tree-with-random-pointer",
+    "clone-n-ary-tree"
+  ],
+  "hasPythonJudge": false
+}

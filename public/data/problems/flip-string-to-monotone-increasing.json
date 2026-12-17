@@ -1,0 +1,96 @@
+{
+  "id": 772,
+  "slug": "flip-string-to-monotone-increasing",
+  "title": "Flip String to Monotone Increasing",
+  "difficulty": "Medium",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "String",
+    "Dynamic Programming"
+  ],
+  "statementMd": "A binary string is monotone increasing if it consists of some number of `0`'s (possibly none), followed by some number of `1`'s (also possibly none).\n\nYou are given a binary string `s`. You can flip `s[i]` changing it from `0` to `1` or from `1` to `0`.\n\nReturn *the minimum number of flips to make *`s`* monotone increasing*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** s = \"00110\"\n**Output:** 1\n**Explanation:** We flip the last digit to get 00111.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** s = \"010110\"\n**Output:** 2\n**Explanation:** We flip to get 011111, or alternatively 000111.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** s = \"00011000\"\n**Output:** 2\n**Explanation:** We flip to get 00000000.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= s.length <= 105`\n\n- `s[i]` is either `'0'` or `'1'`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a dynamic programming to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n  def minFlipsMonoIncr(self, S: str) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"head\":\"101010\"}",
+      "expectedStdout": "3"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"head\":\"111000\"}",
+      "expectedStdout": "0"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"head\":\"000000\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"head\":\"110000\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"head\":\"100100\"}",
+      "expectedStdout": "2"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def minFlipsMonoIncr(self, S: str) -> int:\n    dp = [0] * 2\n\n    for i, c in enumerate(S):\n      dp[0], dp[1] = dp[0] + (c == '1'), min(dp[0], dp[1]) + (c == '0')\n\n    return min(dp[0], dp[1])",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int minFlipsMonoIncr(String S) {\n    int[] dp = new int[2];\n\n    for (int i = 0; i < S.length(); ++i) {\n      int temp = dp[0] + (S.charAt(i) == '1' ? 1 : 0);\n      dp[1] = Math.min(dp[0], dp[1]) + (S.charAt(i) == '0' ? 1 : 0);\n      dp[0] = temp;\n    }\n\n    return Math.min(dp[0], dp[1]);\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int minFlipsMonoIncr(string S) {\n    vector<int> dp(2);\n\n    for (int i = 0; i < S.length(); ++i) {\n      int temp = dp[0] + (S[i] == '1');\n      dp[1] = min(dp[0], dp[1]) + (S[i] == '0');\n      dp[0] = temp;\n    }\n\n    return min(dp[0], dp[1]);\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "minimum-cost-to-make-all-characters-equal"
+  ],
+  "hasPythonJudge": false
+}

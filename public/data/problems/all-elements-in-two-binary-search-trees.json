@@ -1,0 +1,45 @@
+{
+  "id": 0,
+  "slug": "all-elements-in-two-binary-search-trees",
+  "title": "All Elements in Two Binary Search Trees",
+  "difficulty": "Medium",
+  "pattern": "binary-search",
+  "topics": [
+    "Tree",
+    "Depth-First Search",
+    "Binary Search Tree",
+    "Sorting",
+    "Binary Tree"
+  ],
+  "statementMd": "Given two binary search trees `root1` and `root2`, return *a list containing all the integers from both trees sorted in **ascending** order*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** root1 = [2,1,4], root2 = [1,0,3]\n**Output:** [0,1,1,2,3,4]\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** root1 = [1,null,8], root2 = [8,1]\n**Output:** [1,1,8,8]\n\n```\n\n \n\n**Constraints:**\n\n- The number of nodes in each tree is in the range `[0, 5000]`.\n\n- `-105 <= Node.val <= 105`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Traverse the first tree in list1 and the second tree in list2."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Merge the two trees in one list and sort it."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

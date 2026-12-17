@@ -1,0 +1,47 @@
+{
+  "id": 0,
+  "slug": "keep-multiplying-found-values-by-two",
+  "title": "Keep Multiplying Found Values by Two",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "Sorting",
+    "Simulation"
+  ],
+  "statementMd": "You are given an array of integers `nums`. You are also given an integer `original` which is the first number that needs to be searched for in `nums`.\n\nYou then do the following steps:\n\n- If `original` is found in `nums`, **multiply** it by two (i.e., set `original = 2 * original`).\n\n- Otherwise, **stop** the process.\n\n- **Repeat** this process with the new number as long as you keep finding the number.\n\nReturn *the **final** value of *`original`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** nums = [5,3,6,1,12], original = 3\n**Output:** 24\n**Explanation:**\n- 3 is found in nums. 3 is multiplied by 2 to obtain 6.\n- 6 is found in nums. 6 is multiplied by 2 to obtain 12.\n- 12 is found in nums. 12 is multiplied by 2 to obtain 24.\n- 24 is not found in nums. Thus, 24 is returned.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** nums = [2,7,9], original = 4\n**Output:** 4\n**Explanation:**\n- 4 is not found in nums. Thus, 4 is returned.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= nums.length <= 1000`\n\n- `1 <= nums[i], original <= 1000`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Repeatedly iterate through the array and check if the current value of original is in the array."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "If original is not found, stop and return its current value."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Otherwise, multiply original by 2 and repeat the process."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "largest-number-at-least-twice-of-others",
+    "check-if-n-and-its-double-exist"
+  ],
+  "hasPythonJudge": false
+}

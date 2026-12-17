@@ -1,0 +1,44 @@
+{
+  "id": 0,
+  "slug": "count-days-without-meetings",
+  "title": "Count Days Without Meetings",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Sorting"
+  ],
+  "statementMd": "You are given a positive integer `days` representing the total number of days an employee is available for work (starting from day 1). You are also given a 2D array `meetings` of size `n` where, `meetings[i] = [start_i, end_i]` represents the starting and ending days of meeting `i` (inclusive).\n\nReturn the count of days when the employee is available for work but no meetings are scheduled.\n\n**Note: **The meetings may overlap.\n\n \n\n**Example 1:**\n\n**Input:** days = 10, meetings = [[5,7],[1,3],[9,10]]\n\n**Output:** 2\n\n**Explanation:**\n\nThere is no meeting scheduled on the 4th and 8th days.\n\n**Example 2:**\n\n**Input:** days = 5, meetings = [[2,4],[1,3]]\n\n**Output:** 1\n\n**Explanation:**\n\nThere is no meeting scheduled on the 5th day.\n\n**Example 3:**\n\n**Input:** days = 6, meetings = [[1,6]]\n\n**Output:** 0\n\n**Explanation:**\n\nMeetings are scheduled for all working days.\n\n \n\n**Constraints:**\n\n- `1 <= days <= 109`\n\n- `1 <= meetings.length <= 105`\n\n- `meetings[i].length == 2`\n\n- `1 <= meetings[i][0] <= meetings[i][1] <= days`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Merge the overlapping meetings and sort the new meetings timings."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Return the sum of difference between the end time of a meeting and the start time of the next meeting for all adjacent pairs."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "merge-intervals"
+  ],
+  "hasPythonJudge": false
+}

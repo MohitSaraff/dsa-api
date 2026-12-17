@@ -1,0 +1,43 @@
+{
+  "id": 1076,
+  "slug": "minimizing-array-after-replacing-pairs-with-their-product",
+  "title": "Minimizing Array After Replacing Pairs With Their Product",
+  "difficulty": "Medium",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Dynamic Programming",
+    "Greedy"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "If there is a zero in the array, then the answer would be `1`."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Merge all adjacent ones (since `1 * 1 = 1` and `k >= 1`)."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Let `dp[i]` be the answer to the problem for the first `i` elements."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

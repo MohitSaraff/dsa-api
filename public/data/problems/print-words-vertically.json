@@ -1,0 +1,43 @@
+{
+  "id": 0,
+  "slug": "print-words-vertically",
+  "title": "Print Words Vertically",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "String",
+    "Simulation"
+  ],
+  "statementMd": "Given a string `s`. Return all the words vertically in the same order in which they appear in `s`.\n\r\nWords are returned as a list of strings, complete with spaces when is necessary. (Trailing spaces are not allowed).\n\r\nEach word would be put on only one column and that in one column there will be only one word.\n\n\r\n\r\n \n\n\r\n**Example 1:**\n\n\r\n\r\n\n```\n\r\n**Input:** s = \"HOW ARE YOU\"\r\n**Output:** [\"HAY\",\"ORO\",\"WEU\"]\r\n**Explanation: **Each word is printed vertically. \r\n \"HAY\"\r\n \"ORO\"\r\n \"WEU\"\r\n\n```\n\r\n\r\n**Example 2:**\n\n\r\n\r\n\n```\n\r\n**Input:** s = \"TO BE OR NOT TO BE\"\r\n**Output:** [\"TBONTB\",\"OEROOE\",\"   T\"]\r\n**Explanation: **Trailing spaces is not allowed. \r\n\"TBONTB\"\r\n\"OEROOE\"\r\n\"   T\"\r\n\n```\n\r\n\r\n**Example 3:**\n\n\r\n\r\n\n```\n\r\n**Input:** s = \"CONTEST IS COMING\"\r\n**Output:** [\"CIC\",\"OSO\",\"N M\",\"T I\",\"E N\",\"S G\",\"T\"]\r\n\n```\n\r\n\r\n \n\n\r\n**Constraints:**\n\n\r\n\r\n\r\n\n- `1 <= s.length <= 200`\r\n\n- `s` contains only upper case English letters.\r\n\n- It's guaranteed that there is only one space between 2 words.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Use the maximum length of words to determine the length of the returned answer. However, don't forget to remove trailing spaces."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

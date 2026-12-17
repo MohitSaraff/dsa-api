@@ -1,0 +1,45 @@
+{
+  "id": 0,
+  "slug": "check-if-all-the-integers-in-a-range-are-covered",
+  "title": "Check if All the Integers in a Range Are Covered",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "Prefix Sum"
+  ],
+  "statementMd": "You are given a 2D integer array `ranges` and two integers `left` and `right`. Each `ranges[i] = [starti, endi]` represents an **inclusive** interval between `starti` and `endi`.\n\nReturn `true` *if each integer in the inclusive range* `[left, right]` *is covered by **at least one** interval in* `ranges`. Return `false` *otherwise*.\n\nAn integer `x` is covered by an interval `ranges[i] = [starti, endi]` if `starti <= x <= endi`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** ranges = [[1,2],[3,4],[5,6]], left = 2, right = 5\n**Output:** true\n**Explanation:** Every integer between 2 and 5 is covered:\n- 2 is covered by the first range.\n- 3 and 4 are covered by the second range.\n- 5 is covered by the third range.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** ranges = [[1,10],[10,20]], left = 21, right = 21\n**Output:** false\n**Explanation:** 21 is not covered by any range.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= ranges.length <= 50`\n\n- `1 <= starti <= endi <= 50`\n\n- `1 <= left <= right <= 50`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Iterate over every integer point in the range [left, right]."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "For each of these points check if it is included in one of the ranges."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "find-maximal-uncovered-ranges"
+  ],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,42 @@
+{
+  "id": 0,
+  "slug": "maximum-of-absolute-value-expression",
+  "title": "Maximum of Absolute Value Expression",
+  "difficulty": "Medium",
+  "pattern": "math-geometry",
+  "topics": [
+    "Array",
+    "Math"
+  ],
+  "statementMd": "Given two arrays of integers with equal lengths, return the maximum value of:\n\n\r\n\r\n`|arr1[i] - arr1[j]| + |arr2[i] - arr2[j]| + |i - j|`\n\n\r\n\r\nwhere the maximum is taken over all `0 <= i, j < arr1.length`.\n\n\r\n\n \n\n**Example 1:**\n\n```\n\n**Input:** arr1 = [1,2,3,4], arr2 = [-1,4,5,6]\n**Output:** 13\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** arr1 = [1,-2,-5,0,10], arr2 = [0,-2,-1,-7,-4]\n**Output:** 20\n\n```\n\n \n\n**Constraints:**\n\n- `2 <= arr1.length == arr2.length <= 40000`\n\n- `-10^6 <= arr1[i], arr2[i] <= 10^6`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Use the idea that abs(A) + abs(B) = max(A+B, A-B, -A+B, -A-B)."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a math geometry to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

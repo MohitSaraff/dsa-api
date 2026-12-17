@@ -1,0 +1,63 @@
+{
+  "id": 0,
+  "slug": "open-the-lock",
+  "title": "Open the Lock",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "String",
+    "Breadth-First Search"
+  ],
+  "statementMd": "You have a lock in front of you with 4 circular wheels. Each wheel has 10 slots: `'0', '1', '2', '3', '4', '5', '6', '7', '8', '9'`. The wheels can rotate freely and wrap around: for example we can turn `'9'` to be `'0'`, or `'0'` to be `'9'`. Each move consists of turning one wheel one slot.\n\nThe lock initially starts at `'0000'`, a string representing the state of the 4 wheels.\n\nYou are given a list of `deadends` dead ends, meaning if the lock displays any of these codes, the wheels of the lock will stop turning and you will be unable to open it.\n\nGiven a `target` representing the value of the wheels that will unlock the lock, return the minimum total number of turns required to open the lock, or -1 if it is impossible.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** deadends = [\"0201\",\"0101\",\"0102\",\"1212\",\"2002\"], target = \"0202\"\n**Output:** 6\n**Explanation:**\nA sequence of valid moves would be \"0000\" -> \"1000\" -> \"1100\" -> \"1200\" -> \"1201\" -> \"1202\" -> \"0202\".\nNote that a sequence like \"0000\" -> \"0001\" -> \"0002\" -> \"0102\" -> \"0202\" would be invalid,\nbecause the wheels of the lock become stuck after the display becomes the dead end \"0102\".\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** deadends = [\"8888\"], target = \"0009\"\n**Output:** 1\n**Explanation:** We can turn the last wheel in reverse to move from \"0000\" -> \"0009\".\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** deadends = [\"8887\",\"8889\",\"8878\",\"8898\",\"8788\",\"8988\",\"7888\",\"9888\"], target = \"8888\"\n**Output:** -1\n**Explanation:** We cannot reach the target without getting stuck.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= deadends.length <= 500`\n\n- `deadends[i].length == 4`\n\n- `target.length == 4`\n\n- target **will not be** in the list `deadends`.\n\n- `target` and `deadends[i]` consist of digits only.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "We can think of this problem as a shortest path problem on a graph: there are `10000` nodes (strings `'0000'` to `'9999'`), and there is an edge between two nodes if they differ in one digit, that digit differs by 1 (wrapping around, so `'0'` and `'9'` differ by 1), and if *both* nodes are not in `deadends`."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int openLock(String[] deadends, String target) {\n    Set<String> seen = new HashSet<>(Arrays.asList(deadends));\n    if (seen.contains(\"0000\"))\n      return -1;\n    if (target.equals(\"0000\"))\n      return 0;\n\n    int ans = 0;\n    Queue<String> q = new ArrayDeque<>(Arrays.asList(\"0000\"));\n\n    while (!q.isEmpty()) {\n      ++ans;\n      for (int sz = q.size(); sz > 0; --sz) {\n        StringBuilder sb = new StringBuilder(q.poll());\n        for (int i = 0; i < 4; ++i) {\n          final char cache = sb.charAt(i);\n          // Increase i-th digit by 1\n          sb.setCharAt(i, sb.charAt(i) == '9' ? '0' : (char) (sb.charAt(i) + 1));\n          String word = sb.toString();\n          if (word.equals(target))\n            return ans;\n          if (!seen.contains(word)) {\n            q.offer(word);\n            seen.add(word);\n          }\n          sb.setCharAt(i, cache);\n          // Decrease i-th digit by 1\n          sb.setCharAt(i, sb.charAt(i) == '0' ? '9' : (char) (sb.charAt(i) - 1));\n          word = sb.toString();\n          if (word.equals(target))\n            return ans;\n          if (!seen.contains(word)) {\n            q.offer(word);\n            seen.add(word);\n          }\n          sb.setCharAt(i, cache);\n        }\n      }\n    }\n\n    return -1;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int openLock(vector<string>& deadends, string target) {\n    unordered_set<string> seen{begin(deadends), end(deadends)};\n    if (seen.count(\"0000\"))\n      return -1;\n    if (target == \"0000\")\n      return 0;\n\n    int ans = 0;\n    queue<string> q{{\"0000\"}};\n\n    while (!q.empty()) {\n      ++ans;\n      for (int sz = q.size(); sz > 0; --sz) {\n        string word = q.front();\n        q.pop();\n        for (int i = 0; i < 4; ++i) {\n          const char cache = word[i];\n          // Increase i-th digit by 1\n          word[i] = word[i] == '9' ? '0' : word[i] + 1;\n          if (word == target)\n            return ans;\n          if (!seen.count(word)) {\n            q.push(word);\n            seen.insert(word);\n          }\n          word[i] = cache;\n          // Decrease i-th digit by 1\n          word[i] = word[i] == '0' ? '9' : word[i] - 1;\n          if (word == target)\n            return ans;\n          if (!seen.count(word)) {\n            q.push(word);\n            seen.insert(word);\n          }\n          word[i] = cache;\n        }\n      }\n    }\n\n    return -1;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "reachable-nodes-with-restrictions"
+  ],
+  "hasPythonJudge": false
+}

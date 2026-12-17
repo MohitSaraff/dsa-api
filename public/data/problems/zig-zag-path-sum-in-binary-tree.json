@@ -1,0 +1,69 @@
+{
+  "id": 486,
+  "slug": "zig-zag-path-sum-in-binary-tree",
+  "title": "Zig-Zag Path Sum in Binary Tree",
+  "difficulty": "Hard",
+  "pattern": "trees",
+  "topics": [
+    "dataset",
+    "trees"
+  ],
+  "statementMd": "Given a binary tree and a target integer sum, determine if there exists a zig-zag path between any two nodes in the tree such that the sum of the nodes along the path equals the target sum. A zig-zag path is defined as a path where the direction of movement alternates between left and right children (or right and left). The path can start and end at any two nodes in the tree.",
+  "constraintsMd": "- -10^9 ≤ targetSum ≤ 10^9\n- -1000 ≤ Node.val ≤ 1000\n- The number of nodes in the tree is in the range [1, 10^5].",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a trees to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, root: dict  # node dict; use TreeNode.from_dict() / ListNode.from_list(), targetSum: int) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"root\":{\"val\":5,\"left\":{\"val\":4,\"left\":{\"val\":11,\"left\":{\"val\":7,\"left\":null,\"right\":null},\"right\":{\"val\":2,\"left\":null,\"right\":null}},\"right\":null},\"right\":{\"val\":8,\"left\":{\"val\":13,\"left\":null,\"right\":null},\"right\":{\"val\":4,\"left\":null,\"right\":{\"val\":1,\"left\":null,\"right\":null}}}},\"targetSum\":22}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"root\":{\"val\":1,\"left\":{\"val\":2,\"left\":null,\"right\":null},\"right\":{\"val\":3,\"left\":null,\"right\":null}},\"targetSum\":5}",
+      "expectedStdout": "0"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"root\":{\"val\":10,\"left\":{\"val\":5,\"left\":{\"val\":3,\"left\":null,\"right\":null},\"right\":{\"val\":8,\"left\":null,\"right\":null}},\"right\":{\"val\":15,\"left\":null,\"right\":null}},\"targetSum\":18}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"root\":{\"val\":1,\"left\":{\"val\":2,\"left\":null,\"right\":null},\"right\":{\"val\":3,\"left\":null,\"right\":null}},\"targetSum\":6}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"root\":{\"val\":7,\"left\":null,\"right\":null},\"targetSum\":7}",
+      "expectedStdout": "1"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

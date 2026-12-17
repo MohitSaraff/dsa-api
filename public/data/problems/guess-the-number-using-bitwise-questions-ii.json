@@ -1,0 +1,42 @@
+{
+  "id": 0,
+  "slug": "guess-the-number-using-bitwise-questions-ii",
+  "title": "Guess the Number Using Bitwise Questions II",
+  "difficulty": "Medium",
+  "pattern": "bit-manipulation",
+  "topics": [
+    "Bit Manipulation",
+    "Interactive"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Ask the number 0 and save the result in `base`."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Ask `2i` for `0 <= i < 30`."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "If the result is greater than `base` for some `i`, then this bit is a set bit in `n`."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

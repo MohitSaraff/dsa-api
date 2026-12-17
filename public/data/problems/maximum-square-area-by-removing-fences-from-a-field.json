@@ -1,0 +1,45 @@
+{
+  "id": 0,
+  "slug": "maximum-square-area-by-removing-fences-from-a-field",
+  "title": "Maximum Square Area by Removing Fences From a Field",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "Enumeration"
+  ],
+  "statementMd": "There is a large `(m - 1) x (n - 1)` rectangular field with corners at `(1, 1)` and `(m, n)` containing some horizontal and vertical fences given in arrays `hFences` and `vFences` respectively.\n\nHorizontal fences are from the coordinates `(hFences[i], 1)` to `(hFences[i], n)` and vertical fences are from the coordinates `(1, vFences[i])` to `(m, vFences[i])`.\n\nReturn *the **maximum** area of a **square** field that can be formed by **removing** some fences (**possibly none**) or *`-1` *if it is impossible to make a square field*.\n\nSince the answer may be large, return it **modulo** `109 + 7`.\n\n**Note: **The field is surrounded by two horizontal fences from the coordinates `(1, 1)` to `(1, n)` and `(m, 1)` to `(m, n)` and two vertical fences from the coordinates `(1, 1)` to `(m, 1)` and `(1, n)` to `(m, n)`. These fences **cannot** be removed.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** m = 4, n = 3, hFences = [2,3], vFences = [2]\n**Output:** 4\n**Explanation:** Removing the horizontal fence at 2 and the vertical fence at 2 will give a square field of area 4.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** m = 6, n = 7, hFences = [2], vFences = [4]\n**Output:** -1\n**Explanation:** It can be proved that there is no way to create a square field by removing fences.\n\n```\n\n \n\n**Constraints:**\n\n- `3 <= m, n <= 109`\n\n- `1 <= hFences.length, vFences.length <= 600`\n\n- `1 < hFences[i] < m`\n\n- `1 < vFences[i] < n`\n\n- `hFences` and `vFences` are unique.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Put `1` and `m` into `hFences`. The differences of any two values in the new `hFences` can be a horizontal edge of a rectangle."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Similarly put `1` and `n` into `vFences`. The differences of any two values in the new `vFences` can be a vertical edge of a rectangle."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Our goal is to find the maximum common value in both parts."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "maximize-area-of-square-hole-in-grid"
+  ],
+  "hasPythonJudge": false
+}

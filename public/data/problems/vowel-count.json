@@ -1,0 +1,194 @@
+{
+  "id": 399,
+  "slug": "vowel-count",
+  "title": "Vowel Count",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "dataset",
+    "strings"
+  ],
+  "statementMd": "Given a string, return the number of vowels in the string. Vowels are defined as 'a', 'e', 'i', 'o', 'u' (case-insensitive).",
+  "constraintsMd": "- s consists of English letters, digits, spaces and punctuation.\n- 1 <= s.length <= 100",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, s: str) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"s\":\"abcdefghijklmnopqrstuvwxyz\"}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"s\":\"bcdfghjklmnpqrstvwxyz\"}",
+      "expectedStdout": "0"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"s\":\"AEIOU\"}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"s\":\"aEiOu\"}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"s\":\"1234567890\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"s\":\"!@#$%^&*()_+-=\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"s\":\"Hello World\"}",
+      "expectedStdout": "3"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"s\":\"a\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"s\":\"aeiou\"}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"s\":\"xyz\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"s\":\"AeIoU\"}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"s\":\"aAeEiIoOuU\"}",
+      "expectedStdout": "10"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"s\":\"!aeiou@\"}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"s\":\"123aeiou\"}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"s\":\"vowelsareaeiou\"}",
+      "expectedStdout": "9"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"s\":\"AEIOU123!@#\"}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 16,
+      "stdin": "{\"s\":\"uoiea\"}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"s\":\"bcd\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 18,
+      "stdin": "{\"s\":\"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ\"}",
+      "expectedStdout": "10"
+    },
+    {
+      "order": 19,
+      "stdin": "{\"s\":\"!@#$%^&*()_+-=a\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 20,
+      "stdin": "{\"s\":\"Aeiou123\"}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"s\":\"vowlss\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 22,
+      "stdin": "{\"s\":\"EIOUaeiou\"}",
+      "expectedStdout": "9"
+    },
+    {
+      "order": 23,
+      "stdin": "{\"s\":\"abcdefghij\"}",
+      "expectedStdout": "3"
+    },
+    {
+      "order": 24,
+      "stdin": "{\"s\":\"klmnopqrstu\"}",
+      "expectedStdout": "2"
+    },
+    {
+      "order": 25,
+      "stdin": "{\"s\":\"AeIoU123!@#\"}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 26,
+      "stdin": "{\"s\":\"!@#$%^&*()_+-=AEIOU\"}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 27,
+      "stdin": "{\"s\":\"aAeEiIoOuU123\"}",
+      "expectedStdout": "10"
+    },
+    {
+      "order": 28,
+      "stdin": "{\"s\":\"HelloaeiouWorld\"}",
+      "expectedStdout": "8"
+    },
+    {
+      "order": 29,
+      "stdin": "{\"s\":\"abcdefghijABC\"}",
+      "expectedStdout": "4"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

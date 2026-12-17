@@ -1,0 +1,47 @@
+{
+  "id": 0,
+  "slug": "find-the-index-of-permutation",
+  "title": "Find the Index of Permutation",
+  "difficulty": "Medium",
+  "pattern": "binary-search",
+  "topics": [
+    "Array",
+    "Binary Search",
+    "Divide and Conquer",
+    "Binary Indexed Tree",
+    "Segment Tree",
+    "Merge Sort",
+    "Ordered Set"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "If `perm[0]` is `x`, there are at least `(x - 1) * (n - 1)!` permutations before `perm. (All the ones starting with numbers less than x`)"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Can you find out what happens for `perm[1]` onwards?"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Think about the count of the numbers that can be in place of `perm[i]` and come before it."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

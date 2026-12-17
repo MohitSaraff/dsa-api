@@ -1,0 +1,69 @@
+{
+  "id": 346,
+  "slug": "largest-rectangle-in-histogram-with-limited-live-stack",
+  "title": "Largest Rectangle in Histogram with Limited Live Stack",
+  "difficulty": "Hard",
+  "pattern": "stack",
+  "topics": [
+    "dataset",
+    "stack"
+  ],
+  "statementMd": "Given n non-negative integers representing the histogram's bar height where the width of each bar is 1, find the area of largest rectangle in the histogram. You are allowed to use a stack, but its maximum size is limited to k. If at any point, the stack size exceeds k, you must remove elements from the stack until the size is k. When removing, prioritize removing the element that would result in the smallest decrease in the potential maximum area calculated so far. Return the area of the largest rectangle in the histogram. Return 0 if the input is invalid or empty. If the stack is empty, assume its 'top' is at index -1 with height 0.",
+  "constraintsMd": "- 1 <= k <= 10\n- 0 <= heights[i] <= 10^4\n- 1 <= heights.length <= 10^5",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a stack to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, k: int, heights: list) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"k\":2,\"heights\":[2,1,5,6,2,3]}",
+      "expectedStdout": "10"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"k\":1,\"heights\":[2,4]}",
+      "expectedStdout": "4"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"k\":3,\"heights\":[6,2,5,4,5,1,6]}",
+      "expectedStdout": "12"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"k\":1,\"heights\":[4,2,0,3,2,5]}",
+      "expectedStdout": "6"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"k\":5,\"heights\":[0,9]}",
+      "expectedStdout": "9"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

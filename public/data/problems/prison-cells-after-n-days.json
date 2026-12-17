@@ -1,0 +1,69 @@
+{
+  "id": 0,
+  "slug": "prison-cells-after-n-days",
+  "title": "Prison Cells After N Days",
+  "difficulty": "Medium",
+  "pattern": "bit-manipulation",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "Math",
+    "Bit Manipulation"
+  ],
+  "statementMd": "There are `8` prison cells in a row and each cell is either occupied or vacant.\n\nEach day, whether the cell is occupied or vacant changes according to the following rules:\n\n- If a cell has two adjacent neighbors that are both occupied or both vacant, then the cell becomes occupied.\n\n- Otherwise, it becomes vacant.\n\n**Note** that because the prison is a row, the first and the last cells in the row can't have two adjacent neighbors.\n\nYou are given an integer array `cells` where `cells[i] == 1` if the `ith` cell is occupied and `cells[i] == 0` if the `ith` cell is vacant, and you are given an integer `n`.\n\nReturn the state of the prison after `n` days (i.e., `n` such changes described above).\n\n \n\n**Example 1:**\n\n```\n\n**Input:** cells = [0,1,0,1,1,0,0,1], n = 7\n**Output:** [0,0,1,1,0,0,0,0]\n**Explanation:** The following table summarizes the state of the prison on each day:\nDay 0: [0, 1, 0, 1, 1, 0, 0, 1]\nDay 1: [0, 1, 1, 0, 0, 0, 0, 0]\nDay 2: [0, 0, 0, 0, 1, 1, 1, 0]\nDay 3: [0, 1, 1, 0, 0, 1, 0, 0]\nDay 4: [0, 0, 0, 0, 0, 1, 0, 0]\nDay 5: [0, 1, 1, 1, 0, 1, 0, 0]\nDay 6: [0, 0, 1, 0, 1, 1, 0, 0]\nDay 7: [0, 0, 1, 1, 0, 0, 0, 0]\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** cells = [1,0,0,1,0,0,1,0], n = 1000000000\n**Output:** [0,0,1,1,1,1,1,0]\n\n```\n\n \n\n**Constraints:**\n\n- `cells.length == 8`\n\n- `cells[i]` is either `0` or `1`.\n\n- `1 <= n <= 109`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a bit manipulation to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def prisonAfterNDays(self, cells: List[int], N: int) -> List[int]:\n    nextDayCells = [0] * len(cells)\n    day = 0\n\n    while N > 0:\n      N -= 1\n      for i in range(1, len(cells) - 1):\n        nextDayCells[i] = 1 if cells[i - 1] == cells[i + 1] else 0\n      if day == 0:\n        firstDayCells = nextDayCells.copy()\n      elif nextDayCells == firstDayCells:\n        N %= day\n      cells = nextDayCells.copy()\n      day += 1\n\n    return cells",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int[] prisonAfterNDays(int[] cells, int N) {\n    int[] firstDayCells = new int[cells.length];\n    int[] nextDayCells = new int[cells.length];\n\n    for (int day = 0; N-- > 0; cells = nextDayCells.clone(), ++day) {\n      for (int i = 1; i + 1 < cells.length; ++i)\n        nextDayCells[i] = cells[i - 1] == cells[i + 1] ? 1 : 0;\n      if (day == 0)\n        firstDayCells = nextDayCells.clone();\n      else if (Arrays.equals(nextDayCells, firstDayCells))\n        N %= day;\n    }\n\n    return cells;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  vector<int> prisonAfterNDays(vector<int>& cells, int N) {\n    vector<int> firstDayCells;\n    vector<int> nextDayCells(cells.size());\n\n    for (int day = 0; N-- > 0; cells = nextDayCells, ++day) {\n      for (int i = 1; i + 1 < cells.size(); ++i)\n        nextDayCells[i] = cells[i - 1] == cells[i + 1];\n      if (day == 0)\n        firstDayCells = nextDayCells;\n      else if (nextDayCells == firstDayCells)\n        N %= day;\n    }\n\n    return cells;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

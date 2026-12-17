@@ -1,0 +1,97 @@
+{
+  "id": 764,
+  "slug": "all-possible-full-binary-trees",
+  "title": "All Possible Full Binary Trees",
+  "difficulty": "Medium",
+  "pattern": "backtracking",
+  "topics": [
+    "Dynamic Programming",
+    "Tree",
+    "Recursion",
+    "Memoization",
+    "Binary Tree"
+  ],
+  "statementMd": "Given an integer `n`, return *a list of all possible **full binary trees** with* `n` *nodes*. Each node of each tree in the answer must have `Node.val == 0`.\n\nEach element of the answer is the root node of one possible tree. You may return the final list of trees in **any order**.\n\nA **full binary tree** is a binary tree where each node has exactly `0` or `2` children.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** n = 7\n**Output:** [[0,0,0,null,null,0,0,null,null,0,0],[0,0,0,null,null,0,0,0,0],[0,0,0,0,0,0,0],[0,0,0,0,0,null,null,null,null,0,0],[0,0,0,0,0,null,null,0,0]]\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** n = 3\n**Output:** [[0,0,0]]\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= n <= 20`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a backtracking to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n  def allPossibleFBT(self, n: int) -> List[Optional[TreeNode]]:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"nums1\":[1,2,2,3],\"nums2\":[2,2,4,5]}",
+      "expectedStdout": "[2]"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"nums1\":[1,2,3,4],\"nums2\":[3,4,5,6]}",
+      "expectedStdout": "[3,4]"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"nums1\":[],\"nums2\":[1,2,3]}",
+      "expectedStdout": "[]"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"nums1\":[1,1,1],\"nums2\":[1,1,1]}",
+      "expectedStdout": "[1]"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"nums1\":[1,2,3],\"nums2\":[]}",
+      "expectedStdout": "[]"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  @functools.lru_cache(None)\n  def allPossibleFBT(self, n: int) -> List[Optional[TreeNode]]:\n    if n % 2 == 0:\n      return []\n    if n == 1:\n      return [TreeNode(0)]\n\n    ans = []\n\n    for leftCount in range(n):\n      rightCount = n - 1 - leftCount\n      for left in self.allPossibleFBT(leftCount):\n        for right in self.allPossibleFBT(rightCount):\n          ans.append(TreeNode(0))\n          ans[-1].left = left\n          ans[-1].right = right\n\n    return ans",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public List<TreeNode> allPossibleFBT(int n) {\n    if (n % 2 == 0)\n      return new ArrayList<>();\n    if (n == 1)\n      return Arrays.asList(new TreeNode(0));\n    if (memo.containsKey(n))\n      return memo.get(n);\n\n    List<TreeNode> ans = new ArrayList<>();\n\n    for (int leftCount = 0; leftCount < n; ++leftCount) {\n      final int rightCount = n - 1 - leftCount;\n      for (TreeNode left : allPossibleFBT(leftCount))\n        for (TreeNode right : allPossibleFBT(rightCount)) {\n          ans.add(new TreeNode(0));\n          ans.get(ans.size() - 1).left = left;\n          ans.get(ans.size() - 1).right = right;\n        }\n    }\n\n    memo.put(n, ans);\n    return ans;\n  }\n\n  private Map<Integer, List<TreeNode>> memo = new HashMap<>();\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  vector<TreeNode*> allPossibleFBT(int n) {\n    if (n % 2 == 0)\n      return {};\n    if (n == 1)\n      return {new TreeNode(0)};\n    if (memo.count(n))\n      return memo[n];\n\n    vector<TreeNode*> ans;\n\n    for (int leftCount = 0; leftCount < n; ++leftCount) {\n      const int rightCount = n - 1 - leftCount;\n      for (TreeNode* left : allPossibleFBT(leftCount))\n        for (TreeNode* right : allPossibleFBT(rightCount)) {\n          ans.push_back(new TreeNode(0));\n          ans.back()->left = left;\n          ans.back()->right = right;\n        }\n    }\n\n    return memo[n] = ans;\n  }\n\n private:\n  unordered_map<int, vector<TreeNode*>> memo;\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

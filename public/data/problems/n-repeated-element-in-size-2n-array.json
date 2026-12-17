@@ -1,0 +1,67 @@
+{
+  "id": 0,
+  "slug": "n-repeated-element-in-size-2n-array",
+  "title": "N-Repeated Element in Size 2N Array",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Hash Table"
+  ],
+  "statementMd": "You are given an integer array `nums` with the following properties:\n\n- `nums.length == 2 * n`.\n\n- `nums` contains `n + 1` **unique** elements.\n\n- Exactly one element of `nums` is repeated `n` times.\n\nReturn *the element that is repeated *`n`* times*.\n\n \n\n**Example 1:**\n\n```\n**Input:** nums = [1,2,3,3]\n**Output:** 3\n\n```\n**Example 2:**\n\n```\n**Input:** nums = [2,1,2,5,3,2]\n**Output:** 2\n\n```\n**Example 3:**\n\n```\n**Input:** nums = [5,1,5,2,5,3,5,4]\n**Output:** 5\n\n```\n\n \n\n**Constraints:**\n\n- `2 <= n <= 5000`\n\n- `nums.length == 2 * n`\n\n- `0 <= nums[i] <= 104`\n\n- `nums` contains `n + 1` **unique** elements and one of them is repeated exactly `n` times.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def repeatedNTimes(self, A: List[int]) -> int:\n    for i in range(len(A) - 2):\n      if A[i] == A[i + 1] or A[i] == A[i + 2]:\n        return A[i]\n\n    return A[-1]",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int repeatedNTimes(int[] A) {\n    for (int i = 0; i + 2 < A.length; ++i)\n      if (A[i] == A[i + 1] || A[i] == A[i + 2])\n        return A[i];\n\n    return A[A.length - 1];\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int repeatedNTimes(vector<int>& A) {\n    for (int i = 0; i + 2 < A.size(); ++i)\n      if (A[i] == A[i + 1] || A[i] == A[i + 2])\n        return A[i];\n\n    return A.back();\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,69 @@
+{
+  "id": 301,
+  "slug": "minimum-window-substring-count",
+  "title": "Minimum Window Substring Count",
+  "difficulty": "Medium",
+  "pattern": "sliding-window",
+  "topics": [
+    "dataset",
+    "sliding window"
+  ],
+  "statementMd": "Given two strings s and t, find the number of minimum window substrings in s such that every character in t (including duplicates) is included in the window. If no such window exists, return 0.",
+  "constraintsMd": "- s and t consist of uppercase and lowercase English letters.\n- 1 <= s.length, t.length <= 10^5",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a sliding window to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, s: str, t: str) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"s\":\"ADOBECODEBANC\",\"t\":\"ABC\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"s\":\"AA\",\"t\":\"AA\"}",
+      "expectedStdout": "1"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"s\":\"A\",\"t\":\"AA\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"s\":\"ADOBECODEBANC\",\"t\":\"Z\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"s\":\"cabwefgewcwaefgcf\",\"t\":\"cae\"}",
+      "expectedStdout": "2"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

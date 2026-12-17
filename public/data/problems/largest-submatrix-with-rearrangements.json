@@ -1,0 +1,46 @@
+{
+  "id": 0,
+  "slug": "largest-submatrix-with-rearrangements",
+  "title": "Largest Submatrix With Rearrangements",
+  "difficulty": "Medium",
+  "pattern": "greedy",
+  "topics": [
+    "Array",
+    "Greedy",
+    "Sorting",
+    "Matrix"
+  ],
+  "statementMd": "You are given a binary matrix `matrix` of size `m x n`, and you are allowed to rearrange the **columns** of the `matrix` in any order.\n\nReturn *the area of the largest submatrix within *`matrix`* where **every** element of the submatrix is *`1`* after reordering the columns optimally.*\n\n \n\n**Example 1:**\n\n```\n\n**Input:** matrix = [[0,0,1],[1,1,1],[1,0,1]]\n**Output:** 4\n**Explanation:** You can rearrange the columns as shown above.\nThe largest submatrix of 1s, in bold, has an area of 4.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** matrix = [[1,0,1,0,1]]\n**Output:** 3\n**Explanation:** You can rearrange the columns as shown above.\nThe largest submatrix of 1s, in bold, has an area of 3.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** matrix = [[1,1,0],[1,0,1]]\n**Output:** 2\n**Explanation:** Notice that you must rearrange entire columns, and there is no way to make a submatrix of 1s larger than an area of 2.\n\n```\n\n \n\n**Constraints:**\n\n- `m == matrix.length`\n\n- `n == matrix[i].length`\n\n- `1 <= m * n <= 105`\n\n- `matrix[i][j]` is either `0` or `1`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "For each column, find the number of consecutive ones ending at each position."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "For each row, sort the cumulative ones in non-increasing order and \"fit\" the largest submatrix."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "max-area-of-island"
+  ],
+  "hasPythonJudge": false
+}

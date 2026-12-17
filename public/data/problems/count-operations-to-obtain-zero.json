@@ -1,0 +1,44 @@
+{
+  "id": 0,
+  "slug": "count-operations-to-obtain-zero",
+  "title": "Count Operations to Obtain Zero",
+  "difficulty": "Easy",
+  "pattern": "math-geometry",
+  "topics": [
+    "Math",
+    "Simulation"
+  ],
+  "statementMd": "You are given two **non-negative** integers `num1` and `num2`.\n\nIn one **operation**, if `num1 >= num2`, you must subtract `num2` from `num1`, otherwise subtract `num1` from `num2`.\n\n- For example, if `num1 = 5` and `num2 = 4`, subtract `num2` from `num1`, thus obtaining `num1 = 1` and `num2 = 4`. However, if `num1 = 4` and `num2 = 5`, after one operation, `num1 = 4` and `num2 = 1`.\n\nReturn *the **number of operations** required to make either* `num1 = 0` *or* `num2 = 0`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** num1 = 2, num2 = 3\n**Output:** 3\n**Explanation:**\n- Operation 1: num1 = 2, num2 = 3. Since num1 < num2, we subtract num1 from num2 and get num1 = 2, num2 = 3 - 2 = 1.\n- Operation 2: num1 = 2, num2 = 1. Since num1 > num2, we subtract num2 from num1.\n- Operation 3: num1 = 1, num2 = 1. Since num1 == num2, we subtract num2 from num1.\nNow num1 = 0 and num2 = 1. Since num1 == 0, we do not need to perform any further operations.\nSo the total number of operations required is 3.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** num1 = 10, num2 = 10\n**Output:** 1\n**Explanation:**\n- Operation 1: num1 = 10, num2 = 10. Since num1 == num2, we subtract num2 from num1 and get num1 = 10 - 10 = 0.\nNow num1 = 0 and num2 = 10. Since num1 == 0, we are done.\nSo the total number of operations required is 1.\n\n```\n\n \n\n**Constraints:**\n\n- `0 <= num1, num2 <= 105`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Try simulating the process until either of the two integers is zero."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Count the number of operations done."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "number-of-steps-to-reduce-a-number-to-zero"
+  ],
+  "hasPythonJudge": false
+}

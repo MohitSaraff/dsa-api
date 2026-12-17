@@ -1,0 +1,67 @@
+{
+  "id": 0,
+  "slug": "score-of-parentheses",
+  "title": "Score of Parentheses",
+  "difficulty": "Medium",
+  "pattern": "stack",
+  "topics": [
+    "String",
+    "Stack"
+  ],
+  "statementMd": "Given a balanced parentheses string `s`, return *the **score** of the string*.\n\nThe **score** of a balanced parentheses string is based on the following rule:\n\n- `\"()\"` has score `1`.\n\n- `AB` has score `A + B`, where `A` and `B` are balanced parentheses strings.\n\n- `(A)` has score `2 * A`, where `A` is a balanced parentheses string.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** s = \"()\"\n**Output:** 1\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** s = \"(())\"\n**Output:** 2\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** s = \"()()\"\n**Output:** 2\n\n```\n\n \n\n**Constraints:**\n\n- `2 <= s.length <= 50`\n\n- `s` consists of only `'('` and `')'`.\n\n- `s` is a balanced parentheses string.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a stack to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def scoreOfParentheses(self, S: str) -> int:\n    ans = 0\n    layer = 0\n\n    for a, b in zip(S, S[1:]):\n      if a + b == '()':\n        ans += 1 << layer\n      layer += 1 if a == '(' else -1\n\n    return ans",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int scoreOfParentheses(String S) {\n    int ans = 0;\n    int layer = 0;\n\n    for (int i = 0; i + 1 < S.length(); ++i) {\n      final char a = S.charAt(i);\n      final char b = S.charAt(i + 1);\n      if (a == '(' && b == ')')\n        ans += 1 << layer;\n      layer += a == '(' ? 1 : -1;\n    }\n\n    return ans;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int scoreOfParentheses(string S) {\n    int ans = 0;\n    int layer = 0;\n\n    for (int i = 0; i + 1 < S.length(); ++i) {\n      const char a = S[i];\n      const char b = S[i + 1];\n      if (a == '(' && b == ')')\n        ans += 1 << layer;\n      layer += a == '(' ? 1 : -1;\n    }\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

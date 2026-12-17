@@ -1,0 +1,74 @@
+{
+  "id": 0,
+  "slug": "capacity-to-ship-packages-within-d-days",
+  "title": "Capacity To Ship Packages Within D Days",
+  "difficulty": "Medium",
+  "pattern": "binary-search",
+  "topics": [
+    "Array",
+    "Binary Search"
+  ],
+  "statementMd": "A conveyor belt has packages that must be shipped from one port to another within `days` days.\n\nThe `ith` package on the conveyor belt has a weight of `weights[i]`. Each day, we load the ship with packages on the conveyor belt (in the order given by `weights`). We may not load more weight than the maximum weight capacity of the ship.\n\nReturn the least weight capacity of the ship that will result in all the packages on the conveyor belt being shipped within `days` days.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** weights = [1,2,3,4,5,6,7,8,9,10], days = 5\n**Output:** 15\n**Explanation:** A ship capacity of 15 is the minimum to ship all the packages in 5 days like this:\n1st day: 1, 2, 3, 4, 5\n2nd day: 6, 7\n3rd day: 8\n4th day: 9\n5th day: 10\n\nNote that the cargo must be shipped in the order given, so using a ship of capacity 14 and splitting the packages into parts like (2, 3, 4, 5), (1, 6, 7), (8), (9), (10) is not allowed.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** weights = [3,2,2,4,1,4], days = 3\n**Output:** 6\n**Explanation:** A ship capacity of 6 is the minimum to ship all the packages in 3 days like this:\n1st day: 3, 2\n2nd day: 2, 4\n3rd day: 1, 4\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** weights = [1,2,3,1,1], days = 4\n**Output:** 3\n**Explanation:**\n1st day: 1\n2nd day: 2\n3rd day: 3\n4th day: 1, 1\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= days <= weights.length <= 5 * 104`\n\n- `1 <= weights[i] <= 500`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Binary search on the answer.  We need a function possible(capacity) which returns true if and only if we can do the task in D days."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a binary search to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def shipWithinDays(self, weights: List[int], days: int) -> int:\n    l = max(weights)\n    r = sum(weights)\n\n    def shipDays(shipCapacity: int) -> int:\n      days = 1\n      capacity = 0\n      for weight in weights:\n        if capacity + weight > shipCapacity:\n          days += 1\n          capacity = weight\n        else:\n          capacity += weight\n      return days\n\n    while l < r:\n      m = (l + r) // 2\n      if shipDays(m) <= days:\n        r = m\n      else:\n        l = m + 1\n\n    return l",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int shipWithinDays(int[] weights, int days) {\n    int l = Arrays.stream(weights).max().getAsInt();\n    int r = Arrays.stream(weights).sum();\n\n    while (l < r) {\n      final int m = (l + r) / 2;\n      if (shipDays(weights, m) <= days)\n        r = m;\n      else\n        l = m + 1;\n    }\n\n    return l;\n  }\n\n  private int shipDays(int[] weights, int shipCapacity) {\n    int days = 1;\n    int capacity = 0;\n    for (final int weight : weights) {\n      if (capacity + weight > shipCapacity) {\n        ++days;\n        capacity = weight;\n      } else\n        capacity += weight;\n    }\n    return days;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int shipWithinDays(vector<int>& weights, int days) {\n    int l = *max_element(begin(weights), end(weights));\n    int r = accumulate(begin(weights), end(weights), 0);\n\n    while (l < r) {\n      const int m = (l + r) / 2;\n      if (shipDays(weights, m) <= days)\n        r = m;\n      else\n        l = m + 1;\n    }\n\n    return l;\n  }\n\n private:\n  int shipDays(const vector<int>& weights, int shipCapacity) {\n    int days = 1;\n    int capacity = 0;\n    for (const int weight : weights) {\n      if (capacity + weight > shipCapacity) {\n        ++days;\n        capacity = weight;\n      } else {\n        capacity += weight;\n      }\n    }\n    return days;\n  };\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "split-array-largest-sum",
+    "divide-chocolate",
+    "cutting-ribbons",
+    "minimized-maximum-of-products-distributed-to-any-store",
+    "maximum-bags-with-full-capacity-of-rocks",
+    "minimum-total-distance-traveled"
+  ],
+  "hasPythonJudge": false
+}

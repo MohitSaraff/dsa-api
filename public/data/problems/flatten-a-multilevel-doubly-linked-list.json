@@ -1,0 +1,71 @@
+{
+  "id": 0,
+  "slug": "flatten-a-multilevel-doubly-linked-list",
+  "title": "Flatten a Multilevel Doubly Linked List",
+  "difficulty": "Medium",
+  "pattern": "linked-list",
+  "topics": [
+    "Linked List",
+    "Depth-First Search",
+    "Doubly-Linked List"
+  ],
+  "statementMd": "You are given a doubly linked list, which contains nodes that have a next pointer, a previous pointer, and an additional **child pointer**. This child pointer may or may not point to a separate doubly linked list, also containing these special nodes. These child lists may have one or more children of their own, and so on, to produce a **multilevel data structure** as shown in the example below.\n\nGiven the `head` of the first level of the list, **flatten** the list so that all the nodes appear in a single-level, doubly linked list. Let `curr` be a node with a child list. The nodes in the child list should appear **after** `curr` and **before** `curr.next` in the flattened list.\n\nReturn *the *`head`* of the flattened list. The nodes in the list must have **all** of their child pointers set to *`null`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** head = [1,2,3,4,5,6,null,null,null,7,8,9,10,null,null,11,12]\n**Output:** [1,2,3,7,8,11,12,9,10,4,5,6]\n**Explanation:** The multilevel linked list in the input is shown.\nAfter flattening the multilevel linked list it becomes:\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** head = [1,2,null,3]\n**Output:** [1,3,2]\n**Explanation:** The multilevel linked list in the input is shown.\nAfter flattening the multilevel linked list it becomes:\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** head = []\n**Output:** []\n**Explanation:** There could be empty list in the input.\n\n```\n\n \n\n**Constraints:**\n\n- The number of Nodes will not exceed `1000`.\n\n- `1 <= Node.val <= 105`\n\n \n\n**How the multilevel linked list is represented in test cases:**\n\nWe use the multilevel linked list from **Example 1** above:\n\n```\n\n 1---2---3---4---5---6--NULL\n         |\n         7---8---9---10--NULL\n             |\n             11--12--NULL\n```\n\nThe serialization of each level is as follows:\n\n```\n\n[1,2,3,4,5,6,null]\n[7,8,9,10,null]\n[11,12,null]\n\n```\n\nTo serialize all levels together, we will add nulls in each level to signify no node connects to the upper node of the previous level. The serialization becomes:\n\n```\n\n[1,    2,    3, 4, 5, 6, null]\n             |\n[null, null, 7,    8, 9, 10, null]\n                   |\n[            null, 11, 12, null]\n\n```\n\nMerging the serialization of each level and removing trailing nulls we obtain:\n\n```\n\n[1,2,3,4,5,6,null,null,null,7,8,9,10,null,null,11,12]\n\n```",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a linked list to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def flatten(self, head: 'Node') -> 'Node':\n    def flatten(head: 'Node', rest: 'Node') -> 'Node':\n      if not head:\n        return rest\n\n      head.next = flatten(head.child, flatten(head.next, rest))\n      if head.next:\n        head.next.prev = head\n      head.child = None\n      return head\n\n    return flatten(head, None)",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public Node flatten(Node head) {\n    return flatten(head, null);\n  }\n\n  private Node flatten(Node head, Node rest) {\n    if (head == null)\n      return rest;\n\n    head.next = flatten(head.child, flatten(head.next, rest));\n    if (head.next != null)\n      head.next.prev = head;\n    head.child = null;\n    return head;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  Node* flatten(Node* head, Node* rest = nullptr) {\n    if (head == nullptr)\n      return rest;\n\n    head->next = flatten(head->child, flatten(head->next, rest));\n    if (head->next)\n      head->next->prev = head;\n    head->child = nullptr;\n    return head;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "flatten-binary-tree-to-linked-list",
+    "correct-a-binary-tree"
+  ],
+  "hasPythonJudge": false
+}

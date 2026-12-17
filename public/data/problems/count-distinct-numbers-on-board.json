@@ -1,0 +1,39 @@
+{
+  "id": 0,
+  "slug": "count-distinct-numbers-on-board",
+  "title": "Count Distinct Numbers on Board",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [],
+  "statementMd": "You are given a positive integer `n`, that is initially placed on a board. Every day, for `109` days, you perform the following procedure:\n\n- For each number `x` present on the board, find all numbers `1 <= i <= n` such that `x % i == 1`.\n\n- Then, place those numbers on the board.\n\nReturn* the number of **distinct** integers present on the board after* `109` *days have elapsed*.\n\n**Note:**\n\n- Once a number is placed on the board, it will remain on it until the end.\n\n- `%` stands for the modulo operation. For example, `14 % 3` is `2`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** n = 5\n**Output:** 4\n**Explanation:** Initially, 5 is present on the board.\nThe next day, 2 and 4 will be added since 5 % 2 == 1 and 5 % 4 == 1.\nAfter that day, 3 will be added to the board because 4 % 3 == 1.\nAt the end of a billion days, the distinct numbers on the board will be 2, 3, 4, and 5.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** n = 3\n**Output:** 2\n**Explanation:**\nSince 3 % 2 == 1, 2 will be added to the board.\nAfter a billion days, the only two distinct numbers on the board are 2 and 3.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= n <= 100`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

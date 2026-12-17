@@ -1,0 +1,210 @@
+{
+  "id": 508,
+  "slug": "the-galactic-navigator-1784073601",
+  "title": "The Galactic Navigator",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [],
+  "statementMd": "In a distant galaxy, there exists a navigation system that relies on a series of checkpoints. The galaxy is represented as a one-dimensional array `galaxy` of length `n`, where each element `galaxy[i]` represents the distance from the starting point to the `i-th` checkpoint. The navigation system has a limited range, and it can only jump to a checkpoint if the distance between the current position and the target checkpoint is within the range `[min_jump, max_jump]`. The goal is to find the minimum number of jumps required to reach the last checkpoint from the starting point. The navigation system can only jump to a checkpoint that has not been visited before.\n   Given the `galaxy` array and the range `[min_jump, max_jump]`, implement a function `solve` that returns the minimum number of jumps required to reach the last checkpoint. If it is impossible to reach the last checkpoint, return `-1`.\n   **Constraints:**\n   - `1 <= n <= 1000`\n   - `1 <= min_jump <= max_jump <= 1000`\n   - `1 <= galaxy[i] <= 1000`\n   **Example:**\n   - Input: `galaxy = [0, 2, 3, 5, 7, 9], min_jump = 2, max_jump = 3`\n   - Output: `3`\n   - Explanation: The navigation system can jump from the starting point to the second checkpoint (distance 2), then to the fourth checkpoint (distance 3), and finally to the last checkpoint (distance 2).",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, galaxy: list[int], min_jump: int, max_jump: int) -> int:\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 1,
+      "stdin": "{\"galaxy\":[0,2,3,5,7,9],\"min_jump\":2,\"max_jump\":3}",
+      "expectedStdout": "4"
+    },
+    {
+      "order": 2,
+      "stdin": "{\"galaxy\":[0,1,2,3,4,5],\"min_jump\":1,\"max_jump\":1}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"galaxy\":[0,10,20,30,40,50],\"min_jump\":10,\"max_jump\":10}",
+      "expectedStdout": "5"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 4,
+      "stdin": "{\"galaxy\":[0,2,4,6,8,10],\"min_jump\":2,\"max_jump\":2}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"galaxy\":[0,1,1,1,1,1],\"min_jump\":1,\"max_jump\":1}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"galaxy\":[0,1000,2000,3000,4000,5000],\"min_jump\":1000,\"max_jump\":1000}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"galaxy\":[0,3,6,9,12,15],\"min_jump\":3,\"max_jump\":3}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"galaxy\":[0,5,10,15,20,25],\"min_jump\":5,\"max_jump\":5}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"galaxy\":[0,4,8,12,16,20],\"min_jump\":4,\"max_jump\":4}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"galaxy\":[0,7,14,21,28,35],\"min_jump\":7,\"max_jump\":7}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"galaxy\":[0,6,12,18,24,30],\"min_jump\":6,\"max_jump\":6}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"galaxy\":[0,8,16,24,32,40],\"min_jump\":8,\"max_jump\":8}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"galaxy\":[0,9,18,27,36,45],\"min_jump\":9,\"max_jump\":9}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"galaxy\":[0,100,200,300,400,500],\"min_jump\":100,\"max_jump\":100}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"galaxy\":[0,11,22,33,44,55],\"min_jump\":11,\"max_jump\":11}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 16,
+      "stdin": "{\"galaxy\":[0,12,24,36,48,60],\"min_jump\":12,\"max_jump\":12}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"galaxy\":[0,13,26,39,52,65],\"min_jump\":13,\"max_jump\":13}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 18,
+      "stdin": "{\"galaxy\":[0,14,28,42,56,70],\"min_jump\":14,\"max_jump\":14}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 19,
+      "stdin": "{\"galaxy\":[0,15,30,45,60,75],\"min_jump\":15,\"max_jump\":15}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 20,
+      "stdin": "{\"galaxy\":[0,16,32,48,64,80],\"min_jump\":16,\"max_jump\":16}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"galaxy\":[0,17,34,51,68,85],\"min_jump\":17,\"max_jump\":17}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 22,
+      "stdin": "{\"galaxy\":[0,18,36,54,72,90],\"min_jump\":18,\"max_jump\":18}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 23,
+      "stdin": "{\"galaxy\":[0,19,38,57,76,95],\"min_jump\":19,\"max_jump\":19}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 24,
+      "stdin": "{\"galaxy\":[0,20,40,60,80,100],\"min_jump\":20,\"max_jump\":20}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 25,
+      "stdin": "{\"galaxy\":[0,25,50,75,100,125],\"min_jump\":25,\"max_jump\":25}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 26,
+      "stdin": "{\"galaxy\":[0,30,60,90,120,150],\"min_jump\":30,\"max_jump\":30}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 27,
+      "stdin": "{\"galaxy\":[0,35,70,105,140,175],\"min_jump\":35,\"max_jump\":35}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 28,
+      "stdin": "{\"galaxy\":[0,40,80,120,160,200],\"min_jump\":40,\"max_jump\":40}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 29,
+      "stdin": "{\"galaxy\":[0,45,90,135,180,225],\"min_jump\":45,\"max_jump\":45}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 30,
+      "stdin": "{\"galaxy\":[0,50,100,150,200,250],\"min_jump\":50,\"max_jump\":50}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 31,
+      "stdin": "{\"galaxy\":[0,100,200,300,400,500],\"min_jump\":100,\"max_jump\":1000}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 32,
+      "stdin": "{\"galaxy\":[0,100,200,300,400,500],\"min_jump\":1,\"max_jump\":1000}",
+      "expectedStdout": "1"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Optimal Solution",
+      "language": "python",
+      "code": "class Solution:\n    def solve(self, galaxy: list[int], min_jump: int, max_jump: int) -> int:\n        n = len(galaxy)\n        jumps = [float('inf')] * n\n        jumps[0] = 0\n        for i in range(1, n):\n            for j in range(i):\n                if min_jump <= galaxy[i] - galaxy[j] <= max_jump:\n                    jumps[i] = min(jumps[i], jumps[j] + 1)\n        return jumps[-1] if jumps[-1] != float('inf') else -1",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": true
+}

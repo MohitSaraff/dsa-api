@@ -1,0 +1,84 @@
+{
+  "id": 239,
+  "slug": "path-exists",
+  "title": "Path Exists",
+  "difficulty": "Medium",
+  "pattern": "graphs",
+  "topics": [
+    "dataset",
+    "graphs"
+  ],
+  "statementMd": "Given an undirected graph represented as a list of edges and two nodes, source and destination, determine if there exists a path between the source and destination nodes. Return 1 if a path exists, otherwise return 0.",
+  "constraintsMd": "- 0 <= destination < n\n- 0 <= source < n\n- 0 <= ai, bi < n\n- edges[i].length == 2\n- 0 <= edges.length <= 5000\n- 1 <= n <= 2000",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a graphs to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, n: int, edges: list, source: int, destination: int) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"n\":5,\"edges\":[[0,1],[1,2],[2,3],[3,4]],\"source\":0,\"destination\":4}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"n\":3,\"edges\":[[0,1],[1,2],[2,0]],\"source\":2,\"destination\":0}",
+      "expectedStdout": "1"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"n\":2000,\"edges\":[[0,1999],[1999,1998]],\"source\":0,\"destination\":1998}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"n\":1,\"edges\":[],\"source\":0,\"destination\":0}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"n\":10,\"edges\":[[0,1],[1,2],[2,3],[3,4],[5,6],[6,7],[7,8],[8,9]],\"source\":0,\"destination\":9}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"n\":10,\"edges\":[[0,1],[1,2],[2,3],[3,4],[5,6],[6,7],[7,8],[8,9]],\"source\":5,\"destination\":0}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"n\":2,\"edges\":[],\"source\":0,\"destination\":1}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"n\":10,\"edges\":[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9],[9,0]],\"source\":0,\"destination\":5}",
+      "expectedStdout": "1"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

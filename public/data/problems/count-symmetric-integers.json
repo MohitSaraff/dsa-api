@@ -1,0 +1,45 @@
+{
+  "id": 0,
+  "slug": "count-symmetric-integers",
+  "title": "  Count Symmetric Integers",
+  "difficulty": "Easy",
+  "pattern": "math-geometry",
+  "topics": [
+    "Math",
+    "Enumeration"
+  ],
+  "statementMd": "You are given two positive integers `low` and `high`.\n\nAn integer `x` consisting of `2 * n` digits is **symmetric** if the sum of the first `n` digits of `x` is equal to the sum of the last `n` digits of `x`. Numbers with an odd number of digits are never symmetric.\n\nReturn *the **number of symmetric** integers in the range* `[low, high]`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** low = 1, high = 100\n**Output:** 9\n**Explanation:** There are 9 symmetric integers between 1 and 100: 11, 22, 33, 44, 55, 66, 77, 88, and 99.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** low = 1200, high = 1230\n**Output:** 4\n**Explanation:** There are 4 symmetric integers between 1200 and 1230: 1203, 1212, 1221, and 1230.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= low <= high <= 104`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Iterate over all numbers from `low` to `high`"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Convert each number to a string and compare the sum of the first half with that of the second."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "palindrome-number",
+    "sum-of-digits-in-base-k"
+  ],
+  "hasPythonJudge": false
+}

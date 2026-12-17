@@ -1,0 +1,101 @@
+{
+  "id": 637,
+  "slug": "remove-linked-list-elements",
+  "title": "Remove Linked List Elements",
+  "difficulty": "Easy",
+  "pattern": "backtracking",
+  "topics": [
+    "Linked List",
+    "Recursion"
+  ],
+  "statementMd": "Given the `head` of a linked list and an integer `val`, remove all the nodes of the linked list that has `Node.val == val`, and return *the new head*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** head = [1,2,6,3,4,5,6], val = 6\n**Output:** [1,2,3,4,5]\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** head = [], val = 1\n**Output:** []\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** head = [7,7,7,7], val = 7\n**Output:** []\n\n```\n\n \n\n**Constraints:**\n\n- The number of nodes in the list is in the range `[0, 104]`.\n\n- `1 <= Node.val <= 50`\n\n- `0 <= val <= 50`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a backtracking to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n  def removeElements(self, head: ListNode, val: int) -> ListNode:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"arr\":[1,2,3,4,5],\"target_sum\":7}",
+      "expectedStdout": "2"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"arr\":[10,12,10,15,-1,7,6,5,4,2,1,1,1],\"target_sum\":11}",
+      "expectedStdout": "9"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"arr\":[],\"target_sum\":10}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"arr\":[5],\"target_sum\":10}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"arr\":[1,1,1,1],\"target_sum\":2}",
+      "expectedStdout": "6"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def removeElements(self, head: ListNode, val: int) -> ListNode:\n    dummy = ListNode(0, head)\n    prev = dummy\n\n    while head:\n      if head.val != val:\n        prev.next = head\n        prev = prev.next\n      head = head.next\n    prev.next = None\n\n    return dummy.next",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public ListNode removeElements(ListNode head, int val) {\n    ListNode dummy = new ListNode(0, head);\n    ListNode prev = dummy;\n\n    for (; head != null; head = head.next)\n      if (head.val != val) {\n        prev.next = head;\n        prev = prev.next;\n      }\n    prev.next = null; // In case the last val == val\n\n    return dummy.next;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  ListNode* removeElements(ListNode* head, int val) {\n    ListNode dummy(0, head);\n    ListNode* prev = &dummy;\n\n    for (; head; head = head->next)\n      if (head->val != val) {\n        prev->next = head;\n        prev = prev->next;\n      }\n    prev->next = nullptr;  // In case the last val == val\n\n    return dummy.next;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "remove-element",
+    "delete-node-in-a-linked-list",
+    "delete-the-middle-node-of-a-linked-list",
+    "delete-nodes-from-linked-list-present-in-array",
+    "convert-doubly-linked-list-to-array-i",
+    "convert-doubly-linked-list-to-array-ii"
+  ],
+  "hasPythonJudge": false
+}

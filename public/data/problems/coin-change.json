@@ -1,0 +1,104 @@
+{
+  "id": 175,
+  "slug": "coin-change",
+  "title": "Coin Change",
+  "difficulty": "Medium",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Dynamic Programming",
+    "Breadth-First Search"
+  ],
+  "statementMd": "Given an array of coin denominations 'coins' and a target amount 'amount', determine the minimum number of coins needed to make up that amount. If the amount cannot be made up by any combination of the coins, return -1.",
+  "constraintsMd": "- 0 <= amount <= 10^4\n- 1 <= coins[i] <= 2^31 - 1\n- 1 <= coins.length <= 12",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a dynamic programming to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n  def coinChange(self, coins: List[int], amount: int) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"coins\":[1,2,5],\"amount\":11}",
+      "expectedStdout": "3"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"coins\":[2],\"amount\":3}",
+      "expectedStdout": "2"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"coins\":[1,2,5],\"amount\":0}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"coins\":[2,5],\"amount\":1}",
+      "expectedStdout": "-1"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"coins\":[186,419,83,408],\"amount\":6249}",
+      "expectedStdout": "20"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def coinChange(self, coins: List[int], amount: int) -> int:\n    # dp[i] := fewest # Of coins to make up i\n    dp = [0] + [amount + 1] * amount\n\n    for coin in coins:\n      for i in range(coin, amount + 1):\n        dp[i] = min(dp[i], dp[i - coin] + 1)\n\n    return -1 if dp[amount] == amount + 1 else dp[amount]",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int coinChange(int[] coins, int amount) {\n    // dp[i] := fewest # of coins to make up i\n    int[] dp = new int[amount + 1];\n    Arrays.fill(dp, 1, dp.length, amount + 1);\n\n    for (final int coin : coins)\n      for (int i = coin; i <= amount; ++i)\n        dp[i] = Math.min(dp[i], dp[i - coin] + 1);\n\n    return dp[amount] == amount + 1 ? -1 : dp[amount];\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int coinChange(vector<int>& coins, int amount) {\n    // dp[i] := fewest # of coins to make up i\n    vector<int> dp(amount + 1, amount + 1);\n    dp[0] = 0;\n\n    for (const int coin : coins)\n      for (int i = coin; i <= amount; ++i)\n        dp[i] = min(dp[i], dp[i - coin] + 1);\n\n    return dp[amount] == amount + 1 ? -1 : dp[amount];\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "minimum-cost-for-tickets",
+    "maximum-value-of-k-coins-from-piles",
+    "minimum-number-of-operations-to-convert-time",
+    "minimum-cost-to-split-an-array",
+    "count-of-sub-multisets-with-bounded-sum",
+    "length-of-the-longest-subsequence-that-sums-to-target",
+    "minimum-number-of-coins-to-be-added",
+    "most-expensive-item-that-can-not-be-bought"
+  ],
+  "hasPythonJudge": false
+}

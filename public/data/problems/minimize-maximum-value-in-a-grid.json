@@ -1,0 +1,48 @@
+{
+  "id": 0,
+  "slug": "minimize-maximum-value-in-a-grid",
+  "title": "Minimize Maximum Value in a Grid",
+  "difficulty": "Hard",
+  "pattern": "graphs",
+  "topics": [
+    "Array",
+    "Union Find",
+    "Graph",
+    "Topological Sort",
+    "Sorting",
+    "Matrix"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Can you think of which element in the grid you should replace first?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Replace the elements in the matrix from the smallest number to the largest. Replace each element with the smallest possible number so far."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "candy"
+  ],
+  "hasPythonJudge": false
+}

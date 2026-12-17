@@ -1,0 +1,71 @@
+{
+  "id": 0,
+  "slug": "binary-tree-zigzag-level-order-traversal",
+  "title": "Binary Tree Zigzag Level Order Traversal",
+  "difficulty": "Medium",
+  "pattern": "trees",
+  "topics": [
+    "Tree",
+    "Breadth-First Search",
+    "Binary Tree"
+  ],
+  "statementMd": "Given the `root` of a binary tree, return *the zigzag level order traversal of its nodes' values*. (i.e., from left to right, then right to left for the next level and alternate between).\n\n \n\n**Example 1:**\n\n```\n\n**Input:** root = [3,9,20,null,null,15,7]\n**Output:** [[3],[20,9],[15,7]]\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** root = [1]\n**Output:** [[1]]\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** root = []\n**Output:** []\n\n```\n\n \n\n**Constraints:**\n\n- The number of nodes in the tree is in the range `[0, 2000]`.\n\n- `-100 <= Node.val <= 100`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a trees to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def zigzagLevelOrder(self, root: Optional[TreeNode]) -> List[List[int]]:\n    if not root:\n      return []\n\n    ans = []\n    q = deque([root])\n    isLeftToRight = True\n\n    while q:\n      currLevel = []\n      for _ in range(len(q)):\n        if isLeftToRight:\n          node = q.popleft()\n          currLevel.append(node.val)\n          if node.left:\n            q.append(node.left)\n          if node.right:\n            q.append(node.right)\n        else:\n          node = q.pop()\n          currLevel.append(node.val)\n          if node.right:\n            q.appendleft(node.right)\n          if node.left:\n            q.appendleft(node.left)\n      ans.append(currLevel)\n      isLeftToRight = not isLeftToRight\n\n    return ans",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public List<List<Integer>> zigzagLevelOrder(TreeNode root) {\n    if (root == null)\n      return new ArrayList<>();\n\n    List<List<Integer>> ans = new ArrayList<>();\n    Deque<TreeNode> q = new ArrayDeque<>(Arrays.asList(root));\n    boolean isLeftToRight = true;\n\n    while (!q.isEmpty()) {\n      List<Integer> currLevel = new ArrayList<>();\n      for (int sz = q.size(); sz > 0; --sz)\n        if (isLeftToRight) {\n          TreeNode node = q.pollFirst();\n          currLevel.add(node.val);\n          if (node.left != null)\n            q.addLast(node.left);\n          if (node.right != null)\n            q.addLast(node.right);\n        } else {\n          TreeNode node = q.pollLast();\n          currLevel.add(node.val);\n          if (node.right != null)\n            q.addFirst(node.right);\n          if (node.left != null)\n            q.addFirst(node.left);\n        }\n      ans.add(currLevel);\n      isLeftToRight = !isLeftToRight;\n    }\n\n    return ans;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  vector<vector<int>> zigzagLevelOrder(TreeNode* root) {\n    if (root == nullptr)\n      return {};\n\n    vector<vector<int>> ans;\n    deque<TreeNode*> q{{root}};\n    bool isLeftToRight = true;\n\n    while (!q.empty()) {\n      vector<int> currLevel;\n      for (int sz = q.size(); sz > 0; --sz)\n        if (isLeftToRight) {\n          TreeNode* node = q.front();\n          q.pop_front();\n          currLevel.push_back(node->val);\n          if (node->left)\n            q.push_back(node->left);\n          if (node->right)\n            q.push_back(node->right);\n        } else {\n          TreeNode* node = q.back();\n          q.pop_back();\n          currLevel.push_back(node->val);\n          if (node->right)\n            q.push_front(node->right);\n          if (node->left)\n            q.push_front(node->left);\n        }\n      ans.push_back(currLevel);\n      isLeftToRight = !isLeftToRight;\n    }\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "binary-tree-level-order-traversal",
+    "zigzag-grid-traversal-with-skip"
+  ],
+  "hasPythonJudge": false
+}

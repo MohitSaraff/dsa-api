@@ -1,0 +1,84 @@
+{
+  "id": 31,
+  "slug": "friend-circle",
+  "title": "Friend Circle",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "arrays",
+    "dataset"
+  ],
+  "statementMd": "Given a list of friendships, where each friendship is represented as a pair of integers, determine if two given individuals are in the same friend circle.  Assume friendship is transitive, meaning if A is a friend of B, and B is a friend of C, then A, B, and C are in the same friend circle.",
+  "constraintsMd": "- 0 ≤ person1, person2, individual in friendship ≤ 100\n- 1 ≤ number of friendships ≤ 100",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, person1: int, person2: int, friendships: list) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"person1\":0,\"person2\":1,\"friendships\":[[0,1]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"person1\":0,\"person2\":2,\"friendships\":[[0,1],[1,2],[2,0]]}",
+      "expectedStdout": "1"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"person1\":1,\"person2\":3,\"friendships\":[[0,1],[1,2],[2,3]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"person1\":0,\"person2\":0,\"friendships\":[[0,1]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"person1\":5,\"person2\":5,\"friendships\":[]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"person1\":0,\"person2\":3,\"friendships\":[[0,1],[1,2],[2,3],[3,0]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"person1\":10,\"person2\":10,\"friendships\":[[10,11],[11,12]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"person1\":0,\"person2\":4,\"friendships\":[[0,1],[2,3]]}",
+      "expectedStdout": "0"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

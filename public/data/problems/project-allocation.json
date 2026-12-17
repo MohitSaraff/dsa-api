@@ -1,0 +1,164 @@
+{
+  "id": 91,
+  "slug": "project-allocation",
+  "title": "Project Allocation",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "arrays",
+    "dataset"
+  ],
+  "statementMd": "You are given a list of students and a list of projects. Each student has a preference list of projects they are interested in. Each project has a maximum capacity, representing the maximum number of students that can be assigned to it. Determine if it is possible to assign every student to a project they are interested in, respecting the project capacities. Return 1 if it is possible to assign all students, and 0 otherwise.",
+  "constraintsMd": "- 1 ≤ project capacity ≤ 50\n- 1 ≤ number of projects ≤ 50\n- 1 ≤ number of students ≤ 50",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, projects: list, students: list, capacities: dict, preferences: dict) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"projects\":[\"P1\",\"P2\",\"P3\"],\"students\":[\"S1\",\"S2\",\"S3\",\"S4\"],\"capacities\":{\"P1\":2,\"P2\":1,\"P3\":2},\"preferences\":{\"S1\":[\"P1\",\"P2\"],\"S2\":[\"P2\",\"P3\"],\"S3\":[\"P1\",\"P3\"],\"S4\":[\"P1\"]}}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"projects\":[\"P1\"],\"students\":[\"S1\",\"S2\"],\"capacities\":{\"P1\":2},\"preferences\":{\"S1\":[\"P1\"],\"S2\":[\"P1\"]}}",
+      "expectedStdout": "1"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"projects\":[\"P1\",\"P2\"],\"students\":[\"S1\",\"S2\",\"S3\"],\"capacities\":{\"P1\":1,\"P2\":3},\"preferences\":{\"S1\":[\"P1\",\"P2\"],\"S2\":[\"P2\"],\"S3\":[\"P2\"]}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"projects\":[\"P1\",\"P2\",\"P3\"],\"students\":[\"S1\",\"S2\"],\"capacities\":{\"P1\":1,\"P2\":1,\"P3\":1},\"preferences\":{\"S1\":[\"P1\",\"P2\",\"P3\"],\"S2\":[\"P1\",\"P2\",\"P3\"]}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"projects\":[\"P1\",\"P2\"],\"students\":[\"S1\",\"S2\",\"S3\",\"S4\",\"S5\"],\"capacities\":{\"P1\":3,\"P2\":2},\"preferences\":{\"S1\":[\"P1\",\"P2\"],\"S2\":[\"P1\",\"P2\"],\"S3\":[\"P1\",\"P2\"],\"S4\":[\"P1\"],\"S5\":[\"P2\"]}}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"projects\":[\"P1\",\"P2\",\"P3\"],\"students\":[\"S1\",\"S2\",\"S3\"],\"capacities\":{\"P1\":1,\"P2\":1,\"P3\":1},\"preferences\":{\"S1\":[\"P1\"],\"S2\":[\"P2\"],\"S3\":[\"P3\"]}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"projects\":[\"P1\",\"P2\",\"P3\",\"P4\"],\"students\":[\"S1\",\"S2\",\"S3\"],\"capacities\":{\"P1\":1,\"P2\":1,\"P3\":1,\"P4\":1},\"preferences\":{\"S1\":[\"P1\",\"P2\",\"P3\",\"P4\"],\"S2\":[\"P1\",\"P2\",\"P3\",\"P4\"],\"S3\":[\"P1\",\"P2\",\"P3\",\"P4\"]}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"projects\":[\"P1\",\"P2\",\"P3\"],\"students\":[\"S1\",\"S2\",\"S3\",\"S4\",\"S5\"],\"capacities\":{\"P1\":5,\"P2\":0,\"P3\":0},\"preferences\":{\"S1\":[\"P1\"],\"S2\":[\"P1\"],\"S3\":[\"P1\"],\"S4\":[\"P1\"],\"S5\":[\"P1\"]}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"projects\":[\"P1\",\"P2\",\"P3\"],\"students\":[\"S1\",\"S2\",\"S3\"],\"capacities\":{\"P1\":1,\"P2\":1,\"P3\":2},\"preferences\":{\"S1\":[\"P1\"],\"S2\":[\"P2\",\"P3\"],\"S3\":[\"P3\"]}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"projects\":[\"P1\",\"P2\"],\"students\":[\"S1\",\"S2\"],\"capacities\":{\"P1\":1,\"P2\":1},\"preferences\":{\"S1\":[\"P1\",\"P2\"],\"S2\":[\"P2\"]}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"projects\":[\"P1\",\"P2\",\"P3\",\"P4\"],\"students\":[\"S1\",\"S2\",\"S3\",\"S4\",\"S5\"],\"capacities\":{\"P1\":1,\"P2\":1,\"P3\":1,\"P4\":2},\"preferences\":{\"S1\":[\"P1\"],\"S2\":[\"P2\"],\"S3\":[\"P3\"],\"S4\":[\"P4\"],\"S5\":[\"P4\"]}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"projects\":[\"P1\",\"P2\",\"P3\"],\"students\":[\"S1\",\"S2\"],\"capacities\":{\"P1\":2,\"P2\":0,\"P3\":0},\"preferences\":{\"S1\":[\"P1\"],\"S2\":[\"P1\"]}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"projects\":[\"P1\"],\"students\":[\"S1\",\"S2\",\"S3\",\"S4\"],\"capacities\":{\"P1\":4},\"preferences\":{\"S1\":[\"P1\"],\"S2\":[\"P1\"],\"S3\":[\"P1\"],\"S4\":[\"P1\"]}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"projects\":[\"P1\",\"P2\",\"P3\",\"P4\",\"P5\"],\"students\":[\"S1\",\"S2\",\"S3\",\"S4\",\"S5\"],\"capacities\":{\"P1\":1,\"P2\":1,\"P3\":1,\"P4\":1,\"P5\":1},\"preferences\":{\"S1\":[\"P1\"],\"S2\":[\"P2\"],\"S3\":[\"P3\"],\"S4\":[\"P4\"],\"S5\":[\"P5\"]}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"projects\":[\"P1\",\"P2\",\"P3\"],\"students\":[\"S1\",\"S2\",\"S3\",\"S4\",\"S5\"],\"capacities\":{\"P1\":2,\"P2\":2,\"P3\":1},\"preferences\":{\"S1\":[\"P1\"],\"S2\":[\"P1\"],\"S3\":[\"P2\"],\"S4\":[\"P2\"],\"S5\":[\"P3\"]}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"projects\":[\"P1\",\"P2\"],\"students\":[\"S1\",\"S2\",\"S3\",\"S4\",\"S5\"],\"capacities\":{\"P1\":3,\"P2\":2},\"preferences\":{\"S1\":[\"P1\"],\"S2\":[\"P1\"],\"S3\":[\"P1\"],\"S4\":[\"P2\"],\"S5\":[\"P2\"]}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 16,
+      "stdin": "{\"projects\":[\"P1\",\"P2\",\"P3\",\"P4\"],\"students\":[\"S1\",\"S2\",\"S3\",\"S4\",\"S5\",\"S6\",\"S7\",\"S8\"],\"capacities\":{\"P1\":2,\"P2\":2,\"P3\":2,\"P4\":2},\"preferences\":{\"S1\":[\"P1\",\"P2\"],\"S2\":[\"P1\",\"P3\"],\"S3\":[\"P2\",\"P4\"],\"S4\":[\"P3\",\"P1\"],\"S5\":[\"P4\",\"P2\"],\"S6\":[\"P1\",\"P3\"],\"S7\":[\"P2\",\"P4\"],\"S8\":[\"P3\",\"P1\"]}}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"projects\":[\"P1\",\"P2\",\"P3\"],\"students\":[\"S1\",\"S2\",\"S3\",\"S4\",\"S5\",\"S6\",\"S7\",\"S8\",\"S9\",\"S10\"],\"capacities\":{\"P1\":3,\"P2\":3,\"P3\":4},\"preferences\":{\"S1\":[\"P1\",\"P2\"],\"S2\":[\"P1\",\"P3\"],\"S3\":[\"P2\",\"P3\"],\"S4\":[\"P1\",\"P2\"],\"S5\":[\"P2\",\"P3\"],\"S6\":[\"P1\",\"P3\"],\"S7\":[\"P1\",\"P2\"],\"S8\":[\"P2\",\"P3\"],\"S9\":[\"P1\",\"P3\"],\"S10\":[\"P3\",\"P1\"]}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 18,
+      "stdin": "{\"projects\":[\"P1\",\"P2\",\"P3\",\"P4\",\"P5\"],\"students\":[\"S1\",\"S2\",\"S3\",\"S4\",\"S5\"],\"capacities\":{\"P1\":1,\"P2\":1,\"P3\":1,\"P4\":1,\"P5\":1},\"preferences\":{\"S1\":[\"P1\",\"P2\",\"P3\",\"P4\",\"P5\"],\"S2\":[\"P2\",\"P3\",\"P4\",\"P5\",\"P1\"],\"S3\":[\"P3\",\"P4\",\"P5\",\"P1\",\"P2\"],\"S4\":[\"P4\",\"P5\",\"P1\",\"P2\",\"P3\"],\"S5\":[\"P5\",\"P1\",\"P2\",\"P3\",\"P4\"]}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 19,
+      "stdin": "{\"projects\":[\"P1\",\"P2\",\"P3\"],\"students\":[\"S1\",\"S2\",\"S3\",\"S4\",\"S5\",\"S6\",\"S7\",\"S8\",\"S9\",\"S10\"],\"capacities\":{\"P1\":5,\"P2\":3,\"P3\":2},\"preferences\":{\"S1\":[\"P1\",\"P2\"],\"S2\":[\"P1\",\"P3\"],\"S3\":[\"P2\",\"P3\"],\"S4\":[\"P1\",\"P2\"],\"S5\":[\"P2\",\"P3\"],\"S6\":[\"P1\",\"P3\"],\"S7\":[\"P1\",\"P2\"],\"S8\":[\"P2\",\"P3\"],\"S9\":[\"P1\",\"P3\"],\"S10\":[\"P3\",\"P1\"]}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 20,
+      "stdin": "{\"projects\":[\"P1\",\"P2\",\"P3\",\"P4\",\"P5\"],\"students\":[\"S1\",\"S2\",\"S3\",\"S4\",\"S5\",\"S6\",\"S7\",\"S8\",\"S9\",\"S10\"],\"capacities\":{\"P1\":2,\"P2\":2,\"P3\":2,\"P4\":2,\"P5\":2},\"preferences\":{\"S1\":[\"P1\",\"P2\"],\"S2\":[\"P1\",\"P3\"],\"S3\":[\"P2\",\"P4\"],\"S4\":[\"P3\",\"P1\"],\"S5\":[\"P4\",\"P2\"],\"S6\":[\"P1\",\"P3\"],\"S7\":[\"P2\",\"P4\"],\"S8\":[\"P3\",\"P1\"],\"S9\":[\"P4\",\"P2\"],\"S10\":[\"P1\",\"P3\"]}}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"projects\":[\"P1\",\"P2\"],\"students\":[\"S1\",\"S2\",\"S3\",\"S4\",\"S5\",\"S6\",\"S7\",\"S8\"],\"capacities\":{\"P1\":4,\"P2\":4},\"preferences\":{\"S1\":[\"P1\",\"P2\"],\"S2\":[\"P1\",\"P2\"],\"S3\":[\"P1\",\"P2\"],\"S4\":[\"P1\",\"P2\"],\"S5\":[\"P1\",\"P2\"],\"S6\":[\"P1\",\"P2\"],\"S7\":[\"P1\",\"P2\"],\"S8\":[\"P1\",\"P2\"]}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 22,
+      "stdin": "{\"projects\":[\"P1\",\"P2\",\"P3\",\"P4\"],\"students\":[\"S1\",\"S2\",\"S3\",\"S4\",\"S5\",\"S6\",\"S7\",\"S8\",\"S9\",\"S10\"],\"capacities\":{\"P1\":2,\"P2\":2,\"P3\":3,\"P4\":3},\"preferences\":{\"S1\":[\"P1\",\"P2\"],\"S2\":[\"P1\",\"P3\"],\"S3\":[\"P2\",\"P4\"],\"S4\":[\"P3\",\"P1\"],\"S5\":[\"P4\",\"P2\"],\"S6\":[\"P1\",\"P3\"],\"S7\":[\"P2\",\"P4\"],\"S8\":[\"P3\",\"P1\"],\"S9\":[\"P4\",\"P2\"],\"S10\":[\"P1\",\"P3\"]}}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 23,
+      "stdin": "{\"projects\":[\"P1\",\"P2\",\"P3\"],\"students\":[\"S1\",\"S2\",\"S3\",\"S4\",\"S5\"],\"capacities\":{\"P1\":1,\"P2\":2,\"P3\":2},\"preferences\":{\"S1\":[\"P1\",\"P2\",\"P3\"],\"S2\":[\"P2\",\"P3\",\"P1\"],\"S3\":[\"P3\",\"P1\",\"P2\"],\"S4\":[\"P1\",\"P2\",\"P3\"],\"S5\":[\"P2\",\"P3\",\"P1\"]}}",
+      "expectedStdout": "1"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

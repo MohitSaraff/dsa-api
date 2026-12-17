@@ -1,0 +1,60 @@
+{
+  "id": 0,
+  "slug": "triples-with-bitwise-and-equal-to-zero",
+  "title": "Triples with Bitwise AND Equal To Zero",
+  "difficulty": "Hard",
+  "pattern": "bit-manipulation",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "Bit Manipulation"
+  ],
+  "statementMd": "Given an integer array nums, return *the number of **AND triples***.\n\nAn **AND triple** is a triple of indices `(i, j, k)` such that:\n\n- `0 <= i < nums.length`\n\n- `0 <= j < nums.length`\n\n- `0 <= k < nums.length`\n\n- `nums[i] & nums[j] & nums[k] == 0`, where `&` represents the bitwise-AND operator.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** nums = [2,1,3]\n**Output:** 12\n**Explanation:** We could choose the following i, j, k triples:\n(i=0, j=0, k=1) : 2 & 2 & 1\n(i=0, j=1, k=0) : 2 & 1 & 2\n(i=0, j=1, k=1) : 2 & 1 & 1\n(i=0, j=1, k=2) : 2 & 1 & 3\n(i=0, j=2, k=1) : 2 & 3 & 1\n(i=1, j=0, k=0) : 1 & 2 & 2\n(i=1, j=0, k=1) : 1 & 2 & 1\n(i=1, j=0, k=2) : 1 & 2 & 3\n(i=1, j=1, k=0) : 1 & 1 & 2\n(i=1, j=2, k=0) : 1 & 3 & 2\n(i=2, j=0, k=1) : 3 & 2 & 1\n(i=2, j=1, k=0) : 3 & 1 & 2\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** nums = [0,0,0]\n**Output:** 27\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= nums.length <= 1000`\n\n- `0 <= nums[i] < 216`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a bit manipulation to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int countTriplets(int[] A) {\n    final int kMax = 1 << 16;\n    int ans = 0;\n    int[] count = new int[kMax]; // {A[i] & A[j]: times}\n\n    for (final int a : A)\n      for (final int b : A)\n        ++count[a & b];\n\n    for (final int a : A)\n      for (int i = 0; i < kMax; ++i)\n        if ((a & i) == 0)\n          ans += count[i];\n\n    return ans;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int countTriplets(vector<int>& A) {\n    constexpr int kMax = 1 << 16;\n    int ans = 0;\n    vector<int> count(kMax);  // {A[i] & A[j]: times}\n\n    for (const int a : A)\n      for (const int b : A)\n        ++count[a & b];\n\n    for (const int a : A)\n      for (int i = 0; i < kMax; ++i)\n        if (!(a & i))\n          ans += count[i];\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

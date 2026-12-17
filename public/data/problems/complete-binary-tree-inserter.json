@@ -1,0 +1,69 @@
+{
+  "id": 0,
+  "slug": "complete-binary-tree-inserter",
+  "title": "Complete Binary Tree Inserter",
+  "difficulty": "Medium",
+  "pattern": "trees",
+  "topics": [
+    "Tree",
+    "Breadth-First Search",
+    "Design",
+    "Binary Tree"
+  ],
+  "statementMd": "A **complete binary tree** is a binary tree in which every level, except possibly the last, is completely filled, and all nodes are as far left as possible.\n\nDesign an algorithm to insert a new node to a complete binary tree keeping it complete after the insertion.\n\nImplement the `CBTInserter` class:\n\n- `CBTInserter(TreeNode root)` Initializes the data structure with the `root` of the complete binary tree.\n\n- `int insert(int v)` Inserts a `TreeNode` into the tree with value `Node.val == val` so that the tree remains complete, and returns the value of the parent of the inserted `TreeNode`.\n\n- `TreeNode get_root()` Returns the root node of the tree.\n\n \n\n**Example 1:**\n\n```\n\n**Input**\n[\"CBTInserter\", \"insert\", \"insert\", \"get_root\"]\n[[[1, 2]], [3], [4], []]\n**Output**\n[null, 1, 2, [1, 2, 3, 4]]\n\n**Explanation**\nCBTInserter cBTInserter = new CBTInserter([1, 2]);\ncBTInserter.insert(3);  // return 1\ncBTInserter.insert(4);  // return 2\ncBTInserter.get_root(); // return [1, 2, 3, 4]\n\n```\n\n \n\n**Constraints:**\n\n- The number of nodes in the tree will be in the range `[1, 1000]`.\n\n- `0 <= Node.val <= 5000`\n\n- `root` is a complete binary tree.\n\n- `0 <= val <= 5000`\n\n- At most `104` calls will be made to `insert` and `get_root`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a trees to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass CBTInserter:\n  def __init__(self, root: Optional[TreeNode]):\n    self.tree = [root]\n    for node in self.tree:\n      if node.left:\n        self.tree.append(node.left)\n      if node.right:\n        self.tree.append(node.right)\n\n  def insert(self, v: int) -> int:\n    n = len(self.tree)\n    self.tree.append(TreeNode(v))\n    parent = self.tree[(n - 1) // 2]\n    if n & 1:\n      parent.left = self.tree[-1]\n    else:\n      parent.right = self.tree[-1]\n    return parent.val\n\n  def get_root(self) -> Optional[TreeNode]:\n    return self.tree[0]",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class CBTInserter {\n  public CBTInserter(TreeNode root) {\n    tree.add(root);\n    for (int i = 0; i < tree.size(); ++i) {\n      TreeNode node = tree.get(i);\n      if (node.left != null)\n        tree.add(node.left);\n      if (node.right != null)\n        tree.add(node.right);\n    }\n  }\n\n  public int insert(int v) {\n    final int n = tree.size();\n    TreeNode node = new TreeNode(v);\n    TreeNode parent = tree.get((n - 1) / 2);\n    tree.add(node);\n    if (n % 2 == 1)\n      parent.left = node;\n    else\n      parent.right = node;\n    return parent.val;\n  }\n\n  public TreeNode get_root() {\n    return tree.get(0);\n  }\n\n  private List<TreeNode> tree = new ArrayList<>();\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class CBTInserter {\n public:\n  CBTInserter(TreeNode* root) {\n    tree.push_back(root);\n    for (int i = 0; i < tree.size(); ++i) {\n      TreeNode* node = tree[i];\n      if (node->left)\n        tree.push_back(node->left);\n      if (node->right)\n        tree.push_back(node->right);\n    }\n  }\n\n  int insert(int v) {\n    const int n = tree.size();\n    tree.push_back(new TreeNode(v));\n    auto& parent = tree[(n - 1) / 2];\n    if (n & 1)\n      parent->left = tree.back();\n    else\n      parent->right = tree.back();\n    return parent->val;\n  }\n\n  TreeNode* get_root() {\n    return tree[0];\n  }\n\n private:\n  vector<TreeNode*> tree;\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

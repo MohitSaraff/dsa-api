@@ -1,0 +1,46 @@
+{
+  "id": 0,
+  "slug": "finding-the-number-of-visible-mountains",
+  "title": "Finding the Number of Visible Mountains",
+  "difficulty": "Medium",
+  "pattern": "stack",
+  "topics": [
+    "Array",
+    "Stack",
+    "Sorting",
+    "Monotonic Stack"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "How can we efficiently find for each mountain the relevant mountains to compare itself against to check whether or not it would be visible?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Do you notice a pattern after sorting the peaks by their x-coordinates?"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "After sorting, process the peaks sequentially and use a monotonic stack to store currently visible mountains."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "buildings-with-an-ocean-view"
+  ],
+  "hasPythonJudge": false
+}

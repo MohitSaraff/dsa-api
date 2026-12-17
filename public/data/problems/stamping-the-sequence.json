@@ -1,0 +1,69 @@
+{
+  "id": 0,
+  "slug": "stamping-the-sequence",
+  "title": "Stamping The Sequence",
+  "difficulty": "Hard",
+  "pattern": "stack",
+  "topics": [
+    "String",
+    "Stack",
+    "Greedy",
+    "Queue"
+  ],
+  "statementMd": "You are given two strings `stamp` and `target`. Initially, there is a string `s` of length `target.length` with all `s[i] == '?'`.\n\nIn one turn, you can place `stamp` over `s` and replace every letter in the `s` with the corresponding letter from `stamp`.\n\n- For example, if `stamp = \"abc\"` and `target = \"abcba\"`, then `s` is `\"?????\"` initially. In one turn you can:\n\n- place `stamp` at index `0` of `s` to obtain `\"abc??\"`,\n\n- place `stamp` at index `1` of `s` to obtain `\"?abc?\"`, or\n\n- place `stamp` at index `2` of `s` to obtain `\"??abc\"`.\n\n\tNote that `stamp` must be fully contained in the boundaries of `s` in order to stamp (i.e., you cannot place `stamp` at index `3` of `s`).\n\nWe want to convert `s` to `target` using **at most** `10 * target.length` turns.\n\nReturn *an array of the index of the left-most letter being stamped at each turn*. If we cannot obtain `target` from `s` within `10 * target.length` turns, return an empty array.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** stamp = \"abc\", target = \"ababc\"\n**Output:** [0,2]\n**Explanation:** Initially s = \"?????\".\n- Place stamp at index 0 to get \"abc??\".\n- Place stamp at index 2 to get \"ababc\".\n[1,0,2] would also be accepted as an answer, as well as some other answers.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** stamp = \"abca\", target = \"aabcaca\"\n**Output:** [3,0,1]\n**Explanation:** Initially s = \"???????\".\n- Place stamp at index 3 to get \"???abca\".\n- Place stamp at index 0 to get \"abcabca\".\n- Place stamp at index 1 to get \"aabcaca\".\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= stamp.length <= target.length <= 1000`\n\n- `stamp` and `target` consist of lowercase English letters.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a stack to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def movesToStamp(self, stamp: str, target: str) -> List[int]:\n    def stampify(s: int) -> int:\n      stampified = len(stamp)\n\n      for i, st in enumerate(stamp):\n        if target[s + i] == '*':\n          stampified -= 1\n        elif target[s + i] != st:\n          return 0\n\n      for i in range(s, s + len(stamp)):\n        target[i] = '*'\n\n      return stampified\n\n    ans = []\n    target = list(target)\n    stamped = [False] * len(target)\n    stampedCount = 0\n\n    while stampedCount < len(target):\n      isStamped = False\n      for i in range(len(target) - len(stamp) + 1):\n        if stamped[i]:\n          continue\n        stampified = stampify(i)\n        if stampified == 0:\n          continue\n        stampedCount += stampified\n        isStamped = True\n        stamped[i] = True\n        ans.append(i)\n      if not isStamped:\n        return []\n\n    return ans[::-1]",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int[] movesToStamp(String stamp, String target) {\n    List<Integer> ans = new ArrayList<>();\n    char[] T = target.toCharArray();\n    // stamped[i] := true if we already stamped target by stamp on index i\n    boolean[] stamped = new boolean[target.length()];\n    int stampedCount = 0; // Out goal is to make stampedCount = target.length()\n\n    while (stampedCount < T.length) {\n      boolean isStamped = false;\n      // Try to stamp target[i..i + stamp.length()) for each index\n      for (int i = 0; i <= T.length - stamp.length(); ++i) {\n        if (stamped[i])\n          continue;\n        final int stampified = stampify(stamp, T, i);\n        if (stampified == 0)\n          continue;\n        stampedCount += stampified;\n        isStamped = true;\n        stamped[i] = true;\n        ans.add(i);\n      }\n      // After trying stamp each index, we can't find a valid stamp\n      if (!isStamped)\n        return new int[] {};\n    }\n\n    Collections.reverse(ans);\n    return ans.stream().mapToInt(Integer::intValue).toArray();\n  }\n\n  // Stamp target[i..i + stamp.length()) and return # of newly stamped chars\n  // E.g. stampify(\"abc\", \"ababc\", 2) returns 3 because target becomes \"ab***\"\n  private int stampify(final String stamp, char[] T, int s) {\n    int stampified = stamp.length();\n\n    for (int i = 0; i < stamp.length(); ++i)\n      if (T[s + i] == '*') // Already stamped\n        --stampified;\n      else if (T[s + i] != stamp.charAt(i))\n        return 0; // We can't stamp on index i\n\n    Arrays.fill(T, s, s + stamp.length(), '*');\n\n    return stampified;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  vector<int> movesToStamp(string stamp, string target) {\n    vector<int> ans;\n    // stamped[i] := true if we already stamped target by stamp on index i\n    vector<bool> stamped(target.length());\n    int stampedCount = 0;  // Out goal is to make stampedCount = target.length()\n\n    while (stampedCount < target.length()) {\n      bool isStamped = false;\n      // Try to stamp target[i..i + stamp.length()) for each index\n      for (int i = 0; i <= target.length() - stamp.length(); ++i) {\n        if (stamped[i])\n          continue;\n        const int stampified = stampify(stamp, target, i);\n        if (stampified == 0)\n          continue;\n        stampedCount += stampified;\n        isStamped = true;\n        stamped[i] = true;\n        ans.push_back(i);\n      }\n      // After trying stamp each index, we can't find a valid stamp\n      if (!isStamped)\n        return {};\n    }\n\n    reverse(begin(ans), end(ans));\n    return ans;\n  }\n\n private:\n  // Stamp target[i..i + stamp.length()) and return # of newly stamped chars\n  // E.g. stampify(\"abc\", \"ababc\", 2) returns 3 because target becomes \"ab***\"\n  int stampify(const string& stamp, string& target, int s) {\n    int stampified = stamp.length();\n\n    for (int i = 0; i < stamp.length(); ++i)\n      if (target[s + i] == '*')  // Already stamped\n        --stampified;\n      else if (target[s + i] != stamp[i])\n        return 0;  // We can't stamp on index i\n\n    if (stampified > 0)\n      fill(begin(target) + s, begin(target) + s + stamp.length(), '*');\n\n    return stampified;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

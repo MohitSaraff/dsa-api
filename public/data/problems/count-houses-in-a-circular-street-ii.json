@@ -1,0 +1,39 @@
+{
+  "id": 0,
+  "slug": "count-houses-in-a-circular-street-ii",
+  "title": "Count Houses in a Circular Street II",
+  "difficulty": "Hard",
+  "pattern": "arrays-hashing",
+  "topics": [],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "First, imagine that there is exactly one open door and try to solve the problem."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Now close an opened door."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Then visit k houses by going right. If there is no open door, your assumption of having exactly one open door was right, and you have the answer."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

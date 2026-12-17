@@ -1,0 +1,71 @@
+{
+  "id": 0,
+  "slug": "array-of-doubled-pairs",
+  "title": "Array of Doubled Pairs",
+  "difficulty": "Medium",
+  "pattern": "greedy",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "Greedy",
+    "Sorting"
+  ],
+  "statementMd": "Given an integer array of even length `arr`, return `true`* if it is possible to reorder *`arr`* such that *`arr[2 * i + 1] = 2 * arr[2 * i]`* for every *`0 <= i < len(arr) / 2`*, or *`false`* otherwise*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** arr = [3,1,3,6]\n**Output:** false\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** arr = [2,1,2,6]\n**Output:** false\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** arr = [4,-2,2,-4]\n**Output:** true\n**Explanation:** We can take two groups, [-2,-4] and [2,4] to form [-2,-4,2,4] or [2,4,-2,-4].\n\n```\n\n \n\n**Constraints:**\n\n- `2 <= arr.length <= 3 * 104`\n\n- `arr.length` is even.\n\n- `-105 <= arr[i] <= 105`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a greedy to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def canReorderDoubled(self, A: List[int]) -> bool:\n    count = Counter(A)\n\n    for key in sorted(count, key=abs):\n      if count[key] > count[2 * key]:\n        return False\n      count[2 * key] -= count[key]\n\n    return True",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public boolean canReorderDoubled(int[] A) {\n    Map<Integer, Integer> count = new HashMap<>();\n\n    for (final int a : A)\n      count.merge(a, 1, Integer::sum);\n\n    A = Arrays.stream(A)\n            .boxed()\n            .sorted((a, b) -> Math.abs(a) - Math.abs(b))\n            .mapToInt(i -> i)\n            .toArray();\n\n    for (final int a : A) {\n      if (count.get(a) == 0)\n        continue;\n      if (count.getOrDefault(2 * a, 0) == 0)\n        return false;\n      count.merge(a, -1, Integer::sum);\n      count.merge(2 * a, -1, Integer::sum);\n    }\n\n    return true;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  bool canReorderDoubled(vector<int>& A) {\n    unordered_map<int, int> count;\n\n    for (const int a : A)\n      ++count[a];\n\n    sort(A.begin(), A.end(),\n         [](const int a, const int b) { return abs(a) < abs(b); });\n\n    for (int a : A) {\n      if (count[a] == 0)\n        continue;\n      if (count[2 * a] == 0)\n        return false;\n      --count[a];\n      --count[2 * a];\n    }\n\n    return true;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "find-original-array-from-doubled-array"
+  ],
+  "hasPythonJudge": false
+}

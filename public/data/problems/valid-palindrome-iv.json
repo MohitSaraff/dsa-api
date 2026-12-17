@@ -1,0 +1,46 @@
+{
+  "id": 0,
+  "slug": "valid-palindrome-iv",
+  "title": "Valid Palindrome IV",
+  "difficulty": "Medium",
+  "pattern": "two-pointers",
+  "topics": [
+    "Two Pointers",
+    "String"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Count the number of pairs of characters that should be equal if s were a palindrome, but are not equal."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "If the number of pairs is 0, then s is already palindrome. You can pick any pair of characters and change them both to a different character and s will stay a palindrome."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "valid-palindrome",
+    "valid-palindrome-ii",
+    "valid-palindrome-iii"
+  ],
+  "hasPythonJudge": false
+}

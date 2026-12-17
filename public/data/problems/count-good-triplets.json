@@ -1,0 +1,45 @@
+{
+  "id": 0,
+  "slug": "count-good-triplets",
+  "title": "Count Good Triplets",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Enumeration"
+  ],
+  "statementMd": "Given an array of integers `arr`, and three integers `a`, `b` and `c`. You need to find the number of good triplets.\n\n\r\n\r\nA triplet `(arr[i], arr[j], arr[k])` is **good** if the following conditions are true:\n\n\r\n\r\n\r\n\n- `0 <= i < j < k < arr.length`\r\n\n- `|arr[i] - arr[j]| <= a`\r\n\n- `|arr[j] - arr[k]| <= b`\r\n\n- `|arr[i] - arr[k]| <= c`\r\n\r\n\r\nWhere `|x|` denotes the absolute value of `x`.\n\n\r\n\r\nReturn* the number of good triplets*.\n\n\r\n\r\n \n\n\r\n**Example 1:**\n\n\r\n\r\n\n```\n\r\n**Input:** arr = [3,0,1,1,9,7], a = 7, b = 2, c = 3\r\n**Output:** 4\r\n**Explanation:** There are 4 good triplets: [(3,0,1), (3,0,1), (3,1,1), (0,1,1)].\r\n\n```\n\r\n\r\n**Example 2:**\n\n\r\n\r\n\n```\n\r\n**Input:** arr = [1,1,2,2,3], a = 0, b = 0, c = 1\r\n**Output:** 0\r\n**Explanation: **No triplet satisfies all conditions.\r\n\n```\n\r\n\r\n \n\n\r\n**Constraints:**\n\n\r\n\r\n\r\n\n- `3 <= arr.length <= 100`\r\n\n- `0 <= arr[i] <= 1000`\r\n\n- `0 <= a, b, c <= 1000`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Notice that the constraints are small enough for a brute force solution to pass."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Loop through all triplets, and count the ones that are good."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "count-special-quadruplets",
+    "number-of-unequal-triplets-in-array"
+  ],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,74 @@
+{
+  "id": 0,
+  "slug": "most-profit-assigning-work",
+  "title": "Most Profit Assigning Work",
+  "difficulty": "Medium",
+  "pattern": "two-pointers",
+  "topics": [
+    "Array",
+    "Two Pointers",
+    "Binary Search",
+    "Greedy",
+    "Sorting"
+  ],
+  "statementMd": "You have `n` jobs and `m` workers. You are given three arrays: `difficulty`, `profit`, and `worker` where:\n\n- `difficulty[i]` and `profit[i]` are the difficulty and the profit of the `ith` job, and\n\n- `worker[j]` is the ability of `jth` worker (i.e., the `jth` worker can only complete a job with difficulty at most `worker[j]`).\n\nEvery worker can be assigned **at most one job**, but one job can be **completed multiple times**.\n\n- For example, if three workers attempt the same job that pays `$1`, then the total profit will be `$3`. If a worker cannot complete any job, their profit is `$0`.\n\nReturn the maximum profit we can achieve after assigning the workers to the jobs.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** difficulty = [2,4,6,8,10], profit = [10,20,30,40,50], worker = [4,5,6,7]\n**Output:** 100\n**Explanation:** Workers are assigned jobs of difficulty [4,4,6,6] and they get a profit of [20,20,30,30] separately.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** difficulty = [85,47,57], profit = [24,66,99], worker = [40,25,25]\n**Output:** 0\n\n```\n\n \n\n**Constraints:**\n\n- `n == difficulty.length`\n\n- `n == profit.length`\n\n- `m == worker.length`\n\n- `1 <= n, m <= 104`\n\n- `1 <= difficulty[i], profit[i], worker[i] <= 105`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a two pointers to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def maxProfitAssignment(self, difficulty: List[int], profit: List[int], worker: List[int]) -> int:\n    ans = 0\n    jobs = sorted(zip(difficulty, profit))\n    worker.sort(reverse=1)\n\n    i = 0\n    maxProfit = 0\n\n    for w in sorted(worker):\n      while i < len(jobs) and w >= jobs[i][0]:\n        maxProfit = max(maxProfit, jobs[i][1])\n        i += 1\n      ans += maxProfit\n\n    return ans",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int maxProfitAssignment(int[] difficulty, int[] profit, int[] worker) {\n    int ans = 0;\n    List<Pair<Integer, Integer>> jobs = new ArrayList<>();\n\n    for (int i = 0; i < difficulty.length; ++i)\n      jobs.add(new Pair<>(difficulty[i], profit[i]));\n\n    Collections.sort(jobs, Comparator.comparing(Pair::getKey));\n    Arrays.sort(worker);\n\n    int i = 0;\n    int maxProfit = 0;\n\n    for (final int w : worker) {\n      for (; i < jobs.size() && w >= jobs.get(i).getKey(); ++i)\n        maxProfit = Math.max(maxProfit, jobs.get(i).getValue());\n      ans += maxProfit;\n    }\n\n    return ans;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int maxProfitAssignment(vector<int>& difficulty, vector<int>& profit,\n                          vector<int>& worker) {\n    int ans = 0;\n    vector<pair<int, int>> jobs;\n\n    for (int i = 0; i < difficulty.size(); ++i)\n      jobs.emplace_back(difficulty[i], profit[i]);\n\n    sort(begin(jobs), end(jobs));\n    sort(begin(worker), end(worker));\n\n    int i = 0;\n    int maxProfit = 0;\n\n    for (const int w : worker) {\n      for (; i < jobs.size() && w >= jobs[i].first; ++i)\n        maxProfit = max(maxProfit, jobs[i].second);\n      ans += maxProfit;\n    }\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "maximum-number-of-tasks-you-can-assign",
+    "successful-pairs-of-spells-and-potions",
+    "maximum-matching-of-players-with-trainers"
+  ],
+  "hasPythonJudge": false
+}

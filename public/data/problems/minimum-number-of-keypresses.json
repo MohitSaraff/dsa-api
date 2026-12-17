@@ -1,0 +1,45 @@
+{
+  "id": 0,
+  "slug": "minimum-number-of-keypresses",
+  "title": "Minimum Number of Keypresses",
+  "difficulty": "Medium",
+  "pattern": "greedy",
+  "topics": [
+    "Hash Table",
+    "String",
+    "Greedy",
+    "Sorting",
+    "Counting"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Map the most frequent letters so that you can type them with only 1 keypress."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Use an array to keep track of the frequency of every character, then sort it in non-increasing order."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

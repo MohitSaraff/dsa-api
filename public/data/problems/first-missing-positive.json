@@ -1,0 +1,77 @@
+{
+  "id": 0,
+  "slug": "first-missing-positive",
+  "title": "First Missing Positive",
+  "difficulty": "Hard",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Hash Table"
+  ],
+  "statementMd": "Given an unsorted integer array `nums`. Return the *smallest positive integer* that is *not present* in `nums`.\n\nYou must implement an algorithm that runs in `O(n)` time and uses `O(1)` auxiliary space.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** nums = [1,2,0]\n**Output:** 3\n**Explanation:** The numbers in the range [1,2] are all in the array.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** nums = [3,4,-1,1]\n**Output:** 2\n**Explanation:** 1 is in the array but 2 is missing.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** nums = [7,8,9,11,12]\n**Output:** 1\n**Explanation:** The smallest positive integer 1 is missing.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= nums.length <= 105`\n\n- `-231 <= nums[i] <= 231 - 1`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Think about how you would solve the problem in non-constant space.  Can you apply that logic to the existing space?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "We don't care about duplicates or non-positive integers"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Remember that O(2n) = O(n)"
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def firstMissingPositive(self, nums: List[int]) -> int:\n    n = len(nums)\n\n    # Correct slot:\n    # nums[i] = i + 1\n    # nums[i] - 1 = i\n    # nums[nums[i] - 1] = nums[i]\n    for i in range(n):\n      while nums[i] > 0 and nums[i] <= n and nums[nums[i] - 1] != nums[i]:\n        nums[nums[i] - 1], nums[i] = nums[i], nums[nums[i] - 1]\n\n    for i, num in enumerate(nums):\n      if num != i + 1:\n        return i + 1\n\n    return n + 1",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int firstMissingPositive(int[] nums) {\n    final int n = nums.length;\n\n    // Correct slot:\n    // nums[i] = i + 1\n    // nums[i] - 1 = i\n    // nums[nums[i] - 1] = nums[i]\n    for (int i = 0; i < n; ++i)\n      while (nums[i] > 0 && nums[i] <= n && nums[i] != nums[nums[i] - 1])\n        swap(nums, i, nums[i] - 1);\n\n    for (int i = 0; i < n; ++i)\n      if (nums[i] != i + 1)\n        return i + 1;\n\n    return n + 1;\n  }\n\n  private void swap(int[] nums, int i, int j) {\n    final int temp = nums[i];\n    nums[i] = nums[j];\n    nums[j] = temp;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int firstMissingPositive(vector<int>& nums) {\n    const int n = nums.size();\n\n    // Correct slot:\n    // nums[i] = i + 1\n    // nums[i] - 1 = i\n    // nums[nums[i] - 1] = nums[i]\n    for (int i = 0; i < n; ++i)\n      while (nums[i] > 0 && nums[i] <= n && nums[i] != nums[nums[i] - 1])\n        swap(nums[i], nums[nums[i] - 1]);\n\n    for (int i = 0; i < n; ++i)\n      if (nums[i] != i + 1)\n        return i + 1;\n\n    return n + 1;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "missing-number",
+    "find-the-duplicate-number",
+    "find-all-numbers-disappeared-in-an-array",
+    "couples-holding-hands",
+    "smallest-number-in-infinite-set",
+    "maximum-number-of-integers-to-choose-from-a-range-i",
+    "smallest-missing-non-negative-integer-after-operations",
+    "maximum-number-of-integers-to-choose-from-a-range-ii",
+    "smallest-missing-integer-greater-than-sequential-prefix-sum"
+  ],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,101 @@
+{
+  "id": 646,
+  "slug": "verify-preorder-sequence-in-binary-search-tree",
+  "title": "Verify Preorder Sequence in Binary Search Tree",
+  "difficulty": "Medium",
+  "pattern": "backtracking",
+  "topics": [
+    "Array",
+    "Stack",
+    "Tree",
+    "Binary Search Tree",
+    "Recursion",
+    "Monotonic Stack",
+    "Binary Tree"
+  ],
+  "statementMd": "### Union of Two Arrays\n#### Problem Statement\n\nGiven two arrays of integers, find the union of the two arrays. The union of two arrays is a new array that contains all unique elements from both arrays. The order of elements in the union array does not matter.\n\n#### Example\nFor instance, the union of `[1, 2, 3]` and `[3, 4, 5]` is `[1, 2, 3, 4, 5]`.\n\n#### Task\nWrite a function `arrayUnion` that takes two arrays of integers as input and returns their union.\n\n#### Input\n- **Input Format:** The input consists of two lines. Each line starts with the size of the array (`n` or `m`), followed by `n` or `m` space-separated integers representing the elements of the array.\n  - **Example Input Format:**\n    ```\n    n a1 a2 ... an\n    m b1 b2 ... bm\n    ```\n- **Size Limits:** Each array can contain between 1 and 1000 elements.\n- **Element Range:** Each element in the arrays is an integer in the range `-10^9` to `10^9`.\n- **Duplicate Elements:** The input arrays may contain duplicate elements.\n\n#### Output\n- **Output Format:** A single line containing the union of the two input arrays. The output array should not contain duplicates, and the order of elements does not matter. The output should be in the format of space-separated integers.\n  - **Example Output Format:**\n    ```\n    c1 c2 ... ck\n    ```\n  where `c1`, `c2`, ..., `ck` are the unique elements from both arrays.",
+  "constraintsMd": "- The function should handle arrays of different lengths.\n- The function should handle arrays with negative numbers.\n- The function should handle arrays with duplicate elements.",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a backtracking to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n  def verifyPreorder(self, preorder: List[int]) -> bool:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"arr1\":[1,2,3],\"arr2\":[3,4,5]}",
+      "expectedStdout": "[1,2,3,4,5]"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"arr1\":[1,1,2],\"arr2\":[2,3,3]}",
+      "expectedStdout": "[1,2,3]"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"arr1\":[],\"arr2\":[1,2,3]}",
+      "expectedStdout": "[1,2,3]"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"arr1\":[1,2,3],\"arr2\":[]}",
+      "expectedStdout": "[1,2,3]"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"arr1\":[],\"arr2\":[]}",
+      "expectedStdout": "[]"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def verifyPreorder(self, preorder: List[int]) -> bool:\n    i = 0\n\n    def dfs(min: int, max: int) -> None:\n      nonlocal i\n      if i == len(preorder):\n        return\n      if preorder[i] < min or preorder[i] > max:\n        return\n\n      val = preorder[i]\n      i += 1\n      dfs(min, val)\n      dfs(val, max)\n\n    dfs(-math.inf, math.inf)\n    return i == len(preorder)",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public boolean verifyPreorder(int[] preorder) {\n    dfs(preorder, Integer.MIN_VALUE, Integer.MAX_VALUE);\n    return i == preorder.length;\n  }\n\n  private int i = 0;\n\n  private void dfs(int[] preorder, int min, int max) {\n    if (i == preorder.length)\n      return;\n    if (preorder[i] < min || preorder[i] > max)\n      return;\n\n    final int val = preorder[i++];\n    dfs(preorder, min, val);\n    dfs(preorder, val, max);\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  bool verifyPreorder(vector<int>& preorder) {\n    int i = 0;\n    dfs(preorder, i, INT_MIN, INT_MAX);\n    return i == preorder.size();\n  }\n\n private:\n  void dfs(const vector<int>& preorder, int& i, int min, int max) {\n    if (i == preorder.size())\n      return;\n    if (preorder[i] < min || preorder[i] > max)\n      return;\n\n    const int val = preorder[i++];\n    dfs(preorder, i, min, val);\n    dfs(preorder, i, val, max);\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "binary-tree-preorder-traversal"
+  ],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,220 @@
+{
+  "id": 148,
+  "slug": "bitwise-and-of-numbers-range",
+  "title": "Bitwise AND of Numbers Range",
+  "difficulty": "Medium",
+  "pattern": "bit-manipulation",
+  "topics": [
+    "Bit Manipulation"
+  ],
+  "statementMd": "Given two integers left and right that represent the range [left, right], return the bitwise AND of all numbers in this range, inclusive.",
+  "constraintsMd": "- 0 <= left <= right <= 2^31 - 1",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a bit manipulation to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, left: int, right: int) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"left\":1,\"right\":1}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"left\":2,\"right\":3}",
+      "expectedStdout": "2"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"left\":10,\"right\":15}",
+      "expectedStdout": "8"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"left\":0,\"right\":2}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"left\":2147483646,\"right\":2147483647}",
+      "expectedStdout": "2147483646"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"left\":18,\"right\":18}",
+      "expectedStdout": "18"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"left\":7,\"right\":10}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"left\":0,\"right\":2147483647}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"left\":8,\"right\":8}",
+      "expectedStdout": "8"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"left\":16,\"right\":24}",
+      "expectedStdout": "16"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"left\":3,\"right\":5}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"left\":0,\"right\":1}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"left\":1073741823,\"right\":1073741823}",
+      "expectedStdout": "1073741823"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"left\":12,\"right\":14}",
+      "expectedStdout": "12"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"left\":27,\"right\":30}",
+      "expectedStdout": "24"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"left\":65535,\"right\":65536}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 16,
+      "stdin": "{\"left\":9,\"right\":11}",
+      "expectedStdout": "8"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"left\":4,\"right\":4}",
+      "expectedStdout": "4"
+    },
+    {
+      "order": 18,
+      "stdin": "{\"left\":20,\"right\":25}",
+      "expectedStdout": "16"
+    },
+    {
+      "order": 19,
+      "stdin": "{\"left\":0,\"right\":4}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 20,
+      "stdin": "{\"left\":31,\"right\":31}",
+      "expectedStdout": "31"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"left\":6,\"right\":8}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 22,
+      "stdin": "{\"left\":13,\"right\":17}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 23,
+      "stdin": "{\"left\":32,\"right\":33}",
+      "expectedStdout": "32"
+    },
+    {
+      "order": 24,
+      "stdin": "{\"left\":1024,\"right\":2048}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 25,
+      "stdin": "{\"left\":0,\"right\":32}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 26,
+      "stdin": "{\"left\":12345,\"right\":12345}",
+      "expectedStdout": "12345"
+    },
+    {
+      "order": 27,
+      "stdin": "{\"left\":65536,\"right\":65537}",
+      "expectedStdout": "65536"
+    },
+    {
+      "order": 28,
+      "stdin": "{\"left\":2,\"right\":6}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 29,
+      "stdin": "{\"left\":4096,\"right\":4096}",
+      "expectedStdout": "4096"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def rangeBitwiseAnd(self, m: int, n: int) -> int:\n    return self.rangeBitwiseAnd(m >> 1, n >> 1) << 1 if m < n else m",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int rangeBitwiseAnd(int m, int n) {\n    int shiftBits = 0;\n\n    while (m != n) {\n      m >>= 1;\n      n >>= 1;\n      ++shiftBits;\n    }\n\n    return m << shiftBits;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int rangeBitwiseAnd(int m, int n) {\n    int shiftBits = 0;\n\n    while (m != n) {\n      m >>= 1;\n      n >>= 1;\n      ++shiftBits;\n    }\n\n    return m << shiftBits;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "longest-nice-subarray"
+  ],
+  "hasPythonJudge": false
+}

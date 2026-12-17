@@ -1,0 +1,48 @@
+{
+  "id": 0,
+  "slug": "check-knight-tour-configuration",
+  "title": "Check Knight Tour Configuration",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Depth-First Search",
+    "Breadth-First Search",
+    "Matrix",
+    "Simulation"
+  ],
+  "statementMd": "There is a knight on an `n x n` chessboard. In a valid configuration, the knight starts **at the top-left cell** of the board and visits every cell on the board **exactly once**.\n\nYou are given an `n x n` integer matrix `grid` consisting of distinct integers from the range `[0, n * n - 1]` where `grid[row][col]` indicates that the cell `(row, col)` is the `grid[row][col]th` cell that the knight visited. The moves are **0-indexed**.\n\nReturn `true` *if* `grid` *represents a valid configuration of the knight's movements or* `false` *otherwise*.\n\n**Note** that a valid knight move consists of moving two squares vertically and one square horizontally, or two squares horizontally and one square vertically. The figure below illustrates all the possible eight moves of a knight from some cell.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** grid = [[0,11,16,5,20],[17,4,19,10,15],[12,1,8,21,6],[3,18,23,14,9],[24,13,2,7,22]]\n**Output:** true\n**Explanation:** The above diagram represents the grid. It can be shown that it is a valid configuration.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** grid = [[0,3,6],[5,8,1],[2,7,4]]\n**Output:** false\n**Explanation:** The above diagram represents the grid. The 8th move of the knight is not valid considering its position after the 7th move.\n\n```\n\n \n\n**Constraints:**\n\n- `n == grid.length == grid[i].length`\n\n- `3 <= n <= 7`\n\n- `0 <= grid[row][col] < n * n`\n\n- All integers in `grid` are **unique**.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "It is enough to check if each move of the knight is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Try all cases of the knight's movements to check if a move is valid."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "minimum-knight-moves",
+    "maximum-number-of-moves-to-kill-all-pawns"
+  ],
+  "hasPythonJudge": false
+}

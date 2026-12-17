@@ -1,0 +1,65 @@
+{
+  "id": 0,
+  "slug": "rotting-oranges",
+  "title": "Rotting Oranges",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Breadth-First Search",
+    "Matrix"
+  ],
+  "statementMd": "You are given an `m x n` `grid` where each cell can have one of three values:\n\n- `0` representing an empty cell,\n\n- `1` representing a fresh orange, or\n\n- `2` representing a rotten orange.\n\nEvery minute, any fresh orange that is **4-directionally adjacent** to a rotten orange becomes rotten.\n\nReturn *the minimum number of minutes that must elapse until no cell has a fresh orange*. If *this is impossible, return* `-1`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** grid = [[2,1,1],[1,1,0],[0,1,1]]\n**Output:** 4\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** grid = [[2,1,1],[0,1,1],[1,0,1]]\n**Output:** -1\n**Explanation:** The orange in the bottom left corner (row 2, column 0) is never rotten, because rotting only happens 4-directionally.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** grid = [[0,2]]\n**Output:** 0\n**Explanation:** Since there are already no fresh oranges at minute 0, the answer is just 0.\n\n```\n\n \n\n**Constraints:**\n\n- `m == grid.length`\n\n- `n == grid[i].length`\n\n- `1 <= m, n <= 10`\n\n- `grid[i][j]` is `0`, `1`, or `2`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n public:\n  int orangesRotting(vector<vector<int>>& grid) {\n    const int m = grid.size();\n    const int n = grid[0].size();\n    const vector<int> dirs{0, 1, 0, -1, 0};\n    int ans = 0;\n    int countFresh = 0;\n    queue<pair<int, int>> q;\n\n    for (int i = 0; i < m; ++i)\n      for (int j = 0; j < n; ++j)\n        if (grid[i][j] == 1)\n          ++countFresh;\n        else if (grid[i][j] == 2)\n          q.emplace(i, j);\n\n    if (countFresh == 0)\n      return 0;\n\n    while (!q.empty()) {\n      ++ans;\n      for (int sz = q.size(); sz > 0; --sz) {\n        const auto [i, j] = q.front();\n        q.pop();\n        for (int k = 0; k < 4; ++k) {\n          const int x = i + dirs[k];\n          const int y = j + dirs[k + 1];\n          if (x < 0 || x == m || y < 0 || y == n)\n            continue;\n          if (grid[x][y] != 1)\n            continue;\n          grid[x][y] = 2;   // Mark grid[x][y] as rotten\n          q.emplace(x, y);  // Push newly rotten orange to queue\n          --countFresh;     // Decrease the count of fresh oranges by 1\n        }\n      }\n    }\n\n    return countFresh == 0 ? ans - 1 : -1;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int orangesRotting(vector<vector<int>>& grid) {\n    const int m = grid.size();\n    const int n = grid[0].size();\n    const vector<int> dirs{0, 1, 0, -1, 0};\n\n    auto isNeighborRotten = [&](int i, int j, const vector<vector<int>>& grid) {\n      for (int k = 0; k < 4; ++k) {\n        const int r = i + dirs[k];\n        const int c = j + dirs[k + 1];\n        if (r < 0 || r == m || c < 0 || c == n)\n          continue;\n        if (grid[r][c] == 2)\n          return true;\n      }\n      return false;\n    };\n\n    int ans = 0;\n\n    while (true) {\n      vector<vector<int>> nextGrid(m, vector<int>(n));\n      // Calculate `nextGrid` based on `grid`\n      for (int i = 0; i < m; ++i)\n        for (int j = 0; j < n; ++j)\n          if (grid[i][j] == 1) {  // Fresh\n            if (isNeighborRotten(\n                    i, j, grid))  // Any of 4-directionally oranges is rotten\n              nextGrid[i][j] = 2;\n            else\n              nextGrid[i][j] = 1;\n          } else if (grid[i][j] == 2) {  // Rotten\n            nextGrid[i][j] = 2;          // Keep rotten\n          }\n      if (nextGrid == grid)\n        break;\n      grid = nextGrid;\n      ++ans;\n    }\n\n    return any_of(\n               begin(grid), end(grid),\n               [&](vector<int>& row) {\n      return any_of(begin(row), end(row),\n                    [&](int orange) { return orange == 1; });\n               })\n        ? -1\n        : ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "walls-and-gates",
+    "battleships-in-a-board",
+    "detonate-the-maximum-bombs",
+    "escape-the-spreading-fire"
+  ],
+  "hasPythonJudge": false
+}

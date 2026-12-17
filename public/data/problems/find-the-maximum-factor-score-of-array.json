@@ -1,0 +1,46 @@
+{
+  "id": 0,
+  "slug": "find-the-maximum-factor-score-of-array",
+  "title": "Find the Maximum Factor Score of Array",
+  "difficulty": "Medium",
+  "pattern": "math-geometry",
+  "topics": [
+    "Array",
+    "Math",
+    "Number Theory"
+  ],
+  "statementMd": "You are given an integer array `nums`.\n\nThe **factor score** of an array is defined as the *product* of the LCM and GCD of all elements of that array.\n\nReturn the **maximum factor score** of `nums` after removing **at most** one element from it.\n\n**Note** that *both* the LCM and GCD of a single number are the number itself, and the *factor score* of an **empty** array is 0.\n\n \n\n**Example 1:**\n\n**Input:** nums = [2,4,8,16]\n\n**Output:** 64\n\n**Explanation:**\n\nOn removing 2, the GCD of the rest of the elements is 4 while the LCM is 16, which gives a maximum factor score of `4 * 16 = 64`.\n\n**Example 2:**\n\n**Input:** nums = [1,2,3,4,5]\n\n**Output:** 60\n\n**Explanation:**\n\nThe maximum factor score of 60 can be obtained without removing any elements.\n\n**Example 3:**\n\n**Input:** nums = [3]\n\n**Output:** 9\n\n \n\n**Constraints:**\n\n- `1 <= nums.length <= 100`\n\n- `1 <= nums[i] <= 30`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Use brute force approach with two loops."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Optimize using prefix and suffix arrays."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "greatest-common-divisor-of-strings",
+    "remove-one-element-to-make-the-array-strictly-increasing"
+  ],
+  "hasPythonJudge": false
+}

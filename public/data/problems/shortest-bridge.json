@@ -1,0 +1,71 @@
+{
+  "id": 0,
+  "slug": "shortest-bridge",
+  "title": "Shortest Bridge",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Depth-First Search",
+    "Breadth-First Search",
+    "Matrix"
+  ],
+  "statementMd": "You are given an `n x n` binary matrix `grid` where `1` represents land and `0` represents water.\n\nAn **island** is a 4-directionally connected group of `1`'s not connected to any other `1`'s. There are **exactly two islands** in `grid`.\n\nYou may change `0`'s to `1`'s to connect the two islands to form **one island**.\n\nReturn *the smallest number of *`0`*'s you must flip to connect the two islands*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** grid = [[0,1],[1,0]]\n**Output:** 1\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** grid = [[0,1,0],[0,0,0],[0,0,1]]\n**Output:** 2\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** grid = [[1,1,1,1,1],[1,0,0,0,1],[1,0,1,0,1],[1,0,0,0,1],[1,1,1,1,1]]\n**Output:** 1\n\n```\n\n \n\n**Constraints:**\n\n- `n == grid.length == grid[i].length`\n\n- `2 <= n <= 100`\n\n- `grid[i][j]` is either `0` or `1`.\n\n- There are exactly two islands in `grid`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution {\n public:\n  int shortestBridge(vector<vector<int>>& grid) {\n    const int n = grid.size();\n    const vector<int> dirs{0, 1, 0, -1, 0};\n    int ans = 0;\n    queue<pair<int, int>> q;\n\n    markGridTwo(grid, q);\n\n    // Expand by BFS\n    while (!q.empty()) {\n      for (int sz = q.size(); sz > 0; --sz) {\n        const auto [i, j] = q.front();\n        q.pop();\n        for (int k = 0; k < 4; ++k) {\n          const int x = i + dirs[k];\n          const int y = j + dirs[k + 1];\n          if (x < 0 || x == n || y < 0 || y == n)\n            continue;\n          if (grid[x][y] == 2)\n            continue;\n          if (grid[x][y] == 1)\n            return ans;\n          grid[x][y] = 2;\n          q.emplace(x, y);\n        }\n      }\n      ++ans;\n    }\n\n    throw;\n  }\n\n private:\n  // Mark one group to 2s by DFS\n  void markGridTwo(vector<vector<int>>& grid, queue<pair<int, int>>& q) {\n    for (int i = 0; i < grid.size(); ++i)\n      for (int j = 0; j < grid[0].size(); ++j)\n        if (grid[i][j] == 1) {\n          markGridTwo(grid, i, j, q);\n          return;\n        }\n  }\n\n  // Mark one group to 2s by DFS and push them to the q\n  void markGridTwo(vector<vector<int>>& grid, int i, int j,\n                   queue<pair<int, int>>& q) {\n    if (i < 0 || i == grid.size() || j < 0 || j == grid[0].size())\n      return;\n    if (grid[i][j] != 1)\n      return;\n\n    grid[i][j] = 2;\n    q.emplace(i, j);\n    markGridTwo(grid, i + 1, j, q);\n    markGridTwo(grid, i - 1, j, q);\n    markGridTwo(grid, i, j + 1, q);\n    markGridTwo(grid, i, j - 1, q);\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int shortestBridge(int[][] grid) {\n    markGridTwo(grid);\n\n    for (int color = 2;; ++color)\n      for (int i = 0; i < grid.length; ++i)\n        for (int j = 0; j < grid[0].length; ++j)\n          if (grid[i][j] == color)\n            if (expand(grid, i + 1, j, color) || expand(grid, i - 1, j, color) ||\n                expand(grid, i, j + 1, color) || expand(grid, i, j - 1, color))\n              return color - 2;\n  }\n\n  // Mark one group to 2s by DFS\n  private void markGridTwo(int[][] grid) {\n    for (int i = 0; i < grid.length; ++i)\n      for (int j = 0; j < grid[0].length; ++j)\n        if (grid[i][j] == 1) {\n          markGridTwo(grid, i, j);\n          return;\n        }\n  }\n\n  private void markGridTwo(int[][] grid, int i, int j) {\n    if (i < 0 || i == grid.length || j < 0 || j == grid[0].length)\n      return;\n    if (grid[i][j] != 1)\n      return;\n\n    grid[i][j] = 2;\n    markGridTwo(grid, i + 1, j);\n    markGridTwo(grid, i - 1, j);\n    markGridTwo(grid, i, j + 1);\n    markGridTwo(grid, i, j - 1);\n  }\n\n  // Expand from colors' group to 1s' group\n  private boolean expand(int[][] grid, int i, int j, int color) {\n    if (i < 0 || i == grid.length || j < 0 || j == grid[0].length)\n      return false;\n    if (grid[i][j] == 0)\n      grid[i][j] = color + 1;\n    return grid[i][j] == 1; // We touch the 1s' group!\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int shortestBridge(vector<vector<int>>& grid) {\n    markGridTwo(grid);\n\n    for (int color = 2;; ++color)\n      for (int i = 0; i < grid.size(); ++i)\n        for (int j = 0; j < grid[0].size(); ++j)\n          if (grid[i][j] == color)\n            if (expand(grid, i + 1, j, color) ||\n                expand(grid, i - 1, j, color) ||\n                expand(grid, i, j + 1, color) ||\n                expand(grid, i, j - 1, color))\n              return color - 2;\n  }\n\n private:\n  // Mark one group to 2s by DFS\n  void markGridTwo(vector<vector<int>>& grid) {\n    for (int i = 0; i < grid.size(); ++i)\n      for (int j = 0; j < grid[0].size(); ++j)\n        if (grid[i][j] == 1) {\n          markGridTwo(grid, i, j);\n          return;\n        }\n  }\n\n  void markGridTwo(vector<vector<int>>& grid, int i, int j) {\n    if (i < 0 || i == grid.size() || j < 0 || j == grid[0].size())\n      return;\n    if (grid[i][j] != 1)\n      return;\n\n    grid[i][j] = 2;\n    markGridTwo(grid, i + 1, j);\n    markGridTwo(grid, i - 1, j);\n    markGridTwo(grid, i, j + 1);\n    markGridTwo(grid, i, j - 1);\n  }\n\n  // Expand from colors' group to 1s' group\n  bool expand(vector<vector<int>>& grid, int i, int j, int color) {\n    if (i < 0 || i == grid.size() || j < 0 || j == grid[0].size())\n      return false;\n    if (grid[i][j] == 0)\n      grid[i][j] = color + 1;\n    return grid[i][j] == 1;  // We touch the 1s' group!\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "minimum-number-of-operations-to-make-x-and-y-equal"
+  ],
+  "hasPythonJudge": false
+}

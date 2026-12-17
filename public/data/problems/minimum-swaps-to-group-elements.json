@@ -1,0 +1,69 @@
+{
+  "id": 81,
+  "slug": "minimum-swaps-to-group-elements",
+  "title": "Minimum Swaps to Group Elements",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "arrays",
+    "dataset"
+  ],
+  "statementMd": "Given an array of integers `nums` and an integer `k`, determine the minimum number of swaps required to group all elements less than or equal to `k` together in a contiguous subarray. Return the minimum number of swaps, or -1 if it is impossible to group all elements <= k together.",
+  "constraintsMd": "- 1 <= k <= 10^6\n- 1 <= nums[i] <= 10^6\n- 1 <= nums.length <= 10^5",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, k: int, nums: list) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"k\":3,\"nums\":[2,1,5,6,3]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"k\":5,\"nums\":[2,7,9,5,8,7,4]}",
+      "expectedStdout": "2"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"k\":2,\"nums\":[1,1,2,2,3,3]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"k\":4,\"nums\":[5,5,4,4,3,3]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"k\":5,\"nums\":[10,12,20]}",
+      "expectedStdout": "-1"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

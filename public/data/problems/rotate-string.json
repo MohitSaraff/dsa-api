@@ -1,0 +1,59 @@
+{
+  "id": 0,
+  "slug": "rotate-string",
+  "title": "Rotate String",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "String",
+    "String Matching"
+  ],
+  "statementMd": "Given two strings `s` and `goal`, return `true` *if and only if* `s` *can become* `goal` *after some number of **shifts** on* `s`.\n\nA **shift** on `s` consists of moving the leftmost character of `s` to the rightmost position.\n\n- For example, if `s = \"abcde\"`, then it will be `\"bcdea\"` after one shift.\n\n \n\n**Example 1:**\n\n```\n**Input:** s = \"abcde\", goal = \"cdeab\"\n**Output:** true\n\n```\n**Example 2:**\n\n```\n**Input:** s = \"abcde\", goal = \"abced\"\n**Output:** false\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= s.length, goal.length <= 100`\n\n- `s` and `goal` consist of lowercase English letters.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public boolean rotateString(String A, String B) {\n    return A.length() == B.length() && (A + A).contains(B);\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  bool rotateString(string A, string B) {\n    return A.length() == B.length() && (A + A).find(B) != string::npos;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

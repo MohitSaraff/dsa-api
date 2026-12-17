@@ -1,0 +1,67 @@
+{
+  "id": 0,
+  "slug": "maximum-distance-in-arrays",
+  "title": "Maximum Distance in Arrays",
+  "difficulty": "Medium",
+  "pattern": "greedy",
+  "topics": [
+    "Array",
+    "Greedy"
+  ],
+  "statementMd": "You are given `m` `arrays`, where each array is sorted in **ascending order**.\n\nYou can pick up two integers from two different arrays (each array picks one) and calculate the distance. We define the distance between two integers `a` and `b` to be their absolute difference `|a - b|`.\n\nReturn *the maximum distance*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** arrays = [[1,2,3],[4,5],[1,2,3]]\n**Output:** 4\n**Explanation:** One way to reach the maximum distance 4 is to pick 1 in the first or third array and pick 5 in the second array.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** arrays = [[1],[1]]\n**Output:** 0\n\n```\n\n \n\n**Constraints:**\n\n- `m == arrays.length`\n\n- `2 <= m <= 105`\n\n- `1 <= arrays[i].length <= 500`\n\n- `-104 <= arrays[i][j] <= 104`\n\n- `arrays[i]` is sorted in **ascending order**.\n\n- There will be at most `105` integers in all the arrays.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a greedy to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def maxDistance(self, arrays: List[List[int]]) -> int:\n    ans = 0\n    mini = 10000\n    maxi = -10000\n\n    for A in arrays:\n      ans = max(ans, A[-1] - mini, maxi - A[0])\n      mini = min(mini, A[0])\n      maxi = max(maxi, A[-1])\n\n    return ans",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int maxDistance(List<List<Integer>> arrays) {\n    int ans = 0;\n    int min = 10000;\n    int max = -10000;\n\n    for (List<Integer> A : arrays) {\n      ans = Math.max(ans, Math.max(A.get(A.size() - 1) - min, max - A.get(0)));\n      min = Math.min(min, A.get(0));\n      max = Math.max(max, A.get(A.size() - 1));\n    }\n\n    return ans;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int maxDistance(vector<vector<int>>& arrays) {\n    int ans = 0;\n    int min = 10000;\n    int max = -10000;\n\n    for (const vector<int>& A : arrays) {\n      ans = std::max({ans, A.back() - min, max - A.front()});\n      min = std::min(min, A.front());\n      max = std::max(max, A.back());\n    }\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

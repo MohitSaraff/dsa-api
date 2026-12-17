@@ -1,0 +1,46 @@
+{
+  "id": 0,
+  "slug": "fruits-into-baskets-ii",
+  "title": "Fruits Into Baskets II",
+  "difficulty": "Easy",
+  "pattern": "binary-search",
+  "topics": [
+    "Array",
+    "Binary Search",
+    "Segment Tree",
+    "Simulation"
+  ],
+  "statementMd": "You are given two arrays of integers, `fruits` and `baskets`, each of length `n`, where `fruits[i]` represents the **quantity** of the `ith` type of fruit, and `baskets[j]` represents the **capacity** of the `jth` basket.\n\nFrom left to right, place the fruits according to these rules:\n\n- Each fruit type must be placed in the **leftmost available basket** with a capacity **greater than or equal** to the quantity of that fruit type.\n\n- Each basket can hold **only one** type of fruit.\n\n- If a fruit type **cannot be placed** in any basket, it remains **unplaced**.\n\nReturn the number of fruit types that remain unplaced after all possible allocations are made.\n\n \n\n**Example 1:**\n\n**Input:** fruits = [4,2,5], baskets = [3,5,4]\n\n**Output:** 1\n\n**Explanation:**\n\n- `fruits[0] = 4` is placed in `baskets[1] = 5`.\n\n- `fruits[1] = 2` is placed in `baskets[0] = 3`.\n\n- `fruits[2] = 5` cannot be placed in `baskets[2] = 4`.\n\nSince one fruit type remains unplaced, we return 1.\n\n**Example 2:**\n\n**Input:** fruits = [3,6,1], baskets = [6,4,7]\n\n**Output:** 0\n\n**Explanation:**\n\n- `fruits[0] = 3` is placed in `baskets[0] = 6`.\n\n- `fruits[1] = 6` cannot be placed in `baskets[1] = 4` (insufficient capacity) but can be placed in the next available basket, `baskets[2] = 7`.\n\n- `fruits[2] = 1` is placed in `baskets[1] = 4`.\n\nSince all fruits are successfully placed, we return 0.\n\n \n\n**Constraints:**\n\n- `n == fruits.length == baskets.length`\n\n- `1 <= n <= 100`\n\n- `1 <= fruits[i], baskets[i] <= 1000`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Simulate the operations for each fruit as described"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a binary search to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "fruit-into-baskets"
+  ],
+  "hasPythonJudge": false
+}

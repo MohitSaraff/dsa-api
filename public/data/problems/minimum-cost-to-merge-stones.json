@@ -1,0 +1,98 @@
+{
+  "id": 189,
+  "slug": "minimum-cost-to-merge-stones",
+  "title": "Minimum Cost to Merge Stones",
+  "difficulty": "Hard",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Dynamic Programming",
+    "Prefix Sum"
+  ],
+  "statementMd": "You are given an array of integers stones representing the weight of stones in a row. You can merge exactly K consecutive stones into one stone, and the cost is equal to the total weight of the K stones merged. Return the minimum cost to merge all stones into one stone. If it is impossible, return -1.",
+  "constraintsMd": "- 2 <= k <= 30\n- 1 <= stones[i] <= 100\n- 1 <= stones.length <= 30",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a dynamic programming to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n public:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"k\":2,\"stones\":[3,2,4,1]}",
+      "expectedStdout": "20"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"k\":3,\"stones\":[3,2,4,1]}",
+      "expectedStdout": "-1"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"k\":3,\"stones\":[1,2,3]}",
+      "expectedStdout": "6"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"k\":2,\"stones\":[1]}",
+      "expectedStdout": "-1"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"k\":3,\"stones\":[7,6,2,1,7]}",
+      "expectedStdout": "48"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution {\n public:\n  int mergeStones(vector<int>& stones, int K) {\n    const int n = stones.size();\n    if ((n - 1) % (K - 1))\n      return -1;\n\n    constexpr int kMax = 1'000'000'000;\n\n    // dp[i][j][k] := min cost to merge stones[i..j] into k piles\n    vector<vector<vector<int>>> dp(\n        n, vector<vector<int>>(n, vector<int>(K + 1, kMax)));\n    vector<int> prefix(n + 1);\n\n    for (int i = 0; i < n; ++i)\n      dp[i][i][1] = 0;\n\n    partial_sum(begin(stones), end(stones), begin(prefix) + 1);\n\n    for (int d = 1; d < n; ++d)\n      for (int i = 0; i + d < n; ++i) {\n        const int j = i + d;\n        for (int k = 2; k <= K; ++k)  // Piles\n          for (int m = i; m < j; m += K - 1)\n            dp[i][j][k] = min(dp[i][j][k], dp[i][m][1] + dp[m + 1][j][k - 1]);\n        dp[i][j][1] = dp[i][j][K] + prefix[j + 1] - prefix[i];\n      }\n\n    return dp[0][n - 1][1];\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int mergeStones(int[] stones, int K) {\n    final int n = stones.length;\n    this.K = K;\n\n    // dp[i][j][k] := min cost to merge stones[i..j] into k piles\n    dp = new int[n][n][K + 1];\n    for (int[][] A : dp)\n      Arrays.stream(A).forEach(a -> Arrays.fill(a, kMax));\n    prefix = new int[n + 1];\n\n    for (int i = 0; i < n; ++i)\n      prefix[i + 1] = prefix[i] + stones[i];\n\n    final int cost = mergeStones(stones, 0, n - 1, 1);\n    return cost == kMax ? -1 : cost;\n  }\n\n  private static final int kMax = 1_000_000_000;\n  private int K;\n  private int[][][] dp;\n  private int[] prefix;\n\n  private int mergeStones(final int[] stones, int i, int j, int k) {\n    if ((j - i + 1 - k) % (K - 1) != 0)\n      return kMax;\n    if (i == j)\n      return k == 1 ? 0 : kMax;\n    if (dp[i][j][k] != kMax)\n      return dp[i][j][k];\n    if (k == 1)\n      return mergeStones(stones, i, j, K) + prefix[j + 1] - prefix[i];\n\n    for (int m = i; m < j; m += K - 1)\n      dp[i][j][k] = Math.min(dp[i][j][k],\n                             mergeStones(stones, i, m, 1) + mergeStones(stones, m + 1, j, k - 1));\n\n    return dp[i][j][k];\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int mergeStones(vector<int>& stones, int K) {\n    const int n = stones.size();\n    this->K = K;\n\n    // dp[i][j][k] := min cost to merge stones[i..j] into k piles\n    dp.resize(n, vector<vector<int>>(n, vector<int>(K + 1, kMax)));\n    prefix.resize(n + 1);\n\n    partial_sum(begin(stones), end(stones), begin(prefix) + 1);\n\n    const int cost = mergeStones(stones, 0, n - 1, 1);\n    return cost == kMax ? -1 : cost;\n  }\n\n private:\n  constexpr static int kMax = 1'000'000'000;\n  int K;\n  vector<vector<vector<int>>> dp;\n  vector<int> prefix;\n\n  int mergeStones(const vector<int>& stones, int i, int j, int k) {\n    if ((j - i + 1 - k) % (K - 1))\n      return kMax;\n    if (i == j)\n      return k == 1 ? 0 : kMax;\n    if (dp[i][j][k] != kMax)\n      return dp[i][j][k];\n    if (k == 1)\n      return mergeStones(stones, i, j, K) + prefix[j + 1] - prefix[i];\n\n    for (int m = i; m < j; m += K - 1)\n      dp[i][j][k] = min(dp[i][j][k], mergeStones(stones, i, m, 1) +\n                                         mergeStones(stones, m + 1, j, k - 1));\n\n    return dp[i][j][k];\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "burst-balloons",
+    "minimum-cost-to-connect-sticks"
+  ],
+  "hasPythonJudge": false
+}

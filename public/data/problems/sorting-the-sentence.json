@@ -1,0 +1,44 @@
+{
+  "id": 0,
+  "slug": "sorting-the-sentence",
+  "title": "Sorting the Sentence",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "String",
+    "Sorting"
+  ],
+  "statementMd": "A **sentence** is a list of words that are separated by a single space with no leading or trailing spaces. Each word consists of lowercase and uppercase English letters.\n\nA sentence can be **shuffled** by appending the **1-indexed word position** to each word then rearranging the words in the sentence.\n\n- For example, the sentence `\"This is a sentence\"` can be shuffled as `\"sentence4 a3 is2 This1\"` or `\"is2 sentence4 This1 a3\"`.\n\nGiven a **shuffled sentence** `s` containing no more than `9` words, reconstruct and return *the original sentence*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** s = \"is2 sentence4 This1 a3\"\n**Output:** \"This is a sentence\"\n**Explanation:** Sort the words in s to their original positions \"This1 is2 a3 sentence4\", then remove the numbers.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** s = \"Myself2 Me1 I4 and3\"\n**Output:** \"Me Myself and I\"\n**Explanation:** Sort the words in s to their original positions \"Me1 Myself2 and3 I4\", then remove the numbers.\n\n```\n\n \n\n**Constraints:**\n\n- `2 <= s.length <= 200`\n\n- `s` consists of lowercase and uppercase English letters, spaces, and digits from `1` to `9`.\n\n- The number of words in `s` is between `1` and `9`.\n\n- The words in `s` are separated by a single space.\n\n- `s` contains no leading or trailing spaces.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Divide the string into the words as an array of strings"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Sort the words by removing the last character from each word and sorting according to it"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "check-if-numbers-are-ascending-in-a-sentence"
+  ],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,69 @@
+{
+  "id": 442,
+  "slug": "maximum-path-sum-with-k-jumps",
+  "title": "Maximum Path Sum with K Jumps",
+  "difficulty": "Medium",
+  "pattern": "trees",
+  "topics": [
+    "dataset",
+    "trees"
+  ],
+  "statementMd": "Given a binary tree where each node has an integer value, and an integer K, find if there exists a path from the root to any leaf node such that the sum of the node values along the path, after making exactly K jumps to other nodes in the tree (not necessarily on the path), equals a given target sum. A jump means moving from a current node to any other node in the tree. Return 1 if such a path exists, otherwise return 0.",
+  "constraintsMd": "- -10000 ≤ target_sum ≤ 10000\n- 0 ≤ K ≤ 10\n- -1000 ≤ Node value ≤ 1000\n- 1 ≤ Number of nodes in the tree ≤ 1000",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a trees to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, k: int, tree: dict  # node dict; use TreeNode.from_dict() / ListNode.from_list(), target_sum: int) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"k\":1,\"tree\":{\"val\":1,\"left\":{\"val\":2,\"left\":null,\"right\":null},\"right\":{\"val\":3,\"left\":null,\"right\":null}},\"target_sum\":7}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"k\":0,\"tree\":{\"val\":1,\"left\":{\"val\":2,\"left\":null,\"right\":null},\"right\":{\"val\":3,\"left\":null,\"right\":null}},\"target_sum\":4}",
+      "expectedStdout": "0"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"k\":2,\"tree\":{\"val\":5,\"left\":{\"val\":4,\"left\":{\"val\":11,\"left\":{\"val\":7,\"left\":null,\"right\":null},\"right\":{\"val\":2,\"left\":null,\"right\":null}},\"right\":null},\"right\":{\"val\":8,\"left\":{\"val\":13,\"left\":null,\"right\":null},\"right\":{\"val\":4,\"left\":null,\"right\":{\"val\":1,\"left\":null,\"right\":null}}}},\"target_sum\":31}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"k\":1,\"tree\":{\"val\":1,\"left\":{\"val\":-2,\"left\":null,\"right\":null},\"right\":{\"val\":-3,\"left\":null,\"right\":null}},\"target_sum\":-4}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"k\":2,\"tree\":{\"val\":1,\"left\":{\"val\":2,\"left\":null,\"right\":null},\"right\":{\"val\":3,\"left\":null,\"right\":null}},\"target_sum\":8}",
+      "expectedStdout": "1"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

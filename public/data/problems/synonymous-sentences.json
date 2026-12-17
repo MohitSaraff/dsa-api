@@ -1,0 +1,45 @@
+{
+  "id": 0,
+  "slug": "synonymous-sentences",
+  "title": "Synonymous Sentences",
+  "difficulty": "Medium",
+  "pattern": "backtracking",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "String",
+    "Backtracking",
+    "Union Find"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Find all synonymous groups of words."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Use union-find data structure."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "By backtracking, generate all possible statements."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

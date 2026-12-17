@@ -1,0 +1,47 @@
+{
+  "id": 0,
+  "slug": "count-nodes-equal-to-sum-of-descendants",
+  "title": "Count Nodes Equal to Sum of Descendants",
+  "difficulty": "Medium",
+  "pattern": "trees",
+  "topics": [
+    "Tree",
+    "Depth-First Search",
+    "Binary Tree"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Can we reuse previously calculated information?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "How can we calculate the sum of the current subtree using the sum of the child's subtree?"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "most-frequent-subtree-sum",
+    "maximum-average-subtree",
+    "count-nodes-equal-to-average-of-subtree"
+  ],
+  "hasPythonJudge": false
+}

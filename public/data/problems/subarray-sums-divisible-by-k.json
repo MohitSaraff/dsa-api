@@ -1,0 +1,75 @@
+{
+  "id": 0,
+  "slug": "subarray-sums-divisible-by-k",
+  "title": "Subarray Sums Divisible by K",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "Prefix Sum"
+  ],
+  "statementMd": "Given an integer array `nums` and an integer `k`, return *the number of non-empty **subarrays** that have a sum divisible by *`k`.\n\nA **subarray** is a **contiguous** part of an array.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** nums = [4,5,0,-2,-3,1], k = 5\n**Output:** 7\n**Explanation:** There are 7 subarrays with a sum divisible by k = 5:\n[4, 5, 0, -2, -3, 1], [5], [5, 0], [5, 0, -2, -3], [0], [0, -2, -3], [-2, -3]\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** nums = [5], k = 9\n**Output:** 0\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= nums.length <= 3 * 104`\n\n- `-104 <= nums[i] <= 104`\n\n- `2 <= k <= 104`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def subarraysDivByK(self, A: List[int], K: int) -> int:\n    ans = 0\n    prefix = 0\n    count = [1] + [0] * (K - 1)\n\n    for a in A:\n      prefix = (prefix + a) % K\n      ans += count[prefix]\n      count[prefix] += 1\n\n    return ans",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int subarraysDivByK(int[] A, int K) {\n    int ans = 0;\n    int prefix = 0;\n    int[] count = new int[K];\n    count[0] = 1;\n\n    for (int a : A) {\n      prefix = (prefix + a % K + K) % K;\n      ans += count[prefix];\n      ++count[prefix];\n    }\n\n    return ans;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int subarraysDivByK(vector<int>& A, int K) {\n    int ans = 0;\n    int prefix = 0;\n    vector<int> count(K);\n    count[0] = 1;\n\n    for (int a : A) {\n      prefix = (prefix + a % K + K) % K;\n      ans += count[prefix];\n      ++count[prefix];\n    }\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "subarray-sum-equals-k",
+    "make-sum-divisible-by-p",
+    "count-number-of-bad-pairs",
+    "find-the-divisibility-array-of-a-string",
+    "count-of-interesting-subarrays",
+    "maximum-subarray-sum-with-length-divisible-by-k"
+  ],
+  "hasPythonJudge": false
+}

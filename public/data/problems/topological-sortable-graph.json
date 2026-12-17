@@ -1,0 +1,69 @@
+{
+  "id": 251,
+  "slug": "topological-sortable-graph",
+  "title": "Topological Sortable Graph",
+  "difficulty": "Medium",
+  "pattern": "intervals",
+  "topics": [
+    "dataset",
+    "graphs"
+  ],
+  "statementMd": "Given a directed graph represented as an adjacency list, determine if a topological sort is possible. Return 1 if a topological sort exists (the graph is a Directed Acyclic Graph - DAG), otherwise return 0 (the graph contains a cycle).",
+  "constraintsMd": "- The input `adjList` represents a valid directed graph.\n- 1 <= Number of nodes <= 1000",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a intervals to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, adjList: list) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"adjList\":[[1,2],[2],[]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"adjList\":[[1,2],[2,0],[]]}",
+      "expectedStdout": "0"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"adjList\":[[],[],[]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"adjList\":[[1],[0]]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"adjList\":[[1,2],[],[3],[]]}",
+      "expectedStdout": "1"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,88 @@
+{
+  "id": 418,
+  "slug": "binary-tree-maximum-path-sum",
+  "title": "Binary Tree Maximum Path Sum",
+  "difficulty": "Medium",
+  "pattern": "trees",
+  "topics": [
+    "Dynamic Programming",
+    "Tree",
+    "Depth-First Search",
+    "Binary Tree"
+  ],
+  "statementMd": "Given a binary tree, find the maximum path sum. A path can start and end at any node in the tree. Return the maximum path sum. Represent the tree using an array where null nodes are represented by 'null'.",
+  "constraintsMd": "- -1000 <= Node.val <= 1000\n- The number of nodes in the tree is in the range [1, 3 * 10^4].",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a trees to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, root: list) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"root\":[1,2,3]}",
+      "expectedStdout": "6"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"root\":[-3]}",
+      "expectedStdout": "-3"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def maxPathSum(self, root: Optional[TreeNode]) -> int:\n    ans = -math.inf\n\n    def maxPathSumDownFrom(root: Optional[TreeNode]) -> int:\n      nonlocal ans\n      if not root:\n        return 0\n\n      l = max(0, maxPathSumDownFrom(root.left))\n      r = max(0, maxPathSumDownFrom(root.right))\n      ans = max(ans, root.val + l + r)\n      return root.val + max(l, r)\n\n    maxPathSumDownFrom(root)\n    return ans",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int maxPathSum(TreeNode root) {\n    maxPathSumDownFrom(root);\n    return ans;\n  }\n\n  private int ans = Integer.MIN_VALUE;\n\n  // root->val + 0/1 of its subtrees\n  private int maxPathSumDownFrom(TreeNode root) {\n    if (root == null)\n      return 0;\n\n    final int l = Math.max(maxPathSumDownFrom(root.left), 0);\n    final int r = Math.max(maxPathSumDownFrom(root.right), 0);\n    ans = Math.max(ans, root.val + l + r);\n    return root.val + Math.max(l, r);\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int maxPathSum(TreeNode* root) {\n    int ans = INT_MIN;\n    maxPathSumDownFrom(root, ans);\n    return ans;\n  }\n\n private:\n  // root->val + 0/1 of its subtrees\n  int maxPathSumDownFrom(TreeNode* root, int& ans) {\n    if (root == nullptr)\n      return 0;\n\n    const int l = max(0, maxPathSumDownFrom(root->left, ans));\n    const int r = max(0, maxPathSumDownFrom(root->right, ans));\n    ans = max(ans, root->val + l + r);\n    return root->val + max(l, r);\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "path-sum",
+    "sum-root-to-leaf-numbers",
+    "path-sum-iv",
+    "longest-univalue-path",
+    "time-needed-to-inform-all-employees",
+    "difference-between-maximum-and-minimum-price-sum"
+  ],
+  "hasPythonJudge": false
+}

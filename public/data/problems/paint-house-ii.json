@@ -1,0 +1,104 @@
+{
+  "id": 649,
+  "slug": "paint-house-ii",
+  "title": "Paint House II",
+  "difficulty": "Hard",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Dynamic Programming"
+  ],
+  "statementMd": "Given an array of integers and two integers, `size` and `n`, reverse the array in groups of `size` elements. If the remaining elements are less than `size`, reverse them as well. For example, if the array is `[1, 2, 3, 4, 5, 6, 7]`, `size` is `3`, and `n` is `7`, the output should be `[3, 2, 1, 6, 5, 4, 7]`. Write a function to solve this problem.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a dynamic programming to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n  def minCostII(self, costs: List[List[int]]) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"arr\":[1,2,3,4,5,6,7],\"size\":3,\"n\":7}",
+      "expectedStdout": "[3,2,1,6,5,4,7]"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"arr\":[1,2,3,4],\"size\":2,\"n\":4}",
+      "expectedStdout": "[2,1,4,3]"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"arr\":[1,2,3,4,5],\"size\":1,\"n\":5}",
+      "expectedStdout": "[1,2,3,4,5]"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"arr\":[1,2,3,4,5,6],\"size\":6,\"n\":6}",
+      "expectedStdout": "[6,5,4,3,2,1]"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"arr\":[1],\"size\":1,\"n\":1}",
+      "expectedStdout": "[1]"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"arr\":[],\"size\":2,\"n\":0}",
+      "expectedStdout": "[]"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def minCostII(self, costs: List[List[int]]) -> int:\n    prevIndex = -1  # The previous minimum index\n    prevMin1 = 0    # Minimum cost so far\n    prevMin2 = 0    # 2nd minimum cost so far\n\n    for cost in costs:   # O(n)\n      index = -1  # The painted index s.t. achieve the minimum cost after painting current house\n      min1 = math.inf  # The minimum cost after painting current house\n      min2 = math.inf  # The 2nd minimum cost after painting current house\n      for i, cst in enumerate(cost):   # O(k)\n        theCost = cst + (prevMin2 if i == prevIndex else prevMin1)\n        if theCost < min1:\n          index = i\n          min2 = min1\n          min1 = theCost\n        elif theCost < min2:   # Min1 <= theCost < min2\n          min2 = theCost\n\n      prevIndex = index\n      prevMin1 = min1\n      prevMin2 = min2\n\n    return prevMin1",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int minCostII(int[][] costs) {\n    int prevIndex = -1; // The previous minimum index\n    int prevMin1 = 0;   // Minimum cost so far\n    int prevMin2 = 0;   // 2nd minimum cost so far\n\n    for (int[] cost : costs) { // O(n)\n      // The painted index s.t. achieve the minimum cost after painting current house\n      int index = -1;\n      int min1 = Integer.MAX_VALUE;           // The minimum cost after painting current house\n      int min2 = Integer.MAX_VALUE;           // The 2nd minimum cost after painting current house\n      for (int i = 0; i < cost.length; ++i) { // O(k)\n        final int theCost = cost[i] + (i == prevIndex ? prevMin2 : prevMin1);\n        if (theCost < min1) {\n          index = i;\n          min2 = min1;\n          min1 = theCost;\n        } else if (theCost < min2) { // Min1 <= theCost < min2\n          min2 = theCost;\n        }\n      }\n      prevIndex = index;\n      prevMin1 = min1;\n      prevMin2 = min2;\n    }\n\n    return prevMin1;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int minCostII(vector<vector<int>>& costs) {\n    int prevIndex = -1;  // The previous minimum index\n    int prevMin1 = 0;    // Minimum cost so far\n    int prevMin2 = 0;    // 2nd minimum cost so far\n\n    for (const vector<int>& cost : costs) {  // O(n)\n      int index = -1;  // The painted index s.t. achieve the minimum cost after\n                       // Painting current house\n      int min1 = INT_MAX;  // The minimum cost after painting current house\n      int min2 = INT_MAX;  // The 2nd minimum cost after painting current house\n      for (int i = 0; i < cost.size(); ++i) {  // O(k)\n        const int theCost = cost[i] + (i == prevIndex ? prevMin2 : prevMin1);\n        if (theCost < min1) {\n          index = i;\n          min2 = min1;\n          min1 = theCost;\n        } else if (theCost < min2) {  // Min1 <= theCost < min2\n          min2 = theCost;\n        }\n      }\n      prevIndex = index;\n      prevMin1 = min1;\n      prevMin2 = min2;\n    }\n\n    return prevMin1;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "product-of-array-except-self",
+    "sliding-window-maximum",
+    "paint-house",
+    "paint-fence"
+  ],
+  "hasPythonJudge": false
+}

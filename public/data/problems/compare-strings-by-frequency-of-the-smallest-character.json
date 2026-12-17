@@ -1,0 +1,45 @@
+{
+  "id": 0,
+  "slug": "compare-strings-by-frequency-of-the-smallest-character",
+  "title": "Compare Strings by Frequency of the Smallest Character",
+  "difficulty": "Medium",
+  "pattern": "binary-search",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "String",
+    "Binary Search",
+    "Sorting"
+  ],
+  "statementMd": "Let the function `f(s)` be the **frequency of the lexicographically smallest character** in a non-empty string `s`. For example, if `s = \"dcce\"` then `f(s) = 2` because the lexicographically smallest character is `'c'`, which has a frequency of 2.\n\nYou are given an array of strings `words` and another array of query strings `queries`. For each query `queries[i]`, count the **number of words** in `words` such that `f(queries[i])` < `f(W)` for each `W` in `words`.\n\nReturn *an integer array *`answer`*, where each *`answer[i]`* is the answer to the *`ith`* query*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** queries = [\"cbd\"], words = [\"zaaaz\"]\n**Output:** [1]\n**Explanation:** On the first query we have f(\"cbd\") = 1, f(\"zaaaz\") = 3 so f(\"cbd\") < f(\"zaaaz\").\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** queries = [\"bbb\",\"cc\"], words = [\"a\",\"aa\",\"aaa\",\"aaaa\"]\n**Output:** [1,2]\n**Explanation:** On the first query only f(\"bbb\") < f(\"aaaa\"). On the second query both f(\"aaa\") and f(\"aaaa\") are both > f(\"cc\").\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= queries.length <= 2000`\n\n- `1 <= words.length <= 2000`\n\n- `1 <= queries[i].length, words[i].length <= 10`\n\n- `queries[i][j]`, `words[i][j]` consist of lowercase English letters.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "For each string from words calculate the leading count and store it in an array, then sort the integer array."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "For each string from queries calculate the leading count \"p\" and in base of the sorted array calculated on the step 1 do a binary search to count the number of items greater than \"p\"."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

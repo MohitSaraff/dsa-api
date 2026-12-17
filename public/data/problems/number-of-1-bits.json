@@ -1,0 +1,76 @@
+{
+  "id": 0,
+  "slug": "number-of-1-bits",
+  "title": "Number of 1 Bits",
+  "difficulty": "Easy",
+  "pattern": "bit-manipulation",
+  "topics": [
+    "Divide and Conquer",
+    "Bit Manipulation"
+  ],
+  "statementMd": "Given a positive integer `n`, write a function that returns the number of set bits in its binary representation (also known as the Hamming weight).\n\n \n\n**Example 1:**\n\n**Input:** n = 11\n\n**Output:** 3\n\n**Explanation:**\n\nThe input binary string **1011** has a total of three set bits.\n\n**Example 2:**\n\n**Input:** n = 128\n\n**Output:** 1\n\n**Explanation:**\n\nThe input binary string **10000000** has a total of one set bit.\n\n**Example 3:**\n\n**Input:** n = 2147483645\n\n**Output:** 30\n\n**Explanation:**\n\nThe input binary string **1111111111111111111111111111101** has a total of thirty set bits.\n\n \n\n**Constraints:**\n\n- `1 <= n <= 231 - 1`\n\n \n\n**Follow up:** If this function is called many times, how would you optimize it?",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a bit manipulation to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def hammingWeight(self, n: int) -> int:\n    ans = 0\n\n    for i in range(32):\n      if (n >> i) & 1:\n        ans += 1\n\n    return ans",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "public class Solution {\n  // You need to treat n as an unsigned value\n  public int hammingWeight(int n) {\n    int ans = 0;\n\n    for (int i = 0; i < 32; ++i)\n      if (((n >> i) & 1) == 1)\n        ++ans;\n\n    return ans;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int hammingWeight(uint32_t n) {\n    int ans = 0;\n\n    for (int i = 0; i < 32; ++i)\n      if ((n >> i) & 1)\n        ++ans;\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "reverse-bits",
+    "power-of-two",
+    "counting-bits",
+    "binary-watch",
+    "hamming-distance",
+    "binary-number-with-alternating-bits",
+    "prime-number-of-set-bits-in-binary-representation",
+    "convert-date-to-binary"
+  ],
+  "hasPythonJudge": false
+}

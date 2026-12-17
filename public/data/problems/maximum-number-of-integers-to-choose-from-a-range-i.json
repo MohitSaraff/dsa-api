@@ -1,0 +1,51 @@
+{
+  "id": 0,
+  "slug": "maximum-number-of-integers-to-choose-from-a-range-i",
+  "title": "Maximum Number of Integers to Choose From a Range I",
+  "difficulty": "Medium",
+  "pattern": "binary-search",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "Binary Search",
+    "Greedy",
+    "Sorting"
+  ],
+  "statementMd": "You are given an integer array `banned` and two integers `n` and `maxSum`. You are choosing some number of integers following the below rules:\n\n- The chosen integers have to be in the range `[1, n]`.\n\n- Each integer can be chosen **at most once**.\n\n- The chosen integers should not be in the array `banned`.\n\n- The sum of the chosen integers should not exceed `maxSum`.\n\nReturn *the **maximum** number of integers you can choose following the mentioned rules*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** banned = [1,6,5], n = 5, maxSum = 6\n**Output:** 2\n**Explanation:** You can choose the integers 2 and 4.\n2 and 4 are from the range [1, 5], both did not appear in banned, and their sum is 6, which did not exceed maxSum.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** banned = [1,2,3,4,5,6,7], n = 8, maxSum = 1\n**Output:** 0\n**Explanation:** You cannot choose any integer while following the mentioned conditions.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** banned = [11], n = 7, maxSum = 50\n**Output:** 7\n**Explanation:** You can choose the integers 1, 2, 3, 4, 5, 6, and 7.\nThey are from the range [1, 7], all did not appear in banned, and their sum is 28, which did not exceed maxSum.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= banned.length <= 104`\n\n- `1 <= banned[i], n <= 104`\n\n- `1 <= maxSum <= 109`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Keep the banned numbers that are less than or equal to n in a set."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Loop over the numbers from 1 to n and if the number is not banned, use it."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Keep adding numbers while they are not banned, and their sum is less than or equal to k."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "first-missing-positive",
+    "find-all-numbers-disappeared-in-an-array",
+    "append-k-integers-with-minimal-sum",
+    "replace-elements-in-an-array",
+    "maximum-number-of-integers-to-choose-from-a-range-ii"
+  ],
+  "hasPythonJudge": false
+}

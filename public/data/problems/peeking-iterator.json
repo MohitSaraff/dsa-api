@@ -1,0 +1,72 @@
+{
+  "id": 0,
+  "slug": "peeking-iterator",
+  "title": "Peeking Iterator",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Design",
+    "Iterator"
+  ],
+  "statementMd": "Design an iterator that supports the `peek` operation on an existing iterator in addition to the `hasNext` and the `next` operations.\n\nImplement the `PeekingIterator` class:\n\n- `PeekingIterator(Iterator<int> nums)` Initializes the object with the given integer iterator `iterator`.\n\n- `int next()` Returns the next element in the array and moves the pointer to the next element.\n\n- `boolean hasNext()` Returns `true` if there are still elements in the array.\n\n- `int peek()` Returns the next element in the array **without** moving the pointer.\n\n**Note:** Each language may have a different implementation of the constructor and `Iterator`, but they all support the `int next()` and `boolean hasNext()` functions.\n\n \n\n**Example 1:**\n\n```\n\n**Input**\n[\"PeekingIterator\", \"next\", \"peek\", \"next\", \"next\", \"hasNext\"]\n[[[1, 2, 3]], [], [], [], [], []]\n**Output**\n[null, 1, 2, 2, 3, false]\n\n**Explanation**\nPeekingIterator peekingIterator = new PeekingIterator([1, 2, 3]); // [**1**,2,3]\npeekingIterator.next();    // return 1, the pointer moves to the next element [1,**2**,3].\npeekingIterator.peek();    // return 2, the pointer does not move [1,**2**,3].\npeekingIterator.next();    // return 2, the pointer moves to the next element [1,2,**3**]\npeekingIterator.next();    // return 3, the pointer moves to the next element [1,2,3]\npeekingIterator.hasNext(); // return False\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= nums.length <= 1000`\n\n- `1 <= nums[i] <= 1000`\n\n- All the calls to `next` and `peek` are valid.\n\n- At most `1000` calls will be made to `next`, `hasNext`, and `peek`.\n\n \n\n**Follow up:** How would you extend your design to be generic and work with all types, not just integer?",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Think of \"looking ahead\". You want to cache the next element."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Is one variable sufficient? Why or why not?"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Test your design with call order of `peek()` before `next()` vs `next()` before `peek()`."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass PeekingIterator:\n  def __init__(self, iterator: Iterator):\n    self.iterator = iterator\n    self.buffer = self.iterator.next() if self.iterator.hasNext() else None\n\n  def peek(self) -> int:\n    \"\"\"\n    Returns the next element in the iteration without advancing the iterator.\n    \"\"\"\n    return self.buffer\n\n  def next(self) -> int:\n    next = self.buffer\n    self.buffer = self.iterator.next() if self.iterator.hasNext() else None\n    return next\n\n  def hasNext(self) -> bool:\n    return self.buffer is not None",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "// Java Iterator interface reference:\n// Https://docs.oracle.com/javase/8/docs/api/java/util/Iterator.html\n\nclass PeekingIterator implements Iterator<Integer> {\n  public PeekingIterator(Iterator<Integer> iterator) {\n    this.iterator = iterator;\n    buffer = iterator.hasNext() ? iterator.next() : null;\n  }\n\n  // Returns the next element in the iteration without advancing the iterator.\n  public Integer peek() {\n    return buffer;\n  }\n\n  // hasNext() and next() should behave the same as in the Iterator interface.\n  // Override them if needed.\n  @Override\n  public Integer next() {\n    Integer next = buffer;\n    buffer = iterator.hasNext() ? iterator.next() : null;\n    return next;\n  }\n\n  @Override\n  public boolean hasNext() {\n    return buffer != null;\n  }\n\n  private Iterator<Integer> iterator;\n  private Integer buffer;\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class PeekingIterator : public Iterator {\n public:\n  PeekingIterator(const vector<int>& nums) : Iterator(nums) {}\n\n  // Returns the next element in the iteration without advancing the iterator.\n  int peek() {\n    // Iterator(*this) makes a copy of current iterator, then call next on the\n    // Copied iterator to get the next value without affecting current iterator\n    return Iterator(*this).next();\n  }\n\n  // hasNext() and next() should behave the same as in the Iterator interface.\n  // Override them if needed.\n  int next() {\n    return Iterator::next();\n  }\n\n  bool hasNext() const {\n    return Iterator::hasNext();\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "binary-search-tree-iterator",
+    "flatten-2d-vector",
+    "zigzag-iterator"
+  ],
+  "hasPythonJudge": false
+}

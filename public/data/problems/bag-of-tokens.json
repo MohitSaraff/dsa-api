@@ -1,0 +1,69 @@
+{
+  "id": 0,
+  "slug": "bag-of-tokens",
+  "title": "Bag of Tokens",
+  "difficulty": "Medium",
+  "pattern": "two-pointers",
+  "topics": [
+    "Array",
+    "Two Pointers",
+    "Greedy",
+    "Sorting"
+  ],
+  "statementMd": "You start with an initial **power** of `power`, an initial **score** of `0`, and a bag of tokens given as an integer array `tokens`, where each `tokens[i]` denotes the value of token*i*.\n\nYour goal is to **maximize** the total **score** by strategically playing these tokens. In one move, you can play an **unplayed** token in one of the two ways (but not both for the same token):\n\n- **Face-up**: If your current power is **at least** `tokens[i]`, you may play token*i*, losing `tokens[i]` power and gaining `1` score.\n\n- **Face-down**: If your current score is **at least** `1`, you may play token*i*, gaining `tokens[i]` power and losing `1` score.\n\nReturn *the **maximum** possible score you can achieve after playing **any** number of tokens*.\n\n \n\n**Example 1:**\n\n**Input:** tokens = [100], power = 50\n\n**Output:** 0\n\n**Explanation****:** Since your score is `0` initially, you cannot play the token face-down. You also cannot play it face-up since your power (`50`) is less than `tokens[0]` (`100`).\n\n**Example 2:**\n\n**Input:** tokens = [200,100], power = 150\n\n**Output:** 1\n\n**Explanation:** Play token*1* (`100`) face-up, reducing your power to `50` and increasing your score to `1`.\n\nThere is no need to play token*0*, since you cannot play it face-up to add to your score. The maximum score achievable is `1`.\n\n**Example 3:**\n\n**Input:** tokens = [100,200,300,400], power = 200\n\n**Output:** 2\n\n**Explanation:** Play the tokens in this order to get a score of `2`:\n\n- Play token*0* (`100`) face-up, reducing power to `100` and increasing score to `1`.\n\n- Play token*3* (`400`) face-down, increasing power to `500` and reducing score to `0`.\n\n- Play token*1* (`200`) face-up, reducing power to `300` and increasing score to `1`.\n\n- Play token*2* (`300`) face-up, reducing power to `0` and increasing score to `2`.\n\nThe maximum score achievable is `2`.\n\n \n\n**Constraints:**\n\n- `0 <= tokens.length <= 1000`\n\n- `0 <= tokens[i], power < 104`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a two pointers to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def bagOfTokensScore(self, tokens: List[int], power: int) -> int:\n    ans = 0\n    score = 0\n    q = deque(sorted(tokens))\n\n    while q and (power >= q[0] or score):\n      while q and power >= q[0]:\n        # Play the smallest face up\n        power -= q.popleft()\n        score += 1\n      ans = max(ans, score)\n      if q and score:\n        # Play the largest face down\n        power += q.pop()\n        score -= 1\n\n    return ans",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int bagOfTokensScore(int[] tokens, int power) {\n    int ans = 0;\n    int score = 0;\n    int i = 0;                 // Index of smallest token\n    int j = tokens.length - 1; // Index of largest token\n\n    Arrays.sort(tokens);\n\n    while (i <= j && (power >= tokens[i] || score > 0)) {\n      while (i <= j && power >= tokens[i]) {\n        // Play the smallest face up\n        power -= tokens[i++];\n        ++score;\n      }\n      ans = Math.max(ans, score);\n      if (i <= j && score > 0) {\n        // Play the largest face down\n        power += tokens[j--];\n        --score;\n      }\n    }\n\n    return ans;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int bagOfTokensScore(vector<int>& tokens, int power) {\n    int ans = 0;\n    int score = 0;\n    int i = 0;                  // Index of smallest token\n    int j = tokens.size() - 1;  // Index of largest token\n\n    sort(begin(tokens), end(tokens));\n\n    while (i <= j && (power >= tokens[i] || score)) {\n      while (i <= j && power >= tokens[i]) {\n        // Play the smallest face up\n        power -= tokens[i++];\n        ++score;\n      }\n      ans = max(ans, score);\n      if (i <= j && score) {\n        // Play the largest face down\n        power += tokens[j--];\n        --score;\n      }\n    }\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

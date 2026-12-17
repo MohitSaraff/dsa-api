@@ -1,0 +1,75 @@
+{
+  "id": 0,
+  "slug": "shifting-letters",
+  "title": "Shifting Letters",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "String",
+    "Prefix Sum"
+  ],
+  "statementMd": "You are given a string `s` of lowercase English letters and an integer array `shifts` of the same length.\n\nCall the `shift()` of a letter, the next letter in the alphabet, (wrapping around so that `'z'` becomes `'a'`).\n\n- For example, `shift('a') = 'b'`, `shift('t') = 'u'`, and `shift('z') = 'a'`.\n\nNow for each `shifts[i] = x`, we want to shift the first `i + 1` letters of `s`, `x` times.\n\nReturn *the final string after all such shifts to s are applied*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** s = \"abc\", shifts = [3,5,9]\n**Output:** \"rpl\"\n**Explanation:** We start with \"abc\".\nAfter shifting the first 1 letters of s by 3, we have \"dbc\".\nAfter shifting the first 2 letters of s by 5, we have \"igc\".\nAfter shifting the first 3 letters of s by 9, we have \"rpl\", the answer.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** s = \"aaa\", shifts = [1,2,3]\n**Output:** \"gfd\"\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= s.length <= 105`\n\n- `s` consists of lowercase English letters.\n\n- `shifts.length == s.length`\n\n- `0 <= shifts[i] <= 109`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def shiftingLetters(self, s: str, shifts: List[int]) -> str:\n    ans = []\n\n    for i in reversed(range(len(shifts) - 1)):\n      shifts[i] += shifts[i + 1]\n\n    for c, shift in zip(s, shifts):\n      ans.append(chr((ord(c) - ord('a') + shift) % 26 + ord('a')))\n\n    return ''.join(ans)",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public String shiftingLetters(String s, int[] shifts) {\n    StringBuilder sb = new StringBuilder();\n\n    for (int i = shifts.length - 2; i >= 0; --i)\n      shifts[i] = (shifts[i] + shifts[i + 1]) % 26;\n\n    for (int i = 0; i < s.length(); ++i)\n      sb.append((char) ((s.charAt(i) - 'a' + shifts[i]) % 26 + 'a'));\n\n    return sb.toString();\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  string shiftingLetters(string s, vector<int>& shifts) {\n    string ans;\n\n    for (int i = shifts.size() - 2; i >= 0; --i)\n      shifts[i] = (shifts[i] + shifts[i + 1]) % 26;\n\n    for (int i = 0; i < s.length(); ++i)\n      ans += (s[i] - 'a' + shifts[i]) % 26 + 'a';\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "replace-all-digits-with-characters",
+    "shifting-letters-ii",
+    "lexicographically-smallest-string-after-substring-operation",
+    "shift-distance-between-two-strings",
+    "find-the-k-th-character-in-string-game-i",
+    "find-the-k-th-character-in-string-game-ii"
+  ],
+  "hasPythonJudge": false
+}

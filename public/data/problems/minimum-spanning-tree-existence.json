@@ -1,0 +1,164 @@
+{
+  "id": 452,
+  "slug": "minimum-spanning-tree-existence",
+  "title": "Minimum Spanning Tree Existence",
+  "difficulty": "Medium",
+  "pattern": "trees",
+  "topics": [
+    "dataset",
+    "trees"
+  ],
+  "statementMd": "Given a graph represented as a list of edges (u, v, weight) and a target weight, determine if a Minimum Spanning Tree (MST) with the specified target weight exists for the given graph. Return 1 if such an MST exists, and 0 otherwise. Assume the graph is connected. You can use Kruskal's algorithm to find the MST.",
+  "constraintsMd": "- The graph is connected.\n- 1 <= weight <= 100\n- 0 <= u, v < num_nodes\n- 1 <= num_nodes <= 100",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a trees to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, edges: list, num_nodes: int, target_weight: int) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"edges\":[{\"u\":0,\"v\":1,\"weight\":1},{\"u\":1,\"v\":2,\"weight\":1},{\"u\":2,\"v\":3,\"weight\":1},{\"u\":3,\"v\":4,\"weight\":1}],\"num_nodes\":5,\"target_weight\":4}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"edges\":[{\"u\":0,\"v\":1,\"weight\":10},{\"u\":0,\"v\":2,\"weight\":10},{\"u\":1,\"v\":2,\"weight\":10},{\"u\":1,\"v\":3,\"weight\":10},{\"u\":2,\"v\":3,\"weight\":10}],\"num_nodes\":4,\"target_weight\":30}",
+      "expectedStdout": "1"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"edges\":[{\"u\":0,\"v\":1,\"weight\":1},{\"u\":0,\"v\":2,\"weight\":100},{\"u\":1,\"v\":2,\"weight\":1},{\"u\":1,\"v\":3,\"weight\":1},{\"u\":2,\"v\":3,\"weight\":100}],\"num_nodes\":4,\"target_weight\":3}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"edges\":[{\"u\":0,\"v\":1,\"weight\":5},{\"u\":1,\"v\":2,\"weight\":5},{\"u\":2,\"v\":3,\"weight\":5},{\"u\":3,\"v\":4,\"weight\":5}],\"num_nodes\":5,\"target_weight\":15}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"edges\":[{\"u\":0,\"v\":1,\"weight\":1},{\"u\":1,\"v\":2,\"weight\":1},{\"u\":2,\"v\":3,\"weight\":1}],\"num_nodes\":4,\"target_weight\":3}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"edges\":[{\"u\":0,\"v\":1,\"weight\":50},{\"u\":0,\"v\":2,\"weight\":50},{\"u\":1,\"v\":2,\"weight\":50},{\"u\":1,\"v\":3,\"weight\":50},{\"u\":2,\"v\":3,\"weight\":50}],\"num_nodes\":4,\"target_weight\":150}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"edges\":[{\"u\":0,\"v\":1,\"weight\":20},{\"u\":1,\"v\":2,\"weight\":30},{\"u\":2,\"v\":3,\"weight\":40}],\"num_nodes\":4,\"target_weight\":90}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"edges\":[{\"u\":0,\"v\":1,\"weight\":1},{\"u\":1,\"v\":2,\"weight\":1},{\"u\":2,\"v\":3,\"weight\":1},{\"u\":0,\"v\":3,\"weight\":1}],\"num_nodes\":4,\"target_weight\":3}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"edges\":[{\"u\":0,\"v\":1,\"weight\":5},{\"u\":1,\"v\":2,\"weight\":5},{\"u\":2,\"v\":3,\"weight\":5},{\"u\":3,\"v\":4,\"weight\":5},{\"u\":4,\"v\":5,\"weight\":5}],\"num_nodes\":6,\"target_weight\":25}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"edges\":[{\"u\":0,\"v\":1,\"weight\":10},{\"u\":1,\"v\":2,\"weight\":20},{\"u\":2,\"v\":3,\"weight\":30},{\"u\":3,\"v\":4,\"weight\":40},{\"u\":4,\"v\":5,\"weight\":50}],\"num_nodes\":6,\"target_weight\":100}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"edges\":[{\"u\":0,\"v\":1,\"weight\":1},{\"u\":1,\"v\":2,\"weight\":2},{\"u\":2,\"v\":3,\"weight\":3},{\"u\":3,\"v\":4,\"weight\":4},{\"u\":4,\"v\":5,\"weight\":5}],\"num_nodes\":6,\"target_weight\":15}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"edges\":[{\"u\":0,\"v\":1,\"weight\":50},{\"u\":1,\"v\":2,\"weight\":50},{\"u\":2,\"v\":3,\"weight\":50},{\"u\":0,\"v\":3,\"weight\":100}],\"num_nodes\":4,\"target_weight\":150}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"edges\":[{\"u\":0,\"v\":1,\"weight\":20},{\"u\":1,\"v\":2,\"weight\":30},{\"u\":2,\"v\":3,\"weight\":40},{\"u\":0,\"v\":3,\"weight\":10}],\"num_nodes\":4,\"target_weight\":60}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"edges\":[{\"u\":0,\"v\":1,\"weight\":1},{\"u\":1,\"v\":2,\"weight\":1},{\"u\":2,\"v\":3,\"weight\":1},{\"u\":3,\"v\":4,\"weight\":1},{\"u\":4,\"v\":5,\"weight\":1},{\"u\":5,\"v\":6,\"weight\":1}],\"num_nodes\":7,\"target_weight\":6}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"edges\":[{\"u\":0,\"v\":1,\"weight\":10},{\"u\":1,\"v\":2,\"weight\":20},{\"u\":2,\"v\":3,\"weight\":30},{\"u\":3,\"v\":4,\"weight\":40},{\"u\":0,\"v\":4,\"weight\":100}],\"num_nodes\":5,\"target_weight\":100}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"edges\":[{\"u\":0,\"v\":1,\"weight\":5},{\"u\":1,\"v\":2,\"weight\":5},{\"u\":2,\"v\":3,\"weight\":5},{\"u\":0,\"v\":3,\"weight\":15}],\"num_nodes\":4,\"target_weight\":15}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 16,
+      "stdin": "{\"edges\":[{\"u\":0,\"v\":1,\"weight\":1},{\"u\":1,\"v\":2,\"weight\":2},{\"u\":2,\"v\":3,\"weight\":3},{\"u\":0,\"v\":3,\"weight\":6}],\"num_nodes\":4,\"target_weight\":6}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"edges\":[{\"u\":0,\"v\":1,\"weight\":10},{\"u\":1,\"v\":2,\"weight\":20},{\"u\":2,\"v\":3,\"weight\":30},{\"u\":3,\"v\":4,\"weight\":40}],\"num_nodes\":5,\"target_weight\":100}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 18,
+      "stdin": "{\"edges\":[{\"u\":0,\"v\":1,\"weight\":5},{\"u\":1,\"v\":2,\"weight\":10},{\"u\":2,\"v\":3,\"weight\":15},{\"u\":3,\"v\":4,\"weight\":20}],\"num_nodes\":5,\"target_weight\":50}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 19,
+      "stdin": "{\"edges\":[{\"u\":0,\"v\":1,\"weight\":1},{\"u\":1,\"v\":2,\"weight\":1},{\"u\":2,\"v\":3,\"weight\":1},{\"u\":3,\"v\":4,\"weight\":1},{\"u\":4,\"v\":5,\"weight\":1}],\"num_nodes\":6,\"target_weight\":5}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 20,
+      "stdin": "{\"edges\":[{\"u\":0,\"v\":1,\"weight\":50},{\"u\":1,\"v\":2,\"weight\":50},{\"u\":2,\"v\":3,\"weight\":50}],\"num_nodes\":4,\"target_weight\":150}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"edges\":[{\"u\":0,\"v\":1,\"weight\":1},{\"u\":1,\"v\":2,\"weight\":2},{\"u\":2,\"v\":3,\"weight\":3},{\"u\":0,\"v\":3,\"weight\":4}],\"num_nodes\":4,\"target_weight\":6}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 22,
+      "stdin": "{\"edges\":[{\"u\":0,\"v\":1,\"weight\":10},{\"u\":1,\"v\":2,\"weight\":20},{\"u\":2,\"v\":3,\"weight\":30}],\"num_nodes\":4,\"target_weight\":60}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 23,
+      "stdin": "{\"edges\":[{\"u\":0,\"v\":1,\"weight\":5},{\"u\":1,\"v\":2,\"weight\":10},{\"u\":2,\"v\":3,\"weight\":15}],\"num_nodes\":4,\"target_weight\":30}",
+      "expectedStdout": "1"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

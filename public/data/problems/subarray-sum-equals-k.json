@@ -1,0 +1,77 @@
+{
+  "id": 0,
+  "slug": "subarray-sum-equals-k",
+  "title": "Subarray Sum Equals K",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "Prefix Sum"
+  ],
+  "statementMd": "Given an array of integers `nums` and an integer `k`, return *the total number of subarrays whose sum equals to* `k`.\n\nA subarray is a contiguous **non-empty** sequence of elements within an array.\n\n \n\n**Example 1:**\n\n```\n**Input:** nums = [1,1,1], k = 2\n**Output:** 2\n\n```\n**Example 2:**\n\n```\n**Input:** nums = [1,2,3], k = 3\n**Output:** 2\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= nums.length <= 2 * 104`\n\n- `-1000 <= nums[i] <= 1000`\n\n- `-107 <= k <= 107`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Will Brute force work here? Try to optimize it."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Can we optimize it by using some extra space?"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "What about storing sum frequencies in a hash table? Will it be useful?"
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def subarraySum(self, nums: List[int], k: int) -> int:\n    ans = 0\n    prefix = 0\n    count = Counter({0: 1})\n\n    for num in nums:\n      prefix += num\n      ans += count[prefix - k]\n      count[prefix] += 1\n\n    return ans",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int subarraySum(int[] nums, int k) {\n    int ans = 0;\n    int prefix = 0;\n    Map<Integer, Integer> count = new HashMap<>();\n    count.put(0, 1);\n\n    for (final int num : nums) {\n      prefix += num;\n      ans += count.getOrDefault(prefix - k, 0);\n      count.put(prefix, count.getOrDefault(prefix, 0) + 1);\n    }\n\n    return ans;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int subarraySum(vector<int>& nums, int k) {\n    int ans = 0;\n    int prefix = 0;\n    unordered_map<int, int> count{{0, 1}};  // {prefix sum: count}\n\n    for (const int num : nums) {\n      prefix += num;\n      const int target = prefix - k;\n      if (count.count(target))\n        ans += count[target];\n      ++count[prefix];\n    }\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "two-sum",
+    "continuous-subarray-sum",
+    "subarray-product-less-than-k",
+    "find-pivot-index",
+    "subarray-sums-divisible-by-k",
+    "minimum-operations-to-reduce-x-to-zero",
+    "k-radius-subarray-averages",
+    "maximum-sum-score-of-array"
+  ],
+  "hasPythonJudge": false
+}

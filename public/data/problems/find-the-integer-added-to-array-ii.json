@@ -1,0 +1,44 @@
+{
+  "id": 0,
+  "slug": "find-the-integer-added-to-array-ii",
+  "title": "Find the Integer Added to Array II",
+  "difficulty": "Medium",
+  "pattern": "two-pointers",
+  "topics": [
+    "Array",
+    "Two Pointers",
+    "Sorting",
+    "Enumeration"
+  ],
+  "statementMd": "You are given two integer arrays `nums1` and `nums2`.\n\nFrom `nums1` two elements have been removed, and all other elements have been increased (or decreased in the case of negative) by an integer, represented by the variable `x`.\n\nAs a result, `nums1` becomes **equal** to `nums2`. Two arrays are considered **equal** when they contain the same integers with the same frequencies.\n\nReturn the **minimum** possible integer* *`x`* *that achieves this equivalence.\n\n \n\n**Example 1:**\n\n**Input:** nums1 = [4,20,16,12,8], nums2 = [14,18,10]\n\n**Output:** -2\n\n**Explanation:**\n\nAfter removing elements at indices `[0,4]` and adding -2, `nums1` becomes `[18,14,10]`.\n\n**Example 2:**\n\n**Input:** nums1 = [3,5,5,3], nums2 = [7,7]\n\n**Output:** 2\n\n**Explanation:**\n\nAfter removing elements at indices `[0,3]` and adding 2, `nums1` becomes `[7,7]`.\n\n \n\n**Constraints:**\n\n- `3 <= nums1.length <= 200`\n\n- `nums2.length == nums1.length - 2`\n\n- `0 <= nums1[i], nums2[i] <= 1000`\n\n- The test cases are generated in a way that there is an integer `x` such that `nums1` can become equal to `nums2` by removing two elements and adding `x` to each element of `nums1`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Try all possibilities to remove 2 elements from `nums1`."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "`x` should be equal to `min(nums2) - min(nums1)`, check it naively."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

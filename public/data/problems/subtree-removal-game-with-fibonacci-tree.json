@@ -1,0 +1,47 @@
+{
+  "id": 952,
+  "slug": "subtree-removal-game-with-fibonacci-tree",
+  "title": "Subtree Removal Game with Fibonacci Tree",
+  "difficulty": "Hard",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Math",
+    "Dynamic Programming",
+    "Tree",
+    "Binary Tree",
+    "Game Theory"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "How can game theory help us solve this problem?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Think about the Sprague–Grundy theorem and the Colon Principle"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "The Grundy value of a node is the nim sum of the Grundy values of its children."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "game-of-nim"
+  ],
+  "hasPythonJudge": false
+}

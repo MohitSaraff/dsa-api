@@ -1,0 +1,44 @@
+{
+  "id": 958,
+  "slug": "minimum-cost-to-separate-sentence-into-rows",
+  "title": "Minimum Cost to Separate Sentence Into Rows",
+  "difficulty": "Medium",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Dynamic Programming"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Create an array storing all of the words in sentence separated."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Try dynamic programming."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Build a dp array where dp[i] represents the minimum total cost for the first i + 1 words."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "sentence-screen-fitting"
+  ],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,95 @@
+{
+  "id": 162,
+  "slug": "maximum-xor-of-two-numbers-in-an-array",
+  "title": "Maximum XOR of Two Numbers in an Array",
+  "difficulty": "Medium",
+  "pattern": "bit-manipulation",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "Bit Manipulation",
+    "Trie"
+  ],
+  "statementMd": "Given an integer array nums, return the maximum result of nums[i] XOR nums[j], where 0 ≤ i ≤ j < n.",
+  "constraintsMd": "- 0 <= nums[i] <= 2^31 - 1\n- 1 <= nums.length <= 2 * 10^5",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a bit manipulation to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, nums: list) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"nums\":[3,10,5,25,2,8]}",
+      "expectedStdout": "28"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"nums\":[14,70,53,83,49,91,36,80,92,51,66,70]}",
+      "expectedStdout": "127"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"nums\":[0]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"nums\":[2,4]}",
+      "expectedStdout": "6"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"nums\":[8,10,2]}",
+      "expectedStdout": "10"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int findMaximumXOR(int[] nums) {\n    int ans = 0;\n    int mask = 0;\n\n    for (int i = 31; i >= 0; --i) {\n      mask |= 1 << i;\n      Set<Integer> prefixes = new HashSet<>();\n      for (final int num : nums)\n        prefixes.add(num & mask);\n      final int candidate = ans | 1 << i;\n      for (final int prefix : prefixes)\n        if (prefixes.contains(prefix ^ candidate)) {\n          ans = candidate;\n          break;\n        }\n    }\n\n    return ans;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int findMaximumXOR(vector<int>& nums) {\n    int ans = 0;\n    int mask = 0;\n\n    // If ans is 11100 at i = 2, it means before we reach the last two bits,\n    // 11100 is the maximum XOR we have, and we're going to explore if we can\n    // Get another two '1's and put them into ans\n    for (int i = 31; i >= 0; --i) {\n      // Mask grows like: 100...000, 110...000, 111...000, ..., 111...111\n      mask |= 1 << i;\n      unordered_set<int> prefixes;\n      // We only care about the left parts,\n      // If i = 2, nums = {1110, 1011, 0111}\n      // -> prefixes = {1100, 1000, 0100}\n      for (const int num : nums)\n        prefixes.insert(num & mask);\n      // If i = 1 and before this iteration, the ans is 1100,\n      // We hope to grow ans to 1110, so find a candidate\n      // Which can give a greedy try\n      const int candidate = ans | 1 << i;\n      for (const int prefix : prefixes)\n        if (prefixes.count(prefix ^ candidate)) {\n          ans = candidate;\n          break;\n        }\n    }\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "maximum-xor-with-an-element-from-array",
+    "maximum-xor-after-operations",
+    "sum-of-prefix-scores-of-strings",
+    "minimize-xor",
+    "maximum-strong-pair-xor-i",
+    "maximum-strong-pair-xor-ii"
+  ],
+  "hasPythonJudge": false
+}

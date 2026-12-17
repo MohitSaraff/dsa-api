@@ -1,0 +1,45 @@
+{
+  "id": 0,
+  "slug": "alternating-digit-sum",
+  "title": "Alternating Digit Sum",
+  "difficulty": "Easy",
+  "pattern": "math-geometry",
+  "topics": [
+    "Math"
+  ],
+  "statementMd": "You are given a positive integer `n`. Each digit of `n` has a sign according to the following rules:\n\n- The **most significant digit** is assigned a **positive** sign.\n\n- Each other digit has an opposite sign to its adjacent digits.\n\nReturn *the sum of all digits with their corresponding sign*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** n = 521\n**Output:** 4\n**Explanation:** (+5) + (-2) + (+1) = 4.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** n = 111\n**Output:** 1\n**Explanation:** (+1) + (-1) + (+1) = 1.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** n = 886996\n**Output:** 0\n**Explanation:** (+8) + (-8) + (+6) + (-9) + (+9) + (-6) = 0.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= n <= 109`\n\n \n\n.spoilerbutton {display:block; border:dashed; padding: 0px 0px; margin:10px 0px; font-size:150%; font-weight: bold; color:#000000; background-color:cyan; outline:0;\n}\n.spoiler {overflow:hidden;}\n.spoiler > div {-webkit-transition: all 0s ease;-moz-transition: margin 0s ease;-o-transition: all 0s ease;transition: margin 0s ease;}\n.spoilerbutton[value=\"Show Message\"] + .spoiler > div {margin-top:-500%;}\n.spoilerbutton[value=\"Hide Message\"] + .spoiler {padding:5px;}",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "The first step is to loop over the digits. We can convert the integer into a string, an array of digits, or just loop over its digits."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Keep a variable sign that initially equals 1 and a variable answer that initially equals 0."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Each time you loop over a digit i, add sign * i to answer, then multiply sign by -1."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "add-digits",
+    "minimum-sum-of-four-digit-number-after-splitting-digits",
+    "separate-the-digits-in-an-array"
+  ],
+  "hasPythonJudge": false
+}

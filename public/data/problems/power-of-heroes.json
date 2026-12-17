@@ -1,0 +1,45 @@
+{
+  "id": 1046,
+  "slug": "power-of-heroes",
+  "title": "Power of Heroes",
+  "difficulty": "Hard",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Math",
+    "Dynamic Programming",
+    "Sorting",
+    "Prefix Sum"
+  ],
+  "statementMd": "You are given a **0-indexed** integer array `nums` representing the strength of some heroes. The** power** of a group of heroes is defined as follows:\n\n- Let `i0`, `i1`, ... ,`ik` be the indices of the heroes in a group. Then, the power of this group is `max(nums[i0], nums[i1], ... ,nums[ik])2 * min(nums[i0], nums[i1], ... ,nums[ik])`.\n\nReturn *the sum of the **power** of all **non-empty** groups of heroes possible.* Since the sum could be very large, return it **modulo** `109 + 7`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** nums = [2,1,4]\n**Output:** 141\n**Explanation:**\n1st group: [2] has power = 22 * 2 = 8.\n2nd group: [1] has power = 12 * 1 = 1.\n3rd group: [4] has power = 42 * 4 = 64.\n4th group: [2,1] has power = 22 * 1 = 4.\n5th group: [2,4] has power = 42 * 2 = 32.\n6th group: [1,4] has power = 42 * 1 = 16.\n​​​​​​​7th group: [2,1,4] has power = 42​​​​​​​ * 1 = 16.\nThe sum of powers of all groups is 8 + 1 + 64 + 4 + 32 + 16 + 16 = 141.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** nums = [1,1,1]\n**Output:** 7\n**Explanation:** A total of 7 groups are possible, and the power of each group will be 1. Therefore, the sum of the powers of all groups is 7.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= nums.length <= 105`\n\n- `1 <= nums[i] <= 109`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Try something with sorting the array."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "For a pair of array elements nums[i] and nums[j] (i < j), the power would be nums[i]*nums[j]^2 regardless of how many elements in between are included."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "The number of subsets with the above as power will correspond to 2^(j-i-1)."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

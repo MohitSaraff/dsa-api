@@ -1,0 +1,74 @@
+{
+  "id": 0,
+  "slug": "flatten-2d-vector",
+  "title": "Flatten 2D Vector",
+  "difficulty": "Medium",
+  "pattern": "two-pointers",
+  "topics": [
+    "Array",
+    "Two Pointers",
+    "Design",
+    "Iterator"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "How many variables do you need to keep track?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Two variables is all you need. Try with `x` and `y`."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Beware of empty rows. It could be the first few rows."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Vector2D:\n  def __init__(self, vec: List[List[int]]):\n    self.vec = []\n    self.i = 0\n\n    for A in vec:\n      self.vec += A\n\n  def next(self) -> int:\n    ans = self.vec[self.i]\n    self.i += 1\n    return ans\n\n  def hasNext(self) -> bool:\n    return self.i < len(self.vec)",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Vector2D {\n  public Vector2D(int[][] vec) {\n    for (int[] A : vec)\n      for (final int a : A)\n        this.vec.add(a);\n  }\n\n  public int next() {\n    return vec.get(i++);\n  }\n\n  public boolean hasNext() {\n    return i < vec.size();\n  }\n\n  private List<Integer> vec = new ArrayList<>();\n  private int i = 0;\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Vector2D {\n public:\n  Vector2D(vector<vector<int>>& vec) {\n    for (const vector<int>& A : vec)\n      for (const int a : A)\n        this->vec.push_back(a);\n  }\n\n  int next() {\n    return vec[i++];\n  }\n\n  bool hasNext() {\n    return i < vec.size();\n  }\n\n private:\n  vector<int> vec;\n  int i = 0;\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "binary-search-tree-iterator",
+    "zigzag-iterator",
+    "peeking-iterator",
+    "flatten-nested-list-iterator"
+  ],
+  "hasPythonJudge": false
+}

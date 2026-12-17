@@ -1,0 +1,69 @@
+{
+  "id": 0,
+  "slug": "patching-array",
+  "title": "Patching Array",
+  "difficulty": "Hard",
+  "pattern": "greedy",
+  "topics": [
+    "Array",
+    "Greedy"
+  ],
+  "statementMd": "Given a sorted integer array `nums` and an integer `n`, add/patch elements to the array such that any number in the range `[1, n]` inclusive can be formed by the sum of some elements in the array.\n\nReturn *the minimum number of patches required*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** nums = [1,3], n = 6\n**Output:** 1\nExplanation:\nCombinations of nums are [1], [3], [1,3], which form possible sums of: 1, 3, 4.\nNow if we add/patch 2 to nums, the combinations are: [1], [2], [3], [1,3], [2,3], [1,2,3].\nPossible sums are 1, 2, 3, 4, 5, 6, which now covers the range [1, 6].\nSo we only need 1 patch.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** nums = [1,5,10], n = 20\n**Output:** 2\nExplanation: The two patches can be [2, 4].\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** nums = [1,2,2], n = 5\n**Output:** 0\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= nums.length <= 1000`\n\n- `1 <= nums[i] <= 104`\n\n- `nums` is sorted in **ascending order**.\n\n- `1 <= n <= 231 - 1`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a greedy to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def minPatches(self, nums: List[int], n: int) -> int:\n    ans = 0\n    i = 0     # Point to nums\n    miss = 1  # Min sum in [1, n] we might miss\n\n    while miss <= n:\n      if i < len(nums) and nums[i] <= miss:\n        miss += nums[i]\n        i += 1\n      else:\n        # Greedily add miss itself to increase the range\n        # From [1, miss) to [1, 2 * miss)\n        miss += miss\n        ans += 1\n\n    return ans",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int minPatches(int[] nums, int n) {\n    int ans = 0;\n    int i = 0;     // Point to nums\n    long miss = 1; // Min sum in [1, n] we might miss\n\n    while (miss <= n)\n      if (i < nums.length && nums[i] <= miss) {\n        miss += nums[i++];\n      } else {\n        // Greedily add miss itself to increase the range\n        // From [1, miss) to [1, 2 * miss)\n        miss += miss;\n        ++ans;\n      }\n\n    return ans;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int minPatches(vector<int>& nums, int n) {\n    int ans = 0;\n    int i = 0;      // Point to nums\n    long miss = 1;  // Min sum in [1, n] we might miss\n\n    while (miss <= n)\n      if (i < nums.size() && nums[i] <= miss) {\n        miss += nums[i++];\n      } else {\n        // Greedily add miss itself to increase the range\n        // From [1, miss) to [1, 2 * miss)\n        miss += miss;\n        ++ans;\n      }\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "maximum-number-of-consecutive-values-you-can-make"
+  ],
+  "hasPythonJudge": false
+}

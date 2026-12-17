@@ -1,0 +1,67 @@
+{
+  "id": 0,
+  "slug": "squirrel-simulation",
+  "title": "Squirrel Simulation",
+  "difficulty": "Medium",
+  "pattern": "math-geometry",
+  "topics": [
+    "Array",
+    "Math"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Will Brute force solution works here? What will be its complexity?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Brute force definitely won't work here. Think of some simple solution. Take some example and make some observations."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Will order of nuts traversed by squirrel is important or only first nut traversed by squirrel is important?"
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def minDistance(self, height: int, width: int, tree: List[int], squirrel: List[int], nuts: List[List[int]]) -> int:\n    def dist(a: List[int], b: List[int]) -> int:\n      return abs(a[0] - b[0]) + abs(a[1] - b[1])\n\n    totDist = sum(dist(nut, tree) for nut in nuts) * 2\n    maxSave = max(dist(nut, tree) - dist(nut, squirrel) for nut in nuts)\n    return totDist - maxSave",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int minDistance(int height, int width, int[] tree, int[] squirrel, int[][] nuts) {\n    int totDist = 0;\n    int maxSave = Integer.MIN_VALUE;\n\n    for (int[] nut : nuts) {\n      totDist += dist(nut, tree) * 2;\n      maxSave = Math.max(maxSave, dist(nut, tree) - dist(nut, squirrel));\n    }\n\n    return totDist - maxSave;\n  }\n\n  private int dist(int[] a, int[] b) {\n    return Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]);\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int minDistance(int height, int width, vector<int>& tree,\n                  vector<int>& squirrel, vector<vector<int>>& nuts) {\n    int totDist = 0;\n    int maxSave = INT_MIN;\n\n    for (const vector<int>& nut : nuts) {\n      totDist += dist(nut, tree) * 2;\n      maxSave = max(maxSave, dist(nut, tree) - dist(nut, squirrel));\n    }\n\n    return totDist - maxSave;\n  }\n\n private:\n  int dist(const vector<int>& a, const vector<int>& b) {\n    return abs(a[0] - b[0]) + abs(a[1] - b[1]);\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

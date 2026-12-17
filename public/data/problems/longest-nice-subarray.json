@@ -1,0 +1,54 @@
+{
+  "id": 0,
+  "slug": "longest-nice-subarray",
+  "title": "Longest Nice Subarray",
+  "difficulty": "Medium",
+  "pattern": "sliding-window",
+  "topics": [
+    "Array",
+    "Bit Manipulation",
+    "Sliding Window"
+  ],
+  "statementMd": "You are given an array `nums` consisting of **positive** integers.\n\nWe call a subarray of `nums` **nice** if the bitwise **AND** of every pair of elements that are in **different** positions in the subarray is equal to `0`.\n\nReturn *the length of the **longest** nice subarray*.\n\nA **subarray** is a **contiguous** part of an array.\n\n**Note** that subarrays of length `1` are always considered nice.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** nums = [1,3,8,48,10]\n**Output:** 3\n**Explanation:** The longest nice subarray is [3,8,48]. This subarray satisfies the conditions:\n- 3 AND 8 = 0.\n- 3 AND 48 = 0.\n- 8 AND 48 = 0.\nIt can be proven that no longer nice subarray can be obtained, so we return 3.\n```\n\n**Example 2:**\n\n```\n\n**Input:** nums = [3,1,5,11,13]\n**Output:** 1\n**Explanation:** The length of the longest nice subarray is 1. Any subarray of length 1 can be chosen.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= nums.length <= 105`\n\n- `1 <= nums[i] <= 109`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "What is the maximum possible length of a nice subarray?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "If two numbers have bitwise AND equal to zero, they do not have any common set bit. A number `x 9` only has 30 bits, hence the length of the longest nice subarray cannot exceed 30."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "longest-substring-without-repeating-characters",
+    "bitwise-and-of-numbers-range",
+    "bitwise-ors-of-subarrays",
+    "fruit-into-baskets",
+    "max-consecutive-ones-iii",
+    "get-equal-substrings-within-budget",
+    "frequency-of-the-most-frequent-element",
+    "longest-substring-of-all-vowels-in-order",
+    "maximize-the-confusion-of-an-exam",
+    "maximum-sum-of-distinct-subarrays-with-length-k"
+  ],
+  "hasPythonJudge": false
+}

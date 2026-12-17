@@ -1,0 +1,61 @@
+{
+  "id": 0,
+  "slug": "candy-crush",
+  "title": "Candy Crush",
+  "difficulty": "Medium",
+  "pattern": "two-pointers",
+  "topics": [
+    "Array",
+    "Two Pointers",
+    "Matrix",
+    "Simulation"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Carefully perform the \"crush\" and \"gravity\" steps.  In the crush step, flag each candy that should be removed, then go through and crush each flagged candy.  In the gravity step, collect the candy in each column and then rewrite the column appropriately.  Do these steps repeatedly until there's no work left to do."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a two pointers to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int[][] candyCrush(int[][] board) {\n    final int m = board.length;\n    final int n = board[0].length;\n    boolean haveCrushes = true;\n\n    while (haveCrushes) {\n      haveCrushes = false;\n\n      for (int i = 0; i < m; ++i)\n        for (int j = 0; j < n; ++j) {\n          final int val = Math.abs(board[i][j]);\n          if (val == 0)\n            continue;\n          // Crush vertical candies\n          if (j + 2 < n && Math.abs(board[i][j + 1]) == val && Math.abs(board[i][j + 2]) == val) {\n            haveCrushes = true;\n            for (int k = j; k < j + 3; ++k)\n              board[i][k] = -val;\n          }\n          // Crush horizontal candies\n          if (i + 2 < m && Math.abs(board[i + 1][j]) == val && Math.abs(board[i + 2][j]) == val) {\n            haveCrushes = true;\n            for (int k = i; k < i + 3; ++k)\n              board[k][j] = -val;\n          }\n        }\n\n      if (haveCrushes) {\n        // For each column, drop candies\n        for (int j = 0; j < n; ++j) {\n          int nextIndex = m - 1;\n          for (int i = m - 1; i >= 0; --i)\n            if (board[i][j] > 0)\n              board[nextIndex--][j] = board[i][j];\n          // Set board[0..nextIndex][j] to 0s\n          for (int i = nextIndex; i >= 0; --i)\n            board[i][j] = 0;\n        }\n      }\n    }\n\n    return board;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  vector<vector<int>> candyCrush(vector<vector<int>>& board) {\n    const int m = board.size();\n    const int n = board[0].size();\n    bool haveCrushes = true;\n\n    while (haveCrushes) {\n      haveCrushes = false;\n\n      for (int i = 0; i < m; ++i)\n        for (int j = 0; j < n; ++j) {\n          const int val = abs(board[i][j]);\n          if (val == 0)\n            continue;\n          // Crush vertical candies\n          if (j + 2 < n && abs(board[i][j + 1]) == val &&\n              abs(board[i][j + 2]) == val) {\n            haveCrushes = true;\n            for (int k = j; k < j + 3; ++k)\n              board[i][k] = -val;\n          }\n          // Crush horizontal candies\n          if (i + 2 < m && abs(board[i + 1][j]) == val &&\n              abs(board[i + 2][j]) == val) {\n            haveCrushes = true;\n            for (int k = i; k < i + 3; ++k)\n              board[k][j] = -val;\n          }\n        }\n\n      if (haveCrushes) {\n        // For each column, drop candies\n        for (int j = 0; j < n; ++j) {\n          int nextIndex = m - 1;\n          for (int i = m - 1; i >= 0; --i)\n            if (board[i][j] > 0)\n              board[nextIndex--][j] = board[i][j];\n          // Set board[0..nextIndex][j] to 0s\n          for (int i = nextIndex; i >= 0; --i)\n            board[i][j] = 0;\n        }\n      }\n    }\n\n    return board;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

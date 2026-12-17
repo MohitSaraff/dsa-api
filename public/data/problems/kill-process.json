@@ -1,0 +1,70 @@
+{
+  "id": 0,
+  "slug": "kill-process",
+  "title": "Kill Process",
+  "difficulty": "Medium",
+  "pattern": "trees",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "Tree",
+    "Depth-First Search",
+    "Breadth-First Search"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a trees to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def killProcess(self, pid: List[int], ppid: List[int], kill: int) -> List[int]:\n    ans = []\n    tree = defaultdict(list)\n\n    for v, u in zip(pid, ppid):\n      if u == 0:\n        continue\n      tree[u].append(v)\n\n    def dfs(u: int) -> None:\n      ans.append(u)\n      for v in tree.get(u, []):\n        dfs(v)\n\n    dfs(kill)\n    return ans",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public List<Integer> killProcess(List<Integer> pid, List<Integer> ppid, int kill) {\n    List<Integer> ans = new ArrayList<>();\n    Map<Integer, List<Integer>> tree = new HashMap<>();\n\n    for (int i = 0; i < pid.size(); ++i) {\n      if (ppid.get(i) == 0)\n        continue;\n      tree.putIfAbsent(ppid.get(i), new ArrayList<>());\n      tree.get(ppid.get(i)).add(pid.get(i));\n    }\n\n    dfs(tree, kill, ans);\n    return ans;\n  }\n\n  private void dfs(Map<Integer, List<Integer>> tree, int u, List<Integer> ans) {\n    ans.add(u);\n    for (final int v : tree.getOrDefault(u, new ArrayList<>()))\n      dfs(tree, v, ans);\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  vector<int> killProcess(vector<int>& pid, vector<int>& ppid, int kill) {\n    vector<int> ans;\n    unordered_map<int, vector<int>> tree;\n\n    for (int i = 0; i < pid.size(); ++i) {\n      if (ppid[i] == 0)\n        continue;\n      tree[ppid[i]].push_back(pid[i]);\n    }\n\n    dfs(tree, kill, ans);\n    return ans;\n  }\n\n private:\n  void dfs(const unordered_map<int, vector<int>>& tree, int u,\n           vector<int>& ans) {\n    ans.push_back(u);\n    if (!tree.count(u))\n      return;\n    for (const int v : tree.at(u))\n      dfs(tree, v, ans);\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

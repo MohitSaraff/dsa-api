@@ -1,0 +1,53 @@
+{
+  "id": 0,
+  "slug": "all-oone-data-structure",
+  "title": "All O`one Data Structure",
+  "difficulty": "Hard",
+  "pattern": "linked-list",
+  "topics": [
+    "Hash Table",
+    "Linked List",
+    "Design",
+    "Doubly-Linked List"
+  ],
+  "statementMd": "Design a data structure to store the strings' count with the ability to return the strings with minimum and maximum counts.\n\nImplement the `AllOne` class:\n\n- `AllOne()` Initializes the object of the data structure.\n\n- `inc(String key)` Increments the count of the string `key` by `1`. If `key` does not exist in the data structure, insert it with count `1`.\n\n- `dec(String key)` Decrements the count of the string `key` by `1`. If the count of `key` is `0` after the decrement, remove it from the data structure. It is guaranteed that `key` exists in the data structure before the decrement.\n\n- `getMaxKey()` Returns one of the keys with the maximal count. If no element exists, return an empty string `\"\"`.\n\n- `getMinKey()` Returns one of the keys with the minimum count. If no element exists, return an empty string `\"\"`.\n\n**Note** that each function must run in `O(1)` average time complexity.\n\n \n\n**Example 1:**\n\n```\n\n**Input**\n[\"AllOne\", \"inc\", \"inc\", \"getMaxKey\", \"getMinKey\", \"inc\", \"getMaxKey\", \"getMinKey\"]\n[[], [\"hello\"], [\"hello\"], [], [], [\"leet\"], [], []]\n**Output**\n[null, null, null, \"hello\", \"hello\", null, \"hello\", \"leet\"]\n\n**Explanation**\nAllOne allOne = new AllOne();\nallOne.inc(\"hello\");\nallOne.inc(\"hello\");\nallOne.getMaxKey(); // return \"hello\"\nallOne.getMinKey(); // return \"hello\"\nallOne.inc(\"leet\");\nallOne.getMaxKey(); // return \"hello\"\nallOne.getMinKey(); // return \"leet\"\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= key.length <= 10`\n\n- `key` consists of lowercase English letters.\n\n- It is guaranteed that for each call to `dec`, `key` is existing in the data structure.\n\n- At most `5 * 104` calls will be made to `inc`, `dec`, `getMaxKey`, and `getMinKey`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a linked list to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class AllOne {\n public:\n  void inc(string key) {\n    const auto it = keyToIterator.find(key);\n\n    // doesn't find the key\n    if (it == cend(keyToIterator)) {\n      if (l.empty() || l.front().value > 1)\n        l.push_front({1, {key}});\n      else\n        l.front().keys.insert(key);\n      keyToIterator[key] = begin(l);\n      return;\n    }\n\n    const auto lit = it->second;  // List iterator\n    auto nit = next(lit);         // Next iterator\n\n    if (nit == end(l) || nit->value > lit->value + 1)\n      nit = l.insert(nit, {lit->value + 1, {key}});\n    else  // Nit->value == lit->value + 1\n      nit->keys.insert(key);\n    keyToIterator[key] = nit;  // Reset the mapping\n\n    // Remove the key in keys set\n    lit->keys.erase(key);\n    if (lit->keys.empty())\n      l.erase(lit);\n  }\n\n  void dec(string key) {\n    const auto it = keyToIterator.find(key);\n\n    // doens't find the key\n    if (it == cend(keyToIterator))\n      return;\n\n    const auto lit = it->second;  // List iterator\n\n    if (lit->value == 1) {  // No need to find prev iterator in this case\n      keyToIterator.erase(key);\n    } else {\n      auto pit = prev(lit);  // Prev iterator\n\n      if (lit == begin(l) || pit->value < lit->value - 1)\n        pit = l.insert(lit, {lit->value - 1, {key}});\n      else  // Pit->value == lit-value - 1\n        pit->keys.insert(key);\n      keyToIterator[key] = pit;  // Reset the mapping\n    }\n\n    // Remove the key in keys set\n    lit->keys.erase(key);\n    if (lit->keys.empty())\n      l.erase(lit);\n  }\n\n  string getMaxKey() {\n    return l.empty() ? \"\" : *cbegin(l.back().keys);\n  }\n\n  string getMinKey() {\n    return l.empty() ? \"\" : *cbegin(l.front().keys);\n  }\n\n private:\n  struct Node {\n    int value;\n    unordered_set<string> keys;\n  };\n\n  list<Node> l;\n  unordered_map<string, list<Node>::iterator> keyToIterator;\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

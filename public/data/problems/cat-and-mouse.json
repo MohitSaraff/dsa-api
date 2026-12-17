@@ -1,0 +1,100 @@
+{
+  "id": 769,
+  "slug": "cat-and-mouse",
+  "title": "Cat and Mouse",
+  "difficulty": "Hard",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Math",
+    "Dynamic Programming",
+    "Graph",
+    "Topological Sort",
+    "Memoization",
+    "Game Theory"
+  ],
+  "statementMd": "A game on an **undirected** graph is played by two players, Mouse and Cat, who alternate turns.\n\nThe graph is given as follows: `graph[a]` is a list of all nodes `b` such that `ab` is an edge of the graph.\n\nThe mouse starts at node `1` and goes first, the cat starts at node `2` and goes second, and there is a hole at node `0`.\n\nDuring each player's turn, they **must** travel along one edge of the graph that meets where they are.  For example, if the Mouse is at node 1, it **must** travel to any node in `graph[1]`.\n\nAdditionally, it is not allowed for the Cat to travel to the Hole (node `0`).\n\nThen, the game can end in three ways:\n\n- If ever the Cat occupies the same node as the Mouse, the Cat wins.\n\n- If ever the Mouse reaches the Hole, the Mouse wins.\n\n- If ever a position is repeated (i.e., the players are in the same position as a previous turn, and it is the same player's turn to move), the game is a draw.\n\nGiven a `graph`, and assuming both players play optimally, return\n\n- `1` if the mouse wins the game,\n\n- `2` if the cat wins the game, or\n\n- `0` if the game is a draw.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** graph = [[2,5],[3],[0,4,5],[1,4,5],[2,3],[0,2,3]]\n**Output:** 0\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** graph = [[1,3],[0],[3],[0,2]]\n**Output:** 1\n\n```\n\n \n\n**Constraints:**\n\n- `3 <= graph.length <= 50`\n\n- `1 <= graph[i].length < graph.length`\n\n- `0 <= graph[i][j] < graph.length`\n\n- `graph[i][j] != i`\n\n- `graph[i]` is unique.\n\n- The mouse and the cat can always move.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a dynamic programming to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n  def catMouseGame(self, graph: List[List[int]]) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"nums1\":[1,2,3],\"nums2\":[2,4,5]}",
+      "expectedStdout": "[1,2,3,4,5]"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"nums1\":[1,1,2],\"nums2\":[1,2,3]}",
+      "expectedStdout": "[1,2,3]"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"nums1\":[],\"nums2\":[1,2,3]}",
+      "expectedStdout": "[1,2,3]"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"nums1\":[1,2,3],\"nums2\":[]}",
+      "expectedStdout": "[1,2,3]"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"nums1\":[-10,-5,0],\"nums2\":[0,5,10]}",
+      "expectedStdout": "[-10,-5,0,5,10]"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nfrom enum import IntEnum\n\n\nclass State(IntEnum):\n  kDraw = 0\n  kMouseWin = 1\n  kCatWin = 2\n\n\nclass Solution:\n  def catMouseGame(self, graph: List[List[int]]) -> int:\n    n = len(graph)\n    # Result of (cat, mouse, move)\n    # Move := 0 (mouse) // 1 (cat)\n    states = [[[0] * 2 for i in range(n)] for j in range(n)]\n    outDegree = [[[0] * 2 for i in range(n)] for j in range(n)]\n    q = deque()  # (cat, mouse, move, state)\n\n    for cat in range(n):\n      for mouse in range(n):\n        outDegree[cat][mouse][0] = len(graph[mouse])\n        outDegree[cat][mouse][1] = len(graph[cat]) - graph[cat].count(0)\n\n    # Start from states that winner can be determined\n    for cat in range(1, n):\n      for move in range(2):\n        # Mouse is in the hole . kMouseWin\n        states[cat][0][move] = int(State.kMouseWin)\n        q.append((cat, 0, move, int(State.kMouseWin)))\n        # Cat catches mouse . kCatWin\n        states[cat][cat][move] = int(State.kCatWin)\n        q.append((cat, cat, move, int(State.kCatWin)))\n\n    while q:\n      cat, mouse, move, state = q.popleft()\n      if cat == 2 and mouse == 1 and move == 0:\n        return state\n      prevMove = move ^ 1\n      for prev in graph[cat if prevMove else mouse]:\n        prevCat = prev if prevMove else cat\n        if prevCat == 0:  # Invalid\n          continue\n        prevMouse = mouse if prevMove else prev\n        # The state is already determined\n        if states[prevCat][prevMouse][prevMove]:\n          continue\n        if prevMove == 0 and state == int(State.kMouseWin) or \\\n                prevMove == 1 and state == int(State.kCatWin):\n          states[prevCat][prevMouse][prevMove] = state\n          q.append((prevCat, prevMouse, prevMove, state))\n        else:\n          outDegree[prevCat][prevMouse][prevMove] -= 1\n          if outDegree[prevCat][prevMouse][prevMove] == 0:\n            states[prevCat][prevMouse][prevMove] = state\n            q.append((prevCat, prevMouse, prevMove, state))\n\n    return states[2][1][0]",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "enum State { kDraw, kMouseWin, kCatWin }\n\nclass Solution {\n  public int catMouseGame(int[][] graph) {\n    final int n = graph.length;\n    // Result of (cat, mouse, move)\n    // Move := 0 (mouse) / 1 (cat)\n    int[][][] states = new int[n][n][2];\n    int[][][] outDegree = new int[n][n][2];\n    Queue<int[]> q = new ArrayDeque<>();\n\n    for (int cat = 0; cat < n; ++cat)\n      for (int mouse = 0; mouse < n; ++mouse) {\n        outDegree[cat][mouse][0] = graph[mouse].length;\n        outDegree[cat][mouse][1] =\n            graph[cat].length - (Arrays.stream(graph[cat]).anyMatch(v -> v == 0) ? 1 : 0);\n      }\n\n    // Start from states that winner can be determined\n    for (int cat = 1; cat < n; ++cat)\n      for (int move = 0; move < 2; ++move) {\n        // Mouse is in the hole -> MOUSE WIN\n        states[cat][0][move] = State.kMouseWin.ordinal();\n        q.offer(new int[] {cat, 0, move, State.kMouseWin.ordinal()});\n        // Cat catches mouse -> kCatWin\n        states[cat][cat][move] = State.kCatWin.ordinal();\n        q.offer(new int[] {cat, cat, move, State.kCatWin.ordinal()});\n      }\n\n    while (!q.isEmpty()) {\n      final int cat = q.peek()[0];\n      final int mouse = q.peek()[1];\n      final int move = q.peek()[2];\n      final int state = q.poll()[3];\n      if (cat == 2 && mouse == 1 && move == 0)\n        return state;\n      final int prevMove = move ^ 1;\n      for (final int prev : graph[prevMove == 0 ? mouse : cat]) {\n        final int prevCat = prevMove == 0 ? cat : prev;\n        if (prevCat == 0) // Invalid\n          continue;\n        final int prevMouse = prevMove == 0 ? prev : mouse;\n        // The state is already determined\n        if (states[prevCat][prevMouse][prevMove] > 0)\n          continue;\n        if (prevMove == 0 && state == State.kMouseWin.ordinal() ||\n            prevMove == 1 && state == State.kCatWin.ordinal() ||\n            --outDegree[prevCat][prevMouse][prevMove] == 0) {\n          states[prevCat][prevMouse][prevMove] = state;\n          q.offer(new int[] {prevCat, prevMouse, prevMove, state});\n        }\n      }\n    }\n\n    return states[2][1][0];\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "enum class State { kDraw, kMouseWin, kCatWin };\n\nclass Solution {\n public:\n  int catMouseGame(vector<vector<int>>& graph) {\n    const int n = graph.size();\n    // Result of (cat, mouse, move)\n    // Move := 0 (mouse) / 1 (cat)\n    vector<vector<vector<State>>> states(\n        n, vector<vector<State>>(n, vector<State>(2)));\n    vector<vector<vector<int>>> outDegree(\n        n, vector<vector<int>>(n, vector<int>(2)));\n    queue<tuple<int, int, int, State>> q;  // (cat, mouse, move, state)\n\n    for (int cat = 0; cat < n; ++cat)\n      for (int mouse = 0; mouse < n; ++mouse) {\n        outDegree[cat][mouse][0] = graph[mouse].size();\n        outDegree[cat][mouse][1] =\n            graph[cat].size() - count(begin(graph[cat]), end(graph[cat]), 0);\n      }\n\n    // Start from states that winner can be determined\n    for (int cat = 1; cat < n; ++cat)\n      for (int move = 0; move < 2; ++move) {\n        // Mouse is in the hole -> State::kMouseWin\n        states[cat][0][move] = State::kMouseWin;\n        q.emplace(cat, 0, move, State::kMouseWin);\n        // Cat catches mouse -> State::kCatWin\n        states[cat][cat][move] = State::kCatWin;\n        q.emplace(cat, cat, move, State::kCatWin);\n      }\n\n    while (!q.empty()) {\n      const auto [cat, mouse, move, state] = q.front();\n      q.pop();\n      if (cat == 2 && mouse == 1 && move == 0)\n        return static_cast<int>(state);\n      const int prevMove = move ^ 1;\n      for (const int prev : graph[prevMove ? cat : mouse]) {\n        const int prevCat = prevMove ? prev : cat;\n        if (prevCat == 0)  // Invalid\n          continue;\n        const int prevMouse = prevMove ? mouse : prev;\n        // The state is already determined\n        if (states[prevCat][prevMouse][prevMove] != State::kDraw)\n          continue;\n        if (prevMove == 0 && state == State::kMouseWin ||\n            prevMove == 1 && state == State::kCatWin ||\n            --outDegree[prevCat][prevMouse][prevMove] == 0) {\n          states[prevCat][prevMouse][prevMove] = state;\n          q.emplace(prevCat, prevMouse, prevMove, state);\n        }\n      }\n    }\n\n    return static_cast<int>(states[2][1][0]);\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "cat-and-mouse-ii"
+  ],
+  "hasPythonJudge": false
+}

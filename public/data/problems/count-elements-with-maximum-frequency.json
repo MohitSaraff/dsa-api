@@ -1,0 +1,47 @@
+{
+  "id": 0,
+  "slug": "count-elements-with-maximum-frequency",
+  "title": "Count Elements With Maximum Frequency",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "Counting"
+  ],
+  "statementMd": "You are given an array `nums` consisting of **positive** integers.\n\nReturn *the **total frequencies** of elements in** *`nums` *such that those elements all have the **maximum** frequency*.\n\nThe **frequency** of an element is the number of occurrences of that element in the array.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** nums = [1,2,2,3,1,4]\n**Output:** 4\n**Explanation:** The elements 1 and 2 have a frequency of 2 which is the maximum frequency in the array.\nSo the number of elements in the array with maximum frequency is 4.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** nums = [1,2,3,4,5]\n**Output:** 5\n**Explanation:** All elements of the array have a frequency of 1 which is the maximum.\nSo the number of elements in the array with maximum frequency is 5.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= nums.length <= 100`\n\n- `1 <= nums[i] <= 100`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Find frequencies of all elements of the array."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Find the elements that have the maximum frequencies and count their total occurrences."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "maximum-frequency-of-an-element-after-performing-operations-i",
+    "maximum-frequency-of-an-element-after-performing-operations-ii",
+    "maximum-difference-between-even-and-odd-frequency-ii"
+  ],
+  "hasPythonJudge": false
+}

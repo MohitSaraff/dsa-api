@@ -1,0 +1,71 @@
+{
+  "id": 0,
+  "slug": "rectangle-area-ii",
+  "title": "Rectangle Area II",
+  "difficulty": "Hard",
+  "pattern": "trees",
+  "topics": [
+    "Array",
+    "Segment Tree",
+    "Line Sweep",
+    "Ordered Set"
+  ],
+  "statementMd": "You are given a 2D array of axis-aligned `rectangles`. Each `rectangle[i] = [xi1, yi1, xi2, yi2]` denotes the `ith` rectangle where `(xi1, yi1)` are the coordinates of the **bottom-left corner**, and `(xi2, yi2)` are the coordinates of the **top-right corner**.\n\nCalculate the **total area** covered by all `rectangles` in the plane. Any area covered by two or more rectangles should only be counted **once**.\n\nReturn *the **total area***. Since the answer may be too large, return it **modulo** `109 + 7`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** rectangles = [[0,0,2,2],[1,0,2,3],[1,0,3,1]]\n**Output:** 6\n**Explanation:** A total area of 6 is covered by all three rectangles, as illustrated in the picture.\nFrom (1,1) to (2,2), the green and red rectangles overlap.\nFrom (1,0) to (2,3), all three rectangles overlap.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** rectangles = [[0,0,1000000000,1000000000]]\n**Output:** 49\n**Explanation:** The answer is 1018 modulo (109 + 7), which is 49.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= rectangles.length <= 200`\n\n- `rectanges[i].length == 4`\n\n- `0 <= xi1, yi1, xi2, yi2 <= 109`\n\n- `xi1 <= xi2`\n\n- `yi1 <= yi2`\n\n- All rectangles have non zero area.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a trees to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def rectangleArea(self, rectangles: List[List[int]]) -> int:\n    events = []\n\n    for x1, y1, x2, y2 in rectangles:\n      events.append((x1, y1, y2, 's'))\n      events.append((x2, y1, y2, 'e'))\n\n    events.sort(key=lambda x: x[0])\n\n    ans = 0\n    prevX = 0\n    yPairs = []\n\n    def getHeight(yPairs: List[Tuple[int, int]]) -> int:\n      height = 0\n      prevY = 0\n\n      for y1, y2 in yPairs:\n        prevY = max(prevY, y1)\n        if y2 > prevY:\n          height += y2 - prevY\n          prevY = y2\n\n      return height\n\n    for currX, y1, y2, type in events:\n      if currX > prevX:\n        width = currX - prevX\n        ans += width * getHeight(yPairs)\n        prevX = currX\n      if type == 's':\n        yPairs.append((y1, y2))\n        yPairs.sort()\n      else:  # Type == 'e'\n        yPairs.remove((y1, y2))\n\n    return ans % (10**9 + 7)",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Event {\n  public int x;\n  public int y1;\n  public int y2;\n  public char type;\n  public Event(int x, int y1, int y2, char type) {\n    this.x = x;\n    this.y1 = y1;\n    this.y2 = y2;\n    this.type = type;\n  }\n}\n\nclass Solution {\n  public int rectangleArea(int[][] rectangles) {\n    final int kMod = 1_000_000_007;\n    List<Event> events = new ArrayList<>();\n\n    for (int[] r : rectangles) {\n      events.add(new Event(r[0], r[1], r[3], 's'));\n      events.add(new Event(r[2], r[1], r[3], 'e'));\n    }\n\n    Collections.sort(events, (a, b) -> a.x - b.x);\n\n    long ans = 0;\n    int prevX = 0;\n    List<Pair<Integer, Integer>> yPairs = new ArrayList<>();\n\n    for (Event e : events) {\n      if (e.x > prevX) {\n        final int width = e.x - prevX;\n        ans = (ans + width * getHeight(yPairs)) % kMod;\n        prevX = e.x;\n      }\n      if (e.type == 's') {\n        yPairs.add(new Pair<>(e.y1, e.y2));\n        Collections.sort(yPairs, Comparator.comparing(Pair::getKey));\n      } else { // Type == 'e'\n        yPairs.remove(new Pair<>(e.y1, e.y2));\n      }\n    }\n\n    return (int) (ans % kMod);\n  }\n\n  private long getHeight(List<Pair<Integer, Integer>> yPairs) {\n    int height = 0;\n    int prevY = 0;\n\n    for (Pair<Integer, Integer> pair : yPairs) {\n      final int y1 = pair.getKey();\n      final int y2 = pair.getValue();\n      prevY = Math.max(prevY, y1);\n      if (y2 > prevY) {\n        height += y2 - prevY;\n        prevY = y2;\n      }\n    }\n\n    return height;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "struct Event {\n  int x;\n  int y1;\n  int y2;\n  char type;\n  Event(int x, int y1, int y2, char type) : x(x), y1(y1), y2(y2), type(type) {}\n};\n\nclass Solution {\n public:\n  int rectangleArea(vector<vector<int>>& rectangles) {\n    constexpr int kMod = 1'000'000'007;\n\n    vector<Event> events;\n\n    for (const vector<int>& r : rectangles) {\n      events.emplace_back(r[0], r[1], r[3], 's');\n      events.emplace_back(r[2], r[1], r[3], 'e');\n    }\n\n    sort(begin(events), end(events),\n         [](const auto& a, const auto& b) { return a.x < b.x; });\n\n    long ans = 0;\n    int prevX = 0;\n    vector<pair<int, int>> yPairs;\n\n    for (const auto& [currX, y1, y2, type] : events) {\n      if (currX > prevX) {\n        const int width = currX - prevX;\n        ans = (ans + width * getHeight(yPairs)) % kMod;\n        prevX = currX;\n      }\n      if (type == 's') {\n        yPairs.emplace_back(y1, y2);\n        sort(begin(yPairs), end(yPairs));\n      } else {  // Type == 'e'\n        const auto it =\n            find(begin(yPairs), end(yPairs), pair<int, int>(y1, y2));\n        yPairs.erase(it);\n      }\n    }\n\n    return ans % kMod;\n  }\n\n private:\n  long getHeight(const vector<pair<int, int>>& yPairs) {\n    int height = 0;\n    int prevY = 0;\n\n    for (const auto& [y1, y2] : yPairs) {\n      prevY = max(prevY, y1);\n      if (y2 > prevY) {\n        height += y2 - prevY;\n        prevY = y2;\n      }\n    }\n\n    return height;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "separate-squares-ii"
+  ],
+  "hasPythonJudge": false
+}

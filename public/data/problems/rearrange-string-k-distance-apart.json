@@ -1,0 +1,75 @@
+{
+  "id": 0,
+  "slug": "rearrange-string-k-distance-apart",
+  "title": "Rearrange String k Distance Apart",
+  "difficulty": "Hard",
+  "pattern": "heap-priority-queue",
+  "topics": [
+    "Hash Table",
+    "String",
+    "Greedy",
+    "Sorting",
+    "Heap (Priority Queue)",
+    "Counting"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a heap priority queue to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def rearrangeString(self, s: str, k: int) -> str:\n    n = len(s)\n    ans = []\n    count = Counter(s)\n    valid = Counter()  # valid[i] := the leftmost index i can appear\n\n    # Returns the letter that has most count and also valid\n    def getBestLetter(index: int) -> chr:\n      maxCount = -1\n      bestLetter = '*'\n\n      for c in string.ascii_lowercase:\n        if count[c] > 0 and count[c] > maxCount and index >= valid[c]:\n          bestLetter = c\n          maxCount = count[c]\n\n      return bestLetter\n\n    for i in range(n):\n      c = getBestLetter(i)\n      if c == '*':\n        return ''\n      ans.append(c)\n      count[c] -= 1\n      valid[c] = i + k\n\n    return ''.join(ans)",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public String rearrangeString(String s, int k) {\n    final int n = s.length();\n    StringBuilder sb = new StringBuilder();\n    int[] count = new int[128];\n    int[] valid = new int[128]; // valid[i] := the leftmost index char i can appear\n\n    for (final char c : s.toCharArray())\n      ++count[c];\n\n    for (int i = 0; i < n; ++i) {\n      final char c = getBestLetter(count, valid, i);\n      if (c == '*')\n        return \"\";\n      sb.append(c);\n      --count[c];\n      valid[c] = i + k;\n    }\n\n    return sb.toString();\n  }\n\n  // Returns the letter that has most count and also valid\n  private char getBestLetter(int[] count, int[] valid, int index) {\n    int maxCount = -1;\n    char bestLetter = '*';\n\n    for (char c = 'a'; c <= 'z'; ++c)\n      if (count[c] > 0 && count[c] > maxCount && index >= valid[c]) {\n        bestLetter = c;\n        maxCount = count[c];\n      }\n\n    return bestLetter;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  string rearrangeString(string s, int k) {\n    const int n = s.length();\n    string ans;\n    vector<int> count(128);\n    vector<int> valid(128);  // valid[i] := the leftmost index char i can appear\n\n    for (const char c : s)\n      ++count[c];\n\n    for (int i = 0; i < n; ++i) {\n      const char c = getBestLetter(count, valid, i);\n      if (c == '*')\n        return \"\";\n      ans += c;\n      --count[c];\n      valid[c] = i + k;\n    }\n\n    return ans;\n  }\n\n  // Returns the letter that has most count and also valid\n private:\n  char getBestLetter(const vector<int>& count, const vector<int>& valid,\n                     int index) {\n    int maxCount = -1;\n    char bestLetter = '*';\n\n    for (char c = 'a'; c <= 'z'; ++c)\n      if (count[c] > 0 && count[c] > maxCount && index >= valid[c]) {\n        bestLetter = c;\n        maxCount = count[c];\n      }\n\n    return bestLetter;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "task-scheduler",
+    "reorganize-string",
+    "construct-string-with-repeat-limit"
+  ],
+  "hasPythonJudge": false
+}

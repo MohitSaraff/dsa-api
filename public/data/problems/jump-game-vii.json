@@ -1,0 +1,55 @@
+{
+  "id": 925,
+  "slug": "jump-game-vii",
+  "title": "Jump Game VII",
+  "difficulty": "Medium",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "String",
+    "Dynamic Programming",
+    "Sliding Window",
+    "Prefix Sum"
+  ],
+  "statementMd": "You are given a **0-indexed** binary string `s` and two integers `minJump` and `maxJump`. In the beginning, you are standing at index `0`, which is equal to `'0'`. You can move from index `i` to index `j` if the following conditions are fulfilled:\n\n- `i + minJump <= j <= min(i + maxJump, s.length - 1)`, and\n\n- `s[j] == '0'`.\n\nReturn `true`* if you can reach index *`s.length - 1`* in *`s`*, or *`false`* otherwise.*\n\n \n\n**Example 1:**\n\n```\n\n**Input:** s = \"011010\", minJump = 2, maxJump = 3\n**Output:** true\n**Explanation:**\nIn the first step, move from index 0 to index 3.\nIn the second step, move from index 3 to index 5.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** s = \"01101110\", minJump = 2, maxJump = 3\n**Output:** false\n\n```\n\n \n\n**Constraints:**\n\n- `2 <= s.length <= 105`\n\n- `s[i]` is either `'0'` or `'1'`.\n\n- `s[0] == '0'`\n\n- `1 <= minJump <= maxJump < s.length`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Consider for each reachable index i the interval [i + a, i + b]."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Use partial sums to mark the intervals as reachable."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "jump-game-ii",
+    "jump-game",
+    "jump-game-iii",
+    "jump-game-iv",
+    "jump-game-v",
+    "jump-game-vi",
+    "jump-game-vii",
+    "jump-game-viii",
+    "count-vowel-strings-in-ranges",
+    "maximum-number-of-jumps-to-reach-the-last-index"
+  ],
+  "hasPythonJudge": false
+}

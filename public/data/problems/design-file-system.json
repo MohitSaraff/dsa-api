@@ -1,0 +1,44 @@
+{
+  "id": 0,
+  "slug": "design-file-system",
+  "title": "Design File System",
+  "difficulty": "Medium",
+  "pattern": "tries",
+  "topics": [
+    "Hash Table",
+    "String",
+    "Design",
+    "Trie"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "What if you think of a tree hierarchy for the files?."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "A path is a node in the tree."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Use a hash table to store the valid paths along with their values."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

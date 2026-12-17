@@ -1,0 +1,47 @@
+{
+  "id": 0,
+  "slug": "ways-to-split-array-into-three-subarrays",
+  "title": "Ways to Split Array Into Three Subarrays",
+  "difficulty": "Medium",
+  "pattern": "two-pointers",
+  "topics": [
+    "Array",
+    "Two Pointers",
+    "Binary Search",
+    "Prefix Sum"
+  ],
+  "statementMd": "A split of an integer array is **good** if:\n\n- The array is split into three **non-empty** contiguous subarrays - named `left`, `mid`, `right` respectively from left to right.\n\n- The sum of the elements in `left` is less than or equal to the sum of the elements in `mid`, and the sum of the elements in `mid` is less than or equal to the sum of the elements in `right`.\n\nGiven `nums`, an array of **non-negative** integers, return *the number of **good** ways to split* `nums`. As the number may be too large, return it **modulo** `109 + 7`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** nums = [1,1,1]\n**Output:** 1\n**Explanation:** The only good way to split nums is [1] [1] [1].\n```\n\n**Example 2:**\n\n```\n\n**Input:** nums = [1,2,2,2,5,0]\n**Output:** 3\n**Explanation:** There are three good ways of splitting nums:\n[1] [2] [2,2,5,0]\n[1] [2,2] [2,5,0]\n[1,2] [2,2] [5,0]\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** nums = [3,2,1]\n**Output:** 0\n**Explanation:** There is no good way to split nums.\n```\n\n \n\n**Constraints:**\n\n- `3 <= nums.length <= 105`\n\n- `0 <= nums[i] <= 104`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Create a prefix array to efficiently find the sum of subarrays."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "As we are dividing the array into three subarrays, there are two \"walls\". Iterate over the right wall positions and find where the left wall could be for each right wall position."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Use binary search to find the left-most position and right-most position the left wall could be."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "number-of-ways-to-divide-a-long-corridor",
+    "number-of-ways-to-split-array"
+  ],
+  "hasPythonJudge": false
+}

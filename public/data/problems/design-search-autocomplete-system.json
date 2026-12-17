@@ -1,0 +1,66 @@
+{
+  "id": 0,
+  "slug": "design-search-autocomplete-system",
+  "title": "Design Search Autocomplete System",
+  "difficulty": "Hard",
+  "pattern": "tries",
+  "topics": [
+    "String",
+    "Depth-First Search",
+    "Design",
+    "Trie",
+    "Sorting",
+    "Heap (Priority Queue)",
+    "Data Stream"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a tries to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class TrieNode:\n  def __init__(self):\n    self.children: Dict[chr, TrieNode] = {}\n    self.s: Optional[str] = None\n    self.time = 0\n    self.top3: List[TrieNode] = []\n\n  def __lt__(self, other):\n    if self.time == other.time:\n      return self.s < other.s\n    return self.time > other.time\n\n  def update(self, node) -> None:\n    if node not in self.top3:\n      self.top3.append(node)\n    self.top3.sort()\n    if len(self.top3) > 3:\n      self.top3.pop()\n\n\nclass AutocompleteSystem:\n  def __init__(self, sentences: List[str], times: List[int]):\n    self.root = TrieNode()\n    self.curr = self.root\n    self.s: List[chr] = []\n\n    for sentence, time in zip(sentences, times):\n      self._insert(sentence, time)\n\n  def input(self, c: str) -> List[str]:\n    if c == '#':\n      self._insert(''.join(self.s), 1)\n      self.curr = self.root\n      self.s = []\n      return []\n\n    self.s.append(c)\n\n    if self.curr:\n      self.curr = self.curr.children.get(c, None)\n    if not self.curr:\n      return []\n    return [node.s for node in self.curr.top3]\n\n  def _insert(self, sentence: str, time: int) -> None:\n    node = self.root\n    for c in sentence:\n      if c not in node.children:\n        node.children[c] = TrieNode()\n      node = node.children[c]\n    node.s = sentence\n    node.time += time\n\n    leaf = node\n    node: TrieNode = self.root\n    for c in sentence:\n      node = node.children[c]\n      node.update(leaf)",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class TrieNode implements Comparable<TrieNode> {\n  public TrieNode[] children = new TrieNode[128];\n  public String s = null;\n  public int time = 0;\n  public List<TrieNode> top3 = new ArrayList<>();\n\n  public int compareTo(TrieNode o) {\n    if (this.time == o.time)\n      return this.s.compareTo(o.s);\n    return o.time - this.time;\n  }\n\n  public void update(TrieNode node) {\n    if (!this.top3.contains(node))\n      this.top3.add(node);\n    Collections.sort(top3);\n    if (top3.size() > 3)\n      top3.remove(top3.size() - 1);\n  }\n}\n\nclass AutocompleteSystem {\n  public AutocompleteSystem(String[] sentences, int[] times) {\n    for (int i = 0; i < sentences.length; ++i)\n      insert(sentences[i], times[i]);\n  }\n\n  public List<String> input(char c) {\n    if (c == '#') {\n      insert(sb.toString(), 1);\n      curr = root;\n      sb = new StringBuilder();\n      return new ArrayList<>();\n    }\n\n    sb.append(c);\n\n    if (curr != null)\n      curr = curr.children[c];\n    if (curr == null)\n      return new ArrayList<>();\n\n    List<String> ans = new ArrayList<>();\n\n    for (TrieNode node : curr.top3)\n      ans.add(node.s);\n\n    return ans;\n  }\n\n  private TrieNode root = new TrieNode();\n  private TrieNode curr = root;\n  private StringBuilder sb = new StringBuilder();\n\n  private void insert(final String s, int time) {\n    TrieNode node = root;\n    for (final char c : s.toCharArray()) {\n      if (node.children[c] == null)\n        node.children[c] = new TrieNode();\n      node = node.children[c];\n    }\n    node.s = s;\n    node.time += time;\n\n    // Walk the path again and update the node with leaf node\n    TrieNode leaf = node;\n    node = root;\n    for (final char c : s.toCharArray()) {\n      node = node.children[c];\n      node.update(leaf);\n    }\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "implement-trie-prefix-tree"
+  ],
+  "hasPythonJudge": false
+}

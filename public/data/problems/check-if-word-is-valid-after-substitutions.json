@@ -1,0 +1,69 @@
+{
+  "id": 0,
+  "slug": "check-if-word-is-valid-after-substitutions",
+  "title": "Check If Word Is Valid After Substitutions",
+  "difficulty": "Medium",
+  "pattern": "stack",
+  "topics": [
+    "String",
+    "Stack"
+  ],
+  "statementMd": "Given a string `s`, determine if it is **valid**.\n\nA string `s` is **valid** if, starting with an empty string `t = \"\"`, you can **transform **`t`** into **`s` after performing the following operation **any number of times**:\n\n- Insert string `\"abc\"` into any position in `t`. More formally, `t` becomes `tleft + \"abc\" + tright`, where `t == tleft + tright`. Note that `tleft` and `tright` may be **empty**.\n\nReturn `true` *if *`s`* is a **valid** string, otherwise, return* `false`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** s = \"aabcbc\"\n**Output:** true\n**Explanation:**\n\"\" -> \"abc\" -> \"aabcbc\"\nThus, \"aabcbc\" is valid.\n```\n\n**Example 2:**\n\n```\n\n**Input:** s = \"abcabcababcc\"\n**Output:** true\n**Explanation:**\n\"\" -> \"abc\" -> \"abcabc\" -> \"abcabcabc\" -> \"abcabcababcc\"\nThus, \"abcabcababcc\" is valid.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** s = \"abccba\"\n**Output:** false\n**Explanation:** It is impossible to get \"abccba\" using the operation.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= s.length <= 2 * 104`\n\n- `s` consists of letters `'a'`, `'b'`, and `'c'`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a stack to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def isValid(self, s: str) -> bool:\n    stack = []\n\n    for c in s:\n      if c == 'c':\n        if len(stack) < 2 or stack[-2] != 'a' or stack[-1] != 'b':\n          return False\n        stack.pop()\n        stack.pop()\n      else:\n        stack.append(c)\n\n    return not stack",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public boolean isValid(String s) {\n    Deque<Character> stack = new ArrayDeque<>();\n\n    for (final char c : s.toCharArray())\n      if (c == 'c') {\n        if (stack.size() < 2)\n          return false;\n        if (stack.peek() != 'b')\n          return false;\n        stack.pop();\n        if (stack.peek() != 'a')\n          return false;\n        stack.pop();\n      } else {\n        stack.push(c);\n      }\n\n    return stack.isEmpty();\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  bool isValid(string s) {\n    stack<char> stack;\n\n    for (const char c : s)\n      if (c == 'c') {\n        if (stack.size() < 2)\n          return false;\n        if (stack.top() != 'b')\n          return false;\n        stack.pop();\n        if (stack.top() != 'a')\n          return false;\n        stack.pop();\n      } else {\n        stack.push(c);\n      }\n\n    return stack.empty();\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "valid-parentheses"
+  ],
+  "hasPythonJudge": false
+}

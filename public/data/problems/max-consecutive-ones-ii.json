@@ -1,0 +1,99 @@
+{
+  "id": 48,
+  "slug": "max-consecutive-ones-ii",
+  "title": "Max Consecutive Ones II",
+  "difficulty": "Medium",
+  "pattern": "sliding-window",
+  "topics": [
+    "Array",
+    "Dynamic Programming",
+    "Sliding Window"
+  ],
+  "statementMd": "Given a binary array nums and an integer k, return the maximum number of consecutive 1's in the array if you can flip at most k 0's.",
+  "constraintsMd": "- 0 <= k <= nums.length\n- nums[i] is either 0 or 1.\n- 1 <= nums.length <= 10^5",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a sliding window to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, k: int, nums: list) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"k\":2,\"nums\":[1,0,1,1,0,1,0,1,1,1]}",
+      "expectedStdout": "8"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"k\":3,\"nums\":[0,0,1,1,0,0,1,1,1,0,1,1,0,0,0]}",
+      "expectedStdout": "10"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"k\":2,\"nums\":[0,0,0,0,0]}",
+      "expectedStdout": "2"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"k\":0,\"nums\":[1,1,1,1,1]}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"k\":1,\"nums\":[1,0,0,0,1,1,1,0,1]}",
+      "expectedStdout": "4"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def findMaxConsecutiveOnes(self, nums: List[int]) -> int:\n    ans = 0\n    zeros = 0\n\n    l = 0\n    for r, num in enumerate(nums):\n      if num == 0:\n        zeros += 1\n      while zeros == 2:\n        if nums[l] == 0:\n          zeros -= 1\n        l += 1\n      ans = max(ans, r - l + 1)\n\n    return ans",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int findMaxConsecutiveOnes(int[] nums) {\n    int ans = 0;\n    int zeros = 0;\n\n    for (int l = 0, r = 0; r < nums.length; ++r) {\n      if (nums[r] == 0)\n        ++zeros;\n      while (zeros == 2)\n        if (nums[l++] == 0)\n          --zeros;\n      ans = Math.max(ans, r - l + 1);\n    }\n\n    return ans;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int findMaxConsecutiveOnes(vector<int>& nums) {\n    int ans = 0;\n    int zeros = 0;\n\n    for (int l = 0, r = 0; r < nums.size(); ++r) {\n      if (nums[r] == 0)\n        ++zeros;\n      while (zeros == 2)\n        if (nums[l++] == 0)\n          --zeros;\n      ans = max(ans, r - l + 1);\n    }\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "max-consecutive-ones",
+    "max-consecutive-ones-iii",
+    "all-divisions-with-the-highest-score-of-a-binary-array"
+  ],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,46 @@
+{
+  "id": 0,
+  "slug": "number-of-people-that-can-be-seen-in-a-grid",
+  "title": "Number of People That Can Be Seen in a Grid",
+  "difficulty": "Medium",
+  "pattern": "stack",
+  "topics": [
+    "Array",
+    "Stack",
+    "Matrix",
+    "Monotonic Stack"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Imagine you are looking to the right. The heights of the people you see form an ascending sequence."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Iterate through the row from right to left. Use a decreasing monotonic stack to keep track of the people that you can see."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Use binary search to find the number of people in the stack that are shorter than the current person."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "number-of-visible-people-in-a-queue"
+  ],
+  "hasPythonJudge": false
+}

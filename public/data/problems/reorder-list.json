@@ -1,0 +1,99 @@
+{
+  "id": 632,
+  "slug": "reorder-list",
+  "title": "Reorder List",
+  "difficulty": "Medium",
+  "pattern": "backtracking",
+  "topics": [
+    "Linked List",
+    "Two Pointers",
+    "Stack",
+    "Recursion"
+  ],
+  "statementMd": "You are given the head of a singly linked-list. The list can be represented as:\n\n```\n\nL0 &rarr; L1 &rarr; &hellip; &rarr; Ln - 1 &rarr; Ln\n\n```\n\n*Reorder the list to be on the following form:*\n\n```\n\nL0 &rarr; Ln &rarr; L1 &rarr; Ln - 1 &rarr; L2 &rarr; Ln - 2 &rarr; &hellip;\n\n```\n\nYou may not modify the values in the list's nodes. Only nodes themselves may be changed.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** head = [1,2,3,4]\n**Output:** [1,4,2,3]\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** head = [1,2,3,4,5]\n**Output:** [1,5,2,4,3]\n\n```\n\n \n\n**Constraints:**\n\n- The number of nodes in the list is in the range `[1, 5 * 104]`.\n\n- `1 <= Node.val <= 1000`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a backtracking to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n  def reorderList(self, head: ListNode) -> None:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"numbers\":[4,2,9,6,5,1,8,3,7]}",
+      "expectedStdout": "8"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"numbers\":[1,1,1,1]}",
+      "expectedStdout": "null"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"numbers\":[]}",
+      "expectedStdout": "null"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"numbers\":[10]}",
+      "expectedStdout": "null"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"numbers\":[5,5,5,5,5]}",
+      "expectedStdout": "null"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def reorderList(self, head: ListNode) -> None:\n    def findMid(head: ListNode):\n      prev = None\n      slow = head\n      fast = head\n\n      while fast and fast.next:\n        prev = slow\n        slow = slow.next\n        fast = fast.next.next\n      prev.next = None\n\n      return slow\n\n    def reverse(head: ListNode) -> ListNode:\n      prev = None\n      curr = head\n\n      while curr:\n        next = curr.next\n        curr.next = prev\n        prev = curr\n        curr = next\n\n      return prev\n\n    def merge(l1: ListNode, l2: ListNode) -> None:\n      while l2:\n        next = l1.next\n        l1.next = l2\n        l1 = l2\n        l2 = next\n\n    if not head or not head.next:\n      return\n\n    mid = findMid(head)\n    reversed = reverse(mid)\n    merge(head, reversed)",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public void reorderList(ListNode head) {\n    if (head == null || head.next == null)\n      return;\n\n    ListNode mid = findMid(head);\n    ListNode reversed = reverse(mid);\n    merge(head, reversed);\n  }\n\n  private ListNode findMid(ListNode head) {\n    ListNode prev = null;\n    ListNode slow = head;\n    ListNode fast = head;\n\n    while (fast != null && fast.next != null) {\n      prev = slow;\n      slow = slow.next;\n      fast = fast.next.next;\n    }\n    prev.next = null;\n\n    return slow;\n  }\n\n  private ListNode reverse(ListNode head) {\n    ListNode prev = null;\n    ListNode curr = head;\n\n    while (curr != null) {\n      ListNode next = curr.next;\n      curr.next = prev;\n      prev = curr;\n      curr = next;\n    }\n\n    return prev;\n  }\n\n  private void merge(ListNode l1, ListNode l2) {\n    while (l2 != null) {\n      ListNode next = l1.next;\n      l1.next = l2;\n      l1 = l2;\n      l2 = next;\n    }\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  void reorderList(ListNode* head) {\n    if (!head || !head->next)\n      return;\n\n    ListNode* mid = findMid(head);\n    ListNode* reversed = reverse(mid);\n    merge(head, reversed);\n  }\n\n private:\n  ListNode* findMid(ListNode* head) {\n    ListNode* prev = nullptr;\n    ListNode* slow = head;\n    ListNode* fast = head;\n\n    while (fast && fast->next) {\n      prev = slow;\n      slow = slow->next;\n      fast = fast->next->next;\n    }\n    prev->next = nullptr;\n\n    return slow;\n  }\n\n  ListNode* reverse(ListNode* head) {\n    ListNode* prev = nullptr;\n    ListNode* curr = head;\n\n    while (curr) {\n      ListNode* next = curr->next;\n      curr->next = prev;\n      prev = curr;\n      curr = next;\n    }\n\n    return prev;\n  }\n\n  void merge(ListNode* l1, ListNode* l2) {\n    while (l2) {\n      ListNode* next = l1->next;\n      l1->next = l2;\n      l1 = l2;\n      l2 = next;\n    }\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "delete-the-middle-node-of-a-linked-list",
+    "take-k-of-each-character-from-left-and-right"
+  ],
+  "hasPythonJudge": false
+}

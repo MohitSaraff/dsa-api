@@ -1,0 +1,47 @@
+{
+  "id": 0,
+  "slug": "find-words-that-can-be-formed-by-characters",
+  "title": "Find Words That Can Be Formed by Characters",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "String",
+    "Counting"
+  ],
+  "statementMd": "You are given an array of strings `words` and a string `chars`.\n\nA string is **good** if it can be formed by characters from `chars` (each character can only be used once for **each** word in `words`).\n\nReturn *the sum of lengths of all good strings in words*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** words = [\"cat\",\"bt\",\"hat\",\"tree\"], chars = \"atach\"\n**Output:** 6\n**Explanation:** The strings that can be formed are \"cat\" and \"hat\" so the answer is 3 + 3 = 6.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** words = [\"hello\",\"world\",\"leetcode\"], chars = \"welldonehoneyr\"\n**Output:** 10\n**Explanation:** The strings that can be formed are \"hello\" and \"world\" so the answer is 5 + 5 = 10.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= words.length <= 1000`\n\n- `1 <= words[i].length, chars.length <= 100`\n\n- `words[i]` and `chars` consist of lowercase English letters.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Solve the problem for each string in `words` independently."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Now try to think in frequency of letters."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Count how many times each character occurs in string `chars`."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "ransom-note",
+    "rearrange-characters-to-make-target-string"
+  ],
+  "hasPythonJudge": false
+}

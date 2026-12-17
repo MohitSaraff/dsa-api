@@ -1,0 +1,69 @@
+{
+  "id": 92,
+  "slug": "range-product-queries-with-updates",
+  "title": "Range Product Queries with Updates",
+  "difficulty": "Hard",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "arrays",
+    "dataset"
+  ],
+  "statementMd": "You are given an array of integers, `nums`. You need to implement a data structure that supports the following operations:\n\n1.  `update(index, val)`: Updates the element at `index` to `val`.\n2.  `product(left, right)`: Returns the product of the elements in the range `[left, right]` (inclusive). Since the product can be very large, return the product modulo 10^9 + 7.\n\nDetermine if the product of a given set of range queries is equal to a target value, modulo 10^9 + 7.",
+  "constraintsMd": "- 1 <= number of queries <= 10^3\n- 1 <= number of updates <= 10^3\n- 0 <= left <= right < nums.length\n- 1 <= val <= 10^9\n- 0 <= index < nums.length\n- 1 <= nums[i] <= 10^9\n- 1 <= nums.length <= 10^5",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, nums: list, queries: list, updates: list, target_product: int) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"nums\":[1,2,3,4,5],\"queries\":[[0,2],[2,4]],\"updates\":[[1,4],[3,6]],\"target_product\":432}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"nums\":[1,2,3,4,5],\"queries\":[[0,2],[2,4]],\"updates\":[],\"target_product\":360}",
+      "expectedStdout": "0"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"nums\":[7,3,5,9,1],\"queries\":[[0,4],[1,3]],\"updates\":[[0,2],[4,8]],\"target_product\":17280}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"nums\":[1,1,1,1,1],\"queries\":[[0,4]],\"updates\":[[2,5]],\"target_product\":5}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"nums\":[2,4,6,8,10],\"queries\":[[0,1],[2,3],[4,4]],\"updates\":[],\"target_product\":3840}",
+      "expectedStdout": "1"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

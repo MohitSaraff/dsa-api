@@ -1,0 +1,95 @@
+{
+  "id": 702,
+  "slug": "student-attendance-record-ii",
+  "title": "Student Attendance Record II",
+  "difficulty": "Hard",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Dynamic Programming"
+  ],
+  "statementMd": "An attendance record for a student can be represented as a string where each character signifies whether the student was absent, late, or present on that day. The record only contains the following three characters:\n\n- `'A'`: Absent.\n\n- `'L'`: Late.\n\n- `'P'`: Present.\n\nAny student is eligible for an attendance award if they meet **both** of the following criteria:\n\n- The student was absent (`'A'`) for **strictly** fewer than 2 days **total**.\n\n- The student was **never** late (`'L'`) for 3 or more **consecutive** days.\n\nGiven an integer `n`, return *the **number** of possible attendance records of length* `n`* that make a student eligible for an attendance award. The answer may be very large, so return it **modulo** *`109 + 7`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** n = 2\n**Output:** 8\n**Explanation:** There are 8 records with length 2 that are eligible for an award:\n\"PP\", \"AP\", \"PA\", \"LP\", \"PL\", \"AL\", \"LA\", \"LL\"\nOnly \"AA\" is not eligible because there are 2 absences (there need to be fewer than 2).\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** n = 1\n**Output:** 3\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** n = 10101\n**Output:** 183236316\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= n <= 105`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a dynamic programming to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n  def checkRecord(self, n: int) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"nums\":[-3,-2,-1,0,1,2]}",
+      "expectedStdout": "3"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"nums\":[-3,-2,-1]}",
+      "expectedStdout": "-1"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"nums\":[1,2,3]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"nums\":[]}",
+      "expectedStdout": "-1"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"nums\":[0,0,0]}",
+      "expectedStdout": "0"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def checkRecord(self, n: int) -> int:\n    kMod = 1_000_000_007\n    # dp[i][j] := length so far w/ i A's and the latest chars are j L's\n    dp = [[0] * 3 for _ in range(2)]\n    dp[0][0] = 1\n\n    for _ in range(n):\n      prev = [A[:] for A in dp]\n\n      # Append P\n      dp[0][0] = (prev[0][0] + prev[0][1] + prev[0][2]) % kMod\n\n      # Append L\n      dp[0][1] = prev[0][0]\n\n      # Append L\n      dp[0][2] = prev[0][1]\n\n      # Append A or append P\n      dp[1][0] = (prev[0][0] + prev[0][1] + prev[0][2] +\n                  prev[1][0] + prev[1][1] + prev[1][2]) % kMod\n\n      # Append L\n      dp[1][1] = prev[1][0]\n\n      # Append L\n      dp[1][2] = prev[1][1]\n\n    return (sum(dp[0]) + sum(dp[1])) % kMod",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int checkRecord(int n) {\n    final int kMod = 1_000_000_007;\n    // dp[i][j] := length so far w/ i A's and the latest chars are j L's\n    long[][] dp = new long[2][3];\n    dp[0][0] = 1;\n\n    while (n-- > 0) {\n      long[][] prev = Arrays.stream(dp)\n                          .map((long[] A) -> A.clone())\n                          .toArray((int length) -> new long[length][]);\n\n      // Append P\n      dp[0][0] = (prev[0][0] + prev[0][1] + prev[0][2]) % kMod;\n\n      // Append L\n      dp[0][1] = prev[0][0];\n\n      // Append L\n      dp[0][2] = prev[0][1];\n\n      // Append A or append P\n      dp[1][0] =\n          (prev[0][0] + prev[0][1] + prev[0][2] + prev[1][0] + prev[1][1] + prev[1][2]) % kMod;\n\n      // Append L\n      dp[1][1] = prev[1][0];\n\n      // Append L\n      dp[1][2] = prev[1][1];\n    }\n\n    return (int) ((dp[0][0] + dp[0][1] + dp[0][2] + dp[1][0] + dp[1][1] + dp[1][2]) % kMod);\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int checkRecord(int n) {\n    constexpr int kMod = 1'000'000'007;\n    // dp[i][j] := length so far w/ i A's and the latest chars are j L's\n    vector<vector<long>> dp(2, vector<long>(3));\n    dp[0][0] = 1;\n\n    while (n--) {\n      const auto prev(dp);\n\n      // Append P\n      dp[0][0] = (prev[0][0] + prev[0][1] + prev[0][2]) % kMod;\n\n      // Append L\n      dp[0][1] = prev[0][0];\n\n      // Append L\n      dp[0][2] = prev[0][1];\n\n      // Append A or append P\n      dp[1][0] = (prev[0][0] + prev[0][1] + prev[0][2] +\n                  prev[1][0] + prev[1][1] + prev[1][2]) % kMod;\n\n      // Append L\n      dp[1][1] = prev[1][0];\n\n      // Append L\n      dp[1][2] = prev[1][1];\n    }\n\n    return accumulate(begin(dp), end(dp), 0, [](int s, vector<long>& row) {\n      return (s + accumulate(begin(row), end(row), 0L)) % kMod;\n    });\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "student-attendance-record-i"
+  ],
+  "hasPythonJudge": false
+}

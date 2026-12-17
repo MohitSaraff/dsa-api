@@ -1,0 +1,45 @@
+{
+  "id": 0,
+  "slug": "sum-of-variable-length-subarrays",
+  "title": "Sum of Variable Length Subarrays",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Prefix Sum"
+  ],
+  "statementMd": "You are given an integer array `nums` of size `n`. For **each** index `i` where `0 <= i < n`, define a subarray `nums[start ... i]` where `start = max(0, i - nums[i])`.\n\nReturn the total sum of all elements from the subarray defined for each index in the array.\n\n \n\n**Example 1:**\n\n**Input:** nums = [2,3,1]\n\n**Output:** 11\n\n**Explanation:**\n\n\t\t\ti\n\t\t\tSubarray\n\t\t\tSum\n\n\t\t\t0\n\t\t\t`nums[0] = [2]`\n\t\t\t2\n\n\t\t\t1\n\t\t\t`nums[0 ... 1] = [2, 3]`\n\t\t\t5\n\n\t\t\t2\n\t\t\t`nums[1 ... 2] = [3, 1]`\n\t\t\t4\n\n\t\t\t**Total Sum**\n\t\t\t \n\t\t\t11\n\nThe total sum is 11. Hence, 11 is the output.\n\n**Example 2:**\n\n**Input:** nums = [3,1,1,2]\n\n**Output:** 13\n\n**Explanation:**\n\n\t\t\ti\n\t\t\tSubarray\n\t\t\tSum\n\n\t\t\t0\n\t\t\t`nums[0] = [3]`\n\t\t\t3\n\n\t\t\t1\n\t\t\t`nums[0 ... 1] = [3, 1]`\n\t\t\t4\n\n\t\t\t2\n\t\t\t`nums[1 ... 2] = [1, 1]`\n\t\t\t2\n\n\t\t\t3\n\t\t\t`nums[1 ... 3] = [1, 1, 2]`\n\t\t\t4\n\n\t\t\t**Total Sum**\n\t\t\t \n\t\t\t13\n\nThe total sum is 13. Hence, 13 is the output.\n\n \n\n**Constraints:**\n\n- `1 <= n == nums.length <= 100`\n\n- `1 <= nums[i] <= 1000`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "The constraints are small, so brute force for each index."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "range-sum-query-immutable",
+    "maximum-sum-of-3-non-overlapping-subarrays"
+  ],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,45 @@
+{
+  "id": 0,
+  "slug": "minimum-consecutive-cards-to-pick-up",
+  "title": "Minimum Consecutive Cards to Pick Up",
+  "difficulty": "Medium",
+  "pattern": "sliding-window",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "Sliding Window"
+  ],
+  "statementMd": "You are given an integer array `cards` where `cards[i]` represents the **value** of the `ith` card. A pair of cards are **matching** if the cards have the **same** value.\n\nReturn* the **minimum** number of **consecutive** cards you have to pick up to have a pair of **matching** cards among the picked cards.* If it is impossible to have matching cards, return `-1`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** cards = [3,4,2,3,4,7]\n**Output:** 4\n**Explanation:** We can pick up the cards [3,4,2,3] which contain a matching pair of cards with value 3. Note that picking up the cards [4,2,3,4] is also optimal.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** cards = [1,0,5,3]\n**Output:** -1\n**Explanation:** There is no way to pick up a set of consecutive cards that contain a pair of matching cards.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= cards.length <= 105`\n\n- `0 <= cards[i] <= 106`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Iterate through the cards and store the location of the last occurrence of each number."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "What data structure could you use to get the last occurrence of a number in O(1) or O(log n)?"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "longest-substring-without-repeating-characters"
+  ],
+  "hasPythonJudge": false
+}

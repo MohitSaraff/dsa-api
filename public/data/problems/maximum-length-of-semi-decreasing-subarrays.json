@@ -1,0 +1,44 @@
+{
+  "id": 0,
+  "slug": "maximum-length-of-semi-decreasing-subarrays",
+  "title": "Maximum Length of Semi-Decreasing Subarrays",
+  "difficulty": "Medium",
+  "pattern": "stack",
+  "topics": [
+    "Array",
+    "Stack",
+    "Sorting",
+    "Monotonic Stack"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "First, solve the problem assuming `nums` contains distinct values."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Make a new array with each element being the pair `(nums[i], i)` for every `i` and call it `num_ind`."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Sort `num_ind` in decreasing order."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

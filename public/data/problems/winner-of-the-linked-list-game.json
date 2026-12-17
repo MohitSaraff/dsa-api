@@ -1,0 +1,41 @@
+{
+  "id": 0,
+  "slug": "winner-of-the-linked-list-game",
+  "title": "Winner of the Linked List Game",
+  "difficulty": "Easy",
+  "pattern": "linked-list",
+  "topics": [
+    "Linked List"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Traverse linked list and try to find pairs."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "For each team, keep the number of its winning games in a variable."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Compare the winning variables and find the answer."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

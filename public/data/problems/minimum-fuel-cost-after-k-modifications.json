@@ -1,0 +1,194 @@
+{
+  "id": 221,
+  "slug": "minimum-fuel-cost-after-k-modifications",
+  "title": "Minimum Fuel Cost After K Modifications",
+  "difficulty": "Hard",
+  "pattern": "graphs",
+  "topics": [
+    "dataset",
+    "graphs"
+  ],
+  "statementMd": "You are given a weighted directed graph with n nodes, labeled from 0 to n - 1. The weights represent fuel costs. You are also given an integer k. You can modify the fuel cost of at most k edges to 0. Find the minimum fuel cost to travel from node 0 to node n - 1.",
+  "constraintsMd": "- 0 <= k <= edges.length\n- 1 <= weight <= 100\n- 0 <= u, v < n\n- edges[i].length == 3\n- 0 <= edges.length <= n * (n - 1)\n- 1 <= n <= 100",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a graphs to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, k: int, n: int, edges: list) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"k\":0,\"n\":2,\"edges\":[[0,1,10]]}",
+      "expectedStdout": "10"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"k\":1,\"n\":3,\"edges\":[[0,1,5],[0,2,3],[1,2,2]]}",
+      "expectedStdout": "0"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"k\":2,\"n\":4,\"edges\":[[0,1,5],[0,2,3],[1,3,6],[2,3,4]]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"k\":3,\"n\":5,\"edges\":[[0,1,5],[0,2,3],[1,3,6],[2,3,4],[3,4,2],[1,4,1]]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"k\":0,\"n\":10,\"edges\":[[0,1,10],[1,2,10],[2,3,10],[3,4,10],[4,5,10],[5,6,10],[6,7,10],[7,8,10],[8,9,10]]}",
+      "expectedStdout": "90"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"k\":5,\"n\":5,\"edges\":[[0,1,5],[0,2,3],[1,3,6],[2,3,4],[3,4,2]]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"k\":1,\"n\":2,\"edges\":[[0,1,100]]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"k\":10,\"n\":10,\"edges\":[[0,1,5],[0,2,3],[1,3,6],[2,3,4],[3,4,2],[4,5,1],[5,6,1],[6,7,1],[7,8,1],[8,9,1]]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"k\":4,\"n\":6,\"edges\":[[0,1,10],[0,2,5],[1,3,7],[2,3,3],[3,4,1],[3,5,9]]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"k\":0,\"n\":3,\"edges\":[[0,1,10],[0,2,20],[1,2,15]]}",
+      "expectedStdout": "20"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"k\":1,\"n\":10,\"edges\":[[0,1,5],[1,2,5],[2,3,5],[3,4,5],[4,5,5],[5,6,5],[6,7,5],[7,8,5],[8,9,5]]}",
+      "expectedStdout": "40"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"k\":5,\"n\":5,\"edges\":[[0,1,1],[0,2,1],[1,3,1],[2,3,1],[3,4,1]]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"k\":3,\"n\":4,\"edges\":[[0,1,5],[0,2,3],[1,3,6],[2,3,4]]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"k\":2,\"n\":6,\"edges\":[[0,1,10],[0,2,20],[1,3,15],[2,3,30],[3,4,25],[4,5,5]]}",
+      "expectedStdout": "15"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"k\":0,\"n\":5,\"edges\":[[0,1,100],[1,2,100],[2,3,100],[3,4,100]]}",
+      "expectedStdout": "400"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"k\":4,\"n\":8,\"edges\":[[0,1,5],[0,2,3],[1,3,6],[2,3,4],[3,4,2],[4,5,1],[5,6,1],[6,7,1]]}",
+      "expectedStdout": "2"
+    },
+    {
+      "order": 16,
+      "stdin": "{\"k\":1,\"n\":3,\"edges\":[[0,1,10],[1,2,20],[0,2,15]]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"k\":5,\"n\":6,\"edges\":[[0,1,1],[0,2,1],[1,3,1],[2,3,1],[3,4,1],[4,5,1]]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 18,
+      "stdin": "{\"k\":0,\"n\":7,\"edges\":[[0,1,5],[1,2,5],[2,3,5],[3,4,5],[4,5,5],[5,6,5]]}",
+      "expectedStdout": "30"
+    },
+    {
+      "order": 19,
+      "stdin": "{\"k\":3,\"n\":5,\"edges\":[[0,1,10],[0,2,20],[1,3,15],[2,3,30],[3,4,25]]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 20,
+      "stdin": "{\"k\":1,\"n\":6,\"edges\":[[0,1,5],[0,2,3],[1,3,6],[2,3,4],[3,4,2],[4,5,1]]}",
+      "expectedStdout": "6"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"k\":0,\"n\":8,\"edges\":[[0,1,10],[1,2,10],[2,3,10],[3,4,10],[4,5,10],[5,6,10],[6,7,10]]}",
+      "expectedStdout": "70"
+    },
+    {
+      "order": 22,
+      "stdin": "{\"k\":4,\"n\":7,\"edges\":[[0,1,10],[0,2,5],[1,3,7],[2,3,3],[3,4,1],[4,5,9],[5,6,8]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 23,
+      "stdin": "{\"k\":0,\"n\":9,\"edges\":[[0,1,10],[1,2,10],[2,3,10],[3,4,10],[4,5,10],[5,6,10],[6,7,10],[7,8,10]]}",
+      "expectedStdout": "80"
+    },
+    {
+      "order": 24,
+      "stdin": "{\"k\":2,\"n\":8,\"edges\":[[0,1,5],[0,2,3],[1,3,6],[2,3,4],[3,4,2],[4,5,1],[5,6,1],[6,7,1]]}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 25,
+      "stdin": "{\"k\":1,\"n\":4,\"edges\":[[0,1,10],[0,2,20],[1,3,15],[2,3,30]]}",
+      "expectedStdout": "10"
+    },
+    {
+      "order": 26,
+      "stdin": "{\"k\":3,\"n\":6,\"edges\":[[0,1,10],[0,2,20],[1,3,15],[2,3,30],[3,4,25],[4,5,5]]}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 27,
+      "stdin": "{\"k\":5,\"n\":7,\"edges\":[[0,1,1],[0,2,1],[1,3,1],[2,3,1],[3,4,1],[4,5,1],[5,6,1]]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 28,
+      "stdin": "{\"k\":0,\"n\":6,\"edges\":[[0,1,100],[1,2,100],[2,3,100],[3,4,100],[4,5,100]]}",
+      "expectedStdout": "500"
+    },
+    {
+      "order": 29,
+      "stdin": "{\"k\":2,\"n\":9,\"edges\":[[0,1,5],[0,2,3],[1,3,6],[2,3,4],[3,4,2],[4,5,1],[5,6,1],[6,7,1],[7,8,1]]}",
+      "expectedStdout": "6"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

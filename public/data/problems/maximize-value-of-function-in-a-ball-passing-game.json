@@ -1,0 +1,45 @@
+{
+  "id": 1070,
+  "slug": "maximize-value-of-function-in-a-ball-passing-game",
+  "title": "Maximize Value of Function in a Ball Passing Game",
+  "difficulty": "Hard",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Dynamic Programming",
+    "Bit Manipulation"
+  ],
+  "statementMd": "You are given an integer array `receiver` of length `n` and an integer `k`. `n` players are playing a ball-passing game.\n\nYou choose the starting player, `i`. The game proceeds as follows: player `i` passes the ball to player `receiver[i]`, who then passes it to `receiver[receiver[i]]`, and so on, for `k` passes in total. The game's score is the sum of the indices of the players who touched the ball, including repetitions, i.e. `i + receiver[i] + receiver[receiver[i]] + ... + receiver(k)[i]`.\n\nReturn the **maximum** possible score.\n\n**Notes:**\n\n- `receiver` may contain duplicates.\n\n- `receiver[i]` may be equal to `i`.\n\n \n\n**Example 1:**\n\n**Input:** receiver = [2,0,1], k = 4\n\n**Output:** 6\n\n**Explanation:**\n\nStarting with player `i = 2` the initial score is 2:\n\n\t\t\tPass\n\t\t\tSender Index\n\t\t\tReceiver Index\n\t\t\tScore\n\n\t\t\t1\n\t\t\t2\n\t\t\t1\n\t\t\t3\n\n\t\t\t2\n\t\t\t1\n\t\t\t0\n\t\t\t3\n\n\t\t\t3\n\t\t\t0\n\t\t\t2\n\t\t\t5\n\n\t\t\t4\n\t\t\t2\n\t\t\t1\n\t\t\t6\n\n**Example 2:**\n\n**Input:** receiver = [1,1,1,2,3], k = 3\n\n**Output:** 10\n\n**Explanation:**\n\nStarting with player `i = 4` the initial score is 4:\n\n\t\t\tPass\n\t\t\tSender Index\n\t\t\tReceiver Index\n\t\t\tScore\n\n\t\t\t1\n\t\t\t4\n\t\t\t3\n\t\t\t7\n\n\t\t\t2\n\t\t\t3\n\t\t\t2\n\t\t\t9\n\n\t\t\t3\n\t\t\t2\n\t\t\t1\n\t\t\t10\n\n \n\n**Constraints:**\n\n- `1 <= receiver.length == n <= 105`\n\n- `0 <= receiver[i] <= n - 1`\n\n- `1 <= k <= 1010`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "We can solve the problem using binary lifting."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "For each player with id `x` and for every `i` in the range `[0, ceil(log2k)]`, we can determine the last receiver's id and compute the sum of player ids who receive the ball after `2i` passes, starting from `x`."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Let `last_receiver[x][i] =` the last receiver's id after `2i` passes, and `sum[x][i] =` the sum of player ids who receive the ball after `2i` passes. For all `x` in the range `[0, n - 1]`, `last_receiver[x][0] = receiver[x]`, and `sum[x][0] = receiver[x]`."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "jump-game-vi"
+  ],
+  "hasPythonJudge": false
+}

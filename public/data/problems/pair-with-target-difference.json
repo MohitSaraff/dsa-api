@@ -1,0 +1,194 @@
+{
+  "id": 83,
+  "slug": "pair-with-target-difference",
+  "title": "Pair with Target Difference",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "arrays",
+    "dataset"
+  ],
+  "statementMd": "Given an array of integers `nums` and an integer `target`, determine if there exists a pair of elements in the array whose absolute difference is equal to the target. Return 1 if such a pair exists, and 0 otherwise.",
+  "constraintsMd": "- 0 ≤ target ≤ 10^9\n- -10^9 ≤ nums[i] ≤ 10^9\n- 2 ≤ nums.length ≤ 10^5",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, nums: list, target: int) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"nums\":[1,2,3,4,5],\"target\":1}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"nums\":[-10,0,10],\"target\":10}",
+      "expectedStdout": "1"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"nums\":[1000000000,-1000000000],\"target\":2000000000}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"nums\":[-5,-10,-15,-20],\"target\":5}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"nums\":[0,0,0,0],\"target\":0}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"nums\":[100,200,300,400],\"target\":100}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"nums\":[-100,-200,-300,-400],\"target\":100}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"nums\":[10,20,30,40,50,60,70,80,90,100,1000,2000,3000,4000,5000,6000,7000,8000,9000,10000],\"target\":9990}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"nums\":[1,1,1,1,1],\"target\":0}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"nums\":[-1,0,1,2,3],\"target\":3}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"nums\":[100,200,300,400,500],\"target\":300}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"nums\":[10,20,30,40,50],\"target\":60}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"nums\":[5,10,15,20,25],\"target\":25}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"nums\":[-10,-20,-30,-40,-50],\"target\":40}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"nums\":[0,10,20,30,40],\"target\":50}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"nums\":[1000,2000,3000,4000,5000],\"target\":1000}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 16,
+      "stdin": "{\"nums\":[7,4,2,9],\"target\":5}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"nums\":[-3,0,3,6,9,12],\"target\":12}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 18,
+      "stdin": "{\"nums\":[100,200,300,400,500,600,700,800,900],\"target\":800}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 19,
+      "stdin": "{\"nums\":[1,2,3,4,5,6,7,8,9,10],\"target\":10}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 20,
+      "stdin": "{\"nums\":[-1000000000,1000000000],\"target\":1999999999}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"nums\":[10,20,30,40,50],\"target\":90}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 22,
+      "stdin": "{\"nums\":[5,10,15,20,25,30,35,40,45,50],\"target\":45}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 23,
+      "stdin": "{\"nums\":[-50,-40,-30,-20,-10,0,10,20,30,40],\"target\":60}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 24,
+      "stdin": "{\"nums\":[5,10,3,2,50,80],\"target\":3}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 25,
+      "stdin": "{\"nums\":[90,70,20,80,50,120],\"target\":50}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 26,
+      "stdin": "{\"nums\":[1000,2000,3000,4000,5000,6000],\"target\":5000}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 27,
+      "stdin": "{\"nums\":[-10,-20,-30,-40,-50,-60],\"target\":10}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 28,
+      "stdin": "{\"nums\":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],\"target\":14}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 29,
+      "stdin": "{\"nums\":[0,0,0,0,0,10,20,30],\"target\":10}",
+      "expectedStdout": "1"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,42 @@
+{
+  "id": 0,
+  "slug": "make-object-immutable",
+  "title": "Make Object Immutable",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Javascript has the concept of Proxy. That concept is critical to this problem."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Recursively use proxy so that the user of the object is only able to access a proxy object."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Override how set works. It should throw the correct error instead of actually setting a value."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "infinite-method-object",
+    "immutability-helper"
+  ],
+  "hasPythonJudge": false
+}

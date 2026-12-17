@@ -1,0 +1,70 @@
+{
+  "id": 0,
+  "slug": "non-decreasing-array",
+  "title": "Non-decreasing Array",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array"
+  ],
+  "statementMd": "Given an array `nums` with `n` integers, your task is to check if it could become non-decreasing by modifying **at most one element**.\n\nWe define an array is non-decreasing if `nums[i] <= nums[i + 1]` holds for every `i` (**0-based**) such that (`0 <= i <= n - 2`).\n\n \n\n**Example 1:**\n\n```\n\n**Input:** nums = [4,2,3]\n**Output:** true\n**Explanation:** You could modify the first 4 to 1 to get a non-decreasing array.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** nums = [4,2,1]\n**Output:** false\n**Explanation:** You cannot get a non-decreasing array by modifying at most one element.\n\n```\n\n \n\n**Constraints:**\n\n- `n == nums.length`\n\n- `1 <= n <= 104`\n\n- `-105 <= nums[i] <= 105`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def checkPossibility(self, nums: List[int]) -> bool:\n    j = None\n\n    for i in range(len(nums) - 1):\n      if nums[i] > nums[i + 1]:\n        if j is not None:\n          return False\n        j = i\n\n    return j is None or j == 0 or j == len(nums) - 2 or \\\n        nums[j - 1] <= nums[j + 1] or nums[j] <= nums[j + 2]",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public boolean checkPossibility(int[] nums) {\n    int j = -1;\n\n    for (int i = 0; i + 1 < nums.length; ++i)\n      if (nums[i] > nums[i + 1]) {\n        if (j != -1)\n          return false;\n        j = i;\n      }\n\n    return j == -1 || j == 0 || j == nums.length - 2\n        || nums[j - 1] <= nums[j + 1]\n        || nums[j] <= nums[j + 2];\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  bool checkPossibility(vector<int>& nums) {\n    bool modified = false;\n\n    for (int i = 1; i < nums.size(); ++i)\n      if (nums[i] < nums[i - 1]) {\n        if (modified)\n          return false;\n        if (i == 1 || nums[i] >= nums[i - 2])\n          nums[i - 1] = nums[i];  // Decrease previous value\n        else\n          nums[i] = nums[i - 1];  // Increase current value\n        modified = true;\n      }\n\n    return true;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "make-array-non-decreasing-or-non-increasing",
+    "find-good-days-to-rob-the-bank",
+    "count-non-decreasing-subarrays-after-k-operations"
+  ],
+  "hasPythonJudge": false
+}

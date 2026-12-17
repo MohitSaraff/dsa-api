@@ -1,0 +1,69 @@
+{
+  "id": 462,
+  "slug": "range-update-range-query-with-lazy-propagation",
+  "title": "Range Update Range Query with Lazy Propagation",
+  "difficulty": "Hard",
+  "pattern": "trees",
+  "topics": [
+    "dataset",
+    "trees"
+  ],
+  "statementMd": "You are given an array of integers `nums` of size `n` and a series of update and query operations. You need to implement a segment tree with lazy propagation to efficiently handle these operations. The update operation involves adding a value `val` to all elements within a given range `[l, r]`. The query operation involves finding the sum of all elements within a given range `[l, r]`. Your task is to implement the `updateRange` and `queryRange` functions. Return 1 if all queries return the correct result, otherwise return 0.",
+  "constraintsMd": "- -10^5 <= val <= 10^5 for all updates\n- 0 ≤ l ≤ r < n for all updates and queries\n- 1 ≤ number of queries ≤ 10^3\n- 1 ≤ number of updates ≤ 10^3\n- -10^9 ≤ nums[i] ≤ 10^9\n- 1 ≤ n ≤ 10^5",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a trees to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, nums: list, queries: list, updates: list, expected_results: list) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"nums\":[1,2,3,4,5],\"queries\":[{\"l\":0,\"r\":4},{\"l\":1,\"r\":3}],\"updates\":[{\"l\":0,\"r\":2,\"val\":1},{\"l\":2,\"r\":4,\"val\":2}],\"expected_results\":[21,12]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"nums\":[5,2,8,1,9],\"queries\":[{\"l\":0,\"r\":4},{\"l\":2,\"r\":2}],\"updates\":[{\"l\":1,\"r\":3,\"val\":3}],\"expected_results\":[36,11]}",
+      "expectedStdout": "1"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"nums\":[1,2,3,4,5],\"queries\":[{\"l\":0,\"r\":4}],\"updates\":[],\"expected_results\":[15]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"nums\":[1,1,1,1,1],\"queries\":[{\"l\":0,\"r\":4}],\"updates\":[{\"l\":0,\"r\":4,\"val\":10}],\"expected_results\":[55]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"nums\":[1,2,3,4,5],\"queries\":[{\"l\":0,\"r\":4}],\"updates\":[{\"l\":0,\"r\":4,\"val\":-1}],\"expected_results\":[10]}",
+      "expectedStdout": "1"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

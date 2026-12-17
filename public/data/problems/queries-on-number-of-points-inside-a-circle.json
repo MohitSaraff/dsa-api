@@ -1,0 +1,47 @@
+{
+  "id": 0,
+  "slug": "queries-on-number-of-points-inside-a-circle",
+  "title": "Queries on Number of Points Inside a Circle",
+  "difficulty": "Medium",
+  "pattern": "math-geometry",
+  "topics": [
+    "Array",
+    "Math",
+    "Geometry"
+  ],
+  "statementMd": "You are given an array `points` where `points[i] = [xi, yi]` is the coordinates of the `ith` point on a 2D plane. Multiple points can have the **same** coordinates.\n\nYou are also given an array `queries` where `queries[j] = [xj, yj, rj]` describes a circle centered at `(xj, yj)` with a radius of `rj`.\n\nFor each query `queries[j]`, compute the number of points **inside** the `jth` circle. Points **on the border** of the circle are considered **inside**.\n\nReturn *an array *`answer`*, where *`answer[j]`* is the answer to the *`jth`* query*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** points = [[1,3],[3,3],[5,3],[2,2]], queries = [[2,3,1],[4,3,1],[1,1,2]]\n**Output:** [3,2,2]\n**Explanation: **The points and circles are shown above.\nqueries[0] is the green circle, queries[1] is the red circle, and queries[2] is the blue circle.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** points = [[1,1],[2,2],[3,3],[4,4],[5,5]], queries = [[1,2,2],[2,2,2],[4,3,2],[4,3,3]]\n**Output:** [2,3,2,4]\n**Explanation: **The points and circles are shown above.\nqueries[0] is green, queries[1] is red, queries[2] is blue, and queries[3] is purple.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= points.length <= 500`\n\n- `points[i].length == 2`\n\n- `0 <= x​​​​​​i, y​​​​​​i <= 500`\n\n- `1 <= queries.length <= 500`\n\n- `queries[j].length == 3`\n\n- `0 <= xj, yj <= 500`\n\n- `1 <= rj <= 500`\n\n- All coordinates are integers.\n\n \n\n**Follow up:** Could you find the answer for each query in better complexity than `O(n)`?",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "For a point to be inside a circle, the euclidean distance between it and the circle's center needs to be less than or equal to the radius."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Brute force for each circle and iterate overall points and find those inside it."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "count-lattice-points-inside-a-circle",
+    "count-number-of-rectangles-containing-each-point",
+    "check-if-the-rectangle-corner-is-reachable"
+  ],
+  "hasPythonJudge": false
+}

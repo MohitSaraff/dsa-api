@@ -1,0 +1,92 @@
+{
+  "id": 650,
+  "slug": "integer-to-english-words",
+  "title": "Integer to English Words",
+  "difficulty": "Hard",
+  "pattern": "backtracking",
+  "topics": [
+    "Math",
+    "String",
+    "Recursion"
+  ],
+  "statementMd": "Convert a non-negative integer `num` to its English words representation.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** num = 123\n**Output:** \"One Hundred Twenty Three\"\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** num = 12345\n**Output:** \"Twelve Thousand Three Hundred Forty Five\"\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** num = 1234567\n**Output:** \"One Million Two Hundred Thirty Four Thousand Five Hundred Sixty Seven\"\n\n```\n\n \n\n**Constraints:**\n\n- `0 <= num <= 231 - 1`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Did you see a pattern in dividing the number into chunk of words? For example, 123 and 123000."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Group the number by thousands (3 digits). You can write a helper function that takes a number less than 1000 and convert just that chunk to words."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "There are many edge cases. What are some good test cases? Does your code work with input such as 0? Or 1000010? (middle chunk is zero and should not be printed out)"
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n  def numberToWords(self, num: int) -> str:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"s\":\"hello\"}",
+      "expectedStdout": "olleh"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"s\":\"world\"}",
+      "expectedStdout": "dlrow"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 3,
+      "stdin": "{\"s\":\"a\"}",
+      "expectedStdout": "a"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"s\":\"abcdefghijklmnopqrstuvwxyz\"}",
+      "expectedStdout": "zyxwvutsrqponmlkjihgfedcba"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def numberToWords(self, num: int) -> str:\n    if num == 0:\n      return \"Zero\"\n\n    belowTwenty = [\"\",        \"One\",       \"Two\",      \"Three\",\n                   \"Four\",    \"Five\",      \"Six\",      \"Seven\",\n                   \"Eight\",   \"Nine\",      \"Ten\",      \"Eleven\",\n                   \"Twelve\",  \"Thirteen\",  \"Fourteen\", \"Fifteen\",\n                   \"Sixteen\", \"Seventeen\", \"Eighteen\", \"Nineteen\"]\n    tens = [\"\",      \"Ten\",   \"Twenty\",  \"Thirty\", \"Forty\",\n            \"Fifty\", \"Sixty\", \"Seventy\", \"Eighty\", \"Ninety\"]\n\n    def helper(num: int) -> str:\n      if num < 20:\n        s = belowTwenty[num]\n      elif num < 100:\n        s = tens[num // 10] + \" \" + belowTwenty[num % 10]\n      elif num < 1000:\n        s = helper(num // 100) + \" Hundred \" + helper(num % 100)\n      elif num < 1000000:\n        s = helper(num // 1000) + \" Thousand \" + helper(num % 1000)\n      elif num < 1000000000:\n        s = helper(num // 1000000) + \" Million \" + \\\n            helper(num % 1000000)\n      else:\n        s = helper(num // 1000000000) + \" Billion \" + \\\n            helper(num % 1000000000)\n\n      return s.strip()\n\n    return helper(num)",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public String numberToWords(int num) {\n    return num == 0 ? \"Zero\" : helper(num);\n  }\n\n  private final String[] belowTwenty = {\"\",        \"One\",     \"Two\",       \"Three\",    \"Four\",\n                                        \"Five\",    \"Six\",     \"Seven\",     \"Eight\",    \"Nine\",\n                                        \"Ten\",     \"Eleven\",  \"Twelve\",    \"Thirteen\", \"Fourteen\",\n                                        \"Fifteen\", \"Sixteen\", \"Seventeen\", \"Eighteen\", \"Nineteen\"};\n  private final String[] tens = {\"\",      \"\",      \"Twenty\",  \"Thirty\", \"Forty\",\n                                 \"Fifty\", \"Sixty\", \"Seventy\", \"Eighty\", \"Ninety\"};\n\n  private String helper(int num) {\n    StringBuilder s = new StringBuilder();\n\n    if (num < 20)\n      s.append(belowTwenty[num]);\n    else if (num < 100)\n      s.append(tens[num / 10]).append(\" \").append(belowTwenty[num % 10]);\n    else if (num < 1000)\n      s.append(helper(num / 100)).append(\" Hundred \").append(helper(num % 100));\n    else if (num < 1000000)\n      s.append(helper(num / 1000)).append(\" Thousand \").append(helper(num % 1000));\n    else if (num < 1000000000)\n      s.append(helper(num / 1000000)).append(\" Million \").append(helper(num % 1000000));\n    else\n      s.append(helper(num / 1000000000)).append(\" Billion \").append(helper(num % 1000000000));\n\n    return s.toString().trim();\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  string numberToWords(int num) {\n    if (num == 0)\n      return \"Zero\";\n    return helper(num);\n  }\n\n private:\n  const vector<string> belowTwenty{\n      \"\",        \"One\",     \"Two\",       \"Three\",    \"Four\",\n      \"Five\",    \"Six\",     \"Seven\",     \"Eight\",    \"Nine\",\n      \"Ten\",     \"Eleven\",  \"Twelve\",    \"Thirteen\", \"Fourteen\",\n      \"Fifteen\", \"Sixteen\", \"Seventeen\", \"Eighteen\", \"Nineteen\"};\n  const vector<string> tens{\"\",      \"\",      \"Twenty\",  \"Thirty\", \"Forty\",\n                            \"Fifty\", \"Sixty\", \"Seventy\", \"Eighty\", \"Ninety\"};\n\n  string helper(int num) {\n    string s;\n\n    if (num < 20)\n      s = belowTwenty.at(num);\n    else if (num < 100)\n      s = tens.at(num / 10) + \" \" + belowTwenty.at(num % 10);\n    else if (num < 1000)\n      s = helper(num / 100) + \" Hundred \" + helper(num % 100);\n    else if (num < 1000000)\n      s = helper(num / 1000) + \" Thousand \" + helper(num % 1000);\n    else if (num < 1000000000)\n      s = helper(num / 1000000) + \" Million \" + helper(num % 1000000);\n    else\n      s = helper(num / 1000000000) + \" Billion \" + helper(num % 1000000000);\n\n    trim(s);\n    return s;\n  }\n\n  void trim(string& s) {\n    s.erase(0, s.find_first_not_of(' '));\n    s.erase(s.find_last_not_of(' ') + 1);\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "integer-to-roman"
+  ],
+  "hasPythonJudge": false
+}

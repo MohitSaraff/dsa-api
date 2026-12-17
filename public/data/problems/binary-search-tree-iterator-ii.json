@@ -1,0 +1,48 @@
+{
+  "id": 0,
+  "slug": "binary-search-tree-iterator-ii",
+  "title": "Binary Search Tree Iterator II",
+  "difficulty": "Medium",
+  "pattern": "stack",
+  "topics": [
+    "Stack",
+    "Tree",
+    "Design",
+    "Binary Search Tree",
+    "Binary Tree",
+    "Iterator"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "The inorder traversal of a BST gives us the elements in a sorted order."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "We can use a stack to simulate the inorder traversal of the BST."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "We can use another stack as a buffer to store numbers returned from calls to next and use this buffer whenever prev is called."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "binary-search-tree-iterator"
+  ],
+  "hasPythonJudge": false
+}

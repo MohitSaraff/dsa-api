@@ -1,0 +1,70 @@
+{
+  "id": 0,
+  "slug": "plus-one-linked-list",
+  "title": "Plus One Linked List",
+  "difficulty": "Medium",
+  "pattern": "linked-list",
+  "topics": [
+    "Linked List",
+    "Math"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a linked list to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution {\n public:\n  ListNode* plusOne(ListNode* head) {\n    ListNode* dummy = new ListNode(0);\n    ListNode* i = dummy;\n    dummy->next = head;\n\n    while (head) {\n      if (head->val != 9)\n        i = head;\n      head = head->next;\n    }\n    // I point to the rightmost non-9 node\n\n    ++i->val;\n    while (i->next) {\n      i->next->val = 0;\n      i = i->next;\n    }\n\n    return dummy->val == 0 ? dummy->next : dummy;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public ListNode plusOne(ListNode head) {\n    if (head == null)\n      return new ListNode(1);\n    if (addOne(head) == 1)\n      return new ListNode(1, head);\n    return head;\n  }\n\n  private int addOne(ListNode node) {\n    final int carry = node.next == null ? 1 : addOne(node.next);\n    final int sum = node.val + carry;\n    node.val = sum % 10;\n    return sum / 10;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  ListNode* plusOne(ListNode* head) {\n    if (head == nullptr)\n      return new ListNode(1);\n    if (addOne(head) == 1)\n      return new ListNode(1, head);\n    return head;\n  }\n\n private:\n  int addOne(ListNode* node) {\n    const int carry = node->next ? addOne(node->next) : 1;\n    const int sum = node->val + carry;\n    node->val = sum % 10;\n    return sum / 10;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "plus-one",
+    "double-a-number-represented-as-a-linked-list"
+  ],
+  "hasPythonJudge": false
+}

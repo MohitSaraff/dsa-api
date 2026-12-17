@@ -1,0 +1,42 @@
+{
+  "id": 0,
+  "slug": "hexspeak",
+  "title": "Hexspeak",
+  "difficulty": "Easy",
+  "pattern": "math-geometry",
+  "topics": [
+    "Math",
+    "String"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Convert the given number to hexadecimal."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Replace all 0 and 1 with 'O' and 'I'."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Check if the final string has any numerical digits."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,39 @@
+{
+  "id": 0,
+  "slug": "sort-by",
+  "title": "Sort By",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [],
+  "statementMd": "Given an array `arr` and a function `fn`, return a sorted array `sortedArr`. You can assume `fn` only returns numbers and those numbers determine the sort order of `sortedArr`. `sortedArr` must be sorted in **ascending order** by `fn` output.\n\nYou may assume that `fn` will never duplicate numbers for a given array.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** arr = [5, 4, 1, 2, 3], fn = (x) => x\n**Output:** [1, 2, 3, 4, 5]\n**Explanation:** fn simply returns the number passed to it so the array is sorted in ascending order.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** arr = [{\"x\": 1}, {\"x\": 0}, {\"x\": -1}], fn = (d) => d.x\n**Output:** [{\"x\": -1}, {\"x\": 0}, {\"x\": 1}]\n**Explanation:** fn returns the value for the \"x\" key. So the array is sorted based on that value.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** arr = [[3, 4], [5, 2], [10, 1]], fn = (x) => x[1]\n**Output:** [[10, 1], [5, 2], [3, 4]]\n**Explanation:** arr is sorted in ascending order by number at index=1. \n\n```\n\n \n\n**Constraints:**\n\n- `arr` is a valid JSON array\n\n- `fn` is a function that returns a number\n\n- `1 <= arr.length <= 5 * 105`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

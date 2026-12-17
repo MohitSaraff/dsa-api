@@ -1,0 +1,194 @@
+{
+  "id": 210,
+  "slug": "cycle-detection-in-a-directed-graph",
+  "title": "Cycle Detection in a Directed Graph",
+  "difficulty": "Medium",
+  "pattern": "graphs",
+  "topics": [
+    "dataset",
+    "graphs"
+  ],
+  "statementMd": "Given a directed graph represented by an adjacency list, determine if the graph contains a cycle. Return 1 if a cycle exists, and 0 otherwise.",
+  "constraintsMd": "- The adjacency list will be a dictionary where keys are node labels and values are lists of their neighbors.\n- The graph will have at most 100 nodes, labeled from 0 to 99.",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a graphs to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, graph: dict) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"graph\":{\"0\":[1],\"1\":[2],\"2\":[]}}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"graph\":{\"0\":[1,2],\"1\":[0],\"2\":[]}}",
+      "expectedStdout": "1"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"graph\":{\"0\":[1],\"1\":[2],\"2\":[3],\"3\":[4],\"4\":[]}}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"graph\":{\"0\":[1],\"1\":[2],\"2\":[3],\"3\":[0]}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"graph\":{\"0\":[],\"1\":[],\"2\":[]}}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"graph\":{\"0\":[1],\"1\":[2],\"2\":[0,3],\"3\":[]}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"graph\":{\"0\":[1],\"1\":[],\"2\":[3],\"3\":[2]}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"graph\":{\"0\":[1,2],\"1\":[2],\"2\":[3],\"3\":[0,1]}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"graph\":{\"0\":[1],\"1\":[2],\"2\":[3],\"3\":[4],\"4\":[5],\"5\":[6],\"6\":[7],\"7\":[0]}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"graph\":{\"0\":[],\"1\":[2],\"2\":[],\"3\":[],\"4\":[],\"5\":[],\"6\":[],\"7\":[],\"8\":[]}}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"graph\":{\"0\":[1],\"1\":[2],\"2\":[3],\"3\":[4],\"4\":[0]}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"graph\":{\"0\":[0],\"1\":[1],\"2\":[2],\"3\":[3]}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"graph\":{\"0\":[1],\"1\":[2],\"2\":[3],\"3\":[4],\"4\":[5],\"5\":[6],\"6\":[7],\"7\":[8],\"8\":[]}}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"graph\":{\"0\":[1,2],\"1\":[2],\"2\":[0,3],\"3\":[4],\"4\":[5],\"5\":[6],\"6\":[7],\"7\":[]}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"graph\":{\"0\":[1,2,3],\"1\":[4,5],\"2\":[6],\"3\":[7],\"4\":[8],\"5\":[9],\"6\":[10],\"7\":[11],\"8\":[12],\"9\":[13],\"10\":[14],\"11\":[15],\"12\":[16],\"13\":[17],\"14\":[18],\"15\":[19],\"16\":[],\"17\":[],\"18\":[],\"19\":[]}}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"graph\":{\"0\":[1],\"1\":[2],\"2\":[3],\"3\":[4],\"4\":[0,5],\"5\":[6],\"6\":[7],\"7\":[8],\"8\":[]}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 16,
+      "stdin": "{\"graph\":{\"0\":[1],\"1\":[2,0],\"2\":[]}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"graph\":{\"0\":[1,2,3],\"1\":[],\"2\":[3],\"3\":[1]}}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 18,
+      "stdin": "{\"graph\":{\"0\":[1,2],\"1\":[2,3],\"2\":[0],\"3\":[0]}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 19,
+      "stdin": "{\"graph\":{\"0\":[1,2],\"1\":[0],\"2\":[3],\"3\":[1]}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 20,
+      "stdin": "{\"graph\":{\"0\":[0],\"1\":[1],\"2\":[2],\"3\":[3],\"4\":[4]}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"graph\":{\"0\":[1,2],\"1\":[3],\"2\":[0,1],\"3\":[0]}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 22,
+      "stdin": "{\"graph\":{\"0\":[1,2,3],\"1\":[0],\"2\":[1],\"3\":[2]}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 23,
+      "stdin": "{\"graph\":{\"0\":[0,1],\"1\":[2],\"2\":[3],\"3\":[0],\"4\":[5],\"5\":[]}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 24,
+      "stdin": "{\"graph\":{\"0\":[1],\"1\":[2],\"2\":[4],\"3\":[0],\"4\":[]}}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 25,
+      "stdin": "{\"graph\":{\"0\":[1,2],\"1\":[],\"2\":[3],\"3\":[4],\"4\":[0]}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 26,
+      "stdin": "{\"graph\":{\"0\":[1],\"1\":[2],\"2\":[3],\"3\":[4],\"4\":[5],\"5\":[1]}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 27,
+      "stdin": "{\"graph\":{\"0\":[],\"1\":[],\"2\":[3],\"3\":[0],\"4\":[],\"5\":[2]}}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 28,
+      "stdin": "{\"graph\":{\"0\":[1,2,3],\"1\":[4],\"2\":[5],\"3\":[6],\"4\":[7],\"5\":[0],\"6\":[],\"7\":[]}}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 29,
+      "stdin": "{\"graph\":{\"0\":[1],\"1\":[2],\"2\":[3],\"3\":[4],\"4\":[5],\"5\":[6],\"6\":[7],\"7\":[8],\"8\":[0]}}",
+      "expectedStdout": "1"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

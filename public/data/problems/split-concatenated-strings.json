@@ -1,0 +1,68 @@
+{
+  "id": 0,
+  "slug": "split-concatenated-strings",
+  "title": "Split Concatenated Strings",
+  "difficulty": "Medium",
+  "pattern": "greedy",
+  "topics": [
+    "Array",
+    "String",
+    "Greedy"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a greedy to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def splitLoopedString(self, strs: List[str]) -> str:\n    ans = ''\n    sortedStrs = [max(s, s[::-1]) for s in strs]\n\n    for i, sortedStr in enumerate(sortedStrs):\n      for s in (sortedStr, sortedStr[::-1]):\n        for j in range(len(s) + 1):\n          ans = max(\n              ans, s[j:] + ''.join(sortedStrs[i + 1:] + sortedStrs[:i]) + s[:j])\n\n    return ans",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public String splitLoopedString(String[] strs) {\n    String ans = \"\";\n    String[] sortedStrs = new String[strs.length];\n\n    for (int i = 0; i < strs.length; ++i) {\n      final String s = strs[i];\n      final String r = new StringBuilder(s).reverse().toString();\n      sortedStrs[i] = s.compareTo(r) > 0 ? s : r;\n    }\n\n    for (int i = 0; i < sortedStrs.length; ++i)\n      for (final String s :\n           new String[] {sortedStrs[i], new StringBuilder(sortedStrs[i]).reverse().toString()})\n        for (int j = 0; j <= s.length(); ++j) {\n          final String t = s.substring(j) + join(sortedStrs, i) + s.substring(0, j);\n          if (t.compareTo(ans) > 0)\n            ans = t;\n        }\n\n    return ans;\n  }\n\n  private String join(String[] sortedStrs, int i) {\n    StringBuilder sb = new StringBuilder();\n    for (int j = i + 1; j < sortedStrs.length; ++j)\n      sb.append(sortedStrs[j]);\n    for (int j = 0; j < i; ++j)\n      sb.append(sortedStrs[j]);\n    return sb.toString();\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  string splitLoopedString(vector<string>& strs) {\n    string ans;\n    vector<string> sortedStrs;\n\n    for (const string& s : strs)\n      sortedStrs.push_back(max(s, {rbegin(s), rend(s)}));\n\n    for (int i = 0; i < sortedStrs.size(); ++i)\n      for (const string& s :\n           {sortedStrs[i], {rbegin(sortedStrs[i]), rend(sortedStrs[i])}})\n        for (int j = 0; j <= s.length(); ++j)\n          ans = max(ans, s.substr(j) + join(sortedStrs, i) + s.substr(0, j));\n\n    return ans;\n  }\n\n private:\n  string reversed(const string& s) {\n    string r = s;\n    reverse(begin(r), end(r));\n    return r;\n  }\n\n  string join(const vector<string>& sortedStrs, int i) {\n    string joined;\n    for (int j = i + 1; j < sortedStrs.size(); ++j)\n      joined += sortedStrs[j];\n    for (int j = 0; j < i; ++j)\n      joined += sortedStrs[j];\n    return joined;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

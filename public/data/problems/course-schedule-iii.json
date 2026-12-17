@@ -1,0 +1,73 @@
+{
+  "id": 0,
+  "slug": "course-schedule-iii",
+  "title": "Course Schedule III",
+  "difficulty": "Hard",
+  "pattern": "heap-priority-queue",
+  "topics": [
+    "Array",
+    "Greedy",
+    "Sorting",
+    "Heap (Priority Queue)"
+  ],
+  "statementMd": "There are `n` different online courses numbered from `1` to `n`. You are given an array `courses` where `courses[i] = [durationi, lastDayi]` indicate that the `ith` course should be taken **continuously** for `durationi` days and must be finished before or on `lastDayi`.\n\nYou will start on the `1st` day and you cannot take two or more courses simultaneously.\n\nReturn *the maximum number of courses that you can take*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** courses = [[100,200],[200,1300],[1000,1250],[2000,3200]]\n**Output:** 3\nExplanation:\nThere are totally 4 courses, but you can take 3 courses at most:\nFirst, take the 1st course, it costs 100 days so you will finish it on the 100th day, and ready to take the next course on the 101st day.\nSecond, take the 3rd course, it costs 1000 days so you will finish it on the 1100th day, and ready to take the next course on the 1101st day.\nThird, take the 2nd course, it costs 200 days so you will finish it on the 1300th day.\nThe 4th course cannot be taken now, since you will finish it on the 3300th day, which exceeds the closed date.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** courses = [[1,2]]\n**Output:** 1\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** courses = [[3,2],[4,3]]\n**Output:** 0\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= courses.length <= 104`\n\n- `1 <= durationi, lastDayi <= 104`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "During iteration, say I want to add the current course, currentTotalTime being total time of all courses taken till now, but adding the current course might exceed my deadline or it doesn’t.\r\n\r\n1. If it doesn’t, then I have added one new course. Increment the currentTotalTime with duration of current course."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "2. If it exceeds deadline, I can swap current course with current courses that has biggest duration.\r\n* No harm done and I might have just reduced the currentTotalTime, right? \r\n* What preprocessing do I need to do on my course processing order so that this swap is always legal?"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def scheduleCourse(self, courses: List[List[int]]) -> int:\n    time = 0\n    maxHeap = []\n\n    for duration, lastDay in sorted(courses, key=lambda x: x[1]):\n      heapq.heappush(maxHeap, -duration)\n      time += duration\n      # If current course could not be taken, check if it's able to swap with a\n      # Previously taken course with larger duration, to increase the time\n      # Available to take upcoming courses\n      if time > lastDay:\n        time += heapq.heappop(maxHeap)\n\n    return len(maxHeap)",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int scheduleCourse(int[][] courses) {\n    int time = 0;\n    Arrays.sort(courses, (a, b) -> (a[1] - b[1]));\n    Queue<Integer> maxHeap = new PriorityQueue<>((a, b) -> b - a);\n\n    for (int[] c : courses) {\n      final int duration = c[0];\n      final int lastDay = c[1];\n      maxHeap.offer(duration);\n      time += c[0];\n      // If current course could not be taken, check if it's able to swap with a\n      // Previously taken course with larger duration, to increase the time\n      // Available to take upcoming courses\n      if (time > lastDay)\n        time -= maxHeap.poll();\n    }\n\n    return maxHeap.size();\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int scheduleCourse(vector<vector<int>>& courses) {\n    int time = 0;\n    sort(begin(courses), end(courses),\n         [](const auto& a, const auto& b) { return a[1] < b[1]; });\n    priority_queue<int> maxHeap;\n\n    for (const vector<int>& c : courses) {\n      const int duration = c[0];\n      const int lastDay = c[1];\n      maxHeap.push(duration);\n      time += c[0];\n      // If current course could not be taken, check if it's able to swap with a\n      // Previously taken course with larger duration, to increase the time\n      // Available to take upcoming courses\n      if (time > lastDay)\n        time -= maxHeap.top(), maxHeap.pop();\n    }\n\n    return maxHeap.size();\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "course-schedule",
+    "course-schedule-ii",
+    "parallel-courses-iii"
+  ],
+  "hasPythonJudge": false
+}

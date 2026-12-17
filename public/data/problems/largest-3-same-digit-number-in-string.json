@@ -1,0 +1,43 @@
+{
+  "id": 0,
+  "slug": "largest-3-same-digit-number-in-string",
+  "title": "Largest 3-Same-Digit Number in String",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "String"
+  ],
+  "statementMd": "You are given a string `num` representing a large integer. An integer is **good** if it meets the following conditions:\n\n- It is a **substring** of `num` with length `3`.\n\n- It consists of only one unique digit.\n\nReturn *the **maximum good **integer as a **string** or an empty string *`\"\"`* if no such integer exists*.\n\nNote:\n\n- A **substring** is a contiguous sequence of characters within a string.\n\n- There may be **leading zeroes** in `num` or a good integer.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** num = \"6**777**133339\"\n**Output:** \"777\"\n**Explanation:** There are two distinct good integers: \"777\" and \"333\".\n\"777\" is the largest, so we return \"777\".\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** num = \"23**000**19\"\n**Output:** \"000\"\n**Explanation:** \"000\" is the only good integer.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** num = \"42352338\"\n**Output:** \"\"\n**Explanation:** No substring of length 3 consists of only one unique digit. Therefore, there are no good integers.\n\n```\n\n \n\n**Constraints:**\n\n- `3 <= num.length <= 1000`\n\n- `num` only consists of digits.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "We can sequentially check if “999”, “888”, “777”, … , “000” exists in num in that order. The first to be found is the maximum good integer."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "If we cannot find any of the above integers, we return an empty string “”."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "largest-odd-number-in-string"
+  ],
+  "hasPythonJudge": false
+}

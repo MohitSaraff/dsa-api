@@ -1,0 +1,68 @@
+{
+  "id": 0,
+  "slug": "valid-boomerang",
+  "title": "Valid Boomerang",
+  "difficulty": "Easy",
+  "pattern": "math-geometry",
+  "topics": [
+    "Array",
+    "Math",
+    "Geometry"
+  ],
+  "statementMd": "Given an array `points` where `points[i] = [xi, yi]` represents a point on the **X-Y** plane, return `true` *if these points are a **boomerang***.\n\nA **boomerang** is a set of three points that are **all distinct** and **not in a straight line**.\n\n \n\n**Example 1:**\n\n```\n**Input:** points = [[1,1],[2,3],[3,2]]\n**Output:** true\n\n```\n**Example 2:**\n\n```\n**Input:** points = [[1,1],[2,2],[3,3]]\n**Output:** false\n\n```\n\n \n\n**Constraints:**\n\n- `points.length == 3`\n\n- `points[i].length == 2`\n\n- `0 <= xi, yi <= 100`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "3 points form a boomerang if and only if the triangle formed from them has non-zero area."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a math geometry to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def isBoomerang(self, points: List[List[int]]) -> bool:\n    return (points[1][0] - points[0][0]) * (points[2][1] - points[1][1]) != \\\n        (points[1][1] - points[0][1]) * (points[2][0] - points[1][0])",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public boolean isBoomerang(int[][] points) {\n    return (points[1][0] - points[0][0]) * (points[2][1] - points[1][1]) !=\n           (points[1][1] - points[0][1]) * (points[2][0] - points[1][0]);\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  bool isBoomerang(vector<vector<int>>& points) {\n    return (points[1][0] - points[0][0]) * (points[2][1] - points[1][1]) !=\n           (points[1][1] - points[0][1]) * (points[2][0] - points[1][0]);\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,70 @@
+{
+  "id": 0,
+  "slug": "number-of-boomerangs",
+  "title": "Number of Boomerangs",
+  "difficulty": "Medium",
+  "pattern": "math-geometry",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "Math"
+  ],
+  "statementMd": "You are given `n` `points` in the plane that are all **distinct**, where `points[i] = [xi, yi]`. A **boomerang** is a tuple of points `(i, j, k)` such that the distance between `i` and `j` equals the distance between `i` and `k` **(the order of the tuple matters)**.\n\nReturn *the number of boomerangs*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** points = [[0,0],[1,0],[2,0]]\n**Output:** 2\n**Explanation:** The two boomerangs are [[1,0],[0,0],[2,0]] and [[1,0],[2,0],[0,0]].\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** points = [[1,1],[2,2],[3,3]]\n**Output:** 2\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** points = [[1,1]]\n**Output:** 0\n\n```\n\n \n\n**Constraints:**\n\n- `n == points.length`\n\n- `1 <= n <= 500`\n\n- `points[i].length == 2`\n\n- `-104 <= xi, yi <= 104`\n\n- All the points are **unique**.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a math geometry to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def numberOfBoomerangs(self, points: List[List[int]]) -> int:\n    ans = 0\n\n    for x1, y1 in points:\n      count = defaultdict(int)\n      for x2, y2 in points:\n        ans += 2 * count[(x1 - x2)**2 + (y1 - y2)**2]\n        count[(x1 - x2)**2 + (y1 - y2)**2] += 1\n\n    return ans",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int numberOfBoomerangs(int[][] points) {\n    int ans = 0;\n\n    for (int[] p : points) {\n      Map<Integer, Integer> distCount = new HashMap<>();\n      for (int[] q : points) {\n        final int dist = (int) getDist(p, q);\n        distCount.put(dist, distCount.getOrDefault(dist, 0) + 1);\n      }\n      for (final int freq : distCount.values())\n        ans += freq * (freq - 1); // C(freq, 2)\n    }\n\n    return ans;\n  }\n\n  private double getDist(int[] p, int[] q) {\n    return Math.pow(p[0] - q[0], 2) + Math.pow(p[1] - q[1], 2);\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int numberOfBoomerangs(vector<vector<int>>& points) {\n    int ans = 0;\n\n    for (const vector<int>& p : points) {\n      unordered_map<int, int> distCount;\n      for (const vector<int>& q : points) {\n        const int dist = getDist(p, q);\n        ++distCount[dist];\n      }\n      for (const auto& [_, freq] : distCount)\n        ans += freq * (freq - 1);  // C(freq, 2)\n    }\n\n    return ans;\n  }\n\n private:\n  int getDist(const vector<int>& p, const vector<int>& q) {\n    return pow(p[0] - q[0], 2) + pow(p[1] - q[1], 2);\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "line-reflection"
+  ],
+  "hasPythonJudge": false
+}

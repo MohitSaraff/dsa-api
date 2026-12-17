@@ -1,0 +1,46 @@
+{
+  "id": 0,
+  "slug": "maximum-score-of-a-node-sequence",
+  "title": "Maximum Score of a Node Sequence",
+  "difficulty": "Hard",
+  "pattern": "graphs",
+  "topics": [
+    "Array",
+    "Graph",
+    "Sorting",
+    "Enumeration"
+  ],
+  "statementMd": "There is an **undirected** graph with `n` nodes, numbered from `0` to `n - 1`.\n\nYou are given a **0-indexed** integer array `scores` of length `n` where `scores[i]` denotes the score of node `i`. You are also given a 2D integer array `edges` where `edges[i] = [ai, bi]` denotes that there exists an **undirected** edge connecting nodes `ai` and `bi`.\n\nA node sequence is **valid** if it meets the following conditions:\n\n- There is an edge connecting every pair of **adjacent** nodes in the sequence.\n\n- No node appears more than once in the sequence.\n\nThe score of a node sequence is defined as the **sum** of the scores of the nodes in the sequence.\n\nReturn *the **maximum score** of a valid node sequence with a length of *`4`*. *If no such sequence exists, return* *`-1`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** scores = [5,2,9,8,4], edges = [[0,1],[1,2],[2,3],[0,2],[1,3],[2,4]]\n**Output:** 24\n**Explanation:** The figure above shows the graph and the chosen node sequence [0,1,2,3].\nThe score of the node sequence is 5 + 2 + 9 + 8 = 24.\nIt can be shown that no other node sequence has a score of more than 24.\nNote that the sequences [3,1,2,0] and [1,0,2,3] are also valid and have a score of 24.\nThe sequence [0,3,2,4] is not valid since no edge connects nodes 0 and 3.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** scores = [9,20,6,4,11,12], edges = [[0,3],[5,3],[2,4],[1,3]]\n**Output:** -1\n**Explanation:** The figure above shows the graph.\nThere are no valid node sequences of length 4, so we return -1.\n\n```\n\n \n\n**Constraints:**\n\n- `n == scores.length`\n\n- `4 <= n <= 5 * 104`\n\n- `1 <= scores[i] <= 108`\n\n- `0 <= edges.length <= 5 * 104`\n\n- `edges[i].length == 2`\n\n- `0 <= ai, bi <= n - 1`\n\n- `ai != bi`\n\n- There are no duplicate edges.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "For every node sequence of length 4, there are 3 relevant edges. How can we consider valid triplets of edges?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Fix the middle 2 nodes connected by an edge in the node sequence. Can you determine the other 2 nodes that will give the highest possible score?"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "The other 2 nodes must each be connected to one of the middle nodes. If we only consider nodes with the highest scores, how many should we store to ensure we don’t choose duplicate nodes?"
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "get-the-maximum-score"
+  ],
+  "hasPythonJudge": false
+}

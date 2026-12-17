@@ -1,0 +1,44 @@
+{
+  "id": 0,
+  "slug": "capitalize-the-title",
+  "title": "Capitalize the Title",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "String"
+  ],
+  "statementMd": "You are given a string `title` consisting of one or more words separated by a single space, where each word consists of English letters. **Capitalize** the string by changing the capitalization of each word such that:\n\n- If the length of the word is `1` or `2` letters, change all letters to lowercase.\n\n- Otherwise, change the first letter to uppercase and the remaining letters to lowercase.\n\nReturn *the **capitalized** *`title`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** title = \"capiTalIze tHe titLe\"\n**Output:** \"Capitalize The Title\"\n**Explanation:**\nSince all the words have a length of at least 3, the first letter of each word is uppercase, and the remaining letters are lowercase.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** title = \"First leTTeR of EACH Word\"\n**Output:** \"First Letter of Each Word\"\n**Explanation:**\nThe word \"of\" has length 2, so it is all lowercase.\nThe remaining words have a length of at least 3, so the first letter of each remaining word is uppercase, and the remaining letters are lowercase.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** title = \"i lOve leetcode\"\n**Output:** \"i Love Leetcode\"\n**Explanation:**\nThe word \"i\" has length 1, so it is lowercase.\nThe remaining words have a length of at least 3, so the first letter of each remaining word is uppercase, and the remaining letters are lowercase.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= title.length <= 100`\n\n- `title` consists of words separated by a single space without any leading or trailing spaces.\n\n- Each word consists of uppercase and lowercase English letters and is **non-empty**.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Firstly, try to find all the words present in the string."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "On the basis of each word's lengths, simulate the process explained in Problem."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "detect-capital",
+    "to-lower-case"
+  ],
+  "hasPythonJudge": false
+}

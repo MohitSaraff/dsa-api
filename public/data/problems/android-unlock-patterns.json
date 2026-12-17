@@ -1,0 +1,321 @@
+{
+  "id": 664,
+  "slug": "android-unlock-patterns",
+  "title": "Android Unlock Patterns",
+  "difficulty": "Medium",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Dynamic Programming",
+    "Backtracking",
+    "Bit Manipulation",
+    "Bitmask"
+  ],
+  "statementMd": "#729 Anagram\n## Problem Statement\nGiven two strings, determine if they are anagrams of each other. An anagram is a word or phrase formed by rearranging the letters of a different word or phrase, typically using all the original letters exactly once.\n## Example\nFor example, 'listen' and 'silent' are anagrams of each other.\n## Task\nWrite a function that takes two strings as input and returns `true` if they are anagrams of each other, and `false` otherwise.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a dynamic programming to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n  def numberOfPatterns(self, m: int, n: int) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"str1\":\"listen\",\"str2\":\"silent\"}",
+      "expectedStdout": "true"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"str1\":\"hello\",\"str2\":\"world\"}",
+      "expectedStdout": "false"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 9,
+      "stdin": "{\"str1\":\"abcde\",\"str2\":\"edcba\"}",
+      "expectedStdout": "true"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"str1\":\"a\",\"str2\":\"b\"}",
+      "expectedStdout": "false"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"str1\":\"\",\"str2\":\"\"}",
+      "expectedStdout": "true"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"str1\":\"a\",\"str2\":\"a\"}",
+      "expectedStdout": "true"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"str1\":\"ab\",\"str2\":\"ba\"}",
+      "expectedStdout": "true"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"str1\":\"abc\",\"str2\":\"bca\"}",
+      "expectedStdout": "true"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"str1\":\"abcd\",\"str2\":\"dcba\"}",
+      "expectedStdout": "true"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"str1\":\"abcdef\",\"str2\":\"fedcba\"}",
+      "expectedStdout": "true"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"str1\":\"abcdefg\",\"str2\":\"gfedcba\"}",
+      "expectedStdout": "true"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"str1\":\"abcdefgh\",\"str2\":\"hgfedcba\"}",
+      "expectedStdout": "true"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"str1\":\"abcdefghi\",\"str2\":\"ihgfedcba\"}",
+      "expectedStdout": "true"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"str1\":\"abcdefghij\",\"str2\":\"jihgfedcba\"}",
+      "expectedStdout": "true"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"str1\":\"abcdefghijk\",\"str2\":\"kjihgfedcba\"}",
+      "expectedStdout": "true"
+    },
+    {
+      "order": 16,
+      "stdin": "{\"str1\":\"abcdefghijkl\",\"str2\":\"lkjihgfedcba\"}",
+      "expectedStdout": "true"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"str1\":\"abcdefghijklm\",\"str2\":\"mlkjihgfedcba\"}",
+      "expectedStdout": "true"
+    },
+    {
+      "order": 18,
+      "stdin": "{\"str1\":\"abcdefghijklmn\",\"str2\":\"nmlkjihgfedcba\"}",
+      "expectedStdout": "true"
+    },
+    {
+      "order": 19,
+      "stdin": "{\"str1\":\"abcdefghijklmno\",\"str2\":\"onmlkjihgfedcba\"}",
+      "expectedStdout": "true"
+    },
+    {
+      "order": 20,
+      "stdin": "{\"str1\":\"abcdefghijklmnop\",\"str2\":\"ponmlkjihgfedcba\"}",
+      "expectedStdout": "true"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"str1\":\"abcdefghijklmnopq\",\"str2\":\"qponmlkjihgfedcba\"}",
+      "expectedStdout": "true"
+    },
+    {
+      "order": 22,
+      "stdin": "{\"str1\":\"abcdefghijklmnopqr\",\"str2\":\"rqponmlkjihgfedcba\"}",
+      "expectedStdout": "true"
+    },
+    {
+      "order": 23,
+      "stdin": "{\"str1\":\"abcdefghijklmnopqrs\",\"str2\":\"srqponmlkjihgfedcba\"}",
+      "expectedStdout": "true"
+    },
+    {
+      "order": 24,
+      "stdin": "{\"str1\":\"abcdefghijklmnopqrst\",\"str2\":\"tsrqponmlkjihgfedcba\"}",
+      "expectedStdout": "true"
+    },
+    {
+      "order": 25,
+      "stdin": "{\"str1\":\"abcdefghijklmnopqrstu\",\"str2\":\"utsrqponmlkjihgfedcba\"}",
+      "expectedStdout": "true"
+    },
+    {
+      "order": 26,
+      "stdin": "{\"str1\":\"abcdefghijklmnopqrstuv\",\"str2\":\"vutsrqponmlkjihgfedcba\"}",
+      "expectedStdout": "true"
+    },
+    {
+      "order": 27,
+      "stdin": "{\"str1\":\"abcdefghijklmnopqrstuvw\",\"str2\":\"wvutsrqponmlkjihgfedcba\"}",
+      "expectedStdout": "true"
+    },
+    {
+      "order": 28,
+      "stdin": "{\"str1\":\"abcdefghijklmnopqrstuvwx\",\"str2\":\"xwvutsrqponmlkjihgfedcba\"}",
+      "expectedStdout": "true"
+    },
+    {
+      "order": 29,
+      "stdin": "{\"str1\":\"abcdefghijklmnopqrstuvwx\",\"str2\":\"xwvutsrqponmlkjihgfedcb\"}",
+      "expectedStdout": "false"
+    },
+    {
+      "order": 30,
+      "stdin": "{\"str1\":\"abcdefghijklmnopqrstuvwxy\",\"str2\":\"yxwvutsrqponmlkjihgfedcba\"}",
+      "expectedStdout": "true"
+    },
+    {
+      "order": 31,
+      "stdin": "{\"str1\":\"abcdefghijklmnopqrstuvwxy\",\"str2\":\"yxwvutsrqponmlkjihgfedcb\"}",
+      "expectedStdout": "false"
+    },
+    {
+      "order": 32,
+      "stdin": "{\"str1\":\"abcdefghijklmnopqrstuvwxy\",\"str2\":\"yxwvutsrqponmlkjihgfedc\"}",
+      "expectedStdout": "false"
+    },
+    {
+      "order": 33,
+      "stdin": "{\"str1\":\"abcdefghijklmnopqrstuvwxy\",\"str2\":\"yxwvutsrqponmlkjihgfed\"}",
+      "expectedStdout": "false"
+    },
+    {
+      "order": 34,
+      "stdin": "{\"str1\":\"abcdefghijklmnopqrstuvwxy\",\"str2\":\"yxwvutsrqponmlkjihgfe\"}",
+      "expectedStdout": "false"
+    },
+    {
+      "order": 35,
+      "stdin": "{\"str1\":\"abcdefghijklmnopqrstuvwxy\",\"str2\":\"yxwvutsrqponmlkjihgf\"}",
+      "expectedStdout": "false"
+    },
+    {
+      "order": 36,
+      "stdin": "{\"str1\":\"abcdefghijklmnopqrstuvwxy\",\"str2\":\"yxwvutsrqponmlkjihg\"}",
+      "expectedStdout": "false"
+    },
+    {
+      "order": 37,
+      "stdin": "{\"str1\":\"abcdefghijklmnopqrstuvwxy\",\"str2\":\"yxwvutsrqponmlkji\"}",
+      "expectedStdout": "false"
+    },
+    {
+      "order": 38,
+      "stdin": "{\"str1\":\"abcdefghijklmnopqrstuvwxy\",\"str2\":\"yxwvutsrqponml\"}",
+      "expectedStdout": "false"
+    },
+    {
+      "order": 39,
+      "stdin": "{\"str1\":\"abcdefghijklmnopqrstuvwxy\",\"str2\":\"yxwvutsrqpo\"}",
+      "expectedStdout": "false"
+    },
+    {
+      "order": 40,
+      "stdin": "{\"str1\":\"abcdefghijklmnopqrstuvwxy\",\"str2\":\"yxwvutsrq\"}",
+      "expectedStdout": "false"
+    },
+    {
+      "order": 41,
+      "stdin": "{\"str1\":\"abcdefghijklmnopqrstuvwxy\",\"str2\":\"yxwvutsr\"}",
+      "expectedStdout": "false"
+    },
+    {
+      "order": 42,
+      "stdin": "{\"str1\":\"abcdefghijklmnopqrstuvwxy\",\"str2\":\"yxwvuts\"}",
+      "expectedStdout": "false"
+    },
+    {
+      "order": 43,
+      "stdin": "{\"str1\":\"abcdefghijklmnopqrstuvwxy\",\"str2\":\"yxwvut\"}",
+      "expectedStdout": "false"
+    },
+    {
+      "order": 44,
+      "stdin": "{\"str1\":\"abcdefghijklmnopqrstuvwxy\",\"str2\":\"yxwvu\"}",
+      "expectedStdout": "false"
+    },
+    {
+      "order": 45,
+      "stdin": "{\"str1\":\"abcdefghijklmnopqrstuvwxy\",\"str2\":\"yxwv\"}",
+      "expectedStdout": "false"
+    },
+    {
+      "order": 46,
+      "stdin": "{\"str1\":\"abcdefghijklmnopqrstuvwxy\",\"str2\":\"yxw\"}",
+      "expectedStdout": "false"
+    },
+    {
+      "order": 47,
+      "stdin": "{\"str1\":\"abcdefghijklmnopqrstuvwxy\",\"str2\":\"yx\"}",
+      "expectedStdout": "false"
+    },
+    {
+      "order": 48,
+      "stdin": "{\"str1\":\"abcdefghijklmnopqrstuvwxy\",\"str2\":\"y\"}",
+      "expectedStdout": "false"
+    },
+    {
+      "order": 49,
+      "stdin": "{\"str1\":\"abcdefghijklmnopqrstuvwxy\",\"str2\":\"\"}",
+      "expectedStdout": "false"
+    },
+    {
+      "order": 50,
+      "stdin": "{\"str1\":\"\",\"str2\":\"yxwvutsrqponmlkjihgfedcba\"}",
+      "expectedStdout": "false"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def numberOfPatterns(self, m: int, n: int) -> int:\n    seen = set()\n    accross = [[0] * 10 for _ in range(10)]\n\n    accross[1][3] = accross[3][1] = 2\n    accross[1][7] = accross[7][1] = 4\n    accross[3][9] = accross[9][3] = 6\n    accross[7][9] = accross[9][7] = 8\n    accross[1][9] = accross[9][1] = accross[2][8] = accross[8][2] = \\\n        accross[3][7] = accross[7][3] = accross[4][6] = accross[6][4] = 5\n\n    def dfs(u: int, depth: int) -> int:\n      if depth > n:\n        return 0\n\n      seen.add(u)\n      ans = 1 if depth >= m else 0\n\n      for v in range(1, 10):\n        if v == u or v in seen:\n          continue\n        accrossed = accross[u][v]\n        if not accrossed or accrossed in seen:\n          ans += dfs(v, depth + 1)\n\n      seen.remove(u)\n      return ans\n\n    # 1, 3, 7, 9 are symmetric\n    # 2, 4, 6, 8 are symmetric\n    return dfs(1, 1) * 4 + dfs(2, 1) * 4 + dfs(5, 1)",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int numberOfPatterns(int m, int n) {\n    int ans = 0;\n    int[][] across = new int[10][10];\n    boolean[] seen = new boolean[10];\n\n    across[1][3] = across[3][1] = 2;\n    across[1][7] = across[7][1] = 4;\n    across[3][9] = across[9][3] = 6;\n    across[7][9] = across[9][7] = 8;\n    across[1][9] = across[9][1] = across[2][8] = across[8][2] = across[3][7] = across[7][3] =\n        across[4][6] = across[6][4] = 5;\n\n    ans += dfs(m, n, 1, 1, seen, across) * 4; // 1, 3, 7, 9 are symmetric\n    ans += dfs(m, n, 2, 1, seen, across) * 4; // 2, 4, 6, 8 are symmetric\n    ans += dfs(m, n, 5, 1, seen, across);     // 5\n    return ans;\n  }\n\n  private int dfs(int m, int n, int u, int level, boolean[] seen, int[][] across) {\n    if (level > n)\n      return 0;\n\n    seen[u] = true;\n    int ans = level >= m;\n\n    for (int v = 1; v <= 9; ++v) {\n      if (v == u || seen[v])\n        continue;\n      final int acrossed = across[u][v];\n      if (acrossed == 0 || seen[acrossed])\n        ans += dfs(m, n, v, level + 1, seen, across);\n    }\n\n    seen[u] = false;\n    return ans;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int numberOfPatterns(int m, int n) {\n    int ans = 0;\n    vector<vector<int>> across(10, vector<int>(10));\n    vector<bool> seen(10);\n\n    across[1][3] = across[3][1] = 2;\n    across[1][7] = across[7][1] = 4;\n    across[3][9] = across[9][3] = 6;\n    across[7][9] = across[9][7] = 8;\n    across[1][9] = across[9][1] = across[2][8] = across[8][2] = across[3][7] =\n        across[7][3] = across[4][6] = across[6][4] = 5;\n\n    ans += dfs(m, n, 1, 1, seen, across) * 4;  // 1, 3, 7, 9 are symmetric\n    ans += dfs(m, n, 2, 1, seen, across) * 4;  // 2, 4, 6, 8 are symmetric\n    ans += dfs(m, n, 5, 1, seen, across);      // 5\n    return ans;\n  }\n\n private:\n  int dfs(int m, int n, int u, int depth, vector<bool>& seen,\n          const vector<vector<int>>& across) {\n    if (depth > n)\n      return 0;\n\n    seen[u] = true;\n    int ans = depth >= m ? 1 : 0;\n\n    for (int v = 1; v <= 9; ++v) {\n      if (v == u || seen[v])\n        continue;\n      const int acrossed = across[u][v];\n      if (acrossed == 0 || seen[acrossed])\n        ans += dfs(m, n, v, depth + 1, seen, across);\n    }\n\n    seen[u] = false;\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

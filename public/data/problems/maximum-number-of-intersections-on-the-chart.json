@@ -1,0 +1,44 @@
+{
+  "id": 0,
+  "slug": "maximum-number-of-intersections-on-the-chart",
+  "title": "Maximum Number of Intersections on the Chart",
+  "difficulty": "Hard",
+  "pattern": "trees",
+  "topics": [
+    "Array",
+    "Math",
+    "Binary Indexed Tree",
+    "Geometry"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "We move a horizontal line from the bottom of the chart to the top."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "For each point we reach, the number of intersections might change, so we have to count it."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "If a point we just reached is lower than its previous/next point, the number of intersections increases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

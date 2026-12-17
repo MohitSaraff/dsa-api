@@ -1,0 +1,48 @@
+{
+  "id": 0,
+  "slug": "tree-diameter",
+  "title": "Tree Diameter",
+  "difficulty": "Medium",
+  "pattern": "trees",
+  "topics": [
+    "Tree",
+    "Depth-First Search",
+    "Breadth-First Search",
+    "Graph",
+    "Topological Sort"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Start at any node A and traverse the tree to find the furthest node from it, let's call it B."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Having found the furthest node B, traverse the tree from B to find the furthest node from it, lets call it C."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "The distance between B and C is the tree diameter."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "count-subtrees-with-max-distance-between-cities",
+    "find-minimum-diameter-after-merging-two-trees"
+  ],
+  "hasPythonJudge": false
+}

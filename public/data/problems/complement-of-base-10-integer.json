@@ -1,0 +1,66 @@
+{
+  "id": 0,
+  "slug": "complement-of-base-10-integer",
+  "title": "Complement of Base 10 Integer",
+  "difficulty": "Easy",
+  "pattern": "bit-manipulation",
+  "topics": [
+    "Bit Manipulation"
+  ],
+  "statementMd": "The **complement** of an integer is the integer you get when you flip all the `0`'s to `1`'s and all the `1`'s to `0`'s in its binary representation.\n\n- For example, The integer `5` is `\"101\"` in binary and its **complement** is `\"010\"` which is the integer `2`.\n\nGiven an integer `n`, return *its complement*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** n = 5\n**Output:** 2\n**Explanation:** 5 is \"101\" in binary, with complement \"010\" in binary, which is 2 in base-10.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** n = 7\n**Output:** 0\n**Explanation:** 7 is \"111\" in binary, with complement \"000\" in binary, which is 0 in base-10.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** n = 10\n**Output:** 5\n**Explanation:** 10 is \"1010\" in binary, with complement \"0101\" in binary, which is 5 in base-10.\n\n```\n\n \n\n**Constraints:**\n\n- `0 <= n < 109`\n\n \n\n**Note:** This question is the same as 476: https://leetcode.com/problems/number-complement/",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "A binary number plus its complement will equal 111....111 in binary.  Also, N = 0 is a corner case."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a bit manipulation to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def bitwiseComplement(self, N: int) -> int:\n    mask = 1\n\n    while mask < N:\n      mask = (mask << 1) + 1\n\n    return mask ^ N",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int bitwiseComplement(int N) {\n    int mask = 1;\n\n    while (mask < N)\n      mask = (mask << 1) + 1;\n\n    return mask ^ N;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int bitwiseComplement(int N) {\n    int mask = 1;\n\n    while (mask < N)\n      mask = (mask << 1) + 1;\n\n    return mask ^ N;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,69 @@
+{
+  "id": 420,
+  "slug": "check-mst-edge",
+  "title": "Check MST Edge",
+  "difficulty": "Hard",
+  "pattern": "trees",
+  "topics": [
+    "dataset",
+    "trees"
+  ],
+  "statementMd": "Given a graph represented by a list of edges and their weights, and a specific edge (u, v), determine if the given edge is part of ANY Minimum Spanning Tree (MST) of the graph. Return 1 if it is, otherwise return 0. Assume the graph is connected. The graph is represented as a list of edges where each edge is a tuple (u, v, weight).",
+  "constraintsMd": "- 1 <= weight <= 1000\n- 0 <= u, v < num_nodes\n- 1 <= number of edges <= num_nodes * (num_nodes - 1) / 2\n- 1 <= num_nodes <= 100",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a trees to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, edges: list, num_nodes: int, edge_to_check: list) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"edges\":[[0,1,1],[0,2,2],[1,2,3],[1,3,5],[2,3,4]],\"num_nodes\":4,\"edge_to_check\":[0,1]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"edges\":[[0,1,5],[0,2,10],[1,2,3],[1,3,2],[2,3,1]],\"num_nodes\":4,\"edge_to_check\":[0,2]}",
+      "expectedStdout": "0"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"edges\":[[0,1,1],[0,2,2],[1,2,3],[1,3,5],[2,3,4],[3,4,1]],\"num_nodes\":5,\"edge_to_check\":[3,4]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"edges\":[[0,1,1],[1,2,1],[0,2,2]],\"num_nodes\":3,\"edge_to_check\":[0,2]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"edges\":[[0,1,1],[1,2,1],[0,2,2]],\"num_nodes\":3,\"edge_to_check\":[0,1]}",
+      "expectedStdout": "1"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,45 @@
+{
+  "id": 0,
+  "slug": "transform-array-by-parity",
+  "title": "Transform Array by Parity",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Sorting",
+    "Counting"
+  ],
+  "statementMd": "You are given an integer array `nums`. Transform `nums` by performing the following operations in the **exact** order specified:\n\n- Replace each even number with 0.\n\n- Replace each odd numbers with 1.\n\n- Sort the modified array in **non-decreasing** order.\n\nReturn the resulting array after performing these operations.\n\n \n\n**Example 1:**\n\n**Input:** nums = [4,3,2,1]\n\n**Output:** [0,0,1,1]\n\n**Explanation:**\n\n- Replace the even numbers (4 and 2) with 0 and the odd numbers (3 and 1) with 1. Now, `nums = [0, 1, 0, 1]`.\n\n- After sorting `nums` in non-descending order, `nums = [0, 0, 1, 1]`.\n\n**Example 2:**\n\n**Input:** nums = [1,5,1,4,2]\n\n**Output:** [0,0,1,1,1]\n\n**Explanation:**\n\n- Replace the even numbers (4 and 2) with 0 and the odd numbers (1, 5 and 1) with 1. Now, `nums = [1, 1, 1, 0, 0]`.\n\n- After sorting `nums` in non-descending order, `nums = [0, 0, 1, 1, 1]`.\n\n \n\n**Constraints:**\n\n- `1 <= nums.length <= 100`\n\n- `1 <= nums[i] <= 1000`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Let `x` be the number of even numbers, and `y` be the number of odd numbers. Output `0` `x` times, followed by `1` `y` times."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "odd-even-linked-list"
+  ],
+  "hasPythonJudge": false
+}

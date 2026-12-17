@@ -1,0 +1,69 @@
+{
+  "id": 58,
+  "slug": "maximum-events-attended-with-constraints",
+  "title": "Maximum Events Attended with Constraints",
+  "difficulty": "Hard",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "arrays",
+    "dataset"
+  ],
+  "statementMd": "You are given an array of events where events[i] = [startDayi, endDayi, valuei]. The startDayi and endDayi represent the start and end day of the ith event, and valuei represents the value you will gain by attending this event. You can only attend one event at a time. Also, you can only attend a maximum of 'k' events. Your task is to find the maximum sum of values you can obtain by attending at most 'k' events.",
+  "constraintsMd": "- 1 <= k <= events.length\n- 1 <= valuei <= 10^5\n- 1 <= startDayi <= endDayi <= 10^5\n- events[i].length == 3\n- 1 <= events.length <= 10^5",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, k: int, events: list) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"k\":2,\"events\":[[1,2,4],[3,4,3],[2,3,1]]}",
+      "expectedStdout": "7"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"k\":1,\"events\":[[1,2,4],[3,4,3],[2,3,1]]}",
+      "expectedStdout": "4"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"k\":2,\"events\":[[1,3,2],[2,4,3],[3,5,4],[4,6,1]]}",
+      "expectedStdout": "6"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"k\":1,\"events\":[[1,5,5],[1,5,4],[3,5,1]]}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"k\":3,\"events\":[[1,2,10],[2,3,20],[3,4,30]]}",
+      "expectedStdout": "60"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

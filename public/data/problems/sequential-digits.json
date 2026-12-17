@@ -1,0 +1,41 @@
+{
+  "id": 0,
+  "slug": "sequential-digits",
+  "title": "Sequential Digits",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Enumeration"
+  ],
+  "statementMd": "An integer has *sequential digits* if and only if each digit in the number is one more than the previous digit.\n\nReturn a **sorted** list of all the integers in the range `[low, high]` inclusive that have sequential digits.\n\n \n\n**Example 1:**\n\n```\n**Input:** low = 100, high = 300\n**Output:** [123,234]\n\n```\n**Example 2:**\n\n```\n**Input:** low = 1000, high = 13000\n**Output:** [1234,2345,3456,4567,5678,6789,12345]\n\n```\n\n \n\n**Constraints:**\n\n- `10 <= low <= high <= 10^9`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Generate all numbers with sequential digits and check if they are in the given range."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Fix the starting digit then do a recursion that tries to append all valid digits."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

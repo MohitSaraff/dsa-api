@@ -1,0 +1,39 @@
+{
+  "id": 0,
+  "slug": "return-length-of-arguments-passed",
+  "title": "Return Length of Arguments Passed",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [],
+  "statementMd": "Write a function `argumentsLength` that returns the count of arguments passed to it.\n \n\n**Example 1:**\n\n```\n\n**Input:** args = [5]\n**Output:** 1\n**Explanation:**\nargumentsLength(5); // 1\n\nOne value was passed to the function so it should return 1.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** args = [{}, null, \"3\"]\n**Output:** 3\n**Explanation:**\nargumentsLength({}, null, \"3\"); // 3\n\nThree values were passed to the function so it should return 3.\n\n```\n\n \n\n**Constraints:**\n\n- `args` is a valid JSON array\n\n- `0 <= args.length <= 100`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

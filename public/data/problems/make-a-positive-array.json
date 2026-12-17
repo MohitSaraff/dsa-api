@@ -1,0 +1,43 @@
+{
+  "id": 0,
+  "slug": "make-a-positive-array",
+  "title": "Make a Positive Array",
+  "difficulty": "Medium",
+  "pattern": "greedy",
+  "topics": [
+    "Array",
+    "Greedy",
+    "Prefix Sum"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Only check subarrays up to a specific size."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Find the subarrays containing between 3 and 5 elements with a non-positive total sum."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Use a greedy approach to assign certain indices the maximum value."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

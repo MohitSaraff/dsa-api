@@ -1,0 +1,41 @@
+{
+  "id": 0,
+  "slug": "button-with-longest-push-time",
+  "title": "Button with Longest Push Time",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array"
+  ],
+  "statementMd": "You are given a 2D array `events` which represents a sequence of events where a child pushes a series of buttons on a keyboard.\n\nEach `events[i] = [indexi, timei]` indicates that the button at index `indexi` was pressed at time `timei`.\n\n- The array is **sorted** in increasing order of `time`.\n\n- The time taken to press a button is the difference in time between consecutive button presses. The time for the first button is simply the time at which it was pressed.\n\nReturn the `index` of the button that took the **longest** time to push. If multiple buttons have the same longest time, return the button with the **smallest** `index`.\n\n \n\n**Example 1:**\n\n**Input:** events = [[1,2],[2,5],[3,9],[1,15]]\n\n**Output:** 1\n\n**Explanation:**\n\n- Button with index 1 is pressed at time 2.\n\n- Button with index 2 is pressed at time 5, so it took `5 - 2 = 3` units of time.\n\n- Button with index 3 is pressed at time 9, so it took `9 - 5 = 4` units of time.\n\n- Button with index 1 is pressed again at time 15, so it took `15 - 9 = 6` units of time.\n\n**Example 2:**\n\n**Input:** events = [[10,5],[1,7]]\n\n**Output:** 10\n\n**Explanation:**\n\n- Button with index 10 is pressed at time 5.\n\n- Button with index 1 is pressed at time 7, so it took `7 - 5 = 2` units of time.\n\n \n\n**Constraints:**\n\n- `1 <= events.length <= 1000`\n\n- `events[i] == [indexi, timei]`\n\n- `1 <= indexi, timei <= 105`\n\n- The input is generated such that `events` is sorted in increasing order of `timei`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

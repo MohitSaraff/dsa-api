@@ -1,0 +1,41 @@
+{
+  "id": 0,
+  "slug": "get-highest-answer-rate-question",
+  "title": "Get Highest Answer Rate Question",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Database"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Try to find all question ids by group"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Try to find each group answer number and show number."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Rank all the rates (answer/(answer+show)) and return the max one"
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

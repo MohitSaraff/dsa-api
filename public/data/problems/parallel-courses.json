@@ -1,0 +1,46 @@
+{
+  "id": 0,
+  "slug": "parallel-courses",
+  "title": "Parallel Courses",
+  "difficulty": "Medium",
+  "pattern": "graphs",
+  "topics": [
+    "Graph",
+    "Topological Sort"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Try to think of it as a graph problem. It will be impossible to study all the courses if the graph had a cycle."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "The graph is a directed acyclic graph (DAG). The answer is the longes path in this DAG."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "You can use DP to find the longest path in the DAG."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "course-schedule-ii",
+    "parallel-courses-ii",
+    "parallel-courses-iii"
+  ],
+  "hasPythonJudge": false
+}

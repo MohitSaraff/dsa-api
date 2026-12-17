@@ -1,0 +1,76 @@
+{
+  "id": 0,
+  "slug": "flatten-nested-list-iterator",
+  "title": "Flatten Nested List Iterator",
+  "difficulty": "Medium",
+  "pattern": "stack",
+  "topics": [
+    "Stack",
+    "Tree",
+    "Depth-First Search",
+    "Design",
+    "Queue",
+    "Iterator"
+  ],
+  "statementMd": "You are given a nested list of integers `nestedList`. Each element is either an integer or a list whose elements may also be integers or other lists. Implement an iterator to flatten it.\n\nImplement the `NestedIterator` class:\n\n- `NestedIterator(List<NestedInteger> nestedList)` Initializes the iterator with the nested list `nestedList`.\n\n- `int next()` Returns the next integer in the nested list.\n\n- `boolean hasNext()` Returns `true` if there are still some integers in the nested list and `false` otherwise.\n\nYour code will be tested with the following pseudocode:\n\n```\n\ninitialize iterator with nestedList\nres = []\nwhile iterator.hasNext()\n    append iterator.next() to the end of res\nreturn res\n\n```\n\nIf `res` matches the expected flattened list, then your code will be judged as correct.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** nestedList = [[1,1],2,[1,1]]\n**Output:** [1,1,2,1,1]\n**Explanation:** By calling next repeatedly until hasNext returns false, the order of elements returned by next should be: [1,1,2,1,1].\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** nestedList = [1,[4,[6]]]\n**Output:** [1,4,6]\n**Explanation:** By calling next repeatedly until hasNext returns false, the order of elements returned by next should be: [1,4,6].\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= nestedList.length <= 500`\n\n- The values of the integers in the nested list is in the range `[-106, 106]`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a stack to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass NestedIterator:\n  def __init__(self, nestedList: List[NestedInteger]):\n    self.q = deque()\n    self.addInteger(nestedList)\n\n  def next(self) -> int:\n    return self.q.popleft()\n\n  def hasNext(self) -> bool:\n    return self.q\n\n  def addInteger(self, nestedList: List[NestedInteger]) -> None:\n    for ni in nestedList:\n      if ni.isInteger():\n        self.q.append(ni.getInteger())\n      else:\n        self.addInteger(ni.getList())",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "public class NestedIterator implements Iterator<Integer> {\n  public NestedIterator(List<NestedInteger> nestedList) {\n    addInteger(nestedList);\n  }\n\n  @Override\n  public Integer next() {\n    return q.poll();\n  }\n\n  @Override\n  public boolean hasNext() {\n    return !q.isEmpty();\n  }\n\n  private Queue<Integer> q = new ArrayDeque<>();\n\n  private void addInteger(final List<NestedInteger> nestedList) {\n    for (final NestedInteger ni : nestedList)\n      if (ni.isInteger())\n        q.offer(ni.getInteger());\n      else\n        addInteger(ni.getList());\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class NestedIterator {\n public:\n  NestedIterator(vector<NestedInteger>& nestedList) {\n    addInteger(nestedList);\n  }\n\n  int next() {\n    const int num = q.front();\n    q.pop();\n    return num;\n  }\n\n  bool hasNext() {\n    return !q.empty();\n  }\n\n private:\n  queue<int> q;\n\n  void addInteger(const vector<NestedInteger>& nestedList) {\n    for (const NestedInteger& ni : nestedList)\n      if (ni.isInteger())\n        q.push(ni.getInteger());\n      else\n        addInteger(ni.getList());\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "flatten-2d-vector",
+    "zigzag-iterator",
+    "mini-parser",
+    "array-nesting"
+  ],
+  "hasPythonJudge": false
+}

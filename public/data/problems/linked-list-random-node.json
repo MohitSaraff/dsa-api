@@ -1,0 +1,63 @@
+{
+  "id": 0,
+  "slug": "linked-list-random-node",
+  "title": "Linked List Random Node",
+  "difficulty": "Medium",
+  "pattern": "linked-list",
+  "topics": [
+    "Linked List",
+    "Math",
+    "Reservoir Sampling",
+    "Randomized"
+  ],
+  "statementMd": "Given a singly linked list, return a random node's value from the linked list. Each node must have the **same probability** of being chosen.\n\nImplement the `Solution` class:\n\n- `Solution(ListNode head)` Initializes the object with the head of the singly-linked list `head`.\n\n- `int getRandom()` Chooses a node randomly from the list and returns its value. All the nodes of the list should be equally likely to be chosen.\n\n \n\n**Example 1:**\n\n```\n\n**Input**\n[\"Solution\", \"getRandom\", \"getRandom\", \"getRandom\", \"getRandom\", \"getRandom\"]\n[[[1, 2, 3]], [], [], [], [], []]\n**Output**\n[null, 1, 3, 2, 2, 3]\n\n**Explanation**\nSolution solution = new Solution([1, 2, 3]);\nsolution.getRandom(); // return 1\nsolution.getRandom(); // return 3\nsolution.getRandom(); // return 2\nsolution.getRandom(); // return 2\nsolution.getRandom(); // return 3\n// getRandom() should return either 1, 2, or 3 randomly. Each element should have equal probability of returning.\n\n```\n\n \n\n**Constraints:**\n\n- The number of nodes in the linked list will be in the range `[1, 104]`.\n\n- `-104 <= Node.val <= 104`\n\n- At most `104` calls will be made to `getRandom`.\n\n \n\n**Follow up:**\n\n- What if the linked list is extremely large and its length is unknown to you?\n\n- Could you solve this efficiently without using extra space?",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a linked list to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  /**\n   * @param head The linked list's head. Note that the head is guaranteed to be\n   *             not null, so it contains at least one node.\n   */\n  public Solution(ListNode head) {\n    this.head = head;\n  }\n\n  /** Returns a random node's value. */\n  public int getRandom() {\n    int ans = -1;\n    int i = 1;\n\n    for (ListNode curr = head; curr != null; curr = curr.next, ++i)\n      if (rand.nextInt(i) == i - 1)\n        ans = curr.val;\n\n    return ans;\n  }\n\n  private ListNode head;\n  private Random rand = new Random();\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  /** @param head The linked list's head.\n      Note that the head is guaranteed to be not null, so it contains at least\n     one node. */\n  Solution(ListNode* head) : head(head) {}\n\n  /** Returns a random node's value. */\n  int getRandom() {\n    int ans = -1;\n    int i = 1;\n\n    for (ListNode* curr = head; curr; curr = curr->next, ++i)\n      if (rand() % i == 0)\n        ans = curr->val;\n\n    return ans;\n  }\n\n private:\n  ListNode* head;\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "random-pick-index"
+  ],
+  "hasPythonJudge": false
+}

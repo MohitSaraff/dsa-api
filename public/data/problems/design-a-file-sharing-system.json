@@ -1,0 +1,47 @@
+{
+  "id": 0,
+  "slug": "design-a-file-sharing-system",
+  "title": "Design a File Sharing System",
+  "difficulty": "Medium",
+  "pattern": "heap-priority-queue",
+  "topics": [
+    "Hash Table",
+    "Design",
+    "Sorting",
+    "Heap (Priority Queue)",
+    "Data Stream"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Try to solve it by keeping for each file chunk, the users who have this chunk."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Try to solve it by keeping all the users in the system with their owned chunks, and when you request a chunk, check all users for it."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "design-twitter"
+  ],
+  "hasPythonJudge": false
+}

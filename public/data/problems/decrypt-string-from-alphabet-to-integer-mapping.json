@@ -1,0 +1,41 @@
+{
+  "id": 0,
+  "slug": "decrypt-string-from-alphabet-to-integer-mapping",
+  "title": "Decrypt String from Alphabet to Integer Mapping",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "String"
+  ],
+  "statementMd": "You are given a string `s` formed by digits and `'#'`. We want to map `s` to English lowercase characters as follows:\n\n- Characters (`'a'` to `'i'`) are represented by (`'1'` to `'9'`) respectively.\n\n- Characters (`'j'` to `'z'`) are represented by (`'10#'` to `'26#'`) respectively.\n\nReturn *the string formed after mapping*.\n\nThe test cases are generated so that a unique mapping will always exist.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** s = \"10#11#12\"\n**Output:** \"jkab\"\n**Explanation:** \"j\" -> \"10#\" , \"k\" -> \"11#\" , \"a\" -> \"1\" , \"b\" -> \"2\".\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** s = \"1326#\"\n**Output:** \"acz\"\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= s.length <= 1000`\n\n- `s` consists of digits and the `'#'` letter.\n\n- `s` will be a valid string such that mapping is always possible.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Scan from right to left, in each step of the scanning check whether there is a trailing \"#\" 2 indexes away."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

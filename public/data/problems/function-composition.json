@@ -1,0 +1,42 @@
+{
+  "id": 0,
+  "slug": "function-composition",
+  "title": "Function Composition",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [],
+  "statementMd": "Given an array of functions `[f1, f2, f3, ..., fn]`, return a new function `fn` that is the **function composition** of the array of functions.\n\nThe **function composition** of `[f(x), g(x), h(x)]` is `fn(x) = f(g(h(x)))`.\n\nThe **function composition** of an empty list of functions is the **identity function** `f(x) = x`.\n\nYou may assume each function in the array accepts one integer as input and returns one integer as output.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** functions = [x => x + 1, x => x * x, x => 2 * x], x = 4\n**Output:** 65\n**Explanation:**\nEvaluating from right to left ...\nStarting with x = 4.\n2 * (4) = 8\n(8) * (8) = 64\n(64) + 1 = 65\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** functions = [x => 10 * x, x => 10 * x, x => 10 * x], x = 1\n**Output:** 1000\n**Explanation:**\nEvaluating from right to left ...\n10 * (1) = 10\n10 * (10) = 100\n10 * (100) = 1000\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** functions = [], x = 42\n**Output:** 42\n**Explanation:**\nThe composition of zero functions is the identity function\n```\n\n \n\n**Constraints:**\n\n- `-1000 <= x <= 1000`\n\n- `0 <= functions.length <= 1000`\n\n- all functions accept and return a single integer",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Start by returning a function that takes in a number and returns a number."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Call each of the functions in the correct order. Each time passing the output of the previous function into the next function."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "memoize",
+    "counter"
+  ],
+  "hasPythonJudge": false
+}

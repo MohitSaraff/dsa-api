@@ -1,0 +1,65 @@
+{
+  "id": 0,
+  "slug": "kth-smallest-number-in-multiplication-table",
+  "title": "Kth Smallest Number in Multiplication Table",
+  "difficulty": "Hard",
+  "pattern": "binary-search",
+  "topics": [
+    "Math",
+    "Binary Search"
+  ],
+  "statementMd": "Nearly everyone has used the Multiplication Table. The multiplication table of size `m x n` is an integer matrix `mat` where `mat[i][j] == i * j` (**1-indexed**).\n\nGiven three integers `m`, `n`, and `k`, return *the *`kth`* smallest element in the *`m x n`* multiplication table*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** m = 3, n = 3, k = 5\n**Output:** 3\n**Explanation:** The 5th smallest number is 3.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** m = 2, n = 3, k = 6\n**Output:** 6\n**Explanation:** The 6th smallest number is 6.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= m, n <= 3 * 104`\n\n- `1 <= k <= m * n`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a binary search to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int findKthNumber(int m, int n, int k) {\n    int l = 1;\n    int r = m * n;\n\n    while (l < r) {\n      final int mid = (l + r) / 2;\n      if (numsNoGreaterThan(m, n, mid) >= k)\n        r = mid;\n      else\n        l = mid + 1;\n    }\n\n    return l;\n  }\n\n  private int numsNoGreaterThan(int m, int n, int target) {\n    int count = 0;\n    // For each row i, count # of numbers <= target\n    for (int i = 1; i <= m; ++i)\n      count += Math.min(target / i, n);\n    return count;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int findKthNumber(int m, int n, int k) {\n    int l = 1;\n    int r = m * n;\n\n    auto numsNoGreaterThan = [&](int target) {\n      int count = 0;\n      // For each row i, count # of numbers <= target\n      for (int i = 1; i <= m; ++i)\n        count += min(target / i, n);\n      return count;\n    };\n\n    while (l < r) {\n      const int mid = (l + r) / 2;\n      if (numsNoGreaterThan(mid) >= k)\n        r = mid;\n      else\n        l = mid + 1;\n    }\n\n    return l;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "kth-smallest-element-in-a-sorted-matrix",
+    "find-k-th-smallest-pair-distance",
+    "k-th-smallest-prime-fraction",
+    "minimum-time-to-eat-all-grains",
+    "kth-smallest-amount-with-single-denomination-combination"
+  ],
+  "hasPythonJudge": false
+}

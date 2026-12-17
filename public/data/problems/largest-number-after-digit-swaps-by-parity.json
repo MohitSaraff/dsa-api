@@ -1,0 +1,48 @@
+{
+  "id": 0,
+  "slug": "largest-number-after-digit-swaps-by-parity",
+  "title": "Largest Number After Digit Swaps by Parity",
+  "difficulty": "Easy",
+  "pattern": "heap-priority-queue",
+  "topics": [
+    "Sorting",
+    "Heap (Priority Queue)"
+  ],
+  "statementMd": "You are given a positive integer `num`. You may swap any two digits of `num` that have the same **parity** (i.e. both odd digits or both even digits).\n\nReturn* the **largest** possible value of *`num`* after **any** number of swaps.*\n\n \n\n**Example 1:**\n\n```\n\n**Input:** num = 1234\n**Output:** 3412\n**Explanation:** Swap the digit 3 with the digit 1, this results in the number 3214.\nSwap the digit 2 with the digit 4, this results in the number 3412.\nNote that there may be other sequences of swaps but it can be shown that 3412 is the largest possible number.\nAlso note that we may not swap the digit 4 with the digit 1 since they are of different parities.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** num = 65875\n**Output:** 87655\n**Explanation:** Swap the digit 8 with the digit 6, this results in the number 85675.\nSwap the first digit 5 with the digit 7, this results in the number 87655.\nNote that there may be other sequences of swaps but it can be shown that 87655 is the largest possible number.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= num <= 109`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "The bigger digit should appear first (more to the left) because it contributes more to the value of the number."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Get all the even digits, as well as odd digits. Sort them separately."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Reconstruct the number by giving the earlier digits the highest available digit of the same parity."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "largest-number-at-least-twice-of-others",
+    "sort-array-by-parity",
+    "sort-array-by-parity-ii",
+    "smallest-string-with-swaps",
+    "rearrange-array-elements-by-sign"
+  ],
+  "hasPythonJudge": false
+}

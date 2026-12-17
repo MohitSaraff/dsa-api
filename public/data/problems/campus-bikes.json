@@ -1,0 +1,70 @@
+{
+  "id": 0,
+  "slug": "campus-bikes",
+  "title": "Campus Bikes",
+  "difficulty": "Medium",
+  "pattern": "heap-priority-queue",
+  "topics": [
+    "Array",
+    "Sorting",
+    "Heap (Priority Queue)"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Sort the elements by distance. In case of a tie, sort them by the index of the worker. After that, if there are still ties, sort them by the index of the bike.\n\n\r\n\r\nCan you do this in less than O(nlogn) time, where n is the total number of pairs between workers and bikes?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Loop the sorted elements and match each pair of worker and bike if the given worker and bike where not used."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def assignBikes(self, workers: List[List[int]], bikes: List[List[int]]) -> List[int]:\n    ans = [-1] * len(workers)\n    usedBikes = [False] * len(bikes)\n    # buckets[k] := (i, j), where k = dist(workers[i], bikes[j])\n    buckets = [[] for _ in range(2001)]\n\n    def dist(p1: List[int], p2: List[int]) -> int:\n      return abs(p1[0] - p2[0]) + abs(p1[1] - p2[1])\n\n    for i, worker in enumerate(workers):\n      for j, bike in enumerate(bikes):\n        buckets[dist(worker, bike)].append((i, j))\n\n    for k in range(2001):\n      for i, j in buckets[k]:\n        if ans[i] == -1 and not usedBikes[j]:\n          ans[i] = j\n          usedBikes[j] = True\n\n    return ans",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int[] assignBikes(int[][] workers, int[][] bikes) {\n    final int n = workers.length;\n    final int m = bikes.length;\n    int[] ans = new int[n];\n    boolean[] usedBikes = new boolean[m];\n    // buckets[k] := (i, j), where k = dist(workers[i], bikes[j])\n    List<Pair<Integer, Integer>>[] buckets = new List[2001];\n\n    for (int i = 0; i < 2001; ++i)\n      buckets[i] = new ArrayList<>();\n\n    for (int i = 0; i < n; ++i)\n      for (int j = 0; j < m; ++j)\n        buckets[dist(workers[i], bikes[j])].add(new Pair<>(i, j));\n\n    Arrays.fill(ans, -1);\n\n    for (int k = 0; k < 2001; ++k)\n      for (Pair<Integer, Integer> pair : buckets[k]) {\n        final int i = pair.getKey();\n        final int j = pair.getValue();\n        if (ans[i] == -1 && !usedBikes[j]) {\n          ans[i] = j;\n          usedBikes[j] = true;\n        }\n      }\n\n    return ans;\n  }\n\n  private int dist(int[] p1, int[] p2) {\n    return Math.abs(p1[0] - p2[0]) + Math.abs(p1[1] - p2[1]);\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  vector<int> assignBikes(vector<vector<int>>& workers,\n                          vector<vector<int>>& bikes) {\n    const int n = workers.size();\n    const int m = bikes.size();\n    vector<int> ans(n, -1);\n    vector<bool> usedBikes(m);\n    // buckets[k] := (i, j), where k = dist(workers[i], bikes[j])\n    vector<vector<pair<int, int>>> buckets(2001);\n\n    for (int i = 0; i < n; ++i)\n      for (int j = 0; j < m; ++j)\n        buckets[dist(workers[i], bikes[j])].emplace_back(i, j);\n\n    for (int k = 0; k < 2001; ++k)\n      for (const auto& [i, j] : buckets[k])\n        if (ans[i] == -1 && !usedBikes[j]) {\n          ans[i] = j;\n          usedBikes[j] = true;\n        }\n\n    return ans;\n  }\n\n private:\n  int dist(const vector<int>& p1, const vector<int>& p2) {\n    return abs(p1[0] - p2[0]) + abs(p1[1] - p2[1]);\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "campus-bikes-ii"
+  ],
+  "hasPythonJudge": false
+}

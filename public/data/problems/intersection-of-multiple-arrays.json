@@ -1,0 +1,50 @@
+{
+  "id": 0,
+  "slug": "intersection-of-multiple-arrays",
+  "title": "Intersection of Multiple Arrays",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "Sorting",
+    "Counting"
+  ],
+  "statementMd": "Given a 2D integer array `nums` where `nums[i]` is a non-empty array of **distinct** positive integers, return *the list of integers that are present in **each array** of* `nums`* sorted in **ascending order***.\n \n\n**Example 1:**\n\n```\n\n**Input:** nums = [[**3**,1,2,**4**,5],[1,2,**3**,**4**],[**3**,**4**,5,6]]\n**Output:** [3,4]\n**Explanation:**\nThe only integers present in each of nums[0] = [**3**,1,2,**4**,5], nums[1] = [1,2,**3**,**4**], and nums[2] = [**3**,**4**,5,6] are 3 and 4, so we return [3,4].\n```\n\n**Example 2:**\n\n```\n\n**Input:** nums = [[1,2,3],[4,5,6]]\n**Output:** []\n**Explanation:**\nThere does not exist any integer present both in nums[0] and nums[1], so we return an empty list [].\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= nums.length <= 1000`\n\n- `1 <= sum(nums[i].length) <= 1000`\n\n- `1 <= nums[i][j] <= 1000`\n\n- All the values of `nums[i]` are **unique**.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Keep a count of the number of times each integer occurs in nums."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Since all integers of nums[i] are distinct, if an integer is present in each array, its count will be equal to the total number of arrays."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "intersection-of-two-arrays",
+    "intersection-of-two-arrays-ii",
+    "find-smallest-common-element-in-all-rows",
+    "intersection-of-three-sorted-arrays",
+    "find-the-difference-of-two-arrays"
+  ],
+  "hasPythonJudge": false
+}

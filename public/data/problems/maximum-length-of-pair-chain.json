@@ -1,0 +1,100 @@
+{
+  "id": 713,
+  "slug": "maximum-length-of-pair-chain",
+  "title": "Maximum Length of Pair Chain",
+  "difficulty": "Medium",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Dynamic Programming",
+    "Greedy",
+    "Sorting"
+  ],
+  "statementMd": "You are given an array of `n` pairs `pairs` where `pairs[i] = [lefti, righti]` and `lefti < righti`.\n\nA pair `p2 = [c, d]` **follows** a pair `p1 = [a, b]` if `b < c`. A **chain** of pairs can be formed in this fashion.\n\nReturn *the length longest chain which can be formed*.\n\nYou do not need to use up all the given intervals. You can select pairs in any order.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** pairs = [[1,2],[2,3],[3,4]]\n**Output:** 2\n**Explanation:** The longest chain is [1,2] -> [3,4].\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** pairs = [[1,2],[7,8],[4,5]]\n**Output:** 3\n**Explanation:** The longest chain is [1,2] -> [4,5] -> [7,8].\n\n```\n\n \n\n**Constraints:**\n\n- `n == pairs.length`\n\n- `1 <= n <= 1000`\n\n- `-1000 <= lefti < righti <= 1000`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a dynamic programming to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n  def findLongestChain(self, pairs: List[List[int]]) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"root\":{\"value\":1,\"left\":{\"value\":2,\"left\":{\"value\":4},\"right\":{\"value\":5}},\"right\":{\"value\":3,\"left\":{\"value\":6},\"right\":{\"value\":7}}}}",
+      "expectedStdout": "[4,5,6,7]"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"root\":{\"value\":1,\"left\":{\"value\":2},\"right\":{\"value\":3}}}",
+      "expectedStdout": "[2,3]"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"root\":{\"value\":1,\"left\":{\"value\":2,\"left\":{\"value\":4,\"left\":{\"value\":8}}},\"right\":{\"value\":3,\"right\":{\"value\":7,\"right\":{\"value\":9}}}}}",
+      "expectedStdout": "[8,9]"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"root\":{\"value\":1,\"left\":{\"value\":2,\"left\":{\"value\":4},\"right\":{\"value\":5,\"right\":{\"value\":6}}},\"right\":{\"value\":3,\"left\":{\"value\":7,\"left\":{\"value\":8}}}}}",
+      "expectedStdout": "[4,8,7]"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"root\":null}",
+      "expectedStdout": "[]"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def findLongestChain(self, pairs: List[List[int]]) -> int:\n    ans = 0\n    prevEnd = -math.inf\n\n    for s, e in sorted(pairs, key=lambda x: x[1]):\n      if s > prevEnd:\n        ans += 1\n        prevEnd = e\n\n    return ans",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "import java.util.Arrays;\n\nclass Solution {\n  public int findLongestChain(int[][] pairs) {\n    int ans = 0;\n    int prevEnd = Integer.MIN_VALUE;\n\n    Arrays.sort(pairs, (a, b) -> a[1] - b[1]);\n\n    for (int[] pair : pairs)\n      if (pair[0] > prevEnd) {\n        ++ans;\n        prevEnd = pair[1];\n      }\n\n    return ans;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int findLongestChain(vector<vector<int>>& pairs) {\n    int ans = 0;\n    int prevEnd = INT_MIN;\n\n    sort(begin(pairs), end(pairs),\n         [](const auto& a, const auto& b) { return a[1] < b[1]; });\n\n    for (const vector<int>& pair : pairs)\n      if (pair[0] > prevEnd) {\n        ++ans;\n        prevEnd = pair[1];\n      }\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "longest-increasing-subsequence",
+    "non-decreasing-subsequences",
+    "longest-non-decreasing-subarray-from-two-arrays"
+  ],
+  "hasPythonJudge": false
+}

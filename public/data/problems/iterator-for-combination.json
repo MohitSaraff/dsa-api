@@ -1,0 +1,44 @@
+{
+  "id": 0,
+  "slug": "iterator-for-combination",
+  "title": "Iterator for Combination",
+  "difficulty": "Medium",
+  "pattern": "backtracking",
+  "topics": [
+    "String",
+    "Backtracking",
+    "Design",
+    "Iterator"
+  ],
+  "statementMd": "Design the `CombinationIterator` class:\n\n- `CombinationIterator(string characters, int combinationLength)` Initializes the object with a string `characters` of **sorted distinct** lowercase English letters and a number `combinationLength` as arguments.\n\n- `next()` Returns the next combination of length `combinationLength` in **lexicographical order**.\n\n- `hasNext()` Returns `true` if and only if there exists a next combination.\n\n \n\n**Example 1:**\n\n```\n\n**Input**\n[\"CombinationIterator\", \"next\", \"hasNext\", \"next\", \"hasNext\", \"next\", \"hasNext\"]\n[[\"abc\", 2], [], [], [], [], [], []]\n**Output**\n[null, \"ab\", true, \"ac\", true, \"bc\", false]\n\n**Explanation**\nCombinationIterator itr = new CombinationIterator(\"abc\", 2);\nitr.next();    // return \"ab\"\nitr.hasNext(); // return True\nitr.next();    // return \"ac\"\nitr.hasNext(); // return True\nitr.next();    // return \"bc\"\nitr.hasNext(); // return False\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= combinationLength <= characters.length <= 15`\n\n- All the characters of `characters` are **unique**.\n\n- At most `104` calls will be made to `next` and `hasNext`.\n\n- It is guaranteed that all calls of the function `next` are valid.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Generate all combinations as a preprocessing."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Use bit masking to generate all the combinations."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

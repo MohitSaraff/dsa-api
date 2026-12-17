@@ -1,0 +1,46 @@
+{
+  "id": 934,
+  "slug": "maximum-alternating-subsequence-sum",
+  "title": "Maximum Alternating Subsequence Sum",
+  "difficulty": "Medium",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Dynamic Programming"
+  ],
+  "statementMd": "The **alternating sum** of a **0-indexed** array is defined as the **sum** of the elements at **even** indices **minus** the **sum** of the elements at **odd** indices.\n\n\r\n\r\n\r\n\n- For example, the alternating sum of `[4,2,5,3]` is `(4 + 5) - (2 + 3) = 4`.\r\n\r\n\r\nGiven an array `nums`, return *the **maximum alternating sum** of any subsequence of *`nums`* (after **reindexing** the elements of the subsequence)*.\n\n\r\n\r\n\r\n\r\n\r\nA **subsequence** of an array is a new array generated from the original array by deleting some elements (possibly none) without changing the remaining elements' relative order. For example, `[2,7,4]` is a subsequence of `[4,2,3,7,2,1,4]` (the underlined elements), while `[2,4,2]` is not.\n\n\r\n\r\n \n\n\r\n**Example 1:**\n\n\r\n\r\n\n```\n\r\n**Input:** nums = [4,2,5,3]\r\n**Output:** 7\r\n**Explanation:** It is optimal to choose the subsequence [4,2,5] with alternating sum (4 + 5) - 2 = 7.\r\n\n```\n\r\n\r\n**Example 2:**\n\n\r\n\r\n\n```\n\r\n**Input:** nums = [5,6,7,8]\r\n**Output:** 8\r\n**Explanation:** It is optimal to choose the subsequence [8] with alternating sum 8.\r\n\n```\n\r\n\r\n**Example 3:**\n\n\r\n\r\n\n```\n\r\n**Input:** nums = [6,2,1,2,4,5]\r\n**Output:** 10\r\n**Explanation:** It is optimal to choose the subsequence [6,1,5] with alternating sum (6 + 5) - 1 = 10.\r\n\n```\n\r\n\r\n \n\n\r\n**Constraints:**\n\n\r\n\r\n\r\n\n- `1 <= nums.length <= 105`\r\n\n- `1 <= nums[i] <= 105`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Is only tracking a single sum enough to solve the problem?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "How does tracking an odd sum and an even sum reduce the number of states?"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "maximum-alternating-subarray-sum",
+    "maximum-element-sum-of-a-complete-subset-of-indices",
+    "maximum-product-of-subsequences-with-an-alternating-sum-equal-to-k"
+  ],
+  "hasPythonJudge": false
+}

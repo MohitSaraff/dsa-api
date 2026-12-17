@@ -1,0 +1,42 @@
+{
+  "id": 0,
+  "slug": "reverse-substrings-between-each-pair-of-parentheses",
+  "title": "Reverse Substrings Between Each Pair of Parentheses",
+  "difficulty": "Medium",
+  "pattern": "stack",
+  "topics": [
+    "String",
+    "Stack"
+  ],
+  "statementMd": "You are given a string `s` that consists of lower case English letters and brackets.\n\nReverse the strings in each pair of matching parentheses, starting from the innermost one.\n\nYour result should **not** contain any brackets.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** s = \"(abcd)\"\n**Output:** \"dcba\"\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** s = \"(u(love)i)\"\n**Output:** \"iloveu\"\n**Explanation:** The substring \"love\" is reversed first, then the whole string is reversed.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** s = \"(ed(et(oc))el)\"\n**Output:** \"leetcode\"\n**Explanation:** First, we reverse the substring \"oc\", then \"etco\", and finally, the whole string.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= s.length <= 2000`\n\n- `s` only contains lower case English characters and parentheses.\n\n- It is guaranteed that all parentheses are balanced.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Find all brackets in the string."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Does the order of the reverse matter ?"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "The order does not matter."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,97 @@
+{
+  "id": 770,
+  "slug": "maximum-sum-circular-subarray",
+  "title": "Maximum Sum Circular Subarray",
+  "difficulty": "Medium",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Divide and Conquer",
+    "Dynamic Programming",
+    "Queue",
+    "Monotonic Queue"
+  ],
+  "statementMd": "Given a **circular integer array** `nums` of length `n`, return *the maximum possible sum of a non-empty **subarray** of *`nums`.\n\nA **circular array** means the end of the array connects to the beginning of the array. Formally, the next element of `nums[i]` is `nums[(i + 1) % n]` and the previous element of `nums[i]` is `nums[(i - 1 + n) % n]`.\n\nA **subarray** may only include each element of the fixed buffer `nums` at most once. Formally, for a subarray `nums[i], nums[i + 1], ..., nums[j]`, there does not exist `i <= k1`, `k2 <= j` with `k1 % n == k2 % n`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** nums = [1,-2,3,-2]\n**Output:** 3\n**Explanation:** Subarray [3] has maximum sum 3.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** nums = [5,-3,5]\n**Output:** 10\n**Explanation:** Subarray [5,5] has maximum sum 5 + 5 = 10.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** nums = [-3,-2,-3]\n**Output:** -2\n**Explanation:** Subarray [-2] has maximum sum -2.\n\n```\n\n \n\n**Constraints:**\n\n- `n == nums.length`\n\n- `1 <= n <= 3 * 104`\n\n- `-3 * 104 <= nums[i] <= 3 * 104`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "For those of you who are familiar with the **Kadane's algorithm**, think in terms of that. For the newbies, Kadane's algorithm is used to finding the maximum sum subarray from a given array. This problem is a twist on that idea and it is advisable to read up on that algorithm first before starting this problem. Unless you already have a great algorithm brewing up in your mind in which case, go right ahead!"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "What is an alternate way of representing a circular array so that it appears to be a straight array?\r\nEssentially, there are two cases of this problem that we need to take care of. Let's look at the figure below to understand those two cases:"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "The first case can be handled by the good old Kadane's algorithm. However, is there a smarter way of going about handling the second case as well?"
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n  def maxSubarraySumCircular(self, A: List[int]) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"nums\":[1,1,0,1,1,1,0,1,1,1]}",
+      "expectedStdout": "4"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"nums\":[0,0,0,0,0,0,0,0,0,0]}",
+      "expectedStdout": "0"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"nums\":[1,1,1,1,1,1,1,1,1,1]}",
+      "expectedStdout": "10"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"nums\":[0,1,1,1,1,1,1,1,1,1]}",
+      "expectedStdout": "8"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"nums\":[1,1,1,1,1,1,1,1,1,0]}",
+      "expectedStdout": "9"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def maxSubarraySumCircular(self, A: List[int]) -> int:\n    totalSum = 0\n    currMaxSum = 0\n    currMinSum = 0\n    maxSum = -math.inf\n    minSum = math.inf\n\n    for a in A:\n      totalSum += a\n      currMaxSum = max(currMaxSum + a, a)\n      currMinSum = min(currMinSum + a, a)\n      maxSum = max(maxSum, currMaxSum)\n      minSum = min(minSum, currMinSum)\n\n    return maxSum if maxSum < 0 else max(maxSum, totalSum - minSum)",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int maxSubarraySumCircular(int[] A) {\n    int totalSum = 0;\n    int currMaxSum = 0;\n    int currMinSum = 0;\n    int maxSum = Integer.MIN_VALUE;\n    int minSum = Integer.MAX_VALUE;\n\n    for (int a : A) {\n      totalSum += a;\n      currMaxSum = Math.max(currMaxSum + a, a);\n      currMinSum = Math.min(currMinSum + a, a);\n      maxSum = Math.max(maxSum, currMaxSum);\n      minSum = Math.min(minSum, currMinSum);\n    }\n\n    return maxSum < 0 ? maxSum : Math.max(maxSum, totalSum - minSum);\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int maxSubarraySumCircular(vector<int>& A) {\n    int totalSum = 0;\n    int currMaxSum = 0;\n    int currMinSum = 0;\n    int maxSum = INT_MIN;\n    int minSum = INT_MAX;\n\n    for (int a : A) {\n      totalSum += a;\n      currMaxSum = max(currMaxSum + a, a);\n      currMinSum = min(currMinSum + a, a);\n      maxSum = max(maxSum, currMaxSum);\n      minSum = min(minSum, currMinSum);\n    }\n\n    return maxSum < 0 ? maxSum : max(maxSum, totalSum - minSum);\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

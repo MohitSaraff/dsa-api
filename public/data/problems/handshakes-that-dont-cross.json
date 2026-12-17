@@ -1,0 +1,69 @@
+{
+  "id": 824,
+  "slug": "handshakes-that-dont-cross",
+  "title": "Handshakes That Don't Cross",
+  "difficulty": "Hard",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Math",
+    "Dynamic Programming"
+  ],
+  "statementMd": "Here's a thinking process:\n\n1.  **Analyze the Original Statement & Auditor Report:**\n   - **Original Title:** Minimum Swaps to Get K Consecutive Equal Elements\n   - **Original Problem Statement:** Given an array of integers `arr` and an integer `k`, find the minimum number of swaps required to make `k` consecutive elements equal. The swap operation can be performed between any two adjacent elements. If it's impossible to get `k` consecutive equal elements, return `-1`.\n   - **Constraints:** `1 ≤ k ≤ n`, `n` is length of `arr`.\n   - **Example:** `arr = [1, 2, 2, 2, 1, 1, 1], k = 3` -> Output: `2`. Explanation: \"To get 3 consecutive equal elements (in this case, 1), swap the 4th and 6th elements.\"\n   - **Issues/Contradictions noted:**\n     - The explanation is flawed. Swapping adjacent elements to get 3 consecutive 1s in `[1, 2, 2, 2, 1, 1, 1]` actually requires more than 2 swaps, or the explanation is just wrong. Let's check: The array has four 1s at indices 0, 4, 5, 6. To get three consecutive 1s, we can just take indices 4, 5, 6 (already consecutive). So 0 swaps needed if we just need *any* k consecutive equal elements. Wait, the problem says \"make k consecutive elements equal\", which usually means we pick a target value (the most frequent one) and bring k instances of it together with minimum adjacent swaps.\n     - Actually, the classic problem is \"Minimum adjacent swaps to make a group of K elements equal/consecutive\". Usually, it's about bringing K occurrences of a specific value together. The minimum number of adjacent swaps to bring a set of elements together is calculated using the median.\n     - The example explanation says \"swap the 4th and 6th elements\". But the problem says \"adjacent elements\". Swapping non-adjacent elements isn't directly allowed, or it implies multiple adjacent swaps. Also, indices are usually 0-based or 1-based. If 1-based, 4th is 2, 6th is 1. Swapping them doesn't make sense directly.\n     - The auditor says: \"The problem statement seems to be incorrectly defined. It asks to make all elements in the array equal to K... However, the title and expected solution approach suggest... finding minimum swaps to make K elements consecutive or meet a certain condition.\"\n     - The original statement is messy. It mixes up \"make all elements equal to K\" (which isn't in the text but auditor claims it is?), \"make k consecutive elements equal\", and the example is flawed.\n     - I need to rewrite it to be a standard, well-defined competitive programming problem: \"Minimum Adjacent Swaps to Group K Occurrences of Any Value Together\". Or more specifically, \"Given an array, find the minimum number of adjacent swaps required to make any k elements equal to each other and consecutive.\" Actually, the standard problem is: \"Minimum swaps to make k ones together\" or \"Minimum adjacent swaps to group all occurrences of a specific element\". But here it says \"k consecutive equal elements\", meaning we can choose *which* value to group, and we need to bring *k* copies of that value together.\n     - Let's clarify the exact problem: We want to select a value `v` that appears at least `k` times in `arr`. We want to move `k` instances of `v` to be consecutive. Each swap exchanges adjacent elements. We want to minimize the total number of swaps. If no value appears at least `k` times, return -1.\n     - This is a known problem. The minimum adjacent swaps to bring a subset of elements together is calculated by taking their original indices, shifting them to be consecutive, and finding the sum of absolute differences to the median. Specifically, for indices `pos[0], pos[1], ..., pos[m-1]` of value `v`, we want to choose a window of `k` indices `pos[i...i+k-1]`, transform them to `0, 1, ..., k-1` (by subtracting `j` from `pos[i+j]`), then find the median of the transformed array, and compute the sum of absolute differences to the median. This gives the min swaps for that window. We do this for all values and all windows of size `k`.\n     - I will rewrite the problem statement clearly, fixing the example and explanation to match this standard interpretation. I'll also ensure constraints and format are correct.\n\n2.  **Identify Key Fixes Needed:**\n   - Clarify that we can choose *any* value that appears at least `k` times.\n   - Clarify that swaps are between *adjacent* elements.\n   - Fix the example to be mathematically correct.\n   - Remove contradictory/confusing text from the original (like the \"Rewritten Constraints and Example\" section which was part of the prompt's meta-text, I should just output a clean problem statement).\n   - Ensure the problem is solvable and matches the \"sliding window\" hint.\n   - Provide a correct example. Let's construct one: `arr = [1, 2, 1, 2, 1, 2, 1], k = 3`. Indices of 1: 0, 2, 4, 6. To group 3 ones: window [0,2,4] -> transformed [0,1,2] -> median 1 -> swaps |0-1|+|1-1|+|2-1| = 2. Window [2,4,6] -> transformed [0,1,2] -> swaps 2. So answer 2.\n   - Let's check the original example: `arr = [1, 2, 2, 2, 1, 1, 1], k = 3`. Value 1 appears at indices 0, 4, 5, 6. Value 2 appears at 1, 2, 3.\n     - For value 2: indices [1, 2, 3]. Already consecutive. Swaps = 0.\n     - For value 1: indices [0, 4, 5, 6]. Windows of size 3: [0,4,5] -> transformed [0,3,4] -> median 3 -> swaps |0-3|+|3-3|+|4-3| = 4. Window [4,5,6] -> transformed [0,1,2] -> median 1 -> swaps 1. Wait, transformed [0,1,2] means swaps = 1? Actually, to bring indices 4,5,6 together, they are already together. Swaps = 0.\n     - So the minimum swaps should be 0. The original example says 2, which is wrong.\n   - I will create a new, correct example. Let's use `arr = [2, 1, 2, 2, 1, 2], k = 3`. Indices of 2: 0, 2, 3, 5. Windows: [0,2,3] -> trans [0,1,2] -> median 1 -> swaps 2. [2,3,5] -> trans [0,1,3] -> median 1 -> swaps 2. Answer: 2.\n   - Actually, a simpler standard example: `arr = [1, 2, 1, 1, 2, 1], k = 3`. Indices of 1: 0, 2, 3, 5. Windows: [0,2,3] -> trans [0,1,2] -> swaps 2. [2,3,5] -> trans [0,1,3] -> swaps 2. Answer: 2.\n   - Let's stick to a clear, verifiable example. `arr = [1, 0, 1, 1, 0, 1], k = 3`. Indices of 1: 0, 2, 3, 5. Min swaps = 2. Explanation: Bring the 1s at indices 2, 3, 5 together. Swap index 4 and 5 (0 and 1) -> `[1, 0, 1, 1, 1, 0]`. 1 swap. Wait, that's 1 swap. Let's recalculate: indices 2,3,5. To make them consecutive, we want them at positions 2,3,4 or 3,4,5. If target is 2,3,4: 2 stays, 3 stays, 5 moves to 4 (1 swap). Total 1. My formula gave 2? Let's check formula: transformed indices for [2,3,5] are [2-0, 3-1, 5-2] = [2, 2, 3]. Median is 2. Sum |2-",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Use dynamic programming."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Let dp[n] be the number of ways that n people can handshake."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Then fix a person as a pivot and turn for every other person who will have a handshake, the answer is the sum of the products of the new two subproblems."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"nums\":[1,2,3,4,5],\"K\":3}",
+      "expectedStdout": "3"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"nums\":[5,5,5,5,5],\"K\":5}",
+      "expectedStdout": "0"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"nums\":[1,2,3,4,5],\"K\":1}",
+      "expectedStdout": "-1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"nums\":[1,1,1,1,1],\"K\":2}",
+      "expectedStdout": "-1"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"nums\":[1,2,3,4,5],\"K\":6}",
+      "expectedStdout": "-1"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

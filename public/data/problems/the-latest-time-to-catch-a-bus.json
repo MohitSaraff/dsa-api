@@ -1,0 +1,50 @@
+{
+  "id": 0,
+  "slug": "the-latest-time-to-catch-a-bus",
+  "title": "The Latest Time to Catch a Bus",
+  "difficulty": "Medium",
+  "pattern": "two-pointers",
+  "topics": [
+    "Array",
+    "Two Pointers",
+    "Binary Search",
+    "Sorting"
+  ],
+  "statementMd": "You are given a **0-indexed** integer array `buses` of length `n`, where `buses[i]` represents the departure time of the `ith` bus. You are also given a **0-indexed** integer array `passengers` of length `m`, where `passengers[j]` represents the arrival time of the `jth` passenger. All bus departure times are unique. All passenger arrival times are unique.\n\nYou are given an integer `capacity`, which represents the **maximum** number of passengers that can get on each bus.\n\nWhen a passenger arrives, they will wait in line for the next available bus. You can get on a bus that departs at `x` minutes if you arrive at `y` minutes where `y <= x`, and the bus is not full. Passengers with the **earliest** arrival times get on the bus first.\n\nMore formally when a bus arrives, either:\n\n- If `capacity` or fewer passengers are waiting for a bus, they will **all** get on the bus, or\n\n- The `capacity` passengers with the **earliest** arrival times will get on the bus.\n\nReturn *the latest time you may arrive at the bus station to catch a bus*. You **cannot** arrive at the same time as another passenger.\n\n**Note: **The arrays `buses` and `passengers` are not necessarily sorted.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** buses = [10,20], passengers = [2,17,18,19], capacity = 2\n**Output:** 16\n**Explanation:** Suppose you arrive at time 16.\nAt time 10, the first bus departs with the 0th passenger.\nAt time 20, the second bus departs with you and the 1st passenger.\nNote that you may not arrive at the same time as another passenger, which is why you must arrive before the 1st passenger to catch the bus.\n```\n\n**Example 2:**\n\n```\n\n**Input:** buses = [20,30,10], passengers = [19,13,26,4,25,11,21], capacity = 2\n**Output:** 20\n**Explanation:** Suppose you arrive at time 20.\nAt time 10, the first bus departs with the 3rd passenger.\nAt time 20, the second bus departs with the 5th and 1st passengers.\nAt time 30, the third bus departs with the 0th passenger and you.\nNotice if you had arrived any later, then the 6th passenger would have taken your seat on the third bus.\n```\n\n \n\n**Constraints:**\n\n- `n == buses.length`\n\n- `m == passengers.length`\n\n- `1 <= n, m, capacity <= 105`\n\n- `2 <= buses[i], passengers[i] <= 109`\n\n- Each element in `buses` is **unique**.\n\n- Each element in `passengers` is **unique**.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Sort the buses and passengers arrays."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Use 2 pointers to traverse buses and passengers with a simulation of passengers getting on a particular bus."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "minimum-speed-to-arrive-on-time",
+    "maximum-matching-of-players-with-trainers",
+    "time-taken-to-cross-the-door",
+    "time-to-cross-a-bridge",
+    "rearranging-fruits"
+  ],
+  "hasPythonJudge": false
+}

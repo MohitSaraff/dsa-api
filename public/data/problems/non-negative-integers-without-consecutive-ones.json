@@ -1,0 +1,90 @@
+{
+  "id": 708,
+  "slug": "non-negative-integers-without-consecutive-ones",
+  "title": "Non-negative Integers without Consecutive Ones",
+  "difficulty": "Hard",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Dynamic Programming"
+  ],
+  "statementMd": "Given a positive integer `n`, return the number of the integers in the range `[0, n]` whose binary representations **do not** contain consecutive ones.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** n = 5\n**Output:** 5\n**Explanation:**\nHere are the non-negative integers <= 5 with their corresponding binary representations:\n0 : 0\n1 : 1\n2 : 10\n3 : 11\n4 : 100\n5 : 101\nAmong them, only integer 3 disobeys the rule (two consecutive ones) and the other 5 satisfy the rule.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** n = 1\n**Output:** 2\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** n = 2\n**Output:** 3\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= n <= 109`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a dynamic programming to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"tree\":{\"value\":1,\"left\":{\"value\":2,\"left\":null,\"right\":null},\"right\":{\"value\":3,\"left\":null,\"right\":null}}}",
+      "expectedStdout": "6"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"tree\":{\"value\":1,\"left\":{\"value\":2,\"left\":{\"value\":4,\"left\":null,\"right\":null},\"right\":null},\"right\":{\"value\":3,\"left\":null,\"right\":null}}}",
+      "expectedStdout": "10"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"tree\":{\"value\":0,\"left\":null,\"right\":null}}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"tree\":{\"value\":1,\"left\":{\"value\":2,\"left\":{\"value\":4,\"left\":null,\"right\":null},\"right\":{\"value\":5,\"left\":null,\"right\":null}},\"right\":{\"value\":3,\"left\":{\"value\":6,\"left\":null,\"right\":null},\"right\":null}}}",
+      "expectedStdout": "21"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"tree\":null}",
+      "expectedStdout": "0"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int findIntegers(int num) {\n    StringBuilder bits = new StringBuilder();\n    for (; num > 0; num >>= 1)\n      bits.append(num & 1);\n\n    final int n = bits.length();\n    int[] zero = new int[n];\n    int[] one = new int[n];\n\n    zero[0] = 1;\n    one[0] = 1;\n\n    for (int i = 1; i < n; ++i) {\n      zero[i] = zero[i - 1] + one[i - 1];\n      one[i] = zero[i - 1];\n    }\n\n    int ans = zero[n - 1] + one[n - 1];\n\n    for (int i = n - 2; i >= 0; --i) {\n      // Numbers greater than num and <= 2^n - 1 are invalid\n      if (bits.charAt(i) == '1' && bits.charAt(i + 1) == '1')\n        break;\n      if (bits.charAt(i) == '0' && bits.charAt(i + 1) == '0')\n        ans -= one[i];\n    }\n\n    return ans;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int findIntegers(int num) {\n    string bits;\n    for (; num; num >>= 1)\n      bits += to_string(num & 1);\n\n    const int n = bits.length();\n    vector<int> zero(n, 1);\n    vector<int> one(n, 1);\n\n    for (int i = 1; i < n; ++i) {\n      zero[i] = zero[i - 1] + one[i - 1];\n      one[i] = zero[i - 1];\n    }\n\n    int ans = zero[n - 1] + one[n - 1];\n\n    for (int i = n - 2; i >= 0; --i) {\n      // Numbers greater than num and <= 2^n - 1 are invalid\n      if (bits[i] == '1' && bits[i + 1] == '1')\n        break;\n      if (bits[i] == '0' && bits[i + 1] == '0')\n        ans -= one[i];\n    }\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "house-robber",
+    "house-robber-ii",
+    "ones-and-zeroes",
+    "generate-binary-strings-without-adjacent-zeros"
+  ],
+  "hasPythonJudge": false
+}

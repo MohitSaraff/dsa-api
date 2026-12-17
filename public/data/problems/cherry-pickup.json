@@ -1,0 +1,105 @@
+{
+  "id": 732,
+  "slug": "cherry-pickup",
+  "title": "Cherry Pickup",
+  "difficulty": "Hard",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Dynamic Programming",
+    "Matrix"
+  ],
+  "statementMd": "You are given an `n x n` `grid` representing a field of cherries, each cell is one of three possible integers.\n\n- `0` means the cell is empty, so you can pass through,\n\n- `1` means the cell contains a cherry that you can pick up and pass through, or\n\n- `-1` means the cell contains a thorn that blocks your way.\n\nReturn *the maximum number of cherries you can collect by following the rules below*:\n\n- Starting at the position `(0, 0)` and reaching `(n - 1, n - 1)` by moving right or down through valid path cells (cells with value `0` or `1`).\n\n- After reaching `(n - 1, n - 1)`, returning to `(0, 0)` by moving left or up through valid path cells.\n\n- When passing through a path cell containing a cherry, you pick it up, and the cell becomes an empty cell `0`.\n\n- If there is no valid path between `(0, 0)` and `(n - 1, n - 1)`, then no cherries can be collected.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** grid = [[0,1,-1],[1,0,-1],[1,1,1]]\n**Output:** 5\n**Explanation:** The player started at (0, 0) and went down, down, right right to reach (2, 2).\n4 cherries were picked up during this single trip, and the matrix becomes [[0,1,-1],[0,0,-1],[0,0,0]].\nThen, the player went left, up, up, left to return home, picking up one more cherry.\nThe total number of cherries picked up is 5, and this is the maximum possible.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** grid = [[1,1,-1],[1,-1,1],[-1,1,1]]\n**Output:** 0\n\n```\n\n \n\n**Constraints:**\n\n- `n == grid.length`\n\n- `n == grid[i].length`\n\n- `1 <= n <= 50`\n\n- `grid[i][j]` is `-1`, `0`, or `1`.\n\n- `grid[0][0] != -1`\n\n- `grid[n - 1][n - 1] != -1`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a dynamic programming to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n public:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"nums\":[3,4,5,1,2],\"target\":1}",
+      "expectedStdout": "3"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"nums\":[4,5,6,7,0,1,2],\"target\":0}",
+      "expectedStdout": "4"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"nums\":[1],\"target\":0}",
+      "expectedStdout": "-1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"nums\":[2,2,2,3,4,2],\"target\":3}",
+      "expectedStdout": "4"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"nums\":[],\"target\":5}",
+      "expectedStdout": "-1"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"nums\":[5,6,7,8,9,10],\"target\":8}",
+      "expectedStdout": "3"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution {\n public:\n  int cherryPickup(vector<vector<int>>& grid) {\n    const int n = grid.size();\n    // dp[x1][y1][x2] := max cherries we could pick from\n    // g[0][0] -> g[x1 - 1][y1 - 1] + g[0][0] -> g[x2 - 1][y2 - 1],\n    // Where y2 = x1 + y1 - x2 (reduce states from 4 to 3)\n    vector<vector<vector<int>>> dp(\n        n + 1, vector<vector<int>>(n + 1, vector<int>(n + 1, -1)));\n    dp[1][1][1] = grid[0][0];\n\n    for (int x1 = 1; x1 <= n; ++x1)\n      for (int y1 = 1; y1 <= n; ++y1)\n        for (int x2 = 1; x2 <= n; ++x2) {\n          const int y2 = x1 + y1 - x2;\n          if (y2 < 1 || y2 > n)\n            continue;\n          if (grid[x1 - 1][y1 - 1] == -1 || grid[x2 - 1][y2 - 1] == -1)\n            continue;\n          const int ans = max({dp[x1 - 1][y1][x2], dp[x1 - 1][y1][x2 - 1],\n                               dp[x1][y1 - 1][x2], dp[x1][y1 - 1][x2 - 1]});\n          if (ans < 0)\n            continue;\n          dp[x1][y1][x2] = ans + grid[x1 - 1][y1 - 1];\n          if (x1 != x2)\n            dp[x1][y1][x2] += grid[x2 - 1][y2 - 1];\n        }\n\n    return max(0, dp[n][n][n]);\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int cherryPickup(int[][] grid) {\n    // The problem is identical as two people start picking cherries\n    // From grid[0][0] simultaneously\n    n = grid.length;\n    dp = new Integer[n][n][n];\n    return Math.max(0, cherryPickup(grid, 0, 0, 0));\n  }\n\n  private int n;\n\n  // dp[x1][y1][x2] := max cherries we could pick from\n  // g[0][0] -> g[x1 - 1][y1 - 1] + g[0][0] -> g[x2 - 1][y2 - 1],\n  // Where y2 = x1 + y1 - x2 (reduce states from 4 to 3)\n  private Integer[][][] dp;\n\n  private int cherryPickup(int[][] grid, int x1, int y1, int x2) {\n    final int y2 = x1 + y1 - x2;\n    if (x1 == n || y1 == n || x2 == n || y2 == n)\n      return -1;\n    if (x1 == n - 1 && y1 == n - 1)\n      return grid[x1][y1];\n    if (grid[x1][y1] == -1 || grid[x2][y2] == -1)\n      return -1;\n    if (dp[x1][y1][x2] != null)\n      return dp[x1][y1][x2];\n\n    dp[x1][y1][x2] = Math.max(\n        Math.max(cherryPickup(grid, x1 + 1, y1, x2), cherryPickup(grid, x1 + 1, y1, x2 + 1)),\n        Math.max(cherryPickup(grid, x1, y1 + 1, x2), cherryPickup(grid, x1, y1 + 1, x2 + 1)));\n    if (dp[x1][y1][x2] == -1)\n      return dp[x1][y1][x2];\n\n    dp[x1][y1][x2] += grid[x1][y1]; // Do pick some cherries\n    if (x1 != x2)                   // Two people are on different grids\n      dp[x1][y1][x2] += grid[x2][y2];\n\n    return dp[x1][y1][x2];\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int cherryPickup(vector<vector<int>>& grid) {\n    // The problem is identical as two people start picking cherries\n    // From grid[0][0] simultaneously\n    n = grid.size();\n    // dp[x1][y1][x2] := max cherries we could pick from\n    // g[0][0] -> g[x1 - 1][y1 - 1] + g[0][0] -> g[x2 - 1][y2 - 1],\n    // Where y2 = x1 + y1 - x2 (reduce states from 4 to 3)\n    dp.resize(n + 1, vector<vector<int>>(n + 1, vector<int>(n + 1, INT_MIN)));\n    return max(0, cherryPickup(grid, 0, 0, 0));\n  }\n\n private:\n  int n;\n  vector<vector<vector<int>>> dp;\n\n  int cherryPickup(const vector<vector<int>>& grid, int x1, int y1, int x2) {\n    const int y2 = x1 + y1 - x2;\n    if (x1 == n || y1 == n || x2 == n || y2 == n)\n      return -1;\n    if (x1 == n - 1 && y1 == n - 1)\n      return grid[x1][y1];\n    if (grid[x1][y1] == -1 || grid[x2][y2] == -1)\n      return -1;\n    int& ans = dp[x1][y1][x2];\n    if (ans > INT_MIN)\n      return ans;\n\n    ans = max({cherryPickup(grid, x1 + 1, y1, x2),\n               cherryPickup(grid, x1 + 1, y1, x2 + 1),\n               cherryPickup(grid, x1, y1 + 1, x2),\n               cherryPickup(grid, x1, y1 + 1, x2 + 1)});\n    if (ans == -1)\n      return ans;\n\n    ans += grid[x1][y1];  // Do pick some cherries\n    if (x1 != x2)         // Two people are on different grids\n      ans += grid[x2][y2];\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "minimum-path-sum",
+    "dungeon-game",
+    "maximum-path-quality-of-a-graph",
+    "paths-in-matrix-whose-sum-is-divisible-by-k"
+  ],
+  "hasPythonJudge": false
+}

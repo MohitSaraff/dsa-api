@@ -1,0 +1,194 @@
+{
+  "id": 194,
+  "slug": "palindrome-substring-count",
+  "title": "Palindrome Substring Count",
+  "difficulty": "Medium",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "dataset",
+    "dp general"
+  ],
+  "statementMd": "Given a string s, return the number of palindromic substrings in it. Substrings with different start indexes or end indexes are counted as different substrings even if they consist of the same characters.",
+  "constraintsMd": "- s consists of lowercase English letters.\n- 1 <= s.length <= 1000",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a dynamic programming to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, s: str) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"s\":\"a\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"s\":\"abba\"}",
+      "expectedStdout": "6"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"s\":\"abcdabcd\"}",
+      "expectedStdout": "8"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"s\":\"aaaaaaaaaa\"}",
+      "expectedStdout": "55"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"s\":\"zyxwvutsrqponmlkjihgfedcba\"}",
+      "expectedStdout": "26"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"s\":\"madam\"}",
+      "expectedStdout": "7"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"s\":\"racecar\"}",
+      "expectedStdout": "10"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"s\":\"abcdefghij\"}",
+      "expectedStdout": "10"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"s\":\"hello\"}",
+      "expectedStdout": "6"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"s\":\"world\"}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"s\":\"radar\"}",
+      "expectedStdout": "7"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"s\":\"level\"}",
+      "expectedStdout": "7"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"s\":\"deified\"}",
+      "expectedStdout": "10"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"s\":\" kayak\"}",
+      "expectedStdout": "8"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"s\":\"reviver\"}",
+      "expectedStdout": "10"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"s\":\"rotator\"}",
+      "expectedStdout": "10"
+    },
+    {
+      "order": 16,
+      "stdin": "{\"s\":\"xyz\"}",
+      "expectedStdout": "3"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"s\":\"baab\"}",
+      "expectedStdout": "6"
+    },
+    {
+      "order": 18,
+      "stdin": "{\"s\":\"noonom\"}",
+      "expectedStdout": "9"
+    },
+    {
+      "order": 19,
+      "stdin": "{\"s\":\"pqp\"}",
+      "expectedStdout": "4"
+    },
+    {
+      "order": 20,
+      "stdin": "{\"s\":\"tutut\"}",
+      "expectedStdout": "9"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"s\":\"hhhhh\"}",
+      "expectedStdout": "15"
+    },
+    {
+      "order": 22,
+      "stdin": "{\"s\":\" Civic\"}",
+      "expectedStdout": "7"
+    },
+    {
+      "order": 23,
+      "stdin": "{\"s\":\" refer\"}",
+      "expectedStdout": "8"
+    },
+    {
+      "order": 24,
+      "stdin": "{\"s\":\"xz\"}",
+      "expectedStdout": "2"
+    },
+    {
+      "order": 25,
+      "stdin": "{\"s\":\"bbbbb\"}",
+      "expectedStdout": "15"
+    },
+    {
+      "order": 26,
+      "stdin": "{\"s\":\"abcb\"}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 27,
+      "stdin": "{\"s\":\"noot\"}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 28,
+      "stdin": "{\"s\":\"aabbcc\"}",
+      "expectedStdout": "9"
+    },
+    {
+      "order": 29,
+      "stdin": "{\"s\":\"xxyyzz\"}",
+      "expectedStdout": "9"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

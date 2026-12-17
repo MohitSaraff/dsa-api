@@ -1,0 +1,49 @@
+{
+  "id": 0,
+  "slug": "minimum-number-of-flips-to-convert-binary-matrix-to-zero-matrix",
+  "title": "Minimum Number of Flips to Convert Binary Matrix to Zero Matrix",
+  "difficulty": "Hard",
+  "pattern": "bit-manipulation",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "Bit Manipulation",
+    "Breadth-First Search",
+    "Matrix"
+  ],
+  "statementMd": "Given a `m x n` binary matrix `mat`. In one step, you can choose one cell and flip it and all the four neighbors of it if they exist (Flip is changing `1` to `0` and `0` to `1`). A pair of cells are called neighbors if they share one edge.\n\nReturn the *minimum number of steps* required to convert `mat` to a zero matrix or `-1` if you cannot.\n\nA **binary matrix** is a matrix with all cells equal to `0` or `1` only.\n\nA **zero matrix** is a matrix with all cells equal to `0`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** mat = [[0,0],[0,1]]\n**Output:** 3\n**Explanation:** One possible solution is to flip (1, 0) then (0, 1) and finally (1, 1) as shown.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** mat = [[0]]\n**Output:** 0\n**Explanation:** Given matrix is a zero matrix. We do not need to change it.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** mat = [[1,0,0],[1,0,0]]\n**Output:** -1\n**Explanation:** Given matrix cannot be a zero matrix.\n\n```\n\n \n\n**Constraints:**\n\n- `m == mat.length`\n\n- `n == mat[i].length`\n\n- `1 <= m, n <= 3`\n\n- `mat[i][j]` is either `0` or `1`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Flipping same index two times is like not flipping it at all. Each index can be flipped one time. Try all possible combinations. O(2^(n*m))."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a bit manipulation to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "minimum-operations-to-remove-adjacent-ones-in-matrix",
+    "remove-all-ones-with-row-and-column-flips",
+    "remove-all-ones-with-row-and-column-flips-ii"
+  ],
+  "hasPythonJudge": false
+}

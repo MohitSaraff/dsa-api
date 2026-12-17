@@ -1,0 +1,45 @@
+{
+  "id": 1042,
+  "slug": "count-the-number-of-k-free-subsets",
+  "title": "Count the Number of K-Free Subsets",
+  "difficulty": "Medium",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Math",
+    "Dynamic Programming",
+    "Sorting",
+    "Combinatorics"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Split all numbers into several groups, with each group being an arithmetic sequence with a common difference of k."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "How many K-free subsets are there for each group? This can be solved by dp: dp[i] = dp[i-1] + dp[i-2], meaning if we choose ith element, we cannot choose (i-1)th; otherwise we can choose (i-1)th element."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "After solving the problem for every group, the final result is just the product of the sub-problems."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

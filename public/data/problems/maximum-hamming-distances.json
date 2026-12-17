@@ -1,0 +1,43 @@
+{
+  "id": 0,
+  "slug": "maximum-hamming-distances",
+  "title": "Maximum Hamming Distances",
+  "difficulty": "Hard",
+  "pattern": "bit-manipulation",
+  "topics": [
+    "Array",
+    "Bit Manipulation",
+    "Breadth-First Search"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "For each `nums[i]`, complement it (for each bit, if it is 1, it becomes 0 and vice-versa)."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Instead of finding the maximum Hamming distance from `x = nums[i]`, let's think of finding the minimum Hamming distance from the complement of `x` to any element of the array."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Create a graph with `V = {0, 1, ..., 2m - 1}`. Put an edge between two vertices if they differ in exactly one bit."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

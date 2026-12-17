@@ -1,0 +1,49 @@
+{
+  "id": 0,
+  "slug": "two-sum-bsts",
+  "title": "Two Sum BSTs",
+  "difficulty": "Medium",
+  "pattern": "two-pointers",
+  "topics": [
+    "Two Pointers",
+    "Binary Search",
+    "Stack",
+    "Tree",
+    "Depth-First Search",
+    "Binary Search Tree",
+    "Binary Tree"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "How can you reduce this problem to the classical Two Sum problem?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Do an in-order traversal of each tree to convert them to sorted arrays."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Solve the classical Two Sum problem."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "two-sum-iv-input-is-a-bst"
+  ],
+  "hasPythonJudge": false
+}

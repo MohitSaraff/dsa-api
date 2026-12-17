@@ -1,0 +1,43 @@
+{
+  "id": 0,
+  "slug": "report-spam-message",
+  "title": "Report Spam Message",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "String"
+  ],
+  "statementMd": "You are given an array of strings `message` and an array of strings `bannedWords`.\n\nAn array of words is considered **spam** if there are **at least** two words in it that **exactly** match any word in `bannedWords`.\n\nReturn `true` if the array `message` is spam, and `false` otherwise.\n\n \n\n**Example 1:**\n\n**Input:** message = [\"hello\",\"world\",\"leetcode\"], bannedWords = [\"world\",\"hello\"]\n\n**Output:** true\n\n**Explanation:**\n\nThe words `\"hello\"` and `\"world\"` from the `message` array both appear in the `bannedWords` array.\n\n**Example 2:**\n\n**Input:** message = [\"hello\",\"programming\",\"fun\"], bannedWords = [\"world\",\"programming\",\"leetcode\"]\n\n**Output:** false\n\n**Explanation:**\n\nOnly one word from the `message` array (`\"programming\"`) appears in the `bannedWords` array.\n\n \n\n**Constraints:**\n\n- `1 <= message.length, bannedWords.length <= 105`\n\n- `1 <= message[i].length, bannedWords[i].length <= 15`\n\n- `message[i]` and `bannedWords[i]` consist only of lowercase English letters.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Use hash set."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

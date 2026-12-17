@@ -1,0 +1,102 @@
+{
+  "id": 691,
+  "slug": "predict-the-winner",
+  "title": "Predict the Winner",
+  "difficulty": "Medium",
+  "pattern": "backtracking",
+  "topics": [
+    "Array",
+    "Math",
+    "Dynamic Programming",
+    "Recursion",
+    "Game Theory"
+  ],
+  "statementMd": "You are given an integer array `nums`. Two players are playing a game with this array: player 1 and player 2.\n\nPlayer 1 and player 2 take turns, with player 1 starting first. Both players start the game with a score of `0`. At each turn, the player takes one of the numbers from either end of the array (i.e., `nums[0]` or `nums[nums.length - 1]`) which reduces the size of the array by `1`. The player adds the chosen number to their score. The game ends when there are no more elements in the array.\n\nReturn `true` if Player 1 can win the game. If the scores of both players are equal, then player 1 is still the winner, and you should also return `true`. You may assume that both players are playing optimally.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** nums = [1,5,2]\n**Output:** false\n**Explanation:** Initially, player 1 can choose between 1 and 2.\nIf he chooses 2 (or 1), then player 2 can choose from 1 (or 2) and 5. If player 2 chooses 5, then player 1 will be left with 1 (or 2).\nSo, final score of player 1 is 1 + 2 = 3, and player 2 is 5.\nHence, player 1 will never be the winner and you need to return false.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** nums = [1,5,233,7]\n**Output:** true\n**Explanation:** Player 1 first chooses 1. Then player 2 has to choose between 5 and 7. No matter which number player 2 choose, player 1 can choose 233.\nFinally, player 1 has more score (234) than player 2 (12), so you need to return True representing player1 can win.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= nums.length <= 20`\n\n- `0 <= nums[i] <= 107`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a backtracking to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n public:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"l1\":[2,4,3],\"l2\":[5,6,4]}",
+      "expectedStdout": "[7,0,8]"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"l1\":[0],\"l2\":[0]}",
+      "expectedStdout": "[0]"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"l1\":[9,9,9],\"l2\":[1]}",
+      "expectedStdout": "[0,0,0,1]"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"l1\":[1,2,3,4,5],\"l2\":[5,4,3,2,1]}",
+      "expectedStdout": "[6,6,6,6,6]"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"l1\":[0,0,0],\"l2\":[0,0,1]}",
+      "expectedStdout": "[0,0,1]"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution {\n public:\n  bool PredictTheWinner(vector<int>& nums) {\n    const int n = nums.size();\n    vector<int> dp = nums;\n\n    for (int d = 1; d < n; ++d)\n      for (int j = n - 1; j - d >= 0; --j) {\n        const int i = j - d;\n        dp[j] = max(nums[i] - dp[j],       // Pick left num\n                    nums[j] - dp[j - 1]);  // Pick right num\n      }\n\n    return dp[n - 1] >= 0;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public boolean PredictTheWinner(int[] nums) {\n    final int n = nums.length;\n    // dp[i][j] := max number you can get more than your opponent in nums[i..j]\n    int[][] dp = new int[n][n];\n\n    for (int i = 0; i < n; ++i)\n      dp[i][i] = nums[i];\n\n    for (int d = 1; d < n; ++d)\n      for (int i = 0; i + d < n; ++i) {\n        final int j = i + d;\n        dp[i][j] = Math.max(nums[i] - dp[i + 1][j], nums[j] - dp[i][j - 1]);\n      }\n\n    return dp[0][n - 1] >= 0;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  bool PredictTheWinner(vector<int>& nums) {\n    const int n = nums.size();\n    // dp[i][j] := max number you can get more than your opponent in nums[i..j]\n    vector<vector<int>> dp(n, vector<int>(n));\n\n    for (int i = 0; i < n; ++i)\n      dp[i][i] = nums[i];\n\n    for (int d = 1; d < n; ++d)\n      for (int i = 0; i + d < n; ++i) {\n        const int j = i + d;\n        dp[i][j] = max(nums[i] - dp[i + 1][j], nums[j] - dp[i][j - 1]);\n      }\n\n    return dp[0][n - 1] >= 0;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "can-i-win",
+    "find-the-winning-player-in-coin-game",
+    "find-the-number-of-winning-players",
+    "count-the-number-of-winning-sequences"
+  ],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,64 @@
+{
+  "id": 0,
+  "slug": "design-circular-deque",
+  "title": "Design Circular Deque",
+  "difficulty": "Medium",
+  "pattern": "linked-list",
+  "topics": [
+    "Array",
+    "Linked List",
+    "Design",
+    "Queue"
+  ],
+  "statementMd": "Design your implementation of the circular double-ended queue (deque).\n\nImplement the `MyCircularDeque` class:\n\n- `MyCircularDeque(int k)` Initializes the deque with a maximum size of `k`.\n\n- `boolean insertFront()` Adds an item at the front of Deque. Returns `true` if the operation is successful, or `false` otherwise.\n\n- `boolean insertLast()` Adds an item at the rear of Deque. Returns `true` if the operation is successful, or `false` otherwise.\n\n- `boolean deleteFront()` Deletes an item from the front of Deque. Returns `true` if the operation is successful, or `false` otherwise.\n\n- `boolean deleteLast()` Deletes an item from the rear of Deque. Returns `true` if the operation is successful, or `false` otherwise.\n\n- `int getFront()` Returns the front item from the Deque. Returns `-1` if the deque is empty.\n\n- `int getRear()` Returns the last item from Deque. Returns `-1` if the deque is empty.\n\n- `boolean isEmpty()` Returns `true` if the deque is empty, or `false` otherwise.\n\n- `boolean isFull()` Returns `true` if the deque is full, or `false` otherwise.\n\n \n\n**Example 1:**\n\n```\n\n**Input**\n[\"MyCircularDeque\", \"insertLast\", \"insertLast\", \"insertFront\", \"insertFront\", \"getRear\", \"isFull\", \"deleteLast\", \"insertFront\", \"getFront\"]\n[[3], [1], [2], [3], [4], [], [], [], [4], []]\n**Output**\n[null, true, true, true, false, 2, true, true, true, 4]\n\n**Explanation**\nMyCircularDeque myCircularDeque = new MyCircularDeque(3);\nmyCircularDeque.insertLast(1);  // return True\nmyCircularDeque.insertLast(2);  // return True\nmyCircularDeque.insertFront(3); // return True\nmyCircularDeque.insertFront(4); // return False, the queue is full.\nmyCircularDeque.getRear();      // return 2\nmyCircularDeque.isFull();       // return True\nmyCircularDeque.deleteLast();   // return True\nmyCircularDeque.insertFront(4); // return True\nmyCircularDeque.getFront();     // return 4\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= k <= 1000`\n\n- `0 <= value <= 1000`\n\n- At most `2000` calls will be made to `insertFront`, `insertLast`, `deleteFront`, `deleteLast`, `getFront`, `getRear`, `isEmpty`, `isFull`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a linked list to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class MyCircularDeque {\n  /** Initialize your data structure here. Set the size of the deque to be k. */\n  public MyCircularDeque(int k) {\n    this.k = k;\n    this.q = new int[k];\n    this.rear = k - 1;\n  }\n\n  /** Adds an item at the front of Deque. Return true if the operation is successful. */\n  public boolean insertFront(int value) {\n    if (isFull())\n      return false;\n\n    front = (--front + k) % k;\n    q[front] = value;\n    ++size;\n    return true;\n  }\n\n  /** Adds an item at the rear of Deque. Return true if the operation is successful. */\n  public boolean insertLast(int value) {\n    if (isFull())\n      return false;\n\n    rear = ++rear % k;\n    q[rear] = value;\n    ++size;\n    return true;\n  }\n\n  /** Deletes an item from the front of Deque. Return true if the operation is successful. */\n  public boolean deleteFront() {\n    if (isEmpty())\n      return false;\n\n    front = ++front % k;\n    --size;\n    return true;\n  }\n\n  /** Deletes an item from the rear of Deque. Return true if the operation is successful. */\n  public boolean deleteLast() {\n    if (isEmpty())\n      return false;\n\n    rear = (--rear + k) % k;\n    --size;\n    return true;\n  }\n\n  /** Get the front item from the deque. */\n  public int getFront() {\n    return isEmpty() ? -1 : q[front];\n  }\n\n  /** Get the last item from the deque. */\n  public int getRear() {\n    return isEmpty() ? -1 : q[rear];\n  }\n\n  /** Checks whether the circular deque is empty or not. */\n  public boolean isEmpty() {\n    return size == 0;\n  }\n\n  /** Checks whether the circular deque is full or not. */\n  public boolean isFull() {\n    return size == k;\n  }\n\n  private final int k;\n  private int[] q;\n  private int size = 0;\n  private int front = 0;\n  private int rear;\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class MyCircularDeque {\n public:\n  /** Initialize your data structure here. Set the size of the deque to be k. */\n  MyCircularDeque(int k) : k(k), q(k), rear(k - 1) {}\n\n  /** Adds an item at the front of Deque. Return true if the operation is\n   * successful. */\n  bool insertFront(int value) {\n    if (isFull())\n      return false;\n\n    front = (--front + k) % k;\n    q[front] = value;\n    ++size;\n    return true;\n  }\n\n  /** Adds an item at the rear of Deque. Return true if the operation is\n   * successful. */\n  bool insertLast(int value) {\n    if (isFull())\n      return false;\n\n    rear = ++rear % k;\n    q[rear] = value;\n    ++size;\n    return true;\n  }\n\n  /** Deletes an item from the front of Deque. Return true if the operation is\n   * successful. */\n  bool deleteFront() {\n    if (isEmpty())\n      return false;\n\n    front = ++front % k;\n    --size;\n    return true;\n  }\n\n  /** Deletes an item from the rear of Deque. Return true if the operation is\n   * successful. */\n  bool deleteLast() {\n    if (isEmpty())\n      return false;\n\n    rear = (--rear + k) % k;\n    --size;\n    return true;\n  }\n\n  /** Get the front item from the deque. */\n  int getFront() {\n    return isEmpty() ? -1 : q[front];\n  }\n\n  /** Get the last item from the deque. */\n  int getRear() {\n    return isEmpty() ? -1 : q[rear];\n  }\n\n  /** Checks whether the circular deque is empty or not. */\n  bool isEmpty() {\n    return size == 0;\n  }\n\n  /** Checks whether the circular deque is full or not. */\n  bool isFull() {\n    return size == k;\n  }\n\n private:\n  const int k;\n  vector<int> q;\n  int size = 0;\n  int front = 0;\n  int rear;\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "design-circular-queue",
+    "design-front-middle-back-queue"
+  ],
+  "hasPythonJudge": false
+}

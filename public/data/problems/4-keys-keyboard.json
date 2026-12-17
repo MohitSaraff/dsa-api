@@ -1,0 +1,101 @@
+{
+  "id": 716,
+  "slug": "4-keys-keyboard",
+  "title": "4 Keys Keyboard",
+  "difficulty": "Medium",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Math",
+    "Dynamic Programming"
+  ],
+  "statementMd": "Given an array of integers and a target sum `K`, find the length of the longest sub-array whose elements sum up to `K`. If no such sub-array exists, return 0. The sub-array must be contiguous and non-empty. For example, given the array `[1, 4, 20, 3, 10, 5]` and `K = 33`, the longest sub-array with sum `K` is `[20, 3, 10]`, so the function should return `3`. If the array is empty or `K` is not a valid sum, the function should return `0`. The input array will contain only integers and will not be null.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a dynamic programming to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n public:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"arr\":[1,4,20,3,10,5],\"K\":33}",
+      "expectedStdout": "3"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"arr\":[1,2,3,4,5],\"K\":5}",
+      "expectedStdout": "2"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"arr\":[-1,-2,-3,-4,-5],\"K\":-14}",
+      "expectedStdout": "4"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"arr\":[10,20,30,40,50],\"K\":60}",
+      "expectedStdout": "2"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"arr\":[],\"K\":10}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"arr\":[5],\"K\":5}",
+      "expectedStdout": "1"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution {\n public:\n  int maxA(int N) {\n    // dp[i] := max 'A' can be printed w/ i pressings\n    vector<int> dp(N + 1);\n\n    // 'A' * i\n    iota(begin(dp), end(dp), 0);\n\n    for (int i = 0; i <= N; ++i)\n      for (int j = 0; j <= i - 3; ++j)\n        dp[i] = max(dp[i], dp[j] * (i - j - 1));\n\n    return dp[N];\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int maxA(int N) {\n    int ans = N;\n\n    for (int i = 1; i <= N - 3; ++i)\n      ans = Math.max(ans, maxA(i) * (N - i - 1));\n\n    return ans;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int maxA(int N) {\n    int ans = N;\n\n    for (int i = 1; i <= N - 3; ++i)\n      ans = max(ans, maxA(i) * (N - i - 1));\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "2-keys-keyboard"
+  ],
+  "hasPythonJudge": false
+}

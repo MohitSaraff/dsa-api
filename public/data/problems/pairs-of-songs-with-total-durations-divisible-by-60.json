@@ -1,0 +1,71 @@
+{
+  "id": 0,
+  "slug": "pairs-of-songs-with-total-durations-divisible-by-60",
+  "title": "Pairs of Songs With Total Durations Divisible by 60",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "Counting"
+  ],
+  "statementMd": "You are given a list of songs where the `ith` song has a duration of `time[i]` seconds.\n\nReturn *the number of pairs of songs for which their total duration in seconds is divisible by* `60`. Formally, we want the number of indices `i`, `j` such that `i < j` with `(time[i] + time[j]) % 60 == 0`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** time = [30,20,150,100,40]\n**Output:** 3\n**Explanation:** Three pairs have a total duration divisible by 60:\n(time[0] = 30, time[2] = 150): total duration 180\n(time[1] = 20, time[3] = 100): total duration 120\n(time[1] = 20, time[4] = 40): total duration 60\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** time = [60,60,60]\n**Output:** 3\n**Explanation:** All three pairs have a total duration of 120, which is divisible by 60.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= time.length <= 6 * 104`\n\n- `1 <= time[i] <= 500`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "We only need to consider each song length modulo 60."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "We can count the number of songs having same (length % 60), and store that in an array of size 60."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def numPairsDivisibleBy60(self, time: List[int]) -> int:\n    ans = 0\n    count = [0] * 60\n\n    for t in time:\n      t %= 60\n      ans += count[(60 - t) % 60]\n      count[t] += 1\n\n    return ans",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int numPairsDivisibleBy60(int[] time) {\n    int ans = 0;\n    int[] count = new int[60];\n\n    for (int t : time) {\n      t %= 60;\n      ans += count[(60 - t) % 60];\n      ++count[t];\n    }\n\n    return ans;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int numPairsDivisibleBy60(vector<int>& time) {\n    int ans = 0;\n    vector<int> count(60);\n\n    for (int t : time) {\n      t %= 60;\n      ans += count[(60 - t) % 60];\n      ++count[t];\n    }\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "destroy-sequential-targets",
+    "count-pairs-that-form-a-complete-day-ii"
+  ],
+  "hasPythonJudge": false
+}

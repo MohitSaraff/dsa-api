@@ -1,0 +1,45 @@
+{
+  "id": 0,
+  "slug": "sort-linked-list-already-sorted-using-absolute-values",
+  "title": "Sort Linked List Already Sorted Using Absolute Values",
+  "difficulty": "Medium",
+  "pattern": "two-pointers",
+  "topics": [
+    "Linked List",
+    "Two Pointers",
+    "Sorting"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "The nodes with positive values are already in the correct order."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Nodes with negative values need to be moved to the front."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Nodes with negative values are in reversed order."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "sort-list"
+  ],
+  "hasPythonJudge": false
+}

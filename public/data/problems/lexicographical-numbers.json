@@ -1,0 +1,59 @@
+{
+  "id": 0,
+  "slug": "lexicographical-numbers",
+  "title": "Lexicographical Numbers",
+  "difficulty": "Medium",
+  "pattern": "tries",
+  "topics": [
+    "Depth-First Search",
+    "Trie"
+  ],
+  "statementMd": "Given an integer `n`, return all the numbers in the range `[1, n]` sorted in lexicographical order.\n\nYou must write an algorithm that runs in `O(n)` time and uses `O(1)` extra space. \n\n \n\n**Example 1:**\n\n```\n**Input:** n = 13\n**Output:** [1,10,11,12,13,2,3,4,5,6,7,8,9]\n\n```\n**Example 2:**\n\n```\n**Input:** n = 2\n**Output:** [1,2]\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= n <= 5 * 104`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a tries to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public List<Integer> lexicalOrder(int n) {\n    List<Integer> ans = new ArrayList<>();\n    int curr = 1;\n\n    while (ans.size() < n) {\n      ans.add(curr);\n      if (curr * 10 <= n) {\n        curr *= 10;\n      } else {\n        while (curr % 10 == 9 || curr == n)\n          curr /= 10;\n        ++curr;\n      }\n    }\n\n    return ans;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  vector<int> lexicalOrder(int n) {\n    vector<int> ans;\n    int curr = 1;\n\n    while (ans.size() < n) {\n      ans.push_back(curr);\n      if (curr * 10 <= n) {\n        curr *= 10;\n      } else {\n        while (curr % 10 == 9 || curr == n)\n          curr /= 10;\n        ++curr;\n      }\n    }\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

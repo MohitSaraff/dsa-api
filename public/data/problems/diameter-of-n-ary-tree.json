@@ -1,0 +1,44 @@
+{
+  "id": 0,
+  "slug": "diameter-of-n-ary-tree",
+  "title": "Diameter of N-Ary Tree",
+  "difficulty": "Medium",
+  "pattern": "trees",
+  "topics": [
+    "Tree",
+    "Depth-First Search"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "For the node i, calculate the height of each of its children and keep the first and second maximum heights (max1_i , max2_i)."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Check all nodes and return max( 2 + max1_i  +  max2_i )."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "diameter-of-binary-tree"
+  ],
+  "hasPythonJudge": false
+}

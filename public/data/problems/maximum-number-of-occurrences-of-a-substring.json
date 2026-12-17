@@ -1,0 +1,45 @@
+{
+  "id": 0,
+  "slug": "maximum-number-of-occurrences-of-a-substring",
+  "title": "Maximum Number of Occurrences of a Substring",
+  "difficulty": "Medium",
+  "pattern": "sliding-window",
+  "topics": [
+    "Hash Table",
+    "String",
+    "Sliding Window"
+  ],
+  "statementMd": "Given a string `s`, return the maximum number of occurrences of **any** substring under the following rules:\n\n- The number of unique characters in the substring must be less than or equal to `maxLetters`.\n\n- The substring size must be between `minSize` and `maxSize` inclusive.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** s = \"aababcaab\", maxLetters = 2, minSize = 3, maxSize = 4\n**Output:** 2\n**Explanation:** Substring \"aab\" has 2 occurrences in the original string.\nIt satisfies the conditions, 2 unique letters and size 3 (between minSize and maxSize).\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** s = \"aaaa\", maxLetters = 1, minSize = 3, maxSize = 3\n**Output:** 2\n**Explanation:** Substring \"aaa\" occur 2 times in the string. It can overlap.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= s.length <= 105`\n\n- `1 <= maxLetters <= 26`\n\n- `1 <= minSize <= maxSize <= min(26, s.length)`\n\n- `s` consists of only lowercase English letters.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Check out the constraints, (maxSize <=26)."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "This means you can explore all substrings in O(n * 26)."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Find the Maximum Number of Occurrences of a Substring with bruteforce."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "rearrange-characters-to-make-target-string"
+  ],
+  "hasPythonJudge": false
+}

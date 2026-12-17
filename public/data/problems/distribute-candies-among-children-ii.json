@@ -1,0 +1,45 @@
+{
+  "id": 0,
+  "slug": "distribute-candies-among-children-ii",
+  "title": "Distribute Candies Among Children II",
+  "difficulty": "Medium",
+  "pattern": "math-geometry",
+  "topics": [
+    "Math",
+    "Combinatorics",
+    "Enumeration"
+  ],
+  "statementMd": "You are given two positive integers `n` and `limit`.\n\nReturn *the **total number** of ways to distribute *`n` *candies among *`3`* children such that no child gets more than *`limit`* candies.*\n\n \n\n**Example 1:**\n\n```\n\n**Input:** n = 5, limit = 2\n**Output:** 3\n**Explanation:** There are 3 ways to distribute 5 candies such that no child gets more than 2 candies: (1, 2, 2), (2, 1, 2) and (2, 2, 1).\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** n = 3, limit = 3\n**Output:** 10\n**Explanation:** There are 10 ways to distribute 3 candies such that no child gets more than 3 candies: (0, 0, 3), (0, 1, 2), (0, 2, 1), (0, 3, 0), (1, 0, 2), (1, 1, 1), (1, 2, 0), (2, 0, 1), (2, 1, 0) and (3, 0, 0).\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= n <= 106`\n\n- `1 <= limit <= 106`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "We can enumerate the number of candies of one particular child, let it be `i` which means `0 <= i <= min(limit, n)`."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Suppose the 2nd child gets `j` candies. Then `0 <= j <= limit` and `i + j <= n`."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "The 3rd child will hence get `n - i - j` candies and we should have `0 <= n - i - j <= limit`."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "count-ways-to-distribute-candies"
+  ],
+  "hasPythonJudge": false
+}

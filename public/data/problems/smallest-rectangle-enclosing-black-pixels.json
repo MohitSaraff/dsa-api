@@ -1,0 +1,73 @@
+{
+  "id": 0,
+  "slug": "smallest-rectangle-enclosing-black-pixels",
+  "title": "Smallest Rectangle Enclosing Black Pixels",
+  "difficulty": "Hard",
+  "pattern": "binary-search",
+  "topics": [
+    "Array",
+    "Binary Search",
+    "Depth-First Search",
+    "Breadth-First Search",
+    "Matrix"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a binary search to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def minArea(self, image: List[List[str]], x: int, y: int) -> int:\n    m = len(image)\n    n = len(image[0])\n    dirs = [0, 1, 0, -1, 0]\n    topLeft = [x, y]\n    bottomRight = [x, y]\n    q = deque([(x, y)])\n    image[x][y] = '2'  # Visited\n\n    while q:\n      i, j = q.popleft()\n      for k in range(4):\n        r = i + dirs[k]\n        c = j + dirs[k + 1]\n        if r < 0 or r == m or c < 0 or c == n:\n          continue\n        if image[r][c] != '1':\n          continue\n        topLeft[0] = min(topLeft[0], r)\n        topLeft[1] = min(topLeft[1], c)\n        bottomRight[0] = max(bottomRight[0], r)\n        bottomRight[1] = max(bottomRight[1], c)\n        q.append((r, c))\n        image[r][c] = '2'\n\n    width = bottomRight[1] - topLeft[1] + 1\n    height = bottomRight[0] - topLeft[0] + 1\n    return width * height",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int minArea(char[][] image, int x, int y) {\n    final int m = image.length;\n    final int n = image[0].length;\n    final int[] dirs = {0, 1, 0, -1, 0};\n    int[] topLeft = {x, y};\n    int[] bottomRight = {x, y};\n    Queue<int[]> q = new ArrayDeque<>(Arrays.asList(new int[] {x, y}));\n    image[x][y] = '2'; // Visited\n\n    while (!q.isEmpty()) {\n      final int i = q.peek()[0];\n      final int j = q.poll()[1];\n      for (int k = 0; k < 4; ++k) {\n        final int r = i + dirs[k];\n        final int c = j + dirs[k + 1];\n        if (r < 0 || r == m || c < 0 || c == n)\n          continue;\n        if (image[r][c] != '1')\n          continue;\n        topLeft[0] = Math.min(topLeft[0], r);\n        topLeft[1] = Math.min(topLeft[1], c);\n        bottomRight[0] = Math.max(bottomRight[0], r);\n        bottomRight[1] = Math.max(bottomRight[1], c);\n        q.offer(new int[] {r, c});\n        image[r][c] = '2';\n      }\n    }\n\n    final int width = bottomRight[1] - topLeft[1] + 1;\n    final int height = bottomRight[0] - topLeft[0] + 1;\n    return width * height;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int minArea(vector<vector<char>>& image, int x, int y) {\n    const int m = image.size();\n    const int n = image[0].size();\n    const vector<int> dirs{0, 1, 0, -1, 0};\n    vector<int> topLeft{x, y};\n    vector<int> bottomRight{x, y};\n    queue<pair<int, int>> q{{{x, y}}};\n    image[x][y] = '2';  // Visited\n\n    while (!q.empty()) {\n      const auto [i, j] = q.front();\n      q.pop();\n      for (int k = 0; k < 4; ++k) {\n        const int r = i + dirs[k];\n        const int c = j + dirs[k + 1];\n        if (r < 0 || r == m || c < 0 || c == n)\n          continue;\n        if (image[r][c] != '1')\n          continue;\n        topLeft[0] = min(topLeft[0], r);\n        topLeft[1] = min(topLeft[1], c);\n        bottomRight[0] = max(bottomRight[0], r);\n        bottomRight[1] = max(bottomRight[1], c);\n        q.emplace(r, c);\n        image[r][c] = '2';\n      }\n    }\n\n    const int width = bottomRight[1] - topLeft[1] + 1;\n    const int height = bottomRight[0] - topLeft[0] + 1;\n    return width * height;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "find-the-minimum-area-to-cover-all-ones-ii",
+    "find-the-minimum-area-to-cover-all-ones-i"
+  ],
+  "hasPythonJudge": false
+}

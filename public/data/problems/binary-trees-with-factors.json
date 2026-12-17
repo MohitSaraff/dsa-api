@@ -1,0 +1,96 @@
+{
+  "id": 752,
+  "slug": "binary-trees-with-factors",
+  "title": "Binary Trees With Factors",
+  "difficulty": "Medium",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "Dynamic Programming",
+    "Sorting"
+  ],
+  "statementMd": "Given an array of unique integers, `arr`, where each integer `arr[i]` is strictly greater than `1`.\n\nWe make a binary tree using these integers, and each number may be used for any number of times. Each non-leaf node's value should be equal to the product of the values of its children.\n\nReturn *the number of binary trees we can make*. The answer may be too large so return the answer **modulo** `109 + 7`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** arr = [2,4]\n**Output:** 3\n**Explanation:** We can make these trees: `[2], [4], [4, 2, 2]`\n```\n\n**Example 2:**\n\n```\n\n**Input:** arr = [2,4,5,10]\n**Output:** 7\n**Explanation:** We can make these trees: `[2], [4], [5], [10], [4, 2, 2], [10, 2, 5], [10, 5, 2]`.\n```\n\n \n\n**Constraints:**\n\n- `1 <= arr.length <= 1000`\n\n- `2 <= arr[i] <= 109`\n\n- All the values of `arr` are **unique**.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a dynamic programming to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n  def numFactoredBinaryTrees(self, arr: List[int]) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"grid\":[[1,1,1,1,0],[1,1,0,1,0],[1,1,0,0,0],[0,0,0,0,0]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"grid\":[[1,1,0,0,0],[1,1,0,0,0],[0,0,1,0,0],[0,0,0,1,1]]}",
+      "expectedStdout": "3"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"grid\":[[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0]]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"grid\":[[1,0,0,0,0],[0,1,0,0,0],[0,0,1,0,0],[0,0,0,1,0]]}",
+      "expectedStdout": "4"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"grid\":[[1,1,1,1,1],[1,1,1,1,1],[1,1,1,1,1],[1,1,1,1,1]]}",
+      "expectedStdout": "1"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def numFactoredBinaryTrees(self, arr: List[int]) -> int:\n    kMod = 1_000_000_007\n    n = len(arr)\n    # dp[i] := # Of binary trees with arr[i] as root\n    dp = [1] * n\n    arr.sort()\n    numToIndex = {a: i for i, a in enumerate(arr)}\n\n    for i, root in enumerate(arr):  # arr[i] is root\n      for j in range(i):\n        if root % arr[j] == 0:  # arr[j] is left subtree\n          right = root // arr[j]\n          if right in numToIndex:\n            dp[i] += dp[j] * dp[numToIndex[right]]\n            dp[i] %= kMod\n\n    return sum(dp) % kMod",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int numFactoredBinaryTrees(int[] arr) {\n    final int kMod = 1_000_000_007;\n    final int n = arr.length;\n    // dp[i] := # of binary trees with arr[i] as root\n    long[] dp = new long[n];\n    Map<Integer, Integer> numToIndex = new HashMap<>();\n\n    Arrays.sort(arr);\n    Arrays.fill(dp, 1);\n\n    for (int i = 0; i < n; ++i)\n      numToIndex.put(arr[i], i);\n\n    for (int i = 0; i < n; ++i) // arr[i] is root\n      for (int j = 0; j < i; ++j)\n        if (arr[i] % arr[j] == 0) { // arr[j] is left subtree\n          final int right = arr[i] / arr[j];\n          if (numToIndex.containsKey(right)) {\n            dp[i] += dp[j] * dp[numToIndex.get(right)];\n            dp[i] %= kMod;\n          }\n        }\n\n    return (int) (Arrays.stream(dp).sum() % kMod);\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int numFactoredBinaryTrees(vector<int>& arr) {\n    constexpr int kMod = 1'000'000'007;\n    const int n = arr.size();\n    // dp[i] := # of binary trees with arr[i] as root\n    vector<long> dp(n, 1);\n    unordered_map<int, int> numToIndex;\n\n    sort(begin(arr), end(arr));\n\n    for (int i = 0; i < n; ++i)\n      numToIndex[arr[i]] = i;\n\n    for (int i = 0; i < n; ++i)  // arr[i] is root\n      for (int j = 0; j < i; ++j)\n        if (arr[i] % arr[j] == 0) {  // arr[j] is left subtree\n          const int right = arr[i] / arr[j];\n          if (numToIndex.count(right)) {\n            dp[i] += dp[j] * dp[numToIndex[right]];\n            dp[i] %= kMod;\n          }\n        }\n\n    return accumulate(begin(dp), end(dp), 0L) % kMod;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

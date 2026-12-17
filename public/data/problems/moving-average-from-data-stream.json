@@ -1,0 +1,71 @@
+{
+  "id": 0,
+  "slug": "moving-average-from-data-stream",
+  "title": "Moving Average from Data Stream",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Design",
+    "Queue",
+    "Data Stream"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass MovingAverage:\n  def __init__(self, size: int):\n    self.size = size\n    self.sum = 0\n    self.q = deque()\n\n  def next(self, val: int) -> float:\n    if len(self.q) == self.size:\n      self.sum -= self.q.popleft()\n    self.sum += val\n    self.q.append(val)\n    return self.sum / len(self.q)",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class MovingAverage {\n  public MovingAverage(int size) {\n    this.size = size;\n  }\n\n  public double next(int val) {\n    if (q.size() == size)\n      sum -= q.poll();\n    sum += val;\n    q.offer(val);\n    return sum / q.size();\n  }\n\n  private int size = 0;\n  private double sum = 0;\n  private Queue<Integer> q = new ArrayDeque<>();\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class MovingAverage {\n public:\n  MovingAverage(int size) : size(size) {}\n\n  double next(int val) {\n    if (q.size() == size)\n      sum -= q.front(), q.pop();\n    sum += val;\n    q.push(val);\n    return sum / q.size();\n  }\n\n private:\n  int size;\n  double sum = 0;\n  queue<int> q;\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "k-radius-subarray-averages"
+  ],
+  "hasPythonJudge": false
+}

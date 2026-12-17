@@ -1,0 +1,44 @@
+{
+  "id": 1137,
+  "slug": "number-of-subsequences-with-odd-sum",
+  "title": "Number of Subsequences with Odd Sum",
+  "difficulty": "Medium",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Math",
+    "Dynamic Programming",
+    "Combinatorics"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Define `dp[i][0]` as the answer for the subarray `[0, i]`."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Similarly define `dp[i][1]` as the answer for the subarray `[0, i]` if we wanted to count even-sum subsequences."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "If `nums[i]` is odd, `dp[i][x] = 2i`."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

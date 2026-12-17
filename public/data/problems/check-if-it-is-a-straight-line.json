@@ -1,0 +1,43 @@
+{
+  "id": 0,
+  "slug": "check-if-it-is-a-straight-line",
+  "title": "Check If It Is a Straight Line",
+  "difficulty": "Easy",
+  "pattern": "math-geometry",
+  "topics": [
+    "Array",
+    "Math",
+    "Geometry"
+  ],
+  "statementMd": "You are given an array `coordinates`, `coordinates[i] = [x, y]`, where `[x, y]` represents the coordinate of a point. Check if these points make a straight line in the XY plane.\n\n \n\n \n\n**Example 1:**\n\n```\n\n**Input:** coordinates = [[1,2],[2,3],[3,4],[4,5],[5,6],[6,7]]\n**Output:** true\n\n```\n\n**Example 2:**\n\n****\n\n```\n\n**Input:** coordinates = [[1,1],[2,2],[3,4],[4,5],[5,6],[7,7]]\n**Output:** false\n\n```\n\n \n\n**Constraints:**\n\n- `2 <= coordinates.length <= 1000`\n\n- `coordinates[i].length == 2`\n\n- `-10^4 <= coordinates[i][0], coordinates[i][1] <= 10^4`\n\n- `coordinates` contains no duplicate point.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "If there're only 2 points, return true."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Check if all other points lie on the line defined by the first 2 points."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Use cross product to check collinearity."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,64 @@
+{
+  "id": 0,
+  "slug": "design-phone-directory",
+  "title": "Design Phone Directory",
+  "difficulty": "Medium",
+  "pattern": "linked-list",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "Linked List",
+    "Design",
+    "Queue"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a linked list to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class PhoneDirectory {\n  /**\n   * Initialize your data structure here\n   *\n   * @param maxNumbers - The maximum numbers that can be stored in the phone\n   *                   directory.\n   */\n  public PhoneDirectory(int maxNumbers) {\n    next = new int[maxNumbers];\n    for (int i = 0; i < maxNumbers - 1; ++i)\n      next[i] = i + 1;\n    next[maxNumbers - 1] = 0;\n  }\n\n  /**\n   * Provide a number which is not assigned to anyone.\n   *\n   * @return - Return an available number. Return -1 if none is available.\n   */\n  public int get() {\n    if (next[number] == -1)\n      return -1;\n\n    final int availableNum = number;\n    number = next[number];\n    next[availableNum] = -1; // Mark as used\n    return ans;\n  }\n\n  /** Check if a number is available or not. */\n  public boolean check(int number) {\n    return next[number] != -1;\n  }\n\n  /** Recycle or release a number. */\n  public void release(int number) {\n    if (next[number] != -1)\n      return;\n\n    next[number] = this.number;\n    this.number = number;\n  }\n\n  private int number; // Current possible available number\n  private int[] next; // Next available number\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class PhoneDirectory {\n public:\n  /** Initialize your data structure here\n      @param maxNumbers - The maximum numbers that can be stored in the phone\n     directory. */\n  PhoneDirectory(int maxNumbers) : next(maxNumbers) {\n    for (int i = 0; i < maxNumbers - 1; ++i)\n      next[i] = i + 1;\n    next.back() = 0;\n  }\n\n  /** Provide a number which is not assigned to anyone.\n      @return - Return an available number. Return -1 if none is available. */\n  int get() {\n    if (next[number] == -1)\n      return -1;\n\n    const int ans = number;\n    number = next[number];\n    next[ans] = -1;  // Mark as used\n    return ans;\n  }\n\n  /** Check if a number is available or not. */\n  bool check(int number) {\n    return next[number] != -1;\n  }\n\n  /** Recycle or release a number. */\n  void release(int number) {\n    if (next[number] != -1)\n      return;\n\n    next[number] = this->number;\n    this->number = number;\n  }\n\n private:\n  int number = 0;    // Current possible available number\n  vector<int> next;  // Next available number\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "seat-reservation-manager"
+  ],
+  "hasPythonJudge": false
+}

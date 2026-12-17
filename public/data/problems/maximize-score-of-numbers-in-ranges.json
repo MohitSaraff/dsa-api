@@ -1,0 +1,46 @@
+{
+  "id": 0,
+  "slug": "maximize-score-of-numbers-in-ranges",
+  "title": "Maximize Score of Numbers in Ranges",
+  "difficulty": "Medium",
+  "pattern": "binary-search",
+  "topics": [
+    "Array",
+    "Binary Search",
+    "Greedy",
+    "Sorting"
+  ],
+  "statementMd": "You are given an array of integers `start` and an integer `d`, representing `n` intervals `[start[i], start[i] + d]`.\n\nYou are asked to choose `n` integers where the `ith` integer must belong to the `ith` interval. The **score** of the chosen integers is defined as the **minimum** absolute difference between any two integers that have been chosen.\n\nReturn the **maximum** *possible score* of the chosen integers.\n\n \n\n**Example 1:**\n\n**Input:** start = [6,0,3], d = 2\n\n**Output:** 4\n\n**Explanation:**\n\nThe maximum possible score can be obtained by choosing integers: 8, 0, and 4. The score of these chosen integers is `min(|8 - 0|, |8 - 4|, |0 - 4|)` which equals 4.\n\n**Example 2:**\n\n**Input:** start = [2,6,13,13], d = 5\n\n**Output:** 5\n\n**Explanation:**\n\nThe maximum possible score can be obtained by choosing integers: 2, 7, 13, and 18. The score of these chosen integers is `min(|2 - 7|, |2 - 13|, |2 - 18|, |7 - 13|, |7 - 18|, |13 - 18|)` which equals 5.\n\n \n\n**Constraints:**\n\n- `2 <= start.length <= 105`\n\n- `0 <= start[i] <= 109`\n\n- `0 <= d <= 109`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Can we use binary search here?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Suppose that the answer is `x`. We can find a valid configuration of integers by sorting `start`, the first integer should be `start[0]`, then each subsequent integer should be the smallest one in `[start[i], start[i] + d]` that is greater than `last_chosen_value + x`."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Binary search over `x`"
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "find-k-th-smallest-pair-distance"
+  ],
+  "hasPythonJudge": false
+}

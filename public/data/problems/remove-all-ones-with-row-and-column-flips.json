@@ -1,0 +1,50 @@
+{
+  "id": 0,
+  "slug": "remove-all-ones-with-row-and-column-flips",
+  "title": "Remove All Ones With Row and Column Flips",
+  "difficulty": "Medium",
+  "pattern": "bit-manipulation",
+  "topics": [
+    "Array",
+    "Math",
+    "Bit Manipulation",
+    "Matrix"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Does the order, in which you do the operations, matter?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "No, it does not. An element will keep its original value if the number of operations done on it is even and vice versa. This also means that doing more than 1 operation on the same row or column is unproductive."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Try working backward, start with a matrix of all zeros and try to construct grid using operations."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "score-after-flipping-matrix",
+    "minimum-number-of-flips-to-convert-binary-matrix-to-zero-matrix",
+    "minimum-operations-to-remove-adjacent-ones-in-matrix",
+    "remove-all-ones-with-row-and-column-flips-ii",
+    "difference-between-ones-and-zeros-in-row-and-column"
+  ],
+  "hasPythonJudge": false
+}

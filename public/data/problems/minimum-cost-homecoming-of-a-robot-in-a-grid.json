@@ -1,0 +1,49 @@
+{
+  "id": 0,
+  "slug": "minimum-cost-homecoming-of-a-robot-in-a-grid",
+  "title": "Minimum Cost Homecoming of a Robot in a Grid",
+  "difficulty": "Medium",
+  "pattern": "greedy",
+  "topics": [
+    "Array",
+    "Greedy"
+  ],
+  "statementMd": "There is an `m x n` grid, where `(0, 0)` is the top-left cell and `(m - 1, n - 1)` is the bottom-right cell. You are given an integer array `startPos` where `startPos = [startrow, startcol]` indicates that **initially**, a **robot** is at the cell `(startrow, startcol)`. You are also given an integer array `homePos` where `homePos = [homerow, homecol]` indicates that its **home** is at the cell `(homerow, homecol)`.\n\nThe robot needs to go to its home. It can move one cell in four directions: **left**, **right**, **up**, or **down**, and it can not move outside the boundary. Every move incurs some cost. You are further given two **0-indexed** integer arrays: `rowCosts` of length `m` and `colCosts` of length `n`.\n\n- If the robot moves **up** or **down** into a cell whose **row** is `r`, then this move costs `rowCosts[r]`.\n\n- If the robot moves **left** or **right** into a cell whose **column** is `c`, then this move costs `colCosts[c]`.\n\nReturn *the **minimum total cost** for this robot to return home*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** startPos = [1, 0], homePos = [2, 3], rowCosts = [5, 4, 3], colCosts = [8, 2, 6, 7]\n**Output:** 18\n**Explanation:** One optimal path is that:\nStarting from (1, 0)\n-> It goes down to (**2**, 0). This move costs rowCosts[2] = 3.\n-> It goes right to (2, **1**). This move costs colCosts[1] = 2.\n-> It goes right to (2, **2**). This move costs colCosts[2] = 6.\n-> It goes right to (2, **3**). This move costs colCosts[3] = 7.\nThe total cost is 3 + 2 + 6 + 7 = 18\n```\n\n**Example 2:**\n\n```\n\n**Input:** startPos = [0, 0], homePos = [0, 0], rowCosts = [5], colCosts = [26]\n**Output:** 0\n**Explanation:** The robot is already at its home. Since no moves occur, the total cost is 0.\n\n```\n\n \n\n**Constraints:**\n\n- `m == rowCosts.length`\n\n- `n == colCosts.length`\n\n- `1 <= m, n <= 105`\n\n- `0 <= rowCosts[r], colCosts[c] <= 104`\n\n- `startPos.length == 2`\n\n- `homePos.length == 2`\n\n- `0 <= startrow, homerow < m`\n\n- `0 <= startcol, homecol < n`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Irrespective of what path the robot takes, it will have to traverse all the rows between startRow and homeRow and all the columns between startCol and homeCol."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Hence, making any other move other than traversing the required rows and columns will potentially incur more cost which can be avoided."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "unique-paths",
+    "minimum-path-sum",
+    "bomb-enemy",
+    "count-square-submatrices-with-all-ones",
+    "paths-in-matrix-whose-sum-is-divisible-by-k",
+    "check-if-there-is-a-path-with-equal-number-of-0s-and-1s"
+  ],
+  "hasPythonJudge": false
+}

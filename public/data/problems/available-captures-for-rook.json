@@ -1,0 +1,73 @@
+{
+  "id": 0,
+  "slug": "available-captures-for-rook",
+  "title": "Available Captures for Rook",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Matrix",
+    "Simulation"
+  ],
+  "statementMd": "You are given an `8 x 8` **matrix** representing a chessboard. There is **exactly one** white rook represented by `'R'`, some number of white bishops `'B'`, and some number of black pawns `'p'`. Empty squares are represented by `'.'`.\n\nA rook can move any number of squares horizontally or vertically (up, down, left, right) until it reaches another piece *or* the edge of the board. A rook is **attacking** a pawn if it can move to the pawn's square in one move.\n\nNote: A rook cannot move through other pieces, such as bishops or pawns. This means a rook cannot attack a pawn if there is another piece blocking the path.\n\nReturn the **number of pawns** the white rook is **attacking**.\n\n \n\n**Example 1:**\n\n**Input:** board = [[\".\",\".\",\".\",\".\",\".\",\".\",\".\",\".\"],[\".\",\".\",\".\",\"p\",\".\",\".\",\".\",\".\"],[\".\",\".\",\".\",\"R\",\".\",\".\",\".\",\"p\"],[\".\",\".\",\".\",\".\",\".\",\".\",\".\",\".\"],[\".\",\".\",\".\",\".\",\".\",\".\",\".\",\".\"],[\".\",\".\",\".\",\"p\",\".\",\".\",\".\",\".\"],[\".\",\".\",\".\",\".\",\".\",\".\",\".\",\".\"],[\".\",\".\",\".\",\".\",\".\",\".\",\".\",\".\"]]\n\n**Output:** 3\n\n**Explanation:**\n\nIn this example, the rook is attacking all the pawns.\n\n**Example 2:**\n\n**Input:** board = [[\".\",\".\",\".\",\".\",\".\",\".\",\".\"],[\".\",\"p\",\"p\",\"p\",\"p\",\"p\",\".\",\".\"],[\".\",\"p\",\"p\",\"B\",\"p\",\"p\",\".\",\".\"],[\".\",\"p\",\"B\",\"R\",\"B\",\"p\",\".\",\".\"],[\".\",\"p\",\"p\",\"B\",\"p\",\"p\",\".\",\".\"],[\".\",\"p\",\"p\",\"p\",\"p\",\"p\",\".\",\".\"],[\".\",\".\",\".\",\".\",\".\",\".\",\".\",\".\"],[\".\",\".\",\".\",\".\",\".\",\".\",\".\",\".\"]]\n\n**Output:** 0\n\n**Explanation:**\n\nThe bishops are blocking the rook from attacking any of the pawns.\n\n**Example 3:**\n\n**Input:** board = [[\".\",\".\",\".\",\".\",\".\",\".\",\".\",\".\"],[\".\",\".\",\".\",\"p\",\".\",\".\",\".\",\".\"],[\".\",\".\",\".\",\"p\",\".\",\".\",\".\",\".\"],[\"p\",\"p\",\".\",\"R\",\".\",\"p\",\"B\",\".\"],[\".\",\".\",\".\",\".\",\".\",\".\",\".\",\".\"],[\".\",\".\",\".\",\"B\",\".\",\".\",\".\",\".\"],[\".\",\".\",\".\",\"p\",\".\",\".\",\".\",\".\"],[\".\",\".\",\".\",\".\",\".\",\".\",\".\",\".\"]]\n\n**Output:** 3\n\n**Explanation:**\n\nThe rook is attacking the pawns at positions b5, d6, and f5.\n\n \n\n**Constraints:**\n\n- `board.length == 8`\n\n- `board[i].length == 8`\n\n- `board[i][j]` is either `'R'`, `'.'`, `'B'`, or `'p'`\n\n- There is exactly one cell with `board[i][j] == 'R'`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def numRookCaptures(self, board: List[List[str]]) -> int:\n    ans = 0\n\n    for i in range(8):\n      for j in range(8):\n        if board[i][j] == 'R':\n          i0 = i\n          j0 = j\n\n    for d in [[1, 0], [0, 1], [-1, 0], [0, -1]]:\n      i = i0 + d[0]\n      j = j0 + d[1]\n      while 0 <= i < 8 and 0 <= j < 8:\n        if board[i][j] == 'p':\n          ans += 1\n        if board[i][j] != '.':\n          break\n        i += d[0]\n        j += d[1]\n\n    return ans",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int numRookCaptures(char[][] board) {\n    int ans = 0;\n    int i0 = 0;\n    int j0 = 0;\n\n    for (int i = 0; i < 8; ++i)\n      for (int j = 0; j < 8; ++j)\n        if (board[i][j] == 'R') {\n          i0 = i;\n          j0 = j;\n        }\n\n    for (int[] d : new int[][] {{1, 0}, {0, 1}, {-1, 0}, {0, -1}})\n      for (int i = i0 + d[0], j = j0 + d[1]; 0 <= i && i < 8 && 0 <= j && j < 8;\n           i += d[0], j += d[1]) {\n        if (board[i][j] == 'p')\n          ++ans;\n        if (board[i][j] != '.')\n          break;\n      }\n\n    return ans;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int numRookCaptures(vector<vector<char>>& board) {\n    int ans = 0;\n    int i0 = 0;\n    int j0 = 0;\n\n    for (int i = 0; i < 8; ++i)\n      for (int j = 0; j < 8; ++j)\n        if (board[i][j] == 'R') {\n          i0 = i;\n          j0 = j;\n        }\n\n    for (const vector<int>& d :\n         vector<vector<int>>({{1, 0}, {0, 1}, {-1, 0}, {0, -1}}))\n      for (int i = i0 + d[0], j = j0 + d[1]; 0 <= i && i < 8 && 0 <= j && j < 8;\n           i += d[0], j += d[1]) {\n        if (board[i][j] == 'p')\n          ++ans;\n        if (board[i][j] != '.')\n          break;\n      }\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "count-unguarded-cells-in-the-grid",
+    "minimum-moves-to-capture-the-queen",
+    "maximum-value-sum-by-placing-three-rooks-ii",
+    "maximum-value-sum-by-placing-three-rooks-i"
+  ],
+  "hasPythonJudge": false
+}

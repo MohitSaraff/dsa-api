@@ -1,0 +1,43 @@
+{
+  "id": 0,
+  "slug": "rotating-the-box",
+  "title": "Rotating the Box",
+  "difficulty": "Medium",
+  "pattern": "two-pointers",
+  "topics": [
+    "Array",
+    "Two Pointers",
+    "Matrix"
+  ],
+  "statementMd": "You are given an `m x n` matrix of characters `boxGrid` representing a side-view of a box. Each cell of the box is one of the following:\n\n- A stone `'#'`\n\n- A stationary obstacle `'*'`\n\n- Empty `'.'`\n\nThe box is rotated **90 degrees clockwise**, causing some of the stones to fall due to gravity. Each stone falls down until it lands on an obstacle, another stone, or the bottom of the box. Gravity **does not** affect the obstacles' positions, and the inertia from the box's rotation **does not **affect the stones' horizontal positions.\n\nIt is **guaranteed** that each stone in `boxGrid` rests on an obstacle, another stone, or the bottom of the box.\n\nReturn *an *`n x m`* matrix representing the box after the rotation described above*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** boxGrid = [[\"#\",\".\",\"#\"]]\n**Output:** [[\".\"],\n         [\"#\"],\n         [\"#\"]]\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** boxGrid = [[\"#\",\".\",\"*\",\".\"],\n              [\"#\",\"#\",\"*\",\".\"]]\n**Output:** [[\"#\",\".\"],\n         [\"#\",\"#\"],\n         [\"*\",\"*\"],\n         [\".\",\".\"]]\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** boxGrid = [[\"#\",\"#\",\"*\",\".\",\"*\",\".\"],\n              [\"#\",\"#\",\"#\",\"*\",\".\",\".\"],\n              [\"#\",\"#\",\"#\",\".\",\"#\",\".\"]]\n**Output:** [[\".\",\"#\",\"#\"],\n         [\".\",\"#\",\"#\"],\n         [\"#\",\"#\",\"*\"],\n         [\"#\",\"*\",\".\"],\n         [\"#\",\".\",\"*\"],\n         [\"#\",\".\",\".\"]]\n\n```\n\n \n\n**Constraints:**\n\n- `m == boxGrid.length`\n\n- `n == boxGrid[i].length`\n\n- `1 <= m, n <= 500`\n\n- `boxGrid[i][j]` is either `'#'`, `'*'`, or `'.'`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Rotate the box using the relation rotatedBox[i][j] = box[m - 1 - j][i]."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Start iterating from the bottom of the box and for each empty cell check if there is any stone above it with no obstacles between them."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

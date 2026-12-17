@@ -1,0 +1,194 @@
+{
+  "id": 30,
+  "slug": "find-maximum",
+  "title": "Find Maximum",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "arrays",
+    "dataset"
+  ],
+  "statementMd": "Given an array of integers nums, find the maximum element using a divide and conquer approach. Return the maximum element.",
+  "constraintsMd": "- -1000 ≤ nums[i] ≤ 1000\n- 1 ≤ nums.length ≤ 100",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, nums: list) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"nums\":[10,5,2,8,3]}",
+      "expectedStdout": "10"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"nums\":[-1000,-500,-200]}",
+      "expectedStdout": "-200"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"nums\":[0,0,0,0]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"nums\":[1]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"nums\":[-1,0,1]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"nums\":[1000,999,998,997,996]}",
+      "expectedStdout": "1000"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"nums\":[5,5,5,5,5]}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"nums\":[-10,-20,0,10,20]}",
+      "expectedStdout": "20"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"nums\":[1,-5,2,8,-3]}",
+      "expectedStdout": "8"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"nums\":[-1,-5,-2,-8,-3]}",
+      "expectedStdout": "-1"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"nums\":[0,0,-1,0,0]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"nums\":[-100,-200,-300,-400,-500]}",
+      "expectedStdout": "-100"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"nums\":[100,200,300,400,500]}",
+      "expectedStdout": "500"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"nums\":[-1000,1000,-500,500,0]}",
+      "expectedStdout": "1000"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"nums\":[10,20,30,40,50,60,70,80,90,100]}",
+      "expectedStdout": "100"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"nums\":[-50,-60,-70,-80,-90,-100,-110,-120,-130,-140,-150,-160,-170,-180,-190,-200,-210,-220,-230,-240]}",
+      "expectedStdout": "-50"
+    },
+    {
+      "order": 16,
+      "stdin": "{\"nums\":[7,1,5,3,6,4]}",
+      "expectedStdout": "7"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"nums\":[-7,-1,-5,-3,-6,-4]}",
+      "expectedStdout": "-1"
+    },
+    {
+      "order": 18,
+      "stdin": "{\"nums\":[100,-100,50,-50,0]}",
+      "expectedStdout": "100"
+    },
+    {
+      "order": 19,
+      "stdin": "{\"nums\":[1,2,3,4,5,6,7,8,9,10,11,12]}",
+      "expectedStdout": "12"
+    },
+    {
+      "order": 20,
+      "stdin": "{\"nums\":[-999,-998,-997,-996,-995,-994,-993,-992,-991,-990]}",
+      "expectedStdout": "-990"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"nums\":[0,0,0,0,0,0,0,0,0,1000]}",
+      "expectedStdout": "1000"
+    },
+    {
+      "order": 22,
+      "stdin": "{\"nums\":[500,500,500,500,500,500,500,500,500,500,1000]}",
+      "expectedStdout": "1000"
+    },
+    {
+      "order": 23,
+      "stdin": "{\"nums\":[-100,100,-200,200,-300,300,-400,400,-500,500]}",
+      "expectedStdout": "500"
+    },
+    {
+      "order": 24,
+      "stdin": "{\"nums\":[42,13,7,92]}",
+      "expectedStdout": "92"
+    },
+    {
+      "order": 25,
+      "stdin": "{\"nums\":[-999,-1,0,1,999]}",
+      "expectedStdout": "999"
+    },
+    {
+      "order": 26,
+      "stdin": "{\"nums\":[0,0,-999,0,0,0,0,0,0,0]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 27,
+      "stdin": "{\"nums\":[3,1,4,1,5,9,2,6]}",
+      "expectedStdout": "9"
+    },
+    {
+      "order": 28,
+      "stdin": "{\"nums\":[1000,999,998,997]}",
+      "expectedStdout": "1000"
+    },
+    {
+      "order": 29,
+      "stdin": "{\"nums\":[-42,-13,-7,-92]}",
+      "expectedStdout": "-7"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

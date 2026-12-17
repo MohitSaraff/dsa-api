@@ -1,0 +1,43 @@
+{
+  "id": 0,
+  "slug": "extract-kth-character-from-the-rope-tree",
+  "title": "Extract Kth Character From The Rope Tree",
+  "difficulty": "Easy",
+  "pattern": "trees",
+  "topics": [
+    "Tree",
+    "Depth-First Search",
+    "Binary Tree"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Think of recursive methods."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Write a recursive function that gives a node of the tree and returns S[node]."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Call the function above on the root of the tree and get k-th character of it."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,89 @@
+{
+  "id": 353,
+  "slug": "regex-based-arithmetic-expression-evaluator",
+  "title": "Regex-Based Arithmetic Expression Evaluator",
+  "difficulty": "Medium",
+  "pattern": "stack",
+  "topics": [
+    "dataset",
+    "stack"
+  ],
+  "statementMd": "Given a string representing a simple arithmetic expression containing only integers, addition (+), subtraction (-), multiplication (*), division (/), parentheses, and spaces, determine if the expression is valid and evaluates to an integer. The expression is considered valid if it adheres to the following rules:\n\n1.  It contains only the allowed characters (integers, +, -, *, /, (, ), and spaces).\n2.  Parentheses are balanced.\n3.  Division by zero does not occur.\n\nIf the expression is valid, return 1 if the expression evaluates to an integer; otherwise, return 0. If the expression is invalid, return 0. Integer division should truncate toward zero.",
+  "constraintsMd": "- No division by zero.\n- The expression contains only digits, '+', '-', '*', '/', '(', ')', and ' '.\n- 1 ≤ expression.length ≤ 10^5",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a stack to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, expression: str) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"expression\":\"1 + 1\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"expression\":\"6 / 2 - 1\"}",
+      "expectedStdout": "1"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"expression\":\"(1 + 2) * (3 - 1)\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"expression\":\"1 + (2 * 3)\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"expression\":\"1 / 0\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"expression\":\"1 + a\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"expression\":\"(1 + 1\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"expression\":\"2 * (3 + 4))\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"expression\":\"2 ** 3\"}",
+      "expectedStdout": "0"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

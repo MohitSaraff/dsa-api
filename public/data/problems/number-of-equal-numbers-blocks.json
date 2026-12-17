@@ -1,0 +1,43 @@
+{
+  "id": 0,
+  "slug": "number-of-equal-numbers-blocks",
+  "title": "Number of Equal Numbers Blocks",
+  "difficulty": "Medium",
+  "pattern": "binary-search",
+  "topics": [
+    "Array",
+    "Binary Search",
+    "Interactive"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Start from the beginning of the array `nums.at(0)`."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Do a binary search on the last index `last` such that `nums.at(0) == nums.at(last)`."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Continue this process until you get to the end of the array (`nums.size()`)."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

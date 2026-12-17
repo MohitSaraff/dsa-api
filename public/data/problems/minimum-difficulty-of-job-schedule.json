@@ -1,0 +1,194 @@
+{
+  "id": 79,
+  "slug": "minimum-difficulty-of-job-schedule",
+  "title": "Minimum Difficulty of Job Schedule",
+  "difficulty": "Hard",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "arrays",
+    "dataset"
+  ],
+  "statementMd": "You want to schedule a list of jobs in d days. Jobs are dependent (i.e To work on the i-th job, you have to finish all the jobs j where 0 <= j < i). You have to finish all the jobs in the d days. The difficulty of the i-th day is the maximum difficulty of the jobs done in that day. You want to minimize the total difficulty of the schedule. Given an array of integers jobDifficulty and an integer d. the difficulty of the i-th job is jobDifficulty[i]. Return the minimum difficulty of a job schedule. If you cannot find a schedule for the jobs return -1.",
+  "constraintsMd": "- 1 <= d <= 10\n- 0 <= jobDifficulty[i] <= 1000\n- 1 <= jobDifficulty.length <= 300",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, d: int, jobDifficulty: list) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"d\":1,\"jobDifficulty\":[1,2,3,4,5]}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"d\":10,\"jobDifficulty\":[1000,999,998,997,996,995,994,993,992,991]}",
+      "expectedStdout": "9955"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"d\":5,\"jobDifficulty\":[1,1,1,1,1,1,1,1,1,1]}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"d\":3,\"jobDifficulty\":[10,20,30,40,50]}",
+      "expectedStdout": "80"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"d\":2,\"jobDifficulty\":[5,5,5,5,5]}",
+      "expectedStdout": "10"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"d\":4,\"jobDifficulty\":[1,2,3,4,5,6,7,8]}",
+      "expectedStdout": "14"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"d\":6,\"jobDifficulty\":[10,5,8,4,2,1,6,3,7,9]}",
+      "expectedStdout": "31"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"d\":8,\"jobDifficulty\":[100,200,300,400,500,600,700,800]}",
+      "expectedStdout": "3600"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"d\":9,\"jobDifficulty\":[1,2,3,4,5,6,7,8,9]}",
+      "expectedStdout": "45"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"d\":1,\"jobDifficulty\":[1000,1,1,1]}",
+      "expectedStdout": "1000"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"d\":7,\"jobDifficulty\":[10,20,30,40,50,60,70]}",
+      "expectedStdout": "280"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"d\":3,\"jobDifficulty\":[1,1000,1]}",
+      "expectedStdout": "1002"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"d\":6,\"jobDifficulty\":[5,5,5,5,5,5,5]}",
+      "expectedStdout": "30"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"d\":2,\"jobDifficulty\":[1000,1,1,1,1,1,1]}",
+      "expectedStdout": "1001"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"d\":5,\"jobDifficulty\":[10,20,30,40,50,60,70,80,90,100]}",
+      "expectedStdout": "200"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"d\":10,\"jobDifficulty\":[1,1,1,1,1,1,1,1,1,1]}",
+      "expectedStdout": "10"
+    },
+    {
+      "order": 16,
+      "stdin": "{\"d\":4,\"jobDifficulty\":[1,3,5,7,9,2,4,6,8]}",
+      "expectedStdout": "18"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"d\":1,\"jobDifficulty\":[10,20,30]}",
+      "expectedStdout": "30"
+    },
+    {
+      "order": 18,
+      "stdin": "{\"d\":3,\"jobDifficulty\":[100,200,300,400,500]}",
+      "expectedStdout": "800"
+    },
+    {
+      "order": 19,
+      "stdin": "{\"d\":2,\"jobDifficulty\":[10,10,10,10,10,10,10]}",
+      "expectedStdout": "20"
+    },
+    {
+      "order": 20,
+      "stdin": "{\"d\":5,\"jobDifficulty\":[1,1,1,1,1,1,1,1,1,1000]}",
+      "expectedStdout": "1004"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"d\":6,\"jobDifficulty\":[1000,1000,1000,1000,1000,1000,1000,1000]}",
+      "expectedStdout": "6000"
+    },
+    {
+      "order": 22,
+      "stdin": "{\"d\":8,\"jobDifficulty\":[10,20,30,40,50,60,70,80]}",
+      "expectedStdout": "360"
+    },
+    {
+      "order": 23,
+      "stdin": "{\"d\":9,\"jobDifficulty\":[1,2,3,4,5,6,7,8,9,10,1000]}",
+      "expectedStdout": "1036"
+    },
+    {
+      "order": 24,
+      "stdin": "{\"d\":2,\"jobDifficulty\":[1,2,3,4,5,6,7,8,9,10,11,12]}",
+      "expectedStdout": "13"
+    },
+    {
+      "order": 25,
+      "stdin": "{\"d\":10,\"jobDifficulty\":[5,10,15,20,25,30,35,40,45,50,55,60,65,70,75,80,85,90,95,100]}",
+      "expectedStdout": "325"
+    },
+    {
+      "order": 26,
+      "stdin": "{\"d\":3,\"jobDifficulty\":[50,100,150,200,250,300,350,400,450,500,550,600,650,700,750,800,850,900,950,1000]}",
+      "expectedStdout": "1150"
+    },
+    {
+      "order": 27,
+      "stdin": "{\"d\":6,\"jobDifficulty\":[100,200,300,400,500,600,700,800,900,1000,50,75,100,125,150,175,200,225,250,275]}",
+      "expectedStdout": "1600"
+    },
+    {
+      "order": 28,
+      "stdin": "{\"d\":8,\"jobDifficulty\":[10,20,30,40,50,60,70,80,90,100,110,120,130,140,150,160,170,180,190,200]}",
+      "expectedStdout": "480"
+    },
+    {
+      "order": 29,
+      "stdin": "{\"d\":4,\"jobDifficulty\":[500,400,300,200,100,50,75,100,125,150,175,200,225,250,275,300,325,350,375,400]}",
+      "expectedStdout": "1025"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

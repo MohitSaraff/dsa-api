@@ -1,0 +1,72 @@
+{
+  "id": 0,
+  "slug": "design-tic-tac-toe",
+  "title": "Design Tic-Tac-Toe",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "Design",
+    "Matrix",
+    "Simulation"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Could you trade extra space such that `move()` operation can be done in O(1)?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "You need two arrays: int rows[n], int cols[n], plus two variables: diagonal, anti_diagonal."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass TicTacToe:\n  def __init__(self, n: int):\n    self.n = n\n    # Record count('X') - count('O')\n    self.rows = [0] * n\n    self.cols = [0] * n\n    self.diag = 0\n    self.antiDiag = 0\n\n  \"\"\" Player {player} makes a move at ({row}, {col}).\n\n      @param row    The row of the board.\n      @param col    The column of the board.\n      @param player The player, can be either 1 or 2.\n      @return The current winning condition, can be either:\n              0: No one wins.\n              1: Player 1 wins.\n              2: Player 2 wins.\n  \"\"\"\n\n  def move(self, row: int, col: int, player: int) -> int:\n    toAdd = 1 if player == 1 else -1\n    target = self.n if player == 1 else -self.n\n\n    if row == col:\n      self.diag += toAdd\n      if self.diag == target:\n        return player\n\n    if row + col == self.n - 1:\n      self.antiDiag += toAdd\n      if self.antiDiag == target:\n        return player\n\n    self.rows[row] += toAdd\n    if self.rows[row] == target:\n      return player\n\n    self.cols[col] += toAdd\n    if self.cols[col] == target:\n      return player\n\n    return 0",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class TicTacToe {\n  public TicTacToe(int n) {\n    this.n = n;\n    rows = new int[n];\n    cols = new int[n];\n  }\n\n  /**\n   * Player {player} makes a move at ({row}, {col}).\n   *\n   * @param row    The row of the board.\n   * @param col    The column of the board.\n   * @param player The player, can be either 1 or 2.\n   * @return The current winning condition, can be either:\n   *         0: No one wins.\n   *         1: Player 1 wins.\n   *         2: Player 2 wins.\n   */\n  public int move(int row, int col, int player) {\n    final int toAdd = player == 1 ? 1 : -1;\n    final int target = player == 1 ? n : -n;\n\n    if (row == col) {\n      diag += toAdd;\n      if (diag == target)\n        return player;\n    }\n\n    if (row + col == n - 1) {\n      antiDiag += toAdd;\n      if (antiDiag == target)\n        return player;\n    }\n\n    rows[row] += toAdd;\n    if (rows[row] == target)\n      return player;\n\n    cols[col] += toAdd;\n    if (cols[col] == target)\n      return player;\n\n    return 0;\n  }\n\n  private final int n;\n  // Record count('X') - count('O')\n  private int[] rows;\n  private int[] cols;\n  private int diag = 0;\n  private int antiDiag = 0;\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class TicTacToe {\n public:\n  TicTacToe(int n) : n(n), rows(n), cols(n) {}\n\n  /**\n   * Player {player} makes a move at ({row}, {col}).\n   *\n   * @param row    The row of the board.\n   * @param col    The column of the board.\n   * @param player The player, can be either 1 or 2.\n   * @return The current winning condition, can be either:\n   *         0: No one wins.\n   *         1: Player 1 wins.\n   *         2: Player 2 wins.\n   */\n  int move(int row, int col, int player) {\n    const int toAdd = player == 1 ? 1 : -1;\n    const int target = player == 1 ? n : -n;\n\n    if (row == col) {\n      diag += toAdd;\n      if (diag == target)\n        return player;\n    }\n\n    if (row + col == n - 1) {\n      antiDiag += toAdd;\n      if (antiDiag == target)\n        return player;\n    }\n\n    rows[row] += toAdd;\n    if (rows[row] == target)\n      return player;\n\n    cols[col] += toAdd;\n    if (cols[col] == target)\n      return player;\n\n    return 0;\n  }\n\n private:\n  const int n;\n  // Record count('X') - count('O')\n  vector<int> rows;\n  vector<int> cols;\n  int diag = 0;\n  int antiDiag = 0;\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "valid-tic-tac-toe-state"
+  ],
+  "hasPythonJudge": false
+}

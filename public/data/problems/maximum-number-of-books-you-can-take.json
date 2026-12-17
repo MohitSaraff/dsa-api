@@ -1,0 +1,49 @@
+{
+  "id": 999,
+  "slug": "maximum-number-of-books-you-can-take",
+  "title": "Maximum Number of Books You Can Take",
+  "difficulty": "Hard",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Dynamic Programming",
+    "Stack",
+    "Monotonic Stack"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Create a dp array where dp[i] is the maximum number of books you can take if you can only take books from bookshelves 0 to i and you must take books from bookshelf i."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Keep taking as many books as you can (i.e. starting from bookshelf i and going backwards, you take arr[i], arr[i] - 1, arr[i] - 2, … books)."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "You may reach an index j where arr[j] < arr[i] - (i - j). Have we already found the maximum number of books you can take from bookshelves 0 to j? How do we quickly find such an index j?"
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "longest-increasing-subsequence",
+    "maximum-ascending-subarray-sum",
+    "beautiful-towers-ii",
+    "beautiful-towers-i"
+  ],
+  "hasPythonJudge": false
+}

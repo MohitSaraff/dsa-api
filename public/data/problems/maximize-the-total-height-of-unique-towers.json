@@ -1,0 +1,43 @@
+{
+  "id": 0,
+  "slug": "maximize-the-total-height-of-unique-towers",
+  "title": "Maximize the Total Height of Unique Towers",
+  "difficulty": "Medium",
+  "pattern": "greedy",
+  "topics": [
+    "Array",
+    "Greedy",
+    "Sorting"
+  ],
+  "statementMd": "You are given an array `maximumHeight`, where `maximumHeight[i]` denotes the **maximum** height the `ith` tower can be assigned.\n\nYour task is to assign a height to each tower so that:\n\n- The height of the `ith` tower is a positive integer and does not exceed `maximumHeight[i]`.\n\n- No two towers have the same height.\n\nReturn the **maximum** possible total sum of the tower heights. If it's not possible to assign heights, return `-1`.\n\n \n\n**Example 1:**\n\n**Input:** maximumHeight = [2,3,4,3]\n\n**Output:** 10\n\n**Explanation:**\n\nWe can assign heights in the following way: `[1, 2, 4, 3]`.\n\n**Example 2:**\n\n**Input:** maximumHeight = [15,10]\n\n**Output:** 25\n\n**Explanation:**\n\nWe can assign heights in the following way: `[15, 10]`.\n\n**Example 3:**\n\n**Input:** maximumHeight = [2,2,1]\n\n**Output:** -1\n\n**Explanation:**\n\nIt's impossible to assign positive heights to each index so that no two towers have the same height.\n\n \n\n**Constraints:**\n\n- `1 <= maximumHeight.length <= 105`\n\n- `1 <= maximumHeight[i] <= 109`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Sort the array `maximumHeight` in descending order."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "After sorting, it can be seen that the maximum height that we can assign to the `ith` element is `min(maximumHeight[i], maximumHeight[i - 1] - 1)`."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

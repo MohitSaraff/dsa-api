@@ -1,0 +1,225 @@
+{
+  "id": 131,
+  "slug": "find-peak-element",
+  "title": "Find Peak Element",
+  "difficulty": "Medium",
+  "pattern": "binary-search",
+  "topics": [
+    "Array",
+    "Binary Search"
+  ],
+  "statementMd": "A peak element in an array is an element that is greater than its neighbors. Given an integer array nums, find a peak element, and return its index. If the array contains multiple peaks, return the index to any of the peaks. You may imagine that nums[-1] = nums[n] = -∞. You must write an algorithm that runs in O(log n) time.",
+  "constraintsMd": "- nums[i] != nums[i + 1] for all valid i\n- -1000 <= nums[i] <= 1000\n- 1 <= nums.length <= 1000",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a binary search to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, nums: list) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"nums\":[1]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"nums\":[1,2]}",
+      "expectedStdout": "1"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"nums\":[2,1]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"nums\":[1,3,2,1]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"nums\":[-1000,1000,-1000]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"nums\":[10,20,30,40,50,49,48,47,46,45]}",
+      "expectedStdout": "4"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"nums\":[1000,999,998,997,996,995,994,993,992,991]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"nums\":[-1,0,1,-2,3,-3,4,-4,5,-5]}",
+      "expectedStdout": "2"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"nums\":[5,4,3,2,1]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"nums\":[1,2,1,3,5,6,4,7]}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"nums\":[-10,10,-10,10,-10]}",
+      "expectedStdout": "3"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"nums\":[100,-100,100,-100,100]}",
+      "expectedStdout": "2"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"nums\":[5,10,15,20,25,24,23,22,21]}",
+      "expectedStdout": "4"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"nums\":[1,3,5,7,9,8,6,4,2]}",
+      "expectedStdout": "4"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"nums\":[0,1,0,1,0,1,0,1,0,1]}",
+      "expectedStdout": "7"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"nums\":[1000,1000,1000,1000,1000,1001,1000,1000,1000,1000]}",
+      "expectedStdout": "9"
+    },
+    {
+      "order": 16,
+      "stdin": "{\"nums\":[1000,-1,1000]}",
+      "expectedStdout": "2"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"nums\":[-1000,1000,-1000,1000,-1000]}",
+      "expectedStdout": "3"
+    },
+    {
+      "order": 18,
+      "stdin": "{\"nums\":[1,2,3,4,5,6,7,8,9,10,9,8,7,6,5,4,3,2,1]}",
+      "expectedStdout": "9"
+    },
+    {
+      "order": 19,
+      "stdin": "{\"nums\":[10,9,8,7,6,5,4,3,2,1,2,3,4,5,6,7,8,9,10]}",
+      "expectedStdout": "18"
+    },
+    {
+      "order": 20,
+      "stdin": "{\"nums\":[-1,0,-1,0,-1,0,-1,0,-1]}",
+      "expectedStdout": "7"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"nums\":[-10,-9,-8,-7,-6,-5,-4,-3,-2,-1,0,1,2,3,4,5,6,7,8,9,10]}",
+      "expectedStdout": "20"
+    },
+    {
+      "order": 22,
+      "stdin": "{\"nums\":[100,200,300,400,500,600,700,800,900,1000,900,800,700,600,500,400,300,200,100]}",
+      "expectedStdout": "9"
+    },
+    {
+      "order": 23,
+      "stdin": "{\"nums\":[1,1000,1,1000,1,1000,1,1000,1,1000]}",
+      "expectedStdout": "7"
+    },
+    {
+      "order": 24,
+      "stdin": "{\"nums\":[1000,-100,1000]}",
+      "expectedStdout": "2"
+    },
+    {
+      "order": 25,
+      "stdin": "{\"nums\":[-999,-998,-997,-996,-995,-994,-993,-992,-991]}",
+      "expectedStdout": "8"
+    },
+    {
+      "order": 26,
+      "stdin": "{\"nums\":[1,2,3,4,5,6,7,8,9,10,1000]}",
+      "expectedStdout": "10"
+    },
+    {
+      "order": 27,
+      "stdin": "{\"nums\":[1,3,5,7,9,11,13,15,17,19,1000]}",
+      "expectedStdout": "10"
+    },
+    {
+      "order": 28,
+      "stdin": "{\"nums\":[1000,999,998,997,996,995,994,993,992,1000]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 29,
+      "stdin": "{\"nums\":[-1,2,-3,4,-5,6,-7,8,-9,10,1000]}",
+      "expectedStdout": "5"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def findPeakElement(self, nums: List[int]) -> int:\n    l = 0\n    r = len(nums) - 1\n\n    while l < r:\n      m = (l + r) // 2\n      if nums[m] >= nums[m + 1]:\n        r = m\n      else:\n        l = m + 1\n\n    return l",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int findPeakElement(int[] nums) {\n    int l = 0;\n    int r = nums.length - 1;\n\n    while (l < r) {\n      final int m = (l + r) / 2;\n      if (nums[m] >= nums[m + 1])\n        r = m;\n      else\n        l = m + 1;\n    }\n\n    return l;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int findPeakElement(vector<int>& nums) {\n    int l = 0;\n    int r = nums.size() - 1;\n\n    while (l < r) {\n      const int m = (l + r) / 2;\n      if (nums[m] >= nums[m + 1])\n        r = m;\n      else\n        l = m + 1;\n    }\n\n    return l;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "peak-index-in-a-mountain-array",
+    "find-a-peak-element-ii",
+    "pour-water-between-buckets-to-make-water-levels-equal",
+    "count-hills-and-valleys-in-an-array",
+    "find-the-peaks"
+  ],
+  "hasPythonJudge": false
+}

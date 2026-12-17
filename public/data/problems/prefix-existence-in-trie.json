@@ -1,0 +1,194 @@
+{
+  "id": 492,
+  "slug": "prefix-existence-in-trie",
+  "title": "Prefix Existence in Trie",
+  "difficulty": "Easy",
+  "pattern": "tries",
+  "topics": [
+    "dataset",
+    "trie"
+  ],
+  "statementMd": "Implement a Trie data structure that supports inserting strings and searching for prefixes. Given a list of strings to insert into the Trie, and a query string, return 1 if the query string is a prefix of any string in the Trie, and 0 otherwise.",
+  "constraintsMd": "- insert_strings[i] and query_string consist of lowercase English letters.\n- 1 <= query_string.length <= 20\n- 1 <= insert_strings[i].length <= 20\n- 1 <= insert_strings.length <= 10^4",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a tries to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, query_string: str, insert_strings: list) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"query_string\":\"a\",\"insert_strings\":[\"apple\",\"apricot\",\"antelope\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"query_string\":\"xyz\",\"insert_strings\":[\"xylophone\",\"xenon\",\"xanthan\"]}",
+      "expectedStdout": "0"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"query_string\":\"ab\",\"insert_strings\":[\"abundance\",\"aberrant\",\"abyss\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"query_string\":\"hello\",\"insert_strings\":[\"hello\",\"world\",\"hell\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"query_string\":\"t\",\"insert_strings\":[\"tiger\",\"turtle\",\"tapir\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"query_string\":\"abcde\",\"insert_strings\":[\"abcde\",\"abcdef\",\"abc\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"query_string\":\"q\",\"insert_strings\":[\"queen\",\"quiet\",\"quake\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"query_string\":\"jkl\",\"insert_strings\":[\"jklmnop\",\"jklm\",\"jklmnopq\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"query_string\":\"no\",\"insert_strings\":[\"not\",\"now\",\"none\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"query_string\":\"m\",\"insert_strings\":[\"mouse\",\"man\",\"map\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"query_string\":\"zz\",\"insert_strings\":[\"zoo\",\"zebra\",\"zip\"]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"query_string\":\"e\",\"insert_strings\":[\"elephant\",\"egg\",\"earth\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"query_string\":\"fun\",\"insert_strings\":[\"funny\",\"function\",\"funeral\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"query_string\":\"r\",\"insert_strings\":[\"red\",\"rainbow\",\"robot\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"query_string\":\"sun\",\"insert_strings\":[\"sunny\",\"sunflower\",\"sundae\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"query_string\":\"v\",\"insert_strings\":[\"violet\",\"victory\",\"virus\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 16,
+      "stdin": "{\"query_string\":\"apric\",\"insert_strings\":[\"apple\",\"app\",\"apricot\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"query_string\":\"ba\",\"insert_strings\":[\"banana\",\"bat\",\"bear\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 18,
+      "stdin": "{\"query_string\":\"z\",\"insert_strings\":[\"zoo\",\"zebra\",\"zip\",\"zest\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 19,
+      "stdin": "{\"query_string\":\"helloo\",\"insert_strings\":[\"hello\",\"world\",\"hell\"]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 20,
+      "stdin": "{\"query_string\":\"j\",\"insert_strings\":[\"jklmnop\",\"jklm\",\"jklmnopq\",\"jack\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"query_string\":\"noo\",\"insert_strings\":[\"not\",\"now\",\"none\",\"noon\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 22,
+      "stdin": "{\"query_string\":\"funny\",\"insert_strings\":[\"fun\",\"function\",\"funeral\"]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 23,
+      "stdin": "{\"query_string\":\"su\",\"insert_strings\":[\"sunny\",\"sunflower\",\"sundae\",\"sunscreen\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 24,
+      "stdin": "{\"query_string\":\"x\",\"insert_strings\":[\"xylophone\",\"xenon\",\"xanthan\",\"xerox\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 25,
+      "stdin": "{\"query_string\":\"abc\",\"insert_strings\":[\"abcd\",\"abcde\",\"abcdef\",\"abcefg\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 26,
+      "stdin": "{\"query_string\":\"pqr\",\"insert_strings\":[\"pqrstu\",\"pqrs\",\"pqrst\",\"pq\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 27,
+      "stdin": "{\"query_string\":\"i\",\"insert_strings\":[\"igloo\",\"ice\",\"ivory\",\"iota\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 28,
+      "stdin": "{\"query_string\":\"fgh\",\"insert_strings\":[\"fghij\",\"fghi\",\"fghj\",\"f\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 29,
+      "stdin": "{\"query_string\":\"uvw\",\"insert_strings\":[\"uvwxyz\",\"uvwx\",\"uvwxy\",\"uv\"]}",
+      "expectedStdout": "1"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

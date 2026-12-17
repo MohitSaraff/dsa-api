@@ -1,0 +1,73 @@
+{
+  "id": 0,
+  "slug": "maximum-binary-tree",
+  "title": "Maximum Binary Tree",
+  "difficulty": "Medium",
+  "pattern": "stack",
+  "topics": [
+    "Array",
+    "Divide and Conquer",
+    "Stack",
+    "Tree",
+    "Monotonic Stack",
+    "Binary Tree"
+  ],
+  "statementMd": "You are given an integer array `nums` with no duplicates. A **maximum binary tree** can be built recursively from `nums` using the following algorithm:\n\n- Create a root node whose value is the maximum value in `nums`.\n\n- Recursively build the left subtree on the **subarray prefix** to the **left** of the maximum value.\n\n- Recursively build the right subtree on the **subarray suffix** to the **right** of the maximum value.\n\nReturn *the **maximum binary tree** built from *`nums`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** nums = [3,2,1,6,0,5]\n**Output:** [6,3,5,null,2,0,null,null,1]\n**Explanation:** The recursive calls are as follow:\n- The largest value in [3,2,1,6,0,5] is 6. Left prefix is [3,2,1] and right suffix is [0,5].\n    - The largest value in [3,2,1] is 3. Left prefix is [] and right suffix is [2,1].\n        - Empty array, so no child.\n        - The largest value in [2,1] is 2. Left prefix is [] and right suffix is [1].\n            - Empty array, so no child.\n            - Only one element, so child is a node with value 1.\n    - The largest value in [0,5] is 5. Left prefix is [0] and right suffix is [].\n        - Only one element, so child is a node with value 0.\n        - Empty array, so no child.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** nums = [3,2,1]\n**Output:** [3,null,2,null,1]\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= nums.length <= 1000`\n\n- `0 <= nums[i] <= 1000`\n\n- All integers in `nums` are **unique**.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a stack to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def constructMaximumBinaryTree(self, nums: List[int]) -> Optional[TreeNode]:\n    def build(i: int, j: int) -> Optional[TreeNode]:\n      if i > j:\n        return None\n\n      maxNum = max(nums[i:j + 1])\n      maxIndex = nums.index(maxNum)\n\n      root = TreeNode(maxNum)\n      root.left = build(i, maxIndex - 1)\n      root.right = build(maxIndex + 1, j)\n      return root\n\n    return build(0, len(nums) - 1)",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public TreeNode constructMaximumBinaryTree(int[] nums) {\n    return build(nums, 0, nums.length - 1);\n  }\n\n  private TreeNode build(int[] nums, int i, int j) {\n    if (i > j)\n      return null;\n\n    int maxIndex = i;\n    for (int k = i + 1; k <= j; ++k)\n      if (nums[k] > nums[maxIndex])\n        maxIndex = k;\n\n    TreeNode root = new TreeNode(nums[maxIndex]);\n    root.left = build(nums, i, maxIndex - 1);\n    root.right = build(nums, maxIndex + 1, j);\n    return root;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  TreeNode* constructMaximumBinaryTree(vector<int>& nums) {\n    return build(nums, 0, nums.size() - 1);\n  }\n\n private:\n  TreeNode* build(const vector<int>& nums, int i, int j) {\n    if (i > j)\n      return nullptr;\n\n    const auto it = max_element(begin(nums) + i, begin(nums) + j + 1);\n    const int maxNum = *it;\n    const int maxIndex = it - begin(nums);\n\n    TreeNode* root = new TreeNode(maxNum);\n    root->left = build(nums, i, maxIndex - 1);\n    root->right = build(nums, maxIndex + 1, j);\n    return root;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "maximum-binary-tree-ii"
+  ],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,48 @@
+{
+  "id": 0,
+  "slug": "shortest-subarray-to-be-removed-to-make-array-sorted",
+  "title": "Shortest Subarray to be Removed to Make Array Sorted",
+  "difficulty": "Medium",
+  "pattern": "two-pointers",
+  "topics": [
+    "Array",
+    "Two Pointers",
+    "Binary Search",
+    "Stack",
+    "Monotonic Stack"
+  ],
+  "statementMd": "Given an integer array `arr`, remove a subarray (can be empty) from `arr` such that the remaining elements in `arr` are **non-decreasing**.\n\nReturn *the length of the shortest subarray to remove*.\n\nA **subarray** is a contiguous subsequence of the array.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** arr = [1,2,3,10,4,2,3,5]\n**Output:** 3\n**Explanation:** The shortest subarray we can remove is [10,4,2] of length 3. The remaining elements after that will be [1,2,3,3,5] which are sorted.\nAnother correct solution is to remove the subarray [3,10,4].\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** arr = [5,4,3,2,1]\n**Output:** 4\n**Explanation:** Since the array is strictly decreasing, we can only keep a single element. Therefore we need to remove a subarray of length 4, either [5,4,3,2] or [4,3,2,1].\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** arr = [1,2,3]\n**Output:** 0\n**Explanation:** The array is already non-decreasing. We do not need to remove any elements.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= arr.length <= 105`\n\n- `0 <= arr[i] <= 109`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "The key is to find the longest non-decreasing subarray starting with the first element or ending with the last element, respectively."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "After removing some subarray, the result is the concatenation of a sorted prefix and a sorted suffix, where the last element of the prefix is smaller than the first element of the suffix."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "count-the-number-of-incremovable-subarrays-ii",
+    "count-the-number-of-incremovable-subarrays-i"
+  ],
+  "hasPythonJudge": false
+}

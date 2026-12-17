@@ -1,0 +1,194 @@
+{
+  "id": 384,
+  "slug": "string-shuffle-check",
+  "title": "String Shuffle Check",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "dataset",
+    "strings"
+  ],
+  "statementMd": "Given three strings, str1, str2, and str3, determine if str3 is a valid shuffle of str1 and str2. A shuffle of two strings means str3 can be formed by interleaving the characters of str1 and str2 while maintaining the original order of characters from each string. Return 1 if str3 is a valid shuffle, and 0 otherwise.",
+  "constraintsMd": "- All strings consist of lowercase English letters.\n- str3.length == str1.length + str2.length\n- 1 ≤ str3.length ≤ 200\n- 1 ≤ str1.length, str2.length ≤ 100",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, str1: str, str2: str, str3: str) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"str1\":\"a\",\"str2\":\"b\",\"str3\":\"ab\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"str1\":\"xyz\",\"str2\":\"pqr\",\"str3\":\"xpqyrz\"}",
+      "expectedStdout": "1"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"str1\":\"hello\",\"str2\":\"world\",\"str3\":\"helloworld\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"str1\":\"abcde\",\"str2\":\"fghij\",\"str3\":\"afbgchidej\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"str1\":\"aaaa\",\"str2\":\"bbbb\",\"str3\":\"abababab\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"str1\":\"mno\",\"str2\":\"pqr\",\"str3\":\"mpnqor\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"str1\":\"ab\",\"str2\":\"cd\",\"str3\":\"abcd\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"str1\":\"jkl\",\"str2\":\"mno\",\"str3\":\"jkmnol\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"str1\":\"abc\",\"str2\":\"de\",\"str3\":\"adebc\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"str1\":\"aabb\",\"str2\":\"ccdd\",\"str3\":\"aaccbbdd\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"str1\":\"xyz\",\"str2\":\"xyz\",\"str3\":\"xyxyzxzy\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"str1\":\"abcd\",\"str2\":\"efgh\",\"str3\":\"aebfcgdh\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"str1\":\"hello\",\"str2\":\"xyz\",\"str3\":\"hxyzello\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"str1\":\"mno\",\"str2\":\"p\",\"str3\":\"mpno\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"str1\":\"jklmn\",\"str2\":\"opqr\",\"str3\":\"jkoplrnmnqqr\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"str1\":\"stuv\",\"str2\":\"wxyz\",\"str3\":\"stwuxvyz\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 16,
+      "stdin": "{\"str1\":\"abcdef\",\"str2\":\"ghijkl\",\"str3\":\"aghbidjcekfl\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"str1\":\"aaaaa\",\"str2\":\"bbbbb\",\"str3\":\"ababababab\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 18,
+      "stdin": "{\"str1\":\"ab\",\"str2\":\"cd\",\"str3\":\"dcab\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 19,
+      "stdin": "{\"str1\":\"efgh\",\"str2\":\"ijkl\",\"str3\":\"eifjgkhil\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 20,
+      "stdin": "{\"str1\":\"abcde\",\"str2\":\"\",\"str3\":\"abcde\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"str1\":\"abc\",\"str2\":\"xyz\",\"str3\":\"axbycz\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 22,
+      "stdin": "{\"str1\":\"pq\",\"str2\":\"rs\",\"str3\":\"prqs\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 23,
+      "stdin": "{\"str1\":\"hello\",\"str2\":\"hello\",\"str3\":\"hheelllloo\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 24,
+      "stdin": "{\"str1\":\"mno\",\"str2\":\"pqr\",\"str3\":\"mpnorq\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 25,
+      "stdin": "{\"str1\":\"abab\",\"str2\":\"cdcd\",\"str3\":\"acbdcbad\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 26,
+      "stdin": "{\"str1\":\"a\",\"str2\":\"a\",\"str3\":\"aa\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 27,
+      "stdin": "{\"str1\":\"xyz\",\"str2\":\"abc\",\"str3\":\"xaybzcc\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 28,
+      "stdin": "{\"str1\":\"ace\",\"str2\":\"bd\",\"str3\":\"abced\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 29,
+      "stdin": "{\"str1\":\"xyz\",\"str2\":\"pqrstu\",\"str3\":\"xpqyrzstuv\"}",
+      "expectedStdout": "1"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

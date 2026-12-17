@@ -1,0 +1,69 @@
+{
+  "id": 0,
+  "slug": "reveal-cards-in-increasing-order",
+  "title": "Reveal Cards In Increasing Order",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Queue",
+    "Sorting",
+    "Simulation"
+  ],
+  "statementMd": "You are given an integer array `deck`. There is a deck of cards where every card has a unique integer. The integer on the `ith` card is `deck[i]`.\n\nYou can order the deck in any order you want. Initially, all the cards start face down (unrevealed) in one deck.\n\nYou will do the following steps repeatedly until all cards are revealed:\n\n- Take the top card of the deck, reveal it, and take it out of the deck.\n\n- If there are still cards in the deck then put the next top card of the deck at the bottom of the deck.\n\n- If there are still unrevealed cards, go back to step 1. Otherwise, stop.\n\nReturn *an ordering of the deck that would reveal the cards in increasing order*.\n\n**Note** that the first entry in the answer is considered to be the top of the deck.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** deck = [17,13,11,2,3,5,7]\n**Output:** [2,13,3,11,5,17,7]\n**Explanation:**\nWe get the deck in the order [17,13,11,2,3,5,7] (this order does not matter), and reorder it.\nAfter reordering, the deck starts as [2,13,3,11,5,17,7], where 2 is the top of the deck.\nWe reveal 2, and move 13 to the bottom.  The deck is now [3,11,5,17,7,13].\nWe reveal 3, and move 11 to the bottom.  The deck is now [5,17,7,13,11].\nWe reveal 5, and move 17 to the bottom.  The deck is now [7,13,11,17].\nWe reveal 7, and move 13 to the bottom.  The deck is now [11,17,13].\nWe reveal 11, and move 17 to the bottom.  The deck is now [13,17].\nWe reveal 13, and move 17 to the bottom.  The deck is now [17].\nWe reveal 17.\nSince all the cards revealed are in increasing order, the answer is correct.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** deck = [1,1000]\n**Output:** [1,1000]\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= deck.length <= 1000`\n\n- `1 <= deck[i] <= 106`\n\n- All the values of `deck` are **unique**.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def deckRevealedIncreasing(self, deck: List[int]) -> List[int]:\n    q = deque()\n\n    for card in reversed(sorted(deck)):\n      q.rotate()\n      q.appendleft(card)\n\n    return list(q)",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int[] deckRevealedIncreasing(int[] deck) {\n    final int n = deck.length;\n\n    Arrays.sort(deck);\n\n    Deque<Integer> q = new ArrayDeque<>();\n    q.addFirst(deck[n - 1]);\n\n    for (int i = n - 2; i >= 0; --i) {\n      q.addFirst(q.getLast());\n      q.pollLast();\n      q.addFirst(deck[i]);\n    }\n\n    for (int i = 0; i < n; ++i)\n      deck[i] = q.pollFirst();\n\n    return deck;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  vector<int> deckRevealedIncreasing(vector<int>& deck) {\n    sort(begin(deck), end(deck), greater<int>());\n\n    deque<int> q{deck[0]};\n\n    for (int i = 1; i < deck.size(); ++i) {\n      q.push_front(q.back());\n      q.pop_back();\n      q.push_front(deck[i]);\n    }\n\n    return {begin(q), end(q)};\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

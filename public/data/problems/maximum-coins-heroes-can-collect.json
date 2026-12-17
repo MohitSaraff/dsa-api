@@ -1,0 +1,45 @@
+{
+  "id": 0,
+  "slug": "maximum-coins-heroes-can-collect",
+  "title": "Maximum Coins Heroes Can Collect",
+  "difficulty": "Medium",
+  "pattern": "two-pointers",
+  "topics": [
+    "Array",
+    "Two Pointers",
+    "Binary Search",
+    "Sorting",
+    "Prefix Sum"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "If a hero can defeat the `ith` monster, then he defeats all the monsters having a power less than `monster[i]`."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Sort monsters by their powers. Also change the order of the coins array according to this sort."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Construct a prefix sum array for the updated coins array."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

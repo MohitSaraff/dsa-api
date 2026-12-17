@@ -1,0 +1,68 @@
+{
+  "id": 0,
+  "slug": "unique-email-addresses",
+  "title": "Unique Email Addresses",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "String"
+  ],
+  "statementMd": "Every **valid email** consists of a **local name** and a **domain name**, separated by the `'@'` sign. Besides lowercase letters, the email may contain one or more `'.'` or `'+'`.\n\n- For example, in `\"alice@leetcode.com\"`, `\"alice\"` is the **local name**, and `\"leetcode.com\"` is the **domain name**.\n\nIf you add periods `'.'` between some characters in the **local name** part of an email address, mail sent there will be forwarded to the same address without dots in the local name. Note that this rule **does not apply** to **domain names**.\n\n- For example, `\"alice.z@leetcode.com\"` and `\"alicez@leetcode.com\"` forward to the same email address.\n\nIf you add a plus `'+'` in the **local name**, everything after the first plus sign **will be ignored**. This allows certain emails to be filtered. Note that this rule **does not apply** to **domain names**.\n\n- For example, `\"m.y+name@email.com\"` will be forwarded to `\"my@email.com\"`.\n\nIt is possible to use both of these rules at the same time.\n\nGiven an array of strings `emails` where we send one email to each `emails[i]`, return *the number of different addresses that actually receive mails*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** emails = [\"test.email+alex@leetcode.com\",\"test.e.mail+bob.cathy@leetcode.com\",\"testemail+david@lee.tcode.com\"]\n**Output:** 2\n**Explanation:** \"testemail@leetcode.com\" and \"testemail@lee.tcode.com\" actually receive mails.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** emails = [\"a@leetcode.com\",\"b@leetcode.com\",\"c@leetcode.com\"]\n**Output:** 3\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= emails.length <= 100`\n\n- `1 <= emails[i].length <= 100`\n\n- `emails[i]` consist of lowercase English letters, `'+'`, `'.'` and `'@'`.\n\n- Each `emails[i]` contains exactly one `'@'` character.\n\n- All local and domain names are non-empty.\n\n- Local names do not start with a `'+'` character.\n\n- Domain names end with the `\".com\"` suffix.\n\n- Domain names must contain at least one character before `\".com\"` suffix.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def numUniqueEmails(self, emails: List[str]) -> int:\n    seen = set()\n\n    for email in emails:\n      local, domain = email.split('@')\n      local = local.split('+')[0].replace('.', '')\n      seen.add(local + '@' + domain)\n\n    return len(seen)",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int numUniqueEmails(String[] emails) {\n    Set<String> normalized = new HashSet<>();\n\n    for (final String email : emails) {\n      String[] parts = email.split(\"@\");\n      String[] local = parts[0].split(\"\\\\+\");\n      normalized.add(local[0].replace(\".\", \"\") + \"@\" + parts[1]);\n    }\n\n    return normalized.size();\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int numUniqueEmails(vector<string>& emails) {\n    unordered_set<string> normalized;\n\n    for (const string& email : emails) {\n      string local;\n      for (const char c : email) {\n        if (c == '+' || c == '@')\n          break;\n        if (c == '.')\n          continue;\n        local += c;\n      }\n      string atDomain = email.substr(email.find('@'));\n      normalized.insert(local + atDomain);\n    }\n\n    return normalized.size();\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

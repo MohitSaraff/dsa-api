@@ -1,0 +1,46 @@
+{
+  "id": 1171,
+  "slug": "minimum-time-to-break-locks-i",
+  "title": "Minimum Time to Break Locks I",
+  "difficulty": "Medium",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Dynamic Programming",
+    "Backtracking",
+    "Bit Manipulation",
+    "Depth-First Search",
+    "Bitmask"
+  ],
+  "statementMd": "Bob is stuck in a dungeon and must break `n` locks, each requiring some amount of **energy** to break. The required energy for each lock is stored in an array called `strength` where `strength[i]` indicates the energy needed to break the `ith` lock.\n\nTo break a lock, Bob uses a sword with the following characteristics:\n\n- The initial energy of the sword is 0.\n\n- The initial factor `x` by which the energy of the sword increases is 1.\n\n- Every minute, the energy of the sword increases by the current factor `x`.\n\n- To break the `ith` lock, the energy of the sword must reach **at least** `strength[i]`.\n\n- After breaking a lock, the energy of the sword resets to 0, and the factor `x` increases by a given value `k`.\n\nYour task is to determine the **minimum** time in minutes required for Bob to break all `n` locks and escape the dungeon.\n\nReturn the **minimum **time required for Bob to break all `n` locks.\n\n \n\n**Example 1:**\n\n**Input:** strength = [3,4,1], k = 1\n\n**Output:** 4\n\n**Explanation:**\n\n\t\t\tTime\n\t\t\tEnergy\n\t\t\tx\n\t\t\tAction\n\t\t\tUpdated x\n\n\t\t\t0\n\t\t\t0\n\t\t\t1\n\t\t\tNothing\n\t\t\t1\n\n\t\t\t1\n\t\t\t1\n\t\t\t1\n\t\t\tBreak 3rd Lock\n\t\t\t2\n\n\t\t\t2\n\t\t\t2\n\t\t\t2\n\t\t\tNothing\n\t\t\t2\n\n\t\t\t3\n\t\t\t4\n\t\t\t2\n\t\t\tBreak 2nd Lock\n\t\t\t3\n\n\t\t\t4\n\t\t\t3\n\t\t\t3\n\t\t\tBreak 1st Lock\n\t\t\t3\n\nThe locks cannot be broken in less than 4 minutes; thus, the answer is 4.\n\n**Example 2:**\n\n**Input:** strength = [2,5,4], k = 2\n\n**Output:** 5\n\n**Explanation:**\n\n\t\t\tTime\n\t\t\tEnergy\n\t\t\tx\n\t\t\tAction\n\t\t\tUpdated x\n\n\t\t\t0\n\t\t\t0\n\t\t\t1\n\t\t\tNothing\n\t\t\t1\n\n\t\t\t1\n\t\t\t1\n\t\t\t1\n\t\t\tNothing\n\t\t\t1\n\n\t\t\t2\n\t\t\t2\n\t\t\t1\n\t\t\tBreak 1st Lock\n\t\t\t3\n\n\t\t\t3\n\t\t\t3\n\t\t\t3\n\t\t\tNothing\n\t\t\t3\n\n\t\t\t4\n\t\t\t6\n\t\t\t3\n\t\t\tBreak 2nd Lock\n\t\t\t5\n\n\t\t\t5\n\t\t\t5\n\t\t\t5\n\t\t\tBreak 3rd Lock\n\t\t\t7\n\nThe locks cannot be broken in less than 5 minutes; thus, the answer is 5.\n\n \n\n**Constraints:**\n\n- `n == strength.length`\n\n- `1 <= n <= 8`\n\n- `1 <= K <= 10`\n\n- `1 <= strength[i] <= 106`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Try all `n!` permutation ways of breaking the locks."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a dynamic programming to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

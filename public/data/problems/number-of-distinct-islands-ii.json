@@ -1,0 +1,72 @@
+{
+  "id": 0,
+  "slug": "number-of-distinct-islands-ii",
+  "title": "Number of Distinct Islands II",
+  "difficulty": "Hard",
+  "pattern": "graphs",
+  "topics": [
+    "Hash Table",
+    "Depth-First Search",
+    "Breadth-First Search",
+    "Union Find",
+    "Hash Function"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a graphs to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def numDistinctIslands2(self, grid: List[List[int]]) -> int:\n    seen = set()\n\n    def dfs(i: int, j: int):\n      if i < 0 or i == len(grid) or j < 0 or j == len(grid[0]):\n        return\n      if grid[i][j] == 0 or (i, j) in seen:\n        return\n\n      seen.add((i, j))\n      island.append((i, j))\n      dfs(i + 1, j)\n      dfs(i - 1, j)\n      dfs(i, j + 1)\n      dfs(i, j - 1)\n\n    def normalize(island: List[tuple]) -> List[tuple]:\n      # points[i] := 8 different rotations/reflections of island\n      points = [[] for _ in range(8)]\n\n      for i, j in island:\n        points[0].append((i, j))\n        points[1].append((i, -j))\n        points[2].append((-i, j))\n        points[3].append((-i, -j))\n        points[4].append((j, i))\n        points[5].append((j, -i))\n        points[6].append((-j, i))\n        points[7].append((-j, -i))\n\n      points = [sorted(p) for p in points]\n\n      # Normalize each p by minus p[1:] w/ p[0]\n      for p in points:\n        for i in range(1, len(island)):\n          p[i] = (p[i][0] - p[0][0],\n                  p[i][1] - p[0][1])\n        p[0] = (0, 0)\n\n      return sorted(points)[0]\n\n    islands = set()  # All different shape islands\n\n    for i in range(len(grid)):\n      for j in range(len(grid[0])):\n        island = []\n        dfs(i, j)\n        if island:\n          islands.add(frozenset(normalize(island)))\n\n    return len(islands)",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int numDistinctIslands2(int[][] grid) {\n    final int m = grid.length;\n    final int n = grid[0].length;\n    Set<List<Pair<Integer, Integer>>> islands = new HashSet<>(); // All different shape islands\n    boolean[][] seen = new boolean[m][n];\n\n    for (int i = 0; i < m; ++i)\n      for (int j = 0; j < n; ++j) {\n        List<Pair<Integer, Integer>> island = new ArrayList<>();\n        dfs(grid, i, j, seen, island);\n        if (!island.isEmpty())\n          islands.add(normalize(island));\n      }\n\n    return islands.size();\n  }\n\n  private void dfs(int[][] grid, int i, int j, boolean[][] seen,\n                   List<Pair<Integer, Integer>> island) {\n    if (i < 0 || i == grid.length || j < 0 || j == grid[0].length)\n      return;\n    if (grid[i][j] == 0 || seen[i][j])\n      return;\n\n    seen[i][j] = true;\n    island.add(new Pair<>(i, j));\n\n    dfs(grid, i + 1, j, seen, island);\n    dfs(grid, i - 1, j, seen, island);\n    dfs(grid, i, j + 1, seen, island);\n    dfs(grid, i, j - 1, seen, island);\n  }\n\n  private List<Pair<Integer, Integer>> normalize(List<Pair<Integer, Integer>> island) {\n    // points[i] := 8 different rotations/reflections of island\n    Pair<Integer, Integer>[][] points = new Pair[8][island.size()];\n\n    for (int k = 0; k < island.size(); ++k) {\n      final int i = island.get(k).getKey();\n      final int j = island.get(k).getValue();\n      points[0][k] = new Pair<>(i, j);\n      points[1][k] = new Pair<>(i, -j);\n      points[2][k] = new Pair<>(-i, j);\n      points[3][k] = new Pair<>(-i, -j);\n      points[4][k] = new Pair<>(j, i);\n      points[5][k] = new Pair<>(j, -i);\n      points[6][k] = new Pair<>(-j, i);\n      points[7][k] = new Pair<>(-j, -i);\n    }\n\n    for (Pair<Integer, Integer>[] p : points)\n      Arrays.sort(\n          p,\n          (a,\n           b) -> a.getKey() == b.getKey() ? a.getValue() - b.getValue() : a.getKey() - b.getKey());\n\n    // Normalize each p by minus p[1:] w/ p[0]\n    for (Pair<Integer, Integer>[] p : points) {\n      for (int i = 1; i < island.size(); ++i)\n        p[i] = new Pair<>(p[i].getKey() - p[0].getKey(), p[i].getValue() - p[0].getValue());\n      p[0] = new Pair<>(0, 0);\n    }\n\n    Arrays.sort(points, new Comparator<Pair<Integer, Integer>[]>() {\n      @Override\n      public int compare(Pair<Integer, Integer>[] a, Pair<Integer, Integer>[] b) {\n        for (int i = 0; i < a.length; ++i) {\n          if (a[i].getKey() != b[i].getKey())\n            return a[i].getKey() - b[i].getKey();\n          if (a[i].getValue() != b[i].getValue())\n            return a[i].getValue() - b[i].getValue();\n        }\n        return 0;\n      }\n    });\n\n    return Arrays.asList(points[0]);\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int numDistinctIslands2(vector<vector<int>>& grid) {\n    const int m = grid.size();\n    const int n = grid[0].size();\n    set<vector<pair<int, int>>> islands;  // All different shape islands\n    vector<vector<bool>> seen(m, vector<bool>(n));\n\n    for (int i = 0; i < m; ++i)\n      for (int j = 0; j < n; ++j) {\n        vector<pair<int, int>> island;\n        dfs(grid, i, j, seen, island);\n        if (!island.empty())\n          islands.insert(normalize(island));\n      }\n\n    return islands.size();\n  }\n\n private:\n  void dfs(const vector<vector<int>>& grid, int i, int j,\n           vector<vector<bool>>& seen, vector<pair<int, int>>& island) {\n    if (i < 0 || i == grid.size() || j < 0 || j == grid[0].size())\n      return;\n    if (grid[i][j] == 0 || seen[i][j])\n      return;\n\n    seen[i][j] = true;\n    island.emplace_back(i, j);\n\n    dfs(grid, i + 1, j, seen, island);\n    dfs(grid, i - 1, j, seen, island);\n    dfs(grid, i, j + 1, seen, island);\n    dfs(grid, i, j - 1, seen, island);\n  }\n\n  vector<pair<int, int>> normalize(const vector<pair<int, int>>& island) {\n    // points[i] := 8 different rotations/reflections of island\n    vector<vector<pair<int, int>>> points(8);\n\n    for (const auto& [i, j] : island) {\n      points[0].emplace_back(i, j);\n      points[1].emplace_back(i, -j);\n      points[2].emplace_back(-i, j);\n      points[3].emplace_back(-i, -j);\n      points[4].emplace_back(j, i);\n      points[5].emplace_back(j, -i);\n      points[6].emplace_back(-j, i);\n      points[7].emplace_back(-j, -i);\n    }\n\n    for (vector<pair<int, int>>& p : points)\n      sort(begin(p), end(p));\n\n    // Normalize each p by minus p[1:] w/ p[0]\n    for (vector<pair<int, int>>& p : points) {\n      for (int i = 1; i < island.size(); ++i)\n        p[i] = {p[i].first - p[0].first, p[i].second - p[0].second};\n      p[0] = {0, 0};\n    }\n\n    sort(begin(points), end(points));\n    return points[0];\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "number-of-distinct-islands"
+  ],
+  "hasPythonJudge": false
+}

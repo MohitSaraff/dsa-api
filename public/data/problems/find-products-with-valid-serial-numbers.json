@@ -1,0 +1,41 @@
+{
+  "id": 0,
+  "slug": "find-products-with-valid-serial-numbers",
+  "title": "Find Products with Valid Serial Numbers",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Database"
+  ],
+  "statementMd": "Table: `products`\n\n```\n\n+--------------+------------+\n| Column Name  | Type       |\n+--------------+------------+\n| product_id   | int        |\n| product_name | varchar    |\n| description  | varchar    |\n+--------------+------------+\n(product_id) is the unique key for this table.\nEach row in the table represents a product with its unique ID, name, and description.\n\n```\n\nWrite a solution to find all products whose description **contains a valid serial number** pattern. A valid serial number follows these rules:\n\n- It starts with the letters **SN** (case-sensitive).\n\n- Followed by exactly `4` digits.\n\n- It must have a hyphen (-) **followed by exactly** `4` digits.\n\n- The serial number must be within the description (it may not necessarily start at the beginning).\n\nReturn *the result table ordered by* `product_id` *in **ascending** order*.\n\nThe result format is in the following example.\n\n \n\n**Example:**\n\n**Input:**\n\nproducts table:\n\n```\n\n+------------+--------------+------------------------------------------------------+\n| product_id | product_name | description                                          |\n+------------+--------------+------------------------------------------------------+\n| 1          | Widget A     | This is a sample product with SN1234-5678            |\n| 2          | Widget B     | A product with serial SN9876-1234 in the description |\n| 3          | Widget C     | Product SN1234-56789 is available now                |\n| 4          | Widget D     | No serial number here                                |\n| 5          | Widget E     | Check out SN4321-8765 in this description            |\n+------------+--------------+------------------------------------------------------+\n\n```\n\n**Output:**\n\n```\n\n+------------+--------------+------------------------------------------------------+\n| product_id | product_name | description                                          |\n+------------+--------------+------------------------------------------------------+\n| 1          | Widget A     | This is a sample product with SN1234-5678            |\n| 2          | Widget B     | A product with serial SN9876-1234 in the description |\n| 5          | Widget E     | Check out SN4321-8765 in this description            |\n+------------+--------------+------------------------------------------------------+\n\n```\n\n**Explanation:**\n\n- **Product 1:** Valid serial number SN1234-5678\n\n- **Product 2:** Valid serial number SN9876-1234\n\n- **Product 3:** Invalid serial number SN1234-56789 (contains 5 digits after the hyphen)\n\n- **Product 4:** No serial number in the description\n\n- **Product 5:** Valid serial number SN4321-8765\n\nThe result table is ordered by product_id in ascending order.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

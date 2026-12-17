@@ -1,0 +1,71 @@
+{
+  "id": 0,
+  "slug": "excel-sheet-column-title",
+  "title": "Excel Sheet Column Title",
+  "difficulty": "Easy",
+  "pattern": "math-geometry",
+  "topics": [
+    "Math",
+    "String"
+  ],
+  "statementMd": "Given an integer `columnNumber`, return *its corresponding column title as it appears in an Excel sheet*.\n\nFor example:\n\n```\n\nA -> 1\nB -> 2\nC -> 3\n...\nZ -> 26\nAA -> 27\nAB -> 28\n...\n\n```\n\n \n\n**Example 1:**\n\n```\n\n**Input:** columnNumber = 1\n**Output:** \"A\"\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** columnNumber = 28\n**Output:** \"AB\"\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** columnNumber = 701\n**Output:** \"ZY\"\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= columnNumber <= 231 - 1`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a math geometry to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def convertToTitle(self, n: int) -> str:\n    return self.convertToTitle((n - 1) // 26) + \\\n        chr(ord('A') + (n - 1) % 26) if n else ''",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public String convertToTitle(int n) {\n    return n == 0 ? \"\" : convertToTitle((n - 1) / 26) + (char) ('A' + ((n - 1) % 26));\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  string convertToTitle(int n) {\n    return n == 0 ? \"\"\n                  : convertToTitle((n - 1) / 26) + (char)('A' + ((n - 1) % 26));\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "excel-sheet-column-number",
+    "cells-in-a-range-on-an-excel-sheet",
+    "design-spreadsheet"
+  ],
+  "hasPythonJudge": false
+}

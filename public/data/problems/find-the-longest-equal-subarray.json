@@ -1,0 +1,44 @@
+{
+  "id": 0,
+  "slug": "find-the-longest-equal-subarray",
+  "title": "Find the Longest Equal Subarray",
+  "difficulty": "Medium",
+  "pattern": "sliding-window",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "Binary Search",
+    "Sliding Window"
+  ],
+  "statementMd": "You are given a **0-indexed** integer array `nums` and an integer `k`.\n\nA subarray is called **equal** if all of its elements are equal. Note that the empty subarray is an **equal** subarray.\n\nReturn *the length of the **longest** possible equal subarray after deleting **at most** *`k`* elements from *`nums`.\n\nA **subarray** is a contiguous, possibly empty sequence of elements within an array.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** nums = [1,3,2,3,1,3], k = 3\n**Output:** 3\n**Explanation:** It's optimal to delete the elements at index 2 and index 4.\nAfter deleting them, nums becomes equal to [1, 3, 3, 3].\nThe longest equal subarray starts at i = 1 and ends at j = 3 with length equal to 3.\nIt can be proven that no longer equal subarrays can be created.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** nums = [1,1,2,2,1,1], k = 2\n**Output:** 4\n**Explanation:** It's optimal to delete the elements at index 2 and index 3.\nAfter deleting them, nums becomes equal to [1, 1, 1, 1].\nThe array itself is an equal subarray, so the answer is 4.\nIt can be proven that no longer equal subarrays can be created.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= nums.length <= 105`\n\n- `1 <= nums[i] <= nums.length`\n\n- `0 <= k <= nums.length`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "For each number `x` in `nums`, create a sorted list `indicesx` of all indices `i` such that `nums[i] == x`."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "On every `indicesx`, execute a sliding window technique."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "For each `indicesx`, find `i, j` such that `(indicesx[j] - indicesx[i]) - (j - i) <= k` and `j - i + 1` is maximized."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

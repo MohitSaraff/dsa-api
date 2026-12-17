@@ -1,0 +1,194 @@
+{
+  "id": 202,
+  "slug": "city-connectivity-after-road-construction",
+  "title": "City Connectivity After Road Construction",
+  "difficulty": "Medium",
+  "pattern": "graphs",
+  "topics": [
+    "dataset",
+    "graphs"
+  ],
+  "statementMd": "Given a set of cities and existing roads connecting them, and a list of planned new roads. Determine if adding all the planned roads will connect two specified cities. Return 1 if they are connected, and 0 otherwise. You need to use Union Find to solve this problem efficiently.",
+  "constraintsMd": "- Each city is represented by an integer from 0 to num_cities - 1\n- 0 ≤ city1, city2 < num_cities\n- 0 ≤ planned_roads.length ≤ 10^5\n- 0 ≤ existing_roads.length ≤ 10^5\n- 2 ≤ num_cities ≤ 10^5",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a graphs to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, city1: int, city2: int, num_cities: int, planned_roads: list, existing_roads: list) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"city1\":0,\"city2\":1,\"num_cities\":2,\"planned_roads\":[],\"existing_roads\":[[0,1]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"city1\":0,\"city2\":4,\"num_cities\":5,\"planned_roads\":[[0,4]],\"existing_roads\":[]}",
+      "expectedStdout": "1"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"city1\":0,\"city2\":9,\"num_cities\":10,\"planned_roads\":[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9]],\"existing_roads\":[]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"city1\":0,\"city2\":0,\"num_cities\":1,\"planned_roads\":[],\"existing_roads\":[]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"city1\":0,\"city2\":2,\"num_cities\":3,\"planned_roads\":[[0,1],[1,2]],\"existing_roads\":[]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"city1\":3,\"city2\":4,\"num_cities\":5,\"planned_roads\":[[3,4],[0,1],[1,2]],\"existing_roads\":[[2,3]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"city1\":0,\"city2\":19,\"num_cities\":20,\"planned_roads\":[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9],[9,10],[10,11],[11,12],[12,13],[13,14],[14,15],[15,16],[16,17],[17,18],[18,19]],\"existing_roads\":[]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"city1\":5,\"city2\":5,\"num_cities\":10,\"planned_roads\":[],\"existing_roads\":[]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"city1\":3,\"city2\":7,\"num_cities\":10,\"planned_roads\":[[3,4],[4,5],[5,6],[6,7]],\"existing_roads\":[[0,1],[1,2]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"city1\":0,\"city2\":9,\"num_cities\":10,\"planned_roads\":[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8]],\"existing_roads\":[[8,9]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"city1\":1,\"city2\":1,\"num_cities\":5,\"planned_roads\":[],\"existing_roads\":[[0,1],[1,2],[2,3],[3,4]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"city1\":0,\"city2\":4,\"num_cities\":5,\"planned_roads\":[[0,1],[1,2],[2,3]],\"existing_roads\":[[3,4]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"city1\":2,\"city2\":7,\"num_cities\":10,\"planned_roads\":[[2,3],[3,4],[4,5],[5,6],[6,7]],\"existing_roads\":[]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"city1\":0,\"city2\":3,\"num_cities\":5,\"planned_roads\":[[0,1],[1,2],[2,3]],\"existing_roads\":[]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"city1\":1,\"city2\":8,\"num_cities\":10,\"planned_roads\":[[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8]],\"existing_roads\":[[0,1]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"city1\":4,\"city2\":9,\"num_cities\":10,\"planned_roads\":[[4,5],[5,6],[6,7],[7,8],[8,9]],\"existing_roads\":[[0,1],[1,2],[2,3],[3,4]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 16,
+      "stdin": "{\"city1\":3,\"city2\":7,\"num_cities\":10,\"planned_roads\":[[0,1],[1,2],[2,3],[4,5],[5,6],[6,7]],\"existing_roads\":[[3,4]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"city1\":1,\"city2\":6,\"num_cities\":10,\"planned_roads\":[[1,2],[2,3],[3,4],[4,5],[5,6]],\"existing_roads\":[[0,1]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 18,
+      "stdin": "{\"city1\":2,\"city2\":8,\"num_cities\":10,\"planned_roads\":[[2,3],[3,4],[4,5],[5,6],[6,7],[7,8]],\"existing_roads\":[]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 19,
+      "stdin": "{\"city1\":5,\"city2\":8,\"num_cities\":10,\"planned_roads\":[[5,6],[6,7],[7,8]],\"existing_roads\":[[0,1],[1,2],[2,3],[3,4],[4,5]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 20,
+      "stdin": "{\"city1\":0,\"city2\":6,\"num_cities\":7,\"planned_roads\":[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6]],\"existing_roads\":[]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"city1\":0,\"city2\":0,\"num_cities\":10,\"planned_roads\":[],\"existing_roads\":[]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 22,
+      "stdin": "{\"city1\":1,\"city2\":9,\"num_cities\":10,\"planned_roads\":[[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9]],\"existing_roads\":[[0,1]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 23,
+      "stdin": "{\"city1\":4,\"city2\":8,\"num_cities\":10,\"planned_roads\":[[4,5],[5,6],[6,7],[7,8]],\"existing_roads\":[[0,1],[1,2],[2,3],[3,4]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 24,
+      "stdin": "{\"city1\":3,\"city2\":6,\"num_cities\":10,\"planned_roads\":[[3,4],[4,5],[5,6]],\"existing_roads\":[[0,1],[1,2],[2,3]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 25,
+      "stdin": "{\"city1\":7,\"city2\":7,\"num_cities\":10,\"planned_roads\":[],\"existing_roads\":[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 26,
+      "stdin": "{\"city1\":9,\"city2\":0,\"num_cities\":10,\"planned_roads\":[[9,8],[8,7],[7,6],[6,5],[5,4],[4,3],[3,2],[2,1],[1,0]],\"existing_roads\":[]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 27,
+      "stdin": "{\"city1\":8,\"city2\":4,\"num_cities\":10,\"planned_roads\":[[8,7],[7,6],[6,5],[5,4]],\"existing_roads\":[[0,1],[1,2],[2,3],[3,8]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 28,
+      "stdin": "{\"city1\":0,\"city2\":1,\"num_cities\":2,\"planned_roads\":[[0,1]],\"existing_roads\":[]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 29,
+      "stdin": "{\"city1\":0,\"city2\":14,\"num_cities\":15,\"planned_roads\":[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9],[9,10],[10,11],[11,12],[12,13],[13,14]],\"existing_roads\":[[0,1]]}",
+      "expectedStdout": "1"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,46 @@
+{
+  "id": 0,
+  "slug": "connecting-cities-with-minimum-cost",
+  "title": "Connecting Cities With Minimum Cost",
+  "difficulty": "Medium",
+  "pattern": "trees",
+  "topics": [
+    "Union Find",
+    "Graph",
+    "Heap (Priority Queue)",
+    "Minimum Spanning Tree"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "What if we model the cities as a graph?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Build a graph of cities and find the minimum spanning tree."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "You can use a variation of the Kruskal's algorithm for that."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "minimum-cost-to-reach-city-with-discounts"
+  ],
+  "hasPythonJudge": false
+}

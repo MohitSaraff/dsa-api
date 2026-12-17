@@ -1,0 +1,194 @@
+{
+  "id": 385,
+  "slug": "string-starts-with",
+  "title": "String Starts With",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "dataset",
+    "strings"
+  ],
+  "statementMd": "Given two strings, text and prefix, return 1 if the text starts with the prefix, otherwise return 0.",
+  "constraintsMd": "- text and prefix consist of lowercase English letters.\n- 1 <= prefix.length <= 100\n- 1 <= text.length <= 100",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, text: str, prefix: str) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"text\":\"hello\",\"prefix\":\"hello\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"text\":\"world\",\"prefix\":\"hello\"}",
+      "expectedStdout": "0"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"text\":\"hello world\",\"prefix\":\"hello world\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"text\":\"a\",\"prefix\":\"a\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"text\":\"ab\",\"prefix\":\"b\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"text\":\"abc\",\"prefix\":\"ab\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"text\":\"xyz\",\"prefix\":\"x\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"text\":\"hellohello\",\"prefix\":\"hello\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"text\":\"hello darkness\",\"prefix\":\"hello\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"text\":\"darkness\",\"prefix\":\"dark\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"text\":\"aaaa\",\"prefix\":\"aa\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"text\":\"abcdef\",\"prefix\":\"abc\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"text\":\"xyz\",\"prefix\":\"yz\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"text\":\"hello\",\"prefix\":\"hell\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"text\":\"abcdef\",\"prefix\":\"def\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"text\":\"aaaaaa\",\"prefix\":\"aaaaa\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 16,
+      "stdin": "{\"text\":\"aaaa\",\"prefix\":\"aaaa\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"text\":\"abcdefghij\",\"prefix\":\"abc\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 18,
+      "stdin": "{\"text\":\"helloworld\",\"prefix\":\"world\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 19,
+      "stdin": "{\"text\":\"abcdef\",\"prefix\":\"abcdef\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 20,
+      "stdin": "{\"text\":\"xyz\",\"prefix\":\"abc\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"text\":\"aaaaaaa\",\"prefix\":\"a\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 22,
+      "stdin": "{\"text\":\"hellohellohello\",\"prefix\":\"hellohello\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 23,
+      "stdin": "{\"text\":\"abcdefghij\",\"prefix\":\"abcdefghij\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 24,
+      "stdin": "{\"text\":\"mno\",\"prefix\":\"m\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 25,
+      "stdin": "{\"text\":\"pqr\",\"prefix\":\"pqr\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 26,
+      "stdin": "{\"text\":\"stu\",\"prefix\":\"t\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 27,
+      "stdin": "{\"text\":\"vwx\",\"prefix\":\"vwx\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 28,
+      "stdin": "{\"text\":\"yz\",\"prefix\":\"y\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 29,
+      "stdin": "{\"text\":\"cdefghijklmn\",\"prefix\":\"cdefg\"}",
+      "expectedStdout": "1"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

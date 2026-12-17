@@ -1,0 +1,510 @@
+{
+  "id": 1,
+  "slug": "array-contains-duplicate",
+  "title": "Array Contains Duplicate",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "Sorting"
+  ],
+  "statementMd": "Given an integer array nums, return 1 if any value appears at least twice in the array, and return 0 if every element is distinct.",
+  "constraintsMd": "- -10^9 <= nums[i] <= 10^9\n- 1 <= nums.length <= 10^5",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, nums: list) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"nums\":[1,2,3,1]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"nums\":[1,2,3,4]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 0,
+      "stdin": "{\"nums\":[1,2,3,4,5]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"nums\":[1,1,1,1,1]}",
+      "expectedStdout": "1"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"nums\":[1,1,1,1]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"nums\":[-1,0,1,2]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"nums\":[1000000000,1000000000,1,2]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"nums\":[-1000000000,-1000000000,1,2]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"nums\":[5]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"nums\":[1,2,3,4,5,6,7,8,9,10,1]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"nums\":[0,0,0,0]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"nums\":[-10,-20,-30,-40,-50]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"nums\":[10,20,30,10]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 23,
+      "stdin": "{\"nums\":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"nums\":[-5,-4,-3,-2,-1,0,1,2,3,4,5]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"nums\":[100000,200000,300000,100000]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"nums\":[-100000000,-99999999,-99999998,-99999997]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"nums\":[0,1,1,2,2,3,3,4,4]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"nums\":[10,20,30,40,50,10]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"nums\":[-1,-2,-3,-4,-5,-6,-7,-8,-9,-10]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 18,
+      "stdin": "{\"nums\":[100,200,300,400,500]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 19,
+      "stdin": "{\"nums\":[0,0,1,1,2,2,3,3]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 20,
+      "stdin": "{\"nums\":[-1000000000,1000000000,-10,10]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"nums\":[5,5,5,5,5,5]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 22,
+      "stdin": "{\"nums\":[1,2,3,4,5,6,7,8,9,1,1,1]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 23,
+      "stdin": "{\"nums\":[-100,-200,-300,-400,-500,-100]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 24,
+      "stdin": "{\"nums\":[7,1,5,7,2,3]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 25,
+      "stdin": "{\"nums\":[-99,-88,-77,-66,-55]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 26,
+      "stdin": "{\"nums\":[9,0,9,1,2,3,4,5]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 27,
+      "stdin": "{\"nums\":[-1,0,1,-1,0,1]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 28,
+      "stdin": "{\"nums\":[100,200,300,100,400,500,600]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 29,
+      "stdin": "{\"nums\":[10,10,10,20,30,40]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"nums\":[-1,0,1]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"nums\":[10,20,30,10,40]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"nums\":[1000000000,1000000000,1000000000]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"nums\":[-1000000000,-1000000000,-1000000000]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"nums\":[5,5,5,5,5,5,5,5]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"nums\":[0,0,0,0,0,0,0,0,0,0]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"nums\":[1,2,3,4,5,6,7,8,9,1]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"nums\":[0,1,2,3,4,5,6,7,8,9]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"nums\":[100000000,200000000,300000000,400000000]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"nums\":[-100000000,-200000000,-300000000,-1]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"nums\":[5,10,15,20,25,5]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"nums\":[1,-1,1,-1,1,-1]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"nums\":[1000000000,1000000000,1,2,3]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 16,
+      "stdin": "{\"nums\":[-5,-10,-15,-20,-25]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"nums\":[1000000,2000000,3000000,4000000,5000000,1000000]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 18,
+      "stdin": "{\"nums\":[1,1,1,1,1,1,1,1,1,2]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 19,
+      "stdin": "{\"nums\":[-100000,-200000,-300000,-400000,-500000,-100000]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 20,
+      "stdin": "{\"nums\":[0,10,20,30,40,50,60,70,80,90]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"nums\":[5,10,15,20,25,30,35,40,45,50,5]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"nums\":[-1,-2,-3,-4,-5,-6,-7,-8,-9,-10,-1]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 23,
+      "stdin": "{\"nums\":[100,200,300,400,500,600,700,800,900,1000,100]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 24,
+      "stdin": "{\"nums\":[1,2,3]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 25,
+      "stdin": "{\"nums\":[-1,0,1,-1]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 26,
+      "stdin": "{\"nums\":[1000000000,2000000000,3000000000]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 27,
+      "stdin": "{\"nums\":[-1000000000,-2000000000,-3000000000,-1000000000]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 28,
+      "stdin": "{\"nums\":[5,5,10,15,20]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 29,
+      "stdin": "{\"nums\":[0,0,0,1,2,3,4]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 2,
+      "stdin": "{\"nums\":[5,5,5,5]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"nums\":[10,20,30,10,20]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"nums\":[1000000000,-1000000000,0]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"nums\":[1]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"nums\":[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"nums\":[0,0,0,0,0]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"nums\":[1000000000,1000000000,1000000000,1000000000]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"nums\":[5,5,5,5,5,6]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 16,
+      "stdin": "{\"nums\":[0,1,0,1]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"nums\":[-1,-2,-3,-4,-5,0]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 18,
+      "stdin": "{\"nums\":[-1000000000,1000000000,-1000000000,1000000000]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 19,
+      "stdin": "{\"nums\":[10,20,30,40,50,60,70,80,90,100,10]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 20,
+      "stdin": "{\"nums\":[5,5,5,5,5,5,5,5,5,6]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"nums\":[1000000000,1000000000,1000000000,1000000000,1000000000,1000000000]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 22,
+      "stdin": "{\"nums\":[-10,-20,-30,-40,-50,-10,-20,-30,-40,-50,-10]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 24,
+      "stdin": "{\"nums\":[4,5,6,7,8,9,4]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 25,
+      "stdin": "{\"nums\":[-10,-20,-30,-40,-50,-10,-20]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 26,
+      "stdin": "{\"nums\":[1000000000,-1000000000,1000000000,-1000000000,1000000000]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 27,
+      "stdin": "{\"nums\":[0,0,0,1,2,3]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 28,
+      "stdin": "{\"nums\":[10,20,30,10,20,30,10]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 29,
+      "stdin": "{\"nums\":[-1000000000,-1000000000,-1000000000,-1000000000,-1000000000,-1000000000]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 30,
+      "stdin": "{\"nums\":[5,5,5,5,5,5,5,5,5,5,6,7,8]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 31,
+      "stdin": "{\"nums\":[1,2,3,4,5,6,7,8,9,10,11,12,13,1]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 32,
+      "stdin": "{\"nums\":[0,0,0,0,1,1,1]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 33,
+      "stdin": "{\"nums\":[-1000000000,1000000000,-1000000000,1000000000,0]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 34,
+      "stdin": "{\"nums\":[10,20,30,40,50,60,70,80,90,100]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 35,
+      "stdin": "{\"nums\":[-1,-1,-1,-1,-1,-1,-1,-1,-1,-2]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 36,
+      "stdin": "{\"nums\":[1000000000,-1000000000,1000000000,-1000000000,1000000000,1000000000]}",
+      "expectedStdout": "1"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Optimal Solution",
+      "language": "python",
+      "code": "import sys\nimport json\n\ndef contains_duplicates(nums):\n    seen = set()\n    for num in nums:\n        if num in seen:\n            return 1\n        seen.add(num)\n    return 0\n\ndef main():\n    line = sys.stdin.readline().strip()\n    data = json.loads(line)\n    nums = data['nums']\n    result = contains_duplicates(nums)\n    print(result)\n\nif __name__ == \"__main__\":\n    main()",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": "Verified reference solution."
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public boolean containsDuplicate(int[] nums) {\n    Set<Integer> seen = new HashSet<>();\n\n    for (final int num : nums)\n      if (!seen.add(num))\n        return true;\n\n    return false;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  bool containsDuplicate(vector<int>& nums) {\n    unordered_set<int> seen;\n\n    for (const int num : nums)\n      if (!seen.insert(num).second)\n        return true;\n\n    return false;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "contains-duplicate-ii",
+    "contains-duplicate-iii",
+    "make-array-zero-by-subtracting-equal-amounts",
+    "find-valid-pair-of-adjacent-digits-in-string"
+  ],
+  "hasPythonJudge": true
+}

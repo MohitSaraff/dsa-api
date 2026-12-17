@@ -1,0 +1,44 @@
+{
+  "id": 0,
+  "slug": "check-if-two-string-arrays-are-equivalent",
+  "title": "Check If Two String Arrays are Equivalent",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "String"
+  ],
+  "statementMd": "Given two string arrays `word1` and `word2`, return* *`true`* if the two arrays **represent** the same string, and *`false`* otherwise.*\n\nA string is **represented** by an array if the array elements concatenated **in order** forms the string.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** word1 = [\"ab\", \"c\"], word2 = [\"a\", \"bc\"]\n**Output:** true\n**Explanation:**\nword1 represents string \"ab\" + \"c\" -> \"abc\"\nword2 represents string \"a\" + \"bc\" -> \"abc\"\nThe strings are the same, so return true.\n```\n\n**Example 2:**\n\n```\n\n**Input:** word1 = [\"a\", \"cb\"], word2 = [\"ab\", \"c\"]\n**Output:** false\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** word1  = [\"abc\", \"d\", \"defg\"], word2 = [\"abcddefg\"]\n**Output:** true\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= word1.length, word2.length <= 103`\n\n- `1 <= word1[i].length, word2[i].length <= 103`\n\n- `1 <= sum(word1[i].length), sum(word2[i].length) <= 103`\n\n- `word1[i]` and `word2[i]` consist of lowercase letters.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Concatenate all strings in the first array into a single string in the given order, the same for the second array."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Both arrays represent the same string if and only if the generated strings are the same."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "check-if-an-original-string-exists-given-two-encoded-strings"
+  ],
+  "hasPythonJudge": false
+}

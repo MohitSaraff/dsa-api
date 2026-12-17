@@ -1,0 +1,75 @@
+{
+  "id": 0,
+  "slug": "random-pick-with-blacklist",
+  "title": "Random Pick with Blacklist",
+  "difficulty": "Hard",
+  "pattern": "binary-search",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "Math",
+    "Binary Search",
+    "Sorting",
+    "Randomized"
+  ],
+  "statementMd": "You are given an integer `n` and an array of **unique** integers `blacklist`. Design an algorithm to pick a random integer in the range `[0, n - 1]` that is **not** in `blacklist`. Any integer that is in the mentioned range and not in `blacklist` should be **equally likely** to be returned.\n\nOptimize your algorithm such that it minimizes the number of calls to the **built-in** random function of your language.\n\nImplement the `Solution` class:\n\n- `Solution(int n, int[] blacklist)` Initializes the object with the integer `n` and the blacklisted integers `blacklist`.\n\n- `int pick()` Returns a random integer in the range `[0, n - 1]` and not in `blacklist`.\n\n \n\n**Example 1:**\n\n```\n\n**Input**\n[\"Solution\", \"pick\", \"pick\", \"pick\", \"pick\", \"pick\", \"pick\", \"pick\"]\n[[7, [2, 3, 5]], [], [], [], [], [], [], []]\n**Output**\n[null, 0, 4, 1, 6, 1, 0, 4]\n\n**Explanation**\nSolution solution = new Solution(7, [2, 3, 5]);\nsolution.pick(); // return 0, any integer from [0,1,4,6] should be ok. Note that for every call of pick,\n                 // 0, 1, 4, and 6 must be equally likely to be returned (i.e., with probability 1/4).\nsolution.pick(); // return 4\nsolution.pick(); // return 1\nsolution.pick(); // return 6\nsolution.pick(); // return 1\nsolution.pick(); // return 0\nsolution.pick(); // return 4\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= n <= 109`\n\n- `0 <= blacklist.length <= min(105, n - 1)`\n\n- `0 <= blacklist[i] < n`\n\n- All the values of `blacklist` are **unique**.\n\n- At most `2 * 104` calls will be made to `pick`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a binary search to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def __init__(self, N: int, blacklist: List[int]):\n    self.validRange = N - len(blacklist)\n    self.dict = {}\n\n    for b in blacklist:\n      self.dict[b] = -1\n\n    for b in blacklist:\n      if b < self.validRange:\n        while N - 1 in self.dict:\n          N -= 1\n        self.dict[b] = N - 1\n        N -= 1\n\n  def pick(self) -> int:\n    value = randint(0, self.validRange - 1)\n\n    if value in self.dict:\n      return self.dict[value]\n\n    return value",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public Solution(int N, int[] blacklist) {\n    validRange = N - blacklist.length;\n\n    for (final int b : blacklist)\n      map.put(b, -1);\n\n    int maxAvailable = N - 1;\n\n    for (final int b : blacklist)\n      if (b < validRange) {\n        while (map.containsKey(maxAvailable))\n          --maxAvailable;\n        map.put(b, maxAvailable--);\n      }\n  }\n\n  public int pick() {\n    final int num = rand.nextInt(validRange);\n    return map.getOrDefault(num, num);\n  }\n\n  private int validRange;\n  private Map<Integer, Integer> map = new HashMap<>();\n  private Random rand = new Random();\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  Solution(int N, vector<int>& blacklist) : validRange(N - blacklist.size()) {\n    for (const int b : blacklist)\n      map[b] = -1;\n\n    int maxAvailable = N - 1;\n\n    for (const int b : blacklist)\n      if (b < validRange) {\n        while (map.count(maxAvailable))  // Find the slot that haven't been used\n          --maxAvailable;\n        map[b] = maxAvailable--;\n      }\n  }\n\n  int pick() {\n    const int num = rand() % validRange;\n    return map.count(num) ? map[num] : num;\n  }\n\n private:\n  const int validRange;\n  unordered_map<int, int> map;\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "random-pick-index",
+    "random-pick-with-weight",
+    "find-unique-binary-string"
+  ],
+  "hasPythonJudge": false
+}

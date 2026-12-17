@@ -1,0 +1,45 @@
+{
+  "id": 0,
+  "slug": "cutting-ribbons",
+  "title": "Cutting Ribbons",
+  "difficulty": "Medium",
+  "pattern": "binary-search",
+  "topics": [
+    "Array",
+    "Binary Search"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Use binary search on the answer."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "You can get l/m branches of length m from a branch with length l."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "capacity-to-ship-packages-within-d-days",
+    "add-minimum-number-of-rungs"
+  ],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,45 @@
+{
+  "id": 0,
+  "slug": "remove-duplicates-from-an-unsorted-linked-list",
+  "title": "Remove Duplicates From an Unsorted Linked List",
+  "difficulty": "Medium",
+  "pattern": "linked-list",
+  "topics": [
+    "Hash Table",
+    "Linked List"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Is there a way we can know beforehand which nodes to delete?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Count the number of appearances for each number."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "remove-duplicates-from-sorted-list-ii",
+    "remove-duplicates-from-sorted-list"
+  ],
+  "hasPythonJudge": false
+}

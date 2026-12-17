@@ -1,0 +1,41 @@
+{
+  "id": 0,
+  "slug": "valid-word",
+  "title": "Valid Word",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "String"
+  ],
+  "statementMd": "A word is considered **valid** if:\n\n- It contains a **minimum** of 3 characters.\n\n- It contains only digits (0-9), and English letters (uppercase and lowercase).\n\n- It includes **at least** one **vowel**.\n\n- It includes **at least** one **consonant**.\n\nYou are given a string `word`.\n\nReturn `true` if `word` is valid, otherwise, return `false`.\n\n**Notes:**\n\n- `'a'`, `'e'`, `'i'`, `'o'`, `'u'`, and their uppercases are **vowels**.\n\n- A **consonant** is an English letter that is not a vowel.\n\n \n\n**Example 1:**\n\n**Input:** word = \"234Adas\"\n\n**Output:** true\n\n**Explanation:**\n\nThis word satisfies the conditions.\n\n**Example 2:**\n\n**Input:** word = \"b3\"\n\n**Output:** false\n\n**Explanation:**\n\nThe length of this word is fewer than 3, and does not have a vowel.\n\n**Example 3:**\n\n**Input:** word = \"a3$e\"\n\n**Output:** false\n\n**Explanation:**\n\nThis word contains a `'$'` character and does not have a consonant.\n\n \n\n**Constraints:**\n\n- `1 <= word.length <= 20`\n\n- `word` consists of English uppercase and lowercase letters, digits, `'@'`, `'#'`, and `'$'`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Use if-else to check all the conditions."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

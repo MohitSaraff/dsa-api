@@ -1,0 +1,44 @@
+{
+  "id": 0,
+  "slug": "snapshot-array",
+  "title": "Snapshot Array",
+  "difficulty": "Medium",
+  "pattern": "binary-search",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "Binary Search",
+    "Design"
+  ],
+  "statementMd": "Implement a SnapshotArray that supports the following interface:\n\n- `SnapshotArray(int length)` initializes an array-like data structure with the given length. **Initially, each element equals 0**.\n\n- `void set(index, val)` sets the element at the given `index` to be equal to `val`.\n\n- `int snap()` takes a snapshot of the array and returns the `snap_id`: the total number of times we called `snap()` minus `1`.\n\n- `int get(index, snap_id)` returns the value at the given `index`, at the time we took the snapshot with the given `snap_id`\n\n \n\n**Example 1:**\n\n```\n\n**Input:** [\"SnapshotArray\",\"set\",\"snap\",\"set\",\"get\"]\n[[3],[0,5],[],[0,6],[0,0]]\n**Output:** [null,null,0,null,5]\n**Explanation: **\nSnapshotArray snapshotArr = new SnapshotArray(3); // set the length to be 3\nsnapshotArr.set(0,5);  // Set array[0] = 5\nsnapshotArr.snap();  // Take a snapshot, return snap_id = 0\nsnapshotArr.set(0,6);\nsnapshotArr.get(0,0);  // Get the value of array[0] with snap_id = 0, return 5\n```\n\n \n\n**Constraints:**\n\n- `1 <= length <= 5 * 104`\n\n- `0 <= index < length`\n\n- `0 <= val <= 109`\n\n- `0 <= snap_id < `(the total number of times we call `snap()`)\n\n- At most `5 * 104` calls will be made to `set`, `snap`, and `get`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Use a list of lists, adding both the element and the snap_id to each index."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a binary search to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,62 @@
+{
+  "id": 0,
+  "slug": "making-a-large-island",
+  "title": "Making A Large Island",
+  "difficulty": "Hard",
+  "pattern": "graphs",
+  "topics": [
+    "Array",
+    "Depth-First Search",
+    "Breadth-First Search",
+    "Union Find",
+    "Matrix"
+  ],
+  "statementMd": "You are given an `n x n` binary matrix `grid`. You are allowed to change **at most one** `0` to be `1`.\n\nReturn *the size of the largest **island** in* `grid` *after applying this operation*.\n\nAn **island** is a 4-directionally connected group of `1`s.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** grid = [[1,0],[0,1]]\n**Output:** 3\n**Explanation:** Change one 0 to 1 and connect two 1s, then we get an island with area = 3.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** grid = [[1,1],[1,0]]\n**Output:** 4\n**Explanation: **Change the 0 to 1 and make the island bigger, only one island with area = 4.\n```\n\n**Example 3:**\n\n```\n\n**Input:** grid = [[1,1],[1,1]]\n**Output:** 4\n**Explanation:** Can't change any 0 to 1, only one island with area = 4.\n\n```\n\n \n\n**Constraints:**\n\n- `n == grid.length`\n\n- `n == grid[i].length`\n\n- `1 <= n <= 500`\n\n- `grid[i][j]` is either `0` or `1`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a graphs to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int largestIsland(int[][] grid) {\n    final int m = grid.length;\n    final int n = grid[0].length;\n    int maxSize = 0;\n    // sizes[i] := size of i-th connected component (start from 2)\n    List<Integer> sizes = new ArrayList<>(Arrays.asList(0, 0));\n\n    // For each 1 in the grid, paint all connected 1 with the next available\n    // Color (2, 3, and so on). Also, remember the size of the island we just\n    // Painted with that color.\n    for (int i = 0; i < m; ++i)\n      for (int j = 0; j < n; ++j)\n        if (grid[i][j] == 1) {\n          sizes.add(paint(grid, i, j, sizes.size())); // Paint 2, 3, ...\n        }\n\n    for (int i = 0; i < m; ++i)\n      for (int j = 0; j < n; ++j)\n        if (grid[i][j] == 0) {\n          Set<Integer> neighborIds =\n              new HashSet<>(Arrays.asList(getId(grid, i - 1, j), getId(grid, i + 1, j),\n                                          getId(grid, i, j + 1), getId(grid, i, j - 1)));\n          maxSize = Math.max(maxSize, 1 + getSize(grid, neighborIds, sizes));\n        }\n\n    return maxSize == 0 ? m * n : maxSize;\n  }\n\n  private int paint(int[][] grid, int i, int j, int id) {\n    if (i < 0 || i == grid.length || j < 0 || j == grid[0].length)\n      return 0;\n    if (grid[i][j] != 1)\n      return 0;\n\n    grid[i][j] = id; // grid[i][j] is part of id-th connected component\n\n    return 1 + paint(grid, i + 1, j, id) + paint(grid, i - 1, j, id) + paint(grid, i, j + 1, id) +\n        paint(grid, i, j - 1, id);\n  }\n\n  // Get the id of grid[i][j], return 0 if out of bound\n  private int getId(int[][] grid, int i, int j) {\n    if (i < 0 || i == grid.length || j < 0 || j == grid[0].length)\n      return 0; // Invalid\n    return grid[i][j];\n  }\n\n  private int getSize(int[][] grid, Set<Integer> neighborIds, List<Integer> sizes) {\n    int size = 0;\n    for (final int neighborId : neighborIds)\n      size += sizes.get(neighborId);\n    return size;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int largestIsland(vector<vector<int>>& grid) {\n    const int m = grid.size();\n    const int n = grid[0].size();\n    int maxSize = 0;\n    // sizes[i] := size of i-th connected component (start from 2)\n    vector<int> sizes{0, 0};\n\n    // For each 1 in the grid, paint all connected 1 with the next available\n    // Color (2, 3, and so on). Also, remember the size of the island we just\n    // Painted with that color.\n    for (int i = 0; i < m; ++i)\n      for (int j = 0; j < n; ++j)\n        if (grid[i][j] == 1)\n          sizes.push_back(paint(grid, i, j, sizes.size()));  // Paint 2, 3, ...\n\n    for (int i = 0; i < m; ++i)\n      for (int j = 0; j < n; ++j)\n        if (grid[i][j] == 0) {\n          const unordered_set<int> neighborIds{\n              getId(grid, i + 1, j), getId(grid, i - 1, j),\n              getId(grid, i, j + 1), getId(grid, i, j - 1)};\n          maxSize = max(maxSize, 1 + getSize(neighborIds, sizes));\n        }\n\n    return maxSize == 0 ? m * n : maxSize;\n  }\n\n private:\n  int paint(vector<vector<int>>& grid, int i, int j, int id) {\n    if (i < 0 || i == grid.size() || j < 0 || j == grid[0].size())\n      return 0;\n    if (grid[i][j] != 1)\n      return 0;\n\n    grid[i][j] = id;  // grid[i][j] is part of id-th connected component\n\n    return 1 + paint(grid, i + 1, j, id) + paint(grid, i - 1, j, id) +\n           paint(grid, i, j + 1, id) + paint(grid, i, j - 1, id);\n  }\n\n  // Get the id of grid[i][j], return 0 if out of bound\n  int getId(const vector<vector<int>>& grid, int i, int j) {\n    if (i < 0 || i == grid.size() || j < 0 || j == grid[0].size())\n      return 0;  // Invalid\n    return grid[i][j];\n  }\n\n  int getSize(const unordered_set<int>& neighborIds, const vector<int>& sizes) {\n    int size = 0;\n    for (const int neighborId : neighborIds)\n      size += sizes[neighborId];\n    return size;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

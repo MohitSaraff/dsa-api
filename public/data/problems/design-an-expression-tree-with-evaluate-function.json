@@ -1,0 +1,49 @@
+{
+  "id": 0,
+  "slug": "design-an-expression-tree-with-evaluate-function",
+  "title": "Design an Expression Tree With Evaluate Function",
+  "difficulty": "Medium",
+  "pattern": "stack",
+  "topics": [
+    "Array",
+    "Math",
+    "Stack",
+    "Tree",
+    "Design",
+    "Binary Tree"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Apply the concept of Polymorphism to get a good design"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Implement the Node class using NumericNode and OperatorNode classes."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "NumericNode only maintains the value and evaluate returns this value."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "minimum-flips-in-binary-tree-to-get-result",
+    "evaluate-boolean-binary-tree"
+  ],
+  "hasPythonJudge": false
+}

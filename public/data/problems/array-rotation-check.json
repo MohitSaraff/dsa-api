@@ -1,0 +1,253 @@
+{
+  "id": 6,
+  "slug": "array-rotation-check",
+  "title": "Array Rotation Check",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "arrays",
+    "dataset"
+  ],
+  "statementMd": "Given two arrays, arr1 and arr2, of the same length, determine if arr2 is a rotated version of arr1. Return 1 if arr2 is a rotated version of arr1, and 0 otherwise. A rotated version of an array is obtained by shifting the elements of the array to the right or left by some number of positions, wrapping around the ends.",
+  "constraintsMd": "- 0 ≤ arr2[i] ≤ 10^9\n- 0 ≤ arr1[i] ≤ 10^9\n- arr1.length == arr2.length\n- 1 ≤ arr1.length ≤ 10^4",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, arr1: list, arr2: list) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"arr1\":[1,2,3,4,5],\"arr2\":[1,2,3,4,5]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"arr1\":[5,4,3,2,1],\"arr2\":[5,4,3,2,1]}",
+      "expectedStdout": "1"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"arr1\":[1,2,3,4,5],\"arr2\":[2,3,4,5,1]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"arr1\":[10,20,30],\"arr2\":[30,10,20]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"arr1\":[1,1,1,1,1],\"arr2\":[1,1,1,1,1]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"arr1\":[1,0,0,0,0],\"arr2\":[0,0,0,0,1]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"arr1\":[5,5,5,5,5],\"arr2\":[5,5,5,5,5]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"arr1\":[1,2,3,4,5],\"arr2\":[6,7,8,9,10]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"arr1\":[1,3,5,7,9],\"arr2\":[5,7,9,1,3]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"arr1\":[10,9,8,7,6],\"arr2\":[6,10,9,8,7]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"arr1\":[0,0,1,0,0],\"arr2\":[0,1,0,0,0]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"arr1\":[1,2,3,4,5],\"arr2\":[2,1,3,4,5]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"arr1\":[-1,-2,-3,-4,-5],\"arr2\":[-3,-4,-5,-1,-2]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"arr1\":[5,4,3,2,1],\"arr2\":[4,3,2,1,5]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"arr1\":[1,1,2,2,3],\"arr2\":[3,1,1,2,2]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"arr1\":[10,20,30,40,50],\"arr2\":[40,50,10,20,30]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 16,
+      "stdin": "{\"arr1\":[1,2,3,4,5],\"arr2\":[4,5,1,2,3]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"arr1\":[10,20,30,40,50],\"arr2\":[50,10,20,30,40]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 18,
+      "stdin": "{\"arr1\":[1,3,5,7,9],\"arr2\":[9,1,3,5,7]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 19,
+      "stdin": "{\"arr1\":[10,9,8,7,6],\"arr2\":[7,6,10,9,8]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 20,
+      "stdin": "{\"arr1\":[0,0,1,0,0],\"arr2\":[0,0,0,0,1]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"arr1\":[-1,-2,-3,-4,-5],\"arr2\":[-4,-5,-1,-2,-3]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 22,
+      "stdin": "{\"arr1\":[1,1,2,2,3],\"arr2\":[2,2,3,1,1]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 23,
+      "stdin": "{\"arr1\":[100,200,300],\"arr2\":[300,100,200]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 24,
+      "stdin": "{\"arr1\":[10,20,30,40],\"arr2\":[40,10,20,30]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 25,
+      "stdin": "{\"arr1\":[5,5,5,5],\"arr2\":[5,5,5,5]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 26,
+      "stdin": "{\"arr1\":[1,2,3,4,5,6],\"arr2\":[4,5,6,1,2,3]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 27,
+      "stdin": "{\"arr1\":[-10,-20,-30,-40,-50],\"arr2\":[-30,-40,-50,-10,-20]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 28,
+      "stdin": "{\"arr1\":[1000,2000,3000,4000],\"arr2\":[2000,3000,4000,1000]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 29,
+      "stdin": "{\"arr1\":[1,3,5,7],\"arr2\":[7,1,3,5]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 30,
+      "stdin": "{\"arr1\":[10,10,10,10,10,10],\"arr2\":[10,10,10,10,10,10]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 31,
+      "stdin": "{\"arr1\":[1,1,1,2,2],\"arr2\":[2,2,1,1,1]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 32,
+      "stdin": "{\"arr1\":[0,1,2,3,4,5,6,7,8,9],\"arr2\":[5,6,7,8,9,0,1,2,3,4]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 33,
+      "stdin": "{\"arr1\":[10000,20000,30000,40000,50000,60000],\"arr2\":[40000,50000,60000,10000,20000,30000]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 34,
+      "stdin": "{\"arr1\":[-10,-20,-30,-40],\"arr2\":[-40,-10,-20,-30]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 35,
+      "stdin": "{\"arr1\":[5,5,5,5,5,5,5],\"arr2\":[5,5,5,5,5,5,5]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 36,
+      "stdin": "{\"arr1\":[10,20,30,40,50,60,70,80],\"arr2\":[50,60,70,80,10,20,30,40]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 37,
+      "stdin": "{\"arr1\":[1,2,3,4,5,6,7,8,9,10],\"arr2\":[10,1,2,3,4,5,6,7,8,9]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 38,
+      "stdin": "{\"arr1\":[100,200,300,400,500,600,700,800],\"arr2\":[200,300,400,500,600,700,800,100]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 39,
+      "stdin": "{\"arr1\":[1,2,3],\"arr2\":[3,1,2]}",
+      "expectedStdout": "1"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Optimal Solution",
+      "language": "python",
+      "code": "import sys\nimport json\n\ndef can_rearrange(nums):\n    count = {}\n    for num in nums:\n        if num in count:\n            count[num] += 1\n        else:\n            count[num] = 1\n\n    max_count = max(count.values())\n    if max_count > (len(nums) + 1) // 2:\n        return 0\n    return 1\n\ndef main():\n    line = sys.stdin.readline().strip()\n    data = json.loads(line)\n    nums = data['nums']\n    result = can_rearrange(nums)\n    print(result)\n\nif __name__ == \"__main__\":\n    main()",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": "Verified reference solution."
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

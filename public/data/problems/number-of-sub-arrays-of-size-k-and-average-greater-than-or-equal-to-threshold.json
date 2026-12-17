@@ -1,0 +1,46 @@
+{
+  "id": 0,
+  "slug": "number-of-sub-arrays-of-size-k-and-average-greater-than-or-equal-to-threshold",
+  "title": "Number of Sub-arrays of Size K and Average Greater than or Equal to Threshold",
+  "difficulty": "Medium",
+  "pattern": "sliding-window",
+  "topics": [
+    "Array",
+    "Sliding Window"
+  ],
+  "statementMd": "Given an array of integers `arr` and two integers `k` and `threshold`, return *the number of sub-arrays of size *`k`* and average greater than or equal to *`threshold`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** arr = [2,2,2,2,5,5,5,8], k = 3, threshold = 4\n**Output:** 3\n**Explanation:** Sub-arrays [2,5,5],[5,5,5] and [5,5,8] have averages 4, 5 and 6 respectively. All other sub-arrays of size 3 have averages less than 4 (the threshold).\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** arr = [11,13,17,23,29,31,7,5,2,3], k = 3, threshold = 5\n**Output:** 6\n**Explanation:** The first 6 sub-arrays of size 3 have averages greater than 5. Note that averages are not integers.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= arr.length <= 105`\n\n- `1 <= arr[i] <= 104`\n\n- `1 <= k <= arr.length`\n\n- `0 <= threshold <= 104`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Start with a window of size K and test its average against the threshold."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Keep moving the window by one element maintaining its size k until you cover the whole array. Count the number of windows that have an average greater than or equal to the threshold."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "k-radius-subarray-averages",
+    "count-subarrays-with-median-k",
+    "apply-operations-to-make-all-array-elements-equal-to-zero"
+  ],
+  "hasPythonJudge": false
+}

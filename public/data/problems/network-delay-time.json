@@ -1,0 +1,65 @@
+{
+  "id": 0,
+  "slug": "network-delay-time",
+  "title": "Network Delay Time",
+  "difficulty": "Medium",
+  "pattern": "heap-priority-queue",
+  "topics": [
+    "Depth-First Search",
+    "Breadth-First Search",
+    "Graph",
+    "Heap (Priority Queue)",
+    "Shortest Path"
+  ],
+  "statementMd": "You are given a network of `n` nodes, labeled from `1` to `n`. You are also given `times`, a list of travel times as directed edges `times[i] = (ui, vi, wi)`, where `ui` is the source node, `vi` is the target node, and `wi` is the time it takes for a signal to travel from source to target.\n\nWe will send a signal from a given node `k`. Return *the **minimum** time it takes for all the* `n` *nodes to receive the signal*. If it is impossible for all the `n` nodes to receive the signal, return `-1`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** times = [[2,1,1],[2,3,1],[3,4,1]], n = 4, k = 2\n**Output:** 2\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** times = [[1,2,1]], n = 2, k = 1\n**Output:** 1\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** times = [[1,2,1]], n = 2, k = 2\n**Output:** -1\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= k <= n <= 100`\n\n- `1 <= times.length <= 6000`\n\n- `times[i].length == 3`\n\n- `1 <= ui, vi <= n`\n\n- `ui != vi`\n\n- `0 <= wi <= 100`\n\n- All the pairs `(ui, vi)` are **unique**. (i.e., no multiple edges.)",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "We visit each node at some time, and if that time is better than the fastest time we've reached this node, we travel along outgoing edges in sorted order.  Alternatively, we could use Dijkstra's algorithm."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a heap priority queue to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int networkDelayTime(int[][] times, int n, int k) {\n    List<Pair<Integer, Integer>>[] graph = new List[n];\n    Queue<int[]> minHeap = new PriorityQueue<>((a, b) -> a[0] - b[0]); // (d, u)\n    boolean[] seen = new boolean[n];\n\n    for (int i = 0; i < n; ++i)\n      graph[i] = new ArrayList<>();\n\n    for (int[] t : times) {\n      final int u = t[0] - 1;\n      final int v = t[1] - 1;\n      final int w = t[2];\n      graph[u].add(new Pair<>(v, w));\n    }\n\n    minHeap.offer(new int[] {0, k - 1});\n\n    while (!minHeap.isEmpty()) {\n      final int d = minHeap.peek()[0];\n      final int u = minHeap.poll()[1];\n      if (seen[u])\n        continue;\n      seen[u] = true;\n      if (--n == 0)\n        return d;\n      for (Pair<Integer, Integer> node : graph[u]) {\n        final int v = node.getKey();\n        final int w = node.getValue();\n        minHeap.offer(new int[] {d + w, v});\n      }\n    }\n\n    return -1;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int networkDelayTime(vector<vector<int>>& times, int n, int k) {\n    using P = pair<int, int>;\n    vector<vector<P>> graph(n);\n    priority_queue<P, vector<P>, greater<>> minHeap;  // (d, u)\n    vector<bool> seen(n);\n\n    for (const vector<int>& t : times) {\n      const int u = t[0] - 1;\n      const int v = t[1] - 1;\n      const int w = t[2];\n      graph[u].emplace_back(v, w);\n    }\n\n    minHeap.emplace(0, k - 1);\n\n    while (!minHeap.empty()) {\n      const auto [d, u] = minHeap.top();\n      minHeap.pop();\n      if (seen[u])\n        continue;\n      seen[u] = true;\n      if (--n == 0)\n        return d;\n      for (const auto& [v, w] : graph[u])\n        minHeap.emplace(d + w, v);\n    }\n\n    return -1;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "the-time-when-the-network-becomes-idle",
+    "second-minimum-time-to-reach-destination"
+  ],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,72 @@
+{
+  "id": 0,
+  "slug": "most-frequent-subtree-sum",
+  "title": "Most Frequent Subtree Sum",
+  "difficulty": "Medium",
+  "pattern": "trees",
+  "topics": [
+    "Hash Table",
+    "Tree",
+    "Depth-First Search",
+    "Binary Tree"
+  ],
+  "statementMd": "Given the `root` of a binary tree, return the most frequent **subtree sum**. If there is a tie, return all the values with the highest frequency in any order.\n\nThe **subtree sum** of a node is defined as the sum of all the node values formed by the subtree rooted at that node (including the node itself).\n\n \n\n**Example 1:**\n\n```\n\n**Input:** root = [5,2,-3]\n**Output:** [2,-3,4]\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** root = [5,2,-5]\n**Output:** [2]\n\n```\n\n \n\n**Constraints:**\n\n- The number of nodes in the tree is in the range `[1, 104]`.\n\n- `-105 <= Node.val <= 105`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a trees to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def findFrequentTreeSum(self, root: Optional[TreeNode]) -> List[int]:\n    if not root:\n      return []\n\n    count = Counter()\n\n    def dfs(root: Optional[TreeNode]) -> int:\n      if not root:\n        return 0\n\n      summ = root.val + dfs(root.left) + dfs(root.right)\n      count[summ] += 1\n      return summ\n\n    dfs(root)\n    maxFreq = max(count.values())\n    return [summ for summ in count if count[summ] == maxFreq]",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int[] findFrequentTreeSum(TreeNode root) {\n    List<Integer> ans = new ArrayList<>();\n    Map<Integer, Integer> count = new HashMap<>();\n    int maxCount = 0;\n\n    sumDownFrom(root, count);\n\n    for (final int freq : count.values())\n      maxCount = Math.max(maxCount, freq);\n\n    for (final int sum : count.keySet())\n      if (count.get(sum) == maxCount)\n        ans.add(sum);\n\n    return ans.stream().mapToInt(Integer::intValue).toArray();\n  }\n\n  private int sumDownFrom(TreeNode root, Map<Integer, Integer> count) {\n    if (root == null)\n      return 0;\n\n    final int sum = root.val + sumDownFrom(root.left, count) + sumDownFrom(root.right, count);\n    count.merge(sum, 1, Integer::sum);\n    return sum;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  vector<int> findFrequentTreeSum(TreeNode* root) {\n    vector<int> ans;\n    unordered_map<int, int> count;\n    int maxCount = 0;\n\n    sumDownFrom(root, count);\n\n    for (const auto& [_, freq] : count)\n      maxCount = max(maxCount, freq);\n\n    for (const auto& [sum, freq] : count)\n      if (freq == maxCount)\n        ans.push_back(sum);\n\n    return ans;\n  }\n\n private:\n  int sumDownFrom(TreeNode* root, unordered_map<int, int>& count) {\n    if (root == nullptr)\n      return 0;\n\n    const int sum = root->val + sumDownFrom(root->left, count) +\n                    sumDownFrom(root->right, count);\n    ++count[sum];\n    return sum;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "subtree-of-another-tree",
+    "count-nodes-equal-to-sum-of-descendants"
+  ],
+  "hasPythonJudge": false
+}

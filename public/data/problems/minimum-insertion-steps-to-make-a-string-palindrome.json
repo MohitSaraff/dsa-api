@@ -1,0 +1,71 @@
+{
+  "id": 832,
+  "slug": "minimum-insertion-steps-to-make-a-string-palindrome",
+  "title": "Minimum Insertion Steps to Make a String Palindrome",
+  "difficulty": "Hard",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "String",
+    "Dynamic Programming"
+  ],
+  "statementMd": "Given a string `s`. In one step you can insert any character at any index of the string.\n\nReturn *the minimum number of steps* to make `s` palindrome.\n\nA **Palindrome String** is one that reads the same backward as well as forward.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** s = \"zzazz\"\n**Output:** 0\n**Explanation:** The string \"zzazz\" is already palindrome we do not need any insertions.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** s = \"mbadm\"\n**Output:** 2\n**Explanation:** String can be \"mbdadbm\" or \"mdbabdm\".\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** s = \"leetcode\"\n**Output:** 5\n**Explanation:** Inserting 5 characters the string becomes \"leetcodocteel\".\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= s.length <= 500`\n\n- `s` consists of lowercase English letters.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Is dynamic programming suitable for this problem ?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "If we know the longest palindromic sub-sequence is x and the length of the string is n then, what is the answer to this problem? It is n - x as we need n - x insertions to make the remaining characters also palindrome."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"head\":{\"value\":1,\"next\":null}}",
+      "expectedStdout": "[1]"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"head\":{\"value\":1,\"next\":{\"value\":2,\"next\":null}}}",
+      "expectedStdout": "[1, 2]"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"head\":{\"value\":1,\"next\":{\"value\":2,\"next\":{\"value\":3,\"next\":null}}}}",
+      "expectedStdout": "[1, 2, 3]"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"head\":{\"value\":1,\"next\":{\"value\":2,\"next\":{\"value\":3,\"next\":{\"value\":4,\"next\":null}}}}}",
+      "expectedStdout": "[1, 2, 3, 4]"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"head\":{\"value\":1,\"next\":{\"value\":2,\"next\":{\"value\":3,\"next\":{\"value\":4,\"next\":{\"value\":5,\"next\":null}}}}}}",
+      "expectedStdout": "[1, 2, 3, 4, 5]"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [
+    "minimum-number-of-moves-to-make-palindrome"
+  ],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,72 @@
+{
+  "id": 0,
+  "slug": "employee-importance",
+  "title": "Employee Importance",
+  "difficulty": "Medium",
+  "pattern": "trees",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "Tree",
+    "Depth-First Search",
+    "Breadth-First Search"
+  ],
+  "statementMd": "You have a data structure of employee information, including the employee's unique ID, importance value, and direct subordinates' IDs.\n\nYou are given an array of employees `employees` where:\n\n- `employees[i].id` is the ID of the `ith` employee.\n\n- `employees[i].importance` is the importance value of the `ith` employee.\n\n- `employees[i].subordinates` is a list of the IDs of the direct subordinates of the `ith` employee.\n\nGiven an integer `id` that represents an employee's ID, return *the **total** importance value of this employee and all their direct and indirect subordinates*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** employees = [[1,5,[2,3]],[2,3,[]],[3,3,[]]], id = 1\n**Output:** 11\n**Explanation:** Employee 1 has an importance value of 5 and has two direct subordinates: employee 2 and employee 3.\nThey both have an importance value of 3.\nThus, the total importance value of employee 1 is 5 + 3 + 3 = 11.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** employees = [[1,2,[5]],[5,-3,[]]], id = 5\n**Output:** -3\n**Explanation:** Employee 5 has an importance value of -3 and has no direct subordinates.\nThus, the total importance value of employee 5 is -3.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= employees.length <= 2000`\n\n- `1 <= employees[i].id <= 2000`\n\n- All `employees[i].id` are **unique**.\n\n- `-100 <= employees[i].importance <= 100`\n\n- One employee has at most one direct leader and may have several subordinates.\n\n- The IDs in `employees[i].subordinates` are valid IDs.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a trees to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def getImportance(self, employees: List['Employee'], id: int) -> int:\n    idToEmployee = {employee.id: employee for employee in employees}\n\n    def dfs(id: int) -> int:\n      values = idToEmployee[id].importance\n      for subId in idToEmployee[id].subordinates:\n        values += dfs(subId)\n      return values\n\n    return dfs(id)",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int getImportance(List<Employee> employees, int id) {\n    Map<Integer, Employee> idToEmployee = new HashMap<>();\n\n    for (Employee employee : employees)\n      idToEmployee.put(employee.id, employee);\n\n    return dfs(id, idToEmployee);\n  }\n\n  private int dfs(int id, Map<Integer, Employee> idToEmployee) {\n    int values = 0;\n\n    for (final int subId : idToEmployee.get(id).subordinates)\n      values += dfs(subId, idToEmployee);\n\n    return idToEmployee.get(id).importance + values;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int getImportance(vector<Employee*> employees, int id) {\n    unordered_map<int, Employee*> idToEmployee;\n\n    for (Employee* employee : employees)\n      idToEmployee[employee->id] = employee;\n\n    return dfs(id, idToEmployee);\n  }\n\n private:\n  int dfs(int id, const unordered_map<int, Employee*>& idToEmployee) {\n    int values = 0;\n\n    for (const int subId : idToEmployee.at(id)->subordinates)\n      values += dfs(subId, idToEmployee);\n\n    return idToEmployee.at(id)->importance + values;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "nested-list-weight-sum"
+  ],
+  "hasPythonJudge": false
+}

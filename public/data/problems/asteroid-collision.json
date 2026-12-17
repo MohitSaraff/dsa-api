@@ -1,0 +1,73 @@
+{
+  "id": 0,
+  "slug": "asteroid-collision",
+  "title": "Asteroid Collision",
+  "difficulty": "Medium",
+  "pattern": "stack",
+  "topics": [
+    "Array",
+    "Stack",
+    "Simulation"
+  ],
+  "statementMd": "We are given an array `asteroids` of integers representing asteroids in a row. The indices of the asteriod in the array represent their relative position in space.\n\nFor each asteroid, the absolute value represents its size, and the sign represents its direction (positive meaning right, negative meaning left). Each asteroid moves at the same speed.\n\nFind out the state of the asteroids after all collisions. If two asteroids meet, the smaller one will explode. If both are the same size, both will explode. Two asteroids moving in the same direction will never meet.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** asteroids = [5,10,-5]\n**Output:** [5,10]\n**Explanation:** The 10 and -5 collide resulting in 10. The 5 and 10 never collide.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** asteroids = [8,-8]\n**Output:** []\n**Explanation:** The 8 and -8 collide exploding each other.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** asteroids = [10,2,-5]\n**Output:** [10]\n**Explanation:** The 2 and -5 collide resulting in -5. The 10 and -5 collide resulting in 10.\n\n```\n\n \n\n**Constraints:**\n\n- `2 <= asteroids.length <= 104`\n\n- `-1000 <= asteroids[i] <= 1000`\n\n- `asteroids[i] != 0`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Say a row of asteroids is stable.  What happens when a new asteroid is added on the right?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a stack to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def asteroidCollision(self, asteroids: List[int]) -> List[int]:\n    stack = []\n\n    for a in asteroids:\n      if a > 0:\n        stack.append(a)\n      else:  # A < 0\n        # Destroy previous positive one(s)\n        while stack and stack[-1] > 0 and stack[-1] < -a:\n          stack.pop()\n        if not stack or stack[-1] < 0:\n          stack.append(a)\n        elif stack[-1] == -a:\n          stack.pop()  # Both explode\n        else:  # stack[-1] > current\n          pass  # Destroy current, so do nothing\n\n    return stack",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int[] asteroidCollision(int[] asteroids) {\n    Stack<Integer> stack = new Stack<>();\n\n    for (final int a : asteroids)\n      if (a > 0) {\n        stack.push(a);\n      } else { // A < 0\n        // Destroy previous positive one(s)\n        while (!stack.isEmpty() && stack.peek() > 0 && stack.peek() < -a)\n          stack.pop();\n        if (stack.isEmpty() || stack.peek() < 0)\n          stack.push(a);\n        else if (stack.peek() == -a)\n          stack.pop(); // Both explode\n        else           // Stack.back() > current\n          ;            // Destroy current, so do nothing\n      }\n\n    return new ArrayList<>(stack).stream().mapToInt(i -> i).toArray();\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  vector<int> asteroidCollision(vector<int>& asteroids) {\n    vector<int> stack;\n\n    for (const int a : asteroids)\n      if (a > 0) {\n        stack.push_back(a);\n      } else {  // A < 0\n        // Destroy previous positive one(s)\n        while (!stack.empty() && stack.back() > 0 && stack.back() < -a)\n          stack.pop_back();\n        if (stack.empty() || stack.back() < 0)\n          stack.push_back(a);\n        else if (stack.back() == -a)\n          stack.pop_back();  // Both explode\n        else                 // Stack.back() > current\n          ;                  // Destroy current, so do nothing\n      }\n\n    return stack;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "can-place-flowers",
+    "destroying-asteroids",
+    "count-collisions-on-a-road",
+    "robot-collisions"
+  ],
+  "hasPythonJudge": false
+}

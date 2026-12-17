@@ -1,0 +1,70 @@
+{
+  "id": 0,
+  "slug": "find-duplicate-file-in-system",
+  "title": "Find Duplicate File in System",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "String"
+  ],
+  "statementMd": "Given a list `paths` of directory info, including the directory path, and all the files with contents in this directory, return *all the duplicate files in the file system in terms of their paths*. You may return the answer in **any order**.\n\nA group of duplicate files consists of at least two files that have the same content.\n\nA single directory info string in the input list has the following format:\n\n- `\"root/d1/d2/.../dm f1.txt(f1_content) f2.txt(f2_content) ... fn.txt(fn_content)\"`\n\nIt means there are `n` files `(f1.txt, f2.txt ... fn.txt)` with content `(f1_content, f2_content ... fn_content)` respectively in the directory \"`root/d1/d2/.../dm\"`. Note that `n >= 1` and `m >= 0`. If `m = 0`, it means the directory is just the root directory.\n\nThe output is a list of groups of duplicate file paths. For each group, it contains all the file paths of the files that have the same content. A file path is a string that has the following format:\n\n- `\"directory_path/file_name.txt\"`\n\n \n\n**Example 1:**\n\n```\n**Input:** paths = [\"root/a 1.txt(abcd) 2.txt(efgh)\",\"root/c 3.txt(abcd)\",\"root/c/d 4.txt(efgh)\",\"root 4.txt(efgh)\"]\n**Output:** [[\"root/a/2.txt\",\"root/c/d/4.txt\",\"root/4.txt\"],[\"root/a/1.txt\",\"root/c/3.txt\"]]\n\n```\n**Example 2:**\n\n```\n**Input:** paths = [\"root/a 1.txt(abcd) 2.txt(efgh)\",\"root/c 3.txt(abcd)\",\"root/c/d 4.txt(efgh)\"]\n**Output:** [[\"root/a/2.txt\",\"root/c/d/4.txt\"],[\"root/a/1.txt\",\"root/c/3.txt\"]]\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= paths.length <= 2 * 104`\n\n- `1 <= paths[i].length <= 3000`\n\n- `1 <= sum(paths[i].length) <= 5 * 105`\n\n- `paths[i]` consist of English letters, digits, `'/'`, `'.'`, `'('`, `')'`, and `' '`.\n\n- You may assume no files or directories share the same name in the same directory.\n\n- You may assume each given directory info represents a unique directory. A single blank space separates the directory path and file info.\n\n \n\n**Follow up:**\n\n- Imagine you are given a real file system, how will you search files? DFS or BFS?\n\n- If the file content is very large (GB level), how will you modify your solution?\n\n- If you can only read the file by 1kb each time, how will you modify your solution?\n\n- What is the time complexity of your modified solution? What is the most time-consuming part and memory-consuming part of it? How to optimize?\n\n- How to make sure the duplicated files you find are not false positive?",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def findDuplicate(self, paths: List[str]) -> List[List[str]]:\n    contentToPathFiles = defaultdict(list)\n\n    for path in paths:\n      words = path.split(' ')\n      rootPath = words[0]  # \"root/d1/d2/.../dm\"\n      for fileAndContent in words[1:]:  # \"fn.txt(fn_content)\"\n        l = fileAndContent.find('(')\n        r = fileAndContent.find(')')\n        # \"fn.txt\"\n        file = fileAndContent[:l]\n        # \"fn_content\"\n        content = fileAndContent[l + 1:r]\n        # \"root/d1/d2/.../dm/fn.txt\"\n        filePath = rootPath + '/' + file\n        contentToPathFiles[content].append(filePath)\n\n    return [filePath for filePath in contentToPathFiles.values() if len(filePath) > 1]",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public List<List<String>> findDuplicate(String[] paths) {\n    List<List<String>> ans = new ArrayList<>();\n    Map<String, List<String>> contentToFilePaths = new HashMap<>();\n\n    for (final String path : paths) {\n      final String[] words = path.split(\" \");\n      final String rootPath = words[0]; // \"root/d1/d2/.../dm\"\n      for (int i = 1; i < words.length; ++i) {\n        final String fileAndContent = words[i]; // \"fn.txt(fn_content)\"\n        final int l = fileAndContent.indexOf('(');\n        final int r = fileAndContent.indexOf(')');\n        // \"fn.txt\"\n        final String file = fileAndContent.substring(0, l);\n        // \"fn_content\"\n        final String content = fileAndContent.substring(l + 1, r);\n        // \"root/d1/d2/.../dm/fn.txt\"\n        final String filePath = rootPath + '/' + file;\n        contentToFilePaths.putIfAbsent(content, new ArrayList<>());\n        contentToFilePaths.get(content).add(filePath);\n      }\n    }\n\n    for (List<String> filePaths : contentToFilePaths.values())\n      if (filePaths.size() > 1)\n        ans.add(filePaths);\n\n    return ans;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  vector<vector<string>> findDuplicate(vector<string>& paths) {\n    vector<vector<string>> ans;\n    unordered_map<string, vector<string>> contentToFilePaths;\n\n    for (const string& path : paths) {\n      istringstream iss(path);\n      string rootPath;\n      iss >> rootPath;  // \"root/d1/d2/.../dm\"\n\n      string fileAndContent;\n      while (iss >> fileAndContent) {  // \"fn.txt(fn_content)\"\n        const int l = fileAndContent.find('(');\n        const int r = fileAndContent.find(')');\n        // \"fn.txt\"\n        const string file = fileAndContent.substr(0, l);\n        // \"fn_content\"\n        const string content = fileAndContent.substr(l + 1, r - l - 1);\n        // \"root/d1/d2/.../dm/fn.txt\"\n        const string filePath = rootPath + '/' + file;\n        contentToFilePaths[content].push_back(filePath);\n      }\n    }\n\n    for (const auto& [_, filePaths] : contentToFilePaths)\n      if (filePaths.size() > 1)\n        ans.push_back(filePaths);\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "delete-duplicate-folders-in-system"
+  ],
+  "hasPythonJudge": false
+}

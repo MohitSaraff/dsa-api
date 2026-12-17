@@ -1,0 +1,41 @@
+{
+  "id": 0,
+  "slug": "find-the-encrypted-string",
+  "title": "Find the Encrypted String",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "String"
+  ],
+  "statementMd": "You are given a string `s` and an integer `k`. Encrypt the string using the following algorithm:\n\n- For each character `c` in `s`, replace `c` with the `kth` character after `c` in the string (in a cyclic manner).\n\nReturn the *encrypted string*.\n\n \n\n**Example 1:**\n\n**Input:** s = \"dart\", k = 3\n\n**Output:** \"tdar\"\n\n**Explanation:**\n\n- For `i = 0`, the 3rd character after `'d'` is `'t'`.\n\n- For `i = 1`, the 3rd character after `'a'` is `'d'`.\n\n- For `i = 2`, the 3rd character after `'r'` is `'a'`.\n\n- For `i = 3`, the 3rd character after `'t'` is `'r'`.\n\n**Example 2:**\n\n**Input:** s = \"aaa\", k = 1\n\n**Output:** \"aaa\"\n\n**Explanation:**\n\nAs all the characters are the same, the encrypted string will also be the same.\n\n \n\n**Constraints:**\n\n- `1 <= s.length <= 100`\n\n- `1 <= k <= 104`\n\n- `s` consists only of lowercase English letters.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Make a new string such that for each character in `s`, character `i` will correspond to `(i + k) % s.length` character in the original string."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

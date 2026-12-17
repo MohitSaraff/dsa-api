@@ -1,0 +1,70 @@
+{
+  "id": 0,
+  "slug": "bus-routes",
+  "title": "Bus Routes",
+  "difficulty": "Hard",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "Breadth-First Search"
+  ],
+  "statementMd": "You are given an array `routes` representing bus routes where `routes[i]` is a bus route that the `ith` bus repeats forever.\n\n- For example, if `routes[0] = [1, 5, 7]`, this means that the `0th` bus travels in the sequence `1 -> 5 -> 7 -> 1 -> 5 -> 7 -> 1 -> ...` forever.\n\nYou will start at the bus stop `source` (You are not on any bus initially), and you want to go to the bus stop `target`. You can travel between bus stops by buses only.\n\nReturn *the least number of buses you must take to travel from *`source`* to *`target`. Return `-1` if it is not possible.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** routes = [[1,2,7],[3,6,7]], source = 1, target = 6\n**Output:** 2\n**Explanation:** The best strategy is take the first bus to the bus stop 7, then take the second bus to the bus stop 6.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** routes = [[7,12],[4,5,15],[6],[15,19],[9,12,13]], source = 15, target = 12\n**Output:** -1\n\n```\n\n \n\n \n\n**Constraints:**\n\n- `1 <= routes.length <= 500`.\n\n- `1 <= routes[i].length <= 105`\n\n- All the values of `routes[i]` are **unique**.\n\n- `sum(routes[i].length) <= 105`\n\n- `0 <= routes[i][j] < 106`\n\n- `0 <= source, target < 106`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def numBusesToDestination(self, routes: List[List[int]], S: int, T: int) -> int:\n    if S == T:\n      return 0\n\n    graph = defaultdict(list)\n    usedBuses = set()\n\n    for i in range(len(routes)):\n      for route in routes[i]:\n        graph[route].append(i)\n\n    ans = 0\n    q = deque([S])\n\n    while q:\n      ans += 1\n      for _ in range(len(q)):\n        for bus in graph[q.popleft()]:\n          if bus in usedBuses:\n            continue\n          usedBuses.add(bus)\n          for nextRoute in routes[bus]:\n            if nextRoute == T:\n              return ans\n            else:\n              q.append(nextRoute)\n\n    return -1",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int numBusesToDestination(int[][] routes, int S, int T) {\n    if (S == T)\n      return 0;\n\n    Map<Integer, List<Integer>> graph = new HashMap<>(); // {route: [buses]}\n    Set<Integer> usedBuses = new HashSet<>();\n\n    for (int i = 0; i < routes.length; ++i)\n      for (final int route : routes[i]) {\n        graph.putIfAbsent(route, new ArrayList<>());\n        graph.get(route).add(i);\n      }\n\n    int ans = 0;\n    Queue<Integer> q = new ArrayDeque<>(Arrays.asList(S));\n\n    while (!q.isEmpty()) {\n      ++ans;\n      for (int sz = q.size(); sz > 0; --sz) {\n        for (final int bus : graph.get(q.poll()))\n          if (usedBuses.add(bus))\n            for (final int nextRoute : routes[bus])\n              if (nextRoute == T)\n                return ans;\n              else\n                q.offer(nextRoute);\n      }\n    }\n\n    return -1;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int numBusesToDestination(vector<vector<int>>& routes, int S, int T) {\n    if (S == T)\n      return 0;\n\n    unordered_map<int, vector<int>> graph;  // {route: [buses]}\n    unordered_set<int> usedBuses;\n\n    for (int i = 0; i < routes.size(); ++i)\n      for (const int route : routes[i])\n        graph[route].push_back(i);\n\n    int ans = 0;\n    queue<int> q{{S}};\n\n    while (!q.empty()) {\n      ++ans;\n      for (int sz = q.size(); sz > 0; --sz) {\n        const int route = q.front();\n        q.pop();\n        for (const int bus : graph[route])\n          if (usedBuses.insert(bus).second)\n            for (const int nextRoute : routes[bus])\n              if (nextRoute == T)\n                return ans;\n              else\n                q.push(nextRoute);\n      }\n    }\n\n    return -1;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "minimum-costs-using-the-train-line"
+  ],
+  "hasPythonJudge": false
+}

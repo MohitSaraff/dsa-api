@@ -1,0 +1,44 @@
+{
+  "id": 0,
+  "slug": "number-of-nodes-with-value-one",
+  "title": "Number of Nodes With Value One",
+  "difficulty": "Medium",
+  "pattern": "trees",
+  "topics": [
+    "Tree",
+    "Depth-First Search",
+    "Breadth-First Search",
+    "Binary Tree"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "The relative order of processing queries does not matter."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "If we know that for some node v, its parent was updated some number of times, then we know that node v was also updated that number of times."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Iterate on nodes from highest to lowest and count the number of times the query was performed on that node and the number of times this node was updated from its parent (direct or indirect). The parity of that number is the answer."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

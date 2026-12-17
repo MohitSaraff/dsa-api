@@ -1,0 +1,46 @@
+{
+  "id": 1017,
+  "slug": "minimum-subarrays-in-a-valid-split",
+  "title": "Minimum Subarrays in a Valid Split",
+  "difficulty": "Medium",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Math",
+    "Dynamic Programming",
+    "Number Theory"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Find the minimum number of subarrays needed to validly split each prefix of the input array a."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Denote dp[i] as the minimum number of subarrays needed to validly split [a[0], a[1], … , a[i - 1]], where dp[0] = 0."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Think about the dynamic programming transitions."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "minimum-split-into-subarrays-with-gcd-greater-than-one"
+  ],
+  "hasPythonJudge": false
+}

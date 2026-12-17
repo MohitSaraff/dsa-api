@@ -1,0 +1,194 @@
+{
+  "id": 358,
+  "slug": "anagram-pair",
+  "title": "Anagram Pair",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "dataset",
+    "strings"
+  ],
+  "statementMd": "Given two arrays of strings, `array1` and `array2`, determine if each pair of strings at the same index in the two arrays are anagrams of each other. Return 1 if all pairs are anagrams, and 0 otherwise.",
+  "constraintsMd": "- array1[i] and array2[i] consist of lowercase English letters.\n- 1 ≤ array1[i].length ≤ 100\n- array1.length == array2.length\n- 1 ≤ array1.length ≤ 100",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, array1: list, array2: list) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"array1\":[\"cat\"],\"array2\":[\"tac\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"array1\":[\"hello\",\"world\"],\"array2\":[\"olleh\",\"dlrow\"]}",
+      "expectedStdout": "1"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"array1\":[\"abc\",\"def\"],\"array2\":[\"bca\",\"dfe\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"array1\":[\"a\",\"b\",\"c\"],\"array2\":[\"a\",\"b\",\"d\"]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"array1\":[\"xyz\",\"pqr\"],\"array2\":[\"zyx\",\"rqp\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"array1\":[\"\",\"listen\"],\"array2\":[\"\",\"silent\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"array1\":[\"aaa\",\"bbb\"],\"array2\":[\"aaa\",\"ccc\"]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"array1\":[\"abba\",\"abc\",\"xyz\"],\"array2\":[\"baab\",\"bca\",\"zyx\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"array1\":[\"\"],\"array2\":[\"\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"array1\":[\"a\",\"bb\",\"ccc\"],\"array2\":[\"a\",\"bb\",\"ccc\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"array1\":[\"abcd\",\"efgh\",\"ijkl\"],\"array2\":[\"dcba\",\"hgfE\",\"lkji\"]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"array1\":[\"x\",\"y\",\"z\"],\"array2\":[\"x\",\"y\",\"a\"]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"array1\":[\"aaaa\",\"bbbb\"],\"array2\":[\"aaaa\",\"bbbb\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"array1\":[\"abcde\",\"fghij\"],\"array2\":[\"edcba\",\"jihgf\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"array1\":[\"pqrs\",\"tuvw\",\"xyz\"],\"array2\":[\"srqp\",\"wvut\",\"zyx\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"array1\":[\"mno\",\"pqr\",\"stu\",\"vwx\"],\"array2\":[\"onom\",\"rqp\",\"uts\",\"xwv\"]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 16,
+      "stdin": "{\"array1\":[\"apple\"],\"array2\":[\"elppa\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"array1\":[\"nod\",\"ews\"],\"array2\":[\"don\",\"wse\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 18,
+      "stdin": "{\"array1\":[\"bcdf\",\"hjkl\"],\"array2\":[\"cdfb\",\"lkjh\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 19,
+      "stdin": "{\"array1\":[\"tu\",\"vx\",\"yz\"],\"array2\":[\"ut\",\"xv\",\"zy\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 20,
+      "stdin": "{\"array1\":[\"aaaaa\",\"bbbbb\"],\"array2\":[\"aaaaa\",\"bbbbb\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"array1\":[\"hello\",\"world\",\"test\"],\"array2\":[\"olleh\",\"dlrow\",\"tset\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 22,
+      "stdin": "{\"array1\":[\"q\",\"r\",\"s\",\"t\"],\"array2\":[\"q\",\"r\",\"s\",\"u\"]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 23,
+      "stdin": "{\"array1\":[\"abcdefg\",\"hijklmn\"],\"array2\":[\"gfedcba\",\"nmlkjih\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 24,
+      "stdin": "{\"array1\":[\"no\",\"on\"],\"array2\":[\"on\",\"no\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 25,
+      "stdin": "{\"array1\":[\"ab\",\"cd\"],\"array2\":[\"ba\",\"dc\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 26,
+      "stdin": "{\"array1\":[\"hello\",\"world\",\"python\"],\"array2\":[\"olleh\",\"dlrow\",\"nohtyp\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 27,
+      "stdin": "{\"array1\":[\"a\",\"b\",\"c\",\"d\",\"e\"],\"array2\":[\"a\",\"b\",\"c\",\"d\",\"f\"]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 28,
+      "stdin": "{\"array1\":[\"xyz\",\"pqr\",\"stu\"],\"array2\":[\"zyx\",\"rqp\",\"uts\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 29,
+      "stdin": "{\"array1\":[\"apple\",\"banana\",\"cherry\"],\"array2\":[\"elppa\",\"ananab\",\"yrrehc\"]}",
+      "expectedStdout": "1"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,48 @@
+{
+  "id": 0,
+  "slug": "unique-substrings-with-equal-digit-frequency",
+  "title": "Unique Substrings With Equal Digit Frequency",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Hash Table",
+    "String",
+    "Rolling Hash",
+    "Counting",
+    "Hash Function"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "With the constraints, could we try every substring?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Yes, checking every substring has runtime O(n^2), which will pass."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "How can we make sure we only count unique substrings?"
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "number-of-equal-count-substrings",
+    "substrings-that-begin-and-end-with-the-same-letter"
+  ],
+  "hasPythonJudge": false
+}

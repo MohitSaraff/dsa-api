@@ -1,0 +1,62 @@
+{
+  "id": 0,
+  "slug": "maximize-sum-of-array-after-k-negations",
+  "title": "Maximize Sum Of Array After K Negations",
+  "difficulty": "Easy",
+  "pattern": "greedy",
+  "topics": [
+    "Array",
+    "Greedy",
+    "Sorting"
+  ],
+  "statementMd": "Given an integer array `nums` and an integer `k`, modify the array in the following way:\n\n- choose an index `i` and replace `nums[i]` with `-nums[i]`.\n\nYou should apply this process exactly `k` times. You may choose the same index `i` multiple times.\n\nReturn *the largest possible sum of the array after modifying it in this way*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** nums = [4,2,3], k = 1\n**Output:** 5\n**Explanation:** Choose index 1 and nums becomes [4,-2,3].\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** nums = [3,-1,0,2], k = 3\n**Output:** 6\n**Explanation:** Choose indices (1, 2, 2) and nums becomes [3,1,0,2].\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** nums = [2,-3,-1,5,-4], k = 2\n**Output:** 13\n**Explanation:** Choose indices (1, 4) and nums becomes [2,3,-1,5,4].\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= nums.length <= 104`\n\n- `-100 <= nums[i] <= 100`\n\n- `1 <= k <= 104`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a greedy to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution:\n  def largestSumAfterKNegations(self, A: List[int], K: int) -> int:\n    A.sort()\n\n    for i in range(len(A)):\n      if A[i] > 0 or K == 0:\n        break\n      A[i] = -A[i]\n      K -= 1\n\n    return sum(A) - (K % 2) * min(A) * 2",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int largestSumAfterKNegations(vector<int>& A, int K) {\n    sort(begin(A), end(A));\n\n    for (int i = 0; i < A.size(); ++i) {\n      if (A[i] > 0 || K == 0)\n        break;\n      A[i] = -A[i];\n      --K;\n    }\n\n    return accumulate(begin(A), end(A), 0) -\n           (K % 2) * *min_element(begin(A), end(A)) * 2;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "find-subsequence-of-length-k-with-the-largest-sum"
+  ],
+  "hasPythonJudge": false
+}

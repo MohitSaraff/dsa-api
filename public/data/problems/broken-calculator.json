@@ -1,0 +1,70 @@
+{
+  "id": 0,
+  "slug": "broken-calculator",
+  "title": "Broken Calculator",
+  "difficulty": "Medium",
+  "pattern": "greedy",
+  "topics": [
+    "Math",
+    "Greedy"
+  ],
+  "statementMd": "There is a broken calculator that has the integer `startValue` on its display initially. In one operation, you can:\n\n- multiply the number on display by `2`, or\n\n- subtract `1` from the number on display.\n\nGiven two integers `startValue` and `target`, return *the minimum number of operations needed to display *`target`* on the calculator*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** startValue = 2, target = 3\n**Output:** 2\n**Explanation:** Use double operation and then decrement operation {2 -> 4 -> 3}.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** startValue = 5, target = 8\n**Output:** 2\n**Explanation:** Use decrement and then double {5 -> 4 -> 8}.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** startValue = 3, target = 10\n**Output:** 3\n**Explanation:** Use double, decrement and double {3 -> 6 -> 5 -> 10}.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= startValue, target <= 109`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a greedy to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def brokenCalc(self, X: int, Y: int) -> int:\n    ops = 0\n\n    while X < Y:\n      if Y % 2 == 0:\n        Y //= 2\n      else:\n        Y += 1\n      ops += 1\n\n    return ops + X - Y",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int brokenCalc(int X, int Y) {\n    int ops = 0;\n\n    while (X < Y) {\n      if (Y % 2 == 0)\n        Y /= 2;\n      else\n        Y += 1;\n      ++ops;\n    }\n\n    return ops + X - Y;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int brokenCalc(int X, int Y) {\n    int ops = 0;\n\n    while (X < Y) {\n      if (Y % 2 == 0)\n        Y /= 2;\n      else\n        Y += 1;\n      ++ops;\n    }\n\n    return ops + X - Y;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "2-keys-keyboard",
+    "minimum-operations-to-make-the-integer-zero"
+  ],
+  "hasPythonJudge": false
+}

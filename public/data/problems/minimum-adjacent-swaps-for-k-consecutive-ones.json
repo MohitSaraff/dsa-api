@@ -1,0 +1,48 @@
+{
+  "id": 0,
+  "slug": "minimum-adjacent-swaps-for-k-consecutive-ones",
+  "title": "Minimum Adjacent Swaps for K Consecutive Ones",
+  "difficulty": "Hard",
+  "pattern": "sliding-window",
+  "topics": [
+    "Array",
+    "Greedy",
+    "Sliding Window",
+    "Prefix Sum"
+  ],
+  "statementMd": "You are given an integer array, `nums`, and an integer `k`. `nums` comprises of only `0`'s and `1`'s. In one move, you can choose two **adjacent** indices and swap their values.\n\nReturn *the **minimum** number of moves required so that *`nums`* has *`k`* **consecutive** *`1`*'s*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** nums = [1,0,0,1,0,1], k = 2\n**Output:** 1\n**Explanation:** In 1 move, nums could be [1,0,0,0,1,1] and have 2 consecutive 1's.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** nums = [1,0,0,0,0,0,1,1], k = 3\n**Output:** 5\n**Explanation:** In 5 moves, the leftmost 1 can be shifted right until nums = [0,0,0,0,0,1,1,1].\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** nums = [1,1,0,1], k = 2\n**Output:** 0\n**Explanation:** nums already has 2 consecutive 1's.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= nums.length <= 105`\n\n- `nums[i]` is `0` or `1`.\n\n- `1 <= k <= sum(nums)`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Choose k 1s and determine how many steps are required to move them into 1 group."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Maintain a sliding window of k 1s, and maintain the steps required to group them."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "When you slide the window across, should you move the group to the right? Once you move the group to the right, it will never need to slide to the left again."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "minimum-swaps-to-group-all-1s-together",
+    "minimum-number-of-operations-to-make-array-continuous",
+    "minimum-adjacent-swaps-to-make-a-valid-array"
+  ],
+  "hasPythonJudge": false
+}

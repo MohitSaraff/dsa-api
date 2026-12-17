@@ -1,0 +1,53 @@
+{
+  "id": 0,
+  "slug": "smallest-string-with-swaps",
+  "title": "Smallest String With Swaps",
+  "difficulty": "Medium",
+  "pattern": "graphs",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "String",
+    "Depth-First Search",
+    "Breadth-First Search",
+    "Union Find",
+    "Sorting"
+  ],
+  "statementMd": "You are given a string `s`, and an array of pairs of indices in the string `pairs` where `pairs[i] = [a, b]` indicates 2 indices(0-indexed) of the string.\n\nYou can swap the characters at any pair of indices in the given `pairs` **any number of times**.\n\nReturn the lexicographically smallest string that `s` can be changed to after using the swaps.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** s = \"dcab\", pairs = [[0,3],[1,2]]\n**Output:** \"bacd\"\n**Explaination:**\nSwap s[0] and s[3], s = \"bcad\"\nSwap s[1] and s[2], s = \"bacd\"\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** s = \"dcab\", pairs = [[0,3],[1,2],[0,2]]\n**Output:** \"abcd\"\n**Explaination: **\nSwap s[0] and s[3], s = \"bcad\"\nSwap s[0] and s[2], s = \"acbd\"\nSwap s[1] and s[2], s = \"abcd\"\n```\n\n**Example 3:**\n\n```\n\n**Input:** s = \"cba\", pairs = [[0,1],[1,2]]\n**Output:** \"abc\"\n**Explaination: **\nSwap s[0] and s[1], s = \"bca\"\nSwap s[1] and s[2], s = \"bac\"\nSwap s[0] and s[1], s = \"abc\"\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= s.length <= 10^5`\n\n- `0 <= pairs.length <= 10^5`\n\n- `0 <= pairs[i][0], pairs[i][1] < s.length`\n\n- `s` only contains lower case English letters.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Think of it as a graph problem."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Consider the pairs as connected nodes in the graph, what can you do with a connected component of indices ?"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "We can sort each connected component alone to get the lexicographically minimum string."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "minimize-hamming-distance-after-swap-operations",
+    "process-restricted-friend-requests",
+    "largest-number-after-digit-swaps-by-parity",
+    "lexicographically-smallest-beautiful-string",
+    "make-lexicographically-smallest-array-by-swapping-elements"
+  ],
+  "hasPythonJudge": false
+}

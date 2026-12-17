@@ -1,0 +1,91 @@
+{
+  "id": 698,
+  "slug": "beautiful-arrangement",
+  "title": "Beautiful Arrangement",
+  "difficulty": "Medium",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Dynamic Programming",
+    "Backtracking",
+    "Bit Manipulation",
+    "Bitmask"
+  ],
+  "statementMd": "Suppose you have `n` integers labeled `1` through `n`. A permutation of those `n` integers `perm` (**1-indexed**) is considered a **beautiful arrangement** if for every `i` (`1 <= i <= n`), **either** of the following is true:\n\n- `perm[i]` is divisible by `i`.\n\n- `i` is divisible by `perm[i]`.\n\nGiven an integer `n`, return *the **number** of the **beautiful arrangements** that you can construct*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** n = 2\n**Output:** 2\n**Explanation:**\nThe first beautiful arrangement is [1,2]:\n    - perm[1] = 1 is divisible by i = 1\n    - perm[2] = 2 is divisible by i = 2\nThe second beautiful arrangement is [2,1]:\n    - perm[1] = 2 is divisible by i = 1\n    - i = 2 is divisible by perm[2] = 1\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** n = 1\n**Output:** 1\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= n <= 15`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a dynamic programming to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"chocolates\":[2,3,4],\"children\":3}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"chocolates\":[1,2,3,4,5],\"children\":5}",
+      "expectedStdout": "0"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"chocolates\":[10,20,30],\"children\":2}",
+      "expectedStdout": "10"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"chocolates\":[5,5,5,5],\"children\":4}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"chocolates\":[1,1,1,1,1],\"children\":1}",
+      "expectedStdout": "0"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int countArrangement(int N) {\n    final String filled = \"x\".repeat(N + 1);\n    StringBuilder sb = new StringBuilder(filled);\n    Map<String, Integer> memo = new HashMap<>();\n\n    return dfs(N, 1, sb, memo);\n  }\n\n  private int dfs(int N, int num, StringBuilder sb, Map<String, Integer> memo) {\n    if (num == N + 1)\n      return 1;\n    final String filled = sb.toString();\n    if (memo.containsKey(filled))\n      return memo.get(filled);\n\n    int count = 0;\n\n    for (int i = 1; i <= N; ++i)\n      if (sb.charAt(i) == 'x' && (num % i == 0 || i % num == 0)) {\n        sb.setCharAt(i, 'o');\n        count += dfs(N, num + 1, sb, memo);\n        sb.setCharAt(i, 'x');\n      }\n\n    memo.put(filled, count);\n    return count;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int countArrangement(int N) {\n    return dfs(N, 1, string(N + 1, 'x'), {});\n  }\n\n private:\n  int dfs(int N, int num, string&& filled, unordered_map<string, int>&& memo) {\n    if (num == N + 1)\n      return 1;\n    if (memo.count(filled))\n      return memo[filled];\n\n    int count = 0;\n\n    for (int i = 1; i <= N; ++i)\n      if (filled[i] == 'x' && (num % i == 0 || i % num == 0)) {\n        filled[i] = 'o';\n        count += dfs(N, num + 1, move(filled), move(memo));\n        filled[i] = 'x';\n      }\n\n    return memo[filled] = count;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "beautiful-arrangement-ii"
+  ],
+  "hasPythonJudge": false
+}

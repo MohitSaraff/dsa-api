@@ -1,0 +1,194 @@
+{
+  "id": 370,
+  "slug": "prefix-check",
+  "title": "Prefix Check",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "dataset",
+    "strings"
+  ],
+  "statementMd": "Given a list of strings `words` and a string `prefix`, determine if any word in `words` starts with the given `prefix`. Return 1 if a word starts with the prefix, otherwise return 0.",
+  "constraintsMd": "- words[i] and prefix consist of lowercase English letters.\n- 1 <= prefix.length <= 20\n- 1 <= words[i].length <= 20\n- 1 <= words.length <= 100",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, words: list, prefix: str) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"words\":[\"test\",\"case\",\"example\"],\"prefix\":\"te\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"words\":[\"hello\",\"world\",\"python\"],\"prefix\":\"abc\"}",
+      "expectedStdout": "0"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"words\":[\"aaa\",\"aab\",\"aac\"],\"prefix\":\"aa\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"words\":[\"single\"],\"prefix\":\"single\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"words\":[\"a\",\"b\",\"c\"],\"prefix\":\"a\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"words\":[\"apple\",\"banana\",\"apricot\"],\"prefix\":\"ap\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"words\":[\"empty\"],\"prefix\":\"empt\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"words\":[\"aaaa\",\"bbbb\",\"cccc\"],\"prefix\":\"aaaa\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"words\":[\"xyz\",\"abc\",\"def\"],\"prefix\":\"ab\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"words\":[\"hello\",\"world\",\"python\",\"java\"],\"prefix\":\"py\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"words\":[\"a\",\"aa\",\"aaa\",\"aaaa\"],\"prefix\":\"aaa\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"words\":[\"single\",\"double\",\"triple\"],\"prefix\":\"single\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"words\":[\"red\",\"green\",\"blue\"],\"prefix\":\"red\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"words\":[\"abc\",\"def\",\"ghi\",\"jkl\"],\"prefix\":\"jkl\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"words\":[\"python\",\"java\",\"c\",\"c++\"],\"prefix\":\"c\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"words\":[\"test\",\"case\",\"example\",\"sample\"],\"prefix\":\"ex\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 16,
+      "stdin": "{\"words\":[\"orange\",\"grape\",\"mango\"],\"prefix\":\"or\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"words\":[\"yellow\",\"pink\",\"black\"],\"prefix\":\"yellow\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 18,
+      "stdin": "{\"words\":[\"tiger\",\"lion\",\"elephant\"],\"prefix\":\"ele\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 19,
+      "stdin": "{\"words\":[\"house\",\"car\",\"tree\"],\"prefix\":\"ca\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 20,
+      "stdin": "{\"words\":[\"pen\",\"pencil\",\"paper\"],\"prefix\":\"pen\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"words\":[\"football\",\"cricket\",\"tennis\"],\"prefix\":\"cr\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 22,
+      "stdin": "{\"words\":[\"dog\",\"cat\",\"bird\"],\"prefix\":\"do\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 23,
+      "stdin": "{\"words\":[\"book\",\"chair\",\"table\"],\"prefix\":\"bo\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 24,
+      "stdin": "{\"words\":[\"moon\",\"sun\",\"star\"],\"prefix\":\"su\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 25,
+      "stdin": "{\"words\":[\"one\",\"two\",\"three\"],\"prefix\":\"o\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 26,
+      "stdin": "{\"words\":[\"cloud\",\"fog\",\"mist\"],\"prefix\":\"cl\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 27,
+      "stdin": "{\"words\":[\"mouse\",\"keyboard\",\"screen\"],\"prefix\":\"key\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 28,
+      "stdin": "{\"words\":[\"xray\",\"yacht\",\"zebra\"],\"prefix\":\"xr\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 29,
+      "stdin": "{\"words\":[\"cycle\",\"bike\",\"train\"],\"prefix\":\"bi\"}",
+      "expectedStdout": "1"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

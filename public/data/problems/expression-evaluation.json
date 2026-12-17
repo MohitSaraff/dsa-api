@@ -1,0 +1,194 @@
+{
+  "id": 345,
+  "slug": "expression-evaluation",
+  "title": "Expression Evaluation",
+  "difficulty": "Medium",
+  "pattern": "stack",
+  "topics": [
+    "dataset",
+    "stack"
+  ],
+  "statementMd": "Given a string representing an arithmetic expression containing only integers, '+', '-', '*', '/', and parentheses, evaluate the expression and return the result as an integer. The expression is guaranteed to be valid. You must implement the solution using recursion. Integer division should truncate toward zero.",
+  "constraintsMd": "- All the integers in the expression are non-negative integers and are less than 100\n- expression is a valid arithmetic expression\n- expression consists of digits, '+', '-', '*', '/', '(', and ')'\n- 1 ≤ expression.length ≤ 100",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a stack to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, expression: str) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"expression\":\"10+20-5\"}",
+      "expectedStdout": "25"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"expression\":\"7*(8-3)\"}",
+      "expectedStdout": "35"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"expression\":\"2+3*4\"}",
+      "expectedStdout": "14"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"expression\":\"12/4+3\"}",
+      "expectedStdout": "6"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"expression\":\"(2+3)*4\"}",
+      "expectedStdout": "20"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"expression\":\"10-2*3+1\"}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"expression\":\"(10-2)/2+1\"}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"expression\":\"5*(2+3)-1\"}",
+      "expectedStdout": "24"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"expression\":\"0+0\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"expression\":\"99+1\"}",
+      "expectedStdout": "100"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"expression\":\"10/2-1\"}",
+      "expectedStdout": "4"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"expression\":\"(5+5)*2\"}",
+      "expectedStdout": "20"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"expression\":\"(10-5)/2+1\"}",
+      "expectedStdout": "3"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"expression\":\"8-4/2+1\"}",
+      "expectedStdout": "7"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"expression\":\"(9-3)*(7-2)\"}",
+      "expectedStdout": "30"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"expression\":\"6*(8/2-1)\"}",
+      "expectedStdout": "18"
+    },
+    {
+      "order": 16,
+      "stdin": "{\"expression\":\"1+2+3+4\"}",
+      "expectedStdout": "10"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"expression\":\"10*(2+3)-1\"}",
+      "expectedStdout": "49"
+    },
+    {
+      "order": 18,
+      "stdin": "{\"expression\":\"(10-2)*(3+1)\"}",
+      "expectedStdout": "32"
+    },
+    {
+      "order": 19,
+      "stdin": "{\"expression\":\"9/3+2*2\"}",
+      "expectedStdout": "7"
+    },
+    {
+      "order": 20,
+      "stdin": "{\"expression\":\"(10+10)/2\"}",
+      "expectedStdout": "10"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"expression\":\"8-2*(3-1)\"}",
+      "expectedStdout": "4"
+    },
+    {
+      "order": 22,
+      "stdin": "{\"expression\":\"(6+2)*(3-1)\"}",
+      "expectedStdout": "16"
+    },
+    {
+      "order": 23,
+      "stdin": "{\"expression\":\"7+0*(2+1)\"}",
+      "expectedStdout": "7"
+    },
+    {
+      "order": 24,
+      "stdin": "{\"expression\":\"0*0+1\"}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 25,
+      "stdin": "{\"expression\":\"(0+0)*0\"}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 26,
+      "stdin": "{\"expression\":\"10+10+10\"}",
+      "expectedStdout": "30"
+    },
+    {
+      "order": 27,
+      "stdin": "{\"expression\":\"99/1\"}",
+      "expectedStdout": "99"
+    },
+    {
+      "order": 28,
+      "stdin": "{\"expression\":\"1+2*(3-1)\"}",
+      "expectedStdout": "5"
+    },
+    {
+      "order": 29,
+      "stdin": "{\"expression\":\"(10-1)*(10-1)\"}",
+      "expectedStdout": "81"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

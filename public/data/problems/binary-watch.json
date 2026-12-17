@@ -1,0 +1,45 @@
+{
+  "id": 0,
+  "slug": "binary-watch",
+  "title": "Binary Watch",
+  "difficulty": "Easy",
+  "pattern": "backtracking",
+  "topics": [
+    "Backtracking",
+    "Bit Manipulation"
+  ],
+  "statementMd": "A binary watch has 4 LEDs on the top to represent the hours (0-11), and 6 LEDs on the bottom to represent the minutes (0-59). Each LED represents a zero or one, with the least significant bit on the right.\n\n- For example, the below binary watch reads `\"4:51\"`.\n\nGiven an integer `turnedOn` which represents the number of LEDs that are currently on (ignoring the PM), return *all possible times the watch could represent*. You may return the answer in **any order**.\n\nThe hour must not contain a leading zero.\n\n- For example, `\"01:00\"` is not valid. It should be `\"1:00\"`.\n\nThe minute must consist of two digits and may contain a leading zero.\n\n- For example, `\"10:2\"` is not valid. It should be `\"10:02\"`.\n\n \n\n**Example 1:**\n\n```\n**Input:** turnedOn = 1\n**Output:** [\"0:01\",\"0:02\",\"0:04\",\"0:08\",\"0:16\",\"0:32\",\"1:00\",\"2:00\",\"4:00\",\"8:00\"]\n\n```\n**Example 2:**\n\n```\n**Input:** turnedOn = 9\n**Output:** []\n\n```\n\n \n\n**Constraints:**\n\n- `0 <= turnedOn <= 10`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Simplify by seeking for solutions that involve comparing bit counts."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Consider calculating all possible times for comparison purposes."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "letter-combinations-of-a-phone-number",
+    "number-of-1-bits"
+  ],
+  "hasPythonJudge": false
+}

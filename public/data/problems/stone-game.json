@@ -1,0 +1,104 @@
+{
+  "id": 761,
+  "slug": "stone-game",
+  "title": "Stone Game",
+  "difficulty": "Medium",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Math",
+    "Dynamic Programming",
+    "Game Theory"
+  ],
+  "statementMd": "Alice and Bob play a game with piles of stones. There are an **even** number of piles arranged in a row, and each pile has a **positive** integer number of stones `piles[i]`.\n\nThe objective of the game is to end with the most stones. The **total** number of stones across all the piles is **odd**, so there are no ties.\n\nAlice and Bob take turns, with **Alice starting first**. Each turn, a player takes the entire pile of stones either from the **beginning** or from the **end** of the row. This continues until there are no more piles left, at which point the person with the **most stones wins**.\n\nAssuming Alice and Bob play optimally, return `true`* if Alice wins the game, or *`false`* if Bob wins*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** piles = [5,3,4,5]\n**Output:** true\n**Explanation:**\nAlice starts first, and can only take the first 5 or the last 5.\nSay she takes the first 5, so that the row becomes [3, 4, 5].\nIf Bob takes 3, then the board is [4, 5], and Alice takes 5 to win with 10 points.\nIf Bob takes the last 5, then the board is [3, 4], and Alice takes 4 to win with 9 points.\nThis demonstrated that taking the first 5 was a winning move for Alice, so we return true.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** piles = [3,7,2,3]\n**Output:** true\n\n```\n\n \n\n**Constraints:**\n\n- `2 <= piles.length <= 500`\n\n- `piles.length` is **even**.\n\n- `1 <= piles[i] <= 500`\n\n- `sum(piles[i])` is **odd**.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a dynamic programming to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n  def stoneGame(self, piles: List[int]) -> bool:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"root\":{\"value\":1,\"left\":{\"value\":2,\"left\":null,\"right\":null},\"right\":{\"value\":3,\"left\":null,\"right\":null}}}",
+      "expectedStdout": "[[1],[2,3]]"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"root\":{\"value\":1,\"left\":{\"value\":2,\"left\":{\"value\":4,\"left\":null,\"right\":null},\"right\":{\"value\":5,\"left\":null,\"right\":null}},\"right\":{\"value\":3,\"left\":null,\"right\":null}}}",
+      "expectedStdout": "[[1],[2,3],[4,5]]"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 3,
+      "stdin": "{\"root\":{\"value\":1,\"left\":null,\"right\":null}}",
+      "expectedStdout": "[[1]]"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"root\":{\"value\":1,\"left\":{\"value\":2,\"left\":{\"value\":4,\"left\":null,\"right\":null},\"right\":null},\"right\":null}}",
+      "expectedStdout": "[[1],[2],[4]]"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"root\":{\"value\":1,\"left\":{\"value\":2,\"left\":null,\"right\":{\"value\":5,\"left\":null,\"right\":null}},\"right\":{\"value\":3,\"left\":null,\"right\":null}}}",
+      "expectedStdout": "[[1],[2,3],[5]]"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def stoneGame(self, piles: List[int]) -> bool:\n    n = len(piles)\n    # dp[i][j] := max stones you can get more than your opponent in piles[i..j]\n    dp = [[0] * n for _ in range(n)]\n\n    for i, pile in enumerate(piles):\n      dp[i][i] = pile\n\n    for d in range(1, n):\n      for i in range(n - d):\n        j = i + d\n        dp[i][j] = max(piles[i] - dp[i + 1][j],\n                       piles[j] - dp[i][j - 1])\n\n    return dp[0][n - 1] > 0",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public boolean stoneGame(int[] piles) {\n    final int n = piles.length;\n    // dp[i][j] := max stones you can get more than your opponent in piles[i..j]\n    int[][] dp = new int[n][n];\n\n    for (int i = 0; i < n; ++i)\n      dp[i][i] = piles[i];\n\n    for (int d = 1; d < n; ++d)\n      for (int i = 0; i + d < n; ++i) {\n        final int j = i + d;\n        dp[i][j] = Math.max(piles[i] - dp[i + 1][j], piles[j] - dp[i][j - 1]);\n      }\n\n    return dp[0][n - 1] > 0;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  bool stoneGame(vector<int>& piles) {\n    const int n = piles.size();\n    // dp[i][j] := max stones you can get more than your opponent in piles[i..j]\n    vector<vector<int>> dp(n, vector<int>(n));\n\n    for (int i = 0; i < n; ++i)\n      dp[i][i] = piles[i];\n\n    for (int d = 1; d < n; ++d)\n      for (int i = 0; i + d < n; ++i) {\n        const int j = i + d;\n        dp[i][j] = max(piles[i] - dp[i + 1][j], piles[j] - dp[i][j - 1]);\n      }\n\n    return dp[0][n - 1] > 0;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "stone-game-v",
+    "stone-game-vi",
+    "stone-game-vii",
+    "stone-game-viii",
+    "stone-game-ix",
+    "strictly-palindromic-number",
+    "visit-array-positions-to-maximize-score"
+  ],
+  "hasPythonJudge": false
+}

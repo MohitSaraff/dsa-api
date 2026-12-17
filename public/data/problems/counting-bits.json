@@ -1,0 +1,103 @@
+{
+  "id": 662,
+  "slug": "counting-bits",
+  "title": "Counting Bits",
+  "difficulty": "Easy",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Dynamic Programming",
+    "Bit Manipulation"
+  ],
+  "statementMd": "Given an integer `n`, return *an array *`ans`* of length *`n + 1`* such that for each *`i`* *(`0 <= i <= n`)*, *`ans[i]`* is the **number of ***`1`***'s** in the binary representation of *`i`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** n = 2\n**Output:** [0,1,1]\n**Explanation:**\n0 --> 0\n1 --> 1\n2 --> 10\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** n = 5\n**Output:** [0,1,1,2,1,2]\n**Explanation:**\n0 --> 0\n1 --> 1\n2 --> 10\n3 --> 11\n4 --> 100\n5 --> 101\n\n```\n\n \n\n**Constraints:**\n\n- `0 <= n <= 105`\n\n \n\n**Follow up:**\n\n- It is very easy to come up with a solution with a runtime of `O(n log n)`. Can you do it in linear time `O(n)` and possibly in a single pass?\n\n- Can you do it without using any built-in function (i.e., like `__builtin_popcount` in C++)?",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "You should make use of what you have produced already."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Divide the numbers in ranges like [2-3], [4-7], [8-15] and so on. And try to generate new range from previous."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Or does the odd/even status of the number help you in calculating the number of 1s?"
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n  def countBits(self, n: int) -> List[int]:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"nums\":[1,9,3,10,4,20,2]}",
+      "expectedStdout": "4"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"nums\":[36,41,56,35,44,33,34,92,43,32,42]}",
+      "expectedStdout": "5"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"nums\":[]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"nums\":[1]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"nums\":[1,2,3,4,5,6,7,8,9,10]}",
+      "expectedStdout": "10"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"nums\":[-1,0,1,2,3,4,5]}",
+      "expectedStdout": "7"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def countBits(self, n: int) -> List[int]:\n    # Let f(i) := i's # Of 1's in bitmask\n    # F(i) = f(i / 2) + i % 2\n    ans = [0] * (n + 1)\n\n    for i in range(1, n + 1):\n      ans[i] = ans[i // 2] + (i & 1)\n\n    return ans",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int[] countBits(int n) {\n    // Let f(i) := i's # of 1's in bitmask\n    // F(i) = f(i / 2) + i % 2\n    int[] ans = new int[n + 1];\n\n    for (int i = 1; i <= n; ++i)\n      ans[i] = ans[i / 2] + (i % 2 == 0 ? 0 : 1);\n\n    return ans;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  vector<int> countBits(int n) {\n    // Let f(i) := i's # of 1's in bitmask\n    // F(i) = f(i / 2) + i % 2\n    vector<int> ans(n + 1);\n\n    for (int i = 1; i <= n; ++i)\n      ans[i] = ans[i / 2] + (i & 1);\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "number-of-1-bits",
+    "sum-of-values-at-indices-with-k-set-bits",
+    "find-the-k-or-of-an-array"
+  ],
+  "hasPythonJudge": false
+}

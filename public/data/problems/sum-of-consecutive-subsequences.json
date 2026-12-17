@@ -1,0 +1,43 @@
+{
+  "id": 1152,
+  "slug": "sum-of-consecutive-subsequences",
+  "title": "Sum of Consecutive Subsequences",
+  "difficulty": "Hard",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "Dynamic Programming"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Try to count the number of times each element occurred in a consecutive subsequence, then you can find the answer easily."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Think of dynamic programming as a solution to calculate the number in the previous hint."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Let `left_inc[i]` be the number of increasing consecutive subsequences ending at `nums[i]` (except for `nums[i]` itself)."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,45 @@
+{
+  "id": 1093,
+  "slug": "minimum-number-of-coins-for-fruits-ii",
+  "title": "Minimum Number of Coins for Fruits II",
+  "difficulty": "Hard",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Dynamic Programming",
+    "Queue",
+    "Heap (Priority Queue)",
+    "Monotonic Queue"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Use DP + Fenwick tree."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "There is another creative solution using multiset instead of Fenwick."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Imagine we want to calculate `dp[i]` which is the answer to the problem for the first `i` fruits."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

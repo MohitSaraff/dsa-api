@@ -1,0 +1,46 @@
+{
+  "id": 0,
+  "slug": "number-of-different-subsequences-gcds",
+  "title": "Number of Different Subsequences GCDs",
+  "difficulty": "Hard",
+  "pattern": "math-geometry",
+  "topics": [
+    "Array",
+    "Math",
+    "Counting",
+    "Number Theory"
+  ],
+  "statementMd": "You are given an array `nums` that consists of positive integers.\n\nThe **GCD** of a sequence of numbers is defined as the greatest integer that divides **all** the numbers in the sequence evenly.\n\n- For example, the GCD of the sequence `[4,6,16]` is `2`.\n\nA **subsequence** of an array is a sequence that can be formed by removing some elements (possibly none) of the array.\n\n- For example, `[2,5,10]` is a subsequence of `[1,2,1,**2**,4,1,**5**,**10**]`.\n\nReturn *the **number** of **different** GCDs among all **non-empty** subsequences of* `nums`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** nums = [6,10,3]\n**Output:** 5\n**Explanation:** The figure shows all the non-empty subsequences and their GCDs.\nThe different GCDs are 6, 10, 3, 2, and 1.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** nums = [5,15,40,5,6]\n**Output:** 7\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= nums.length <= 105`\n\n- `1 <= nums[i] <= 2 * 105`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Think of how to check if a number x is a gcd of a subsequence."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "If there is such subsequence, then all of it will be divisible by x. Moreover, if you divide each number in the subsequence by x , then the gcd of the resulting numbers will be 1."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Adding a number to a subsequence cannot increase its gcd. So, if there is a valid subsequence for x , then the subsequence that contains all multiples of x is a valid one too."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "find-greatest-common-divisor-of-array"
+  ],
+  "hasPythonJudge": false
+}

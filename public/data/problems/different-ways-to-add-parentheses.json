@@ -1,0 +1,103 @@
+{
+  "id": 643,
+  "slug": "different-ways-to-add-parentheses",
+  "title": "Different Ways to Add Parentheses",
+  "difficulty": "Medium",
+  "pattern": "backtracking",
+  "topics": [
+    "Math",
+    "String",
+    "Dynamic Programming",
+    "Recursion",
+    "Memoization"
+  ],
+  "statementMd": "Given a string `expression` of numbers and operators, return *all possible results from computing all the different possible ways to group numbers and operators*. You may return the answer in **any order**.\n\nThe test cases are generated such that the output values fit in a 32-bit integer and the number of different results does not exceed `104`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** expression = \"2-1-1\"\n**Output:** [0,2]\n**Explanation:**\n((2-1)-1) = 0\n(2-(1-1)) = 2\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** expression = \"2*3-4*5\"\n**Output:** [-34,-14,-10,-10,10]\n**Explanation:**\n(2*(3-(4*5))) = -34\n((2*3)-(4*5)) = -14\n((2*(3-4))*5) = -10\n(2*((3-4)*5)) = -10\n(((2*3)-4)*5) = 10\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= expression.length <= 20`\n\n- `expression` consists of digits and the operator `'+'`, `'-'`, and `'*'`.\n\n- All the integer values in the input expression are in the range `[0, 99]`.\n\n- The integer values in the input expression do not have a leading `'-'` or `'+'` denoting the sign.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a backtracking to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n  def diffWaysToCompute(self, expression: str) -> List[int]:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"list1\":[1,2,3,4],\"list2\":[3,4,5,6]}",
+      "expectedStdout": "[3,4]"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"list1\":[1,2,3],\"list2\":[4,5,6]}",
+      "expectedStdout": "[]"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"list1\":[1,1,2,2],\"list2\":[1,1,2,3]}",
+      "expectedStdout": "[1,1,2]"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"list1\":[],\"list2\":[1,2,3]}",
+      "expectedStdout": "[]"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"list1\":[1,2,3],\"list2\":[]}",
+      "expectedStdout": "[]"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  @functools.lru_cache(None)\n  def diffWaysToCompute(self, expression: str) -> List[int]:\n    ans = []\n\n    for i, c in enumerate(expression):\n      if c in '+-*':\n        for a in self.diffWaysToCompute(expression[:i]):\n          for b in self.diffWaysToCompute(expression[i + 1:]):\n            ans.append(eval(str(a) + c + str(b)))\n\n    return ans or [int(expression)]",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public List<Integer> diffWaysToCompute(String expression) {\n    return ways(expression, new HashMap<>());\n  }\n\n  private List<Integer> ways(final String s, Map<String, List<Integer>> memo) {\n    if (memo.containsKey(s))\n      return memo.get(s);\n\n    List<Integer> ans = new ArrayList<>();\n\n    for (int i = 0; i < s.length(); ++i)\n      if (!Character.isDigit(s.charAt(i)))\n        for (final int a : ways(s.substring(0, i), memo))\n          for (final int b : ways(s.substring(i + 1), memo))\n            if (s.charAt(i) == '+')\n              ans.add(a + b);\n            else if (s.charAt(i) == '-')\n              ans.add(a - b);\n            else\n              ans.add(a * b);\n\n    if (ans.isEmpty()) { // Single number\n      memo.put(s, Arrays.asList(Integer.parseInt(s)));\n      return memo.get(s);\n    }\n    memo.put(s, ans);\n    return ans;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  vector<int> diffWaysToCompute(string expression) {\n    return ways(expression, {});\n  }\n\n private:\n  vector<int> ways(const string& s, unordered_map<string, vector<int>>&& memo) {\n    if (memo.count(s))\n      return memo[s];\n\n    vector<int> ans;\n\n    for (int i = 0; i < s.length(); ++i)\n      if (ispunct(s[i]))\n        for (const int a : ways(s.substr(0, i), move(memo)))\n          for (const int b : ways(s.substr(i + 1), move(memo)))\n            if (s[i] == '+')\n              ans.push_back(a + b);\n            else if (s[i] == '-')\n              ans.push_back(a - b);\n            else\n              ans.push_back(a * b);\n\n    return memo[s] = (ans.empty() ? vector<int>{stoi(s)} : ans);\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "unique-binary-search-trees-ii",
+    "basic-calculator",
+    "expression-add-operators",
+    "the-score-of-students-solving-math-expression",
+    "minimize-result-by-adding-parentheses-to-expression"
+  ],
+  "hasPythonJudge": false
+}

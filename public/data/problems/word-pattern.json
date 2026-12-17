@@ -1,0 +1,71 @@
+{
+  "id": 0,
+  "slug": "word-pattern",
+  "title": "Word Pattern",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Hash Table",
+    "String"
+  ],
+  "statementMd": "Given a `pattern` and a string `s`, find if `s` follows the same pattern.\n\nHere **follow** means a full match, such that there is a bijection between a letter in `pattern` and a **non-empty** word in `s`. Specifically:\n\n- Each letter in `pattern` maps to **exactly** one unique word in `s`.\n\n- Each unique word in `s` maps to **exactly** one letter in `pattern`.\n\n- No two letters map to the same word, and no two words map to the same letter.\n\n \n\n**Example 1:**\n\n**Input:** pattern = \"abba\", s = \"dog cat cat dog\"\n\n**Output:** true\n\n**Explanation:**\n\nThe bijection can be established as:\n\n- `'a'` maps to `\"dog\"`.\n\n- `'b'` maps to `\"cat\"`.\n\n**Example 2:**\n\n**Input:** pattern = \"abba\", s = \"dog cat cat fish\"\n\n**Output:** false\n\n**Example 3:**\n\n**Input:** pattern = \"aaaa\", s = \"dog cat cat dog\"\n\n**Output:** false\n\n \n\n**Constraints:**\n\n- `1 <= pattern.length <= 300`\n\n- `pattern` contains only lower-case English letters.\n\n- `1 <= s.length <= 3000`\n\n- `s` contains only lowercase English letters and spaces `' '`.\n\n- `s` **does not contain** any leading or trailing spaces.\n\n- All the words in `s` are separated by a **single space**.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def wordPattern(self, pattern: str, str: str) -> bool:\n    t = str.split()\n    return [*map(pattern.index, pattern)] == [*map(t.index, t)]",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public boolean wordPattern(String pattern, String str) {\n    String[] words = str.split(\" \");\n    if (words.length != pattern.length())\n      return false;\n\n    Map<Character, Integer> charToIndex = new HashMap<>();\n    Map<String, Integer> stringToIndex = new HashMap<>();\n\n    for (Integer i = 0; i < pattern.length(); ++i)\n      if (charToIndex.put(pattern.charAt(i), i) != stringToIndex.put(words[i], i))\n        return false;\n\n    return true;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  bool wordPattern(string pattern, string str) {\n    const int n = pattern.length();\n    istringstream iss(str);\n    vector<int> charToIndex(128);\n    unordered_map<string, int> stringToIndex;\n\n    int i = 0;\n    for (string word; iss >> word; ++i) {\n      if (i == n)  // Out of bound\n        return false;\n      if (charToIndex[pattern[i]] != stringToIndex[word])\n        return false;\n      charToIndex[pattern[i]] = i + 1;\n      stringToIndex[word] = i + 1;\n    }\n\n    return i == n;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "isomorphic-strings",
+    "word-pattern-ii",
+    "find-and-replace-pattern"
+  ],
+  "hasPythonJudge": false
+}

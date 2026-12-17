@@ -1,0 +1,75 @@
+{
+  "id": 0,
+  "slug": "zigzag-iterator",
+  "title": "Zigzag Iterator",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Design",
+    "Queue",
+    "Iterator"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass ZigzagIterator:\n  def __init__(self, v1: List[int], v2: List[int]):\n    def vals():\n      for i in itertools.count():\n        for v in v1, v2:\n          if i < len(v):\n            yield v[i]\n    self.vals = vals()\n    self.n = len(v1) + len(v2)\n\n  def next(self):\n    self.n -= 1\n    return next(self.vals)\n\n  def hasNext(self):\n    return self.n > 0",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "public class ZigzagIterator {\n  public ZigzagIterator(List<Integer> v1, List<Integer> v2) {\n    if (!v1.isEmpty())\n      q.offer(v1.iterator());\n    if (!v2.isEmpty())\n      q.offer(v2.iterator());\n  }\n\n  public int next() {\n    final Iterator it = q.poll();\n    final int next = (int) it.next();\n    if (it.hasNext())\n      q.offer(it);\n    return next;\n  }\n\n  public boolean hasNext() {\n    return !q.isEmpty();\n  }\n\n  private Queue<Iterator> q = new ArrayDeque<>();\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class ZigzagIterator {\n public:\n  ZigzagIterator(vector<int>& v1, vector<int>& v2) {\n    if (!v1.empty())\n      q.emplace(begin(v1), end(v1));\n    if (!v2.empty())\n      q.emplace(begin(v2), end(v2));\n  }\n\n  int next() {\n    const auto [it, endIt] = q.front();\n    q.pop();\n    if (it + 1 != endIt)\n      q.emplace(it + 1, endIt);\n    return *it;\n  }\n\n  bool hasNext() {\n    return !q.empty();\n  }\n\n private:\n  // {{ it, endIt }}\n  queue<pair<vector<int>::iterator, vector<int>::iterator>> q;\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "binary-search-tree-iterator",
+    "flatten-2d-vector",
+    "peeking-iterator",
+    "flatten-nested-list-iterator",
+    "merge-strings-alternately"
+  ],
+  "hasPythonJudge": false
+}

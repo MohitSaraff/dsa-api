@@ -1,0 +1,164 @@
+{
+  "id": 238,
+  "slug": "path-existence-with-limited-cost",
+  "title": "Path Existence with Limited Cost",
+  "difficulty": "Medium",
+  "pattern": "graphs",
+  "topics": [
+    "dataset",
+    "graphs"
+  ],
+  "statementMd": "Given a directed graph represented by a list of edges, determine if there exists a path from a starting node 'start' to a destination node 'end' with a total cost less than or equal to 'max_cost'. The graph is represented as a list of tuples, where each tuple (u, v, cost) represents a directed edge from node u to node v with the given cost. Return 1 if such a path exists, and 0 otherwise.",
+  "constraintsMd": "- 0 ≤ max_cost ≤ 1000\n- 1 ≤ edge cost ≤ 100\n- 0 ≤ node values < number of nodes\n- 1 ≤ number of edges ≤ 500\n- 1 ≤ number of nodes ≤ 100",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a graphs to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, end: int, edges: list, start: int, max_cost: int) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"start\":0,\"end\":2,\"max_cost\":5,\"edges\":[[0,1,2],[1,2,3]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"start\":0,\"end\":3,\"max_cost\":10,\"edges\":[[0,1,2],[0,2,5],[1,2,1],[2,3,3]]}",
+      "expectedStdout": "1"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"start\":0,\"end\":1,\"max_cost\":1,\"edges\":[[0,1,2]]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"start\":1,\"end\":0,\"max_cost\":5,\"edges\":[[0,1,2],[1,0,3]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"start\":0,\"end\":4,\"max_cost\":1000,\"edges\":[[0,1,2],[1,2,3],[2,3,4],[3,4,5]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"start\":0,\"end\":0,\"max_cost\":0,\"edges\":[[0,1,2],[1,0,3]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"start\":0,\"end\":2,\"max_cost\":0,\"edges\":[[0,1,2],[1,2,3]]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"start\":0,\"end\":1,\"max_cost\":5,\"edges\":[[0,1,2],[0,1,3],[0,1,4]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"start\":5,\"end\":5,\"max_cost\":0,\"edges\":[[0,1,2],[1,2,3],[2,3,4],[3,4,5],[4,5,6]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"start\":0,\"end\":6,\"max_cost\":15,\"edges\":[[0,1,1],[1,2,2],[2,3,3],[3,4,4],[4,5,5],[5,6,6]]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"start\":0,\"end\":0,\"max_cost\":10,\"edges\":[[0,1,5],[1,2,5],[2,0,5]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"start\":1,\"end\":4,\"max_cost\":8,\"edges\":[[0,1,2],[1,2,1],[2,3,2],[3,4,3]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"start\":0,\"end\":3,\"max_cost\":100,\"edges\":[[0,1,50],[1,2,50],[2,3,50]]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"start\":0,\"end\":1,\"max_cost\":1000,\"edges\":[[0,1,100]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"start\":5,\"end\":0,\"max_cost\":12,\"edges\":[[0,1,2],[1,2,3],[2,3,4],[3,4,5],[4,5,6],[5,0,1]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"start\":2,\"end\":2,\"max_cost\":5,\"edges\":[[0,1,2],[1,2,1],[2,0,1],[0,2,4]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 16,
+      "stdin": "{\"start\":0,\"end\":0,\"max_cost\":1000,\"edges\":[[0,1,2],[1,2,3],[2,0,4]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"start\":1,\"end\":4,\"max_cost\":6,\"edges\":[[0,1,1],[1,2,2],[2,3,2],[3,4,1]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 18,
+      "stdin": "{\"start\":0,\"end\":3,\"max_cost\":8,\"edges\":[[0,1,3],[1,2,2],[2,3,3]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 19,
+      "stdin": "{\"start\":0,\"end\":2,\"max_cost\":4,\"edges\":[[0,1,1],[1,2,3]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 20,
+      "stdin": "{\"start\":0,\"end\":1,\"max_cost\":0,\"edges\":[[0,1,1]]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"start\":5,\"end\":5,\"max_cost\":10,\"edges\":[[0,1,2],[1,2,3],[2,3,4],[3,4,5],[4,5,1],[5,0,1]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 22,
+      "stdin": "{\"start\":0,\"end\":4,\"max_cost\":11,\"edges\":[[0,1,2],[1,2,3],[2,3,4],[3,4,2]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 23,
+      "stdin": "{\"start\":3,\"end\":0,\"max_cost\":9,\"edges\":[[0,1,2],[1,2,3],[2,3,4],[3,0,1]]}",
+      "expectedStdout": "1"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

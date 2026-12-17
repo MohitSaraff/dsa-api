@@ -1,0 +1,44 @@
+{
+  "id": 0,
+  "slug": "prime-in-diagonal",
+  "title": "Prime In Diagonal",
+  "difficulty": "Easy",
+  "pattern": "math-geometry",
+  "topics": [
+    "Array",
+    "Math",
+    "Matrix",
+    "Number Theory"
+  ],
+  "statementMd": "You are given a 0-indexed two-dimensional integer array `nums`.\n\nReturn *the largest **prime** number that lies on at least one of the **diagonals** of *`nums`. In case, no prime is present on any of the diagonals, return* 0.*\n\nNote that:\n\n- An integer is **prime** if it is greater than `1` and has no positive integer divisors other than `1` and itself.\n\n- An integer `val` is on one of the **diagonals** of `nums` if there exists an integer `i` for which `nums[i][i] = val` or an `i` for which `nums[i][nums.length - i - 1] = val`.\n\nIn the above diagram, one diagonal is **[1,5,9]** and another diagonal is** [3,5,7]**.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** nums = [[1,2,3],[5,6,7],[9,10,11]]\n**Output:** 11\n**Explanation:** The numbers 1, 3, 6, 9, and 11 are the only numbers present on at least one of the diagonals. Since 11 is the largest prime, we return 11.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** nums = [[1,2,3],[5,17,7],[9,11,10]]\n**Output:** 17\n**Explanation:** The numbers 1, 3, 9, 10, and 17 are all present on at least one of the diagonals. 17 is the largest prime, so we return 17.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= nums.length <= 300`\n\n- `nums.length == numsi.length`\n\n- `1 <= nums[i][j] <= 4*106`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Iterate over the diagonals of the matrix and check for each element."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Check if the element is prime or not in O(sqrt(n)) time."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

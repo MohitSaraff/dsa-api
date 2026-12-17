@@ -1,0 +1,42 @@
+{
+  "id": 0,
+  "slug": "partitioning-into-minimum-number-of-deci-binary-numbers",
+  "title": "Partitioning Into Minimum Number Of Deci-Binary Numbers",
+  "difficulty": "Medium",
+  "pattern": "greedy",
+  "topics": [
+    "String",
+    "Greedy"
+  ],
+  "statementMd": "A decimal number is called **deci-binary** if each of its digits is either `0` or `1` without any leading zeros. For example, `101` and `1100` are **deci-binary**, while `112` and `3001` are not.\n\nGiven a string `n` that represents a positive decimal integer, return *the **minimum** number of positive **deci-binary** numbers needed so that they sum up to *`n`*.*\n\n \n\n**Example 1:**\n\n```\n\n**Input:** n = \"32\"\n**Output:** 3\n**Explanation:** 10 + 11 + 11 = 32\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** n = \"82734\"\n**Output:** 8\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** n = \"27346209830709182346\"\n**Output:** 9\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= n.length <= 105`\n\n- `n` consists of only digits.\n\n- `n` does not contain any leading zeros and represents a positive integer.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Think about if the input was only one digit. Then you need to add up as many ones as the value of this digit."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "If the input has multiple digits, then you can solve for each digit independently, and merge the answers to form numbers that add up to that input."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Thus the answer is equal to the max digit."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

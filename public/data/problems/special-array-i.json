@@ -1,0 +1,41 @@
+{
+  "id": 0,
+  "slug": "special-array-i",
+  "title": "Special Array I",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array"
+  ],
+  "statementMd": "An array is considered **special** if the *parity* of every pair of adjacent elements is different. In other words, one element in each pair **must** be even, and the other **must** be odd.\n\nYou are given an array of integers `nums`. Return `true` if `nums` is a **special** array, otherwise, return `false`.\n\n \n\n**Example 1:**\n\n**Input:** nums = [1]\n\n**Output:** true\n\n**Explanation:**\n\nThere is only one element. So the answer is `true`.\n\n**Example 2:**\n\n**Input:** nums = [2,1,4]\n\n**Output:** true\n\n**Explanation:**\n\nThere is only two pairs: `(2,1)` and `(1,4)`, and both of them contain numbers with different parity. So the answer is `true`.\n\n**Example 3:**\n\n**Input:** nums = [4,3,1,6]\n\n**Output:** false\n\n**Explanation:**\n\n`nums[1]` and `nums[2]` are both odd. So the answer is `false`.\n\n \n\n**Constraints:**\n\n- `1 <= nums.length <= 100`\n\n- `1 <= nums[i] <= 100`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Try to check the parity of each element and its previous element."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

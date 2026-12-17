@@ -1,0 +1,52 @@
+{
+  "id": 969,
+  "slug": "minimum-number-of-lines-to-cover-points",
+  "title": "Minimum Number of Lines to Cover Points",
+  "difficulty": "Medium",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "Math",
+    "Dynamic Programming",
+    "Backtracking",
+    "Bit Manipulation",
+    "Geometry",
+    "Bitmask"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "What is the highest possible answer for a set of n points?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "The highest possible answer is n / 2 (rounded up). This is because you can cover at least two points with a line, and if n is odd, you need to add one extra line to cover the last point."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Suppose you have a line covering two points, how can you quickly check if a third point is also covered by that line?"
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "max-points-on-a-line",
+    "min-cost-to-connect-all-points",
+    "minimum-lines-to-represent-a-line-chart"
+  ],
+  "hasPythonJudge": false
+}

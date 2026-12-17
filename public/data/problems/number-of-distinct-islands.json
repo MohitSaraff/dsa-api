@@ -1,0 +1,74 @@
+{
+  "id": 0,
+  "slug": "number-of-distinct-islands",
+  "title": "Number of Distinct Islands",
+  "difficulty": "Medium",
+  "pattern": "graphs",
+  "topics": [
+    "Hash Table",
+    "Depth-First Search",
+    "Breadth-First Search",
+    "Union Find",
+    "Hash Function"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a graphs to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def numDistinctIslands(self, grid: List[List[int]]) -> int:\n    seen = set()\n\n    def dfs(i: int, j: int, i0: int, j0: int):\n      if i < 0 or i == len(grid) or j < 0 or j == len(grid[0]):\n        return\n      if grid[i][j] == 0 or (i, j) in seen:\n        return\n\n      seen.add((i, j))\n      island.append((i - i0, j - j0))\n      dfs(i + 1, j, i0, j0)\n      dfs(i - 1, j, i0, j0)\n      dfs(i, j + 1, i0, j0)\n      dfs(i, j - 1, i0, j0)\n\n    islands = set()  # All different islands\n\n    for i in range(len(grid)):\n      for j in range(len(grid[0])):\n        island = []\n        dfs(i, j, i, j)\n        if island:\n          islands.add(frozenset(island))\n\n    return len(islands)",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int numDistinctIslands(int[][] grid) {\n    final int m = grid.length;\n    final int n = grid[0].length;\n    Set<List<Pair<Integer, Integer>>> islands = new HashSet<>(); // All different islands\n    boolean[][] seen = new boolean[m][n];\n\n    for (int i = 0; i < m; ++i)\n      for (int j = 0; j < n; ++j) {\n        List<Pair<Integer, Integer>> island = new ArrayList<>();\n        dfs(grid, i, j, i, j, seen, island);\n        if (!island.isEmpty())\n          islands.add(island);\n      }\n\n    return islands.size();\n  }\n\n  private void dfs(int[][] grid, int i, int j, int i0, int j0, boolean[][] seen,\n                   List<Pair<Integer, Integer>> island) {\n    if (i < 0 || i == grid.length || j < 0 || j == grid[0].length)\n      return;\n    if (grid[i][j] == 0 || seen[i][j])\n      return;\n\n    seen[i][j] = true;\n    island.add(new Pair<>(i - i0, j - j0));\n\n    dfs(grid, i + 1, j, i0, j0, seen, island);\n    dfs(grid, i - 1, j, i0, j0, seen, island);\n    dfs(grid, i, j + 1, i0, j0, seen, island);\n    dfs(grid, i, j - 1, i0, j0, seen, island);\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int numDistinctIslands(vector<vector<int>>& grid) {\n    const int m = grid.size();\n    const int n = grid[0].size();\n    set<vector<pair<int, int>>> islands;  // All different islands\n    vector<vector<bool>> seen(m, vector<bool>(n));\n\n    for (int i = 0; i < m; ++i)\n      for (int j = 0; j < n; ++j) {\n        vector<pair<int, int>> island;\n        dfs(grid, i, j, i, j, seen, island);\n        if (!island.empty())\n          islands.insert(island);\n      }\n\n    return islands.size();\n  }\n\n private:\n  void dfs(const vector<vector<int>>& grid, int i, int j, int i0, int j0,\n           vector<vector<bool>>& seen, vector<pair<int, int>>& island) {\n    if (i < 0 || i == grid.size() || j < 0 || j == grid[0].size())\n      return;\n    if (grid[i][j] == 0 || seen[i][j])\n      return;\n\n    seen[i][j] = true;\n    island.emplace_back(i - i0, j - j0);\n\n    dfs(grid, i + 1, j, i0, j0, seen, island);\n    dfs(grid, i - 1, j, i0, j0, seen, island);\n    dfs(grid, i, j + 1, i0, j0, seen, island);\n    dfs(grid, i, j - 1, i0, j0, seen, island);\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "number-of-islands",
+    "number-of-distinct-islands-ii",
+    "count-sub-islands"
+  ],
+  "hasPythonJudge": false
+}

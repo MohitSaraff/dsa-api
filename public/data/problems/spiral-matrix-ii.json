@@ -1,0 +1,72 @@
+{
+  "id": 0,
+  "slug": "spiral-matrix-ii",
+  "title": "Spiral Matrix II",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Matrix",
+    "Simulation"
+  ],
+  "statementMd": "Given a positive integer `n`, generate an `n x n` `matrix` filled with elements from `1` to `n2` in spiral order.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** n = 3\n**Output:** [[1,2,3],[8,9,4],[7,6,5]]\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** n = 1\n**Output:** [[1]]\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= n <= 20`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def generateMatrix(self, n: int) -> List[List[int]]:\n    ans = [[0] * n for _ in range(n)]\n    count = 1\n\n    for min in range(n // 2):\n      max = n - min - 1\n      for i in range(min, max):\n        ans[min][i] = count\n        count += 1\n      for i in range(min, max):\n        ans[i][max] = count\n        count += 1\n      for i in range(max, min, -1):\n        ans[max][i] = count\n        count += 1\n      for i in range(max, min, -1):\n        ans[i][min] = count\n        count += 1\n\n    if n & 1:\n      ans[n // 2][n // 2] = count\n\n    return ans",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int[][] generateMatrix(int n) {\n    int[][] ans = new int[n][n];\n    int count = 1;\n\n    for (int min = 0; min < n / 2; ++min) {\n      final int max = n - min - 1;\n      for (int i = min; i < max; ++i)\n        ans[min][i] = count++;\n      for (int i = min; i < max; ++i)\n        ans[i][max] = count++;\n      for (int i = max; i > min; --i)\n        ans[max][i] = count++;\n      for (int i = max; i > min; --i)\n        ans[i][min] = count++;\n    }\n\n    if (n % 2 == 1)\n      ans[n / 2][n / 2] = count;\n\n    return ans;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  vector<vector<int>> generateMatrix(int n) {\n    vector<vector<int>> ans(n, vector<int>(n));\n    int count = 1;\n\n    for (int min = 0; min < n / 2; ++min) {\n      const int max = n - min - 1;\n      for (int i = min; i < max; ++i)\n        ans[min][i] = count++;\n      for (int i = min; i < max; ++i)\n        ans[i][max] = count++;\n      for (int i = max; i > min; --i)\n        ans[max][i] = count++;\n      for (int i = max; i > min; --i)\n        ans[i][min] = count++;\n    }\n\n    if (n & 1)\n      ans[n / 2][n / 2] = count;\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "spiral-matrix",
+    "spiral-matrix-iii",
+    "spiral-matrix-iv"
+  ],
+  "hasPythonJudge": false
+}

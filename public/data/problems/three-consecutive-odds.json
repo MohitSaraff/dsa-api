@@ -1,0 +1,41 @@
+{
+  "id": 0,
+  "slug": "three-consecutive-odds",
+  "title": "Three Consecutive Odds",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array"
+  ],
+  "statementMd": "Given an integer array `arr`, return `true` if there are three consecutive odd numbers in the array. Otherwise, return `false`.\n \n\n**Example 1:**\n\n```\n\n**Input:** arr = [2,6,4,1]\n**Output:** false\n**Explanation:** There are no three consecutive odds.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** arr = [1,2,34,3,4,5,7,23,12]\n**Output:** true\n**Explanation:** [5,7,23] are three consecutive odds.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= arr.length <= 1000`\n\n- `1 <= arr[i] <= 1000`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Check every three consecutive numbers in the array for parity."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

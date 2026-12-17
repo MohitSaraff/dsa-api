@@ -1,0 +1,45 @@
+{
+  "id": 0,
+  "slug": "sum-of-matrix-after-queries",
+  "title": "Sum of Matrix After Queries",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Hash Table"
+  ],
+  "statementMd": "You are given an integer `n` and a **0-indexed** **2D array** `queries` where `queries[i] = [typei, indexi, vali]`.\n\nInitially, there is a **0-indexed** `n x n` matrix filled with `0`'s. For each query, you must apply one of the following changes:\n\n- if `typei == 0`, set the values in the row with `indexi` to `vali`, overwriting any previous values.\n\n- if `typei == 1`, set the values in the column with `indexi` to `vali`, overwriting any previous values.\n\nReturn *the sum of integers in the matrix after all queries are applied*.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** n = 3, queries = [[0,0,1],[1,2,2],[0,2,3],[1,0,4]]\n**Output:** 23\n**Explanation:** The image above describes the matrix after each query. The sum of the matrix after all queries are applied is 23.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** n = 3, queries = [[0,0,4],[0,1,2],[1,0,1],[0,2,3],[1,2,1]]\n**Output:** 17\n**Explanation:** The image above describes the matrix after each query. The sum of the matrix after all queries are applied is 17.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= n <= 104`\n\n- `1 <= queries.length <= 5 * 104`\n\n- `queries[i].length == 3`\n\n- `0 <= typei <= 1`\n\n- `0 <= indexi < n`\n\n- `0 <= vali <= 105`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Process queries in reversed order, as the latest queries represent the most recent changes in the matrix."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Once you encounter an operation on some row/column, no further operations will affect the values in this row/column. Keep track of seen rows and columns with a set."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "When operating on an unseen row/column, the number of affected cells is the number of columns/rows you haven’t previously seen."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "range-sum-query-2d-mutable",
+    "range-addition-ii"
+  ],
+  "hasPythonJudge": false
+}

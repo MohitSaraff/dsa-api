@@ -1,0 +1,65 @@
+{
+  "id": 0,
+  "slug": "data-stream-as-disjoint-intervals",
+  "title": "Data Stream as Disjoint Intervals",
+  "difficulty": "Hard",
+  "pattern": "binary-search",
+  "topics": [
+    "Binary Search",
+    "Design",
+    "Ordered Set"
+  ],
+  "statementMd": "Given a data stream input of non-negative integers `a1, a2, ..., an`, summarize the numbers seen so far as a list of disjoint intervals.\n\nImplement the `SummaryRanges` class:\n\n- `SummaryRanges()` Initializes the object with an empty stream.\n\n- `void addNum(int value)` Adds the integer `value` to the stream.\n\n- `int[][] getIntervals()` Returns a summary of the integers in the stream currently as a list of disjoint intervals `[starti, endi]`. The answer should be sorted by `starti`.\n\n \n\n**Example 1:**\n\n```\n\n**Input**\n[\"SummaryRanges\", \"addNum\", \"getIntervals\", \"addNum\", \"getIntervals\", \"addNum\", \"getIntervals\", \"addNum\", \"getIntervals\", \"addNum\", \"getIntervals\"]\n[[], [1], [], [3], [], [7], [], [2], [], [6], []]\n**Output**\n[null, null, [[1, 1]], null, [[1, 1], [3, 3]], null, [[1, 1], [3, 3], [7, 7]], null, [[1, 3], [7, 7]], null, [[1, 3], [6, 7]]]\n\n**Explanation**\nSummaryRanges summaryRanges = new SummaryRanges();\nsummaryRanges.addNum(1);      // arr = [1]\nsummaryRanges.getIntervals(); // return [[1, 1]]\nsummaryRanges.addNum(3);      // arr = [1, 3]\nsummaryRanges.getIntervals(); // return [[1, 1], [3, 3]]\nsummaryRanges.addNum(7);      // arr = [1, 3, 7]\nsummaryRanges.getIntervals(); // return [[1, 1], [3, 3], [7, 7]]\nsummaryRanges.addNum(2);      // arr = [1, 2, 3, 7]\nsummaryRanges.getIntervals(); // return [[1, 3], [7, 7]]\nsummaryRanges.addNum(6);      // arr = [1, 2, 3, 6, 7]\nsummaryRanges.getIntervals(); // return [[1, 3], [6, 7]]\n\n```\n\n \n\n**Constraints:**\n\n- `0 <= value <= 104`\n\n- At most `3 * 104` calls will be made to `addNum` and `getIntervals`.\n\n- At most `102` calls will be made to `getIntervals`.\n\n \n\n**Follow up:** What if there are lots of merges and the number of disjoint intervals is small compared to the size of the data stream?",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a binary search to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class SummaryRanges {\n  public void addNum(int val) {\n    if (map.containsKey(val))\n      return;\n\n    final Integer lo = map.lowerKey(val);  // Maximum in map < key\n    final Integer hi = map.higherKey(val); // Minimum in map > key\n\n    // {lo, map.get(lo)[1]} + val + {hi, map.get(hi)[1]} = {lo, map.get(hi)[1]}\n    if (lo != null && hi != null && map.get(lo)[1] + 1 == val && val + 1 == hi) {\n      map.get(lo)[1] = map.get(hi)[1];\n      map.remove(hi);\n      // {lo, map.get(lo)[1]} + val = {lo, val}\n      // (prevent adding duplicate entry by using '>=' instead of '==')\n    } else if (lo != null && map.get(lo)[1] + 1 >= val) {\n      map.get(lo)[1] = Math.max(map.get(lo)[1], val);\n      // Val + {hi, map.get(hi)[1]} = {val, map.get(hi)[1]}\n    } else if (hi != null && val + 1 == hi) {\n      map.put(val, new int[] {val, map.get(hi)[1]});\n      map.remove(hi);\n    } else {\n      map.put(val, new int[] {val, val});\n    }\n  }\n\n  public int[][] getIntervals() {\n    List<int[]> intervals = new ArrayList<>(map.values());\n    return intervals.toArray(new int[intervals.size()][]);\n  }\n\n  // {start: {start, end}}\n  private TreeMap<Integer, int[]> map = new TreeMap<>();\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class SummaryRanges {\n public:\n  void addNum(int val) {\n    if (map.count(val))\n      return;\n\n    const int lo = lowerKey(val);\n    const int hi = higherKey(val);\n\n    // {lo, map[lo][1]} + val + {hi, map[hi][1]} = {lo, map[hi][1]}\n    if (lo >= 0 && hi >= 0 && map[lo][1] + 1 == val && val + 1 == hi) {\n      map[lo][1] = map[hi][1];\n      map.erase(hi);\n      // {lo, map[lo][1]} + val = {lo, val}\n      // (prevent adding duplicate entry by using '>=' instead of '==')\n    } else if (lo >= 0 && map[lo][1] + 1 >= val) {\n      map[lo][1] = max(map[lo][1], val);\n    } else if (hi >= 0 && val + 1 == hi) {\n      // Val + {hi, map[hi][1]} = {val, map[hi][1]}\n      map[val] = {val, map[hi][1]};\n      map.erase(hi);\n    } else {\n      map[val] = {val, val};\n    }\n  }\n\n  vector<vector<int>> getIntervals() {\n    vector<vector<int>> intervals;\n    for (const auto& [_, interval] : map)\n      intervals.push_back(interval);\n    return intervals;\n  }\n\n private:\n  map<int, vector<int>> map;  // {start: {start, end}}\n\n  // Maximum in map < key\n  int lowerKey(int key) {\n    auto it = map.lower_bound(key);  // Minimum in map >= key\n    if (it == begin(map))\n      return -1;\n    return (--it)->first;\n  }\n\n  // Minimum in map > key\n  int higherKey(int key) {\n    const auto it = map.upper_bound(key);  // Minimum in map > key\n    if (it == cend(map))\n      return -1;\n    return it->first;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "summary-ranges",
+    "find-right-interval",
+    "range-module",
+    "count-integers-in-intervals"
+  ],
+  "hasPythonJudge": false
+}

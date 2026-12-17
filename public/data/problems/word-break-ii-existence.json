@@ -1,0 +1,194 @@
+{
+  "id": 401,
+  "slug": "word-break-ii-existence",
+  "title": "Word Break II - Existence",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "dataset",
+    "strings"
+  ],
+  "statementMd": "Given a non-empty string s and a dictionary wordDict containing a list of non-empty words, determine if s can be segmented into a space-separated sequence of one or more dictionary words. Return 1 if possible, 0 otherwise. You may reuse words in the dictionary.",
+  "constraintsMd": "- s and wordDict[i] consist of only lowercase English letters.\n- 1 <= wordDict[i].length <= 10\n- 1 <= wordDict.length <= 100\n- 1 <= s.length <= 15",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, s: str, wordDict: list) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"s\":\"aaaa\",\"wordDict\":[\"a\",\"aa\",\"aaa\",\"aaaa\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"s\":\"hello\",\"wordDict\":[\"hell\",\"hello\"]}",
+      "expectedStdout": "1"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"s\":\"abcdefg\",\"wordDict\":[\"ab\",\"cd\",\"ef\",\"g\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"s\":\"a\",\"wordDict\":[\"a\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"s\":\"aaaaaa\",\"wordDict\":[\"aa\",\"aaa\",\"aaaa\",\"aaaaa\",\"aaaaaa\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"s\":\"xyz\",\"wordDict\":[\"xy\",\"z\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"s\":\"xyz\",\"wordDict\":[\"x\",\"y\",\"z\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"s\":\"abcdefghij\",\"wordDict\":[\"ab\",\"cd\",\"ef\",\"gh\",\"ij\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"s\":\"abcdef\",\"wordDict\":[\"ab\",\"cd\",\"ef\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"s\":\"xyz\",\"wordDict\":[\"xy\",\"yz\"]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"s\":\"abcdefgh\",\"wordDict\":[\"ab\",\"cd\",\"ef\",\"gh\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"s\":\"aaaaa\",\"wordDict\":[\"a\",\"aa\",\"aaa\",\"aaaa\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"s\":\"hello\",\"wordDict\":[\"h\",\"he\",\"hel\",\"hell\",\"hello\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"s\":\"zzzz\",\"wordDict\":[\"z\",\"zz\",\"zzz\",\"zzzz\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"s\":\"mno\",\"wordDict\":[\"m\",\"n\",\"o\",\"mn\",\"no\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"s\":\"ijklmn\",\"wordDict\":[\"ij\",\"jk\",\"kl\",\"lm\",\"mn\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 16,
+      "stdin": "{\"s\":\"abba\",\"wordDict\":[\"ab\",\"ba\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"s\":\"mississippi\",\"wordDict\":[\"mis\",\"sis\",\"sip\",\"pi\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 18,
+      "stdin": "{\"s\":\"abcdefgh\",\"wordDict\":[\"a\",\"b\",\"c\",\"d\",\"e\",\"f\",\"g\",\"h\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 19,
+      "stdin": "{\"s\":\"abcdefg\",\"wordDict\":[\"abcdefg\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 20,
+      "stdin": "{\"s\":\"x\",\"wordDict\":[]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"s\":\"aaaa\",\"wordDict\":[\"aaaa\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 22,
+      "stdin": "{\"s\":\"abcdefghij\",\"wordDict\":[\"abcdefghij\",\"a\",\"b\",\"c\",\"d\",\"e\",\"f\",\"g\",\"h\",\"i\",\"j\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 23,
+      "stdin": "{\"s\":\"pneumonia\",\"wordDict\":[\"pneu\",\"mon\",\"ia\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 24,
+      "stdin": "{\"s\":\"abcdefghi\",\"wordDict\":[\"ab\",\"cd\",\"ef\",\"gh\",\"i\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 25,
+      "stdin": "{\"s\":\"abcdefghij\",\"wordDict\":[\"ab\",\"cd\",\"ef\",\"g\",\"h\",\"i\",\"j\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 26,
+      "stdin": "{\"s\":\"hello\",\"wordDict\":[\"he\",\"ll\",\"o\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 27,
+      "stdin": "{\"s\":\"aaaaaa\",\"wordDict\":[\"a\",\"aa\",\"aaa\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 28,
+      "stdin": "{\"s\":\"xyz\",\"wordDict\":[\"x\",\"y\"]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 29,
+      "stdin": "{\"s\":\"abcdef\",\"wordDict\":[\"abcd\",\"ef\"]}",
+      "expectedStdout": "1"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

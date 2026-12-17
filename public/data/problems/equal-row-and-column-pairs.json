@@ -1,0 +1,46 @@
+{
+  "id": 0,
+  "slug": "equal-row-and-column-pairs",
+  "title": "Equal Row and Column Pairs",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "Matrix",
+    "Simulation"
+  ],
+  "statementMd": "Given a **0-indexed** `n x n` integer matrix `grid`, *return the number of pairs *`(ri, cj)`* such that row *`ri`* and column *`cj`* are equal*.\n\nA row and column pair is considered equal if they contain the same elements in the same order (i.e., an equal array).\n\n \n\n**Example 1:**\n\n```\n\n**Input:** grid = [[3,2,1],[1,7,6],[2,7,7]]\n**Output:** 1\n**Explanation:** There is 1 equal row and column pair:\n- (Row 2, Column 1): [2,7,7]\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** grid = [[3,1,2,2],[1,4,4,5],[2,4,2,2],[2,4,2,2]]\n**Output:** 3\n**Explanation:** There are 3 equal row and column pairs:\n- (Row 0, Column 0): [3,1,2,2]\n- (Row 2, Column 2): [2,4,2,2]\n- (Row 3, Column 2): [2,4,2,2]\n\n```\n\n \n\n**Constraints:**\n\n- `n == grid.length == grid[i].length`\n\n- `1 <= n <= 200`\n\n- `1 <= grid[i][j] <= 105`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "We can use nested loops to compare every row against every column."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Another loop is necessary to compare the row and column element by element."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "It is also possible to hash the arrays and compare the hashed values instead."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "delete-greatest-value-in-each-row"
+  ],
+  "hasPythonJudge": false
+}

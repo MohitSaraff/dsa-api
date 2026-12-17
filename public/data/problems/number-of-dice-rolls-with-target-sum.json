@@ -1,0 +1,44 @@
+{
+  "id": 809,
+  "slug": "number-of-dice-rolls-with-target-sum",
+  "title": "Number of Dice Rolls With Target Sum",
+  "difficulty": "Medium",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Dynamic Programming"
+  ],
+  "statementMd": "You have `n` dice, and each dice has `k` faces numbered from `1` to `k`.\n\nGiven three integers `n`, `k`, and `target`, return *the number of possible ways (out of the *`kn`* total ways) **to roll the dice, so the sum of the face-up numbers equals *`target`. Since the answer may be too large, return it **modulo** `109 + 7`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** n = 1, k = 6, target = 3\n**Output:** 1\n**Explanation:** You throw one die with 6 faces.\nThere is only one way to get a sum of 3.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** n = 2, k = 6, target = 7\n**Output:** 6\n**Explanation:** You throw two dice, each with 6 faces.\nThere are 6 ways to get a sum of 7: 1+6, 2+5, 3+4, 4+3, 5+2, 6+1.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** n = 30, k = 30, target = 500\n**Output:** 222616187\n**Explanation:** The answer must be returned modulo 109 + 7.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= n, k <= 30`\n\n- `1 <= target <= 1000`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Use dynamic programming.  The states are how many dice are remaining, and what sum total you have rolled so far."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a dynamic programming to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "equal-sum-arrays-with-minimum-number-of-operations",
+    "find-missing-observations"
+  ],
+  "hasPythonJudge": false
+}

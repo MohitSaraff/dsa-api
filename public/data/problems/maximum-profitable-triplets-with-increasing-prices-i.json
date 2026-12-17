@@ -1,0 +1,43 @@
+{
+  "id": 0,
+  "slug": "maximum-profitable-triplets-with-increasing-prices-i",
+  "title": "Maximum Profitable Triplets With Increasing Prices I",
+  "difficulty": "Medium",
+  "pattern": "trees",
+  "topics": [
+    "Array",
+    "Binary Indexed Tree",
+    "Segment Tree"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Let's fix the middle chosen item."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "For a fixed item with an index `j`, iterate over items with an index `k > j` such that `prices[k] > prices[j]`."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Find the maximum `profit[k]` with the above condition. Let's call this maximum value `max_right`."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,194 @@
+{
+  "id": 246,
+  "slug": "paths-with-exactly-k-steps",
+  "title": "Paths with Exactly K Steps",
+  "difficulty": "Medium",
+  "pattern": "graphs",
+  "topics": [
+    "dataset",
+    "graphs"
+  ],
+  "statementMd": "Given a grid of size M x N, where each cell is either empty (0) or an obstacle (1), determine if there exists a path from the top-left cell (0, 0) to the bottom-right cell (M-1, N-1) with exactly K steps. You can only move down or right from a cell. Return 1 if such a path exists, and 0 otherwise. The starting cell (0,0) and ending cell (M-1, N-1) are guaranteed to be empty.",
+  "constraintsMd": "- grid[M-1][N-1] == 0\n- grid[0][0] == 0\n- grid[i][j] is either 0 or 1\n- 0 ≤ K ≤ M + N - 2\n- 1 ≤ M, N ≤ 50, where M is the number of rows and N is the number of columns in the grid.",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a graphs to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, k: int, grid: list) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"k\":4,\"grid\":[[0,0,0],[0,1,0],[0,0,0]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"k\":3,\"grid\":[[0,0],[0,0]]}",
+      "expectedStdout": "0"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"k\":2,\"grid\":[[0,0]]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"k\":7,\"grid\":[[0,0,0,0],[0,1,1,0],[0,0,0,0],[0,0,0,0]]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"k\":1,\"grid\":[[0,0]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"k\":0,\"grid\":[[0,0]]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"k\":10,\"grid\":[[0,0,0,0,0],[0,1,1,0,0],[0,0,0,0,0],[0,1,1,0,0],[0,0,0,0,0]]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 7,
+      "stdin": "{\"k\":6,\"grid\":[[0,0,0,0],[0,0,0,0],[0,1,0,0],[0,0,0,0]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 8,
+      "stdin": "{\"k\":5,\"grid\":[[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 9,
+      "stdin": "{\"k\":1,\"grid\":[[0,1],[0,0]]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 10,
+      "stdin": "{\"k\":9,\"grid\":[[0,0,0,0,0,0],[0,1,1,0,0,0],[0,0,0,0,0,0],[0,0,0,0,0,0],[0,0,0,0,0,0],[0,0,0,0,0,0]]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 11,
+      "stdin": "{\"k\":8,\"grid\":[[0,0,0,0,0],[0,1,1,0,0],[0,0,0,0,0],[0,1,1,0,0],[0,0,0,0,0]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 12,
+      "stdin": "{\"k\":3,\"grid\":[[0,0,0],[1,1,0],[0,0,0]]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 13,
+      "stdin": "{\"k\":4,\"grid\":[[0,1,0],[0,0,0],[0,0,0]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 14,
+      "stdin": "{\"k\":2,\"grid\":[[0,0,0],[0,0,0]]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 15,
+      "stdin": "{\"k\":6,\"grid\":[[0,0,0,0],[0,0,0,0],[0,0,1,0],[0,0,0,0]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 16,
+      "stdin": "{\"k\":10,\"grid\":[[0,0,0,0,0],[0,1,1,1,0],[0,0,0,0,0],[0,1,1,1,0],[0,0,0,0,0]]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 17,
+      "stdin": "{\"k\":8,\"grid\":[[0,0,0,0,0,0],[0,0,0,0,0,0],[0,0,0,0,0,0],[0,0,0,0,0,0],[0,0,0,0,0,0],[0,0,0,0,0,0]]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 18,
+      "stdin": "{\"k\":12,\"grid\":[[0,0,0,0,0,0,0],[0,1,1,0,0,0,0],[0,0,0,0,0,0,0],[0,1,1,0,0,0,0],[0,0,0,0,0,0,0],[0,0,0,0,0,0,0],[0,0,0,0,0,0,0]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 19,
+      "stdin": "{\"k\":6,\"grid\":[[0,0,0,0],[0,1,0,0],[0,0,0,0],[0,0,0,0]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 20,
+      "stdin": "{\"k\":11,\"grid\":[[0,0,0,0,0,0],[0,0,0,0,0,0],[0,0,0,0,0,0],[0,0,0,0,0,0],[0,1,1,1,0,0],[0,0,0,0,0,0]]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 21,
+      "stdin": "{\"k\":9,\"grid\":[[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0]]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 22,
+      "stdin": "{\"k\":5,\"grid\":[[0,0,0,0],[0,1,0,0],[0,0,0,0],[0,0,0,0]]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 23,
+      "stdin": "{\"k\":7,\"grid\":[[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 24,
+      "stdin": "{\"k\":13,\"grid\":[[0,0,0,0,0,0],[0,1,1,0,0,0],[0,0,0,0,0,0],[0,0,0,0,0,0],[0,0,0,0,0,0],[0,0,0,0,0,0]]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 25,
+      "stdin": "{\"k\":1,\"grid\":[[0,1,1],[0,0,0],[0,0,0]]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 26,
+      "stdin": "{\"k\":8,\"grid\":[[0,0,0,0,0],[0,0,0,0,0],[0,1,1,0,0],[0,0,0,0,0],[0,0,0,0,0]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 27,
+      "stdin": "{\"k\":3,\"grid\":[[0,0,0],[1,1,1],[0,0,0]]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 28,
+      "stdin": "{\"k\":10,\"grid\":[[0,0,0,0,0,0],[0,0,0,0,0,0],[0,1,1,0,0,0],[0,0,0,0,0,0],[0,0,0,0,0,0],[0,0,0,0,0,0]]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 29,
+      "stdin": "{\"k\":6,\"grid\":[[0,0,0,0,0,0],[0,0,0,0,0,0],[0,0,0,0,0,0],[0,0,0,0,0,0],[0,0,0,0,0,0],[0,0,0,0,0,0]]}",
+      "expectedStdout": "0"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

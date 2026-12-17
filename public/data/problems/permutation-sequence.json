@@ -1,0 +1,107 @@
+{
+  "id": 612,
+  "slug": "permutation-sequence",
+  "title": "Permutation Sequence",
+  "difficulty": "Hard",
+  "pattern": "backtracking",
+  "topics": [
+    "Math",
+    "Recursion"
+  ],
+  "statementMd": "The set `[1, 2, 3, ..., n]` contains a total of `n!` unique permutations.\n\nBy listing and labeling all of the permutations in order, we get the following sequence for `n = 3`:\n\n- `\"123\"`\n\n- `\"132\"`\n\n- `\"213\"`\n\n- `\"231\"`\n\n- `\"312\"`\n\n- `\"321\"`\n\nGiven `n` and `k`, return the `kth` permutation sequence.\n\n \n\n**Example 1:**\n\n```\n**Input:** n = 3, k = 3\n**Output:** \"213\"\n\n```\n**Example 2:**\n\n```\n**Input:** n = 4, k = 9\n**Output:** \"2314\"\n\n```\n**Example 3:**\n\n```\n**Input:** n = 3, k = 1\n**Output:** \"123\"\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= n <= 9`\n\n- `1 <= k <= n!`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a backtracking to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n  def getPermutation(self, n: int, k: int) -> str:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"target\":\"pineapplepenapple\",\"dictionary\":[\"apple\",\"pen\",\"applepen\",\"pine\",\"pineapple\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"target\":\"catsandog\",\"dictionary\":[\"cats\",\"dog\",\"sand\",\"and\",\"cat\"]}",
+      "expectedStdout": "0"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"target\":\"leetcode\",\"dictionary\":[\"leetcode\",\"code\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"target\":\"leetcode\",\"dictionary\":[\"leet\",\"code\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"target\":\"applespear\",\"dictionary\":[\"apple\",\"apples\",\"pear\"]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"target\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaab\",\"dictionary\":[\"a\",\"aa\",\"aaa\",\"aaaa\",\"aaaaa\",\"aaaaaa\",\"aaaaaaa\",\"aaaaaaaa\",\"aaaaaaaaa\",\"aaaaaaaaaa\"]}",
+      "expectedStdout": "0"
+    },
+    {
+      "order": 6,
+      "stdin": "{\"target\":\"ab\",\"dictionary\":[\"a\",\"b\"]}",
+      "expectedStdout": "1"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def getPermutation(self, n: int, k: int) -> str:\n    ans = ''\n    nums = [i + 1 for i in range(n)]\n    factorial = [1] * (n + 1)  # factorial[i] := i!\n\n    for i in range(2, n + 1):\n      factorial[i] = factorial[i - 1] * i\n\n    k -= 1  # 0-indexed\n\n    for i in reversed(range(n)):\n      j = k // factorial[i]\n      k %= factorial[i]\n      ans += str(nums[j])\n      nums.pop(j)\n\n    return ans",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public String getPermutation(int n, int k) {\n    StringBuilder sb = new StringBuilder();\n    List<Integer> nums = new ArrayList<>();\n    int[] factorial = new int[n + 1]; // factorial[i] := i!\n\n    for (int i = 1; i <= n; ++i)\n      nums.add(i);\n\n    Arrays.fill(factorial, 1);\n    for (int i = 2; i <= n; ++i)\n      factorial[i] = factorial[i - 1] * i;\n\n    --k; // 0-indexed\n\n    for (int i = n - 1; i >= 0; --i) {\n      final int j = k / factorial[i];\n      k %= factorial[i];\n      sb.append(nums.get(j));\n      nums.remove(j);\n    }\n\n    return sb.toString();\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  string getPermutation(int n, int k) {\n    string ans;\n    vector<int> nums(n);\n    vector<int> factorial(n + 1, 1);  // factorial[i] := i!\n\n    iota(begin(nums), end(nums), 1);\n\n    for (int i = 2; i <= n; ++i)\n      factorial[i] = factorial[i - 1] * i;\n\n    --k;  // 0-indexed\n\n    for (int i = n - 1; i >= 0; --i) {\n      const int j = k / factorial[i];\n      k %= factorial[i];\n      ans += to_string(nums[j]);\n      nums.erase(begin(nums) + j);\n    }\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "next-permutation",
+    "permutations"
+  ],
+  "hasPythonJudge": false
+}

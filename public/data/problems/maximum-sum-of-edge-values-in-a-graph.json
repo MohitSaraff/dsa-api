@@ -1,0 +1,44 @@
+{
+  "id": 0,
+  "slug": "maximum-sum-of-edge-values-in-a-graph",
+  "title": "Maximum Sum of Edge Values in a Graph",
+  "difficulty": "Hard",
+  "pattern": "graphs",
+  "topics": [
+    "Greedy",
+    "Depth-First Search",
+    "Graph",
+    "Sorting"
+  ],
+  "statementMd": "You are given an **undirected connected** graph of `n` nodes, numbered from `0` to `n - 1`. Each node is connected to **at most** 2 other nodes.\n\nThe graph consists of `m` edges, represented by a 2D array `edges`, where `edges[i] = [ai, bi]` indicates that there is an edge between nodes `ai` and `bi`.\n\nYou have to assign a **unique** value from `1` to `n` to each node. The value of an edge will be the **product** of the values assigned to the two nodes it connects.\n\nYour score is the sum of the values of all edges in the graph.\n\nReturn the **maximum** score you can achieve.\n\n \n\n**Example 1:**\n\n**Input:** n = 4, edges = [[0,1],[1,2],[2,3]]\n\n**Output:** 23\n\n**Explanation:**\n\nThe diagram above illustrates an optimal assignment of values to nodes. The sum of the values of the edges is: `(1 * 3) + (3 * 4) + (4 * 2) = 23`.\n\n**Example 2:**\n\n**Input:** n = 6, edges = [[0,3],[4,5],[2,0],[1,3],[2,4],[1,5]]\n\n**Output:** 82\n\n**Explanation:**\n\nThe diagram above illustrates an optimal assignment of values to nodes. The sum of the values of the edges is: `(1 * 2) + (2 * 4) + (4 * 6) + (6 * 5) + (5 * 3) + (3 * 1) = 82`.\n\n \n\n**Constraints:**\n\n- `1 <= n <= 5 * 104`\n\n- `m == edges.length`\n\n- `1 <= m <= n`\n\n- `edges[i].length == 2`\n\n- `0 <= ai, bi < n`\n\n- `ai != bi`\n\n- There are no repeated edges.\n\n- The graph is connected.\n\n- Each node is connected to at most 2 other nodes.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "The graph is either a simple path or a cycle."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Greedily assign values to the nodes."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

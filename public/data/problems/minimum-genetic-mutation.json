@@ -1,0 +1,62 @@
+{
+  "id": 0,
+  "slug": "minimum-genetic-mutation",
+  "title": "Minimum Genetic Mutation",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Hash Table",
+    "String",
+    "Breadth-First Search"
+  ],
+  "statementMd": "A gene string can be represented by an 8-character long string, with choices from `'A'`, `'C'`, `'G'`, and `'T'`.\n\nSuppose we need to investigate a mutation from a gene string `startGene` to a gene string `endGene` where one mutation is defined as one single character changed in the gene string.\n\n- For example, `\"AACCGGTT\" --> \"AACCGGTA\"` is one mutation.\n\nThere is also a gene bank `bank` that records all the valid gene mutations. A gene must be in `bank` to make it a valid gene string.\n\nGiven the two gene strings `startGene` and `endGene` and the gene bank `bank`, return *the minimum number of mutations needed to mutate from *`startGene`* to *`endGene`. If there is no such a mutation, return `-1`.\n\nNote that the starting point is assumed to be valid, so it might not be included in the bank.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** startGene = \"AACCGGTT\", endGene = \"AACCGGTA\", bank = [\"AACCGGTA\"]\n**Output:** 1\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** startGene = \"AACCGGTT\", endGene = \"AAACGGTA\", bank = [\"AACCGGTA\",\"AACCGCTA\",\"AAACGGTA\"]\n**Output:** 2\n\n```\n\n \n\n**Constraints:**\n\n- `0 <= bank.length <= 10`\n\n- `startGene.length == endGene.length == bank[i].length == 8`\n\n- `startGene`, `endGene`, and `bank[i]` consist of only the characters `['A', 'C', 'G', 'T']`.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int minMutation(String start, String end, String[] bank) {\n    Set<String> bankSet = new HashSet<>(Arrays.asList(bank));\n    if (!bankSet.contains(end))\n      return -1;\n\n    int ans = 0;\n    Queue<String> q = new ArrayDeque<>(Arrays.asList(start));\n\n    while (!q.isEmpty()) {\n      ++ans;\n      for (int sz = q.size(); sz > 0; --sz) {\n        StringBuilder sb = new StringBuilder(q.poll());\n        for (int j = 0; j < sb.length(); ++j) {\n          final char cache = sb.charAt(j);\n          for (final char c : new char[] {'A', 'C', 'G', 'T'}) {\n            sb.setCharAt(j, c);\n            final String word = sb.toString();\n            if (word.equals(end))\n              return ans;\n            if (bankSet.contains(word)) {\n              bankSet.remove(word);\n              q.offer(word);\n            }\n          }\n          sb.setCharAt(j, cache);\n        }\n      }\n    }\n\n    return -1;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int minMutation(string start, string end, vector<string>& bank) {\n    unordered_set<string> bankSet{bank.begin(), bank.end()};\n    if (!bankSet.count(end))\n      return -1;\n\n    int ans = 0;\n    queue<string> q{{start}};\n\n    while (!q.empty()) {\n      ++ans;\n      for (int sz = q.size(); sz > 0; --sz) {\n        string word = q.front();\n        q.pop();\n        for (int j = 0; j < word.length(); ++j) {\n          const char cache = word[j];\n          for (const char c : {'A', 'C', 'G', 'T'}) {\n            word[j] = c;\n            if (word == end)\n              return ans;\n            if (bankSet.count(word)) {\n              bankSet.erase(word);\n              q.push(word);\n            }\n          }\n          word[j] = cache;\n        }\n      }\n    }\n\n    return -1;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "word-ladder"
+  ],
+  "hasPythonJudge": false
+}

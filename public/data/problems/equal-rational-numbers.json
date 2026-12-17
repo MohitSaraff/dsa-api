@@ -1,0 +1,67 @@
+{
+  "id": 0,
+  "slug": "equal-rational-numbers",
+  "title": "Equal Rational Numbers",
+  "difficulty": "Hard",
+  "pattern": "math-geometry",
+  "topics": [
+    "Math",
+    "String"
+  ],
+  "statementMd": "Given two strings `s` and `t`, each of which represents a non-negative rational number, return `true` if and only if they represent the same number. The strings may use parentheses to denote the repeating part of the rational number.\n\nA **rational number** can be represented using up to three parts: `<IntegerPart>`, `<NonRepeatingPart>`, and a `<RepeatingPart>`. The number will be represented in one of the following three ways:\n\n- `<IntegerPart>`\n\n- For example, `12`, `0`, and `123`.\n\n- `<IntegerPart>**<.>**<NonRepeatingPart>`\n\n- For example, `0.5`, `1.`, `2.12`, and `123.0001`.\n\n- `<IntegerPart>**<.>**<NonRepeatingPart>**<(>**<RepeatingPart>**<)>**`\n\n- For example, `0.1(6)`, `1.(9)`, `123.00(1212)`.\n\nThe repeating portion of a decimal expansion is conventionally denoted within a pair of round brackets. For example:\n\n- `1/6 = 0.16666666... = 0.1(6) = 0.1666(6) = 0.166(66)`.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** s = \"0.(52)\", t = \"0.5(25)\"\n**Output:** true\n**Explanation:** Because \"0.(52)\" represents 0.52525252..., and \"0.5(25)\" represents 0.52525252525..... , the strings represent the same number.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** s = \"0.1666(6)\", t = \"0.166(66)\"\n**Output:** true\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** s = \"0.9(9)\", t = \"1.\"\n**Output:** true\n**Explanation:** \"0.9(9)\" represents 0.999999999... repeated forever, which equals 1.  [See this link for an explanation.]\n\"1.\" represents the number 1, which is formed correctly: (IntegerPart) = \"1\" and (NonRepeatingPart) = \"\".\n\n```\n\n \n\n**Constraints:**\n\n- Each part consists only of digits.\n\n- The `<IntegerPart>` does not have leading zeros (except for the zero itself).\n\n- `1 <= <IntegerPart>.length <= 4`\n\n- `0 <= <NonRepeatingPart>.length <= 4`\n\n- `1 <= <RepeatingPart>.length <= 4`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a math geometry to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def isRationalEqual(self, S: str, T: str) -> bool:\n    def valueOf(s: str) -> float:\n      if s.find('(') == -1:\n        return float(s)\n\n      integer_nonRepeating = float(s[:s.find('(')])\n      nonRepeatingLength = s.find('(') - s.find('.') - 1\n      repeating = float(s[s.find('(') + 1: s.find(')')])\n      repeatingLength = s.find(')') - s.find('(') - 1\n\n      return integer_nonRepeating + repeating * 0.1**nonRepeatingLength * ratios[repeatingLength]\n\n    ratios = [1, 1 / 9, 1 / 99, 1 / 999, 1 / 9999]\n\n    return abs(valueOf(S) - valueOf(T)) < 1e-9",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public boolean isRationalEqual(String S, String T) {\n    return Math.abs(valueOf(S) - valueOf(T)) < 1e-9;\n  }\n\n  private double[] ratios = new double[] {1.0, 1.0 / 9, 1.0 / 99, 1.0 / 999, 1.0 / 9999};\n\n  private double valueOf(final String s) {\n    if (!s.contains(\"(\"))\n      return Double.valueOf(s);\n\n    double integer_nonRepeating = Double.valueOf(s.substring(0, s.indexOf('(')));\n    int nonRepeatingLength = s.indexOf('(') - s.indexOf('.') - 1;\n    int repeating = Integer.parseInt(s.substring(s.indexOf('(') + 1, s.indexOf(')')));\n    int repeatingLength = s.indexOf(')') - s.indexOf('(') - 1;\n\n    return integer_nonRepeating +\n        repeating * Math.pow(0.1, nonRepeatingLength) * ratios[repeatingLength];\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  bool isRationalEqual(string S, string T) {\n    return abs(valueOf(S) - valueOf(T)) < 1e-9;\n  }\n\n private:\n  vector<double> ratios{1.0, 1.0 / 9, 1.0 / 99, 1.0 / 999, 1.0 / 9999};\n\n  double valueOf(const string& s) {\n    if (s.find('(') == string::npos)\n      return stod(s);\n\n    double integer_nonRepeating = stod(s.substr(0, s.find_first_of('(')));\n    int nonRepeatingLength = s.find_first_of('(') - s.find_first_of('.') - 1;\n    int repeating =\n        stoi(s.substr(s.find_first_of('(') + 1, s.find_first_of(')')));\n    int repeatingLength = s.find_first_of(')') - s.find_first_of('(') - 1;\n\n    return integer_nonRepeating +\n           repeating * pow(0.1, nonRepeatingLength) * ratios[repeatingLength];\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

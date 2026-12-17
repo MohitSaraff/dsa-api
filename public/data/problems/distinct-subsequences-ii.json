@@ -1,0 +1,97 @@
+{
+  "id": 775,
+  "slug": "distinct-subsequences-ii",
+  "title": "Distinct Subsequences II",
+  "difficulty": "Hard",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "String",
+    "Dynamic Programming"
+  ],
+  "statementMd": "Given a string s, return *the number of **distinct non-empty subsequences** of* `s`. Since the answer may be very large, return it **modulo** `109 + 7`.\n\nA **subsequence** of a string is a new string that is formed from the original string by deleting some (can be none) of the characters without disturbing the relative positions of the remaining characters. (i.e., `\"ace\"` is a subsequence of `\"abcde\"` while `\"aec\"` is not.\n \n\n**Example 1:**\n\n```\n\n**Input:** s = \"abc\"\n**Output:** 7\n**Explanation:** The 7 distinct subsequences are \"a\", \"b\", \"c\", \"ab\", \"ac\", \"bc\", and \"abc\".\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** s = \"aba\"\n**Output:** 6\n**Explanation:** The 6 distinct subsequences are \"a\", \"b\", \"ab\", \"aa\", \"ba\", and \"aba\".\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** s = \"aaa\"\n**Output:** 3\n**Explanation:** The 3 distinct subsequences are \"a\", \"aa\" and \"aaa\".\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= s.length <= 2000`\n\n- `s` consists of lowercase English letters.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a dynamic programming to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n  def distinctSubseqII(self, s: str) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"cities\":[\"A\",\"B\",\"C\"],\"distances\":[[0,10,20],[10,0,30],[20,30,0]]}",
+      "expectedStdout": "40"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"cities\":[\"A\",\"B\",\"C\",\"D\"],\"distances\":[[0,10,20,30],[10,0,40,50],[20,40,0,60],[30,50,60,0]]}",
+      "expectedStdout": "140"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"cities\":[\"A\",\"B\"],\"distances\":[[0,10],[10,0]]}",
+      "expectedStdout": "10"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"cities\":[\"A\",\"B\",\"C\"],\"distances\":[[0,10,20],[10,0,30],[20,30,0]]}",
+      "expectedStdout": "-1"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"cities\":[\"A\",\"B\",\"C\",\"D\"],\"distances\":[[0,10,20,30],[10,0,40,50],[20,40,0,60],[30,50,60,0]]}",
+      "expectedStdout": "-1"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def distinctSubseqII(self, s: str) -> int:\n    kMod = 1_000_000_007\n    # endsWith[i] := # Of subseqs ends with 'a' + i\n    endsWith = [0] * 26\n\n    for c in s:\n      endsWith[ord(c) - ord('a')] = (sum(endsWith) + 1) % kMod\n\n    return sum(endsWith) % kMod",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int distinctSubseqII(String s) {\n    final int kMod = 1_000_000_007;\n    // endsWith[i] := # of subseqs ends with 'a' + i\n    long[] endsWith = new long[26];\n\n    for (final char c : s.toCharArray())\n      endsWith[c - 'a'] = (Arrays.stream(endsWith).sum() + 1) % kMod;\n\n    return (int) (Arrays.stream(endsWith).sum() % kMod);\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int distinctSubseqII(string s) {\n    constexpr int kMod = 1'000'000'007;\n    // endsWith[i] := # of subseqs ends with 'a' + i\n    vector<long> endsWith(26);\n\n    for (const char c : s)\n      endsWith[c - 'a'] = accumulate(begin(endsWith), end(endsWith), 1L) % kMod;\n\n    return accumulate(begin(endsWith), end(endsWith), 0L) % kMod;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "number-of-unique-good-subsequences",
+    "count-k-subsequences-of-a-string-with-maximum-beauty"
+  ],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,46 @@
+{
+  "id": 0,
+  "slug": "find-palindrome-with-fixed-length",
+  "title": "Find Palindrome With Fixed Length",
+  "difficulty": "Medium",
+  "pattern": "math-geometry",
+  "topics": [
+    "Array",
+    "Math"
+  ],
+  "statementMd": "Given an integer array `queries` and a **positive** integer `intLength`, return *an array* `answer` *where* `answer[i]` *is either the *`queries[i]th` *smallest **positive palindrome** of length* `intLength` *or* `-1`* if no such palindrome exists*.\n\nA **palindrome** is a number that reads the same backwards and forwards. Palindromes cannot have leading zeros.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** queries = [1,2,3,4,5,90], intLength = 3\n**Output:** [101,111,121,131,141,999]\n**Explanation:**\nThe first few palindromes of length 3 are:\n101, 111, 121, 131, 141, 151, 161, 171, 181, 191, 202, ...\nThe 90th palindrome of length 3 is 999.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** queries = [2,4,6], intLength = 4\n**Output:** [1111,1331,1551]\n**Explanation:**\nThe first six palindromes of length 4 are:\n1001, 1111, 1221, 1331, 1441, and 1551.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= queries.length <= 5 * 104`\n\n- `1 <= queries[i] <= 109`\n\n- `1 <= intLength <= 15`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "For any value of queries[i] and intLength, how can you check if there exists at least queries[i] palindromes of length intLength?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Since a palindrome reads the same forwards and backwards, consider how you can efficiently find the first half (ceil(intLength/2) digits) of the palindrome."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "palindrome-number",
+    "find-the-closest-palindrome",
+    "lexicographically-smallest-beautiful-string"
+  ],
+  "hasPythonJudge": false
+}

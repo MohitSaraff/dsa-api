@@ -1,0 +1,72 @@
+{
+  "id": 0,
+  "slug": "all-paths-from-source-to-target",
+  "title": "All Paths From Source to Target",
+  "difficulty": "Medium",
+  "pattern": "backtracking",
+  "topics": [
+    "Backtracking",
+    "Depth-First Search",
+    "Breadth-First Search",
+    "Graph"
+  ],
+  "statementMd": "Given a directed acyclic graph (**DAG**) of `n` nodes labeled from `0` to `n - 1`, find all possible paths from node `0` to node `n - 1` and return them in **any order**.\n\nThe graph is given as follows: `graph[i]` is a list of all nodes you can visit from node `i` (i.e., there is a directed edge from node `i` to node `graph[i][j]`).\n\n \n\n**Example 1:**\n\n```\n\n**Input:** graph = [[1,2],[3],[3],[]]\n**Output:** [[0,1,3],[0,2,3]]\n**Explanation:** There are two paths: 0 -> 1 -> 3 and 0 -> 2 -> 3.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** graph = [[4,3,1],[3,2,4],[3],[4],[]]\n**Output:** [[0,4],[0,3,4],[0,1,3,4],[0,1,2,3,4],[0,1,4]]\n\n```\n\n \n\n**Constraints:**\n\n- `n == graph.length`\n\n- `2 <= n <= 15`\n\n- `0 <= graph[i][j] < n`\n\n- `graph[i][j] != i` (i.e., there will be no self-loops).\n\n- All the elements of `graph[i]` are **unique**.\n\n- The input graph is **guaranteed** to be a **DAG**.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a backtracking to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def allPathsSourceTarget(self, graph: List[List[int]]) -> List[List[int]]:\n    ans = []\n\n    def dfs(u: int, path: List[int]) -> None:\n      if u == len(graph) - 1:\n        ans.append(path)\n        return\n\n      for v in graph[u]:\n        dfs(v, path + [v])\n\n    dfs(0, [0])\n    return ans",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public List<List<Integer>> allPathsSourceTarget(int[][] graph) {\n    List<List<Integer>> ans = new ArrayList<>();\n    dfs(graph, 0, new ArrayList<>(Arrays.asList(0)), ans);\n    return ans;\n  }\n\n  private void dfs(int[][] graph, int u, List<Integer> path, List<List<Integer>> ans) {\n    if (u == graph.length - 1) {\n      ans.add(new ArrayList<>(path));\n      return;\n    }\n\n    for (final int v : graph[u]) {\n      path.add(v);\n      dfs(graph, v, path, ans);\n      path.remove(path.size() - 1);\n    }\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  vector<vector<int>> allPathsSourceTarget(vector<vector<int>>& graph) {\n    vector<vector<int>> ans;\n    dfs(graph, 0, {0}, ans);\n    return ans;\n  }\n\n private:\n  void dfs(const vector<vector<int>>& graph, int u, vector<int>&& path,\n           vector<vector<int>>& ans) {\n    if (u == graph.size() - 1) {\n      ans.push_back(path);\n      return;\n    }\n\n    for (const int v : graph[u]) {\n      path.push_back(v);\n      dfs(graph, v, move(path), ans);\n      path.pop_back();\n    }\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "number-of-ways-to-arrive-at-destination",
+    "number-of-increasing-paths-in-a-grid"
+  ],
+  "hasPythonJudge": false
+}

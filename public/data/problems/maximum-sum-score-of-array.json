@@ -1,0 +1,46 @@
+{
+  "id": 0,
+  "slug": "maximum-sum-score-of-array",
+  "title": "Maximum Sum Score of Array",
+  "difficulty": "Medium",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Prefix Sum"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "How can we use precalculation to efficiently calculate the average difference at an index?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Create a prefix and/or suffix sum array."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "subarray-sum-equals-k",
+    "find-pivot-index",
+    "find-the-middle-index-in-array"
+  ],
+  "hasPythonJudge": false
+}

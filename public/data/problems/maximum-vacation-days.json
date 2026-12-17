@@ -1,0 +1,102 @@
+{
+  "id": 705,
+  "slug": "maximum-vacation-days",
+  "title": "Maximum Vacation Days",
+  "difficulty": "Hard",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Dynamic Programming",
+    "Matrix"
+  ],
+  "statementMd": "Given a singly linked list and an integer `k`, rotate the linked list to the right by `k` places. The rotation should be performed in a circular manner, meaning that if the list has `n` nodes and `k` is greater than `n`, the list should be rotated by `k % n` places. For example, if the list is `1 -> 2 -> 3 -> 4 -> 5` and `k` is `2`, the rotated list should be `4 -> 5 -> 1 -> 2 -> 3`. Your task is to write a function that takes the head of the linked list and the integer `k` as input and returns the head of the rotated linked list.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "First try to understand the problem carefully and then take some example and solve it on a paper."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Can you interpret the given input as a graph? Which graph traversal technique is suitable here?"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Can we use some space to avoid redundant function calls?"
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n public:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"head\":[1,2,3,4,5],\"k\":2}",
+      "expectedStdout": "[4,5,1,2,3]"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"head\":[1,2,3],\"k\":1}",
+      "expectedStdout": "[3,1,2]"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"head\":[1],\"k\":5}",
+      "expectedStdout": "[1]"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"head\":[1,2,3,4,5],\"k\":7}",
+      "expectedStdout": "[4,5,1,2,3]"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"head\":[],\"k\":3}",
+      "expectedStdout": "[]"
+    },
+    {
+      "order": 5,
+      "stdin": "{\"head\":[1,2,3,4,5],\"k\":0}",
+      "expectedStdout": "[1,2,3,4,5]"
+    }
+  ],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution {\n public:\n  int maxVacationDays(vector<vector<int>>& flights, vector<vector<int>>& days) {\n    const int N = days.size();\n    const int K = days[0].size();\n    // dp[i][j] := # of vacations can be taken from i-th city and k-th week\n    vector<vector<int>> dp(N, vector<int>(K + 1));\n\n    for (int k = K - 1; k >= 0; --k)\n      for (int i = 0; i < N; ++i) {\n        dp[i][k] = days[i][k] + dp[i][k + 1];\n        for (int j = 0; j < N; ++j)\n          if (flights[i][j] == 1)\n            dp[i][k] = max(dp[i][k], days[j][k] + dp[j][k + 1]);\n      }\n\n    return dp[0][0];\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int maxVacationDays(int[][] flights, int[][] days) {\n    // dp[i][j] := # of vacations can be taken from i-th city and k-th week\n    dp = new int[days.length][days[0].length];\n    Arrays.stream(dp).forEach(A -> Arrays.fill(A, Integer.MIN_VALUE));\n    return maxVacationDays(flights, days, 0, 0);\n  }\n\n  private int[][] dp;\n\n  private int maxVacationDays(int[][] flights, int[][] days, int i, int k) {\n    if (k == days[0].length)\n      return 0;\n    if (dp[i][k] != Integer.MIN_VALUE)\n      return dp[i][k];\n\n    int ans = 0;\n\n    // Stay at j or fly from i -> j\n    for (int j = 0; j < flights.length; ++j)\n      if (j == i || flights[i][j] == 1)\n        ans = Math.max(ans, days[j][k] + maxVacationDays(flights, days, j, k + 1));\n\n    return dp[i][k] = ans;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int maxVacationDays(vector<vector<int>>& flights, vector<vector<int>>& days) {\n    // dp[i][j] := # of vacations can be taken from i-th city and k-th week\n    dp.resize(days.size(), vector<int>(days[0].size(), INT_MIN));\n    return maxVacationDays(flights, days, 0, 0);\n  }\n\n private:\n  vector<vector<int>> dp;\n\n  int maxVacationDays(const vector<vector<int>>& flights,\n                      const vector<vector<int>>& days, int i, int k) {\n    if (k == days[0].size())\n      return 0;\n    if (dp[i][k] != INT_MIN)\n      return dp[i][k];\n\n    int ans = 0;\n\n    // Stay at j or fly from i -> j\n    for (int j = 0; j < flights.size(); ++j)\n      if (j == i || flights[i][j] == 1)\n        ans = max(ans, days[j][k] + maxVacationDays(flights, days, j, k + 1));\n\n    return dp[i][k] = ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "cheapest-flights-within-k-stops"
+  ],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,70 @@
+{
+  "id": 0,
+  "slug": "summary-ranges",
+  "title": "Summary Ranges",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array"
+  ],
+  "statementMd": "You are given a **sorted unique** integer array `nums`.\n\nA **range** `[a,b]` is the set of all integers from `a` to `b` (inclusive).\n\nReturn *the **smallest sorted** list of ranges that **cover all the numbers in the array exactly***. That is, each element of `nums` is covered by exactly one of the ranges, and there is no integer `x` such that `x` is in one of the ranges but not in `nums`.\n\nEach range `[a,b]` in the list should be output as:\n\n- `\"a->b\"` if `a != b`\n\n- `\"a\"` if `a == b`\n\n \n\n**Example 1:**\n\n```\n\n**Input:** nums = [0,1,2,4,5,7]\n**Output:** [\"0->2\",\"4->5\",\"7\"]\n**Explanation:** The ranges are:\n[0,2] --> \"0->2\"\n[4,5] --> \"4->5\"\n[7,7] --> \"7\"\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** nums = [0,2,3,4,6,8,9]\n**Output:** [\"0\",\"2->4\",\"6\",\"8->9\"]\n**Explanation:** The ranges are:\n[0,0] --> \"0\"\n[2,4] --> \"2->4\"\n[6,6] --> \"6\"\n[8,9] --> \"8->9\"\n\n```\n\n \n\n**Constraints:**\n\n- `0 <= nums.length <= 20`\n\n- `-231 <= nums[i] <= 231 - 1`\n\n- All the values of `nums` are **unique**.\n\n- `nums` is sorted in ascending order.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def summaryRanges(self, nums: List[int]) -> List[str]:\n    ans = []\n\n    i = 0\n    while i < len(nums):\n      begin = nums[i]\n      while i < len(nums) - 1 and nums[i] == nums[i + 1] - 1:\n        i += 1\n      end = nums[i]\n      if begin == end:\n        ans.append(str(begin))\n      else:\n        ans.append(str(begin) + \"->\" + str(end))\n      i += 1\n\n    return ans",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public List<String> summaryRanges(int[] nums) {\n    List<String> ans = new ArrayList<>();\n\n    for (int i = 0; i < nums.length; ++i) {\n      final int begin = nums[i];\n      while (i + 1 < nums.length && nums[i] == nums[i + 1] - 1)\n        ++i;\n      final int end = nums[i];\n      if (begin == end)\n        ans.add(\"\" + begin);\n      else\n        ans.add(\"\" + begin + \"->\" + end);\n    }\n\n    return ans;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  vector<string> summaryRanges(vector<int>& nums) {\n    vector<string> ans;\n\n    for (int i = 0; i < nums.size(); ++i) {\n      const int begin = nums[i];\n      while (i + 1 < nums.size() && nums[i] == nums[i + 1] - 1)\n        ++i;\n      const int end = nums[i];\n      if (begin == end)\n        ans.push_back(to_string(begin));\n      else\n        ans.push_back(to_string(begin) + \"->\" + to_string(end));\n    }\n\n    return ans;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "missing-ranges",
+    "data-stream-as-disjoint-intervals",
+    "find-maximal-uncovered-ranges"
+  ],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,71 @@
+{
+  "id": 0,
+  "slug": "minimum-time-difference",
+  "title": "Minimum Time Difference",
+  "difficulty": "Medium",
+  "pattern": "math-geometry",
+  "topics": [
+    "Array",
+    "Math",
+    "String",
+    "Sorting"
+  ],
+  "statementMd": "Given a list of 24-hour clock time points in **\"HH:MM\"** format, return *the minimum **minutes** difference between any two time-points in the list*.\n \n\n**Example 1:**\n\n```\n**Input:** timePoints = [\"23:59\",\"00:00\"]\n**Output:** 1\n\n```\n**Example 2:**\n\n```\n**Input:** timePoints = [\"00:00\",\"23:59\",\"00:00\"]\n**Output:** 0\n\n```\n\n \n\n**Constraints:**\n\n- `2 <= timePoints.length <= 2 * 104`\n\n- `timePoints[i]` is in the format **\"HH:MM\"**.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a math geometry to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def findMinDifference(self, timePoints: List[str]) -> int:\n    ans = 24 * 60\n    nums = sorted([int(timePoint[:2]) * 60 + int(timePoint[3:])\n                   for timePoint in timePoints])\n\n    for a, b in zip(nums, nums[1:]):\n      ans = min(ans, b - a)\n\n    return min(ans, 24 * 60 - nums[-1] + nums[0])",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int findMinDifference(List<String> timePoints) {\n    int ans = 24 * 60;\n    int first = 24 * 60;\n    boolean[] bucket = new boolean[24 * 60];\n\n    for (final String timePoint : timePoints) {\n      final int num =\n          Integer.valueOf(timePoint.substring(0, 2)) * 60 + Integer.valueOf(timePoint.substring(3));\n      first = Math.min(first, num);\n      if (bucket[num])\n        return 0;\n      bucket[num] = true;\n    }\n\n    int prev = first;\n\n    for (int i = first + 1; i < bucket.length; ++i)\n      if (bucket[i]) {\n        ans = Math.min(ans, i - prev);\n        prev = i;\n      }\n\n    return Math.min(ans, 24 * 60 - prev + first);\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  int findMinDifference(vector<string>& timePoints) {\n    int ans = 24 * 60;\n    int first = 24 * 60;\n    vector<bool> bucket(24 * 60);\n\n    for (const string& time : timePoints) {\n      const int num = stoi(time.substr(0, 2)) * 60 + stoi(time.substr(3));\n      first = min(first, num);\n      if (bucket[num])\n        return 0;\n      bucket[num] = true;\n    }\n\n    int prev = first;\n\n    for (int i = first + 1; i < bucket.size(); ++i)\n      if (bucket[i]) {\n        ans = min(ans, i - prev);\n        prev = i;\n      }\n\n    return min(ans, 24 * 60 - prev + first);\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "minimum-cost-to-set-cooking-time"
+  ],
+  "hasPythonJudge": false
+}

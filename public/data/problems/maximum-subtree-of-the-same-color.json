@@ -1,0 +1,44 @@
+{
+  "id": 1100,
+  "slug": "maximum-subtree-of-the-same-color",
+  "title": "Maximum Subtree of the Same Color",
+  "difficulty": "Medium",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Dynamic Programming",
+    "Tree",
+    "Depth-First Search"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "For each node, define a `flag[v]` indicating that the subtree of this node contains only one color or not."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "In the DFS process, when you call `dfs(u)` from node `v`, after that DFS of `u` has finished, check if `flag[u] == false`, then `flag[v]` is also `false`."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Also if `color[v] != color[u]`, `flag[v]` becomes `false`."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

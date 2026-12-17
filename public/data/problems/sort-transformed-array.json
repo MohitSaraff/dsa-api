@@ -1,0 +1,72 @@
+{
+  "id": 0,
+  "slug": "sort-transformed-array",
+  "title": "Sort Transformed Array",
+  "difficulty": "Medium",
+  "pattern": "two-pointers",
+  "topics": [
+    "Array",
+    "Math",
+    "Two Pointers",
+    "Sorting"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "x^2 + x  will form a parabola."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Parameter A in:  A * x^2 + B * x + C dictates the shape of the parabola.\r\nPositive A means the parabola remains concave (high-low-high), but negative A inverts the parabola to be convex (low-high-low)."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass Solution:\n  def sortTransformedArray(self, nums: List[int], a: int, b: int, c: int) -> List[int]:\n    n = len(nums)\n    upward = a > 0\n    ans = [0] * n\n\n    # The concavity of f only depends on a's sign\n    def f(x: int, a: int, b: int, c: int) -> int:\n      return (a * x + b) * x + c\n\n    quad = [f(num, a, b, c) for num in nums]\n\n    i = n - 1 if upward else 0\n    l = 0\n    r = n - 1\n    while l <= r:\n      if upward:  # Maximum in both ends\n        if quad[l] > quad[r]:\n          ans[i] = quad[l]\n          l += 1\n        else:\n          ans[i] = quad[r]\n          r -= 1\n        i -= 1\n      else:  # Minimum in both ends\n        if quad[l] < quad[r]:\n          ans[i] = quad[l]\n          l += 1\n        else:\n          ans[i] = quad[r]\n          r -= 1\n        i += 1\n\n    return ans",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class Solution {\n  public int[] sortTransformedArray(int[] nums, int a, int b, int c) {\n    final int n = nums.length;\n    final boolean upward = a > 0;\n    int[] ans = new int[n];\n    int[] quad = new int[n];\n\n    for (int i = 0; i < nums.length; ++i)\n      quad[i] = f(nums[i], a, b, c);\n\n    int i = upward ? n - 1 : 0;\n    for (int l = 0, r = n - 1; l <= r;)\n      if (upward) // Maximum in both ends\n        ans[i--] = quad[l] > quad[r] ? quad[l++] : quad[r--];\n      else // Minimum in both ends\n        ans[i++] = quad[l] < quad[r] ? quad[l++] : quad[r--];\n\n    return ans;\n  }\n\n  // The concavity of f only depends on a's sign\n  private int f(int x, int a, int b, int c) {\n    return (a * x + b) * x + c;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class Solution {\n public:\n  vector<int> sortTransformedArray(vector<int>& nums, int a, int b, int c) {\n    const int n = nums.size();\n    const bool upward = a > 0;\n    vector<int> ans(n);\n    vector<int> quad;\n\n    for (const int num : nums)\n      quad.push_back(f(num, a, b, c));\n\n    int i = upward ? n - 1 : 0;\n    for (int l = 0, r = n - 1; l <= r;)\n      if (upward)  // Maximum in both ends\n        ans[i--] = quad[l] > quad[r] ? quad[l++] : quad[r--];\n      else  // Minimum in both ends\n        ans[i++] = quad[l] < quad[r] ? quad[l++] : quad[r--];\n\n    return ans;\n  }\n\n private:\n  // The concavity of f only depends on a's sign\n  int f(int x, int a, int b, int c) {\n    return (a * x + b) * x + c;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "squares-of-a-sorted-array",
+    "minimum-time-to-repair-cars"
+  ],
+  "hasPythonJudge": false
+}

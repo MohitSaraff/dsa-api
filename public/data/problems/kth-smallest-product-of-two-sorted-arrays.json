@@ -1,0 +1,46 @@
+{
+  "id": 0,
+  "slug": "kth-smallest-product-of-two-sorted-arrays",
+  "title": "Kth Smallest Product of Two Sorted Arrays",
+  "difficulty": "Hard",
+  "pattern": "binary-search",
+  "topics": [
+    "Array",
+    "Binary Search"
+  ],
+  "statementMd": "Given two **sorted 0-indexed** integer arrays `nums1` and `nums2` as well as an integer `k`, return *the *`kth`* (**1-based**) smallest product of *`nums1[i] * nums2[j]`* where *`0 <= i < nums1.length`* and *`0 <= j < nums2.length`.\n \n\n**Example 1:**\n\n```\n\n**Input:** nums1 = [2,5], nums2 = [3,4], k = 2\n**Output:** 8\n**Explanation:** The 2 smallest products are:\n- nums1[0] * nums2[0] = 2 * 3 = 6\n- nums1[0] * nums2[1] = 2 * 4 = 8\nThe 2nd smallest product is 8.\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** nums1 = [-4,-2,0,3], nums2 = [2,4], k = 6\n**Output:** 0\n**Explanation:** The 6 smallest products are:\n- nums1[0] * nums2[1] = (-4) * 4 = -16\n- nums1[0] * nums2[0] = (-4) * 2 = -8\n- nums1[1] * nums2[1] = (-2) * 4 = -8\n- nums1[1] * nums2[0] = (-2) * 2 = -4\n- nums1[2] * nums2[0] = 0 * 2 = 0\n- nums1[2] * nums2[1] = 0 * 4 = 0\nThe 6th smallest product is 0.\n\n```\n\n**Example 3:**\n\n```\n\n**Input:** nums1 = [-2,-1,0,1,2], nums2 = [-3,-1,2,4,5], k = 3\n**Output:** -6\n**Explanation:** The 3 smallest products are:\n- nums1[0] * nums2[4] = (-2) * 5 = -10\n- nums1[0] * nums2[3] = (-2) * 4 = -8\n- nums1[4] * nums2[0] = 2 * (-3) = -6\nThe 3rd smallest product is -6.\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= nums1.length, nums2.length <= 5 * 104`\n\n- `-105 <= nums1[i], nums2[j] <= 105`\n\n- `1 <= k <= nums1.length * nums2.length`\n\n- `nums1` and `nums2` are sorted.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Can we split this problem into four cases depending on the sign of the numbers?"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Can we binary search the value?"
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [
+    "find-k-pairs-with-smallest-sums",
+    "k-diff-pairs-in-an-array",
+    "maximum-number-of-robots-within-budget"
+  ],
+  "hasPythonJudge": false
+}

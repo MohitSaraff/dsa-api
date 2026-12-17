@@ -1,0 +1,43 @@
+{
+  "id": 1066,
+  "slug": "check-if-it-is-possible-to-split-array",
+  "title": "Check if it is Possible to Split Array",
+  "difficulty": "Medium",
+  "pattern": "dynamic-programming",
+  "topics": [
+    "Array",
+    "Dynamic Programming",
+    "Greedy"
+  ],
+  "statementMd": "You are given an array `nums` of length `n` and an integer `m`. You need to determine if it is possible to split the array into `n` arrays of size 1 by performing a series of steps.\n\nAn array is called **good** if:\n\n- The length of the array is **one**, or\n\n- The sum of the elements of the array is **greater than or equal** to `m`.\n\nIn each step, you can select an existing array (which may be the result of previous steps) with a length of **at least two** and split it into **two **arrays, if both resulting arrays are good.\n\nReturn true if you can split the given array into `n` arrays, otherwise return false.\n\n \n\n**Example 1:**\n\n**Input:** nums = [2, 2, 1], m = 4\n\n**Output:** true\n\n**Explanation:**\n\n- Split `[2, 2, 1]` to `[2, 2]` and `[1]`. The array `[1]` has a length of one, and the array `[2, 2]` has the sum of its elements equal to `4 >= m`, so both are good arrays.\n\n- Split `[2, 2]` to `[2]` and `[2]`. both arrays have the length of one, so both are good arrays.\n\n**Example 2:**\n\n**Input:** nums = [2, 1, 3], m = 5\n\n**Output:** false\n\n**Explanation:**\n\nThe first move has to be either of the following:\n\n- Split `[2, 1, 3]` to `[2, 1]` and `[3]`. The array `[2, 1]` has neither length of one nor sum of elements greater than or equal to `m`.\n\n- Split `[2, 1, 3]` to `[2]` and `[1, 3]`. The array `[1, 3]` has neither length of one nor sum of elements greater than or equal to `m`.\n\nSo as both moves are invalid (they do not divide the array into two good arrays), we are unable to split `nums` into `n` arrays of size 1.\n\n**Example 3:**\n\n**Input:** nums = [2, 3, 3, 2, 3], m = 6\n\n**Output:** true\n\n**Explanation:**\n\n- Split `[2, 3, 3, 2, 3]` to `[2]` and `[3, 3, 2, 3]`.\n\n- Split `[3, 3, 2, 3]` to `[3, 3, 2]` and `[3]`.\n\n- Split `[3, 3, 2]` to `[3, 3]` and `[2]`.\n\n- Split `[3, 3]` to `[3]` and `[3]`.\n\n \n\n**Constraints:**\n\n- `1 <= n == nums.length <= 100`\n\n- `1 <= nums[i] <= 100`\n\n- `1 <= m <= 200`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "It can be proven that if you can split more than one element as a subarray, then you can split exactly one element."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a dynamic programming to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

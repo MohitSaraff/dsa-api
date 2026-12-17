@@ -1,0 +1,74 @@
+{
+  "id": 0,
+  "slug": "two-sum-iii-data-structure-design",
+  "title": "Two Sum III - Data structure design",
+  "difficulty": "Easy",
+  "pattern": "two-pointers",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "Two Pointers",
+    "Design",
+    "Data Stream"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a two pointers to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\nclass TwoSum:\n  def __init__(self):\n    self.count = Counter()\n\n  def add(self, number: int) -> None:\n    self.count[number] += 1\n\n  def find(self, value: int) -> bool:\n    for key, freq in self.count.items():\n      remain = value - key\n      if key == remain and freq > 1:\n        return True\n      if key != remain and remain in self.count:\n        return True\n\n    return False",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "class TwoSum {\n  public void add(int number) {\n    count.put(number, count.getOrDefault(number, 0) + 1);\n  }\n\n  public boolean find(int value) {\n    for (Map.Entry<Integer, Integer> entry : count.entrySet()) {\n      final int key = entry.getKey();\n      final int remain = value - key;\n      if (key == remain && entry.getValue() > 1)\n        return true;\n      if (key != remain && count.containsKey(remain))\n        return true;\n    }\n\n    return false;\n  }\n\n  private HashMap<Integer, Integer> count = new HashMap<>();\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "class TwoSum {\n public:\n  void add(int number) {\n    ++count[number];\n  }\n\n  bool find(int value) {\n    for (const auto& [key, freq] : count) {\n      const int remain = value - key;\n      if (key == remain && freq > 1)\n        return true;\n      if (key != remain && count.count(remain))\n        return true;\n    }\n\n    return false;\n  }\n\n private:\n  unordered_map<int, int> count;\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "two-sum",
+    "unique-word-abbreviation",
+    "two-sum-iv-input-is-a-bst"
+  ],
+  "hasPythonJudge": false
+}

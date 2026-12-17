@@ -1,0 +1,69 @@
+{
+  "id": 278,
+  "slug": "deep-copy-linked-list-with-random-pointers",
+  "title": "Deep Copy Linked List with Random Pointers",
+  "difficulty": "Medium",
+  "pattern": "linked-list",
+  "topics": [
+    "dataset",
+    "linked list"
+  ],
+  "statementMd": "Given a linked list where each node contains an additional random pointer which could point to any node in the list or null, create a deep copy of the list. Return 1 if the deep copy is correctly created (meaning the structure, values, and random pointers are identical to the original list), and 0 otherwise.",
+  "constraintsMd": "- random_index is either -1 or a valid index within the bounds of the list.\n- -1000 <= Node.val <= 1000\n- 0 <= list length <= 1000",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a linked list to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, head: list) -> int:\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [
+    {
+      "order": 0,
+      "stdin": "{\"head\":[{\"val\":1,\"random_index\":2},{\"val\":2,\"random_index\":-1},{\"val\":3,\"random_index\":-1}]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 1,
+      "stdin": "{\"head\":[{\"val\":7,\"random_index\":-1},{\"val\":13,\"random_index\":0},{\"val\":11,\"random_index\":3},{\"val\":10,\"random_index\":0},{\"val\":1,\"random_index\":4}]}",
+      "expectedStdout": "1"
+    }
+  ],
+  "hiddenTestCases": [
+    {
+      "order": 2,
+      "stdin": "{\"head\":[]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 3,
+      "stdin": "{\"head\":[{\"val\":5,\"random_index\":-1}]}",
+      "expectedStdout": "1"
+    },
+    {
+      "order": 4,
+      "stdin": "{\"head\":[{\"val\":5,\"random_index\":0}]}",
+      "expectedStdout": "1"
+    }
+  ],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

@@ -1,0 +1,70 @@
+{
+  "id": 0,
+  "slug": "read-n-characters-given-read4",
+  "title": "Read N Characters Given Read4",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "Array",
+    "Simulation",
+    "Interactive"
+  ],
+  "statementMd": "",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Identify the repeated work or property that determines whether the result is valid."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [
+    {
+      "approach": "Reference solution",
+      "language": "python",
+      "code": "\t\t\t\n\n\"\"\"\nThe read4 API is already defined for you.\n    def read4(buf4: List[chr]) -> int:\n\n# Below is an example of how the read4 API can be called.\nfile = File(\"abcdefghijk\") # File is \"abcdefghijk\", initially file pointer (fp) points to 'a'\nbuf4 = [' '] * 4 # Create buffer with enough space to store characters\nread4(buf4) # Read4 returns 4. Now buf = ['a','b','c','d'], fp points to 'e'\nread4(buf4) # Read4 returns 4. Now buf = ['e','f','g','h'], fp points to 'i'\nread4(buf4) # Read4 returns 3. Now buf = ['i','j','k',...], fp points to end of file\n\"\"\"\n\n\nclass Solution:\n  def read(self, buf: List[str], n: int) -> int:\n    buf4 = [' '] * 4\n    i4 = 0  # buf4's index\n    n4 = 0  # buf4's size\n    i = 0  # buf's index\n\n    while i < n:\n      if i4 == n4:  # All characters in buf4 are consumed\n        i4 = 0  # Reset buf4's index\n        n4 = read4(buf4)  # Read 4 (or less) chars from file to buf4\n        if n4 == 0:  # Reach the EOF\n          return i\n      buf[i] = buf4[i4]\n      i += 1\n      i4 += 1\n\n    return i",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "java",
+      "code": "/**\n * The read4 API is defined in the parent class Reader4.\n *     int read4(char[] buf4);\n */\n\npublic class Solution extends Reader4 {\n  /**\n   * @param buf  Destination buffer\n   * @param n    Number of characters to read\n   * @return The number of actual characters read\n   */\n  public int read(char[] buf, int n) {\n    char[] buf4 = new char[4];\n    int i4 = 0; // buf4's index\n    int n4 = 0; // buf4's size\n    int i = 0;  // buf's index\n\n    while (i < n) {\n      if (i4 == n4) {     // All characters in buf4 are consumed\n        i4 = 0;           // Reset buf4's index\n        n4 = read4(buf4); // Read 4 (or less) chars from file to buf4\n        if (n4 == 0)      // Reach the EOF\n          return i;\n      }\n      buf[i++] = buf4[i4++];\n    }\n\n    return i;\n  }\n}",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    },
+    {
+      "approach": "Reference solution",
+      "language": "cpp",
+      "code": "/**\n * The read4 API is defined in the parent class Reader4.\n *     int read4(char *buf4);\n */\n\nclass Solution {\n public:\n  /**\n   * @param buf Destination buffer\n   * @param n   Number of characters to read\n   * @return    The number of actual characters read\n   */\n  int read(char* buf, int n) {\n    char* buf4 = new char[4];\n    int i4 = 0;  // buf4's index\n    int n4 = 0;  // buf4's size\n    int i = 0;   // buf's index\n\n    while (i < n) {\n      if (i4 == n4) {      // All characters in buf4 are consumed\n        i4 = 0;            // Reset buf4's index\n        n4 = read4(buf4);  // Read 4 (or less) chars from file to buf4\n        if (n4 == 0)       // Reach the EOF\n          return i;\n      }\n      buf[i++] = buf4[i4++];\n    }\n\n    return i;\n  }\n};",
+      "timeComplexity": null,
+      "spaceComplexity": null,
+      "explanationMd": ""
+    }
+  ],
+  "similarSlugs": [
+    "read-n-characters-given-read4-ii-call-multiple-times"
+  ],
+  "hasPythonJudge": false
+}

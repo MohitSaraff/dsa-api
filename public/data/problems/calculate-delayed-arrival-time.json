@@ -1,0 +1,41 @@
+{
+  "id": 0,
+  "slug": "calculate-delayed-arrival-time",
+  "title": "Calculate Delayed Arrival Time",
+  "difficulty": "Easy",
+  "pattern": "math-geometry",
+  "topics": [
+    "Math"
+  ],
+  "statementMd": "You are given a positive integer `arrivalTime` denoting the arrival time of a train in hours, and another positive integer `delayedTime` denoting the amount of delay in hours.\n\nReturn *the time when the train will arrive at the station.*\n\nNote that the time in this problem is in 24-hours format.\n\n \n\n**Example 1:**\n\n```\n\n**Input:** arrivalTime = 15, delayedTime = 5\n**Output:** 20\n**Explanation:** Arrival time of the train was 15:00 hours. It is delayed by 5 hours. Now it will reach at 15+5 = 20 (20:00 hours).\n\n```\n\n**Example 2:**\n\n```\n\n**Input:** arrivalTime = 13, delayedTime = 11\n**Output:** 0\n**Explanation:** Arrival time of the train was 13:00 hours. It is delayed by 11 hours. Now it will reach at 13+11=24 (Which is denoted by 00:00 in 24 hours format so return 0).\n\n```\n\n \n\n**Constraints:**\n\n- `1 <= arrivaltime < 24`\n\n- `1 <= delayedTime <= 24`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Use the modulo operator to handle the case when the arrival time plus the delayed time goes beyond 24 hours."
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "If the arrival time plus the delayed time is greater than or equal to 24, you can also subtract 24 to get the time in the 24-hour format."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

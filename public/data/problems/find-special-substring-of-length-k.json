@@ -1,0 +1,41 @@
+{
+  "id": 0,
+  "slug": "find-special-substring-of-length-k",
+  "title": "Find Special Substring of Length K",
+  "difficulty": "Easy",
+  "pattern": "arrays-hashing",
+  "topics": [
+    "String"
+  ],
+  "statementMd": "You are given a string `s` and an integer `k`.\n\nDetermine if there exists a substring of length **exactly** `k` in `s` that satisfies the following conditions:\n\n- The substring consists of **only one distinct character** (e.g., `\"aaa\"` or `\"bbb\"`).\n\n- If there is a character **immediately before** the substring, it must be different from the character in the substring.\n\n- If there is a character **immediately after** the substring, it must also be different from the character in the substring.\n\nReturn `true` if such a substring exists. Otherwise, return `false`.\n\n \n\n**Example 1:**\n\n**Input:** s = \"aaabaaa\", k = 3\n\n**Output:** true\n\n**Explanation:**\n\nThe substring `s[4..6] == \"aaa\"` satisfies the conditions.\n\n- It has a length of 3.\n\n- All characters are the same.\n\n- The character before `\"aaa\"` is `'b'`, which is different from `'a'`.\n\n- There is no character after `\"aaa\"`.\n\n**Example 2:**\n\n**Input:** s = \"abc\", k = 2\n\n**Output:** false\n\n**Explanation:**\n\nThere is no substring of length 2 that consists of one distinct character and satisfies the conditions.\n\n \n\n**Constraints:**\n\n- `1 <= k <= s.length <= 100`\n\n- `s` consists of lowercase English letters only.",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Return `true` if there is a sequence of consecutive characters of length `k`"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a set or map to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}

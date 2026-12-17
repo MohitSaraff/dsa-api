@@ -1,0 +1,47 @@
+{
+  "id": 0,
+  "slug": "minimum-pair-removal-to-sort-array-i",
+  "title": "Minimum Pair Removal to Sort Array I",
+  "difficulty": "Easy",
+  "pattern": "linked-list",
+  "topics": [
+    "Array",
+    "Hash Table",
+    "Linked List",
+    "Heap (Priority Queue)",
+    "Simulation",
+    "Doubly-Linked List",
+    "Ordered Set"
+  ],
+  "statementMd": "Given an array `nums`, you can perform the following operation any number of times:\n\n- Select the **adjacent** pair with the **minimum** sum in `nums`. If multiple such pairs exist, choose the leftmost one.\n\n- Replace the pair with their sum.\n\nReturn the **minimum number of operations** needed to make the array **non-decreasing**.\n\nAn array is said to be **non-decreasing** if each element is greater than or equal to its previous element (if it exists).\n\n \n\n**Example 1:**\n\n**Input:** nums = [5,2,3,1]\n\n**Output:** 2\n\n**Explanation:**\n\n- The pair `(3,1)` has the minimum sum of 4. After replacement, `nums = [5,2,4]`.\n\n- The pair `(2,4)` has the minimum sum of 6. After replacement, `nums = [5,6]`.\n\nThe array `nums` became non-decreasing in two operations.\n\n**Example 2:**\n\n**Input:** nums = [1,2,2]\n\n**Output:** 0\n\n**Explanation:**\n\nThe array `nums` is already sorted.\n\n \n\n**Constraints:**\n\n- `1 <= nums.length <= 50`\n\n- `-1000 <= nums[i] <= 1000`",
+  "constraintsMd": "",
+  "optimalTimeComplexity": "Unknown",
+  "optimalSpaceComplexity": "Unknown",
+  "hints": [
+    {
+      "level": 1,
+      "label": "Intuition",
+      "text": "Simulate the operations"
+    },
+    {
+      "level": 2,
+      "label": "Data Structure",
+      "text": "Choose a linked list to track the useful state."
+    },
+    {
+      "level": 3,
+      "label": "Algorithm",
+      "text": "Process the input once while maintaining that state, then handle the relevant edge cases."
+    }
+  ],
+  "starterCodes": {
+    "python": "class Solution:\n    def solve(self, *args, **kwargs):\n        # Write your code here\n        pass\n",
+    "java": null,
+    "cpp": null
+  },
+  "exampleTestCases": [],
+  "hiddenTestCases": [],
+  "solutions": [],
+  "similarSlugs": [],
+  "hasPythonJudge": false
+}
