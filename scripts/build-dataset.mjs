@@ -10,6 +10,7 @@ import {
   selectRecordGroup
 } from './lib/cleaner.mjs';
 import { makeParsonsDrills, makePatternDrills, makeRoadmaps } from './lib/drill-generator.mjs';
+import { assessProblemQuality } from './lib/quality.mjs';
 import { verifyDataset } from './verify-dataset.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -153,19 +154,12 @@ await mkdir(drillsDir, { recursive: true });
 await mkdir(path.join(root, 'reports'), { recursive: true });
 await clearGeneratedProblems();
 
-for (const candidate of candidates) {
-  const { detail } = candidate;
-  await writeJson(path.join(problemsDir, `${detail.slug}.json`), detail);
-}
-
 const { verified, quarantined } = await verifyDataset(candidates, { rootDir: root });
 const verifiedSlugs = new Set(verified.map(problem => problem.slug));
 for (const candidate of candidates) {
-  if (!verifiedSlugs.has(candidate.detail.slug)) continue;
-  await writeJson(
-    path.join(problemsDir, `${candidate.detail.slug}.json`),
-    verified.find(problem => problem.slug === candidate.detail.slug)
-  );
+  candidate.detail.hasPythonJudge = verifiedSlugs.has(candidate.detail.slug);
+  Object.assign(candidate.detail, assessProblemQuality(candidate.detail));
+  await writeJson(path.join(problemsDir, `${candidate.detail.slug}.json`), candidate.detail);
 }
 
 const summaries = candidates.map(candidate => {
@@ -185,6 +179,9 @@ const summaries = candidates.map(candidate => {
       ? sourceMetadata
       : findMetadata(sourceRecord ?? {}, metadata)),
     hasPythonJudge: verifiedSlugs.has(problem.slug),
+    verificationStatus: problem.verificationStatus,
+    dataQualityStatus: problem.dataQualityStatus,
+    qualityFlags: problem.qualityFlags,
     detailPath: `/data/problems/${problem.slug}.json`
   };
 });
@@ -197,13 +194,16 @@ await writeJson(path.join(dataDir, 'roadmaps.json'), roadmaps);
 await writeJson(path.join(drillsDir, 'pattern-sprint.json'), patternDrills);
 await writeJson(path.join(drillsDir, 'parsons.json'), parsons);
 await writeJson(path.join(dataDir, 'manifest.json'), {
-  version: 1,
+  version: 2,
   generatedAt: new Date().toISOString(),
   totalProblems: candidates.length,
   totalVerifiedPythonJudges: verified.length,
   totalRoadmaps: roadmaps.length,
   totalPatternDrills: patternDrills.length,
   totalParsonsDrills: parsons.length,
+  totalUnverifiedProblems: candidates.length - verified.length,
+  totalProblemsNeedingReview: candidates.filter(candidate =>
+    candidate.detail.dataQualityStatus === 'needs-review').length,
   files: {
     index: '/data/index.json',
     roadmaps: '/data/roadmaps.json',
@@ -218,8 +218,29 @@ await writeJson(path.join(root, 'reports/audit-report.json'), {
   totalAfterDeduplication: deduplicated.length,
   totalCatalogProblems: candidates.length,
   totalVerifiedPythonJudges: verified.length,
+  totalUnverifiedProblems: candidates.length - verified.length,
   totalPublished: candidates.length,
   totalQuarantined: quarantined.length,
+  qualitySummary: {
+    totalProblems: candidates.length,
+    judgeVerified: verified.length,
+    unverified: candidates.length - verified.length,
+    needsReview: candidates.filter(candidate =>
+      candidate.detail.dataQualityStatus === 'needs-review').length,
+    flagCounts: Object.fromEntries([...new Set(candidates.flatMap(candidate =>
+      candidate.detail.qualityFlags))].map(flag => [
+      flag,
+      candidates.filter(candidate => candidate.detail.qualityFlags.includes(flag)).length
+    ]))
+  },
+  qualityReview: candidates.map(candidate => ({
+    id: candidate.detail.id,
+    slug: candidate.detail.slug,
+    verificationStatus: candidate.detail.verificationStatus,
+    dataQualityStatus: candidate.detail.dataQualityStatus,
+    qualityFlags: candidate.detail.qualityFlags,
+    qualityChecks: candidate.detail.qualityChecks
+  })),
   needsRewrite: auditEntries.filter(entry => entry.needsRewrite),
   notes: [
     'Only Python reference solutions passing every retained example and hidden case are published as judges.',

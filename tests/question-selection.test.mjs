@@ -3,6 +3,7 @@ import test from 'node:test';
 import randomHandler from '../api/random.js';
 import { makePatternDrills, makeRoadmaps } from '../scripts/lib/drill-generator.mjs';
 import { QueryValidationError, selectRandomProblems } from '../scripts/lib/question-selection.mjs';
+import { assessProblemQuality } from '../scripts/lib/quality.mjs';
 
 const problems = [
   { slug: 'easy-arrays', title: 'Easy Arrays', difficulty: 'Easy', pattern: 'arrays-hashing' },
@@ -35,6 +36,42 @@ test('random question selection supports an explicit difficulty and rejects inva
     () => selectRandomProblems(problems, { audience: 'beginner' }),
     QueryValidationError
   );
+  assert.throws(
+    () => selectRandomProblems(problems, { offset: 1 }),
+    QueryValidationError
+  );
+  assert.throws(
+    () => selectRandomProblems(problems, { exclude: 'not a slug' }),
+    QueryValidationError
+  );
+});
+
+test('seeded question pages do not repeat and can skip the initial roadmap batch', () => {
+  const first = selectRandomProblems(problems, {
+    count: 1,
+    pattern: 'graphs',
+    exclude: 'hard-graphs',
+    seed: 'topic-session',
+    offset: 0
+  });
+  assert.deepEqual(first.problems.map(problem => problem.slug), ['medium-graphs']);
+  assert.equal(first.hasMore, false);
+
+  const pageOne = selectRandomProblems(problems, {
+    count: 1,
+    pattern: 'graphs',
+    seed: 'topic-session',
+    offset: 0
+  });
+  const pageTwo = selectRandomProblems(problems, {
+    count: 1,
+    pattern: 'graphs',
+    seed: 'topic-session',
+    offset: pageOne.nextOffset
+  });
+  assert.notEqual(pageOne.problems[0].slug, pageTwo.problems[0].slug);
+  assert.equal(pageOne.hasMore, true);
+  assert.equal(pageTwo.hasMore, false);
 });
 
 test('student and professional roadmaps order the full problem pool differently', () => {
@@ -48,10 +85,28 @@ test('student and professional roadmaps order the full problem pool differently'
   const professional = roadmaps.find(roadmap => roadmap.audience === 'professional');
 
   assert.deepEqual(student.modules[0].problemSlugs, ['easy-arrays', 'medium-arrays']);
+  assert.equal(student.modules[0].batchSize, 8);
+  assert.equal(student.modules[0].totalProblemCount, 2);
+  assert.equal(student.modules[0].hasMoreProblems, false);
   assert.deepEqual(professional.modules[0].problemSlugs, ['medium-arrays', 'easy-arrays']);
   assert.equal(student.modules[0].recommendedDifficultyOrder[0], 'Easy');
   assert.equal(professional.modules[0].recommendedDifficultyOrder[0], 'Medium');
   assert.equal(professional.modules[1].pattern, 'graphs');
+});
+
+test('roadmap modules expose only an initial batch of eight problems', () => {
+  const source = Array.from({ length: 10 }, (_, index) => ({
+    slug: `arrays-${index + 1}`,
+    title: `Array Problem ${index + 1}`,
+    difficulty: 'Easy',
+    pattern: 'arrays-hashing'
+  }));
+  const [roadmap] = makeRoadmaps(source);
+  const [module] = roadmap.modules;
+
+  assert.equal(module.problemSlugs.length, 8);
+  assert.equal(module.totalProblemCount, 10);
+  assert.equal(module.hasMoreProblems, true);
 });
 
 test('pattern drills retain the full question context and judge-verification status', () => {
@@ -89,6 +144,39 @@ test('random endpoint returns catalog entries with filters and disables caching'
   assert.equal(response.headers['Cache-Control'], 'no-store');
   assert.equal(response.body.returned, response.body.problems.length);
   assert.ok(response.body.returned <= 3);
+  assert.equal(response.body.hasMore, true);
+  assert.equal(response.body.nextOffset, null);
   assert.ok(response.body.problems.every(problem => problem.pattern === 'graphs'));
   assert.ok(response.body.problems.every(problem => problem.difficulty === 'Medium' || problem.difficulty === 'Hard'));
+});
+
+test('quality assessment distinguishes judge verification from content review', () => {
+  const assessed = assessProblemQuality({
+    statementMd: 'A sufficiently detailed problem statement.',
+    difficulty: 'Easy',
+    pattern: 'arrays-hashing',
+    topics: ['Array'],
+    solutions: [{ language: 'python', code: 'def solve(): return 1' }],
+    optimalTimeComplexity: 'O(n)',
+    optimalSpaceComplexity: 'O(n)',
+    hasPythonJudge: false
+  });
+
+  assert.equal(assessed.verificationStatus, 'unverified');
+  assert.equal(assessed.dataQualityStatus, 'needs-review');
+  assert.ok(assessed.qualityFlags.includes('python-judge-unverified'));
+  assert.ok(assessed.qualityFlags.includes('source-derived-content-review'));
+  assert.equal(assessed.qualityChecks.statement, 'present');
+  assert.equal(assessed.qualityChecks.solution, 'present-unverified');
+  assert.equal(assessed.qualityChecks.pythonJudge, 'unverified');
+  assert.equal(assessProblemQuality({
+    statementMd: 'A sufficiently detailed problem statement.',
+    difficulty: 'Easy',
+    pattern: 'arrays-hashing',
+    topics: ['Array'],
+    solutions: [{ language: 'python', code: 'def solve(): return 1' }],
+    optimalTimeComplexity: 'O(n)',
+    optimalSpaceComplexity: 'O(n)',
+    hasPythonJudge: true
+  }).qualityChecks.solution, 'python-judge-verified');
 });

@@ -44,5 +44,24 @@
     "maximum-cost-of-trip-with-k-highways",
     "minimum-cost-to-reach-destination-in-time"
   ],
-  "hasPythonJudge": false
+  "hasPythonJudge": false,
+  "verificationStatus": "unverified",
+  "dataQualityStatus": "needs-review",
+  "qualityFlags": [
+    "missing-statement",
+    "missing-solution",
+    "complexity-needs-review",
+    "python-judge-unverified",
+    "source-derived-content-review"
+  ],
+  "qualityChecks": {
+    "statement": "needs-review",
+    "difficulty": "valid",
+    "pattern": "recognized",
+    "topics": "present",
+    "solution": "missing",
+    "complexity": "needs-review",
+    "pythonJudge": "unverified",
+    "sourceContent": "human-review-required"
+  }
 }

@@ -39,5 +39,24 @@
     "filter-elements-from-array",
     "apply-transform-over-each-element-in-array"
   ],
-  "hasPythonJudge": false
+  "hasPythonJudge": false,
+  "verificationStatus": "unverified",
+  "dataQualityStatus": "needs-review",
+  "qualityFlags": [
+    "missing-topics",
+    "missing-solution",
+    "complexity-needs-review",
+    "python-judge-unverified",
+    "source-derived-content-review"
+  ],
+  "qualityChecks": {
+    "statement": "present",
+    "difficulty": "valid",
+    "pattern": "recognized",
+    "topics": "needs-review",
+    "solution": "missing",
+    "complexity": "needs-review",
+    "pythonJudge": "unverified",
+    "sourceContent": "human-review-required"
+  }
 }

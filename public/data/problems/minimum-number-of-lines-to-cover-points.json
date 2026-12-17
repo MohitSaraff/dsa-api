@@ -48,5 +48,24 @@
     "min-cost-to-connect-all-points",
     "minimum-lines-to-represent-a-line-chart"
   ],
-  "hasPythonJudge": false
+  "hasPythonJudge": false,
+  "verificationStatus": "unverified",
+  "dataQualityStatus": "needs-review",
+  "qualityFlags": [
+    "missing-statement",
+    "missing-solution",
+    "complexity-needs-review",
+    "python-judge-unverified",
+    "source-derived-content-review"
+  ],
+  "qualityChecks": {
+    "statement": "needs-review",
+    "difficulty": "valid",
+    "pattern": "recognized",
+    "topics": "present",
+    "solution": "missing",
+    "complexity": "needs-review",
+    "pythonJudge": "unverified",
+    "sourceContent": "human-review-required"
+  }
 }

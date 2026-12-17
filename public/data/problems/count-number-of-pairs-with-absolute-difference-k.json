@@ -46,5 +46,23 @@
     "count-number-of-bad-pairs",
     "count-the-number-of-fair-pairs"
   ],
-  "hasPythonJudge": false
+  "hasPythonJudge": false,
+  "verificationStatus": "unverified",
+  "dataQualityStatus": "needs-review",
+  "qualityFlags": [
+    "missing-solution",
+    "complexity-needs-review",
+    "python-judge-unverified",
+    "source-derived-content-review"
+  ],
+  "qualityChecks": {
+    "statement": "present",
+    "difficulty": "valid",
+    "pattern": "recognized",
+    "topics": "present",
+    "solution": "missing",
+    "complexity": "needs-review",
+    "pythonJudge": "unverified",
+    "sourceContent": "human-review-required"
+  }
 }

@@ -46,5 +46,24 @@
     "remove-all-ones-with-row-and-column-flips-ii",
     "difference-between-ones-and-zeros-in-row-and-column"
   ],
-  "hasPythonJudge": false
+  "hasPythonJudge": false,
+  "verificationStatus": "unverified",
+  "dataQualityStatus": "needs-review",
+  "qualityFlags": [
+    "missing-statement",
+    "missing-solution",
+    "complexity-needs-review",
+    "python-judge-unverified",
+    "source-derived-content-review"
+  ],
+  "qualityChecks": {
+    "statement": "needs-review",
+    "difficulty": "valid",
+    "pattern": "recognized",
+    "topics": "present",
+    "solution": "missing",
+    "complexity": "needs-review",
+    "pythonJudge": "unverified",
+    "sourceContent": "human-review-required"
+  }
 }

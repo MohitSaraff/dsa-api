@@ -18,7 +18,10 @@ export default function handler(req, res) {
     const result = selectRandomProblems(index, query);
     return res.status(200).json({
       totalAvailable: result.totalAvailable,
+      remaining: result.remaining,
       returned: result.problems.length,
+      hasMore: result.hasMore,
+      nextOffset: result.nextOffset,
       problems: result.problems
     });
   } catch (error) {

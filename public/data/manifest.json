@@ -1,11 +1,13 @@
 {
-  "version": 1,
-  "generatedAt": "2026-12-17T07:12:07.812Z",
+  "version": 2,
+  "generatedAt": "2026-12-17T07:51:39.581Z",
   "totalProblems": 3907,
   "totalVerifiedPythonJudges": 27,
   "totalRoadmaps": 2,
   "totalPatternDrills": 3907,
   "totalParsonsDrills": 1,
+  "totalUnverifiedProblems": 3880,
+  "totalProblemsNeedingReview": 3907,
   "files": {
     "index": "/data/index.json",
     "roadmaps": "/data/roadmaps.json",

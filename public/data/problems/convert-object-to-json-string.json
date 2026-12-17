@@ -40,5 +40,25 @@
     "array-of-objects-to-matrix",
     "differences-between-two-objects"
   ],
-  "hasPythonJudge": false
+  "hasPythonJudge": false,
+  "verificationStatus": "unverified",
+  "dataQualityStatus": "needs-review",
+  "qualityFlags": [
+    "missing-statement",
+    "missing-topics",
+    "missing-solution",
+    "complexity-needs-review",
+    "python-judge-unverified",
+    "source-derived-content-review"
+  ],
+  "qualityChecks": {
+    "statement": "needs-review",
+    "difficulty": "valid",
+    "pattern": "recognized",
+    "topics": "needs-review",
+    "solution": "missing",
+    "complexity": "needs-review",
+    "pythonJudge": "unverified",
+    "sourceContent": "human-review-required"
+  }
 }

@@ -97,5 +97,22 @@
     "minimum-white-tiles-after-covering-with-carpets",
     "longest-palindrome-after-substring-concatenation-ii"
   ],
-  "hasPythonJudge": false
+  "hasPythonJudge": false,
+  "verificationStatus": "unverified",
+  "dataQualityStatus": "needs-review",
+  "qualityFlags": [
+    "complexity-needs-review",
+    "python-judge-unverified",
+    "source-derived-content-review"
+  ],
+  "qualityChecks": {
+    "statement": "present",
+    "difficulty": "valid",
+    "pattern": "recognized",
+    "topics": "present",
+    "solution": "present-unverified",
+    "complexity": "needs-review",
+    "pythonJudge": "unverified",
+    "sourceContent": "human-review-required"
+  }
 }

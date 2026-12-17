@@ -506,5 +506,21 @@
     "make-array-zero-by-subtracting-equal-amounts",
     "find-valid-pair-of-adjacent-digits-in-string"
   ],
-  "hasPythonJudge": true
+  "hasPythonJudge": true,
+  "verificationStatus": "python-judge-verified",
+  "dataQualityStatus": "needs-review",
+  "qualityFlags": [
+    "complexity-needs-review",
+    "source-derived-content-review"
+  ],
+  "qualityChecks": {
+    "statement": "present",
+    "difficulty": "valid",
+    "pattern": "recognized",
+    "topics": "present",
+    "solution": "python-judge-verified",
+    "complexity": "needs-review",
+    "pythonJudge": "verified",
+    "sourceContent": "human-review-required"
+  }
 }

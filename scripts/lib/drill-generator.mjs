@@ -57,6 +57,10 @@ export function makeRoadmaps(problems) {
     const difficultyOrder = audience === 'student'
       ? studentDifficultyOrder
       : professionalDifficultyOrder;
+    const orderedProblems = problems
+      .filter(problem => problem.pattern === pattern)
+      .sort((a, b) => difficultyRank(a, difficultyOrder) - difficultyRank(b, difficultyOrder) ||
+        a.title.localeCompare(b.title));
     return {
       id: `mod-${pattern}`,
       title,
@@ -66,13 +70,12 @@ export function makeRoadmaps(problems) {
       practiceFocus: audience === 'student'
         ? 'Learn the pattern, then move from easier examples to harder applications.'
         : 'Prioritize interview-style medium and hard problems, then review the fundamentals.',
+      batchSize: 8,
+      totalProblemCount: orderedProblems.length,
+      hasMoreProblems: orderedProblems.length > 8,
       conceptCardMd: `## When to Use\n${when}\n\n## Core Intuition\n${intuition}\n\n## Edge Cases\n${edges}`,
       keyTemplatesMd: template,
-      problemSlugs: problems
-        .filter(problem => problem.pattern === pattern)
-        .sort((a, b) => difficultyRank(a, difficultyOrder) - difficultyRank(b, difficultyOrder) ||
-          a.title.localeCompare(b.title))
-        .map(problem => problem.slug)
+      problemSlugs: orderedProblems.slice(0, 8).map(problem => problem.slug)
     };
   };
   return [
@@ -114,6 +117,10 @@ export function makePatternDrills(problems) {
       topics: problem.topics,
       statementMd: problem.statementMd,
       hasPythonJudge: Boolean(problem.hasPythonJudge),
+      verificationStatus: problem.verificationStatus ??
+        (problem.hasPythonJudge ? 'python-judge-verified' : 'unverified'),
+      dataQualityStatus: problem.dataQualityStatus ?? 'needs-review',
+      qualityFlags: problem.qualityFlags ?? [],
       promptSummaryMd: `Recognize the core ${problem.pattern.replaceAll('-', ' ')} pattern and select an efficient approach.`,
       constraintsMd: problem.constraintsMd,
       options: choices,

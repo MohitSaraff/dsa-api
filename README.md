@@ -26,3 +26,25 @@ default to Easy and Medium problems, while professionals default to Medium and
 Hard. Optional `pattern` and `difficulty` filters are supported. `count` must
 be between 1 and 50. Each entry contains a `detailPath` for fetching its full
 problem data. The random endpoint is also available at `/api/random`.
+
+Each roadmap module includes an initial batch of up to 8 `problemSlugs`, plus
+`batchSize`, `totalProblemCount`, and `hasMoreProblems`. To refresh a module
+without repeating its initial problems, request `/random` with the module's
+`pattern`, roadmap `audience`, `count=8`, and those initial slugs in `exclude`.
+Use a stable `seed` and the response's `nextOffset` for later refreshes; this
+pages through one randomized order without repeating results. Keep the same seed
+and initial `exclude` list for every page, and pass the previous response's
+`nextOffset`. When `hasMore` is false, that filtered topic has no more problems
+in that sequence.
+
+Example: `/random?count=8&pattern=graphs&audience=student&exclude=known-slug-1,known-slug-2&seed=topic-session-1&offset=0`.
+The manifest version is bumped to `2` for the roadmap batch response change.
+
+Catalog entries and pattern drills include `verificationStatus`,
+`dataQualityStatus`, and `qualityFlags`; problem detail records also include
+`qualityChecks`. `verificationStatus` is `python-judge-verified` only when a
+Python reference passes the retained test cases; other problems are marked
+`unverified`. The checks report structural presence/format for statements,
+tags, solutions, and complexities; they do not claim semantic correctness.
+Source-derived content is flagged for human review. Aggregate counts and
+per-problem findings are recorded in `reports/audit-report.json`.

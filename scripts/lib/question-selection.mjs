@@ -20,6 +20,15 @@ function normalizeDifficulty(value) {
   return difficulty;
 }
 
+function hashSeed(seed, slug) {
+  let hash = 2166136261;
+  for (const character of `${seed}:${slug}`) {
+    hash ^= character.charCodeAt(0);
+    hash = Math.imul(hash, 16777619);
+  }
+  return hash >>> 0;
+}
+
 export function selectRandomProblems(index, options = {}, random = Math.random) {
   const countValue = options.count ?? 10;
   const count = Number(countValue);
@@ -42,20 +51,58 @@ export function selectRandomProblems(index, options = {}, random = Math.random) 
   const allowedDifficulties = difficulty
     ? new Set([difficulty])
     : audience ? audienceDifficulties[audience] : null;
-  const pool = index.filter(problem =>
+  const matching = index.filter(problem =>
     (!pattern || problem.pattern === pattern) &&
     (!allowedDifficulties || allowedDifficulties.has(problem.difficulty))
   );
+  const rawExclude = options.exclude == null ? '' : String(options.exclude).trim();
+  const excludedSlugs = rawExclude ? rawExclude.split(',').map(slug => slug.trim()).filter(Boolean) : [];
+  if (excludedSlugs.length > 100 ||
+      excludedSlugs.some(slug => !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug))) {
+    throw new QueryValidationError('exclude must contain up to 100 comma-separated problem slugs');
+  }
+  const excluded = new Set(excludedSlugs);
+  const pool = matching.filter(problem => !excluded.has(problem.slug));
 
-  const selected = [...pool];
-  const resultCount = Math.min(count, selected.length);
-  for (let index = 0; index < resultCount; index += 1) {
-    const swapIndex = index + Math.floor(random() * (selected.length - index));
-    [selected[index], selected[swapIndex]] = [selected[swapIndex], selected[index]];
+  const rawSeed = options.seed == null ? '' : String(options.seed).trim();
+  if (rawSeed.length > 64 || /\s/.test(rawSeed)) {
+    throw new QueryValidationError('seed must be at most 64 characters and contain no spaces');
+  }
+  const offset = Number(options.offset ?? 0);
+  if (!Number.isSafeInteger(offset) || offset < 0) {
+    throw new QueryValidationError('offset must be a non-negative integer');
+  }
+  if (!rawSeed && offset !== 0) {
+    throw new QueryValidationError('offset requires a seed');
+  }
+
+  let selected;
+  let nextOffset = null;
+  let hasMore;
+  if (rawSeed) {
+    const ordered = [...pool].sort((a, b) =>
+      hashSeed(rawSeed, a.slug) - hashSeed(rawSeed, b.slug) ||
+      a.slug.localeCompare(b.slug));
+    selected = ordered.slice(offset, offset + count);
+    const pageEnd = offset + selected.length;
+    hasMore = pageEnd < ordered.length;
+    if (hasMore) nextOffset = pageEnd;
+  } else {
+    selected = [...pool];
+    const resultCount = Math.min(count, selected.length);
+    for (let index = 0; index < resultCount; index += 1) {
+      const swapIndex = index + Math.floor(random() * (selected.length - index));
+      [selected[index], selected[swapIndex]] = [selected[swapIndex], selected[index]];
+    }
+    selected = selected.slice(0, resultCount);
+    hasMore = selected.length < pool.length;
   }
 
   return {
-    totalAvailable: pool.length,
-    problems: selected.slice(0, resultCount)
+    totalAvailable: matching.length,
+    remaining: pool.length,
+    hasMore,
+    nextOffset,
+    problems: selected
   };
 }
