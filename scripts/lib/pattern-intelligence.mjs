@@ -1,4 +1,4 @@
-import { API_VERSION } from '../../api/lib/api-constants.mjs';
+import { API_VERSION } from '../../lib/api-constants.mjs';
 
 export const patternIntelligence = {
   'arrays-hashing': {

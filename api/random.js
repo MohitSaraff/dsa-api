@@ -1,6 +1,6 @@
-import { loadIndex } from './lib/index-store.mjs';
-import { getQuery } from './lib/query.mjs';
-import { ApiError, createApiHandler } from './lib/response.mjs';
+import { loadIndex } from '../lib/index-store.mjs';
+import { getQuery } from '../lib/query.mjs';
+import { ApiError, createApiHandler } from '../lib/response.mjs';
 
 const audienceDifficulties = {
   student: new Set(['Easy', 'Medium']),

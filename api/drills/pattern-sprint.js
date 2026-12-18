@@ -1,12 +1,12 @@
-import { loadIndex } from '../lib/index-store.mjs';
+import { loadIndex } from '../../lib/index-store.mjs';
 import {
   getQuery,
   parseInteger,
   parseSolvedSet,
   resolvePattern,
   resolveTopic
-} from '../lib/query.mjs';
-import { ApiError, createApiHandler } from '../lib/response.mjs';
+} from '../../lib/query.mjs';
+import { ApiError, createApiHandler } from '../../lib/response.mjs';
 
 function seededShuffle(items, seed) {
   const result = [...items];

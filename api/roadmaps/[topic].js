@@ -1,7 +1,7 @@
-import { buildRoadmap } from '../lib/learning.mjs';
-import { loadIndex } from '../lib/index-store.mjs';
-import { getQuery, getRouteParam, parseInteger, parseSolvedSet } from '../lib/query.mjs';
-import { createApiHandler } from '../lib/response.mjs';
+import { buildRoadmap } from '../../lib/learning.mjs';
+import { loadIndex } from '../../lib/index-store.mjs';
+import { getQuery, getRouteParam, parseInteger, parseSolvedSet } from '../../lib/query.mjs';
+import { createApiHandler } from '../../lib/response.mjs';
 
 export default createApiHandler(req => {
   const index = loadIndex();

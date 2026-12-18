@@ -1,7 +1,7 @@
-import { analyzeLearner } from '../lib/learning.mjs';
-import { loadIndex } from '../lib/index-store.mjs';
-import { getQuery, parseFields, parseInteger, parseSolvedSet } from '../lib/query.mjs';
-import { createApiHandler } from '../lib/response.mjs';
+import { analyzeLearner } from '../../lib/learning.mjs';
+import { loadIndex } from '../../lib/index-store.mjs';
+import { getQuery, parseFields, parseInteger, parseSolvedSet } from '../../lib/query.mjs';
+import { createApiHandler } from '../../lib/response.mjs';
 
 const analysisFields = new Set([
   'solved_count',

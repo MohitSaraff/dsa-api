@@ -1,9 +1,9 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { loadIndex } from '../lib/index-store.mjs';
-import { getRouteParam, parseFields } from '../lib/query.mjs';
-import { ApiError, createApiHandler } from '../lib/response.mjs';
+import { loadIndex } from '../../lib/index-store.mjs';
+import { getRouteParam, parseFields } from '../../lib/query.mjs';
+import { ApiError, createApiHandler } from '../../lib/response.mjs';
 
 const dataRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../public/data');
 

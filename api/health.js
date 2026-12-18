@@ -1,5 +1,5 @@
-import { loadIndex } from './lib/index-store.mjs';
-import { createApiHandler } from './lib/response.mjs';
+import { loadIndex } from '../lib/index-store.mjs';
+import { createApiHandler } from '../lib/response.mjs';
 
 export default createApiHandler(() => {
   const index = loadIndex();

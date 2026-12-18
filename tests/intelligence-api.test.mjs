@@ -10,7 +10,7 @@ import hardSetHandler from '../api/roadmaps/[topic]/hard-set.js';
 import patternSprintHandler from '../api/drills/pattern-sprint.js';
 import parsonsHandler from '../api/drills/parsons.js';
 import healthHandler from '../api/health.js';
-import { loadIndex } from '../api/lib/index-store.mjs';
+import { loadIndex } from '../lib/index-store.mjs';
 
 function responseMock() {
   return {

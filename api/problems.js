@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { loadIndex } from './lib/index-store.mjs';
+import { loadIndex } from '../lib/index-store.mjs';
 import {
   compactProblem,
   getQuery,
@@ -10,8 +10,8 @@ import {
   resolvePattern,
   resolveTopic,
   selectProblems
-} from './lib/query.mjs';
-import { createApiHandler, ApiError } from './lib/response.mjs';
+} from '../lib/query.mjs';
+import { createApiHandler, ApiError } from '../lib/response.mjs';
 
 const defaultFields = [
   'id', 'slug', 'title', 'difficulty', 'primary_pattern', 'topics',
