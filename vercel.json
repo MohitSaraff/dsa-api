@@ -16,10 +16,7 @@
       "includeFiles": "public/data/intelligence-index.json"
     },
     "api/problems/[id].js": {
-      "includeFiles": [
-        "public/data/intelligence-index.json",
-        "public/data/problems/*.json"
-      ]
+      "includeFiles": "public/data/**"
     },
     "api/smart/analyze.js": {
       "includeFiles": "public/data/intelligence-index.json"
