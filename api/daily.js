@@ -1,8 +1,5 @@
-import { readFileSync } from 'node:fs';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
-
-const indexPath = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../public/data/index.json');
+import { loadIndex } from './lib/index-store.mjs';
+import { createApiHandler } from './lib/response.mjs';
 
 function utcDate() {
   return new Date().toISOString().slice(0, 10);
@@ -17,22 +14,33 @@ function hashDate(date) {
   return hash >>> 0;
 }
 
-export default function handler(req, res) {
-  res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'GET, OPTIONS');
-  res.setHeader('Cache-Control', 'public, s-maxage=3600, stale-while-revalidate=600');
-  if (req.method === 'OPTIONS') return res.status(204).end();
-  if (req.method !== 'GET') return res.status(405).json({ error: 'Method not allowed' });
-  const date = utcDate();
-  const index = JSON.parse(readFileSync(indexPath, 'utf8'));
-  const verified = index.filter(problem => problem.hasPythonJudge);
-  if (!verified.length) return res.status(503).json({ error: 'No verified problems are available' });
-  const problem = verified[hashDate(date) % verified.length];
-  return res.status(200).json({
-    date,
-    problemSlug: problem.slug,
+function summary(problem) {
+  return {
+    id: problem.id,
+    slug: problem.slug,
     title: problem.title,
     difficulty: problem.difficulty,
-    pattern: problem.pattern
-  });
+    primary_pattern: problem.primary_pattern,
+    difficulty_score: problem.difficulty_score,
+    estimated_minutes: problem.estimated_minutes
+  };
 }
+
+export default createApiHandler(() => {
+  const index = loadIndex();
+  const date = utcDate();
+  const problem = index.problems[hashDate(date) % index.total_problems];
+  const hardProblems = (index.byPattern.get(problem.primary_pattern) ?? [])
+    .filter(candidate => candidate.difficulty === 'Hard' && candidate.id !== problem.id);
+  const hardBonus = hardProblems.length
+    ? hardProblems[hashDate(`${date}:hard`) % hardProblems.length]
+    : null;
+  return {
+    count: hardBonus ? 2 : 1,
+    data: {
+      date,
+      problem: summary(problem),
+      hard_bonus: hardBonus ? summary(hardBonus) : null
+    }
+  };
+}, 'public, max-age=0, s-maxage=3600, stale-while-revalidate=600');

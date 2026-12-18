@@ -1,15 +1,16 @@
-import { readFileSync } from 'node:fs';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { loadIndex } from './lib/index-store.mjs';
+import { createApiHandler } from './lib/response.mjs';
 
-const manifestPath = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../public/data/manifest.json');
-
-export default function handler(req, res) {
-  res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'GET, OPTIONS');
-  res.setHeader('Cache-Control', 'public, max-age=60, s-maxage=300');
-  if (req.method === 'OPTIONS') return res.status(204).end();
-  if (req.method !== 'GET') return res.status(405).json({ error: 'Method not allowed' });
-  const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
-  return res.status(200).json({ status: 'ok', version: manifest.version, totalProblems: manifest.totalProblems });
-}
+export default createApiHandler(() => {
+  const index = loadIndex();
+  return {
+    count: index.total_problems,
+    data: {
+      status: 'ok',
+      dataset_loaded: true,
+      dataset_version: index.dataset_version,
+      total_problems: index.total_problems,
+      integrity: index.integrity
+    }
+  };
+}, 'public, max-age=60, s-maxage=300');

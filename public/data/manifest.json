@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-17T07:51:39.581Z",
+  "generatedAt": "2026-12-18T13:08:24.898Z",
   "totalProblems": 3907,
   "totalVerifiedPythonJudges": 27,
   "totalRoadmaps": 2,
@@ -13,5 +13,8 @@
     "roadmaps": "/data/roadmaps.json",
     "patternSprint": "/data/drills/pattern-sprint.json",
     "parsons": "/data/drills/parsons.json"
-  }
+  },
+  "intelligenceIndex": "/data/intelligence-index.json",
+  "intelligenceIndexSchemaVersion": 1,
+  "totalCatalogTopics": 88
 }

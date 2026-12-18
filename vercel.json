@@ -1,13 +1,40 @@
 {
   "functions": {
     "api/daily.js": {
-      "includeFiles": "public/data/index.json"
+      "includeFiles": "public/data/intelligence-index.json"
     },
     "api/health.js": {
-      "includeFiles": "public/data/manifest.json"
+      "includeFiles": "public/data/intelligence-index.json"
     },
     "api/random.js": {
-      "includeFiles": "public/data/index.json"
+      "includeFiles": "public/data/intelligence-index.json"
+    },
+    "api/manifest.js": {
+      "includeFiles": "public/data/intelligence-index.json"
+    },
+    "api/problems.js": {
+      "includeFiles": "public/data/intelligence-index.json"
+    },
+    "api/problems/[id].js": {
+      "includeFiles": [
+        "public/data/intelligence-index.json",
+        "public/data/problems/*.json"
+      ]
+    },
+    "api/smart/analyze.js": {
+      "includeFiles": "public/data/intelligence-index.json"
+    },
+    "api/roadmaps/[topic].js": {
+      "includeFiles": "public/data/intelligence-index.json"
+    },
+    "api/roadmaps/[topic]/hard-set.js": {
+      "includeFiles": "public/data/intelligence-index.json"
+    },
+    "api/drills/pattern-sprint.js": {
+      "includeFiles": "public/data/intelligence-index.json"
+    },
+    "api/drills/parsons.js": {
+      "includeFiles": "public/data/intelligence-index.json"
     }
   },
   "headers": [

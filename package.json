@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build:data": "node scripts/build-dataset.mjs",
+    "build:data": "node scripts/build-dataset.mjs && node scripts/build-index.js",
     "verify:data": "node scripts/verify-dataset.mjs",
     "dev": "node scripts/dev-server.mjs",
     "test": "node --test"

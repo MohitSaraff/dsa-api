@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import randomHandler from '../api/random.js';
 import { makePatternDrills, makeRoadmaps } from '../scripts/lib/drill-generator.mjs';
-import { QueryValidationError, selectRandomProblems } from '../scripts/lib/question-selection.mjs';
+import { createQuestionIndex, QueryValidationError, selectRandomProblems } from '../scripts/lib/question-selection.mjs';
 import { assessProblemQuality } from '../scripts/lib/quality.mjs';
 
 const problems = [
@@ -23,6 +23,14 @@ test('random question selection filters by audience and returns unique problems'
 
   const professional = selectRandomProblems(problems, { audience: 'pro', pattern: 'graphs' }, () => 0);
   assert.deepEqual(professional.problems.map(problem => problem.slug), ['hard-graphs', 'medium-graphs']);
+});
+
+test('pre-indexed catalog selection matches full catalog selection', () => {
+  const options = { audience: 'professional', pattern: 'graphs', count: 1, seed: 'index-test' };
+  assert.deepEqual(
+    selectRandomProblems(createQuestionIndex(problems), options),
+    selectRandomProblems(problems, options)
+  );
 });
 
 test('random question selection supports an explicit difficulty and rejects invalid filters', () => {
@@ -127,7 +135,7 @@ test('pattern drills retain the full question context and judge-verification sta
   assert.equal(drill.correctTimeComplexity, null);
 });
 
-test('random endpoint returns catalog entries with filters and disables caching', () => {
+test('random endpoint caches seeded responses but not unseeded responses', async () => {
   const response = {
     headers: {},
     setHeader(name, value) { this.headers[name] = value; },
@@ -135,19 +143,37 @@ test('random endpoint returns catalog entries with filters and disables caching'
     json(body) { this.body = body; return this; },
     end() { this.ended = true; return this; }
   };
-  randomHandler({
+  await randomHandler({
     method: 'GET',
     query: { count: '3', pattern: 'graphs', audience: 'professional' }
   }, response);
 
   assert.equal(response.statusCode, 200);
   assert.equal(response.headers['Cache-Control'], 'no-store');
-  assert.equal(response.body.returned, response.body.problems.length);
-  assert.ok(response.body.returned <= 3);
-  assert.equal(response.body.hasMore, true);
-  assert.equal(response.body.nextOffset, null);
-  assert.ok(response.body.problems.every(problem => problem.pattern === 'graphs'));
-  assert.ok(response.body.problems.every(problem => problem.difficulty === 'Medium' || problem.difficulty === 'Hard'));
+  assert.equal(response.body.ok, true);
+  assert.equal(response.body.data.returned, response.body.data.problems.length);
+  assert.ok(response.body.data.returned <= 3);
+  assert.equal(response.body.data.hasMore, true);
+  assert.equal(response.body.data.nextOffset, null);
+  assert.ok(response.body.data.problems.every(problem => problem.pattern === 'graphs'));
+  assert.ok(response.body.data.problems.every(problem => problem.difficulty === 'Medium' || problem.difficulty === 'Hard'));
+
+  const seededResponse = {
+    headers: {},
+    setHeader(name, value) { this.headers[name] = value; },
+    status(code) { this.statusCode = code; return this; },
+    json(body) { this.body = body; return this; },
+    end() { this.ended = true; return this; }
+  };
+  await randomHandler({
+    method: 'GET',
+    query: { count: '1', pattern: 'graphs', seed: 'cache-test', offset: '0' }
+  }, seededResponse);
+  assert.equal(seededResponse.statusCode, 200);
+  assert.equal(
+    seededResponse.headers['Cache-Control'],
+    'public, max-age=0, s-maxage=300, stale-while-revalidate=60'
+  );
 });
 
 test('quality assessment distinguishes judge verification from content review', () => {

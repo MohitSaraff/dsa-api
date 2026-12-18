@@ -29,6 +29,17 @@ function hashSeed(seed, slug) {
   return hash >>> 0;
 }
 
+export function createQuestionIndex(problems) {
+  const byPatternDifficulty = new Map();
+  for (const problem of problems) {
+    const key = `${problem.pattern}:${problem.difficulty}`;
+    const group = byPatternDifficulty.get(key) ?? [];
+    group.push(problem);
+    byPatternDifficulty.set(key, group);
+  }
+  return { problems, patterns: PATTERNS, byPatternDifficulty };
+}
+
 export function selectRandomProblems(index, options = {}, random = Math.random) {
   const countValue = options.count ?? 10;
   const count = Number(countValue);
@@ -51,7 +62,20 @@ export function selectRandomProblems(index, options = {}, random = Math.random) 
   const allowedDifficulties = difficulty
     ? new Set([difficulty])
     : audience ? audienceDifficulties[audience] : null;
-  const matching = index.filter(problem =>
+  const allProblems = Array.isArray(index) ? index : index.problems;
+  let candidates = allProblems;
+  if (!Array.isArray(index) && (pattern || allowedDifficulties)) {
+    const patterns = pattern ? [pattern] : index.patterns;
+    const difficulties = allowedDifficulties
+      ? [...allowedDifficulties]
+      : ['Easy', 'Medium', 'Hard'];
+    candidates = patterns.flatMap(candidatePattern =>
+      difficulties.flatMap(candidateDifficulty =>
+        index.byPatternDifficulty.get(`${candidatePattern}:${candidateDifficulty}`) ?? []
+      )
+    );
+  }
+  const matching = candidates.filter(problem =>
     (!pattern || problem.pattern === pattern) &&
     (!allowedDifficulties || allowedDifficulties.has(problem.difficulty))
   );
