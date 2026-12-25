@@ -92,30 +92,40 @@ export default createApiHandler(req => {
   }
 
   const excluded = new Set(excludedSlugs);
-  const unfilteredPool = matching.filter(problem => !excluded.has(problem.slug));
-  const completePool = unfilteredPool.filter(problem => problem.has_statement);
-  const pool = !includeIncomplete && completePool.length >= Math.min(count, unfilteredPool.length)
-    ? completePool
-    : unfilteredPool;
+  const pool = matching.filter(problem => !excluded.has(problem.slug));
   let selected;
   let nextOffset = null;
   let hasMore;
   if (seed) {
     const ordered = [...pool].sort((a, b) =>
-      hashSeed(seed, a.slug) - hashSeed(seed, b.slug) || a.slug.localeCompare(b.slug)
+      (!includeIncomplete ? Number(b.has_statement) - Number(a.has_statement) : 0) ||
+      hashSeed(seed, a.slug) - hashSeed(seed, b.slug) ||
+      a.slug.localeCompare(b.slug)
     );
     selected = ordered.slice(offset, offset + count);
     const pageEnd = offset + selected.length;
     hasMore = pageEnd < ordered.length;
     if (hasMore) nextOffset = pageEnd;
   } else {
-    selected = [...pool];
-    const resultCount = Math.min(count, selected.length);
-    for (let cursor = 0; cursor < resultCount; cursor += 1) {
-      const swapIndex = cursor + Math.floor(Math.random() * (selected.length - cursor));
-      [selected[cursor], selected[swapIndex]] = [selected[swapIndex], selected[cursor]];
+    const shuffleTake = (items, limit) => {
+      const copy = [...items];
+      const take = Math.min(limit, copy.length);
+      for (let cursor = 0; cursor < take; cursor += 1) {
+        const swapIndex = cursor + Math.floor(Math.random() * (copy.length - cursor));
+        [copy[cursor], copy[swapIndex]] = [copy[swapIndex], copy[cursor]];
+      }
+      return copy.slice(0, take);
+    };
+    if (includeIncomplete) {
+      selected = shuffleTake(pool, count);
+    } else {
+      const completePool = pool.filter(problem => problem.has_statement);
+      const incompletePool = pool.filter(problem => !problem.has_statement);
+      selected = [
+        ...shuffleTake(completePool, count),
+        ...shuffleTake(incompletePool, Math.max(0, count - completePool.length))
+      ];
     }
-    selected = selected.slice(0, resultCount);
     hasMore = selected.length < pool.length;
   }
 

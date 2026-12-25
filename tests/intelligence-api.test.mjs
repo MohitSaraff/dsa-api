@@ -296,3 +296,20 @@ test('quality sorting, filtering, daily, random, pattern sprint, and ETag/304 wo
   assert.equal(notModifiedRes.statusCode, 304);
   assert.equal(notModifiedRes.ended, true);
 });
+
+test('seeded /api/random keeps a stable complete-first sequence across page-size changes', async () => {
+  const { default: randomHandler } = await import('../api/random.js');
+  const firstPage = await invoke(
+    randomHandler,
+    '/api/random?pattern=tries&difficulty=Easy&seed=page-size-test&count=3&offset=0'
+  );
+  assert.equal(firstPage.statusCode, 200);
+  const secondPage = await invoke(
+    randomHandler,
+    `/api/random?pattern=tries&difficulty=Easy&seed=page-size-test&count=10&offset=${firstPage.body.data.nextOffset}`
+  );
+  assert.equal(secondPage.statusCode, 200);
+  const combined = [...firstPage.body.data.problems, ...secondPage.body.data.problems];
+  const slugs = combined.map(item => item.slug);
+  assert.equal(new Set(slugs).size, slugs.length, 'Changing count across pages must not repeat problems');
+});
