@@ -313,3 +313,17 @@ test('seeded /api/random keeps a stable complete-first sequence across page-size
   const slugs = combined.map(item => item.slug);
   assert.equal(new Set(slugs).size, slugs.length, 'Changing count across pages must not repeat problems');
 });
+
+test('pattern sprint exhausts all complete candidates before using incomplete fillers', async () => {
+  const index = loadIndex();
+  const easyTries = (index.byPattern.get('tries') ?? []).filter(problem => problem.difficulty === 'Easy');
+  const completeEasyTries = easyTries.filter(problem => problem.has_statement).length;
+  const requested = Math.min(easyTries.length, completeEasyTries + 1);
+  const sprint = await invoke(
+    patternSprintHandler,
+    `/api/drills/pattern-sprint?pattern=tries&difficulty=Easy&count=${requested}&seed=quality-test`
+  );
+  assert.equal(sprint.statusCode, 200);
+  const returnedComplete = sprint.body.data.items.filter(item => index.byId.get(item.id).has_statement).length;
+  assert.equal(returnedComplete, completeEasyTries);
+});

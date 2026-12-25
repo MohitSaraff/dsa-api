@@ -52,10 +52,11 @@ export default createApiHandler(req => {
   if (difficulty) candidates = candidates.filter(problem => problem.difficulty === difficulty);
   candidates = candidates.filter(problem => !solved.has(problem.id));
   const completeCandidates = candidates.filter(problem => problem.has_statement);
-  const drillPool = completeCandidates.length >= Math.min(count, candidates.length)
-    ? completeCandidates
-    : candidates;
-  const selected = seededShuffle(drillPool, seed).slice(0, count);
+  const incompleteCandidates = candidates.filter(problem => !problem.has_statement);
+  const selected = [
+    ...seededShuffle(completeCandidates, seed),
+    ...seededShuffle(incompleteCandidates, `${seed}:incomplete`)
+  ].slice(0, count);
   const taxonomy = index.pattern_taxonomy;
   const relatedMap = new Map();
   for (const [left, right] of index.related_pattern_pairs ?? []) {
