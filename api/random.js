@@ -85,8 +85,18 @@ export default createApiHandler(req => {
         (allowedDifficulties ? [...allowedDifficulties] : ['Easy', 'Medium', 'Hard'])
           .flatMap(level => index.byPatternDifficulty.get(`${patternId}:${level}`) ?? [])
       );
+  const includeIncompleteRaw = getQuery(req, 'include_incomplete');
+  const includeIncomplete = includeIncompleteRaw === 'true' || includeIncompleteRaw === '1';
+  if (includeIncompleteRaw !== null && !['true', 'false', '1', '0'].includes(includeIncompleteRaw)) {
+    throw new ApiError(400, 'INVALID_QUERY', '"include_incomplete" must be true or false.');
+  }
+
   const excluded = new Set(excludedSlugs);
-  const pool = matching.filter(problem => !excluded.has(problem.slug));
+  const unfilteredPool = matching.filter(problem => !excluded.has(problem.slug));
+  const completePool = unfilteredPool.filter(problem => problem.has_statement);
+  const pool = !includeIncomplete && completePool.length >= Math.min(count, unfilteredPool.length)
+    ? completePool
+    : unfilteredPool;
   let selected;
   let nextOffset = null;
   let hasMore;
